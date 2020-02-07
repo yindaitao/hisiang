@@ -444,6 +444,66 @@ define([], function () {
 					}
 				}
 			}, self.CumulIsClear);
+			
+			//费用类型Code
+			self.CostTypeCode = ko.observable(entity.CostTypeCode);
+			self.CostTypeCode.subscribe(function (oldValue) {
+				//todo
+			}, self.CostTypeCode, "beforeChange");
+			self.CostTypeCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CostTypeCode);
+			
+			//费用类型名称
+			self.CostTypeName = ko.observable(entity.CostTypeName);
+			self.CostTypeName.subscribe(function (oldValue) {
+				//todo
+			}, self.CostTypeName, "beforeChange");
+			self.CostTypeName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CostTypeName);
+			
+			//报销类型
+			self.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
+			self.ReimbursementTypeCode.subscribe(function (oldValue) {
+				//todo
+			}, self.ReimbursementTypeCode, "beforeChange");
+			self.ReimbursementTypeCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ReimbursementTypeCode);
+			
+			//报销类型名称
+			self.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
+			self.ReimbursementTypeName.subscribe(function (oldValue) {
+				//todo
+			}, self.ReimbursementTypeName, "beforeChange");
+			self.ReimbursementTypeName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ReimbursementTypeName);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

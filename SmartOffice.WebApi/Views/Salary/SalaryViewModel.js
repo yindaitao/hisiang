@@ -566,32 +566,46 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
 
                 self.selectFieldsEvent = function (obj, conditions) {
                     try {
-                        var conds = [];
+                        var conds = [
+                            { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.currentSolutionId(), Relationship: "AND" }];
                         /*获取表格表头-开始*/
-                        var tds = $("#" + self.modelId + "Form").find(".MagicBox-GridView").find("thead > tr:first > th");
+                        /*var tds = $("#" + self.modelId + "Form").find(".MagicBox-GridView").find("thead > tr:first > th");
                         for (var i = 0; i < tds.length; i++) {
                             var description = $("#" + self.modelId + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ")").text().trim();
                             if (description === "#" || description === '') continue;
                             conds.push({ FieldName: description });
-                        }
+                        }*/
                         /*获取表格表头-结束*/
                         var args = {
-                            url: "api/Salary/GetTablesFields",
+                            url: "api/SalaryItem/GetRecords",//"api/Salary/GetTablesFields",
                             isSingle: true,
                             title: "请选择报销计数字段",
                             searchField: "FieldName",
                             primaryKey: "FieldName",
                             init: {
                                 fields: [
-                                    { name: "FieldName", description: "项目名称", width: 120 }
+                                    { name: "FieldCode", description: "项目代码", width: 120 },
+                                    { name: "FieldName", description: "项目名称", width: 120 },
+                                    /*{ name: "CostTypeCode", description: "费用类型编码", width: 120 },
+                                    { name: "CostTypeName", description: "费用类型名称", width: 120 },
+                                    { name: "ReimbursementTypeCode", description: "费用名称编码", width: 120 },
+                                    { name: "ReimbursementTypeName", description: "费用名称", width: 120 }*/
                                 ]
                             },
                             model: function (entity) {
                                 var myself = this;
                                 myself.Choosed = ko.observable(false);
                                 myself.FieldName = ko.observable(entity.FieldName);
+                                myself.FieldCode = ko.observable(entity.FieldCode);
+                                myself.CostTypeCode = ko.observable(entity.CostTypeCode);
+                                myself.CostTypeName = ko.observable(entity.CostTypeName);
+                                myself.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
+                                myself.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
                             },
-                            searchCriteria: conds,
+                            searchCriteria: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds
+                            },
                             selectedCallBack: function (selectedData) {
                                 /*打开普通报销-开始*/
                                 //打开原始单据
@@ -616,6 +630,10 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                             _newItem["部门名称"] = item["部门名称"];
                                             _newItem["记账公司"] = item["记账公司"];
                                             _newItem["公司"] = item["公司"];
+                                            _newItem["CostTypeCode"] = Common.Utilities.isEmpty(selectedData.CostTypeCode) ? "" : selectedData.CostTypeCode;
+                                            _newItem["CostTypeName"] = Common.Utilities.isEmpty(selectedData.CostTypeName) ? "" :selectedData.CostTypeName;
+                                            _newItem["ReimbursementTypeCode"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeCode) ? "" :selectedData.ReimbursementTypeCode;
+                                            _newItem["ReimbursementTypeName"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeName) ? "" :selectedData.ReimbursementTypeName;
                                             _newItem["Data"] = newItem;
                                             AimArrData.push(_newItem);
                                         }
@@ -639,6 +657,10 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                             _newItem["部门名称"] = item["部门名称"];
                                             _newItem["记账公司"] = item["记账公司"];
                                             _newItem["公司"] = item["公司"];
+                                            _newItem["CostTypeCode"] = Common.Utilities.isEmpty(selectedData.CostTypeCode) ? "" : selectedData.CostTypeCode;
+                                            _newItem["CostTypeName"] = Common.Utilities.isEmpty(selectedData.CostTypeName) ? "" : selectedData.CostTypeName;
+                                            _newItem["ReimbursementTypeCode"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeCode) ? "" : selectedData.ReimbursementTypeCode;
+                                            _newItem["ReimbursementTypeName"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeName) ? "" : selectedData.ReimbursementTypeName;
                                             _newItem["Data"] = newItem;
                                             AimArrData1.push(_newItem);
                                         }
@@ -661,7 +683,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                         ]
                                     }
                                 };
-                                if (obj === 'A') {
+                                /*if (obj === 'A') {
                                     criCT.Parameter.Conditions.push({ FieldName: "DirectDataFromType", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" });
                                 }
                                 if (obj === 'P') {
@@ -677,9 +699,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                 if (responseCostType.RecordCount <= 0) {
                                     toastr.error("无可用报销类型");
                                     return false;
-                                }
-                                var CTCode = responseCostType.data[0].Code;
-                                var CTName = responseCostType.data[0].Name;
+                                }*/
+                                var CTCode = "";//responseCostType.data[0].Code;
+                                var CTName = "";//responseCostType.data[0].Name;
                                 //加载报销明细-费用类型
                                 var criRT = {
                                     type: "Search",
@@ -709,13 +731,13 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                     criRT.Parameter.Conditions.push({ FieldName: "DirectDataFromType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" });
                                     Type = "Insure";
                                 }
-                                var responseReimbursementType = Common.Utilities.ajaxAsync("api/ReimbursementType/GetRecords", criRT);
+                                /*var responseReimbursementType = Common.Utilities.ajaxAsync("api/ReimbursementType/GetRecords", criRT);
                                 if (responseReimbursementType.RecordCount <= 0) {
                                     toastr.error("无可用费用类型");
                                     return false;
-                                }
-                                var RTCode = responseReimbursementType.data[0].ReimbursementTypeCode;
-                                var RTName = responseReimbursementType.data[0].ReimbursementTypeName;
+                                }*/
+                                var RTCode = "";//responseReimbursementType.data[0].ReimbursementTypeCode;
+                                var RTName = "";//responseReimbursementType.data[0].ReimbursementTypeName;
 
                                 RemarksText = "【" + self.currentYearMonth() + "】" + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
                                 RemarksText1 = "【" + self.currentYearMonth() + "】" + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
@@ -741,7 +763,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                 //选择记账公司
                 self.selectInvCompany = function (obj, AimArrData, AimArrData1, RemarksText, RemarksText1, CTCode, CTName, RTCode, RTName, Type) {
                     try {
-                        
+
                         var conds = [
                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }

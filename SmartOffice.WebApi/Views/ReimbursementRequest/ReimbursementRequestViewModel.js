@@ -116,8 +116,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     self.ReimbursementRequest.Remarks(options.baseObject.RemarksText);
                                     self.ReimbursementRequest.ReimbursementType("Share");
                                     self.ReimbursementRequest.ShareType("Part");
-                                    self.ReimbursementRequest.CostTypeCode(options.baseObject.CTCode);
-                                    self.ReimbursementRequest.CostTypeName(options.baseObject.CTName);
+                                    self.ReimbursementRequest.CostTypeCode(options.baseObject.Data[0].CostTypeCode);
+                                    self.ReimbursementRequest.CostTypeName(options.baseObject.Data[0].CostTypeName);
                                     self.ReimbursementRequest.CostTypeType(options.baseObject.Type);
                                     self.ReimbursementRequest.InvDate(options.baseObject.RqDate);
                                     self.ReimbursementRequest.InvCompanyId(options.baseObject.InvComCode);
@@ -128,8 +128,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                         Currency: "CNY",
                                         DocDate: (new Date()).format("yyyy-MM-dd"),
-                                        ReimbursementTypeName: options.baseObject.RTName,
-                                        ReimbursementTypeCode: options.baseObject.RTCode,
+                                        ReimbursementTypeName: options.baseObject.Data[0].ReimbursementTypeName,
+                                        ReimbursementTypeCode: options.baseObject.Data[0].ReimbursementTypeCode,
                                         UIStatus: "New"
                                     });
                                     var RqTotalAmount = 0;
@@ -842,7 +842,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                             } else {
                                 console.log("不需要清空分摊明细");
-                               
+
                             }
                         } catch (e) {
                             app.message(e);
