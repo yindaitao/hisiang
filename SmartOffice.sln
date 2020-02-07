@@ -31,6 +31,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\CompanyReview.xml = DataStructures\CompanyReview.xml
 		DataStructures\Contract.xml = DataStructures\Contract.xml
 		DataStructures\CostType.xml = DataStructures\CostType.xml
+		DataStructures\Knowladge.xml = DataStructures\Knowladge.xml
 		DataStructures\Meeting.xml = DataStructures\Meeting.xml
 		DataStructures\MeetingRoom.xml = DataStructures\MeetingRoom.xml
 		DataStructures\Notice.xml = DataStructures\Notice.xml
@@ -165,11 +166,18 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.UnitTest", "Sma
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CRM", "CRM", "{645C0CC3-8EC9-4242-A7A8-5E6F8B702BD4}"
 	ProjectSection(SolutionItems) = preProject
+		DataStructures\CRM\Area.xml = DataStructures\CRM\Area.xml
 		DataStructures\CRM\Authority.xml = DataStructures\CRM\Authority.xml
+		DataStructures\CRM\City.xml = DataStructures\CRM\City.xml
 		DataStructures\CRM\Contact.xml = DataStructures\CRM\Contact.xml
 		DataStructures\CRM\Contract.xml = DataStructures\CRM\Contract.xml
+		DataStructures\CRM\Country.xml = DataStructures\CRM\Country.xml
 		DataStructures\CRM\Customer.xml = DataStructures\CRM\Customer.xml
+		DataStructures\CRM\Property.xml = DataStructures\CRM\Property.xml
 		DataStructures\CRM\Event.xml = DataStructures\CRM\Event.xml
+		DataStructures\CRM\Industry.xml = DataStructures\CRM\Industry.xml
+		DataStructures\CRM\Province.xml = DataStructures\CRM\Province.xml
+		DataStructures\CRM\Source.xml = DataStructures\CRM\Source.xml
 	EndProjectSection
 EndProject
 Global

@@ -580,7 +580,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                             htmlContent: htmlContent,
                             data: {
                                 MeetingId: ko.observable(Common.Utilities.newGuid()),
-                                MeetingUrl: ko.observable(location.origin + "/")
+                                MeetingUrl: ko.observable(location.origin + "/Platform/meetingroom.html?meetingId=")
                             },
                             initialize: function (msgSelf) {
                                 var _self = msgSelf;
