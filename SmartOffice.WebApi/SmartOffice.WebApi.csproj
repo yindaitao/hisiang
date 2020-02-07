@@ -305,6 +305,8 @@
     <Content Include="MagicBox.System\ReportViewer\ReportViewer.css" />
     <Content Include="MagicBox.System\ReportViewer\ReportViewer.html" />
     <Content Include="MagicBox.System\ReportViewer\ReportViewer.js" />
+    <Content Include="Platform\MeetingRoom.html" />
+    <Content Include="Platform\VideoMeetting.html" />
     <Content Include="Platform\QRCode.html" />
     <Content Include="plugins\qrcode\qrcode.js" />
     <Content Include="plugins\qrcode\qrcode.min.js" />

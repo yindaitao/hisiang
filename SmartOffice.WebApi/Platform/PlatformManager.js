@@ -563,5 +563,63 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                     app.message(e);
                 }
             }
+
+            //加载视频会议页面
+            self.loadVideoMeettingEvent = function () {
+                try {
+
+                    var htmlContent = Common.Utilities.getHtmlString("Platform/VideoMeetting.html");
+                    //使用正则全部匹配
+                    var reg = new RegExp("HtmlStringTemplate", "g");
+                    var newString = self.modelId;
+                    htmlContent = htmlContent.replace(reg, newString);
+
+                    var args = {
+                        init: {
+                            title: "视频会议",
+                            htmlContent: htmlContent,
+                            data: {
+                                MeetingId: ko.observable(Common.Utilities.newGuid()),
+                                MeetingUrl: ko.observable(location.origin + "/")
+                            },
+                            initialize: function (msgSelf) {
+                                var _self = msgSelf;
+
+                            }
+                        },
+                        bindEventHandle: {
+
+                            cancel: function () {
+                                var thisSelf = this;
+
+                                thisSelf.closing();
+                            },
+                            start: function () {
+                                var thisSelf = this;
+                                var url = location.origin + "/Platform/meetingroom.html?meetingId=" + thisSelf.MeetingId();
+                                console.log(url);
+                                window.open(url);
+                            },
+                            copy: function () {
+                                var thisSelf = this;
+                                var val = thisSelf.MeetingUrl() + thisSelf.MeetingId();
+                                var input = document.createElement('input');
+                                input.setAttribute('readonly', 'readonly'); // 防止手机上弹出软键盘
+                                input.setAttribute('value', val);
+                                document.body.appendChild(input);
+                                input.select();
+                                var res = document.execCommand('copy');
+                                document.body.removeChild(input);
+                                toastr.success('复制成功!');
+                            }
+
+                        },
+                    };
+                    Common.message.ShowCustomer(app, args);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
         }
     });
