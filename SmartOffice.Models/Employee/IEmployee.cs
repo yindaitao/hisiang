@@ -172,6 +172,11 @@ namespace SmartOffice.Models
         System.String  Nation { get; set; }
         
         /// <summary>
+        /// 是否私人记账
+        /// </summary>
+        Enumerator.emYesOrNo  PrivateRequest { get; set; }
+        
+        /// <summary>
         /// 婚姻状况
         /// </summary>
         Enumerator.emMaritalStatus?  MaritalStatus { get; set; }
