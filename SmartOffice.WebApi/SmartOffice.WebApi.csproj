@@ -325,6 +325,11 @@
     <Content Include="Views\AccountingCompany\AccountingCompanyList.html" />
     <Content Include="Views\AccountingCompany\AccountingCompanyListViewModel.js" />
     <Content Include="Views\AccountingCompany\AccountingCompanyViewModel.js" />
+    <Content Include="Views\Customer\Customer.css" />
+    <Content Include="Views\Customer\Customer.html" />
+    <Content Include="Views\Customer\CustomerList.html" />
+    <Content Include="Views\Customer\CustomerListViewModel.js" />
+    <Content Include="Views\Customer\CustomerViewModel.js" />
     <Content Include="Views\EmpBaseSalary\EmpBaseSalary.css" />
     <Content Include="Views\EmpBaseSalary\EmpBaseSalary.html" />
     <Content Include="Views\EmpBaseSalary\EmpBaseSalaryViewModel.js" />
@@ -333,6 +338,7 @@
     <Content Include="Views\Models\CityModel.js" />
     <Content Include="Views\Models\ContactModel.js" />
     <Content Include="Views\Models\CountryModel.js" />
+    <Content Include="Views\Models\CountyModel.js" />
     <Content Include="Views\Models\CustomerModel.js" />
     <Content Include="Views\Models\EventModel.js" />
     <Content Include="Views\Models\IndustryModel.js" />
@@ -847,6 +853,15 @@
     <Compile Include="Controllers\AccountingCompanyController.cs" />
     <Compile Include="Controllers\AttendanceRecordController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
+    <Compile Include="Controllers\AreaController.cs" />
+    <Compile Include="Controllers\CityController.cs" />
+    <Compile Include="Controllers\CountyController.cs" />
+    <Compile Include="Controllers\IndustryController.cs" />
+    <Compile Include="Controllers\PropertyController.cs" />
+    <Compile Include="Controllers\ProvinceController.cs" />
+    <Compile Include="Controllers\SourceController.cs" />
+    <Compile Include="Controllers\CountryController.cs" />
+    <Compile Include="Controllers\CustomerController.cs" />
     <Compile Include="Controllers\JournalEntryController.cs" />
     <Compile Include="Controllers\MagicBox.System\AlertController.cs" />
     <Compile Include="Controllers\MagicBox.System\TempFileController.cs" />

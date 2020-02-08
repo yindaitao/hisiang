@@ -158,6 +158,8 @@
     <Compile Include="CostType\ICostType.cs" />
     <Compile Include="Country\Country.cs" />
     <Compile Include="Country\ICountry.cs" />
+    <Compile Include="County\County.cs" />
+    <Compile Include="County\ICounty.cs" />
     <Compile Include="Customer\Customer.cs" />
     <Compile Include="Customer\CustomerConsignee.cs" />
     <Compile Include="Customer\CustomerConsignees.cs" />
