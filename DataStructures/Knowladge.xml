@@ -35,7 +35,7 @@
       <Field Name="Remarks" Description="备注" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
       <Field Name="AuthType" Description="权限类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emAuthType" Description="知识类型">
+        <ValidDataType Name="emAuthType" Description="权限类型">
           <ValidValue Name="Private" Value="V" Description="私有的"/>
           <ValidValue Name="Authority" Value="A" Description="按权限组"/>
           <ValidValue Name="Public" Value="P" Description="公开的"/>

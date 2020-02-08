@@ -2,6 +2,36 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //权限类型
+    emAuthType: ko.observableArray([
+        { Code: "Private", Value: "V", Name: "私有的", },
+        { Code: "Authority", Value: "A", Name: "按权限组", },
+        { Code: "Public", Value: "P", Name: "公开的", },
+    ]),
+
+    //知识类型
+    emKnowladgeType: ko.observableArray([
+        { Code: "Documents", Value: "D", Name: "文档资料", },
+        { Code: "Solutions", Value: "S", Name: "解决方案", },
+        { Code: "Video", Value: "V", Name: "视频资料", },
+    ]),
+
+    //事件/活动类型
+    emEventType: ko.observableArray([
+        { Code: "Visit", Value: "V", Name: "拜访", },
+        { Code: "Call", Value: "C", Name: "电话", },
+        { Code: "Message", Value: "M", Name: "信息", },
+        { Code: "Email", Value: "E", Name: "邮件", },
+    ]),
+
+    //公司类型
+    emCustomerType: ko.observableArray([
+        { Code: "Soes", Value: "S", Name: "国企", },
+        { Code: "Foreign", Value: "F", Name: "外企", },
+        { Code: "Joint", Value: "J", Name: "合资", },
+        { Code: "Private", Value: "P", Name: "私企", },
+    ]),
+
     //汇报类型
     emReportTypes: ko.observableArray([
         { Code: "Daily", Value: "D", Name: "日报", },
@@ -401,8 +431,8 @@ var Enumerator = {
         { Code: "AnyValue", Value: "A", Name: "任何值", },
         { Code: "Numeric", Value: "N", Name: "数值", },
         { Code: "Datatime", Value: "D", Name: "日期", },
-        { Code: "Sequence", Value: "S",  Name: "序列", },
-        { Code: "Reference", Value: "R",  Name: "参考值", },
+        { Code: "Sequence", Value: "S", Name: "序列", },
+        { Code: "Reference", Value: "R", Name: "参考值", },
     ]),
 
     //调整方式
