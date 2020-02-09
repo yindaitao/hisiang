@@ -380,15 +380,9 @@
     <Content Include="Views\JournalEntry\JournalEntryViewModel.js" />
     <Content Include="Views\Models\AttendanceRecordModel.js" />
     <Content Include="Views\Models\CollectionModel.js" />
-    <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\PaymentModel.js" />
     <Content Include="Views\Models\SalaryBaseItemModel.js" />
     <Content Include="Views\Models\SalaryItemModel.js" />
-    <Content Include="Views\CollectionRequest\CollectionRequest.css" />
-    <Content Include="Views\CollectionRequest\CollectionRequest.html" />
-    <Content Include="Views\CollectionRequest\CollectionRequestList.html" />
-    <Content Include="Views\CollectionRequest\CollectionRequestListViewModel.js" />
-    <Content Include="Views\CollectionRequest\CollectionRequestViewModel.js" />
     <Content Include="Views\Collection\Collection.css" />
     <Content Include="Views\Collection\Collection.html" />
     <Content Include="Views\Collection\CollectionList.html" />
@@ -871,7 +865,6 @@
     <Compile Include="Controllers\JournalEntryController.cs" />
     <Compile Include="Controllers\MagicBox.System\AlertController.cs" />
     <Compile Include="Controllers\MagicBox.System\TempFileController.cs" />
-    <Compile Include="Controllers\CollectionRequestController.cs" />
     <Compile Include="Controllers\CollectionController.cs" />
     <Compile Include="Controllers\PaymentController.cs" />
     <Compile Include="Controllers\PerformanceController.cs" />

@@ -55,36 +55,36 @@ namespace SmartOffice.BusinessLogic
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 if (Entity.BaseEntry != "-999" && Entity.BaseType == "CollectionRequest")
                 {
-                    #region write back request order
-                    var cri = new Criteria();
-                    var con = cri.Conditions.New();
-                    con.FieldName = "DocEntry";
-                    con.ConditionType = emConditionType.FieldValue;
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = Entity.BaseEntry;
-                    con.Relationship = Relationship.AND;
-                    var searResult = parser.Search<ICollectionRequest>(cri);
-                    if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
-                    #endregion
-                    var requestEntity = searResult.BusinessObjects.FirstOrDefault();
-                    if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
-                    #region 作废
-                    if (method == emSaveMethod.Canceled)
-                    {
-                        requestEntity.FinalState = Enumerator.emFinalState.Delete;
-                        requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                    }
-                    #endregion
-                    #region 完结(处理业务请求单据)
-                    if (method == emSaveMethod.Finish)
-                    {
-                        requestEntity.Attachments = Entity.Attachments;
-                        requestEntity.FinalState = Enumerator.emFinalState.Finish;
-                        requestEntity.PayDate = Entity.PayDate;
-                        var secResult = parser.Save<ICollectionRequest>(requestEntity);
-                        if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
-                    }
-                    #endregion
+                    //#region write back request order
+                    //var cri = new Criteria();
+                    //var con = cri.Conditions.New();
+                    //con.FieldName = "DocEntry";
+                    //con.ConditionType = emConditionType.FieldValue;
+                    //con.Operation = emOperateSymbol.EQUAL;
+                    //con.ConditionValue = Entity.BaseEntry;
+                    //con.Relationship = Relationship.AND;
+                    //var searResult = parser.Search<ICollectionRequest>(cri);
+                    //if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
+                    //#endregion
+                    //var requestEntity = searResult.BusinessObjects.FirstOrDefault();
+                    //if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
+                    //#region 作废
+                    //if (method == emSaveMethod.Canceled)
+                    //{
+                    //    requestEntity.FinalState = Enumerator.emFinalState.Delete;
+                    //    requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    //}
+                    //#endregion
+                    //#region 完结(处理业务请求单据)
+                    //if (method == emSaveMethod.Finish)
+                    //{
+                    //    requestEntity.Attachments = Entity.Attachments;
+                    //    requestEntity.FinalState = Enumerator.emFinalState.Finish;
+                    //    requestEntity.PayDate = Entity.PayDate;
+                    //    var secResult = parser.Save<ICollectionRequest>(requestEntity);
+                    //    if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
+                    //}
+                    //#endregion
                 }
                 #region 完结
                 if (method == emSaveMethod.Finish)

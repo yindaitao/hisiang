@@ -158,10 +158,10 @@
                                         <div class="col-sm-7">
                                             <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(PaymentRequest.InvCompanyName())}">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                       ,bindField:PaymentRequest.InvCompanyName
-                                       ,bindTitle:'记账公司'
-                                       ,selectEvent:selectCompanyEvent.bind(PaymentRequest,PaymentRequest,null)
-                                       ,changedEvent:changeCompanyEvent.bind(PaymentRequest,PaymentRequest)">
+                                                                               ,bindField:PaymentRequest.InvCompanyName
+                                                                               ,bindTitle:'记账公司'
+                                                                               ,selectEvent:selectCompanyEvent.bind(PaymentRequest,PaymentRequest,null)
+                                                                               ,changedEvent:changeCompanyEvent.bind(PaymentRequest,PaymentRequest)">
                                                 </my-inputselectbox>
                                             </div>
                                         </div>
@@ -197,7 +197,7 @@
                                             <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-InvoiceFirst'
                                                       ,bindTrueValue:'Yes'
                                                       ,bindField:PaymentRequest.InvoiceFirst
-                                                      ,bindTitle:'是否先票后款'
+                                                      ,bindTitle:'先款后票'
                                                       ,enable:OrderDisable()===false">
                                             </my-inputcheckbox>
                                         </div>
@@ -219,6 +219,54 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    <!-- ko if:PaymentRequest.Invoice() === 'Yes' -->
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">发票类型</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <div class="input-class">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                           ,bindField:PaymentRequest.VatName
+                                                                           ,bindTitle:'发票类型'
+                                                                           ,selectEvent:selectedVatEvent.bind(PaymentRequest,PaymentRequest,null)
+                                                                           ,changedEvent:changeVatEvent.bind(PaymentRequest,PaymentRequest)
+                                                                           ,enable:OrderDisable()===false">
+                                                </my-inputselectbox>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <input class="form-control input-text input-xs" placeholder="税率"
+                                                   data-bind="value:PaymentRequest.VatRate,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">发票日期</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <div class="input-class">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-InvoiceDate',
+                                                       bindField:PaymentRequest.InvoiceDate,bindTitle:'付款日期'">
+                                                </my-inputdatebox>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <input class="form-control input-text input-xs" placeholder="单据张数"
+                                                   data-bind="value:PaymentRequest.InvoiceQty,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">发票号</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <input class="form-control input-text input-xs" placeholder="发票号"
+                                                   data-bind="value:PaymentRequest.InvoiceNo,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <!-- /ko -->
                                     <!-- ko if:PaymentRequest.Amount() > 0 -->
                                     <div class="row">
                                         <div class="col-sm-3">
@@ -279,91 +327,13 @@
                             </div>
                             <div class="row">
                                 <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
-                                    <li class="active">
-                                        <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">发票信息</a>
-                                    </li>
                                     <li data-bind="visible:(PaymentRequest.ReimbursementType()==='Share'||PaymentRequest.ReimbursementType()==='Other')&&isDividing()">
-                                        <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">分摊明细</a>
+                                        <a href="#HtmlStringTemplate-dividing-tabinfo">分摊明细</a>
                                     </li>
                                 </ul>
                                 <div class="tab-content">
-                                    <!--发票信息-->
-                                    <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active"
-                                         data-bind="visible:(PaymentRequest.Invoice()==='Yes'">
-                                        <div class="panel-tab">
-                                            <div class="row">
-                                                <div class="row">
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent,enable:PaymentRequest.PaymentRequestLines().length<=0">添加行</button>
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
-                                                </div>
-                                                <hr />
-                                                <div id="HtmlStringTemplate-gridview" class="PaymentRequestLines-gridview">
-                                                    <table>
-                                                        <thead>
-                                                            <tr>
-                                                                <th width="30">#</th>
-                                                                <th width="120">票据日期</th>
-                                                                <th width="80">金额</th>
-                                                                <th width="100">单据张数</th>
-                                                                <th width="180">发票类型</th>
-                                                                <th width="180">发票号</th>
-                                                                <th width="100">附件</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody data-bind="foreach:PaymentRequest.PaymentRequestLines">
-                                                            <tr>
-                                                                <th width="30" data-bind="text:$index()+1"></th>
-
-                                                                <td width="120">
-                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1)
-                                                                                 ,bindField:DocDate
-                                                                                 ,bindTitle:'报销日期'
-                                                                                 ,enable:$parent.OrderDisable()===false">
-                                                                    </my-inputdatebox>
-                                                                </td>
-                                                                <td width="80" data-bind="text:Amount" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false"></td>
-                                                                <td width="100" data-bind="text:Count" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false"></td>
-
-                                                                <td width="180">
-                                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
-                                                                                   ,bindField:VatName
-                                                                                   ,bindTitle:'发票类型'
-                                                                                   ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false">
-                                                                    </my-inputselectbox>
-                                                                </td>
-                                                                <td width="180">
-                                                                    <input class="form-control input-xs" type="text" placeholder="发票号" data-bind="value:VatEntity,enable:$parent.VatEntityDisable()===true,valueUpdate:'afterkeydown'">
-                                                                </td>
-                                                                <td width="100">
-                                                                    <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()},visible:Common.Utilities.isEmpty(Imgs())"
-                                                                               params="element:'HtmlStringTemplate-upload-'+$index()
-                                                                           ,title:'上传发票'
-                                                                           ,uploadType:'.pdf'
-                                                                           ,autoClosedUploadForm:true
-                                                                           ,successCallback:$parent.uploadComplatedEvent1.bind($data,$data)
-                                                                           ,enable:$parent.OrderDisable()===false">
-                                                                    </my-upload>
-                                                                    <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                        <tfoot>
-                                                            <tr>
-                                                                <td colspan="2"></td>
-                                                                <td data-bind="text:sum.costAmountTotal"></td>
-                                                                <td data-bind="text:sum.costQtyTotal"></td>
-                                                                <td colspan="2"></td>
-                                                            </tr>
-                                                        </tfoot>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
                                     <!--分摊明细-->
-                                    <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade"
+                                    <div id="HtmlStringTemplate-dividing-tabinfo" class="tab-pane fade in active"
                                          data-bind="visible:(PaymentRequest.ReimbursementType()==='Share'||PaymentRequest.ReimbursementType()==='Other')&&isDividing()">
                                         <div class="panel-tab">
                                             <div class="row">

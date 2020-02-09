@@ -461,6 +461,13 @@ namespace MagicBox.BusinessLogic
                                     newObj.Invoice = request.Invoice;
                                     newObj.InvoiceFirst = request.InvoiceFirst;
 
+                                    newObj.VatCode = request.VatCode;
+                                    newObj.VatName = request.VatName;
+                                    newObj.VatRate = request.VatRate;
+                                    newObj.InvoiceDate = request.InvoiceDate;
+                                    newObj.InvoiceNo = request.InvoiceNo;
+                                    newObj.InvoiceQty = request.InvoiceQty;
+
                                     foreach (var item in request.PaymentRequestDividingLines)//分摊明细
                                     {
                                         var newItem = newObj.PaymentDividingLines.New();
@@ -482,70 +489,6 @@ namespace MagicBox.BusinessLogic
                                     var request1 = (bo as IPaymentRequest);
                                     request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
                                     var result1 = parser.Save<IPaymentRequest>(request1);
-                                    if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
-                                    break;
-                                default:
-                                    break;
-                            }
-                            #endregion
-                            break;
-                        case "CollectionRequest"://收款申请
-                            #region 收款申请
-                            switch ((bo as IApprove).ApproveStatus)
-                            {
-                                //审批通过后
-                                case Core.Data.Enumerator.emApproveStatus.Approved:
-                                    var request = (bo as ICollectionRequest);
-                                    request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
-                                    request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
-                                    var ret = parser.Save<ICollectionRequest>(request);
-                                    if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
-                                    var newObj = new Collection();
-                                    newObj.CreatorId = request.CreatorId;
-                                    newObj.CreateDate = request.CreateDate;
-                                    newObj.Remarks = request.Remarks;
-                                    newObj.CompanyId = request.CompanyId;
-                                    newObj.InvOrganizationCode = request.InvOrganizationCode;
-                                    newObj.ApproveComments = request.ApproveComments;
-                                    newObj.ApprovalCount = request.ApprovalCount;
-                                    newObj.BaseType = request.ObjectType;
-                                    newObj.BaseEntry = request.DocEntry.ToString();
-                                    newObj.DocDate = request.DocDate;
-                                    newObj.Attachments = request.Attachments;
-                                    newObj.CostTypeCode = request.CostTypeCode;
-                                    newObj.CostTypeType = request.CostTypeType;
-                                    newObj.PayType = request.PayType;
-                                    newObj.Amount = request.Amount;
-                                    newObj.BPCode = request.BPCode;
-                                    newObj.Bank = request.Bank;
-                                    newObj.AccountCode = request.AccountCode;
-                                    newObj.AccountName = request.AccountName;
-                                    newObj.Currency = request.Currency;
-                                    newObj.InvCompanyId = request.InvCompanyId;
-                                    newObj.InvOrganizationCode = request.InvOrganizationCode;
-                                    newObj.Invoice = request.Invoice;
-                                    foreach (var oldLine in request.CollectionRequestLines)
-                                    {
-                                        var newLine = newObj.CollectionLines.New();
-                                        newLine.LineNum = oldLine.LineNum;
-                                        newLine.Amount = oldLine.Amount;
-                                        newLine.DocDate = oldLine.DocDate;
-                                        newLine.Count = oldLine.Count;
-                                        newLine.VatCode = oldLine.VatCode;
-                                        newLine.VatRate = oldLine.VatRate;
-                                        newLine.ImgName = oldLine.ImgName;
-                                        newLine.Imgs = oldLine.Imgs;
-                                    }
-                                    var result = parser.Save<ICollection>(newObj);
-                                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-                                    break;
-                                case Core.Data.Enumerator.emApproveStatus.Pending:
-                                    break;
-                                //拒绝
-                                case Core.Data.Enumerator.emApproveStatus.Rejected:
-                                    var request1 = (bo as ICollectionRequest);
-                                    request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
-                                    var result1 = parser.Save<ICollectionRequest>(request1);
                                     if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
                                     break;
                                 default:

@@ -9,7 +9,7 @@
 });
 define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
     function(Enumerator, CollectionModel, JournalEntryViewModel) {
-        var CollectionViewModel = function (app, options) {
+        var CollectionViewModel = function(app, options) {
             var self = this;
 
             //对象名称
@@ -33,44 +33,14 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
             //收款核销
             self.Collection = new myModel.Collection({});
 
-            //列表1【发票信息】
-            self.CollectionLineGridView = new MagicBox.GridView();
-
             //借款余额
             self.borrowBalance = ko.observable(0);
-
-            //合计计算
-            self.sum = {
-                //分摊明细数量
-                qtyTotal: ko.observable(0),
-                //分摊明细金额
-                amountTotal: ko.observable(0),
-                //费用明细金额
-                costAmountTotal: ko.observable(0),
-                //费用明细单据张数
-                costQtyTotal: ko.observable(0),
-                //冲销明细
-                writeOffBorrowTotal: ko.observable(0),
-                //还款金额
-                writeOffAmountTotal: ko.observable(0)
-            }
 
             var flagData = ko.observable(false);
 
             //ViewModel初始化
-            self.initialize = function () {
+            self.initialize = function() {
                 try {
-                    //gridView 初始化
-                    {
-                        //gridView1 初始化【发票信息】
-                        self.CollectionLineGridView.initializer({
-                            objectName: "CollectionLineGridView",
-                            tableId: self.modelId + "-gridview",
-                            isNavigator: false,
-                            model: myModel.CollectionLine,
-                            models: self.Collection.CollectionLines,
-                        });
-                    }
 
                     /*-------------------------------------------------------------*/
 
@@ -94,10 +64,9 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
 
 
                     //gridView 加载数据状态
-                    ko.computed(function () {
-                        var State = self.CollectionLineGridView.loading();
-                        
-                        if (flagData() === true && State === false) {
+                    ko.computed(function() {
+
+                        if (flagData() === true) {
                             if (self.Collection.Canceled() === "Yes"//单据已取消
                                 || self.Collection.DocStatus() === "Close"//单据已关闭
                             ) {
@@ -125,37 +94,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     //TODO
                     //监控子表集合，判断是否有删除行的行为
                     {
-                        //总计金额
-                        ko.computed(function () {
-                            console.log("line computed");
-
-                            self.sum.qtyTotal(0)
-                            self.sum.amountTotal(0);
-                            self.sum.costAmountTotal(0);
-                            self.sum.costQtyTotal(0);
-                            self.sum.writeOffBorrowTotal(0);
-                            self.sum.writeOffAmountTotal(0);
-
-                            self.sum.costAmountTotal(self.Collection.Amount());
-                            self.sum.costQtyTotal(1);
-
-                            //记录状态
-                            var uiStatus = self.Collection.UIStatus();
-                            var status = self.Collection.Status();
-
-                            for (var i in self.Collection.CollectionLines()) {
-                                var line = self.Collection.CollectionLines()[i];
-                                if (line.UIStatus() !== "Delete") {
-                                    line.Amount(self.Collection.Amount());
-                                    line.Count(1);
-                                }
-                            }
-
-                            //回写状态
-                            self.Collection.UIStatus(uiStatus);
-                            self.Collection.Status(status);
-
-                        });
+                       
                     }
 
                     /*-------------------------------------------------------------*/
@@ -166,7 +105,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 }
             };
 
-            var dataloading = function (value) {
+            var dataloading = function(value) {
                 var docEntry = value ? value : options.baseObject.DocEntry();
                 var criteria = {
                     type: "Search",
@@ -175,27 +114,27 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                             { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry }
                         ]
                     },
-                    
+
                 };
-                Common.Utilities.ajax("api/Collection/GetCollectionList", JSON.stringify(criteria), function (response) {
+                Common.Utilities.ajax("api/Collection/GetCollectionList", JSON.stringify(criteria), function(response) {
                     if (response.RecordCount >= 1) {
                         Common.Utilities.InitNewObject(myModel.Collection, response.data[0], self.Collection);
                     }
                     flagData(true);
-                }, function (error) {
+                }, function(error) {
                     flagData(false);
                     app.message(error);
                 });
             }
 
             //关闭
-            self.closing = function (data, event) {
+            self.closing = function(data, event) {
                 self.isSave(false);
                 var args = {
                     modelId: self.modelId,
                 };
                 if (self.isSave()) {
-                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
+                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function(result) {
                         if (result) {
                             app.CollectionClose(args);
                         }
@@ -207,7 +146,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
             };
 
             //新对象初始化赋值
-            var CreateNewObject = function (jsModel, data, bindUIModel) {
+            var CreateNewObject = function(jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
                 bindUIModel.Canceled("No");
@@ -230,14 +169,13 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 bindUIModel.BaseType("-999");
                 bindUIModel.BaseEntry("-999");
 
-                bindUIModel.Version(1);
 
             };
 
             //事件处理
             {
                 //添加事件
-                self.newEvent = function () {
+                self.newEvent = function() {
                     try {
                         CreateNewObject(myModel.Collection, "", self.Collection);
                     } catch (e) {
@@ -246,9 +184,9 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 };
 
                 //删除事件
-                self.cancelEvent = function () {
+                self.cancelEvent = function() {
                     try {
-                        app.message("确认要作废此数据？", "YesNo", function (result) {
+                        app.message("确认要作废此数据？", "YesNo", function(result) {
                             if (result) {
                                 app.loading(true);
                                 self.Collection.Canceled("Yes");
@@ -265,9 +203,9 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 };
 
                 //完结事件(完结处理)
-                self.finalEvent = function () {
+                self.finalEvent = function() {
                     try {
-                        app.message("确认要完结此数据？", "YesNo", function (result) {
+                        app.message("确认要完结此数据？", "YesNo", function(result) {
                             if (result) {
                                 //完结前验证
                                 if (Common.Utilities.isEmpty(self.Collection.VoucherNo()) && self.Collection.Amount() > 0 && self.Collection.CollectionType() !== 'NoNeedPay') {
@@ -293,7 +231,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                 self.Collection.Closed("Yes");
                                 self.Collection.DocStatus("Close");
                                 self.Collection.FinalState("Finish");
-                                if (self.Collection.UIStatus()!=='New') {
+                                if (self.Collection.UIStatus() !== 'New') {
                                     self.Collection.UIStatus("Modify");
                                 }
                                 self.saveEvent();
@@ -305,7 +243,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 };
 
                 //保存事件
-                self.saveEvent = function (myself, event, callback) {
+                self.saveEvent = function(myself, event, callback) {
                     try {
                         app.loading(true);
                         //保存前验证
@@ -335,11 +273,11 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 };
 
                 //执行保存
-                self.DoSave = function () {
+                self.DoSave = function() {
 
-                    Common.Utilities.ajax("api/Collection/Save",  ko.toJSON(self.Collection),
+                    Common.Utilities.ajax("api/Collection/Save", ko.toJSON(self.Collection),
                         //执行成功
-                        function (response) {
+                        function(response) {
                             if (response.RecordCount >= 1) {
                                 console.log("保存");
                                 dataloading(response.data.DocEntry);
@@ -360,7 +298,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                             }
                         },
                         //执行错误
-                        function (e) {
+                        function(e) {
                             app.message(e);
                         }
                     );
@@ -368,7 +306,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 }
 
                 //打印事件
-                self.printEvent = function () {
+                self.printEvent = function() {
                     try {
                         app.loading(true);
                         var options = {
@@ -389,53 +327,8 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     }
                 };
 
-                //gridview(发票信息)添加行删除行处理
-                {
-                    //被删除行的集合
-                    var DeleteDataList = [];
-
-                    //添加行
-                    self.newLineEvent = function () {
-                        try {
-                            self.CollectionLineGridView.addRow({
-                                DocEntry: self.Collection.DocEntry(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.Collection.CollectionLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Collection.CollectionLines().concat(DeleteDataList)),
-                                DocDate: (new Date()).format("yyyy-MM-dd"),
-                                Amount: self.sum.costAmountTotal(),
-                                Count: "1",
-                                UIStatus: "New"
-                            });
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //删除行
-                    self.deleteLineEvent = function () {
-                        try {
-                            var line = self.CollectionRequestLineGridView.selectedRow;
-                            if (Common.Utilities.isEmpty(line)) {
-                                app.message("未选中任何行");
-                                return;
-                            }
-                            //新添加的行可以直接删除，不需要传到后台
-                            if (line.UIStatus() !== "New") {
-                                line.UIStatus("Delete");
-                                DeleteDataList.push(line);
-                                self.CollectionRequest.UIStatus("Modify");
-                            }
-                            self.isSave(true);
-                            self.CollectionRequestLineGridView.deleteRow();
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    }
-                }
-
-
                 //银行水单上传文件
-                self.uploadComplatedEvent = function (fileObject) {
+                self.uploadComplatedEvent = function(fileObject) {
                     try {
                         console.log(fileObject);
                         self.Collection.Attachments(fileObject[0].filePath);
@@ -445,7 +338,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 }
 
                 self.OtherCash = ko.observable(false);
-                self.CollectionTypeChangeEvent = function (value) {
+                self.CollectionTypeChangeEvent = function(value) {
                     try {
                         console.log(value);
                         if (value === "OtherCash") {
@@ -460,7 +353,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
 
 
                 //财务记账
-                self.jouranlAccountEvent = function () {
+                self.jouranlAccountEvent = function() {
                     try {
                         app.loading(true);
                         var args = {
@@ -472,7 +365,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                             html: "Views/JournalEntry/JournalEntry.html",
                             Models: null,
                             baseObject: self.Collection,
-                            callback: function (value) {
+                            callback: function(value) {
                                 dataloading(value);
                             }
                         };
@@ -489,7 +382,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 /////////////记账公司/////////////////////////////////////////////////////////
                 {
                     //记账公司
-                    self.selectCompanyEvent = function (obj, conditions) {
+                    self.selectCompanyEvent = function(obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -510,7 +403,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                         { name: "FSType", description: "财务系统", width: 100 }
                                     ]
                                 },
-                                model: function (entity) {
+                                model: function(entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.ACCode = ko.observable(entity.ACCode);
@@ -522,11 +415,11 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function (selectedData) {
+                                selectedCallBack: function(selectedData) {
                                     obj.InvCompanyId(selectedData.ACCode);
                                     obj.InvCompanyName(selectedData.ACName);
                                 },
-                                noSelectedValueCallBack: function () {
+                                noSelectedValueCallBack: function() {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.InvCompanyId(null);
                                         obj.InvCompanyName(null);
@@ -540,7 +433,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     };
 
                     //值改变时触发
-                    self.changeCompanyEvent = function (obj, value) {
+                    self.changeCompanyEvent = function(obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.InvCompanyId(null);
@@ -585,7 +478,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 /////////////所属部门/////////////////////////////////////////////////////////
                 {
                     //选择部门
-                    self.selectDepartmentEvent = function (obj) {
+                    self.selectDepartmentEvent = function(obj) {
                         try {
                             app.loading(true);
                             var treeId = "#" + self.modelId + "-Organizationtree";
@@ -619,7 +512,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                     htmlContent: htmlContent
                                 },
                                 bindEventHandle: {
-                                    confirm: function () {
+                                    confirm: function() {
                                         var thisSelf = this;
                                         var element = $(treeId + ".tree .selectedItem");
                                         var line = ko.dataFor(element[0]);
@@ -627,7 +520,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                         obj.InvOrganizationName(line.name());
                                         thisSelf.closing();
                                     },
-                                    cancel: function () {
+                                    cancel: function() {
                                         var thisSelf = this;
                                         thisSelf.closing();
                                     }
@@ -640,7 +533,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     }
 
                     //清理选择部门
-                    self.changeDepartmentEvent = function (obj, value) {
+                    self.changeDepartmentEvent = function(obj, value) {
                         if (Common.Utilities.isEmpty(value)) {
                             obj.InvOrganizationCode(null);
                             obj.InvOrganizationName(null);
@@ -652,7 +545,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 /////////////费用类型/////////////////////////////////////////////////////////
                 {
                     //费用类型
-                    self.selectCostTypeNameEvent = function (obj, conditions) {
+                    self.selectCostTypeNameEvent = function(obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -673,7 +566,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                         { name: "Name", description: "费用名称", width: 250 }
                                     ]
                                 },
-                                model: function (entity) {
+                                model: function(entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.Code = ko.observable(entity.Code);
@@ -684,12 +577,12 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function (selectedData) {
+                                selectedCallBack: function(selectedData) {
                                     obj.CostTypeCode(selectedData.Code);
                                     obj.CostTypeName(selectedData.Name);
                                     obj.CostTypeType(selectedData.Type);
                                 },
-                                noSelectedValueCallBack: function () {
+                                noSelectedValueCallBack: function() {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.CostTypeCode(null);
                                         obj.CostTypeName(null);
@@ -704,7 +597,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     };
 
                     //值改变时触发
-                    self.changeCostTypeNameEvent = function (obj, value) {
+                    self.changeCostTypeNameEvent = function(obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.CostTypeCode(null);
@@ -752,7 +645,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 /////////////收款公司/////////////////////////////////////////////////////////
                 {
                     //收款公司
-                    self.selectBusinessPartnerEvent = function (obj, conditions) {
+                    self.selectBusinessPartnerEvent = function(obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -773,7 +666,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                         { name: "BPName", description: "公司名称", width: 250 }
                                     ]
                                 },
-                                model: function (entity) {
+                                model: function(entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.BPCode = ko.observable(entity.BPCode);
@@ -784,7 +677,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function (selectedData) {
+                                selectedCallBack: function(selectedData) {
                                     obj.BPCode(selectedData.BPCode);
                                     obj.BPName(selectedData.BPName);
 
@@ -800,7 +693,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                         },
                                     };
 
-                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function(res) {
                                         if (res.RecordCount >= 1) {
                                             obj.Bank(res.data[0].Bank);
                                             obj.AccountName(res.data[0].AccountName);
@@ -812,12 +705,12 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                             obj.AccountCode(null);
                                             obj.Currency(null);
                                         }
-                                    }, function (error) {
+                                    }, function(error) {
                                         app.message(error);
                                     });
 
                                 },
-                                noSelectedValueCallBack: function () {
+                                noSelectedValueCallBack: function() {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.BPCode(null);
                                         obj.BPName(null);
@@ -831,7 +724,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     };
 
                     //值改变时触发
-                    self.changeBusinessPartnerEvent = function (obj, value) {
+                    self.changeBusinessPartnerEvent = function(obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.BPCode(null);
@@ -869,7 +762,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                         },
                                     };
 
-                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function(res) {
                                         if (res.RecordCount >= 1) {
                                             obj.Bank(res.data[0].Bank);
                                             obj.AccountName(res.data[0].AccountName);
@@ -881,7 +774,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                             obj.AccountCode(null);
                                             obj.Currency(null);
                                         }
-                                    }, function (error) {
+                                    }, function(error) {
                                         app.message(error);
                                     });
 
@@ -905,7 +798,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 /////////////账户信息/////////////////////////////////////////////////////////
                 {
                     //账户信息
-                    self.selectAccountEvent = function (obj, conditions) {
+                    self.selectAccountEvent = function(obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
@@ -927,7 +820,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                         { name: "Currency", description: "币种", width: 50 }
                                     ]
                                 },
-                                model: function (entity) {
+                                model: function(entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.Bank = ko.observable(entity.Bank);
@@ -939,13 +832,13 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function (selectedData) {
+                                selectedCallBack: function(selectedData) {
                                     obj.Bank(selectedData.Bank);
                                     obj.AccountName(selectedData.AccountName);
                                     obj.AccountCode(selectedData.AccountCode);
                                     obj.Currency(selectedData.Currency);
                                 },
-                                noSelectedValueCallBack: function () {
+                                noSelectedValueCallBack: function() {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.Bank(null);
                                         obj.AccountName(null);
@@ -961,7 +854,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     };
 
                     //值改变时触发
-                    self.changeAccountEvent = function (obj, value) {
+                    self.changeAccountEvent = function(obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.Bank(null);
@@ -1012,7 +905,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 ////////////银行//////////////////////////////////////////////////////////
                 {
                     //获取银行
-                    self.selectedBankNameEvent = function (conditions) {
+                    self.selectedBankNameEvent = function(conditions) {
                         try {
 
                             if (Common.Utilities.isEmpty(self.Collection.CollectionType())) {
@@ -1049,7 +942,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                         { name: "UserName", description: "开户名", width: 100 },
                                     ]
                                 },
-                                model: function (Bank) {
+                                model: function(Bank) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.Code = ko.observable(Bank.Code);
@@ -1064,14 +957,14 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function (selectedData) {
+                                selectedCallBack: function(selectedData) {
                                     self.Collection.BankCode(selectedData.Code);
                                     self.Collection.BankName(selectedData.BankName);
                                     self.Collection.BankAccount(selectedData.Account);
                                     self.Collection.CommiessionCurrency(selectedData.Currency);
                                     self.Collection.VoucherNo(selectedData.VoucherRoleO);
                                 },
-                                noSelectedValueCallBack: function () {
+                                noSelectedValueCallBack: function() {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         self.Collection.BankCode(null);
                                         self.Collection.BankName(null);
@@ -1088,7 +981,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     }
 
                     //银行值发生改变时触发
-                    self.changeBankNameEvent = function (value) {
+                    self.changeBankNameEvent = function(value) {
                         try {
 
                             if (Common.Utilities.isEmpty(self.Collection.CollectionType())) {
@@ -1163,7 +1056,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     /////////////发票类型/////////////////////////////////////////////////////////
                     {
                         //获取执行人
-                        self.selectedVatEvent = function (line, conditions) {
+                        self.selectedVatEvent = function(line, conditions) {
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -1184,7 +1077,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                             { name: "Code", description: "代码", width: 60 },
                                         ]
                                     },
-                                    model: function (entity) {
+                                    model: function(entity) {
                                         var myself = this;
                                         myself.Choosed = ko.observable(false);
                                         myself.Code = ko.observable(entity.Code);
@@ -1195,12 +1088,12 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                         LoadChildren: "NoLoad",
                                         Conditions: conds
                                     },
-                                    selectedCallBack: function (selectedData) {
+                                    selectedCallBack: function(selectedData) {
                                         line.VatCode(selectedData.Code);
                                         line.VatName(selectedData.Name);
                                         line.VatRate(selectedData.Rate);
                                     },
-                                    noSelectedValueCallBack: function () {
+                                    noSelectedValueCallBack: function() {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                             line.VatCode(null);
                                             line.VatName(null);
@@ -1215,7 +1108,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                         };
 
                         //执行人的值改变时触发
-                        self.changeVatEvent = function (line, value) {
+                        self.changeVatEvent = function(line, value) {
                             try {
                                 if (Common.Utilities.isEmpty(value)) {
                                     line.VatCode(null);
