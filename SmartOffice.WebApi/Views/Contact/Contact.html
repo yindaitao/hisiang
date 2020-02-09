@@ -1,0 +1,171 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked" data-bind="click:winformMaxEvent.bind($element,$element)"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">联系人</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="Contact-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
+
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="row" data-bind="allDisable:OrderDisable">
+                                <div class="col-md-7">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="col-sm-3">
+                                                <label class="control-label">编码</label>
+                                            </div>
+                                            <div class="col-sm-9">
+
+                                                <div class="input-group" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Contact.ContactCode())}">
+                                                    <input type="text" class="form-control input-xs" placeholder="编码"
+                                                           data-bind="value:Contact.ContactCode,valueUpdate:'afterkeydown',disable:Contact.UIStatus()!=='New'" />
+                                                    <span class="input-group-btn inputselectbox-btn-group">
+                                                        <button type="button" class="btn btn-xs btn-default btn-glyphicon" data-bind="click:getNewCodeEvent,disable:Contact.UIStatus()!=='New'">
+                                                            <i class="glyphicon glyphicon-search"></i>
+                                                        </button>
+                                                    </span>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Contact.ContactName())}">
+                                                <input class="form-control input-text input-xs" type="text" placeholder="名称" data-bind="value:Contact.ContactName,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label">简称</label>
+                                                </div>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="简称" data-bind="value:Contact.ShortName,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">英文名称</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="英文名称" data-bind="value:Contact.ForgenName,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-5">
+                                    <div class="row">
+
+                                        <div class="col-sm-3 col-sm-offset-9">
+
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:Contact.Activated,
+                                                          bindTitle:'可用的'">
+                                            </my-inputcheckbox>
+
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="row">
+                                            <div class="col-sm-11 col-sm-offset-1">
+                                                <h4 class=""><strong>行为(联系人的沟通记录)</strong></h4>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <textarea class="form-control input-xs" rows="15" placeholder="行为记录" readonly></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row text-right">
+                                        <div class="col-sm-6">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">业务负责人</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <input class="form-control input-text input-xs" readonly disabled type="text" placeholder="业务负责人" data-bind="value:Contact.Owner,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="col-sm-3">
+                                                <label class="control-label">客服</label>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <input class="form-control input-text input-xs" readonly disabled type="text" placeholder="指派时间" data-bind="value:Contact.AssignDate,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Contact.Creator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Contact.CreateDate,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Contact.Updator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Contact.UpdateDate,disable:true">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

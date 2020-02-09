@@ -87,6 +87,7 @@
     <Compile Include="CountryManager.cs" />
     <Compile Include="AreaManager.cs" />
     <Compile Include="CityManager.cs" />
+    <Compile Include="ContactManager.cs" />
     <Compile Include="IndustryManager.cs" />
     <Compile Include="PropertyManager.cs" />
     <Compile Include="ProvinceManager.cs" />

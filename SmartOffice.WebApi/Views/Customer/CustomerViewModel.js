@@ -24,7 +24,7 @@ define(['Enumerator', 'CustomerModel'],
             self.isSave = myModel.Status;
 
             //单据是否可编辑
-            self.OrderEdit = ko.observable(false);
+            self.OrderDisable = ko.observable(false);
 
             //收款核销
             self.Customer = new myModel.Customer({});

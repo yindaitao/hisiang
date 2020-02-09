@@ -325,6 +325,11 @@
     <Content Include="Views\AccountingCompany\AccountingCompanyList.html" />
     <Content Include="Views\AccountingCompany\AccountingCompanyListViewModel.js" />
     <Content Include="Views\AccountingCompany\AccountingCompanyViewModel.js" />
+    <Content Include="Views\Contact\Contact.css" />
+    <Content Include="Views\Contact\Contact.html" />
+    <Content Include="Views\Contact\ContactList.html" />
+    <Content Include="Views\Contact\ContactListViewModel.js" />
+    <Content Include="Views\Contact\ContactViewModel.js" />
     <Content Include="Views\Customer\Customer.css" />
     <Content Include="Views\Customer\Customer.html" />
     <Content Include="Views\Customer\CustomerList.html" />
@@ -856,6 +861,7 @@
     <Compile Include="Controllers\AreaController.cs" />
     <Compile Include="Controllers\CityController.cs" />
     <Compile Include="Controllers\CountyController.cs" />
+    <Compile Include="Controllers\ContactController.cs" />
     <Compile Include="Controllers\IndustryController.cs" />
     <Compile Include="Controllers\PropertyController.cs" />
     <Compile Include="Controllers\ProvinceController.cs" />

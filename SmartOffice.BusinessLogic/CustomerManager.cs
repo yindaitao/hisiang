@@ -28,7 +28,7 @@ namespace SmartOffice.BusinessLogic
         {
             var parser = new BusinessObjectParser();
             var result = parser.SearchCounter<ICustomer>();
-            result = result == 0 ? 1 : result;
+            result = result == 0 ? 0 : result;
             result++;
             var resourceId = "C" + result.ToString("0000");
             return resourceId;
