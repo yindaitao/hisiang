@@ -237,6 +237,9 @@
                                 <li>
                                     <a href="#HtmlStringTemplate-tabinfo-6">薪资信息</a>
                                 </li>
+                                <li>
+                                    <a href="#HtmlStringTemplate-tabinfo-7">薪资变更日志</a>
+                                </li>
                             </ul>
                             <div class="tab-content">
                                 <!--岗位信息-->
@@ -1268,6 +1271,51 @@
                                     </div>
                                 </div>
 
+                                <!--薪资变更日志-->
+                                <div id="HtmlStringTemplate-tabinfo-7" class="tab-pane fade">
+                                    <div class="panel-tab">
+                                        <div id="HtmlStringTemplate-SalaryChange-gridview" class="EmployeeLines-gridview">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th width="30">序号</th>
+                                                        <th width="150">薪资项目</th>
+                                                        <!--<th width="70">变更前金额</th>-->
+                                                        <th width="70">变更后金额</th>
+                                                        <th width="70">变更人</th>
+                                                        <th width="100">变更日期</th>
+                                                        <th width="100">备注</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody data-bind="foreach:Employee.EmployeeSalaryChangeLogs">
+                                                    <tr>
+                                                        <th width="30" data-bind="text:$index()+1"></th>
+
+                                                        <td width="150">
+                                                            <label data-bind="text:SBIName" />
+                                                        </td>
+                                                        <!--<td width="70">
+                                                            <label data-bind="text:OldAmount" />
+                                                        </td>-->
+                                                        <td width="70">
+                                                            <label data-bind="text:Amount" />
+                                                        </td>
+                                                        <td width="70">
+                                                            <label data-bind="text:Updator" />
+                                                        </td>
+                                                        <td width="70">
+                                                            <label data-bind="text:ChangeDate" />
+                                                        </td>
+                                                        <td width="100">
+                                                            <label data-bind="text:Remarks" />
+                                                        </td>
+
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="row">

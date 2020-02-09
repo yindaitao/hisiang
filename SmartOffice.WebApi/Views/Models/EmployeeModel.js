@@ -626,6 +626,229 @@ define([], function () {
 			/***************************************************************************/
 		};
 		
+		//薪资变动日志
+		myModel.EmployeeSalaryChangeLog = function (entity) {
+			var self = this;
+			
+			self.Status = ko.observable(false);
+
+			
+			//工号
+			self.EmployeeId = ko.observable(entity.EmployeeId);
+			self.EmployeeId.subscribe(function (oldValue) {
+				//todo
+			}, self.EmployeeId, "beforeChange");
+			self.EmployeeId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EmployeeId);
+			
+			//行号
+			self.LineNum = ko.observable(entity.LineNum);
+			self.LineNum.subscribe(function (oldValue) {
+				//todo
+			}, self.LineNum, "beforeChange");
+			self.LineNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.LineNum);
+			
+			//顺序号
+			self.VisibleOrder = ko.observable(entity.VisibleOrder);
+			self.VisibleOrder.subscribe(function (oldValue) {
+				//todo
+			}, self.VisibleOrder, "beforeChange");
+			self.VisibleOrder.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VisibleOrder);
+			
+			//对象
+			self.ObjectType = ko.observable(entity.ObjectType);
+			self.ObjectType.subscribe(function (oldValue) {
+				//todo
+			}, self.ObjectType, "beforeChange");
+			self.ObjectType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ObjectType);
+			
+			//数据版本
+			self.Version = ko.observable(entity.Version);
+			self.Version.subscribe(function (oldValue) {
+				//todo
+			}, self.Version, "beforeChange");
+			self.Version.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Version);
+			
+			//备注
+			self.Remarks = ko.observable(entity.Remarks);
+			self.Remarks.subscribe(function (oldValue) {
+				//todo
+			}, self.Remarks, "beforeChange");
+			self.Remarks.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Remarks);
+			
+			//变动日期
+			self.ChangeDate = ko.observable(entity.ChangeDate);
+			self.ChangeDate.subscribe(function (oldValue) {
+				//todo
+			}, self.ChangeDate, "beforeChange");
+			self.ChangeDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ChangeDate);
+			
+			//薪资项目
+			self.SBICode = ko.observable(entity.SBICode);
+			self.SBICode.subscribe(function (oldValue) {
+				//todo
+			}, self.SBICode, "beforeChange");
+			self.SBICode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SBICode);
+			
+			//薪资项目
+			self.SBIName = ko.observable(entity.SBIName);
+			self.SBIName.subscribe(function (oldValue) {
+				//todo
+			}, self.SBIName, "beforeChange");
+			self.SBIName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SBIName);
+			
+			//金额
+			self.OldAmount = ko.observable(entity.OldAmount);
+			self.OldAmount.subscribe(function (oldValue) {
+				//todo
+			}, self.OldAmount, "beforeChange");
+			self.OldAmount.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.OldAmount);
+			
+			//金额
+			self.Amount = ko.observable(entity.Amount);
+			self.Amount.subscribe(function (oldValue) {
+				//todo
+			}, self.Amount, "beforeChange");
+			self.Amount.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Amount);
+			
+			//更新人Id
+			self.UpdatorId = ko.observable(entity.UpdatorId);
+			self.UpdatorId.subscribe(function (oldValue) {
+				//todo
+			}, self.UpdatorId, "beforeChange");
+			self.UpdatorId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.UpdatorId);
+			
+			//更新人名称
+			self.Updator = ko.observable(entity.Updator);
+			self.Updator.subscribe(function (oldValue) {
+				//todo
+			}, self.Updator, "beforeChange");
+			self.Updator.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Updator);
+					
+			//UI状态
+			self.UIStatus = ko.observable(entity.UIStatus);
+            self.UIStatus.subscribe(function (oldValue) {
+                //todo
+            }, self.UIStatus, "beforeChange");
+            self.UIStatus.subscribe(function (newValue) {
+                if (newValue === "Original") {
+					self.Status(false);
+                    myModel.Status(false);
+                }
+                else {
+					self.Status(true);
+                    myModel.Status(true);
+                }
+            }, self.UIStatus);
+
+			/***************************************************************************/
+			
+			/***************************************************************************/
+		};
+		
 
 		//员工主数据
 		myModel.Employee = function (entity) {
@@ -2106,6 +2329,26 @@ define([], function () {
                     }
                 }
 			}, self.EmployeeSalarys);
+			
+			//薪资变动日志 - 集合
+			self.EmployeeSalaryChangeLogs = ko.observableArray(Common.Utilities.arrayModelmapping(entity.EmployeeSalaryChangeLogs, myModel.EmployeeSalaryChangeLog));
+			self.EmployeeSalaryChangeLogs.subscribe(function (oldValue) {
+				//todo
+			}, self.EmployeeSalaryChangeLogs, "beforeChange");
+			self.EmployeeSalaryChangeLogs.subscribe(function (newValue) {
+                for (var i in newValue) {
+                    var line = newValue[i];
+                    if (line.Status() === true || line.UIStatus() !== "Original") {
+                        if (self.UIStatus() !== undefined) {
+                            if (self.UIStatus() === "Original") {
+                                self.UIStatus("Modify");
+                                self.Status(true);
+                                myModel.Status(true);
+                            }
+                        }
+                    }
+                }
+			}, self.EmployeeSalaryChangeLogs);
 			
 			/***************************************************************************/
 		};

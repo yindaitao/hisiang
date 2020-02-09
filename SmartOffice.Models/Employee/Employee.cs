@@ -1043,6 +1043,15 @@ namespace SmartOffice.Models
         /// </summary>
         public IEmployeeSalarys EmployeeSalarys { get { return _EmployeeSalarys; } }
         
+        /// <summary>
+        /// 薪资变动日志集合
+        /// </summary>
+        private IEmployeeSalaryChangeLogs _EmployeeSalaryChangeLogs;
+        /// <summary>
+        /// 薪资变动日志集合
+        /// </summary>
+        public IEmployeeSalaryChangeLogs EmployeeSalaryChangeLogs { get { return _EmployeeSalaryChangeLogs; } }
+        
         #endregion
         /// <summary>
         /// 员工主数据构造函数
@@ -1058,6 +1067,9 @@ namespace SmartOffice.Models
             
             _EmployeeSalarys = new EmployeeSalarys(this);            
             base.SetPropertyValue<IEmployeeSalarys>("EmployeeSalarys", _EmployeeSalarys);
+            
+            _EmployeeSalaryChangeLogs = new EmployeeSalaryChangeLogs(this);            
+            base.SetPropertyValue<IEmployeeSalaryChangeLogs>("EmployeeSalaryChangeLogs", _EmployeeSalaryChangeLogs);
             
             this.ObjectType = "Employee";
         }

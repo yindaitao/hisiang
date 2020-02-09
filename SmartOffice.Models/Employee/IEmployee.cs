@@ -449,6 +449,11 @@ namespace SmartOffice.Models
         /// </summary>
         IEmployeeSalarys EmployeeSalarys { get; }
 		
+        /// <summary>
+        /// 薪资变动日志集合
+        /// </summary>
+        IEmployeeSalaryChangeLogs EmployeeSalaryChangeLogs { get; }
+		
         #endregion
     }
 }

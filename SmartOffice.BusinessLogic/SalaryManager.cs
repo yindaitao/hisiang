@@ -465,6 +465,40 @@ namespace SmartOffice.BusinessLogic
                         {
                             throw new Exception("更新数据异常:" + retUpdate.ResultMessage.ToString() + ",发生位置[第" + (item.pIndex + 1) + "行," + item.optName + "单元格]");
                         }
+                        //添加变动日志
+                        #region 添加变动日志
+                        try
+                        {
+                            cri = new Criteria();
+                            con = cri.Conditions.New();
+                            con.FieldName = "EmployeeId";
+                            con.ConditionValue = item.EmployeeId;
+                            con.Operation = emOperateSymbol.EQUAL;
+                            cri.LoadChildren = emLoadChildren.Load;
+                            var RetEmployeeEntity = parser.Search<Employee>(cri);
+                            if (RetEmployeeEntity.ResultFlag)
+                            {
+                                var EmployeeEntity = RetEmployeeEntity.BusinessObjects.FirstOrDefault();
+                                var EmployeeSalaryChangeLogEntity = new EmployeeSalaryChangeLog();
+                                EmployeeSalaryChangeLogEntity.EmployeeId = item.EmployeeId;
+                                EmployeeSalaryChangeLogEntity.LineNum = EmployeeEntity.EmployeeSalaryChangeLogs.Count() + 1;
+                                EmployeeSalaryChangeLogEntity.VisibleOrder = EmployeeEntity.EmployeeSalaryChangeLogs.Count() + 1;
+                                EmployeeSalaryChangeLogEntity.OldAmount = -1;
+                                EmployeeSalaryChangeLogEntity.Amount = Amount;
+                                EmployeeSalaryChangeLogEntity.ChangeDate = DateTime.Now;
+                                EmployeeSalaryChangeLogEntity.SBICode = entity.Code;
+                                EmployeeSalaryChangeLogEntity.UpdatorId = CurrentUserId;
+                                EmployeeSalaryChangeLogEntity.UIStatus = Enumerator.emUIStatus.New;
+                                EmployeeEntity.EmployeeSalaryChangeLogs.Add(EmployeeSalaryChangeLogEntity);
+                                var retSaveEmployee = parser.Save<EmployeeSalaryChangeLog>(EmployeeSalaryChangeLogEntity);
+                            }
+
+                        }
+                        catch (Exception)
+                        {
+                        }
+                        #endregion
+
                         continue;
                     }
                 }
