@@ -29,6 +29,9 @@ define(['Enumerator', 'PaymentRequestModel'],
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
+            //发票号是否展示
+            self.VatEntityDisable = ko.observable(false);
+
             //分摊费用的权限控制
             self.isDividing = ko.observable(true);
 
@@ -37,6 +40,8 @@ define(['Enumerator', 'PaymentRequestModel'],
 
             //列表1【付款明细（分摊明细）】
             self.PaymentRequestLineGridView = new MagicBox.GridView();
+            //列表2【发票信息】
+            self.PaymentRequestLineGridView2 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
@@ -73,6 +78,15 @@ define(['Enumerator', 'PaymentRequestModel'],
                             isNavigator: false,
                             model: myModel.PaymentRequestDividingLine,
                             models: self.PaymentRequest.PaymentRequestDividingLines
+                        });
+
+                        //gridView2 初始化【发票信息】
+                        self.PaymentRequestLineGridView2.initializer({
+                            objectName: "PaymentRequestLineGridView",
+                            tableId: self.modelId + "-gridview",
+                            isNavigator: false,
+                            model: myModel.PaymentRequestLine,
+                            models: self.PaymentRequest.PaymentRequestLines,
                         });
                     }
 
@@ -111,9 +125,10 @@ define(['Enumerator', 'PaymentRequestModel'],
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        
+
                         var State = self.PaymentRequestLineGridView.loading();
-                        if (flagData() === true && borrowBalanceflagData() === true && State === false) {
+                        var State2 = self.PaymentRequestLineGridView2.loading();
+                        if (flagData() === true && borrowBalanceflagData() === true && State === false && State2 === false) {
                             if ((self.PaymentRequest.Canceled() === "Yes"//单据已取消
                                 || self.PaymentRequest.DocStatus() === "Close"//单据已关闭
                                 || self.PaymentRequest.FinalState() === 'Finish'//单据审批完成
@@ -153,7 +168,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         //总计金额
                         ko.computed(function () {
                             console.log("line computed");
-                           
+
                             self.sum.qtyTotal(0);
                             self.sum.amountTotal(0);
                             self.sum.costAmountTotal(0);
@@ -192,6 +207,18 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line1.Count())).Digits2());
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line1.Amount())).Digits2());
                                     sumAvgAmount += avgAmount;
+                                }
+                            }
+
+                            //发票信息
+                            self.sum.costAmountTotal(self.PaymentRequest.Amount());
+                            self.sum.costQtyTotal(1);
+
+                            for (var n in self.PaymentRequest.PaymentRequestLines()) {
+                                var line2 = self.PaymentRequest.PaymentRequestLines()[n];
+                                if (line2.UIStatus() !== "Delete") {
+                                    line2.Amount(self.PaymentRequest.Amount());
+                                    line2.Count(1);
                                 }
                             }
 
@@ -300,7 +327,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     app.message("请添加分摊明细");
                                     return false;
                                 }
-                            }          
+                            }
                             if (Common.Utilities.isEmpty(self.PaymentRequest.PayType())) {
                                 app.message("请选择支付方式");
                                 return false;
@@ -342,6 +369,37 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 return false;
                             }
                         }
+                        //验证明细内容-发票信息
+                        {
+                            isNull = false;
+                            $.each(self.PaymentRequest.PaymentRequestLines(), function (index, data) {
+
+                                if (Common.Utilities.isEmpty(data.DocDate())) {
+                                    app.message("发票信息,第" + (index + 1) + "行，请选择发票日期");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.Amount())) {
+                                    app.message("发票信息,第" + (index + 1) + "行，请输入金额");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.Count())) {
+                                    app.message("发票信息,第" + (index + 1) + "行，请填写单据数量");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.VatName())) {
+                                    app.message("发票信息,第" + (index + 1) + "行，请选择发票类型");
+                                    isNull = true;
+                                    return false;
+                                }
+                            });
+                            if (isNull) {
+                                return false;
+                            }
+                        }
+
                         //分摊总金额是否等于报销总金额
                         if (self.PaymentRequest.ReimbursementType() === "Share") {
                             if (self.sum.amountTotal() !== self.PaymentRequest.Amount()) {
@@ -349,8 +407,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 return false;
                             }
                         }
-                        
-                      
+
+
                         self.DoSave();
                     } catch (e) {
                         app.message(e);
@@ -364,6 +422,11 @@ define(['Enumerator', 'PaymentRequestModel'],
                     //子对象删除行处理
                     DeleteDataList3.forEach(function (line) {
                         self.PaymentRequest.PaymentRequestDividingLines().push(line);
+                    });
+
+                    //发票信息子对象删除行处理
+                    DeleteDataList2.forEach(function (line) {
+                        self.PaymentRequest.PaymentRequestLines().push(line);
                     });
 
                     var saveUrl = "";
@@ -425,7 +488,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         app.message(e);
                     }
                 };
-              
+
                 //gridview(分摊明细)添加行删除行处理
                 {
                     //被删除行的集合
@@ -495,6 +558,51 @@ define(['Enumerator', 'PaymentRequestModel'],
                         }
                     }
                 }
+                //gridview(发票信息)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList2 = [];
+
+                    //添加行
+                    self.newLineEvent = function () {
+                        try {
+
+                            self.PaymentRequestLineGridView2.addRow({
+                                DocEntry: self.PaymentRequest.DocEntry(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestLines().concat(DeleteDataList2)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestLines().concat(DeleteDataList2)),
+                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                Amount: self.sum.costAmountTotal(),
+                                Count: "1",
+                                VatEntity: "",
+                                UIStatus: "New"
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent = function () {
+                        try {
+                            var line = self.PaymentRequestLineGridView2.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList2.push(line);
+                                self.PaymentRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.PaymentRequestLineGridView.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
 
 
                 //上传文件
@@ -506,6 +614,17 @@ define(['Enumerator', 'PaymentRequestModel'],
                         app.message(e);
                     }
                 }
+
+                //上传文件（发票）
+                self.uploadComplatedEvent1 = function (line, fileObject) {
+                    try {
+                        var files = "";
+                        line.Imgs(files + fileObject[0].filePath);
+                        line.ImgName(files + fileObject[0].rawFileName);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
 
 
                 //审批过程
@@ -821,10 +940,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                             var line = self.PaymentRequest.PaymentRequestLines()[i];
                             line.UIStatus("New");
                         }
-                        for (var j = 0; j < self.PaymentRequest.PaymentRequestRepaymentLines().length; j++) {
-                            var line1 = self.PaymentRequest.PaymentRequestRepaymentLines()[j];
-                            line1.UIStatus("New");
-                        }
                         for (var n = 0; n < self.PaymentRequest.PaymentRequestDividingLines().length; n++) {
                             var line2 = self.PaymentRequest.PaymentRequestDividingLines()[n];
                             line2.UIStatus("New");
@@ -1132,14 +1247,14 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.BPCode = ko.observable(entity.BPCode);
                                     myself.BPName = ko.observable(entity.BPName);
-                                    
+
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    
+
                                     obj.BPCode(selectedData.BPCode);
                                     obj.BPName(selectedData.BPName);
                                     var cri = {
@@ -1168,14 +1283,14 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     }, function (error) {
                                         app.message(error);
                                     });
-                                    
+
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        
+
                                         obj.BPCode(null);
                                         obj.BPName(null);
-                                        
+
                                     }
                                 }
                             };
@@ -1189,10 +1304,10 @@ define(['Enumerator', 'PaymentRequestModel'],
                     self.changeBusinessNameEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
-                                
+
                                 obj.BPCode(null);
                                 obj.BPName(null);
-                                
+
                                 return;
                             }
                             app.loading(true);
@@ -1211,7 +1326,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    
+
                                     obj.BPCode(response.data[0].BPCode);
                                     obj.BPName(response.data[0].BPName);
                                     var cri = {
@@ -1240,15 +1355,15 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     }, function (error) {
                                         app.message(error);
                                     });
-                                    
+
                                 } else {
                                     self.selectBusinessNameEvent(obj, conditions);
                                 }
                             } else {
-                                
+
                                 obj.BPCode(null);
                                 obj.BPName(null);
-                                
+
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -1850,6 +1965,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         myself.Code = ko.observable(entity.Code);
                                         myself.Name = ko.observable(entity.Name);
                                         myself.Rate = ko.observable(entity.Rate);
+                                        if (entity.InvoiceType === 'Dedicated') {
+                                            self.VatEntityDisable(true);
+                                        } else if (entity.InvoiceType === 'Common') {
+                                            self.VatEntityDisable(false);
+                                        }
+
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
@@ -2025,9 +2146,9 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         LoadChildren: "NoLoad",
                                         Conditions: conds
                                     },
-                                    
+
                                     selectedCallBack: function (selectedData) {
-                                        
+
                                         line.EmployeeId(selectedData.EmployeeId);
                                         line.EmployeeName(selectedData.EmployeeName);
                                         line.InvOrganizationCode(selectedData.OrganizationCode);
@@ -2104,3 +2225,4 @@ define(['Enumerator', 'PaymentRequestModel'],
         };
         return PaymentRequestViewModel;
     });
+
