@@ -122,11 +122,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     self.ReimbursementRequest.InvDate(options.baseObject.RqDate);
                                     self.ReimbursementRequest.InvCompanyId(options.baseObject.InvComCode);
                                     self.ReimbursementRequest.InvCompanyName(options.baseObject.InvComName);
+                                    self.ReimbursementRequest.PayType("ToBank");
                                     self.ReimbursementRequestLineGridView.addRow({
                                         DocEntry: self.ReimbursementRequest.DocEntry(),
                                         LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                         VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                         Currency: "CNY",
+                                        Count: 1,
+                                        VatCode: 22,
+                                        VatName: "不开发票",
                                         DocDate: (new Date()).format("yyyy-MM-dd"),
                                         ReimbursementTypeName: options.baseObject.Data[0].ReimbursementTypeName,
                                         ReimbursementTypeCode: options.baseObject.Data[0].ReimbursementTypeCode,
