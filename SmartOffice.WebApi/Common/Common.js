@@ -763,7 +763,20 @@ Common.Utilities = new function () {
     self.guid = function () {
         return (S4() + S4() + S4() + S4() + S4() + S4() + S4() + S4());
     };
-}
+
+    /*数组分组*/
+    self.GroupArr = function (list, field) {
+        var fieldList = [], att = [];
+        list.map((e) => {
+            fieldList.push(e[field]);
+        });
+        //数组去重
+        fieldList = fieldList.filter((e, i, self) => {
+            return self.indexOf(e) === i;
+        });
+        return fieldList;
+    };
+};
 
 /**
  * js验证方法

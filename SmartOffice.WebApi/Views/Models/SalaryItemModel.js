@@ -504,6 +504,21 @@ define([], function () {
 					}
 				}
 			}, self.ReimbursementTypeName);
+			
+			//是否报销
+			self.IsRequest = ko.observable(entity.IsRequest);
+			self.IsRequest.subscribe(function (oldValue) {
+				//todo
+			}, self.IsRequest, "beforeChange");
+			self.IsRequest.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsRequest);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

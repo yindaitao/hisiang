@@ -78,19 +78,31 @@
                                             <input class="form-control input-text input-xs" type="text" placeholder="项目名称" data-bind="value:SalaryItem.FieldName,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
-
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="col-sm-3 col-sm-pull-2">
-                                        <label class="control-label">期末是否清除</label>
+                                <div class="col-sm-6 col-sm-pull-2">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">期末清除</label>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:SalaryItem.CumulIsClear" />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">是否报销</label>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:SalaryItem.IsRequest" />
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="col-sm-2">
-                                        <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:SalaryItem.CumulIsClear" />
-                                    </div>
+                                    
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-6">
+                                <div class="col-md-6">
                                     <div class="col-sm-2">
                                         <label class="control-label">项目类型</label>
                                     </div>
@@ -113,10 +125,10 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <div class="col-sm-4">
+                                    <div class="col-sm-2">
                                         <label class="control-label">费用类型</label>
                                     </div>
-                                    <div class="col-sm-8">
+                                    <div class="col-sm-6">
                                         <div class="input-class">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CostType'
                                                                    ,bindField:SalaryItem.CostTypeName
@@ -128,10 +140,10 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="col-sm-4">
+                                    <div class="col-sm-2">
                                         <label class="control-label">费用名称</label>
                                     </div>
-                                    <div class="col-sm-8">
+                                    <div class="col-sm-6">
                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName'
                                                                                    ,bindField:SalaryItem.ReimbursementTypeName
                                                                                    ,bindTitle:'费用名称'

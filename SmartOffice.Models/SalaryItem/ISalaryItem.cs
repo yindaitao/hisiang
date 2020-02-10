@@ -106,6 +106,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  ReimbursementTypeName { get; set; }
         
+        /// <summary>
+        /// 是否报销
+        /// </summary>
+        Enumerator.emYesOrNo  IsRequest { get; set; }
+        
         #endregion
         #region Collection
 		

@@ -567,7 +567,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                 self.selectFieldsEvent = function (obj, conditions) {
                     try {
                         var conds = [
-                            { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.currentSolutionId(), Relationship: "AND" }];
+                            { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.currentSolutionId(), Relationship: "AND" },
+                            { FieldName: "IsRequest", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                        ];
                         /*获取表格表头-开始*/
                         /*var tds = $("#" + self.modelId + "Form").find(".MagicBox-GridView").find("thead > tr:first > th");
                         for (var i = 0; i < tds.length; i++) {
@@ -631,9 +633,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                             _newItem["记账公司"] = item["记账公司"];
                                             _newItem["公司"] = item["公司"];
                                             _newItem["CostTypeCode"] = Common.Utilities.isEmpty(selectedData.CostTypeCode) ? "" : selectedData.CostTypeCode;
-                                            _newItem["CostTypeName"] = Common.Utilities.isEmpty(selectedData.CostTypeName) ? "" :selectedData.CostTypeName;
-                                            _newItem["ReimbursementTypeCode"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeCode) ? "" :selectedData.ReimbursementTypeCode;
-                                            _newItem["ReimbursementTypeName"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeName) ? "" :selectedData.ReimbursementTypeName;
+                                            _newItem["CostTypeName"] = Common.Utilities.isEmpty(selectedData.CostTypeName) ? "" : selectedData.CostTypeName;
+                                            _newItem["ReimbursementTypeCode"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeCode) ? "" : selectedData.ReimbursementTypeCode;
+                                            _newItem["ReimbursementTypeName"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeName) ? "" : selectedData.ReimbursementTypeName;
                                             _newItem["Data"] = newItem;
                                             AimArrData.push(_newItem);
                                         }
@@ -763,11 +765,37 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                 //选择记账公司
                 self.selectInvCompany = function (obj, AimArrData, AimArrData1, RemarksText, RemarksText1, CTCode, CTName, RTCode, RTName, Type) {
                     try {
-
+                        /*筛选记账公司*/
+                        var arrInvCompanys = Common.Utilities.GroupArr(self.results(), "记账公司");
                         var conds = [
                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
                         ];
+                        ko.utils.arrayForEach(arrInvCompanys, function (item, index) {
+                            if (arrInvCompanys.length === 1) {
+                                conds.push({ FieldName: "ACCode", Operation: "EQUAL", ConditionValue: item, Relationship: "AND" });
+                            }
+                            if (arrInvCompanys.length === 2) {
+                                if (index === 0) {
+                                    conds.push({ FieldName: "ACCode", Operation: "EQUAL", ConditionValue: item, Relationship: "OR", BracketOpenNum: 1 });
+                                }
+                                if (index === 1) {
+                                    conds.push({ FieldName: "ACCode", Operation: "EQUAL", ConditionValue: item, Relationship: "OR", BracketCloseNum: 1 });
+                                }
+                            }
+                            if (arrInvCompanys.length > 2) {
+                                if (index === 0) {
+                                    conds.push({ FieldName: "ACCode", Operation: "EQUAL", ConditionValue: item, Relationship: "OR", BracketOpenNum: 1 });
+                                }
+                                if (index === arrInvCompanys.length - 1) {
+                                    conds.push({ FieldName: "ACCode", Operation: "EQUAL", ConditionValue: item, Relationship: "OR", BracketCloseNum: 1 });
+                                }
+                                else {
+                                    conds.push({ FieldName: "ACCode", Operation: "EQUAL", ConditionValue: item, Relationship: "OR" });
+                                }
+                            }
+
+                        });
                         var args = {
                             url: "api/AccountingCompany/GetRecords",
                             isSingle: false,
@@ -806,7 +834,10 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                     Arr.push(_item);
                                                 }
                                             });
-                                            self.OpenRequestForm(obj, Arr, RequestRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName);
+                                            /*有数据才报销*/
+                                            if (Arr.length >= 1) {
+                                                self.OpenRequestForm(obj, Arr, RequestRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName);
+                                            }
                                         }
                                         Arr = [];
                                         if (AimArrData1.length >= 1) {
@@ -815,7 +846,10 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                     Arr.push(_item);
                                                 }
                                             });
-                                            self.OpenRequestForm(obj, Arr, RequestRemark + "【私人记账】", CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName);
+                                            /*有数据才报销*/
+                                            if (Arr.length >= 1) {
+                                                self.OpenRequestForm(obj, Arr, RequestRemark + "【私人记账】", CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName);
+                                            }
                                         }
                                     });
                                 }
