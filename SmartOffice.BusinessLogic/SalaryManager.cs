@@ -201,6 +201,8 @@ namespace SmartOffice.BusinessLogic
                 throw new Exception("异常:" + ex.Message.ToString());
             }
         }
+
+        
     }
 
     /// <summary>
@@ -512,6 +514,27 @@ namespace SmartOffice.BusinessLogic
             return new WebApiResponse() { RecordCount = list.Count, data = "保存成功" };
         }
 
+        /// <summary>
+        /// 获取备注明细
+        /// </summary>
+        /// <param name="SolutionId"></param>
+        /// <param name="Year"></param>
+        /// <param name="Month"></param>
+        /// <param name="CompanyId"></param>
+        /// <param name="InvCompanyId"></param>
+        /// <param name="FieldCode"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRemarkDetail(string SolutionId, string Year, string Month, string CompanyId, string InvCompanyId, string FieldCode)
+        {
+            string strSql = "exec P_GetRemarkDetails '" + SolutionId + "','" + Year + "','" + Month + "','" + CompanyId + "','" + InvCompanyId + "','" + FieldCode + "'";
+            var parser = new BusinessObjectParser();
+            var ret = parser.ExecuteDataTable(strSql);
+            if (ret == null || ret.Rows.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = "" };
+            }
+            return new WebApiResponse() { RecordCount = 1, data = ret.Rows[0][0].ToString() };
+        }
     }
     public class EmpBaseSalary
     {

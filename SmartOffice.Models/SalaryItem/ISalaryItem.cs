@@ -111,6 +111,11 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emYesOrNo  IsRequest { get; set; }
         
+        /// <summary>
+        /// 是否备注明细
+        /// </summary>
+        Enumerator.emYesOrNo  IsRemarkDetail { get; set; }
+        
         #endregion
         #region Collection
 		

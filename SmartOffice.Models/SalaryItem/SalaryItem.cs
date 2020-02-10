@@ -354,6 +354,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否备注明细
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRemarkDetail", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsRemarkDetail
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRemarkDetail"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRemarkDetail", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

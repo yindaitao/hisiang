@@ -321,11 +321,35 @@ namespace SmartOffice.WebApi.Controllers
             }
         }
 
+        /// <summary>
+        /// 获取备注明细
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/GetRemarkDetail")]
+        public WebApiResponse GetRemarkDetail(RemarkDetailParam entity)
+        {
+            var manager = new SalaryManager();
+            return manager.GetRemarkDetail(entity.SolutionId, entity.Year, entity.Month, entity.CompanyId, entity.InvCompanyId, entity.FieldCode);
+        }
+
     }
     public class SalaryCalculate
     {
         public string solution { get; set; }
         public string date { get; set; }
+    }
+
+    public class RemarkDetailParam
+    {
+        public string SolutionId { get; set; }
+        public string Year { get; set; }
+        public string Month { get; set; }
+        public string CompanyId { get; set; }
+        public string InvCompanyId { get; set; }
+        public string FieldCode { get; set; }
+
     }
 
     public class UpdateEmpBaseSalary

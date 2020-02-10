@@ -519,6 +519,21 @@ define([], function () {
 					}
 				}
 			}, self.IsRequest);
+			
+			//是否备注明细
+			self.IsRemarkDetail = ko.observable(entity.IsRemarkDetail);
+			self.IsRemarkDetail.subscribe(function (oldValue) {
+				//todo
+			}, self.IsRemarkDetail, "beforeChange");
+			self.IsRemarkDetail.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsRemarkDetail);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

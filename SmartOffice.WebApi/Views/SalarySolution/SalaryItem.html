@@ -81,20 +81,28 @@
                                 </div>
                                 <div class="col-sm-6 col-sm-pull-2">
                                     <div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-4">
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-6">
                                                 <label class="control-label">期末清除</label>
                                             </div>
-                                            <div class="col-sm-4">
+                                            <div class="col-sm-5">
                                                 <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:SalaryItem.CumulIsClear" />
                                             </div>
                                         </div>
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-4">
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-6">
                                                 <label class="control-label">是否报销</label>
                                             </div>
-                                            <div class="col-sm-4">
+                                            <div class="col-sm-5">
                                                 <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:SalaryItem.IsRequest" />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-6">
+                                                <label class="control-label">备注明细</label>
+                                            </div>
+                                            <div class="col-sm-5">
+                                                <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:SalaryItem.IsRemarkDetail" />
                                             </div>
                                         </div>
                                     </div>
