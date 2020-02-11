@@ -162,6 +162,21 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                                     });
                                     self.ReimbursementRequest.ReimbursementRequestLines()[0].Amount(RqTotalAmount.toFixed(2));
+                                    /*加载默认所属部门*/
+                                    var cri = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                            ]
+                                        }
+                                    };
+                                    var DefaultOrgInfo = Common.Utilities.ajaxAsync("api/Initialize/GetInitialize", cri);
+                                    if (DefaultOrgInfo.RecordCount > 0) {
+                                        self.ReimbursementRequest.InvOrganizationCode(DefaultOrgInfo.data[0].SRDefaultOrgCode);
+                                        self.ReimbursementRequest.InvOrganizationName(DefaultOrgInfo.data[0].OrganizationName);
+                                    }
+
                                     flagData(true);
                                 }
                                 break;

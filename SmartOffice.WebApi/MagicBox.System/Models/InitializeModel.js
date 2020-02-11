@@ -429,6 +429,36 @@ define([], function () {
 					}
 				}
 			}, self.CumulClearMonth);
+			
+			//薪资报销单默认部门编码
+			self.SRDefaultOrgCode = ko.observable(entity.SRDefaultOrgCode);
+			self.SRDefaultOrgCode.subscribe(function (oldValue) {
+				//todo
+			}, self.SRDefaultOrgCode, "beforeChange");
+			self.SRDefaultOrgCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SRDefaultOrgCode);
+			
+			//薪资报销单默认部门名称
+			self.OrganizationName = ko.observable(entity.OrganizationName);
+			self.OrganizationName.subscribe(function (oldValue) {
+				//todo
+			}, self.OrganizationName, "beforeChange");
+			self.OrganizationName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.OrganizationName);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
