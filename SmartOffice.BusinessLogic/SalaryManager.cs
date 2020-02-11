@@ -202,7 +202,7 @@ namespace SmartOffice.BusinessLogic
             }
         }
 
-        
+
     }
 
     /// <summary>
@@ -533,7 +533,12 @@ namespace SmartOffice.BusinessLogic
             {
                 return new WebApiResponse() { RecordCount = 0, data = "" };
             }
-            return new WebApiResponse() { RecordCount = 1, data = ret.Rows[0][0].ToString() };
+            var result = new
+            {
+                NormalRemark = ret.Rows[0][0].ToString(),
+                PrivateRemark = ret.Rows[0][1].ToString()
+            };
+            return new WebApiResponse() { RecordCount = 1, data = result };
         }
     }
     public class EmpBaseSalary

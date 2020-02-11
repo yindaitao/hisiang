@@ -842,7 +842,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                 if (IsRemarkDetail === "Yes") {
                                                     var retRD = Common.Utilities.ajaxAsync("api/Salary/GetRemarkDetail", { SolutionId: self.currentSolutionId(), Year: self.currentYearMonth().toString().split('-')[0], Month: self.currentYearMonth().toString().split('-')[1], CompanyId: app.user.company(), InvCompanyId: Arr[0]["记账公司"], FieldCode: FieldCode });
                                                     if (retRD.RecordCount > 0) {
-                                                        detailRemark = retRD.data;
+                                                        detailRemark = retRD.data.NormalRemark;
                                                     }
                                                 }
                                                 self.OpenRequestForm(obj, Arr, RequestRemark + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail);
@@ -862,7 +862,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                 if (IsRemarkDetail === "Yes") {
                                                     var retRD1 = Common.Utilities.ajaxAsync("api/Salary/GetRemarkDetail", { SolutionId: self.currentSolutionId(), Year: self.currentYearMonth().toString().split('-')[0], Month: self.currentYearMonth().toString().split('-')[1], CompanyId: app.user.company(), InvCompanyId: Arr[0]["记账公司"], FieldCode: FieldCode });
                                                     if (retRD1.RecordCount > 0) {
-                                                        detailRemark = retRD1.data;
+                                                        detailRemark = retRD1.data.PrivateRemark;
                                                     }
                                                 }
                                                 self.OpenRequestForm(obj, Arr, RequestRemark + "【私人记账】" + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail);
