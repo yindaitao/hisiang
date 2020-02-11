@@ -767,16 +767,17 @@ Common.Utilities = new function () {
     /*数组分组*/
     self.GroupArr = function (list, field) {
         var fieldList = [], att = [];
-        list.map((e) => {
+        list.map(function (e) {
             fieldList.push(e[field]);
         });
         //数组去重
-        fieldList = fieldList.filter((e, i, self) => {
+        fieldList = fieldList.filter(function (e, i, self) {
             return self.indexOf(e) === i;
         });
         return fieldList;
     };
-};
+
+}
 
 /**
  * js验证方法
