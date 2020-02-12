@@ -29,6 +29,20 @@ define(['Enumerator', 'QuestionModel', 'ChooseFormList'],
             //对象Model
             self.Question = new myModel.Question({});
 
+            //紧急等级
+            self.EmergencyRatingList = ko.observableArray([
+                { Code: 1, Name: 1 },
+                { Code: 2, Name: 2 },
+                { Code: 3, Name: 3 },
+                { Code: 4, Name: 4 },
+                { Code: 5, Name: 5 },
+                { Code: 6, Name: 6 },
+                { Code: 7, Name: 7 },
+                { Code: 8, Name: 8 },
+                { Code: 9, Name: 9 },
+                { Code: 10, Name: 10 },
+            ]);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -164,6 +178,7 @@ define(['Enumerator', 'QuestionModel', 'ChooseFormList'],
             self.saveEvent = function () {
                 try {
                     app.loading(true);
+                    //下面加表单验证条件
                     Common.Utilities.ajax("api/Question/Save", ko.toJSON(self.Question), function (response) {
                         if (response.RecordCount >= 1) {
                             Common.Utilities.InitNewObject(myModel.Question, response.data, self.Question);
@@ -405,6 +420,100 @@ define(['Enumerator', 'QuestionModel', 'ChooseFormList'],
                             } else {
                                 obj.SolverId(null);
                                 obj.SolverName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+                /////////////确定人/////////////////////////////////////////////////////////
+                {
+                    //用户编码
+                    self.selectUserEvent2 = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: true,
+                                title: "用户编码",
+                                searchField: "用户编码",
+                                primaryKey: "UserName",
+                                init: {
+                                    fields: [
+                                        { name: "UserCode", description: "用户编码", width: 80 },
+                                        { name: "UserName", description: "用户名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(entity.UserId);
+                                    myself.UserCode = ko.observable(entity.UserCode);
+                                    myself.UserName = ko.observable(entity.UserName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.ConfirmorId(selectedData.UserId);
+                                    obj.ConfirmorName(selectedData.UserName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.ConfirmorId(null);
+                                        obj.ConfirmorName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeUserEvent2 = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.ConfirmorId(null);
+                                obj.ConfirmorName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/User/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.ConfirmorId(response.data[0].UserId);
+                                    obj.ConfirmorName(response.data[0].UserName);
+                                } else {
+                                    self.selectUserEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.ConfirmorId(null);
+                                obj.ConfirmorName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
