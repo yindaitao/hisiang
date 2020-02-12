@@ -103,7 +103,6 @@ define(['Enumerator', 'PrintReportModel'],
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.CompanyId(app.user.company());
-                bindUIModel.CompanyName(app.user.companyname());
             };
 
             //事件处理
