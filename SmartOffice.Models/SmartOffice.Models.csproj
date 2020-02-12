@@ -282,6 +282,8 @@
     <Compile Include="Punish\Punish.cs" />
     <Compile Include="Punish\PunishLine.cs" />
     <Compile Include="Punish\PunishLines.cs" />
+    <Compile Include="Question\IQuestion.cs" />
+    <Compile Include="Question\Question.cs" />
     <Compile Include="RecruitRequest\IRecruitRequest.cs" />
     <Compile Include="RecruitRequest\RecruitRequest.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequest.cs" />

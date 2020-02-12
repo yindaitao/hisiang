@@ -83,6 +83,7 @@
     <Compile Include="AccountingCompanyManager.cs" />
     <Compile Include="AttendanceRecordManager.cs" />
     <Compile Include="BacklogManager.cs" />
+    <Compile Include="QuestionManager.cs" />
     <Compile Include="Common\OpenXMl\OpenXmlUtilities.cs" />
     <Compile Include="JournalEntryManager.cs" />
     <Compile Include="CollectionRequestManager.cs" />
