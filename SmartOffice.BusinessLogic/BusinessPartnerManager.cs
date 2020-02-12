@@ -46,7 +46,7 @@ namespace SmartOffice.BusinessLogic
             var result = parser.SearchCounter<IBusinessPartner>();
             result = result == 0 ? 0 : result;
             result++;
-            var resourceId = "S" + result.ToString("0000");
+            var resourceId = "OA" + result.ToString("0000");
             return resourceId;
         }
         /// <summary>
