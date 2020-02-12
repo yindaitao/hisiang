@@ -50,7 +50,9 @@
         EmpBaseSalaryViewModel: "Views/EmpBaseSalary/EmpBaseSalaryViewModel",
         WorkReportListViewModel: "Views/WorkReport/WorkReportListViewModel",
         CustomerListViewModel: "Views/Customer/CustomerListViewModel",
-        ContactListViewModel: "Views/Contact/ContactListViewModel"
+        ContactListViewModel: "Views/Contact/ContactListViewModel",
+        
+        QuestionListViewModel: "Views/Question/QuestionListViewModel"
     }
 });
 define([
@@ -103,6 +105,7 @@ define([
     'WorkReportListViewModel',
     'CustomerListViewModel',
     'ContactListViewModel',
+    'QuestionListViewModel',
     'Views/Common.js'
 ], function(
     ReimbursementRequestListViewModel,
@@ -153,7 +156,9 @@ define([
     EmpBaseSalaryViewModel,
     WorkReportListViewModel,
     CustomerListViewModel,
-    ContactListViewModel
+    ContactListViewModel,
+    
+    QuestionListViewModel
 ) {
     return new function() {
         var self = this;
@@ -760,6 +765,18 @@ define([
                         htmlURL: "Views/Contact/ContactList.html",
                         factory: ContactListViewModel,
                         initialize: function(mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "QuestionList":
+                    //问题
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Question/QuestionList.html",
+                        factory: QuestionListViewModel,
+                        initialize: function (mySelf) {
                             mySelf.initialize();
                         }
                     });
