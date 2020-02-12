@@ -101,6 +101,16 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  CumulClearMonth { get; set; }
         
+        /// <summary>
+        /// 薪资报销单默认部门编码
+        /// </summary>
+        System.String  SRDefaultOrgCode { get; set; }
+        
+        /// <summary>
+        /// 薪资报销单默认部门名称
+        /// </summary>
+        System.String  OrganizationName { get; set; }
+        
         #endregion
         #region Collection
 		

@@ -18,7 +18,7 @@
       <Field Name="Version" Description="数据版本" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Remarks" Description="备注" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="Remarks" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
-      <Field Name="CompanyId" Description="编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="Yes" IsNoNull="Yes"/>
+      <Field Name="CompanyId" Description="编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="Yes" IsNoNull="Yes"/>
       <Field Name="CompanyName" Description="付费的客户公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
       <Field Name="ReportType" Description="报表类型" DbType="Char(1)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emReportType" Description="报表类型">
@@ -28,7 +28,7 @@
       </Field>
       <Field Name="ReportId" Description="报表Id" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="DocType" Description="单据类型" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="DocDscr" Description="单据描述" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="DocDscr" Description="单据描述" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="BusinessObject" ShowField="ObjectName" LeftField="DocType"  RightField="ObjectCode"/>
       <Field Name="ReportSQL" Description="报表SQL" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ReportPath" Description="文件名" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
     </Table>

@@ -43,12 +43,14 @@
         PaymentRequestListViewModel: "Views/PaymentRequest/PaymentRequestListViewModel",
         PaymentListViewModel: "Views/Payment/PaymentListViewModel",
         SalarySolutionListViewModel: "Views/SalarySolution/SalarySolutionListViewModel",
-        CollectionRequestListViewModel: "Views/CollectionRequest/CollectionRequestListViewModel",
         CollectionListViewModel: "Views/Collection/CollectionListViewModel",
         SalaryBaseItemViewModel: "Views/SalaryBaseItem/SalaryBaseItemViewModel",
         SalaryViewModel: "Views/Salary/SalaryViewModel",
         PerformanceViewModel: "Views/Performance/PerformanceViewModel",
         EmpBaseSalaryViewModel: "Views/EmpBaseSalary/EmpBaseSalaryViewModel",
+        WorkReportListViewModel: "Views/WorkReport/WorkReportListViewModel",
+        CustomerListViewModel: "Views/Customer/CustomerListViewModel",
+        ContactListViewModel: "Views/Contact/ContactListViewModel"
         WorkReportListViewModel: "Views/WorkReport/WorkReportListViewModel",
         QuestionListViewModel: "Views/Question/QuestionListViewModel"
     }
@@ -95,16 +97,17 @@ define([
     'PaymentRequestListViewModel',
     'PaymentListViewModel',
     'SalarySolutionListViewModel',
-    'CollectionRequestListViewModel',
     'CollectionListViewModel',
     'SalaryBaseItemViewModel',
     'SalaryViewModel',
     'PerformanceViewModel',
     'EmpBaseSalaryViewModel',
     'WorkReportListViewModel',
+    'CustomerListViewModel',
+    'ContactListViewModel',
     'QuestionListViewModel',
     'Views/Common.js'
-], function (
+], function(
     ReimbursementRequestListViewModel,
     ReimbursementListViewModel,
     BorrowRequestListViewModel,
@@ -146,19 +149,21 @@ define([
     PaymentRequestListViewModel,
     PaymentListViewModel,
     SalarySolutionListViewModel,
-    CollectionRequestListViewModel,
     CollectionListViewModel,
     SalaryBaseItemViewModel,
     SalaryViewModel,
     PerformanceViewModel,
     EmpBaseSalaryViewModel,
     WorkReportListViewModel,
+    CustomerListViewModel,
+    ContactListViewModel
+    WorkReportListViewModel,
     QuestionListViewModel
 ) {
-    return new function () {
+    return new function() {
         var self = this;
 
-        self.register = function (app, modelId, ModelCode) {
+        self.register = function(app, modelId, ModelCode) {
             switch (ModelCode) {
                 case "ReimbursementRequestList":
                     //报销申请单
@@ -167,7 +172,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/ReimbursementRequest/ReimbursementRequestList.html",
                         factory: ReimbursementRequestListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -180,7 +185,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Reimbursement/ReimbursementList.html",
                         factory: ReimbursementListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -192,7 +197,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/BorrowRequest/BorrowRequestList.html",
                         factory: BorrowRequestListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -204,7 +209,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Borrow/BorrowList.html",
                         factory: BorrowListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -216,7 +221,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/BacklogList/BacklogList.html",
                         factory: BacklogListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize("BacklogList");
                         },
                         TaskType: "BacklogList"
@@ -229,7 +234,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/CostType/CostTypeList.html",
                         factory: CostTypeListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -241,7 +246,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Vat/VatList.html",
                         factory: VatListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -253,7 +258,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/ReimbursementType/ReimbursementTypeList.html",
                         factory: ReimbursementTypeListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -265,7 +270,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/VehicleManagement/VehicleManagementList.html",
                         factory: VehicleManagementListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -277,7 +282,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/BusinessTravelRequest/BusinessTravelRequestList.html",
                         factory: BusinessTravelRequestListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -289,7 +294,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/BusinessTravel/BusinessTravelList.html",
                         factory: BusinessTravelListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -301,7 +306,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/BusinessPartner/BusinessPartnerList.html",
                         factory: BusinessPartnerListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -313,7 +318,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/RepaymentRequest/RepaymentRequestList.html",
                         factory: RepaymentRequestListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -325,7 +330,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Repayment/RepaymentList.html",
                         factory: RepaymentListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -337,7 +342,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/MeetingRoom/MeetingRoomList.html",
                         factory: MeetingRoomListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -349,7 +354,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Bank/BankList.html",
                         factory: BankListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -361,7 +366,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/BacklogList/BacklogList.html",
                         factory: BacklogListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize("OpenPaymentList");
                         },
                         TaskType: "OpenPaymentList"
@@ -374,7 +379,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/PettyCash/PettyCashList.html",
                         factory: PettyCashListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -386,7 +391,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Deplete/DepleteList.html",
                         factory: DepleteListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -398,7 +403,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/DepleteDetails/DepleteDetailsList.html",
                         factory: DepleteDetailsListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -411,7 +416,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/HolidayType/HolidayTypeList.html",
                         factory: HolidayTypeListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -423,7 +428,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Leave/LeaveList.html",
                         factory: LeaveListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -435,7 +440,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Trip/TripList.html",
                         factory: TripListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -447,7 +452,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/ExtraWork/ExtraWorkList.html",
                         factory: ExtraWorkListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -459,7 +464,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Goout/GooutList.html",
                         factory: GooutListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -471,7 +476,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/HolidaySchedule/HolidayScheduleList.html",
                         factory: HolidayScheduleListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -483,7 +488,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/WorkRecord/WorkRecordList.html",
                         factory: WorkRecordListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -495,7 +500,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Employee/EmployeeList.html",
                         factory: EmployeeListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -507,7 +512,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Schedule/ScheduleList.html",
                         factory: ScheduleListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -519,7 +524,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/AccountingCompany/AccountingCompanyList.html",
                         factory: AccountingCompanyListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -531,7 +536,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/HolidayDelay/HolidayDelayList.html",
                         factory: HolidayDelayListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -543,7 +548,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/StaffContract/StaffContractList.html",
                         factory: StaffContractListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -555,7 +560,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Contract/ContractList.html",
                         factory: ContractListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -567,7 +572,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Notice/NoticeList.html",
                         factory: NoticeListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -579,7 +584,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Punish/PunishList.html",
                         factory: PunishListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -591,7 +596,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/RecruitRequest/RecruitRequestList.html",
                         factory: RecruitRequestListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -603,7 +608,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/SalaryAdjust/SalaryAdjustList.html",
                         factory: SalaryAdjustListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -615,7 +620,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/StaffTransfer/StaffTransferList.html",
                         factory: StaffTransferListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -627,7 +632,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/AttendanceRecord/AttendanceRecord.html",
                         factory: AttendanceRecordViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -639,7 +644,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/PaymentRequest/PaymentRequestList.html",
                         factory: PaymentRequestListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -651,7 +656,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Payment/PaymentList.html",
                         factory: PaymentListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -663,19 +668,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/SalarySolution/SalarySolutionList.html",
                         factory: SalarySolutionListViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
-                case "CollectionRequestList":
-                    //收款申请
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/CollectionRequest/CollectionRequestList.html",
-                        factory: CollectionRequestListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -687,7 +680,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Collection/CollectionList.html",
                         factory: CollectionListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -699,7 +692,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/SalaryBaseItem/SalaryBaseItem.html",
                         factory: SalaryBaseItemViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -711,7 +704,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Salary/Salary.html",
                         factory: SalaryViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -723,19 +716,19 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Performance/Performance.html",
                         factory: PerformanceViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
                     break;
-                case "EmpBaseSalary": 
+                case "EmpBaseSalary":
                     //员工基本薪资
                     app.register({
                         modelId: modelId,
                         modelType: ModelCode,
                         htmlURL: "Views/EmpBaseSalary/EmpBaseSalary.html",
                         factory: EmpBaseSalaryViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -747,7 +740,31 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/WorkReport/WorkReportList.html",
                         factory: WorkReportListViewModel,
-                        initialize: function (mySelf) {
+                        initialize: function(mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "CustomerList":
+                    //客户
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Customer/CustomerList.html",
+                        factory: CustomerListViewModel,
+                        initialize: function(mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "ContactList":
+                    //联系人
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Contact/ContactList.html",
+                        factory: ContactListViewModel,
+                        initialize: function(mySelf) {
                             mySelf.initialize();
                         }
                     });

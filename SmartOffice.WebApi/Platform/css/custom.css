@@ -137,3 +137,7 @@ div[class='page-content'] .page-header {
 .form-control[disabled] {
     cursor: text !important;
 }
+
+.page-header.navbar .top-menu .navbar-nav > li.dropdown > .dropdown-toggle:last-child {
+    padding-right: 10px !important;
+}

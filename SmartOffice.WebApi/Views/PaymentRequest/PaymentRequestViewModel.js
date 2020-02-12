@@ -7,8 +7,8 @@
     }
 });
 define(['Enumerator', 'PaymentRequestModel'],
-    function (Enumerator, PaymentRequestModel) {
-        var PaymentRequestViewModel = function (app, options) {
+    function(Enumerator, PaymentRequestModel) {
+        var PaymentRequestViewModel = function(app, options) {
             var self = this;
 
             //对象名称
@@ -60,13 +60,12 @@ define(['Enumerator', 'PaymentRequestModel'],
             var flagData = ko.observable(false);
 
             //ViewModel初始化
-            self.initialize = function () {
+            self.initialize = function() {
                 try {
 
                     //gridView 初始化
                     {
                         //gridView1 初始化【报销明细/分摊明细】
-                        console.log("11111");
                         self.PaymentRequestLineGridView.initializer({
                             objectName: "PaymentRequestLineGridView",
                             tableId: self.modelId + "-gridview",
@@ -98,10 +97,10 @@ define(['Enumerator', 'PaymentRequestModel'],
 
                         var borrowBalanceflagData = ko.observable(false);
                         //获取借款余额
-                        Common.Utilities.ajax("api/Borrow/GetBorrowBalance", JSON.stringify(""), function (response) {
+                        Common.Utilities.ajax("api/Borrow/GetBorrowBalance", JSON.stringify(""), function(response) {
                             self.borrowBalance(response.data);
                             borrowBalanceflagData(true);
-                        }, function (error) {
+                        }, function(error) {
                             app.message(error);
                         });
 
@@ -110,8 +109,8 @@ define(['Enumerator', 'PaymentRequestModel'],
 
 
                     //gridView 加载数据状态
-                    ko.computed(function () {
-                        
+                    ko.computed(function() {
+
                         var State = self.PaymentRequestLineGridView.loading();
                         if (flagData() === true && borrowBalanceflagData() === true && State === false) {
                             if ((self.PaymentRequest.Canceled() === "Yes"//单据已取消
@@ -151,9 +150,9 @@ define(['Enumerator', 'PaymentRequestModel'],
                     //监控子表集合，判断是否有删除行的行为
                     {
                         //总计金额
-                        ko.computed(function () {
+                        ko.computed(function() {
                             console.log("line computed");
-                           
+
                             self.sum.qtyTotal(0);
                             self.sum.amountTotal(0);
                             self.sum.costAmountTotal(0);
@@ -214,7 +213,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 }
             };
 
-            var dataloading = function (value) {
+            var dataloading = function(value) {
                 var docEntry = value ? value : options.baseObject.DocEntry();
                 var criteria = {
                     type: options.Method,
@@ -224,24 +223,24 @@ define(['Enumerator', 'PaymentRequestModel'],
                         ]
                     }
                 };
-                Common.Utilities.ajax("api/PaymentRequest/GetRecords", JSON.stringify(criteria), function (response) {
+                Common.Utilities.ajax("api/PaymentRequest/GetRecords", JSON.stringify(criteria), function(response) {
                     if (response.RecordCount >= 1) {
                         Common.Utilities.InitNewObject(myModel.PaymentRequest, response.data[0], self.PaymentRequest);
                     }
                     flagData(true);
-                }, function (error) {
+                }, function(error) {
                     flagData(false);
                     app.message(error);
                 });
             };
 
             //关闭
-            self.closing = function (data, event) {
+            self.closing = function(data, event) {
                 var args = {
                     modelId: self.modelId,
                 };
                 if (self.isSave()) {
-                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
+                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function(result) {
                         if (result) {
                             app.PaymentRequestClose(args);
                         }
@@ -253,7 +252,7 @@ define(['Enumerator', 'PaymentRequestModel'],
             };
 
             //新对象初始化赋值
-            var CreateNewObject = function (jsModel, data, bindUIModel) {
+            var CreateNewObject = function(jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
                 bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("PaymentRequest"));
@@ -267,15 +266,17 @@ define(['Enumerator', 'PaymentRequestModel'],
                 bindUIModel.InvOrganizationCode(app.user.organization());
                 bindUIModel.InvOrganizationName(app.user.organizationname());
 
+                bindUIModel.InvoiceQty(1);
+
             };
 
             //事件处理
             {
 
                 //作废事件
-                self.cancelEvent = function () {
+                self.cancelEvent = function() {
                     try {
-                        app.message("确认要作废此数据？", "YesNo", function (result) {
+                        app.message("确认要作废此数据？", "YesNo", function(result) {
                             if (result) {
                                 app.loading(true);
                                 self.PaymentRequest.Canceled("Yes");
@@ -289,7 +290,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 };
 
                 //保存事件
-                self.saveEvent = function (myself, event, callback) {
+                self.saveEvent = function(myself, event, callback) {
                     try {
                         var isNull = false;
                         app.loading(true);
@@ -300,7 +301,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     app.message("请添加分摊明细");
                                     return false;
                                 }
-                            }          
+                            }
                             if (Common.Utilities.isEmpty(self.PaymentRequest.PayType())) {
                                 app.message("请选择支付方式");
                                 return false;
@@ -321,7 +322,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         }
                         //验证明细内容-分摊明细
                         {
-                            ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestDividingLines(), function (data, index) {
+                            ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestDividingLines(), function(data, index) {
                                 if (Common.Utilities.isEmpty(data.InvOrganizationCode())) {
                                     app.message("分摊明细,第" + (index + 1) + "行，请选择分摊人员");
                                     isNull = true;
@@ -344,13 +345,13 @@ define(['Enumerator', 'PaymentRequestModel'],
                         }
                         //分摊总金额是否等于报销总金额
                         if (self.PaymentRequest.ReimbursementType() === "Share") {
-                            if (self.sum.amountTotal() !== self.PaymentRequest.Amount()) {
+                            if (self.sum.amountTotal() !== Common.Convert.ToDouble(self.PaymentRequest.Amount()).Digits2()) {
                                 app.message("分摊总金额 ！= 需支付金额");
                                 return false;
                             }
                         }
-                        
-                      
+
+
                         self.DoSave();
                     } catch (e) {
                         app.message(e);
@@ -359,10 +360,10 @@ define(['Enumerator', 'PaymentRequestModel'],
 
 
                 //执行保存
-                self.DoSave = function () {
+                self.DoSave = function() {
 
                     //子对象删除行处理
-                    DeleteDataList3.forEach(function (line) {
+                    DeleteDataList3.forEach(function(line) {
                         self.PaymentRequest.PaymentRequestDividingLines().push(line);
                     });
 
@@ -374,7 +375,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     }
                     Common.Utilities.ajax(saveUrl, ko.toJSON(self.PaymentRequest),
                         //执行成功
-                        function (response) {
+                        function(response) {
                             if (response.RecordCount >= 1) {
                                 console.log("保存");
                                 dataloading(response.data.DocEntry);
@@ -397,7 +398,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             }
                         },
                         //执行错误
-                        function (e) {
+                        function(e) {
                             app.message(e);
                         }
                     );
@@ -405,7 +406,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 };
 
                 //提交审批
-                self.submitApproveEvent = function () {
+                self.submitApproveEvent = function() {
                     try {
                         app.loading(true);
                         self.PaymentRequest.Approve("Yes");
@@ -418,21 +419,21 @@ define(['Enumerator', 'PaymentRequestModel'],
                 };
 
                 //添加事件
-                self.newEvent = function () {
+                self.newEvent = function() {
                     try {
                         CreateNewObject(myModel.PaymentRequest, "", self.PaymentRequest);
                     } catch (e) {
                         app.message(e);
                     }
                 };
-              
+
                 //gridview(分摊明细)添加行删除行处理
                 {
                     //被删除行的集合
                     var DeleteDataList3 = [];
 
                     //添加行
-                    self.newLineEvent3 = function () {
+                    self.newLineEvent3 = function() {
                         try {
                             self.PaymentRequestLineGridView.addRow({
                                 DocEntry: self.PaymentRequest.DocEntry(),
@@ -449,7 +450,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     };
 
                     //删除行
-                    self.deleteLineEvent3 = function () {
+                    self.deleteLineEvent3 = function() {
                         try {
                             var line = self.PaymentRequestLineGridView.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
@@ -470,12 +471,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                     };
 
                     //下拉款值改变时，将分摊明细表清空
-                    self.selectChange = function (value) {
+                    self.selectChange = function(value) {
                         try {
                             if (value !== "Share") {
                                 self.PaymentRequest.ShareType("");
                                 DeleteDataList3 = [];
-                                self.PaymentRequest.PaymentRequestDividingLines().forEach(function (paymentRequestDividing) {
+                                self.PaymentRequest.PaymentRequestDividingLines().forEach(function(paymentRequestDividing) {
                                     //var paymentRequestDividing = self.PaymentRequest.PaymentRequestDividingLines()[a];
                                     if (paymentRequestDividing.UIStatus() !== "New") {
                                         paymentRequestDividing.UIStatus("Delete");
@@ -498,7 +499,7 @@ define(['Enumerator', 'PaymentRequestModel'],
 
 
                 //上传文件
-                self.uploadComplatedEvent = function (fileObject) {
+                self.uploadComplatedEvent = function(fileObject) {
                     try {
                         console.log(fileObject);
                         self.PaymentRequest.Attachments(fileObject[0].filePath);
@@ -509,7 +510,7 @@ define(['Enumerator', 'PaymentRequestModel'],
 
 
                 //审批过程
-                self.approveProcessEvent = function () {
+                self.approveProcessEvent = function() {
                     try {
                         var criteria = {
                             approveNoteEntry: self.PaymentRequest.ApproveNoteEntry()
@@ -523,39 +524,39 @@ define(['Enumerator', 'PaymentRequestModel'],
                 //分摊报销功能按钮
                 {
                     self.EditText = ko.observable(0);
-                    self.EditCount3 = function () {
+                    self.EditCount3 = function() {
                         if (Common.Validate.isDouble(self.EditText())) {
                             app.message("输入内容的格式不正确"); return false;
                         }
-                        ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestDividingLines(), function (item, index) {
+                        ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestDividingLines(), function(item, index) {
                             item.Count(self.EditText());
                         });
                     };
-                    self.EditAmount3 = function () {
+                    self.EditAmount3 = function() {
                         if (Common.Validate.isDouble(self.EditText())) {
                             app.message("输入内容的格式不正确"); return false;
                         }
-                        ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestDividingLines(), function (item, index) {
+                        ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestDividingLines(), function(item, index) {
                             item.Amount(self.EditText());
                         });
                     };
-                    self.EditDate3 = function () {
+                    self.EditDate3 = function() {
                         if (Common.Validate.IsDate(self.EditText())) {
                             app.message("输入内容的格式不正确"); return false;
                         }
-                        ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestDividingLines(), function (item, index) {
+                        ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestDividingLines(), function(item, index) {
                             item.DocDate(self.EditText());
                         });
                     };
                     //分摊明细选择组织机构
                     {
-                        var eachOrganization = function (obj, array) {
+                        var eachOrganization = function(obj, array) {
                             if (array === undefined) {
                                 array = [];
                                 array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
                                 array.push({ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" });
                             }
-                            ko.utils.arrayForEach(obj, function (item, index) {
+                            ko.utils.arrayForEach(obj, function(item, index) {
 
                                 array.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "OR" });
 
@@ -568,7 +569,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         }
 
                         //分摊明细选择组织机构
-                        self.selectOrganizationEvent = function () {
+                        self.selectOrganizationEvent = function() {
                             try {
 
                                 app.loading(true);
@@ -590,7 +591,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     },
                                 };
 
-                                Common.Utilities.ajax("api/Organization/GetOrganizationTree", JSON.stringify(criteria), function (result) {
+                                Common.Utilities.ajax("api/Organization/GetOrganizationTree", JSON.stringify(criteria), function(result) {
                                     var organizationUser = ko.mapping.fromJS(result);
 
                                     var args = {
@@ -602,7 +603,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                             htmlContent: htmlContent
                                         },
                                         bindEventHandle: {
-                                            confirm: function () {
+                                            confirm: function() {
                                                 var thisSelf = this;
                                                 var element = $(treeId + ".tree .selectedItem");
                                                 var line = ko.dataFor(element[0]);
@@ -612,7 +613,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                                 //获取当前部门下的部门
                                                 {
                                                     Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(line.code()),
-                                                        function (res) {
+                                                        function(res) {
                                                             if (res.length > 0) {
 
                                                                 var conds = eachOrganization(res);
@@ -632,12 +633,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                                                                     };
 
                                                                     Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
-                                                                        function (res) {
+                                                                        function(res) {
                                                                             if (res.RecordCount > 0) {
                                                                                 var avgAmount = (self.PaymentRequest.Amount() / res.RecordCount).Digits2();
                                                                                 var sumAvgAmount = 0.0;
                                                                                 //自动添加行
-                                                                                ko.utils.arrayForEach(res.data, function (item, index) {
+                                                                                ko.utils.arrayForEach(res.data, function(item, index) {
                                                                                     if (res.RecordCount === (index + 1)) {
                                                                                         avgAmount = (self.PaymentRequest.Amount() - sumAvgAmount).Digits2();
                                                                                     }
@@ -666,7 +667,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                                                             }
 
                                                                         },
-                                                                        function (err) {
+                                                                        function(err) {
                                                                             app.message(err);
                                                                         });
                                                                 }
@@ -674,14 +675,14 @@ define(['Enumerator', 'PaymentRequestModel'],
 
                                                             }
                                                         },
-                                                        function (err) {
+                                                        function(err) {
                                                             app.message(err);
                                                         });
                                                 }
 
                                                 thisSelf.closing();
                                             },
-                                            cancel: function () {
+                                            cancel: function() {
                                                 var thisSelf = this;
                                                 thisSelf.closing();
                                             }
@@ -689,7 +690,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     };
                                     Common.message.ShowCustomer(app, args);
 
-                                }, function (error) {
+                                }, function(error) {
                                     app.message(error);
                                 });
 
@@ -700,12 +701,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                     }
 
                     //excel导入功能
-                    self.excelImportToGridView3Event = function (files, gridViewId) {
+                    self.excelImportToGridView3Event = function(files, gridViewId) {
                         try {
                             var file = files[0];
                             var reader = new FileReader();
 
-                            reader.onload = function (e) {
+                            reader.onload = function(e) {
                                 try {
                                     var data = e.target.result;
 
@@ -759,7 +760,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                             newLine: newLine,
                                             RecordCount: recordCount
                                         };
-                                        Common.Utilities.ajaxWithData("api/Employee/GetRecords", criteria, requestData, function (response, requestData) {
+                                        Common.Utilities.ajaxWithData("api/Employee/GetRecords", criteria, requestData, function(response, requestData) {
                                             if (response.RecordCount >= 1) {
                                                 requestData.newLine.InvOrganizationCode(response.data[0].OrganizationCode);
                                                 requestData.newLine.InvOrganizationName(response.data[0].OrganizationName);
@@ -770,7 +771,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                                     app.loading(false);
                                                 }
                                             }
-                                        }, function (e) {
+                                        }, function(e) {
                                             app.message(e);
                                         });
                                     }
@@ -780,7 +781,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 }
                             };
 
-                            reader.onloadend = function (arg1) {
+                            reader.onloadend = function(arg1) {
                                 console.log(arg1);
                                 app.loading(false);
                             }
@@ -796,7 +797,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 }
 
                 //复制
-                self.copyEvent = function () {
+                self.copyEvent = function() {
                     try {
                         self.PaymentRequest.UIStatus("New");
                         self.PaymentRequest.DocEntry(Common.Utilities.GetMaxDocEntry("PaymentRequest"));
@@ -843,7 +844,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 /////////////记账公司/////////////////////////////////////////////////////////
                 {
                     //记账公司
-                    self.selectCompanyEvent = function (obj, conditions) {
+                    self.selectCompanyEvent = function(obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
@@ -864,7 +865,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         { name: "FSType", description: "财务系统", width: 100 }
                                     ]
                                 },
-                                model: function (entity) {
+                                model: function(entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.ACCode = ko.observable(entity.ACCode);
@@ -876,11 +877,11 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function (selectedData) {
+                                selectedCallBack: function(selectedData) {
                                     obj.InvCompanyId(selectedData.ACCode);
                                     obj.InvCompanyName(selectedData.ACName);
                                 },
-                                noSelectedValueCallBack: function () {
+                                noSelectedValueCallBack: function() {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.InvCompanyId(null);
                                         obj.InvCompanyName(null);
@@ -894,7 +895,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     };
 
                     //值改变时触发
-                    self.changeCompanyEvent = function (obj, value) {
+                    self.changeCompanyEvent = function(obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.InvCompanyId(null);
@@ -939,7 +940,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 /////////////所属部门/////////////////////////////////////////////////////////
                 {
                     //选择部门
-                    self.selectDepartmentEvent = function (obj) {
+                    self.selectDepartmentEvent = function(obj) {
                         try {
                             app.loading(true);
                             var treeId = "#" + self.modelId + "-Organizationtree";
@@ -973,7 +974,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     htmlContent: htmlContent
                                 },
                                 bindEventHandle: {
-                                    confirm: function () {
+                                    confirm: function() {
                                         var thisSelf = this;
                                         var element = $(treeId + ".tree .selectedItem");
                                         var line = ko.dataFor(element[0]);
@@ -981,7 +982,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         obj.InvOrganizationName(line.name());
                                         thisSelf.closing();
                                     },
-                                    cancel: function () {
+                                    cancel: function() {
                                         var thisSelf = this;
                                         thisSelf.closing();
                                     }
@@ -994,7 +995,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     };
 
                     //清理选择部门
-                    self.changeDepartmentEvent = function (obj, value) {
+                    self.changeDepartmentEvent = function(obj, value) {
                         if (Common.Utilities.isEmpty(value)) {
                             obj.InvOrganizationCode(null);
                             obj.InvOrganizationName(null);
@@ -1006,7 +1007,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 /////////////费用类型/////////////////////////////////////////////////////////
                 {
                     //费用类型
-                    self.selectCostTypeNameEvent = function (obj, conditions) {
+                    self.selectCostTypeNameEvent = function(obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
@@ -1027,7 +1028,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         { name: "Name", description: "费用名称", width: 250 }
                                     ]
                                 },
-                                model: function (entity) {
+                                model: function(entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.Code = ko.observable(entity.Code);
@@ -1038,12 +1039,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function (selectedData) {
+                                selectedCallBack: function(selectedData) {
                                     obj.CostTypeCode(selectedData.Code);
                                     obj.CostTypeName(selectedData.Name);
                                     obj.CostTypeType(selectedData.Type);
                                 },
-                                noSelectedValueCallBack: function () {
+                                noSelectedValueCallBack: function() {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.CostTypeCode(null);
                                         obj.CostTypeName(null);
@@ -1058,7 +1059,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     };
 
                     //值改变时触发
-                    self.changeCostTypeNameEvent = function (obj, value) {
+                    self.changeCostTypeNameEvent = function(obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.CostTypeCode(null);
@@ -1106,7 +1107,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 /////////////合作伙伴/////////////////////////////////////////////////////////
                 {
                     //合作伙伴
-                    self.selectBusinessNameEvent = function (obj, conditions) {
+                    self.selectBusinessNameEvent = function(obj, conditions) {
                         try {
                             var conds = [
                                 //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -1127,19 +1128,19 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         { name: "BPName", description: "合作伙伴名称", width: 250 }
                                     ]
                                 },
-                                model: function (entity) {
+                                model: function(entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.BPCode = ko.observable(entity.BPCode);
                                     myself.BPName = ko.observable(entity.BPName);
-                                    
+
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function (selectedData) {
-                                    
+                                selectedCallBack: function(selectedData) {
+
                                     obj.BPCode(selectedData.BPCode);
                                     obj.BPName(selectedData.BPName);
                                     var cri = {
@@ -1153,7 +1154,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         },
                                     };
 
-                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function(res) {
                                         if (res.RecordCount >= 1) {
                                             obj.Bank(res.data[0].Bank);
                                             obj.AccountName(res.data[0].AccountName);
@@ -1165,17 +1166,17 @@ define(['Enumerator', 'PaymentRequestModel'],
                                             obj.AccountCode(null);
                                             obj.Currency(null);
                                         }
-                                    }, function (error) {
+                                    }, function(error) {
                                         app.message(error);
                                     });
-                                    
+
                                 },
-                                noSelectedValueCallBack: function () {
+                                noSelectedValueCallBack: function() {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        
+
                                         obj.BPCode(null);
                                         obj.BPName(null);
-                                        
+
                                     }
                                 }
                             };
@@ -1186,13 +1187,13 @@ define(['Enumerator', 'PaymentRequestModel'],
                     };
 
                     //值改变时触发
-                    self.changeBusinessNameEvent = function (obj, value) {
+                    self.changeBusinessNameEvent = function(obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
-                                
+
                                 obj.BPCode(null);
                                 obj.BPName(null);
-                                
+
                                 return;
                             }
                             app.loading(true);
@@ -1211,7 +1212,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    
+
                                     obj.BPCode(response.data[0].BPCode);
                                     obj.BPName(response.data[0].BPName);
                                     var cri = {
@@ -1225,7 +1226,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         },
                                     };
 
-                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function(res) {
                                         if (res.RecordCount >= 1) {
                                             obj.Bank(res.data[0].Bank);
                                             obj.AccountName(res.data[0].AccountName);
@@ -1237,18 +1238,18 @@ define(['Enumerator', 'PaymentRequestModel'],
                                             obj.AccountCode(null);
                                             obj.Currency(null);
                                         }
-                                    }, function (error) {
+                                    }, function(error) {
                                         app.message(error);
                                     });
-                                    
+
                                 } else {
                                     self.selectBusinessNameEvent(obj, conditions);
                                 }
                             } else {
-                                
+
                                 obj.BPCode(null);
                                 obj.BPName(null);
-                                
+
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -1263,7 +1264,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 /////////////合同/////////////////////////////////////////////////////////
                 {
                     //合同
-                    self.selectContractNameEvent = function (obj, conditions) {
+                    self.selectContractNameEvent = function(obj, conditions) {
                         try {
                             var conds = [
                                 //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -1284,7 +1285,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         { name: "ContractName", description: "合同名称", width: 250 }
                                     ]
                                 },
-                                model: function (entity) {
+                                model: function(entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
@@ -1296,13 +1297,13 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function (selectedData) {
+                                selectedCallBack: function(selectedData) {
                                     obj.ContractEntry(selectedData.DocEntry);
                                     obj.ContractCode(selectedData.ContractCode);
                                     obj.ContractName(selectedData.ContractName);
                                     obj.ContractTerm(selectedData.ContractTerm);
                                 },
-                                noSelectedValueCallBack: function () {
+                                noSelectedValueCallBack: function() {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.ContractEntry(null);
                                         obj.ContractCode(null);
@@ -1318,7 +1319,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     };
 
                     //值改变时触发
-                    self.changeContractNameEvent = function (obj, value) {
+                    self.changeContractNameEvent = function(obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.ContractEntry(null);
@@ -1366,106 +1367,11 @@ define(['Enumerator', 'PaymentRequestModel'],
                     };
                 }
 
-                /////////////费用车辆/////////////////////////////////////////////////////////
-                {
-                    //选择
-                    self.selectVehicleEvent = function (obj, conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
-
-                            ];
-                            if (conditions > 0) {
-                                conds = conditions;
-                            }
-                            var args = {
-                                url: "api/VehicleManagement/GetRecords",
-                                isSingle: true,
-                                title: "请选择费用车辆",
-                                searchField: "名称",
-                                primaryKey: "PlateNumber",
-                                init: {
-                                    fields: [
-                                        { name: "Name", description: "费用车辆名称", width: 80 },
-                                        { name: "PlateNumber", description: "车牌号", width: 100 },
-                                        { name: "Code", description: "费用车辆编码", width: 50 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.Code = ko.observable(entity.Code);
-                                    myself.Name = ko.observable(entity.Name);
-                                    myself.PlateNumber = ko.observable(entity.PlateNumber);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    obj.VehicleCode(selectedData.Code);
-                                    obj.VehicleName(selectedData.PlateNumber);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.VehicleCode(null);
-                                        obj.VehicleName(null);
-                                    }
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //值改变时触发
-                    self.changeVehicleEvent = function (obj, value) {
-                        try {
-                            if (Common.Utilities.isEmpty(value)) {
-                                obj.VehicleCode(null);
-                                obj.VehicleName(null);
-                                return;
-                            }
-                            app.loading(true);
-                            var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "PlateNumber", Operation: "CONTAIN", ConditionValue: value }
-                            ];
-                            //获取执行人
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions
-                                }
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/VehicleManagement/GetRecords", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    obj.VehicleCode(response.data[0].Code);
-                                    obj.VehicleName(response.data[0].PlateNumber);
-                                } else {
-                                    self.selectVehicleEvent(obj, conditions);
-                                }
-                            } else {
-                                obj.VehicleCode(null);
-                                obj.VehicleName(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
-                        }
-                    };
-                }
 
                 /////////////收款公司/////////////////////////////////////////////////////////
                 {
                     //收款公司
-                    self.selectBusinessPartnerEvent = function (obj, conditions) {
+                    self.selectBusinessPartnerEvent = function(obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
@@ -1486,7 +1392,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         { name: "BPName", description: "公司名称", width: 250 }
                                     ]
                                 },
-                                model: function (entity) {
+                                model: function(entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.BPCode = ko.observable(entity.BPCode);
@@ -1497,7 +1403,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function (selectedData) {
+                                selectedCallBack: function(selectedData) {
                                     obj.BPCode(selectedData.BPCode);
                                     obj.BPName(selectedData.BPName);
 
@@ -1512,7 +1418,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         }
                                     };
 
-                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function(res) {
                                         if (res.RecordCount >= 1) {
                                             obj.Bank(res.data[0].Bank);
                                             obj.AccountName(res.data[0].AccountName);
@@ -1524,12 +1430,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                                             obj.AccountCode(null);
                                             obj.Currency(null);
                                         }
-                                    }, function (error) {
+                                    }, function(error) {
                                         app.message(error);
                                     });
 
                                 },
-                                noSelectedValueCallBack: function () {
+                                noSelectedValueCallBack: function() {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.BPCode(null);
                                         obj.BPName(null);
@@ -1543,7 +1449,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     };
 
                     //值改变时触发
-                    self.changeBusinessPartnerEvent = function (obj, value) {
+                    self.changeBusinessPartnerEvent = function(obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.BPCode(null);
@@ -1581,7 +1487,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         }
                                     };
 
-                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function(res) {
                                         if (res.RecordCount >= 1) {
                                             obj.Bank(res.data[0].Bank);
                                             obj.AccountName(res.data[0].AccountName);
@@ -1593,7 +1499,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                             obj.AccountCode(null);
                                             obj.Currency(null);
                                         }
-                                    }, function (error) {
+                                    }, function(error) {
                                         app.message(error);
                                     });
 
@@ -1618,7 +1524,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 /////////////账户信息/////////////////////////////////////////////////////////
                 {
                     //账户信息
-                    self.selectAccountEvent = function (obj, conditions) {
+                    self.selectAccountEvent = function(obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" }
@@ -1640,7 +1546,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         { name: "Currency", description: "币种", width: 50 }
                                     ]
                                 },
-                                model: function (entity) {
+                                model: function(entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.Bank = ko.observable(entity.Bank);
@@ -1652,13 +1558,13 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function (selectedData) {
+                                selectedCallBack: function(selectedData) {
                                     obj.Bank(selectedData.Bank);
                                     obj.AccountName(selectedData.AccountName);
                                     obj.AccountCode(selectedData.AccountCode);
                                     obj.Currency(selectedData.Currency);
                                 },
-                                noSelectedValueCallBack: function () {
+                                noSelectedValueCallBack: function() {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.Bank(null);
                                         obj.AccountName(null);
@@ -1674,7 +1580,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     };
 
                     //值改变时触发
-                    self.changeAccountEvent = function (obj, value) {
+                    self.changeAccountEvent = function(obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.Bank(null);
@@ -1729,7 +1635,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     /////////////报销类型/////////////////////////////////////////////////////////
                     {
                         //获取执行人
-                        self.selectedReimbursementTypeNameEvent = function (line, conditions) {
+                        self.selectedReimbursementTypeNameEvent = function(line, conditions) {
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
@@ -1749,7 +1655,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                             { name: "ReimbursementTypeName", description: "名称", width: 140 }
                                         ]
                                     },
-                                    model: function (entity) {
+                                    model: function(entity) {
                                         var myself = this;
                                         myself.Choosed = ko.observable(false);
                                         myself.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
@@ -1759,12 +1665,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         LoadChildren: "NoLoad",
                                         Conditions: conds
                                     },
-                                    selectedCallBack: function (selectedData) {
+                                    selectedCallBack: function(selectedData) {
                                         line.ReimbursementTypeCode(selectedData.ReimbursementTypeCode);
                                         line.ReimbursementTypeName(selectedData.ReimbursementTypeName);
 
                                     },
-                                    noSelectedValueCallBack: function () {
+                                    noSelectedValueCallBack: function() {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                             line.ReimbursementTypeCode(null);
                                             line.ReimbursementTypeName(null);
@@ -1778,7 +1684,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         };
 
                         //执行人的值改变时触发
-                        self.changeReimbursementTypeNameEvent = function (line, value) {
+                        self.changeReimbursementTypeNameEvent = function(line, value) {
                             try {
                                 if (Common.Utilities.isEmpty(value)) {
                                     line.ReimbursementTypeCode(null);
@@ -1823,7 +1729,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     /////////////发票类型/////////////////////////////////////////////////////////
                     {
                         //获取执行人
-                        self.selectedVatEvent = function (line, conditions) {
+                        self.selectedVatEvent = function(line, conditions) {
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
@@ -1844,7 +1750,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                             { name: "Code", description: "代码", width: 60 }
                                         ]
                                     },
-                                    model: function (entity) {
+                                    model: function(entity) {
                                         var myself = this;
                                         myself.Choosed = ko.observable(false);
                                         myself.Code = ko.observable(entity.Code);
@@ -1855,12 +1761,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         LoadChildren: "NoLoad",
                                         Conditions: conds
                                     },
-                                    selectedCallBack: function (selectedData) {
+                                    selectedCallBack: function(selectedData) {
                                         line.VatCode(selectedData.Code);
                                         line.VatName(selectedData.Name);
                                         line.VatRate(selectedData.Rate);
                                     },
-                                    noSelectedValueCallBack: function () {
+                                    noSelectedValueCallBack: function() {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                             line.VatCode(null);
                                             line.VatName(null);
@@ -1875,7 +1781,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         };
 
                         //执行人的值改变时触发
-                        self.changeVatEvent = function (line, value) {
+                        self.changeVatEvent = function(line, value) {
                             try {
                                 if (Common.Utilities.isEmpty(value)) {
                                     line.VatCode(null);
@@ -1923,7 +1829,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     /////////////分摊明细选择所属部门/////////////////////////////////////////////////////////
                     {
                         //选择部门
-                        self.selectLineDepartmentEvent = function (obj) {
+                        self.selectLineDepartmentEvent = function(obj) {
                             try {
                                 app.loading(true);
                                 var treeId = "#" + self.modelId + "-Organizationtree";
@@ -1956,7 +1862,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         htmlContent: htmlContent
                                     },
                                     bindEventHandle: {
-                                        confirm: function () {
+                                        confirm: function() {
                                             var thisSelf = this;
                                             var element = $(treeId + ".tree .selectedItem");
                                             var line = ko.dataFor(element[0]);
@@ -1964,7 +1870,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                             obj.InvOrganizationName(line.name());
                                             thisSelf.closing();
                                         },
-                                        cancel: function () {
+                                        cancel: function() {
                                             var thisSelf = this;
                                             thisSelf.closing();
                                         }
@@ -1977,7 +1883,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         };
 
                         //清理选择部门
-                        self.changeLineDepartmentEvent = function (obj, value) {
+                        self.changeLineDepartmentEvent = function(obj, value) {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.InvOrganizationCode(null);
                                 obj.InvOrganizationName(null);
@@ -1989,7 +1895,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     /////////////分摊选择人员/////////////////////////////////////////////////////////
                     {
                         //获取执行人
-                        self.selectUserEvent = function (line, conditions) {
+                        self.selectUserEvent = function(line, conditions) {
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
@@ -2009,7 +1915,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                             { name: "OrganizationName", description: "部门名称", width: 100 }
                                         ]
                                     },
-                                    model: function (entity) {
+                                    model: function(entity) {
                                         var myself = this;
                                         console.log(entity);
                                         console.log(myself);
@@ -2025,15 +1931,15 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         LoadChildren: "NoLoad",
                                         Conditions: conds
                                     },
-                                    
-                                    selectedCallBack: function (selectedData) {
-                                        
+
+                                    selectedCallBack: function(selectedData) {
+
                                         line.EmployeeId(selectedData.EmployeeId);
                                         line.EmployeeName(selectedData.EmployeeName);
                                         line.InvOrganizationCode(selectedData.OrganizationCode);
                                         line.InvOrganizationName(selectedData.OrganizationName);
                                     },
-                                    noSelectedValueCallBack: function () {
+                                    noSelectedValueCallBack: function() {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                             line.EmployeeId(null);
                                             line.EmployeeName(null);
@@ -2049,7 +1955,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         };
 
                         //值改变时触发
-                        self.changeUserEvent = function (line, value) {
+                        self.changeUserEvent = function(line, value) {
                             try {
                                 if (Common.Utilities.isEmpty(value)) {
                                     line.EmployeeId(null);

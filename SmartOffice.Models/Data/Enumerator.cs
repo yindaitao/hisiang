@@ -10,6 +10,70 @@ namespace SmartOffice
     {
 
         /// <summary>
+        /// 权限类型
+        /// </summary>
+        public enum emAuthType
+        {
+
+            [Value("V")]
+            [Description("私有的")]
+            Private,
+
+            [Value("A")]
+            [Description("按权限组")]
+            Authority,
+
+            [Value("P")]
+            [Description("公开的")]
+            Public,
+
+        }
+
+        /// <summary>
+        /// 知识类型
+        /// </summary>
+        public enum emKnowladgeType
+        {
+
+            [Value("D")]
+            [Description("文档资料")]
+            Documents,
+
+            [Value("S")]
+            [Description("解决方案")]
+            Solutions,
+
+            [Value("V")]
+            [Description("视频资料")]
+            Video,
+
+        }
+
+        /// <summary>
+        /// 事件/活动类型
+        /// </summary>
+        public enum emEventType
+        {
+
+            [Value("V")]
+            [Description("拜访")]
+            Visit,
+
+            [Value("C")]
+            [Description("电话")]
+            Call,
+
+            [Value("M")]
+            [Description("信息")]
+            Message,
+
+            [Value("E")]
+            [Description("邮件")]
+            Email,
+
+        }
+
+        /// <summary>
         /// 汇报类型
         /// </summary>
         public enum emReportTypes
@@ -26,6 +90,30 @@ namespace SmartOffice
             [Value("M")]
             [Description("月报")]
             Monthly,
+
+        }
+
+        /// <summary>
+        /// 公司类型
+        /// </summary>
+        public enum emCustomerType
+        {
+
+            [Value("S")]
+            [Description("国企")]
+            Soes,
+
+            [Value("F")]
+            [Description("外企")]
+            Foreign,
+
+            [Value("J")]
+            [Description("合资")]
+            Joint,
+
+            [Value("P")]
+            [Description("私企")]
+            Private,
 
         }
 

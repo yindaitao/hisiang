@@ -290,6 +290,26 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 薪资报销单默认部门编码
+        /// </summary>
+        [PropertyMapping(FieldName = "SRDefaultOrgCode", DbType = typeof(String))]
+        public System.String SRDefaultOrgCode
+        {
+            get { return this.GetPropertyValue<System.String>("SRDefaultOrgCode"); }
+            set { this.SetPropertyValue<System.String>("SRDefaultOrgCode", value); }
+        }
+        
+        /// <summary>
+        /// 薪资报销单默认部门名称
+        /// </summary>
+        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "SRDefaultOrgCode", RightField = "Code")]
+        public System.String OrganizationName
+        {
+            get { return this.GetPropertyValue<System.String>("OrganizationName"); }
+            set { this.SetPropertyValue<System.String>("OrganizationName", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

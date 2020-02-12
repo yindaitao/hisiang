@@ -7,218 +7,243 @@ namespace SmartOffice.Models
     /// <summary>
     /// 收款单
     /// </summary>
-    public interface ICollection : IBusinessObjectBase , IDocument, IApprove
+    public interface ICollection : IBusinessObjectBase, IDocument, IApprove
     {
         #region properties
-        
+
         /// <summary>
         /// 创建人名称
         /// </summary>
-        System.String  Creator { get; set; }
-        
+        System.String Creator { get; set; }
+
         /// <summary>
         /// 更新人名称
         /// </summary>
-        System.String  Updator { get; set; }
-        
+        System.String Updator { get; set; }
+
         /// <summary>
         /// 审批次数
         /// </summary>
-        System.Int32?  ApprovalCount { get; set; }
-        
+        System.Int32? ApprovalCount { get; set; }
+
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
-        System.String  CompanyId { get; set; }
-        
+        System.String CompanyId { get; set; }
+
         /// <summary>
         /// 付费的客户公司
         /// </summary>
-        System.String  CompanyName { get; set; }
-        
+        System.String CompanyName { get; set; }
+
         /// <summary>
         /// 最终状态
         /// </summary>
-        Enumerator.emFinalState  FinalState { get; set; }
-        
+        Enumerator.emFinalState FinalState { get; set; }
+
         /// <summary>
         /// 单据日期
         /// </summary>
-        System.DateTime  DocDate { get; set; }
-        
+        System.DateTime DocDate { get; set; }
+
         /// <summary>
         /// 业务伙伴编码
         /// </summary>
-        System.String  BPCode { get; set; }
-        
+        System.String BPCode { get; set; }
+
         /// <summary>
         /// 业务伙伴名称
         /// </summary>
-        System.String  BPName { get; set; }
-        
+        System.String BPName { get; set; }
+
         /// <summary>
         /// 开户银行
         /// </summary>
-        System.String  Bank { get; set; }
-        
+        System.String Bank { get; set; }
+
         /// <summary>
         /// 开户名
         /// </summary>
-        System.String  AccountName { get; set; }
-        
+        System.String AccountName { get; set; }
+
         /// <summary>
         /// 账号
         /// </summary>
-        System.String  AccountCode { get; set; }
-        
+        System.String AccountCode { get; set; }
+
         /// <summary>
         /// 币种
         /// </summary>
-        System.String  Currency { get; set; }
-        
+        System.String Currency { get; set; }
+
         /// <summary>
         /// 费用类型Code
         /// </summary>
-        System.String  CostTypeCode { get; set; }
-        
+        System.String CostTypeCode { get; set; }
+
         /// <summary>
         /// 费用类型名称
         /// </summary>
-        System.String  CostTypeName { get; set; }
-        
+        System.String CostTypeName { get; set; }
+
         /// <summary>
         /// 费用类型类型
         /// </summary>
-        System.String  CostTypeType { get; set; }
-        
+        System.String CostTypeType { get; set; }
+
         /// <summary>
         /// 合同Id
         /// </summary>
-        System.Int32?  ContractEntry { get; set; }
-        
+        System.Int32? ContractEntry { get; set; }
+
         /// <summary>
         /// 合同编码
         /// </summary>
-        System.String  ContractCode { get; set; }
-        
+        System.String ContractCode { get; set; }
+
         /// <summary>
         /// 合同名称
         /// </summary>
-        System.String  ContractName { get; set; }
-        
+        System.String ContractName { get; set; }
+
         /// <summary>
         /// 合同条款
         /// </summary>
-        System.String  ContractTerm { get; set; }
-        
+        System.String ContractTerm { get; set; }
+
         /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emPayType  PayType { get; set; }
-        
+        Enumerator.emPayType PayType { get; set; }
+
         /// <summary>
         /// 是否需要开票
         /// </summary>
-        Enumerator.emYesOrNo  Invoice { get; set; }
-        
+        Enumerator.emYesOrNo Invoice { get; set; }
+
         /// <summary>
         /// 金额
         /// </summary>
-        System.Decimal  Amount { get; set; }
-        
+        System.Decimal Amount { get; set; }
+
         /// <summary>
         /// 所属公司Id
         /// </summary>
-        System.String  InvCompanyId { get; set; }
-        
+        System.String InvCompanyId { get; set; }
+
         /// <summary>
         /// 记账公司
         /// </summary>
-        System.String  InvCompanyName { get; set; }
-        
+        System.String InvCompanyName { get; set; }
+
         /// <summary>
         /// 所属部门Id
         /// </summary>
-        System.String  InvOrganizationCode { get; set; }
-        
+        System.String InvOrganizationCode { get; set; }
+
         /// <summary>
         /// 所属部门名称
         /// </summary>
-        System.String  InvOrganizationName { get; set; }
-        
+        System.String InvOrganizationName { get; set; }
+
         /// <summary>
         /// 基础单据类型
         /// </summary>
-        System.String  BaseType { get; set; }
-        
+        System.String BaseType { get; set; }
+
         /// <summary>
         /// 基础单据
         /// </summary>
-        System.String  BaseEntry { get; set; }
-        
+        System.String BaseEntry { get; set; }
+
         /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emCollectionType?  CollectionType { get; set; }
-        
+        Enumerator.emCollectionType? CollectionType { get; set; }
+
         /// <summary>
         /// 凭证号
         /// </summary>
-        System.String  VoucherNo { get; set; }
-        
+        System.String VoucherNo { get; set; }
+
         /// <summary>
         /// 付款日期
         /// </summary>
-        System.DateTime?  PayDate { get; set; }
-        
+        System.DateTime? PayDate { get; set; }
+
         /// <summary>
         /// 受理银行
         /// </summary>
-        System.String  BankCode { get; set; }
-        
+        System.String BankCode { get; set; }
+
         /// <summary>
         /// 受理银行
         /// </summary>
-        System.String  BankName { get; set; }
-        
+        System.String BankName { get; set; }
+
         /// <summary>
         /// 银行账户
         /// </summary>
-        System.String  BankAccount { get; set; }
-        
+        System.String BankAccount { get; set; }
+
         /// <summary>
         /// 手续费币种
         /// </summary>
-        System.String  CommiessionCurrency { get; set; }
-        
+        System.String CommiessionCurrency { get; set; }
+
         /// <summary>
         /// 手续费
         /// </summary>
-        System.Decimal  Commiession { get; set; }
-        
+        System.Decimal Commiession { get; set; }
+
         /// <summary>
         /// 支付水单
         /// </summary>
-        System.String  Attachments { get; set; }
-        
+        System.String Attachments { get; set; }
+
         /// <summary>
         /// 是否记账
         /// </summary>
-        Enumerator.emYesOrNo  IsJE { get; set; }
-        
+        Enumerator.emYesOrNo IsJE { get; set; }
+
         /// <summary>
         /// 财务凭证号
         /// </summary>
-        System.String  JournalEntry { get; set; }
-        
+        System.String JournalEntry { get; set; }
+
+        /// <summary>
+        /// 发票类型
+        /// </summary>
+        System.String VatCode { get; set; }
+
+        /// <summary>
+        /// 发票类型名称
+        /// </summary>
+        System.String VatName { get; set; }
+
+        /// <summary>
+        /// 税率
+        /// </summary>
+        System.Decimal VatRate { get; set; }
+
+        /// <summary>
+        /// 发票日期
+        /// </summary>
+        System.DateTime? InvoiceDate { get; set; }
+
+        /// <summary>
+        /// 发票号
+        /// </summary>
+        System.String InvoiceNo { get; set; }
+
+        /// <summary>
+        /// 单据张数
+        /// </summary>
+        System.Int32 InvoiceQty { get; set; }
+
         #endregion
         #region Collection
-		
-        /// <summary>
-        /// 发票信息集合
-        /// </summary>
-        ICollectionLines CollectionLines { get; }
-		
+
         #endregion
     }
 }

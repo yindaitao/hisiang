@@ -16,13 +16,13 @@ namespace MagicBox.Models
         /// 打印报表
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "PrintReport")]
+        [PropertyMapping(PropertyType = true, TableName = "PrintReport")]
         public override string TableName
         {
             get { return "PrintReport"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -32,20 +32,20 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 可用
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "N")]
+        [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "Y")]
         public MagicBoxEnumerator.emYesOrNo Activated
         {
             get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated", value); }
         }
-        
+
         /// <summary>
-        /// 创建人Id
+        /// 创建人
         /// </summary>
         [PropertyMapping(FieldName = "CreatorId", DbType = typeof(Int32))]
         public System.Int32 CreatorId
@@ -53,7 +53,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-        
+
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -63,7 +63,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-        
+
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -74,7 +74,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-        
+
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -84,7 +84,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-        
+
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -94,7 +94,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-        
+
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -105,7 +105,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
             set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -115,7 +115,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-        
+
         /// <summary>
         /// 备注
         /// </summary>
@@ -125,17 +125,27 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 编码
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
         public System.String CompanyId
         {
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
             set { this.SetPropertyValue<System.String>("CompanyId", value); }
         }
-        
+
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
+        public System.String CompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyName"); }
+            set { this.SetPropertyValue<System.String>("CompanyName", value); }
+        }
+
         /// <summary>
         /// 报表类型
         /// </summary>
@@ -146,7 +156,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emReportType>("ReportType"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emReportType>("ReportType", value); }
         }
-        
+
         /// <summary>
         /// 报表Id
         /// </summary>
@@ -156,7 +166,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ReportId"); }
             set { this.SetPropertyValue<System.String>("ReportId", value); }
         }
-        
+
         /// <summary>
         /// 单据类型
         /// </summary>
@@ -166,11 +176,11 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("DocType"); }
             set { this.SetPropertyValue<System.String>("DocType", value); }
         }
-        
+
         /// <summary>
         /// 单据描述
         /// </summary>
-        [PropertyMapping(FieldName = "DocDscr", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "DocDscr", DbType = typeof(String), IsLink = true, LinkTable = "BusinessObject", ShowField = "ObjectName", LeftField = "DocType", RightField = "ObjectCode")]
         public System.String DocDscr
         {
             get { return this.GetPropertyValue<System.String>("DocDscr"); }
@@ -186,7 +196,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ReportSQL"); }
             set { this.SetPropertyValue<System.String>("ReportSQL", value); }
         }
-        
+
         /// <summary>
         /// 文件名
         /// </summary>
@@ -196,7 +206,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ReportPath"); }
             set { this.SetPropertyValue<System.String>("ReportPath", value); }
         }
-        
+
         /// <summary>
         /// UI状态
         /// </summary>
@@ -244,14 +254,14 @@ namespace MagicBox.Models
         }
         #endregion
         #region Collection
-        
+
         #endregion
         /// <summary>
         /// 打印报表构造函数
         /// </summary>
         public PrintReport()
         {
-            
+
             this.ObjectType = "PrintReport";
         }
     }

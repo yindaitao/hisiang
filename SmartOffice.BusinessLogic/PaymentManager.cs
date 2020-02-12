@@ -79,10 +79,8 @@ namespace SmartOffice.BusinessLogic
                 collection.PayType = Entity.PayType;
                 collection.Amount = Entity.Amount;
                 //业务伙伴中标记了该业务伙伴的记账公司，所以直接获取业务伙伴的记账公司
-                collection.InvCompanyId = searResult1B.InvCompanyId;
+                collection.InvCompanyId = searResult1B.InvCompanyId;//记账公司
                 collection.InvCompanyName = searResult1B.InvCompanyName;
-                collection.InvOrganizationCode = Entity.InvOrganizationCode;
-                collection.InvOrganizationName = Entity.InvOrganizationName;
                 collection.Attachments = Entity.Attachments;
 
                 var cm = new CollectionManager();

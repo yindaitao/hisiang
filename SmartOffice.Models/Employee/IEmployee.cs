@@ -172,6 +172,11 @@ namespace SmartOffice.Models
         System.String  Nation { get; set; }
         
         /// <summary>
+        /// 是否私人记账
+        /// </summary>
+        Enumerator.emYesOrNo  PrivateRequest { get; set; }
+        
+        /// <summary>
         /// 婚姻状况
         /// </summary>
         Enumerator.emMaritalStatus?  MaritalStatus { get; set; }
@@ -443,6 +448,11 @@ namespace SmartOffice.Models
         /// 薪资情况集合
         /// </summary>
         IEmployeeSalarys EmployeeSalarys { get; }
+		
+        /// <summary>
+        /// 薪资变动日志集合
+        /// </summary>
+        IEmployeeSalaryChangeLogs EmployeeSalaryChangeLogs { get; }
 		
         #endregion
     }

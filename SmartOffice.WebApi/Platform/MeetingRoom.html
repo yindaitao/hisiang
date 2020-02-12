@@ -1,0 +1,19 @@
+﻿<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="content-type" content="text/html;charset=utf-8">
+    <title>视频会议系统</title>
+</head>
+<body>
+    <script src="https://meet.jit.si/external_api.js"></script>
+    <script>
+        var meetingId = location.search.split('=')[1];
+
+        var domain = "meet.jit.si";
+        var options = {
+            roomName: meetingId
+        }
+        var api = new JitsiMeetExternalAPI(domain, options);
+    </script>
+</body>
+</html>

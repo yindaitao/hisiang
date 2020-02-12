@@ -25,6 +25,11 @@ namespace MagicBox.Models
         /// 编码
         /// </summary>
         System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
 
         /// <summary>
         /// 报表类型
@@ -40,12 +45,12 @@ namespace MagicBox.Models
         /// 单据类型
         /// </summary>
         System.String  DocType { get; set; }
-
+        
         /// <summary>
         /// 单据描述
         /// </summary>
-        System.String DocDscr { get; set; }
-
+        System.String  DocDscr { get; set; }
+        
         /// <summary>
         /// 报表SQL
         /// </summary>

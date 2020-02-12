@@ -42,6 +42,9 @@ define(['Enumerator', 'EmployeeModel'],
             //列表3(薪资)
             self.EmployeeSalaryGridView = new MagicBox.GridView();
 
+            //列表4(薪资变动日志)
+            self.EmployeeSalaryChangeGridView = new MagicBox.GridView();
+
             var flagData = ko.observable(false);
 
             //ViewModel初始化
@@ -97,6 +100,14 @@ define(['Enumerator', 'EmployeeModel'],
                             models: self.Employee.EmployeeSalarys,
                         });
 
+                        //gridView 初始化（薪资变动）
+                        self.EmployeeSalaryChangeGridView.initializer({
+                            objectName: "EmployeeSalaryChangeGridView",
+                            tableId: self.modelId + "-SalaryChange-gridview",
+                            isNavigator: false,
+                            model: myModel.EmployeeSalaryChangeLog,
+                            models: self.Employee.EmployeeSalaryChangeLogs
+                        });
 
                         //gridView 加载数据状态
                         ko.computed(function () {

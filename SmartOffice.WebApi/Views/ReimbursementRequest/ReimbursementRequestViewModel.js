@@ -116,20 +116,24 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     self.ReimbursementRequest.Remarks(options.baseObject.RemarksText);
                                     self.ReimbursementRequest.ReimbursementType("Share");
                                     self.ReimbursementRequest.ShareType("Part");
-                                    self.ReimbursementRequest.CostTypeCode(options.baseObject.CTCode);
-                                    self.ReimbursementRequest.CostTypeName(options.baseObject.CTName);
+                                    self.ReimbursementRequest.CostTypeCode(options.baseObject.Data[0].CostTypeCode);
+                                    self.ReimbursementRequest.CostTypeName(options.baseObject.Data[0].CostTypeName);
                                     self.ReimbursementRequest.CostTypeType(options.baseObject.Type);
                                     self.ReimbursementRequest.InvDate(options.baseObject.RqDate);
                                     self.ReimbursementRequest.InvCompanyId(options.baseObject.InvComCode);
                                     self.ReimbursementRequest.InvCompanyName(options.baseObject.InvComName);
+                                    self.ReimbursementRequest.PayType("ToBank");
                                     self.ReimbursementRequestLineGridView.addRow({
                                         DocEntry: self.ReimbursementRequest.DocEntry(),
                                         LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                         VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                         Currency: "CNY",
+                                        Count: 1,
+                                        VatCode: 22,
+                                        VatName: "不开发票",
                                         DocDate: (new Date()).format("yyyy-MM-dd"),
-                                        ReimbursementTypeName: options.baseObject.RTName,
-                                        ReimbursementTypeCode: options.baseObject.RTCode,
+                                        ReimbursementTypeName: options.baseObject.Data[0].ReimbursementTypeName,
+                                        ReimbursementTypeCode: options.baseObject.Data[0].ReimbursementTypeCode,
                                         UIStatus: "New"
                                     });
                                     var RqTotalAmount = 0;
@@ -158,6 +162,21 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                                     });
                                     self.ReimbursementRequest.ReimbursementRequestLines()[0].Amount(RqTotalAmount.toFixed(2));
+                                    /*加载默认所属部门*/
+                                    var cri = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                            ]
+                                        }
+                                    };
+                                    var DefaultOrgInfo = Common.Utilities.ajaxAsync("api/Initialize/GetInitialize", cri);
+                                    if (DefaultOrgInfo.RecordCount > 0) {
+                                        self.ReimbursementRequest.InvOrganizationCode(DefaultOrgInfo.data[0].SRDefaultOrgCode);
+                                        self.ReimbursementRequest.InvOrganizationName(DefaultOrgInfo.data[0].OrganizationName);
+                                    }
+
                                     flagData(true);
                                 }
                                 break;
@@ -842,7 +861,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                             } else {
                                 console.log("不需要清空分摊明细");
-                               
+
                             }
                         } catch (e) {
                             app.message(e);

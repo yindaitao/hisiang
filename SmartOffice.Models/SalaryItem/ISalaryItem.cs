@@ -86,6 +86,36 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emYesOrNo  CumulIsClear { get; set; }
         
+        /// <summary>
+        /// 费用类型Code
+        /// </summary>
+        System.String  CostTypeCode { get; set; }
+        
+        /// <summary>
+        /// 费用类型名称
+        /// </summary>
+        System.String  CostTypeName { get; set; }
+        
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        System.String  ReimbursementTypeCode { get; set; }
+        
+        /// <summary>
+        /// 报销类型名称
+        /// </summary>
+        System.String  ReimbursementTypeName { get; set; }
+        
+        /// <summary>
+        /// 是否报销
+        /// </summary>
+        Enumerator.emYesOrNo  IsRequest { get; set; }
+        
+        /// <summary>
+        /// 是否备注明细
+        /// </summary>
+        Enumerator.emYesOrNo  IsRemarkDetail { get; set; }
+        
         #endregion
         #region Collection
 		

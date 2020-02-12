@@ -1,0 +1,560 @@
+﻿require.config({
+    //版本号 => 日期
+    urlArgs: "bust=" + (new Date()).getTime(),
+    paths: {
+        Enumerator: "Common/Enumerator",
+        CustomerModel: "Views/Models/CustomerModel",
+    },
+});
+define(['Enumerator', 'CustomerModel'],
+    function(Enumerator, CustomerModel) {
+        var CustomerViewModel = function(app, options) {
+            var self = this;
+
+            //对象名称
+            self.myName = "CustomerInfo";
+
+            //对象的唯一Id
+            self.modelId = options.modelId;
+
+            //业务Model
+            var myModel = new CustomerModel();
+
+            //有需要保存的数据
+            self.isSave = myModel.Status;
+
+            //单据是否可编辑
+            self.OrderDisable = ko.observable(false);
+
+            //收款核销
+            self.Customer = new myModel.Customer({});
+
+            //当前选择的发票信息
+            self.CustomerInvoice = new myModel.CustomerInvoice({});
+
+            //联系人表格
+            self.CustomerContactGridView = new MagicBox.GridView();
+
+            //发票表格
+            self.CustomerInvoiceGridView = new MagicBox.GridView();
+
+            //收货人表格
+            self.CustomerConsigneeGridView = new MagicBox.GridView();
+
+            //属性表格
+            self.CustomerPropertyGridView = new MagicBox.GridView();
+
+            //ViewModel初始化
+            self.initialize = function() {
+                try {
+                    /*-------------------------------------------------------------*/
+                    //初始化数据
+                    {
+                        var flagData = ko.observable(false);
+
+                        switch (options.Method) {
+                            case "New"://创建新订单
+                                {
+                                    CreateNewObject(myModel.Customer, "", self.Customer);
+
+                                    flagData(true);
+                                }
+                                break;
+                            case "Search"://根据单据号加载
+                                {
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "CustCode", Operation: "EQUAL", ConditionValue: options.baseObject.CustCode() }
+                                            ]
+                                        }
+                                    };
+                                    Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function(response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.Customer, response.data[0], self.Customer);
+                                        }
+                                        flagData(true);
+                                    }, function(error) {
+                                        throw error;
+                                    });
+                                }
+                                break;
+                        }
+
+                    }
+
+                    //gridView 初始化
+                    {
+
+                        //gridView 初始化 联系人
+                        self.CustomerContactGridView.initializer({
+                            objectName: "CustomerContactGridView",
+                            tableId: self.modelId + "-contact-gridview",
+                            isNavigator: false,
+                            model: myModel.CustomerLine,
+                            models: self.Customer.CustomerLines,
+                        });
+
+                        //gridView 初始化 发票信息
+                        self.CustomerInvoiceGridView.initializer({
+                            objectName: "CustomerInvoiceGridView",
+                            tableId: self.modelId + "-invoices-gridview",
+                            isNavigator: false,
+                            model: myModel.CustomerLine,
+                            models: self.Customer.CustomerLines,
+                        });
+
+                        //gridView 初始化 收货信息
+                        self.CustomerConsigneeGridView.initializer({
+                            objectName: "CustomerConsigneeGridView",
+                            tableId: self.modelId + "-consignee-gridview",
+                            isNavigator: false,
+                            model: myModel.CustomerLine,
+                            models: self.Customer.CustomerLines,
+                        });
+
+                        //gridView 初始化 属性
+                        self.CustomerPropertyGridView.initializer({
+                            objectName: "CustomerPropertyGridView",
+                            tableId: self.modelId + "-property-gridview",
+                            isNavigator: false,
+                            model: myModel.CustomerLine,
+                            models: self.Customer.CustomerLines,
+                        });
+
+
+                        //gridView 加载数据状态
+                        ko.computed(function() {
+                            var State1 = self.CustomerContactGridView.loading();
+                            var State2 = self.CustomerInvoiceGridView.loading();
+                            var State3 = self.CustomerConsigneeGridView.loading();
+                            var State4 = self.CustomerPropertyGridView.loading();
+                            if (flagData() === true && State1 === false && State2 === false && State3 === false && State4 === false) {
+                                app.loading(false);
+                            }
+                            else {
+                                app.loading(true);
+                            }
+                        });
+                    }
+
+                    /*-------------------------------------------------------------*/
+                    //TODO
+                }
+                catch (e) {
+                    app.message(e);
+                }
+            };
+            /*=================================================================================================*/
+
+
+            //关闭
+            self.closing = function(data, event) {
+                var args = {
+                    modelId: self.modelId,
+                };
+                if (self.isSave()) {
+                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function(result) {
+                        if (result) {
+                            app.CustomerClose(args);
+                        }
+                    });
+                }
+                else {
+                    app.CustomerClose(args);
+                }
+            };
+            /*==============================================================================*/
+
+            //新对象初始化赋值
+            var CreateNewObject = function(jsModel, data, bindUIModel) {
+                Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
+                bindUIModel.UIStatus("New");
+                bindUIModel.CreatorId(app.user.userId());
+                bindUIModel.Creator(app.user.userName());
+                bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.CompanyId(app.user.company());
+                bindUIModel.CompanyName(app.user.companyname());
+                bindUIModel.Activated("Yes");
+            };
+
+            //事件处理
+            {
+
+                //窗体最大化按钮
+                self.winformMaxEvent = function(element) {
+                    try {
+                        if ($(element).hasClass("max-max")) {
+                            $("#" + self.modelId + " .content-frame").css("height", document.body.clientHeight - 220);
+                        }
+                        else {
+                            $("#" + self.modelId + " .content-frame").css("height", 610);
+                        }
+
+                    } catch (e) {
+                        app.messagee(e);
+                    }
+                }
+
+                //删除事件
+                self.deleteEvent = function() {
+                    try {
+                        app.message("确认要作废此数据？", "YesNo", function(result) {
+                            if (result) {
+                                app.loading(true);
+                                self.Customer.UIStatus("Delete");
+                                self.saveEvent();
+                            }
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //保存事件
+                self.saveEvent = function(myself, event, callback) {
+                    try {
+                        app.loading(true);
+                        if (Common.Utilities.isEmpty(self.Customer.CustCode())) {
+                            app.message("请输入公司编码");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Customer.BPName())) {
+                            app.message("请输入公司名称");
+                            return false;
+                        }
+                        //子对象删除行处理
+                        DeleteDataList.forEach(function(line) {
+                            self.Customer.CustomerLines().push(line);
+                        });
+
+
+                        Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
+                            //执行成功
+                            function(response) {
+                                if (response.RecordCount >= 1) {
+                                    Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
+                                    self.Customer.UIStatus("Modify");
+                                    if (options.Method === "Search") {
+                                        self.isSave(false);
+                                        app.loading(false);
+                                    }
+                                    else {
+                                        options.Models.splice(0, 0, new myModel.Customer(response.data));
+                                        self.isSave(false);
+                                    }
+                                    toastr.success('保存成功!');
+                                    app.loading(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
+                                }
+                                else {
+                                    app.message(response.data);
+                                }
+                            },
+                            //执行错误
+                            function(e) {
+                                app.message(e);
+                            }
+                        );
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //添加事件
+                self.newEvent = function() {
+                    try {
+                        CreateNewObject(myModel.Customer, "", self.Customer);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //gridview添加行删除行处理
+                {
+                    //联系人表格
+                    {
+                        //被删除行的集合
+                        var ContactDeleteDataList = [];
+
+                        //添加行
+                        self.ContactNewLineEvent = function() {
+                            try {
+                                self.CustomerContactGridView.addRow({
+                                    CustCode: self.Customer.CustCode(),
+                                    LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(ContactDeleteDataList)),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(ContactDeleteDataList)),
+                                    UIStatus: "New"
+                                });
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+
+                        //删除行
+                        self.ContactDeleteLineEvent = function() {
+                            try {
+                                var line = self.CustomerContactGridView.selectedRow;
+                                if (Common.Utilities.isEmpty(line)) {
+                                    app.message("未选中任何行");
+                                    return;
+                                }
+                                //新添加的行可以直接删除，不需要传到后台
+                                if (line.UIStatus() !== "New") {
+                                    line.UIStatus("Delete");
+                                    ContactDeleteDataList.push(line);
+                                    self.Customer.UIStatus("Modify");
+                                }
+                                self.isSave(true);
+                                self.CustomerContactGridView.deleteRow();
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+                    }
+
+                    //发票信息表格
+                    {
+                        //被删除行的集合
+                        var InvoiceDeleteDataList = [];
+
+                        //添加行
+                        self.InvoiceNewLineEvent = function() {
+                            try {
+                                self.CustomerInvoiceGridView.addRow({
+                                    CustCode: self.Customer.CustCode(),
+                                    LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(InvoiceDeleteDataList)),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(InvoiceDeleteDataList)),
+                                    UIStatus: "New"
+                                });
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+
+                        //删除行
+                        self.InvoiceDeleteLineEvent = function() {
+                            try {
+                                var line = self.CustomerInvoiceGridView.selectedRow;
+                                if (Common.Utilities.isEmpty(line)) {
+                                    app.message("未选中任何行");
+                                    return;
+                                }
+                                //新添加的行可以直接删除，不需要传到后台
+                                if (line.UIStatus() !== "New") {
+                                    line.UIStatus("Delete");
+                                    InvoiceDeleteDataList.push(line);
+                                    self.Customer.UIStatus("Modify");
+                                }
+                                self.isSave(true);
+                                self.CustomerInvoiceGridView.deleteRow();
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+                    }
+
+                    //收货信息表格
+                    {
+                        //被删除行的集合
+                        var ConsigneeDeleteDataList = [];
+
+                        //添加行
+                        self.ConsigneeNewLineEvent = function() {
+                            try {
+                                self.CustomerConsigneeGridView.addRow({
+                                    CustCode: self.Customer.CustCode(),
+                                    LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(ConsigneeDeleteDataList)),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(ConsigneeDeleteDataList)),
+                                    UIStatus: "New"
+                                });
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+
+                        //删除行
+                        self.ConsigneeDeleteLineEvent = function() {
+                            try {
+                                var line = self.CustomerConsigneeGridView.selectedRow;
+                                if (Common.Utilities.isEmpty(line)) {
+                                    app.message("未选中任何行");
+                                    return;
+                                }
+                                //新添加的行可以直接删除，不需要传到后台
+                                if (line.UIStatus() !== "New") {
+                                    line.UIStatus("Delete");
+                                    ConsigneeDeleteDataList.push(line);
+                                    self.Customer.UIStatus("Modify");
+                                }
+                                self.isSave(true);
+                                self.CustomerConsigneeGridView.deleteRow();
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+                    }
+
+                    //属性信息表格
+                    {
+                        //被删除行的集合
+                        var PropertyDeleteDataList = [];
+
+                        //添加行
+                        self.PropertyNewLineEvent = function() {
+                            try {
+                                self.CustomerPropertyGridView.addRow({
+                                    CustCode: self.Customer.CustCode(),
+                                    LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(PropertyDeleteDataList)),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(PropertyDeleteDataList)),
+                                    UIStatus: "New"
+                                });
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+
+                        //删除行
+                        self.PropertyDeleteLineEvent = function() {
+                            try {
+                                var line = self.CustomerPropertyGridView.selectedRow;
+                                if (Common.Utilities.isEmpty(line)) {
+                                    app.message("未选中任何行");
+                                    return;
+                                }
+                                //新添加的行可以直接删除，不需要传到后台
+                                if (line.UIStatus() !== "New") {
+                                    line.UIStatus("Delete");
+                                    PropertyDeleteDataList.push(line);
+                                    self.Customer.UIStatus("Modify");
+                                }
+                                self.isSave(true);
+                                self.CustomerPropertyGridView.deleteRow();
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+                    }
+
+                }
+
+                //获取一个新编码
+                self.getNewCodeEvent = function() {
+                    try {
+                        var newCcde = Common.Utilities.ajaxAsync("api/Customer/GetNewCode", null);
+                        self.Customer.CustCode(newCcde);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+            }
+
+            //漏斗事件
+            {
+                /////////////记账公司/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectCompanyEvent = function(obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/AccountingCompany/GetRecords",
+                                isSingle: true,
+                                title: "记账公司",
+                                searchField: "记账公司名称",
+                                primaryKey: "ACName",
+                                init: {
+                                    fields: [
+                                        { name: "ShortName", description: "简称", width: 100 },
+                                        { name: "ACName", description: "记账公司名称", width: 250 },
+                                        { name: "FSType", description: "财务系统", width: 100 }
+                                    ]
+                                },
+                                model: function(entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ACCode = ko.observable(entity.ACCode);
+                                    myself.ACName = ko.observable(entity.ACName);
+                                    myself.ShortName = ko.observable(entity.ShortName);
+                                    myself.FSType = ko.observable(entity.FSType);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function(selectedData) {
+                                    obj.InvCompanyId(selectedData.ACCode);
+                                    obj.InvCompanyName(selectedData.ACName);
+                                },
+                                noSelectedValueCallBack: function() {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.InvCompanyId(null);
+                                        obj.InvCompanyName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeCompanyEvent = function(obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "ACName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.InvCompanyId(response.data[0].ACCode);
+                                    obj.InvCompanyName(response.data[0].ACName);
+                                } else {
+                                    self.selectCompanyEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+            }
+
+        };
+        return CustomerViewModel;
+    });

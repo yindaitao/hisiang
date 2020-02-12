@@ -1,0 +1,34 @@
+﻿
+.CustomerList {
+    width: 700px;
+}
+
+.CustomerList-gridview {
+    height: 460px;
+}
+
+.Customer-frame {
+    width: 800px;
+}
+
+.CustomerLines-gridview {
+    height: 150px;
+}
+
+.CustomerStatements-gridview {
+    height: 150px;
+}
+
+.CustomerImage {
+    height: 92px !important;
+    width: 92px !important;
+}
+
+.content-frame {
+    overflow: scroll;
+    height: 610px;
+}
+
+.Customer-frame .panel-tab {
+    height: 195px;
+}
