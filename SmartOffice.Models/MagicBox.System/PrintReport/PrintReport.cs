@@ -37,7 +37,7 @@ namespace MagicBox.Models
         /// 可用
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "N")]
+        [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "Y")]
         public MagicBoxEnumerator.emYesOrNo Activated
         {
             get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated"); }
@@ -45,7 +45,7 @@ namespace MagicBox.Models
         }
         
         /// <summary>
-        /// 创建人Id
+        /// 创建人
         /// </summary>
         [PropertyMapping(FieldName = "CreatorId", DbType = typeof(Int32))]
         public System.Int32 CreatorId
@@ -137,6 +137,16 @@ namespace MagicBox.Models
         }
         
         /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
+        public System.String CompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyName"); }
+            set { this.SetPropertyValue<System.String>("CompanyName", value); }
+        }
+        
+        /// <summary>
         /// 报表类型
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -170,13 +180,13 @@ namespace MagicBox.Models
         /// <summary>
         /// 单据描述
         /// </summary>
-        [PropertyMapping(FieldName = "DocDscr", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "DocDscr", DbType = typeof(String), IsLink = true, LinkTable = "BusinessObject", ShowField = "ObjectName", LeftField = "DocType", RightField = "ObjectCode")]
         public System.String DocDscr
         {
             get { return this.GetPropertyValue<System.String>("DocDscr"); }
             set { this.SetPropertyValue<System.String>("DocDscr", value); }
         }
-
+        
         /// <summary>
         /// 报表SQL
         /// </summary>

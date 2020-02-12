@@ -70,7 +70,7 @@ define([], function () {
 				}
 			}, self.Activated);
 			
-			//创建人Id
+			//创建人
 			self.CreatorId = ko.observable(entity.CreatorId);
 			self.CreatorId.subscribe(function (oldValue) {
 				//todo
@@ -205,6 +205,21 @@ define([], function () {
 				}
 			}, self.CompanyId);
 			
+			//付费的客户公司
+			self.CompanyName = ko.observable(entity.CompanyName);
+			self.CompanyName.subscribe(function (oldValue) {
+				//todo
+			}, self.CompanyName, "beforeChange");
+			self.CompanyName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CompanyName);
+			
 			//报表类型
 			self.ReportType = ko.observable(entity.ReportType);
 			self.ReportType.subscribe(function (oldValue) {
@@ -249,6 +264,21 @@ define([], function () {
 					}
 				}
 			}, self.DocType);
+			
+			//单据描述
+			self.DocDscr = ko.observable(entity.DocDscr);
+			self.DocDscr.subscribe(function (oldValue) {
+				//todo
+			}, self.DocDscr, "beforeChange");
+			self.DocDscr.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DocDscr);
 			
 			//报表SQL
 			self.ReportSQL = ko.observable(entity.ReportSQL);
