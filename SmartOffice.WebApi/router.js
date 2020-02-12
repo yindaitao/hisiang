@@ -50,8 +50,8 @@
         EmpBaseSalaryViewModel: "Views/EmpBaseSalary/EmpBaseSalaryViewModel",
         WorkReportListViewModel: "Views/WorkReport/WorkReportListViewModel",
         CustomerListViewModel: "Views/Customer/CustomerListViewModel",
-        ContactListViewModel: "Views/Contact/ContactListViewModel"
-        WorkReportListViewModel: "Views/WorkReport/WorkReportListViewModel",
+        ContactListViewModel: "Views/Contact/ContactListViewModel",
+        
         QuestionListViewModel: "Views/Question/QuestionListViewModel"
     }
 });
@@ -156,8 +156,8 @@ define([
     EmpBaseSalaryViewModel,
     WorkReportListViewModel,
     CustomerListViewModel,
-    ContactListViewModel
-    WorkReportListViewModel,
+    ContactListViewModel,
+    
     QuestionListViewModel
 ) {
     return new function() {
