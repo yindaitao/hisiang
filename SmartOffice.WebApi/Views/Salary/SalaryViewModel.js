@@ -389,7 +389,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                         toastr.error("请选择计薪方案");
                         return false;
                     }
-                    var cri = {
+                    /*var cri = {
                         type: "Search",
                         Parameter: {
                             LoadChildren: "NoLoad",
@@ -412,7 +412,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                     else {
                         toastr.error("数据查询失败，请联系管理员");
                         return false;
-                    }
+                    }*/
+                    self.selectFieldsEvent("A", null);
                 };
                 self.selectFieldsEventP = function () {
                     if (Common.Utilities.isEmpty(self.currentYearMonth())) {
@@ -423,7 +424,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                         toastr.error("请选择计薪方案");
                         return false;
                     }
-                    var cri = {
+                    /*var cri = {
                         type: "Search",
                         Parameter: {
                             LoadChildren: "NoLoad",
@@ -446,7 +447,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                     else {
                         toastr.error("数据查询失败，请联系管理员");
                         return false;
-                    }
+                    }*/
+                    self.selectFieldsEvent("P", null);
                 };
                 self.selectFieldsEventC = function () {
                     if (Common.Utilities.isEmpty(self.currentYearMonth())) {
@@ -457,7 +459,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                         toastr.error("请选择计薪方案");
                         return false;
                     }
-                    var cri = {
+                    /*var cri = {
                         type: "Search",
                         Parameter: {
                             LoadChildren: "NoLoad",
@@ -480,7 +482,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                     else {
                         toastr.error("数据查询失败，请联系管理员");
                         return false;
-                    }
+                    }*/
+                    self.selectFieldsEvent("C", null);
                 };
                 self.selectFieldsEventO = function () {
                     if (Common.Utilities.isEmpty(self.currentYearMonth())) {
@@ -491,7 +494,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                         toastr.error("请选择计薪方案");
                         return false;
                     }
-                    var cri = {
+                    /*var cri = {
                         type: "Search",
                         Parameter: {
                             LoadChildren: "NoLoad",
@@ -514,7 +517,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                     else {
                         toastr.error("数据查询失败，请联系管理员");
                         return false;
-                    }
+                    }*/
+                    self.selectFieldsEvent("O", null);
                 };
 
                 self.OpenRequestEvent = function (_DocEntry) {
