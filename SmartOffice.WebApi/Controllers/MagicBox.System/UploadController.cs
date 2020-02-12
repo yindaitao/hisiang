@@ -370,7 +370,7 @@ namespace MagicBox.Controllers
                 throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
             }
             #endregion
-            //文件存放的地址
+            //文件存放的地址1
             //string filePath = ConfigurationManager.AppSettings["files"].ToString();
             string folder = DateTime.Now.ToString("yyyy-MM-dd");
             //filePath = filePath + "\\" + folder;
