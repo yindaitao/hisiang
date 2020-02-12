@@ -358,6 +358,76 @@ namespace MagicBox.Controllers
                 return fileFullName;
             }
         }
+        [Zip]
+        [HttpPost]
+        [Route("api/Upload/PostWangImage")]
+        public async Task<wangImgUpload> PostWangImage()
+        {
+            #region check
+            // Check if the request contains multipart/form-data.
+            if (Request.Content.IsMimeMultipartContent() == false)
+            {
+                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+            }
+            #endregion
+            //文件存放的地址
+            //string filePath = ConfigurationManager.AppSettings["files"].ToString();
+            string folder = DateTime.Now.ToString("yyyy-MM-dd");
+            //filePath = filePath + "\\" + folder;
+            string filePath = ConfigurationManager.AppSettings["files"].ToString();
+            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath + "\\" + folder;
+            var provider = new MyStreamProvider(filePath);
+            try
+            {
+                // Read the form data and return an async task.
+                await Request.Content.ReadAsMultipartAsync(provider);
+
+                var uploadFiles = new List<uploadFile>();
+                List<string> ImgURLArr = new List<string>();
+                // This illustrates how to get the file names for uploaded files.
+                for (int i = 0; i < provider.FileData.Count; i++)
+                {
+                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
+                    string fileName = file.LocalFileName;
+
+                    var fileInfo = new FileInfo(file.LocalFileName);
+                    var varPath = urlconvertor(fileInfo.FullName);
+                    //System.Web.Hosting.HostingEnvironment.MapPath("~/")
+                    uploadFiles.Add(new uploadFile
+                    {
+                        filePath = varPath,
+                        fileSize = fileInfo.Length,
+                        rawFileName = file.OldFileName,
+                        newFileName = fileInfo.Name
+                    });
+                    ////相对路径
+                    //string RelativePath = filePath.Substring(2, filePath.Length - 2) + "\\";
+                    //ImgURLArr.Add(RelativePath + fileInfo.Name);
+                    filePath = ConfigurationManager.AppSettings["files"].ToString() + "\\" + folder + "\\";
+                    ImgURLArr.Add(filePath + fileInfo.Name);
+                }
+                wangImgUpload wangImgUpload = new wangImgUpload();
+                wangImgUpload.errno = 0;
+                wangImgUpload.data = ImgURLArr;
+                Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(wangImgUpload));
+                return wangImgUpload;
+            }
+            catch (Exception e)
+            {
+                Logger.Writer(e);
+                return new wangImgUpload();
+            }
+        }
+        public class wangImgUpload
+        {
+            // errno 即错误代码，0 表示没有错误。
+            //       如果有错误，errno != 0，可通过下文中的监听函数 fail 拿到该错误码进行自定义处理
+            public System.Int32 errno { get; set; }
+
+            // data 是一个数组，返回若干图片的线上地址
+            public List<string> data { get; set; }
+            public wangImgUpload() { }
+        }
     }
 
     public class deletefilepath
