@@ -951,7 +951,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                     myself.Currency = ko.observable(Bank.Currency);
                                     myself.Account = ko.observable(Bank.Account);
                                     myself.UserName = ko.observable(Bank.UserName);
-                                    myself.VoucherRoleO = ko.observable(Bank.VoucherRoleO);
+                                    myself.VoucherRoleI = ko.observable(Bank.VoucherRoleI);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -962,7 +962,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                     self.Collection.BankName(selectedData.BankName);
                                     self.Collection.BankAccount(selectedData.Account);
                                     self.Collection.CommiessionCurrency(selectedData.Currency);
-                                    self.Collection.VoucherNo(selectedData.VoucherRoleO);
+                                    self.Collection.VoucherNo(selectedData.VoucherRoleI);
                                 },
                                 noSelectedValueCallBack: function() {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
