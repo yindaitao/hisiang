@@ -879,8 +879,6 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                 EmployeeId = EmployeeId.substr(0, EmployeeId.length - 1);
                                                 let BelongToUsers = Common.Utilities.ajaxAsync("api/Salary/GetBelongToUserGroupArr", { Userids: EmployeeId });
                                                 if (BelongToUsers.RecordCount > 0) {
-                                                    console.log("看下返回信息");
-                                                    console.log(BelongToUsers);
                                                     if (BelongToUsers.data.length === 1) {
                                                         //有挂账人采取报销
                                                         self.OpenRequestForm(obj, Arr, RequestRemark + "【私人记账】" + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail, "Private", BelongToUsers.data[0]);

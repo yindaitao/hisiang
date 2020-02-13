@@ -112,18 +112,17 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 break;
                             case "CreateNewRequest"://系统数据直接创建新订单
                                 {
-                                    console.log("看下参数数据");
-                                    console.log(options.baseObject);
                                     CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
-                                    
                                     self.ReimbursementRequest.Remarks(options.baseObject.RemarksText);
                                     if (options.baseObject.FromType === "Common") {
                                         self.ReimbursementRequest.ReimbursementType("Share");
                                     }
                                     if (options.baseObject.FromType === "Private") {
                                         self.ReimbursementRequest.ReimbursementType("Person");
+                                        self.ReimbursementRequest.EmployeePersonId(options.baseObject.BelongUsers.EmployeeId);
+                                        self.ReimbursementRequest.EmployeePersonName(options.baseObject.BelongUsers.EmployeeName);
                                     }
-                                    
+
                                     self.ReimbursementRequest.ShareType("Part");
                                     self.ReimbursementRequest.CostTypeCode(options.baseObject.Data[0].CostTypeCode);
                                     self.ReimbursementRequest.CostTypeName(options.baseObject.Data[0].CostTypeName);
@@ -145,7 +144,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         ReimbursementTypeCode: options.baseObject.Data[0].ReimbursementTypeCode,
                                         UIStatus: "New"
                                     });
-                                    
+
                                     var RqTotalAmount = 0;
                                     ko.utils.arrayForEach(options.baseObject.Data, function (item, index) {
                                         var totalAmount = 0;
@@ -171,27 +170,37 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                 UIStatus: "New"
                                             });
                                         }
+                                        if (options.baseObject.FromType === "Private") {
+                                            let strRemark = "," + item["员工"] + ":" + totalAmount;
+                                            strRemark = self.ReimbursementRequest.Remarks() + strRemark;
+                                            self.ReimbursementRequest.Remarks(strRemark);
+                                        }
                                     });
 
                                     //app.loading(false);
                                     //return false;
 
                                     self.ReimbursementRequest.ReimbursementRequestLines()[0].Amount(RqTotalAmount.toFixed(2));
-                                    /*加载默认所属部门*/
-                                    var cri = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
-                                            ]
+                                    if (options.baseObject.FromType === "Common") {
+                                        /*加载默认所属部门*/
+                                        var cri = {
+                                            type: "Search",
+                                            Parameter: {
+                                                Conditions: [
+                                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                                ]
+                                            }
+                                        };
+                                        var DefaultOrgInfo = Common.Utilities.ajaxAsync("api/Initialize/GetInitialize", cri);
+                                        if (DefaultOrgInfo.RecordCount > 0) {
+                                            self.ReimbursementRequest.InvOrganizationCode(DefaultOrgInfo.data[0].SRDefaultOrgCode);
+                                            self.ReimbursementRequest.InvOrganizationName(DefaultOrgInfo.data[0].OrganizationName);
                                         }
-                                    };
-                                    var DefaultOrgInfo = Common.Utilities.ajaxAsync("api/Initialize/GetInitialize", cri);
-                                    if (DefaultOrgInfo.RecordCount > 0) {
-                                        self.ReimbursementRequest.InvOrganizationCode(DefaultOrgInfo.data[0].SRDefaultOrgCode);
-                                        self.ReimbursementRequest.InvOrganizationName(DefaultOrgInfo.data[0].OrganizationName);
                                     }
-
+                                    if (options.baseObject.FromType === "Private") {
+                                        self.ReimbursementRequest.InvOrganizationCode(options.baseObject.BelongUsers.OrganizationCode);
+                                        self.ReimbursementRequest.InvOrganizationName(options.baseObject.BelongUsers.Name);
+                                    }
                                     flagData(true);
                                 }
                                 break;
