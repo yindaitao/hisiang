@@ -83,6 +83,9 @@
       <Field Name="InvDate" Description="月份(默认显示当前月份)" DbType="char" PSize="10" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
       <Field Name="PersonName" Description="名称(选择私人费用时需要填)" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+      <Field Name="EmployeePersonId" Description="私人费用人Id" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="EmployeePersonName" Description="私人费用人名称" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Employee" ShowField="EmployeeName" LeftField="EmployeePersonId"  RightField="EmployeeId"/>
       
       <Field Name="PayType" Description="支付方式" DbType="char" PSize="1" SSize="" DefaultValue="B" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emPayType" Description="支付方式">

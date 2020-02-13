@@ -62,6 +62,16 @@ namespace SmartOffice.Models
         System.String PersonName { get; set; }
 
         /// <summary>
+        /// 私人费用人Id
+        /// </summary>
+        System.String EmployeePersonId { get; set; }
+
+        /// <summary>
+        /// 私人费用人名称
+        /// </summary>
+        System.String EmployeePersonName { get; set; }
+
+        /// <summary>
         /// 审批次数
         /// </summary>
         System.Int32? ApprovalCount { get; set; }
