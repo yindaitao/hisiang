@@ -44,7 +44,7 @@ define(['Enumerator', 'QuestionModel', 'QuestionViewModel'],
 
                     //gridView 加载数据
                     self.QuestionListGridView.dataLoading({
-                        url: "api/Question/GetQuestionList",
+                        url: "api/Question/GetRecords",
                         model: myQuestionModel.Question,
                         models: self.QuestionList,
                         data: {
@@ -112,7 +112,7 @@ define(['Enumerator', 'QuestionModel', 'QuestionViewModel'],
 
                             //gridView 加载数据
                             self.QuestionListGridView.dataLoading({
-                                url: "api/Question/GetQuestionList",
+                                url: "api/Question/GetRecords",
                                 model: myQuestionModel.Question,
                                 models: self.QuestionList,
                                 data: {
@@ -154,17 +154,42 @@ define(['Enumerator', 'QuestionModel', 'QuestionViewModel'],
             }
 
             //搜索
+            //self.searchEvent = function (columnName, fieldValue) {
+            //    try {
+            //        var conds = [];
+            //        if (!Common.Utilities.isEmpty(fieldValue)) {
+            //            if (Common.Utilities.isEmpty(columnName.Code)) {
+            //                app.message("请选择查询依据的字段名称");
+            //                return;
+            //            }
+            //            conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+            //        }
+            //        self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+            //        //gridView 加载数据
+            //        self.QuestionListGridView.dataLoading({
+            //            url: "api/Question/GetRecords",
+            //            model: myQuestionModel.Question,
+            //            models: self.QuestionList,
+            //            data: {
+            //                LoadChildren: "NoLoad",
+            //                Conditions: conds,
+            //            }
+            //        });
+            //    } catch (e) {
+            //        app.message(e);
+            //    }
+            //}
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    var conds = [];
-                    if (!Common.Utilities.isEmpty(fieldValue)) {
-                        if (Common.Utilities.isEmpty(columnName.Code)) {
-                            app.message("请选择查询依据的字段名称");
-                            return;
-                        }
-                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    var fieldName = columnName.Code;
+                    var Conditions = self.Conditions;
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
+                        Conditions;
+                    } else {
+                        var thCond = { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue };
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCond);
                     }
-                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+
                     //gridView 加载数据
                     self.QuestionListGridView.dataLoading({
                         url: "api/Question/GetRecords",
@@ -172,13 +197,16 @@ define(['Enumerator', 'QuestionModel', 'QuestionViewModel'],
                         models: self.QuestionList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: conds,
+                            Conditions: Conditions,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
                         }
                     });
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
 
             //advancedSearchEvent
@@ -187,7 +215,7 @@ define(['Enumerator', 'QuestionModel', 'QuestionViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.QuestionListGridView.dataLoading({
-                        url: "api/Question/GetQuestionList",
+                        url: "api/Question/GetRecords",
                         model: myQuestionModel.Question,
                         models: self.QuestionList,
                         data: {

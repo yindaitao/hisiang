@@ -74,7 +74,7 @@ define(['Enumerator', 'QuestionModel', 'ChooseFormList'],
                                             ],
                                         },
                                     };
-                                    Common.Utilities.ajax("api/Question/GetQuestionList", JSON.stringify(criteria), function (response) {
+                                    Common.Utilities.ajax("api/Question/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
 
                                             Common.Utilities.InitNewObject(myModel.Question, response.data[0], self.Question);
@@ -221,10 +221,7 @@ define(['Enumerator', 'QuestionModel', 'ChooseFormList'],
                         app.message("请输入问题标题");
                         return false;
                     }
-                    if (Common.Utilities.isEmpty(self.Question.SolverId())) {
-                        app.message("请选择解决人");
-                        return false;
-                    }
+                    
                     Common.Utilities.ajax("api/Question/Save", ko.toJSON(self.Question),
                         //执行成功
                         function (response) {

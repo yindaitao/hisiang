@@ -29,19 +29,19 @@
                                             <th width="23">
                                                 <input type="checkbox">
                                             </th>
-                                            <th width="80">项目名称</th>
-                                            <th width="30">紧急等级</th>
-                                            <th width="100">问题标题</th>
-                                            <th width="150">问题类型</th>
-                                            <th width="50">提出人</th>
-                                            <th width="50">解决人</th>
+                                            <th width="80" data-field="ProjectName">项目名称</th>
+                                            <th width="30" data-field="EmergencyRating">紧急等级</th>
+                                            <th width="100" data-field="Caption">问题标题</th>
+                                            <th width="150" data-field="QuestionType">问题类型</th>
+                                            <th width="50" data-field="DiscovererId">提出人</th>
+                                            <th width="50" data-field="SolverName">解决人</th>
 
-                                            <th width="50">关闭</th>
-                                            <th width="120">备注</th>
-                                            <th width="60">创建人</th>
-                                            <th width="80">创建时间</th>
-                                            <th width="60">更新人</th>
-                                            <th width="80">更新时间</th>
+                                            <th width="50" data-field="Closed" data-emtype="Yes" data-emname="emYesOrNo">关闭</th>
+                                            <th width="120" data-field="Remarks">备注</th>
+                                            <th width="60" data-field="Creator">创建人</th>
+                                            <th width="80" data-field="CreateDate">创建时间</th>
+                                            <th width="60" data-field="Updator">更新人</th>
+                                            <th width="80" data-field="UpdateDate">更新时间</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:QuestionList">

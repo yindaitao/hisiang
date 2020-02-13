@@ -1,36 +1,77 @@
-﻿using MagicBox.Common.WebApi;
-using MagicBox.WebApi;
-using SmartOffice.BusinessLogic;
+﻿using SmartOffice.BusinessLogic;
 using SmartOffice.Models;
+using MagicBox.Common.WebApi;
+using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Web.Http;
 
-namespace SmartOffice.WebApi.Controllers
+namespace SmartOffice.Controllers
 {
     /// <summary>
-    /// 付费客户
+    /// 业务伙伴
     /// </summary>
     [Authorize]
     public class QuestionController : ApiControllerManager
     {
+
         /// <summary>
-        /// 获取条数
+        /// 返回一个新的编码
         /// </summary>
-        /// <param name="request"></param>
         /// <returns></returns>
-        ///[Zip]
-        [Route("api/Question/GetQuestionList")]
+        [Zip]
         [HttpPost]
-        public WebApiResponse GetRecords(WebApiRequest request)
+        [Route("api/Question/GetNewCode")]
+        public string GetNewResourceId()
         {
             try
             {
                 var manager = new QuestionManager();
-                return manager.GetRecords(request);
+                return manager.GetNewCode();
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Question/GetRecords")]
+        public WebApiResponse GetQuestionList(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new QuestionManager();
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
+        /// <summary>
+        /// 获取账户信息
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Question/GetQuestionAccounts")]
+        public WebApiResponse GetQuestionAccounts(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new QuestionManager();
+                return manager.GetQuestionAccounts(request);
             }
             catch (Exception ex)
             {
@@ -39,19 +80,19 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
-        /// 保存数据
+        /// 保存
         /// </summary>
-        /// <param name="Question"></param>
+        /// <param name="Entity"></param>
         /// <returns></returns>
-
-        [Route("api/Question/Save")]
+        ///[Zip]
         [HttpPost]
-        public WebApiResponse Save(Question Question)
+        [Route("api/Question/Save")]
+        public WebApiResponse Save(Question Entity)
         {
             try
             {
-                QuestionManager manager = new QuestionManager();
-                return manager.Save(Question, CurrentUserId);
+                var manager = new QuestionManager();
+                return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {
