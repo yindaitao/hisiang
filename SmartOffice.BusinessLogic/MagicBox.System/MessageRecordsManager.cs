@@ -86,7 +86,7 @@ namespace MagicBox.BusinessLogic
         /// 发送警报消息记录
         /// </summary>
         /// <param name="entity">外部发送消息的实体</param>
-        public static void SendAlertMessage(SendMessageEntity entity)
+        public static void SendAlertMessage(SendMessageEntity entity, int currentUserId)
         {
             try
             {
@@ -113,7 +113,8 @@ namespace MagicBox.BusinessLogic
 
                     if (string.IsNullOrEmpty(entity.WechatCurrentDate) == false)
                     {
-                        PushWechatManager.SendAlertMessageToWx(entity.toUser.Value, mr.DocEntry, entity.subject, entity.WechatCurrentDate, entity.content);
+                        var user = UserManager.GetUser(currentUserId);
+                        PushWechatManager.SendAlertMessageToWx(entity.toUser.Value, mr.DocEntry, entity.subject, entity.WechatCurrentDate, entity.content, user.CompanyId);
                     }
                 }
                 #endregion
@@ -399,7 +400,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="templateFile"></param>
         /// <returns></returns>
-        private static IWMTemplate GetTemplate(string template_id_short)
+        private static IWMTemplate GetTemplate(string template_id_short, string CompanyId)
         {
             var parser = new BusinessObjectParser();
             var cri = new Criteria();
@@ -407,6 +408,11 @@ namespace MagicBox.BusinessLogic
             con.FieldName = "template_id_short";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = template_id_short;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "CompanyId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = CompanyId;
             var result = parser.Search<IWMTemplate>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             return result.BusinessObjects.FirstOrDefault();
@@ -434,10 +440,10 @@ namespace MagicBox.BusinessLogic
         /// <param name="templatejson">模板Id</param>
         /// <param name="Remark">备注信息</param>
         public static void SendApproveMessageToWx(string sendUser, int TargetEntry, string RequestOrderNo, int ToUser,
-            string subject, string RequestType, string template_id, string Remark = null)
+            string subject, string RequestType, string template_id, string companyId, string Remark = null)
         {
             var tuple = GetWechatConfig();
-            var tempObj = GetTemplate(template_id);
+            var tempObj = GetTemplate(template_id, companyId);
             if (tempObj == null) throw new Exception("公众号的消息模板不存在，请登陆公众号进行设置");
             var user = UserManager.GetUser(ToUser, null);
             var json = tempObj.content.Replace("{WeChatOpenId}", user.WechatOpenID)
@@ -476,10 +482,10 @@ namespace MagicBox.BusinessLogic
             string Status,
             string RequestContents, string approveComments,
             int ToUser, string RequestType,
-            string template_id, string subject, string Remark = null)
+            string template_id, string companyId, string subject, string Remark = null)
         {
             var tuple = GetWechatConfig();
-            var tempObj = GetTemplate(template_id);
+            var tempObj = GetTemplate(template_id, companyId);
             if (tempObj == null) throw new Exception("公众号的消息模板不存在，请登陆公众号进行设置");
             var json = tempObj.content.Replace("{WeChatOpenId}", UserManager.GetUser(ToUser, null).WechatOpenID)
                 .Replace("{template_id}", tempObj.template_id)
@@ -512,10 +518,10 @@ namespace MagicBox.BusinessLogic
         /// <returns></returns>
         public static string SendAlertMessageToWx(int ToUser, int MessageRecordsEntry,
             string subject, string currentDate, string Content = null,
-            string template_id = "TM00541")
+            string companyId = null, string template_id = "TM00541")
         {
             var tuple = GetWechatConfig();//获取微信配置信息
-            var tempObj = GetTemplate(template_id);//获取模板信息
+            var tempObj = GetTemplate(template_id, companyId);//获取模板信息
             if (tempObj == null) throw new Exception("公众号的消息模板不存在，请登陆公众号进行设置");
             var user = UserManager.GetUser(ToUser);//获取用户信息
             var json = tempObj.content.Replace("{WeChatOpenId}", user.WechatOpenID)

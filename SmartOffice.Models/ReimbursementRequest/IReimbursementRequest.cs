@@ -22,6 +22,11 @@ namespace SmartOffice.Models
         System.String  Updator { get; set; }
         
         /// <summary>
+        /// 审批流水号
+        /// </summary>
+        System.Int32?  ApproveNoteEntry { get; set; }
+        
+        /// <summary>
         /// 付费的客户公司Id
         /// </summary>
         System.String  CompanyId { get; set; }
@@ -40,6 +45,11 @@ namespace SmartOffice.Models
         /// 部门名称
         /// </summary>
         System.String  OrganizationName { get; set; }
+        
+        /// <summary>
+        /// 发票操作流程备注
+        /// </summary>
+        System.String  OperatingRemarks { get; set; }
         
         /// <summary>
         /// 审批次数
@@ -97,6 +107,26 @@ namespace SmartOffice.Models
         System.String  VehicleName { get; set; }
         
         /// <summary>
+        /// 月份(默认显示当前月份)
+        /// </summary>
+        System.String  InvDate { get; set; }
+        
+        /// <summary>
+        /// 名称(选择私人费用时需要填)
+        /// </summary>
+        System.String  PersonName { get; set; }
+        
+        /// <summary>
+        /// 私人费用人Id
+        /// </summary>
+        System.String  EmployeePersonId { get; set; }
+        
+        /// <summary>
+        /// 私人费用人名称
+        /// </summary>
+        System.String  EmployeePersonName { get; set; }
+        
+        /// <summary>
         /// 支付方式
         /// </summary>
         Enumerator.emPayType  PayType { get; set; }
@@ -150,24 +180,14 @@ namespace SmartOffice.Models
         /// 币种
         /// </summary>
         System.String  Currency { get; set; }
-
-        /// <summary>
-        /// 月份
-        /// </summary>
-        System.String InvDate { get; set; }
-
-        /// <summary>
-        /// 名称(选择私人费用时需要填)
-        /// </summary>
-        System.String PersonName { get; set; }
-
+        
         /// <summary>
         /// 所属公司Id
         /// </summary>
         System.String  InvCompanyId { get; set; }
         
         /// <summary>
-        /// 所属公司
+        /// 记账公司
         /// </summary>
         System.String  InvCompanyName { get; set; }
         
@@ -180,30 +200,25 @@ namespace SmartOffice.Models
         /// 所属部门名称
         /// </summary>
         System.String  InvOrganizationName { get; set; }
-
+        
         /// <summary>
         /// 支付水单
         /// </summary>
-        System.String Attachments { get; set; }
-
+        System.String  Attachments { get; set; }
+        
         /// <summary>
         /// 是否数量管理
         /// </summary>
-        Enumerator.emYesOrNo IsDepleteMangement { get; set; }
-
+        Enumerator.emYesOrNo  IsDepleteMangement { get; set; }
+        
         /// <summary>
-        /// 财务处理日期
+        /// 付款日期
         /// </summary>
-        System.DateTime? PayDate { get; set; }
-
-        /// <summary>
-        /// 发票操作流程备注
-        /// </summary>
-        System.String OperatingRemarks { get; set; }
-
+        System.DateTime?  PayDate { get; set; }
+        
         #endregion
         #region Collection
-
+		
         /// <summary>
         /// 费用报销申请明细集合
         /// </summary>

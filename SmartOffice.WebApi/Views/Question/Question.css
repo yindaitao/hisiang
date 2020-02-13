@@ -1,14 +1,14 @@
 ﻿
 .QuestionList {
-    width: 700px;
+    width: 800px;
 }
 
 .QuestionList-gridview {
-    height: 400px;
+    height: 500px;
 }
 
 .Question-frame {
-    width: 800px;
-    height: 550px;
+    width: 700px;
+    height: 500px;
 }
 

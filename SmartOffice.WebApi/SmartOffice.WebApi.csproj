@@ -350,8 +350,8 @@
     <Content Include="Views\Models\KnowladgeModel.js" />
     <Content Include="Views\Models\PropertyModel.js" />
     <Content Include="Views\Models\ProvinceModel.js" />
-    <Content Include="Views\Models\SourceModel.js" />
     <Content Include="Views\Models\QuestionModel.js" />
+    <Content Include="Views\Models\SourceModel.js" />
     <Content Include="Views\Models\WorkReportModel.js" />
     <Content Include="Views\Performance\Performance.css" />
     <Content Include="Views\Performance\Performance.html" />
@@ -552,6 +552,9 @@
     <Content Include="Views\BusinessTravel\BusinessTravelListViewModel.js" />
     <Content Include="Views\BusinessTravel\BusinessTravelViewModel.js" />
     <Content Include="Views\Common.js" />
+    <Content Include="MagicBox.System\Company\CompanyList.html" />
+    <Content Include="MagicBox.System\Company\CompanyListViewModel.js" />
+    <Content Include="MagicBox.System\Company\CompanyViewModel.js" />
     <Content Include="MagicBox.System\User\ChangedPassword.html" />
     <Content Include="MagicBox.System\User\ChangedPassword.js" />
     <Content Include="MagicBox.System\User\changePassword.css" />
@@ -679,6 +682,8 @@
     <Content Include="plugins\wangEditor\wangEditor.min.js.map" />
     <Content Include="router.js" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />
+    <Content Include="MagicBox.System\Company\company.css" />
+    <Content Include="MagicBox.System\Company\Company.html" />
     <Content Include="Views\Bank\Bank.css" />
     <Content Include="Views\Bank\BankList.html" />
     <Content Include="Views\Bank\BankListViewModel.js" />
@@ -860,10 +865,10 @@
     <Compile Include="Controllers\IndustryController.cs" />
     <Compile Include="Controllers\PropertyController.cs" />
     <Compile Include="Controllers\ProvinceController.cs" />
+    <Compile Include="Controllers\QuestionController.cs" />
     <Compile Include="Controllers\SourceController.cs" />
     <Compile Include="Controllers\CountryController.cs" />
     <Compile Include="Controllers\CustomerController.cs" />
-    <Compile Include="Controllers\QuestionController.cs" />
     <Compile Include="Controllers\JournalEntryController.cs" />
     <Compile Include="Controllers\MagicBox.System\AlertController.cs" />
     <Compile Include="Controllers\MagicBox.System\TempFileController.cs" />

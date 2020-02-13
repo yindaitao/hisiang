@@ -219,23 +219,13 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 提出人Id
+        /// 提出人
         /// </summary>
-        [PropertyMapping(FieldName = "DiscovererId", DbType = typeof(Int32))]
-        public System.Int32? DiscovererId
+        [PropertyMapping(FieldName = "DiscovererId", DbType = typeof(String))]
+        public System.String DiscovererId
         {
-            get { return this.GetPropertyValue<System.Int32?>("DiscovererId"); }
-            set { this.SetPropertyValue<System.Int32?>("DiscovererId", value); }
-        }
-        
-        /// <summary>
-        /// 提出人名称
-        /// </summary>
-        [PropertyMapping(FieldName = "DiscovererName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "DiscovererId", RightField = "UserId")]
-        public System.String DiscovererName
-        {
-            get { return this.GetPropertyValue<System.String>("DiscovererName"); }
-            set { this.SetPropertyValue<System.String>("DiscovererName", value); }
+            get { return this.GetPropertyValue<System.String>("DiscovererId"); }
+            set { this.SetPropertyValue<System.String>("DiscovererId", value); }
         }
         
         /// <summary>
