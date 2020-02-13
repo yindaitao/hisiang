@@ -114,7 +114,7 @@ define(['Enumerator', 'ReportModel'],
                                         var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/ReportViewer/ReportParaSelectValue.html");
                                         //使用正则全部匹配
                                         var reg = new RegExp("HtmlStringTemplate", "g");
-                                        var newString = self.modelId + "ddddddddddddddddd";
+                                        var newString = self.modelId + "ReportParaSelectValue";
                                         htmlContent = htmlContent.replace(reg, newString);
 
                                         var args_SelectValue = {

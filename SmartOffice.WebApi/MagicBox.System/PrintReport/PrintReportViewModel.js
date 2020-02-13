@@ -184,6 +184,100 @@ define(['Enumerator', 'PrintReportModel'],
                     }
                 };
 
+                //获取业务对象
+                {
+                    //获取业务对象
+                    self.selectedBusinessTypeEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/BusinessObject/GetApproveObjects",
+                                isSingle: options.Method !== "New" ? true : false,
+                                title: "请选择单据对象",
+                                searchField: "编码",
+                                primaryKey: "ObjectCode",
+                                init: {
+                                    fields: [
+                                        { name: "ObjectCode", description: "编码", width: 150 },
+                                        { name: "ObjectName", description: "名称", width: 250 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ObjectCode = ko.observable(entity.ObjectCode);
+                                    myself.ObjectName = ko.observable(entity.ObjectName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+
+                                    obj.DocType(selectedData.ObjectCode);
+                                    obj.DocTypeName(selectedData.ObjectName);
+
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {
+                                        //当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.DocType(null);
+                                        obj.DocTypeName(null);
+                                    }
+                                }
+                            }
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //值改变后触发
+                    self.changeBusinessTypeEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.DocType(null);
+                                obj.DocTypeName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                //{ FieldName: "BPName", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取业务对象
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/BusinessObject/GetApproveObjects", app.user.ObjectCode);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.DocType(response.data[0].ObjectCode);
+                                    obj.DocTypeName(response.data[0].ObjectName);
+                                } else {
+                                    self.selectedBusinessTypeEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.DocType(null);
+                                obj.DocTypeName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
             }
 
         };
