@@ -41,6 +41,7 @@ namespace MagicBox.Models
         /// 邮件内要显示的表格数据
         /// </summary>
         public DataTable dtForEmail { get; set; }
+
     }
 
 }

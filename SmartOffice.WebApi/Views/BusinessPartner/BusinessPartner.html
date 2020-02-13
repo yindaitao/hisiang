@@ -34,7 +34,7 @@
 
                                             <div class="input-group">
                                                 <input type="text" class="form-control input-xs" placeholder="编号"
-                                                       data-bind="value:BusinessPartner.BPCode,valueUpdate:'afterkeydown',disable:BusinessPartner.UIStatus()!=='New'" />
+                                                       data-bind="value:BusinessPartner.BPCode,valueUpdate:'afterkeydown',disable:true" />
                                                 <span class="input-group-btn inputselectbox-btn-group">
                                                     <button type="button" class="btn btn-xs btn-default btn-glyphicon" data-bind="click:getNewCodeEvent,disable:BusinessPartner.UIStatus()!=='New'">
                                                         <i class="glyphicon glyphicon-search"></i>

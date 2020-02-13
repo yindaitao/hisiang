@@ -239,27 +239,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("OrganizationName"); }
             set { this.SetPropertyValue<System.String>("OrganizationName", value); }
         }
-
-        /// <summary>
-        /// 月份
-        /// </summary>
-        [PropertyMapping(FieldName = "InvDate", DbType = typeof(String))]
-        public System.String InvDate
-        {
-            get { return this.GetPropertyValue<System.String>("InvDate"); }
-            set { this.SetPropertyValue<System.String>("InvDate", value); }
-        }
-
-        /// <summary>
-        /// 名称(选择私人费用时需要填)
-        /// </summary>
-        [PropertyMapping(FieldName = "PersonName", DbType = typeof(String))]
-        public System.String PersonName
-        {
-            get { return this.GetPropertyValue<System.String>("PersonName"); }
-            set { this.SetPropertyValue<System.String>("PersonName", value); }
-        }
-
+        
         /// <summary>
         /// 备注
         /// </summary>
@@ -268,6 +248,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
+        }
+        
+        /// <summary>
+        /// 发票操作流程备注
+        /// </summary>
+        [PropertyMapping(FieldName = "OperatingRemarks", DbType = typeof(String))]
+        public System.String OperatingRemarks
+        {
+            get { return this.GetPropertyValue<System.String>("OperatingRemarks"); }
+            set { this.SetPropertyValue<System.String>("OperatingRemarks", value); }
         }
         
         /// <summary>
@@ -383,6 +373,46 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("VehicleName"); }
             set { this.SetPropertyValue<System.String>("VehicleName", value); }
+        }
+        
+        /// <summary>
+        /// 月份(默认显示当前月份)
+        /// </summary>
+        [PropertyMapping(FieldName = "InvDate", DbType = typeof(String))]
+        public System.String InvDate
+        {
+            get { return this.GetPropertyValue<System.String>("InvDate"); }
+            set { this.SetPropertyValue<System.String>("InvDate", value); }
+        }
+        
+        /// <summary>
+        /// 名称(选择私人费用时需要填)
+        /// </summary>
+        [PropertyMapping(FieldName = "PersonName", DbType = typeof(String))]
+        public System.String PersonName
+        {
+            get { return this.GetPropertyValue<System.String>("PersonName"); }
+            set { this.SetPropertyValue<System.String>("PersonName", value); }
+        }
+        
+        /// <summary>
+        /// 私人费用人Id
+        /// </summary>
+        [PropertyMapping(FieldName = "EmployeePersonId", DbType = typeof(String))]
+        public System.String EmployeePersonId
+        {
+            get { return this.GetPropertyValue<System.String>("EmployeePersonId"); }
+            set { this.SetPropertyValue<System.String>("EmployeePersonId", value); }
+        }
+        
+        /// <summary>
+        /// 私人费用人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "EmployeePersonName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeePersonId", RightField = "EmployeeId")]
+        public System.String EmployeePersonName
+        {
+            get { return this.GetPropertyValue<System.String>("EmployeePersonName"); }
+            set { this.SetPropertyValue<System.String>("EmployeePersonName", value); }
         }
         
         /// <summary>
@@ -508,7 +538,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 所属公司
+        /// 记账公司
         /// </summary>
         [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompany", ShowField = "ACName", LeftField = "InvCompanyId", RightField = "ACCode")]
         public System.String InvCompanyName
@@ -536,7 +566,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvOrganizationName"); }
             set { this.SetPropertyValue<System.String>("InvOrganizationName", value); }
         }
-
+        
         /// <summary>
         /// 支付水单
         /// </summary>
@@ -546,7 +576,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Attachments"); }
             set { this.SetPropertyValue<System.String>("Attachments", value); }
         }
-
+        
         /// <summary>
         /// 是否数量管理
         /// </summary>
@@ -557,9 +587,9 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsDepleteMangement"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsDepleteMangement", value); }
         }
-
+        
         /// <summary>
-        /// 财务处理日期
+        /// 付款日期
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "PayDate", DbType = typeof(DateTime))]
@@ -568,17 +598,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("PayDate"); }
             set { this.SetPropertyValue<System.DateTime?>("PayDate", value); }
         }
-
-        /// <summary>
-        /// 发票操作流程备注
-        /// </summary>
-        [PropertyMapping(FieldName = "OperatingRemarks", DbType = typeof(String))]
-        public System.String OperatingRemarks
-        {
-            get { return this.GetPropertyValue<System.String>("OperatingRemarks"); }
-            set { this.SetPropertyValue<System.String>("OperatingRemarks", value); }
-        }
-
+        
         /// <summary>
         /// UI状态
         /// </summary>

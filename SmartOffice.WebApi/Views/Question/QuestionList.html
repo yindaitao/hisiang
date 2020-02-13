@@ -1,0 +1,89 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">问题列表</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="QuestionList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,newEvent:newEvent
+                                            ,searchEvent:searchEvent
+                                            ,deleteEvent:deleteEvent
+                                            ,exportEvent:exportEvent
+                                            ,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
+                        <hr>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="QuestionList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="23">
+                                                <input type="checkbox">
+                                            </th>
+                                            <th width="80">项目名称</th>
+                                            <th width="30">紧急等级</th>
+                                            <th width="100">问题标题</th>
+                                            <th width="150">问题类型</th>
+                                            <th width="50">提出人</th>
+                                            <th width="50">解决人</th>
+
+                                            <th width="50">关闭</th>
+                                            <th width="120">备注</th>
+                                            <th width="60">创建人</th>
+                                            <th width="80">创建时间</th>
+                                            <th width="60">更新人</th>
+                                            <th width="80">更新时间</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:QuestionList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <th width="23">
+                                                <input type="checkbox" data-bind="checked:Choosed">
+                                            </th>
+                                            <td width="80">
+                                                <a href="#" data-bind="text:ProjectName,click:$parent.openDetail"></a>
+                                            </td>
+                                            <td width="30">
+                                                <a href="#" data-bind="text:EmergencyRating,click:$parent.openDetail"></a>
+                                            </td>
+                                            <td width="100" data-bind="text:Caption"></td>
+                                            <td width="150" data-bind="text:QuestionType"></td>
+
+                                            <td width="50" data-bind="text:DiscovererId"></td>
+                                            <td width="50" data-bind="text:SolverName"></td>
+
+                                            <td width="50">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Closed" />
+                                            </td>
+
+                                            <td width="120" data-bind="text:Remarks"></td>
+                                            <td width="60" data-bind="text:Creator"></td>
+                                            <td width="80" data-bind="text:CreateDate"></td>
+                                            <td width="60" data-bind="text:Updator"></td>
+                                            <td width="80" data-bind="text:UpdateDate"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

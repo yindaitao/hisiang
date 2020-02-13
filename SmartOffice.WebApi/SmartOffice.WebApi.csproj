@@ -350,6 +350,7 @@
     <Content Include="Views\Models\KnowladgeModel.js" />
     <Content Include="Views\Models\PropertyModel.js" />
     <Content Include="Views\Models\ProvinceModel.js" />
+    <Content Include="Views\Models\QuestionModel.js" />
     <Content Include="Views\Models\SourceModel.js" />
     <Content Include="Views\Models\WorkReportModel.js" />
     <Content Include="Views\Performance\Performance.css" />
@@ -357,6 +358,11 @@
     <Content Include="Views\Performance\PerformanceViewModel.js" />
     <Content Include="Views\Models\PerformanceModel.js" />
     <Content Include="Views\Models\SalaryStatusModel.js" />
+    <Content Include="Views\Question\Question.css" />
+    <Content Include="Views\Question\Question.html" />
+    <Content Include="Views\Question\QuestionList.html" />
+    <Content Include="Views\Question\QuestionListViewModel.js" />
+    <Content Include="Views\Question\QuestionViewModel.js" />
     <Content Include="Views\WorkReport\WorkReport.css" />
     <Content Include="Views\WorkReport\WorkReport.html" />
     <Content Include="Views\WorkReport\WorkReportList.html" />
@@ -859,6 +865,7 @@
     <Compile Include="Controllers\IndustryController.cs" />
     <Compile Include="Controllers\PropertyController.cs" />
     <Compile Include="Controllers\ProvinceController.cs" />
+    <Compile Include="Controllers\QuestionController.cs" />
     <Compile Include="Controllers\SourceController.cs" />
     <Compile Include="Controllers\CountryController.cs" />
     <Compile Include="Controllers\CustomerController.cs" />

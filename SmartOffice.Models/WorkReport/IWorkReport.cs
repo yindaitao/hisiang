@@ -32,6 +32,16 @@ namespace SmartOffice.Models
         System.Int32?  ApprovalCount { get; set; }
         
         /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
+        
+        /// <summary>
         /// 完成工作
         /// </summary>
         System.String  Finished { get; set; }

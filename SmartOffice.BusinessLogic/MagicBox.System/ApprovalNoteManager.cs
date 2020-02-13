@@ -718,7 +718,7 @@ namespace MagicBox.BusinessLogic
                 var template_Id = "OPENTM414066315";
                 PushWechatManager.SendApproveMessageToWx(approveNote.OriginatorName,
                     approveNote.DocEntry, approveNote.BusinessOrderNo, approveNote.Approver,
-                    "有一个单据申请需要您审批", businessType, template_Id, approveNote.RequestContent);
+                    "有一个单据申请需要您审批", businessType, template_Id, approveNote.CompanyId, approveNote.RequestContent);
             }
             catch (Exception exx)
             {
@@ -739,7 +739,7 @@ namespace MagicBox.BusinessLogic
                 var template_Id = "OPENTM407139553";
                 PushWechatManager.SendApproveResultMessageToWx(approveNote.DocEntry, approveNote.BusinessOrderNo
                     , status, approveNote.RequestContent, approveNote.ApprovalComments,
-                    approveNote.Originator, businessType, template_Id, subject);
+                    approveNote.Originator, businessType, template_Id, approveNote.CompanyId, subject);
 
             }
             catch (Exception exx)
