@@ -530,10 +530,10 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                         }
                     };
                     self.socket.onerror = function (e) {
-                        console.log("socket--onerror");
-                        console.log(new Date());
-                        console.log(e);
-                        console.log(JSON.stringify(e));
+                        //console.log("socket--onerror");
+                        //console.log(new Date());
+                        //console.log(e);
+                        //console.log(JSON.stringify(e));
                         self.socketStatus(false);
                     };
                     self.socket.onclose = function (e) {
