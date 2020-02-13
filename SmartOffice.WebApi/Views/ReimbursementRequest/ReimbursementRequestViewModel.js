@@ -112,6 +112,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 break;
                             case "CreateNewRequest"://系统数据直接创建新订单
                                 {
+                                    console.log("看下参数数据");
+                                    console.log(options.baseObject);
                                     CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
                                     self.ReimbursementRequest.Remarks(options.baseObject.RemarksText);
                                     self.ReimbursementRequest.ReimbursementType("Share");

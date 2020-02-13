@@ -177,6 +177,16 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo  PrivateRequest { get; set; }
         
         /// <summary>
+        /// 挂账用户编码
+        /// </summary>
+        System.Int32?  BelongToUserId { get; set; }
+        
+        /// <summary>
+        /// 用户编码名称
+        /// </summary>
+        System.String  BelongToUserName { get; set; }
+        
+        /// <summary>
         /// 婚姻状况
         /// </summary>
         Enumerator.emMaritalStatus?  MaritalStatus { get; set; }

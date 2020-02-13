@@ -74,7 +74,9 @@
                                         <tr>
                                             <th width="20"></th>
                                             <!-- ko foreach:fields-->
+                                            <!--ko if:Name!=='工号'&&Name!=='部门'&&Name!=='记账公司'&&Name!=='记账人'-->
                                             <th width="80" data-bind="text:Name"></th>
+                                            <!--/ko-->
                                             <!-- /ko -->
 
                                         </tr>
@@ -83,7 +85,9 @@
                                         <tr>
                                             <td data-bind="text:$index()+1"></td>
                                             <!-- ko foreach:$parent.fields-->
+                                            <!--ko if:$data.Name!=='工号'&&$data.Name!=='部门'&&$data.Name!=='记账公司'&&$data.Name!=='记账人'-->
                                             <td data-bind="text:$parent[$data.Name]"></td>
+                                            <!--/ko-->
                                             <!-- /ko -->
                                         </tr>
                                     </tbody>

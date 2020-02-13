@@ -334,6 +334,24 @@ namespace SmartOffice.WebApi.Controllers
             return manager.GetRemarkDetail(entity.SolutionId, entity.Year, entity.Month, entity.CompanyId, entity.InvCompanyId, entity.FieldCode);
         }
 
+        /// <summary>
+        /// 获取挂账用户
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/GetBelongToUserGroupArr")]
+        public WebApiResponse GetBelongToUserGroupArr(GetBelongToUsersRP Userids)
+        {
+            var manager = new SalaryManager();
+            return manager.GetBelongToUserGroupArr(Userids.Userids);
+        }
+
+    }
+
+    public class GetBelongToUsersRP
+    {
+        public string Userids { get; set; }
     }
     public class SalaryCalculate
     {

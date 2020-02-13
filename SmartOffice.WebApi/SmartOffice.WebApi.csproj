@@ -229,6 +229,7 @@
     <Content Include="MagicBox.System\Models\AlertModel.js" />
     <Content Include="MagicBox.System\Models\BusinessObjectModel.js" />
     <Content Include="MagicBox.System\Models\RoleModel.js" />
+    <Content Include="MagicBox.System\PrintReport\ChoosePrintTemp.html" />
     <Content Include="MagicBox.System\Role\Role.css" />
     <Content Include="MagicBox.System\Role\RoleList.html" />
     <Content Include="MagicBox.System\Role\RoleListViewModel.js" />
