@@ -443,6 +443,26 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 挂账用户编码
+        /// </summary>
+        [PropertyMapping(FieldName = "BelongToUserId", DbType = typeof(Int32))]
+        public System.Int32? BelongToUserId
+        {
+            get { return this.GetPropertyValue<System.Int32?>("BelongToUserId"); }
+            set { this.SetPropertyValue<System.Int32?>("BelongToUserId", value); }
+        }
+        
+        /// <summary>
+        /// 用户编码名称
+        /// </summary>
+        [PropertyMapping(FieldName = "BelongToUserName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "BelongToUserId", RightField = "EmployeeId")]
+        public System.String BelongToUserName
+        {
+            get { return this.GetPropertyValue<System.String>("BelongToUserName"); }
+            set { this.SetPropertyValue<System.String>("BelongToUserName", value); }
+        }
+        
+        /// <summary>
         /// 婚姻状况
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

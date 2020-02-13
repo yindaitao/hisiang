@@ -175,33 +175,91 @@ define(['Enumerator', 'QuestionModel', 'ChooseFormList'],
             }
 
             //保存
-            self.saveEvent = function () {
+            //self.saveEvent = function () {
+            //    try {
+            //        app.loading(true);
+            //        //下面加表单验证条件
+            //        Common.Utilities.ajax("api/Question/Save", ko.toJSON(self.Question), function (response) {
+
+            //            if (response.RecordCount >= 1) {
+            //                Common.Utilities.InitNewObject(myModel.Question, response.data, self.Question);
+            //                if (options.Method === "Search") {
+            //                    Common.Utilities.InitNewObject(myModel.Question, response.data, options.baseObject);
+            //                }
+            //                else {
+            //                    options.Models.push(new myModel.Question(response.data));
+            //                    self.newEvent();
+            //                }
+            //                toastr.success('保存成功!');
+            //                self.closing();
+            //                app.loading(false);
+            //            }
+            //            else {
+            //                throw response.data;
+            //            }
+            //        }, function (e) {
+            //            app.message(e);
+            //        });
+            //    } catch (e) {
+            //        app.message(e);
+            //    }
+
+            //};
+
+            self.saveEvent = function (myself, event, callback) {
                 try {
                     app.loading(true);
-                    //下面加表单验证条件
-                    Common.Utilities.ajax("api/Question/Save", ko.toJSON(self.Question), function (response) {
-                        if (response.RecordCount >= 1) {
-                            Common.Utilities.InitNewObject(myModel.Question, response.data, self.Question);
-                            if (options.Method === "Search") {
-                                Common.Utilities.InitNewObject(myModel.Question, response.data, options.baseObject);
+                    if (Common.Utilities.isEmpty(self.Question.ProjectName())) {
+                        app.message("请输入项目名称");
+                        return false;
+                    }
+                    if (Common.Utilities.isEmpty(self.Question.QuestionType())) {
+                        app.message("请输入问题类型");
+                        return false;
+                    }
+                    if (Common.Utilities.isEmpty(self.Question.Caption())) {
+                        app.message("请输入问题标题");
+                        return false;
+                    }
+                    if (Common.Utilities.isEmpty(self.Question.SolverId())) {
+                        app.message("请选择解决人");
+                        return false;
+                    }
+                    Common.Utilities.ajax("api/Question/Save", ko.toJSON(self.Question),
+                        //执行成功
+                        function (response) {
+                            if (response.RecordCount >= 1) {
+
+                                Common.Utilities.InitNewObject(myModel.Question, response.data, self.Question);
+                                if (options.Method === "Search") {
+                                    app.loading(false);
+                                    self.isSave(false);
+                                }
+                                else {
+                                    options.Models.splice(0, 0, new myModel.Question(response.data));
+                                    self.isSave(false);
+                                }
+                                toastr.success('保存成功!');
+                                self.closing();
+                                app.loading(false);
+                                if (options.callback) {
+                                    options.callback();
+                                }
                             }
                             else {
-                                options.Models.push(new myModel.Question(response.data));
-                                self.newEvent();
+                                app.message(response.data);
                             }
-                            toastr.success('保存成功!'); app.loading(false);
+                        },
+                        //执行错误
+                        function (e) {
+                            app.message(e);
                         }
-                        else {
-                            throw response.data;
-                        }
-                    }, function (e) {
-                        app.message(e);
-                    });
+                    );
                 } catch (e) {
                     app.message(e);
                 }
-
             };
+
             //催办
             self.hastenEvent = function () {
                 try {

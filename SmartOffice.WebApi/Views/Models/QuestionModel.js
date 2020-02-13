@@ -325,7 +325,7 @@ define([], function () {
 				}
 			}, self.Description);
 			
-			//提出人Id
+			//提出人
 			self.DiscovererId = ko.observable(entity.DiscovererId);
 			self.DiscovererId.subscribe(function (oldValue) {
 				//todo
@@ -339,21 +339,6 @@ define([], function () {
 					}
 				}
 			}, self.DiscovererId);
-			
-			//提出人名称
-			self.DiscovererName = ko.observable(entity.DiscovererName);
-			self.DiscovererName.subscribe(function (oldValue) {
-				//todo
-			}, self.DiscovererName, "beforeChange");
-			self.DiscovererName.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.DiscovererName);
 			
 			//发现时间
 			self.DiscoverDatetime = ko.observable(entity.DiscoverDatetime);

@@ -47,14 +47,9 @@ namespace SmartOffice.Models
         System.String  Description { get; set; }
         
         /// <summary>
-        /// 提出人Id
+        /// 提出人
         /// </summary>
-        System.Int32?  DiscovererId { get; set; }
-        
-        /// <summary>
-        /// 提出人名称
-        /// </summary>
-        System.String  DiscovererName { get; set; }
+        System.String  DiscovererId { get; set; }
         
         /// <summary>
         /// 发现时间
