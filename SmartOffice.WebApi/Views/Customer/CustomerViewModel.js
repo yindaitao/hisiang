@@ -283,6 +283,7 @@ define(['Enumerator', 'CustomerModel'],
                         //添加行
                         self.ContactNewLineEvent = function() {
                             try {
+                                
                                 self.CustomerContactGridView.addRow({
                                     CustCode: self.Customer.CustCode(),
                                     LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(ContactDeleteDataList)),
@@ -553,6 +554,854 @@ define(['Enumerator', 'CustomerModel'],
                         }
                     };
                 }
+
+                /////////////所属行业/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectIndustryEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Industry/GetRecords",
+                                isSingle: true,
+                                title: "行业",
+                                searchField: "行业",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "编码", width: 100 },
+                                        { name: "Name", description: "名称", width: 250 }
+                                        
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                   
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.IndustryCode(selectedData.Code);
+                                    obj.IndustryName(selectedData.Name);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.IndustryCode(null);
+                                        obj.IndustryName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeIndustryEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.IndustryCode(null);
+                                obj.IndustryName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Industry/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.IndustryCode(response.data[0].Code);
+                                    obj.IndustryName(response.data[0].Name);
+                                } else {
+                                    self.selectIndustryEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.IndustryCode(null);
+                                obj.IndustryName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+                /////////////客户来源/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectSourceEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Source/GetRecords",
+                                isSingle: true,
+                                title: "行业",
+                                searchField: "行业",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "编码", width: 100 },
+                                        { name: "Name", description: "名称", width: 250 }
+
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.SourceCode(selectedData.Code);
+                                    obj.SourceName(selectedData.Name);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.SourceCode(null);
+                                        obj.SourceName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeSourceEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.SourceCode(null);
+                                obj.SourceName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Source/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.SourceCode(response.data[0].Code);
+                                    obj.SourceName(response.data[0].Name);
+                                } else {
+                                    self.selectSourceEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.SourceCode(null);
+                                obj.SourceName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+                /////////////地区/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectAreaEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Area/GetRecords",
+                                isSingle: true,
+                                title: "地区",
+                                searchField: "地区",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "编码", width: 100 },
+                                        { name: "Name", description: "名称", width: 250 }
+
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.AreaCode(selectedData.Code);
+                                    obj.AreaName(selectedData.Name);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.AreaCode(null);
+                                        obj.AreaName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeAreaEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.AreaCode(null);
+                                obj.AreaName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Area/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.AreaCode(response.data[0].Code);
+                                    obj.AreaName(response.data[0].Name);
+                                } else {
+                                    self.selectAreaEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.AreaCode(null);
+                                obj.AreaName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+                /////////////国家/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectCountryEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Country/GetRecords",
+                                isSingle: true,
+                                title: "国家",
+                                searchField: "国家",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "编码", width: 100 },
+                                        { name: "Name", description: "名称", width: 250 }
+
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.CountryCode(selectedData.Code);
+                                    obj.CountryName(selectedData.Name);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.CountryCode(null);
+                                        obj.CountryName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeCountryEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.CountryCode(null);
+                                obj.CountryName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Country/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.CountryCode(response.data[0].Code);
+                                    obj.CountryName(response.data[0].Name);
+                                } else {
+                                    self.selectCountryEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.CountryCode(null);
+                                obj.CountryName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+                /////////////省份/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectProvinceEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Province/GetRecords",
+                                isSingle: true,
+                                title: "省份",
+                                searchField: "省份",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "编码", width: 100 },
+                                        { name: "Name", description: "名称", width: 250 }
+
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.ProvinceCode(selectedData.Code);
+                                    obj.ProvinceName(selectedData.Name);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.ProvinceCode(null);
+                                        obj.ProvinceName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeProvinceEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.ProvinceCode(null);
+                                obj.ProvinceName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Province/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.ProvinceCode(response.data[0].Code);
+                                    obj.ProvinceName(response.data[0].Name);
+                                } else {
+                                    self.selectProvinceEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.ProvinceCode(null);
+                                obj.ProvinceName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+                /////////////城市/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectCityEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/City/GetRecords",
+                                isSingle: true,
+                                title: "城市",
+                                searchField: "城市",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "编码", width: 100 },
+                                        { name: "Name", description: "名称", width: 250 }
+
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.CityCode(selectedData.Code);
+                                    obj.CityName(selectedData.Name);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.CityCode(null);
+                                        obj.CityName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeCityEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.CityCode(null);
+                                obj.CityName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/City/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.CityCode(response.data[0].Code);
+                                    obj.CityName(response.data[0].Name);
+                                } else {
+                                    self.selectCityEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.CityCode(null);
+                                obj.CityName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+                /////////////区县/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectCountyEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/County/GetRecords",
+                                isSingle: true,
+                                title: "区县",
+                                searchField: "区县",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "编码", width: 100 },
+                                        { name: "Name", description: "名称", width: 250 }
+
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.CountyCode(selectedData.Code);
+                                    obj.CountyName(selectedData.Name);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.CountyCode(null);
+                                        obj.CountyName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeCountyEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.CountyCode(null);
+                                obj.CountyName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/County/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.CountyCode(response.data[0].Code);
+                                    obj.CountyName(response.data[0].Name);
+                                } else {
+                                    self.selectCountyEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.CountyCode(null);
+                                obj.CountyName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+                /////////////母公司/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectCustomerEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Customer/GetRecords",
+                                isSingle: true,
+                                title: "母公司",
+                                searchField: "母公司",
+                                primaryKey: "CustName",
+                                init: {
+                                    fields: [
+                                        { name: "CustCode", description: "编码", width: 100 },
+                                        { name: "CustName", description: "名称", width: 250 }
+
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.CustCode = ko.observable(entity.CustCode);
+                                    myself.CustName = ko.observable(entity.CustName);
+
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.GroupCode(selectedData.CustCode);
+                                    obj.GroupName(selectedData.CustName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.GroupCode(null);
+                                        obj.GroupName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeCustomerEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.GroupCode(null);
+                                obj.GroupName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.GroupCode(response.data[0].CustCode);
+                                    obj.GroupName(response.data[0].CustName);
+                                } else {
+                                    self.selectCustomerEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.GroupCode(null);
+                                obj.GroupName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+                /////////////母公司/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectCustomerEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Customer/GetRecords",
+                                isSingle: true,
+                                title: "母公司",
+                                searchField: "母公司",
+                                primaryKey: "CustName",
+                                init: {
+                                    fields: [
+                                        { name: "CustCode", description: "编码", width: 100 },
+                                        { name: "CustName", description: "名称", width: 250 }
+
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.CustCode = ko.observable(entity.CustCode);
+                                    myself.CustName = ko.observable(entity.CustName);
+
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.GroupCode(selectedData.CustCode);
+                                    obj.GroupName(selectedData.CustName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.GroupCode(null);
+                                        obj.GroupName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeCustomerEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.GroupCode(null);
+                                obj.GroupName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.GroupCode(response.data[0].CustCode);
+                                    obj.GroupName(response.data[0].CustName);
+                                } else {
+                                    self.selectCustomerEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.GroupCode(null);
+                                obj.GroupName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+
             }
 
         };

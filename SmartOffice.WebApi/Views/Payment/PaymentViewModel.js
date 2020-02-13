@@ -1354,11 +1354,11 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                 primaryKey: "BankName",
                                 init: {
                                     fields: [
-                                        { name: "Code", description: "编码", width: 40 },
+                                        { name: "Code", description: "默认简码", width: 40 },
                                         { name: "Name", description: "简码", width: 60 },
-                                        { name: "BankName", description: "银行", width: 100 },
+                                        { name: "BankName", description: "银行", width: 150 },
                                         { name: "Currency", description: "币种", width: 50 },
-                                        { name: "Account", description: "账户", width: 100 },
+                                        { name: "Account", description: "账户", width: 150 },
                                         { name: "UserName", description: "开户名", width: 100 },
                                     ]
                                 },

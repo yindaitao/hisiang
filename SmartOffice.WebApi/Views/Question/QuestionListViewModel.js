@@ -49,6 +49,9 @@ define(['Enumerator', 'QuestionModel', 'QuestionViewModel'],
                         models: self.QuestionList,
                         data: {
                             LoadChildren: "NoLoad",
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
                         },
                     });
 
