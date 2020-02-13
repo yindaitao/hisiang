@@ -16,7 +16,7 @@
                         <div class="row">
                             <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                             <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
-                            <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
+                            <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave">保存</button>
                             <button type="button" class="btn btn-default"
                                     data-bind="click:solveEvent,
                                             enable:
@@ -118,7 +118,7 @@
                                                         </div>
                                                         <div class="col-sm-6">
                                                             <div class="input-class">
-                                                                <input class="form-control input-text input-xs" type="text" placeholder="提出人" data-bind="value:Question.DiscovererName,valueUpdate:'afterkeydown'" />
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="提出人" data-bind="value:Question.DiscovererId,valueUpdate:'afterkeydown'" />
                                                                 <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox_1'
                                                 ,bindField:Question.DiscovererName
                                                 ,bindTitle:'提出人'

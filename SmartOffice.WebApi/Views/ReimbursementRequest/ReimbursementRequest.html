@@ -112,11 +112,18 @@
                                         <!-- ko if:ReimbursementRequest.ReimbursementType()==='Person' -->
                                         <div class="col-md-6">
                                             <div class="col-sm-4">
-                                                <label class="control-label">名称</label>
+                                                <label class="control-label">姓名</label>
                                             </div>
                                             <div class="col-sm-8">
                                                 <div class="input-class">
-                                                    <input class="form-control input-xs" type="text" placeholder="名称" data-bind="value:ReimbursementRequest.PersonName,valueUpdate:'afterkeydown'">
+                                                    <!--<input class="form-control input-xs" type="text" placeholder="名称" data-bind="value:ReimbursementRequest.PersonName,valueUpdate:'afterkeydown'">-->
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:ReimbursementRequest.EmployeePersonName
+                                                               ,bindTitle:'姓名'
+                                                               ,selectEvent:selectEmployeePersonNameEvent.bind(ReimbursementRequest,ReimbursementRequest,null)
+                                                               ,changedEvent:changeEmployeePersonName.bind(ReimbursementRequest,ReimbursementRequest)">
+                                                    </my-inputselectbox>
+
                                                 </div>
                                             </div>
                                         </div>
