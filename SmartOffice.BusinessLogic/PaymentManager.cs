@@ -17,7 +17,7 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class PaymentManager : DocumentData<Payment>
     {
-        
+
         /// <summary>
         /// 公司内部自动生成收款单
         /// </summary>
@@ -57,17 +57,17 @@ namespace SmartOffice.BusinessLogic
             if (searResult1B.BPType == Enumerator.emBPType.BranchOffice)
             {
                 var collection = new Collection();
+                collection.CompanyId = Entity.CompanyId;
                 collection.BaseEntry = Entity.DocEntry.ToString();
                 collection.BaseType = Entity.ObjectType;
                 collection.CreateDate = Convert.ToDateTime(Entity.UpdateDate);
                 collection.CreatorId = Convert.ToInt32(Entity.UpdatorId);
                 collection.DocDate = Entity.DocDate;
-                collection.BPCode = searResult1A.BPCode;
+                collection.BPCode = searResult1A.BPCode;//付款公司
                 collection.BPName = searResult1A.BPName;
-                collection.CompanyId = Entity.CompanyId;
-                collection.Bank = Entity.Bank;
-                collection.AccountName = Entity.AccountName;
                 collection.AccountCode = Entity.AccountCode;
+                collection.AccountName = Entity.AccountName;
+                collection.Bank = Entity.Bank;
                 collection.Currency = Entity.Currency;
                 collection.CostTypeCode = Entity.CostTypeCode;
                 collection.CostTypeName = Entity.CostTypeName;

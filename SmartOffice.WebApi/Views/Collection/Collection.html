@@ -118,6 +118,7 @@
                                                     </my-inputselectbox>
                                                 </div>
                                             </div>
+                                            <!-- ko if:Common.Utilities.isEmpty(Collection.BaseType()) || Collection.BaseType()==='-999' -->
                                             <div class="row">
                                                 <div class="col-sm-2">
                                                     <label class="control-label">开户名</label>
@@ -151,6 +152,7 @@
                                                     <input class="form-control input-xs" type="text" placeholder="币种" data-bind="value:Collection.Currency">
                                                 </div>
                                             </div>
+                                            <!-- /ko -->
                                             <!-- /ko -->
 
                                             <div class="row">
@@ -200,6 +202,42 @@
                                                     <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据日期" data-bind="value:Collection.DocDate,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
+
+                                            <!-- ko if:Common.Utilities.isEmpty(Collection.BaseType()) === false && Collection.BaseType()!=='-999' -->
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">开户名</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:Collection.AccountName
+                                                               ,bindTitle:'开户名'
+                                                               ,selectEvent:selectAccountEvent.bind(Collection,Collection,null)
+                                                               ,changedEvent:changeAccountEvent.bind(Collection,Collection)
+                                                               ,enable:function(){return false;}">
+                                                    </my-inputselectbox>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">开户银行</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <input class="form-control input-xs" type="text" placeholder="开户银行" data-bind="value:Collection.Bank,enable:false">
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">账号/币种</label>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <input class="form-control input-xs" type="text" placeholder="账号" data-bind="value:Collection.AccountCode,enable:false">
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    <input class="form-control input-xs" type="text" placeholder="币种" data-bind="value:Collection.Currency,enable:false">
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
                                             <!-- ko if:Collection.Amount() > 0 -->
                                             <div class="row">
                                                 <div class="col-sm-4 text-right">
@@ -263,10 +301,10 @@
                                                 <div class="col-sm-4 text-right">
                                                     <label class="control-label">银行账户/币种</label>
                                                 </div>
-                                                <div class="col-sm-5">
+                                                <div class="col-sm-6">
                                                     <input class="form-control input-xs" type="text" disabled placeholder="银行账户" data-bind="value:Collection.BankAccount,disable:true">
                                                 </div>
-                                                <div class="col-sm-3">
+                                                <div class="col-sm-2">
                                                     <input class="form-control input-xs" type="text" disabled placeholder="币种" data-bind="value:Collection.CommiessionCurrency,disable:true">
                                                 </div>
                                             </div>
