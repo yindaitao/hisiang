@@ -117,7 +117,7 @@
                                             <div class="col-sm-8">
                                                 <div class="input-class">
                                                     <!--<input class="form-control input-xs" type="text" placeholder="名称" data-bind="value:ReimbursementRequest.PersonName,valueUpdate:'afterkeydown'">-->
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-EmployeePersonName'
                                                                ,bindField:ReimbursementRequest.EmployeePersonName
                                                                ,bindTitle:'姓名'
                                                                ,selectEvent:selectEmployeePersonNameEvent.bind(ReimbursementRequest,ReimbursementRequest,null)
@@ -554,7 +554,7 @@
                                                         <tr>
                                                             <td width="30" data-bind="text:$index()+1"></td>
                                                             <td width="23">
-                                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'+$index(),
                                                                                           bindTrueValue:'Yes',
                                                                                           bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
                                                                                           bindField:Choosed">

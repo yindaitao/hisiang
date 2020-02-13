@@ -115,8 +115,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     console.log("看下参数数据");
                                     console.log(options.baseObject);
                                     CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
+                                    
                                     self.ReimbursementRequest.Remarks(options.baseObject.RemarksText);
-                                    self.ReimbursementRequest.ReimbursementType("Share");
+                                    if (options.baseObject.FromType === "Common") {
+                                        self.ReimbursementRequest.ReimbursementType("Share");
+                                    }
+                                    if (options.baseObject.FromType === "Private") {
+                                        self.ReimbursementRequest.ReimbursementType("Person");
+                                    }
+                                    
                                     self.ReimbursementRequest.ShareType("Part");
                                     self.ReimbursementRequest.CostTypeCode(options.baseObject.Data[0].CostTypeCode);
                                     self.ReimbursementRequest.CostTypeName(options.baseObject.Data[0].CostTypeName);
@@ -138,6 +145,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         ReimbursementTypeCode: options.baseObject.Data[0].ReimbursementTypeCode,
                                         UIStatus: "New"
                                     });
+                                    
                                     var RqTotalAmount = 0;
                                     ko.utils.arrayForEach(options.baseObject.Data, function (item, index) {
                                         var totalAmount = 0;
@@ -146,23 +154,28 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         }
 
                                         RqTotalAmount += totalAmount;
-                                        self.ReimbursementRequestLineGridView3.addRow({
-                                            DocEntry: self.ReimbursementRequest.DocEntry(),
-                                            LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                            InvCompanyCode: app.user.company(),
-                                            InvCompanyName: app.user.companyname(),
-                                            DocDate: (new Date()).format("yyyy-MM-dd"),
-                                            Amount: totalAmount,
-                                            Count: 1,
-                                            EmployeeId: item["工号"],
-                                            EmployeeName: item["员工"],
-                                            InvOrganizationCode: item["部门"],
-                                            InvOrganizationName: item["部门名称"],
-                                            UIStatus: "New"
-                                        });
-
+                                        if (options.baseObject.FromType === "Common") {
+                                            self.ReimbursementRequestLineGridView3.addRow({
+                                                DocEntry: self.ReimbursementRequest.DocEntry(),
+                                                LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                InvCompanyCode: app.user.company(),
+                                                InvCompanyName: app.user.companyname(),
+                                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                                Amount: totalAmount,
+                                                Count: 1,
+                                                EmployeeId: item["工号"],
+                                                EmployeeName: item["员工"],
+                                                InvOrganizationCode: item["部门"],
+                                                InvOrganizationName: item["部门名称"],
+                                                UIStatus: "New"
+                                            });
+                                        }
                                     });
+
+                                    //app.loading(false);
+                                    //return false;
+
                                     self.ReimbursementRequest.ReimbursementRequestLines()[0].Amount(RqTotalAmount.toFixed(2));
                                     /*加载默认所属部门*/
                                     var cri = {
