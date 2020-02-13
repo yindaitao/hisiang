@@ -83,6 +83,22 @@ Common.BusinessLogic = new function () {
         return json;
     }
 
+    //启动打印窗口
+    var runPrint = function (reportId, url, args) {
+        //var reportId = result.data[0].ReportId;
+        var options = {
+            printServiceUrl: url,
+            reportId: reportId,
+            userId: args.userId,
+            company: args.companyId,
+            options: {
+                'ReportId': reportId,
+                'ReportParameters': args.reportPars
+            }
+        };
+        Common.BusinessLogic.openPrintWindow(options);
+    }
+
     //打印
     self.print = function (args) {
         //获取打印服务的地址
@@ -97,26 +113,76 @@ Common.BusinessLogic = new function () {
                     { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: args.companyId, Relationship: "AND" },
                     { FieldName: "ReportType", Operation: "EQUAL", ConditionValue: "D", Relationship: "AND" },
                     { FieldName: "DocType", Operation: "EQUAL", ConditionValue: args.objectType },
-                ],
-            },
+                ]
+            }
         };
         //获取当前订单的打印模板
         var result = Common.Utilities.ajaxAsync("api/PrintServices/GetPrintReport", criteria);
         if (result.RecordCount <= 0) {
             throw ("报表模板不存在，请联系管理员");
         }
-        var reportId = result.data[0].ReportId;
-        var options = {
-            printServiceUrl: url,
-            reportId: reportId,
-            userId: args.userId,
-            company: args.companyId,
-            options: {
-                'ReportId': reportId,
-                'ReportParameters': args.reportPars
-            }
-        };
-        Common.BusinessLogic.openPrintWindow(options);
+        if (result.RecordCount > 1) {
+            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/PrintReport/ChoosePrintTemp.html");
+            //使用正则全部匹配
+            var reg = new RegExp("HtmlStringTemplate", "g");
+            var newString = Common.Utilities.guid() + "-ChoosePrintTemplate";
+            htmlContent = htmlContent.replace(reg, newString);
+
+            var args_Print = {
+                init: {
+                    title: "请选择打印模板",
+                    data: {
+                        modelid: newString,
+                        dataList: ko.observableArray(result.data),
+                        messagegridview: new MagicBox.GridView()
+                    },
+                    htmlContent: htmlContent,
+                    initialize: function () {
+                        var sss = this;
+
+                        //GridView初始化
+                        sss.data.messagegridview.initializer({
+                            objectName: "messagegridview",
+                            tableId: sss.data.modelid + "-choosePrintTemplate-gridview",
+                            isAuto: true,
+                            displayCount: 15,
+                            models: sss.data.dataList,
+                        });
+
+
+                        //sss.data.messagegridview.dataLoading(args);
+                    }
+                },
+                bindEventHandle: {
+                    closeEvent: function () {
+
+                        var thisSelf = this;
+                        //self.closing();
+                        thisSelf.closing();
+
+                    },
+                    printEvent: function (line, thisself) {
+                        var reportId = null;
+                        if (line === null) {
+                            if (Common.Utilities.isEmpty(thisself.messagegridview.selectedRow)) {
+                                app.message("请选择要打印的模板，如果模板不存在，请联系管理员。");
+                                return;
+                            }
+                            reportId = thisself.messagegridview.selectedRow.ReportId;
+                        }
+                        else {
+                            reportId = line.ReportId;
+                        }
+                        runPrint(reportId, url, args);
+                        thisself.closing();
+                    }
+                }
+            };
+
+            Common.message.ShowCustomer(app, args_Print);
+        } else {
+            runPrint(result.data[0].ReportId, url, args);
+        }
     }
 
     /////////////记账公司/////////////////////////////////////////////////////////

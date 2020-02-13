@@ -55,8 +55,12 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="单据类型" data-bind="value:PrintReport.DocType,valueUpdate:'afterkeydown'" />
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-DocTypeName',
+                                                                                   bindField:PrintReport.DocTypeName,
+                                                                                   bindTitle:'单据类型',
+                                                                                   selectEvent:selectedBusinessTypeEvent.bind(PrintReport,PrintReport,null),
+                                                                                   changedEvent:changeBusinessTypeEvent.bind(PrintReport,PrintReport)">
+                                            </my-inputselectbox>
                                         </div>
                                     </div>
                                 </div>

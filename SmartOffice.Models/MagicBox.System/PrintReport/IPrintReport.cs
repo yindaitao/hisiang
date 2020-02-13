@@ -30,7 +30,7 @@ namespace MagicBox.Models
         /// 付费的客户公司
         /// </summary>
         System.String  CompanyName { get; set; }
-
+        
         /// <summary>
         /// 报表类型
         /// </summary>
@@ -45,6 +45,11 @@ namespace MagicBox.Models
         /// 单据类型
         /// </summary>
         System.String  DocType { get; set; }
+        
+        /// <summary>
+        /// 单据描述
+        /// </summary>
+        System.String  DocTypeName { get; set; }
         
         /// <summary>
         /// 单据描述
