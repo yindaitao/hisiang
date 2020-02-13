@@ -637,6 +637,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                             _newItem["部门名称"] = item["部门名称"];
                                             _newItem["记账公司"] = item["记账公司"];
                                             _newItem["公司"] = item["公司"];
+                                            _newItem["记账人"] = item["记账人"];
                                             _newItem["CostTypeCode"] = Common.Utilities.isEmpty(selectedData.CostTypeCode) ? "" : selectedData.CostTypeCode;
                                             _newItem["CostTypeName"] = Common.Utilities.isEmpty(selectedData.CostTypeName) ? "" : selectedData.CostTypeName;
                                             _newItem["ReimbursementTypeCode"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeCode) ? "" : selectedData.ReimbursementTypeCode;
@@ -664,6 +665,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                             _newItem["部门名称"] = item["部门名称"];
                                             _newItem["记账公司"] = item["记账公司"];
                                             _newItem["公司"] = item["公司"];
+                                            _newItem["记账人"] = item["记账人"];
                                             _newItem["CostTypeCode"] = Common.Utilities.isEmpty(selectedData.CostTypeCode) ? "" : selectedData.CostTypeCode;
                                             _newItem["CostTypeName"] = Common.Utilities.isEmpty(selectedData.CostTypeName) ? "" : selectedData.CostTypeName;
                                             _newItem["ReimbursementTypeCode"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeCode) ? "" : selectedData.ReimbursementTypeCode;
@@ -849,7 +851,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                         detailRemark = retRD.data.NormalRemark;
                                                     }
                                                 }
-                                                self.OpenRequestForm(obj, Arr, RequestRemark + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail);
+                                                self.OpenRequestForm(obj, Arr, RequestRemark + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail, "Common", null);
                                             }
                                         }
                                         Arr = [];
@@ -869,7 +871,34 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                         detailRemark = retRD1.data.PrivateRemark;
                                                     }
                                                 }
-                                                self.OpenRequestForm(obj, Arr, RequestRemark + "【私人记账】" + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail);
+                                                /*区分不同挂账人*/
+                                                let EmployeeId = "";
+                                                ko.utils.arrayForEach(Arr, function (item, index) {
+                                                    EmployeeId += item["工号"] + ",";
+                                                });
+                                                EmployeeId = EmployeeId.substr(0, EmployeeId.length - 1);
+                                                let BelongToUsers = Common.Utilities.ajaxAsync("api/Salary/GetBelongToUserGroupArr", { Userids: EmployeeId });
+                                                if (BelongToUsers.RecordCount > 0) {
+                                                    console.log("看下返回信息");
+                                                    console.log(BelongToUsers);
+                                                    if (BelongToUsers.data.length === 1) {
+                                                        //有挂账人采取报销
+                                                        self.OpenRequestForm(obj, Arr, RequestRemark + "【私人记账】" + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail, "Private", BelongToUsers.data[0]);
+                                                    }
+                                                    //不同挂账人分开报销
+                                                    if (BelongToUsers.data.length > 1) {
+
+                                                        ko.utils.arrayForEach(BelongToUsers.data, function (itm, idx) {
+                                                            let SameBelongUser = [];
+                                                            ko.utils.arrayForEach(Arr, function (_itm, _idx) {
+                                                                if (itm.EmployeeId === _itm["记账人"]) {
+                                                                    SameBelongUser.push(_itm);
+                                                                }
+                                                            });
+                                                            self.OpenRequestForm(obj, SameBelongUser, RequestRemark + "【私人记账】" + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail, "Private", itm);
+                                                        });
+                                                    }
+                                                }
                                             }
                                         }
                                     });
@@ -887,7 +916,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                 };
 
                 //打开报销单、填写内容
-                self.OpenRequestForm = function (obj, AimArrData, RemarksText, CTCode, CTName, RTCode, RTName, Type, InvComCode, InvComName, IsRemarkDetail) {
+                self.OpenRequestForm = function (obj, AimArrData, RemarksText, CTCode, CTName, RTCode, RTName, Type, InvComCode, InvComName, IsRemarkDetail, FromType, BelongUsers) {
                     try {
                         var args = {
                             app: app,
@@ -896,7 +925,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                             BusinessObjectType: requirejs('ReimbursementRequestViewModel'),
                             html: 'Views/ReimbursementRequest/ReimbursementRequest.html',
                             Models: ko.observableArray([]),
-                            baseObject: { Data: AimArrData, RemarksText: RemarksText, RqDate: self.currentYearMonth(), CTCode: CTCode, CTName: CTName, RTCode: RTCode, RTName: RTName, Type: Type, InvComCode: InvComCode, InvComName: InvComName, IsRemarkDetail: IsRemarkDetail },
+                            baseObject: { Data: AimArrData, RemarksText: RemarksText, RqDate: self.currentYearMonth(), CTCode: CTCode, CTName: CTName, RTCode: RTCode, RTName: RTName, Type: Type, InvComCode: InvComCode, InvComName: InvComName, IsRemarkDetail: IsRemarkDetail, FromType: FromType, BelongUsers: BelongUsers },
                             baseFrom: "SalaryList",
                             callback: function (DocEntry) {
                                 self.SaveSalaryStatusEntity.SolutionId(self.currentSolutionId());

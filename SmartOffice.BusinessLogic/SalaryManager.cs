@@ -540,6 +540,45 @@ namespace SmartOffice.BusinessLogic
             };
             return new WebApiResponse() { RecordCount = 1, data = result };
         }
+
+        /// <summary>
+        /// 获取挂账用户
+        /// </summary>
+        /// <param name="Userids"></param>
+        /// <returns></returns>
+        public WebApiResponse GetBelongToUserGroupArr(string Userids)
+        {
+            try
+            {
+                string strSql = "exec P_GetBelongToUserGroupArr '" + Userids + "'";
+                var parser = new BusinessObjectParser();
+                var tab = parser.ExecuteDataTable(strSql);
+                if (tab == null || tab.Rows.Count <= 0)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = null };
+                }
+                var list = new List<BelongToUserEntity>();
+                foreach (DataRow item in tab.Rows)
+                {
+                    BelongToUserEntity entity = new BelongToUserEntity();
+                    if (string.IsNullOrEmpty(item["EmployeeId"].ToString()))
+                    {
+                        continue;
+                    }
+                    entity.EmployeeId = Convert.ToInt32(item["EmployeeId"].ToString());
+                    entity.EmployeeName = item["EmployeeName"].ToString();
+                    entity.OrganizationCode = item["OrganizationCode"].ToString();
+                    entity.Name = item["Name"].ToString();
+                    list.Add(entity);
+                }
+                return new WebApiResponse() { RecordCount = list.Count, data = list };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("异常:" + ex.Message.ToString());
+            }
+            return new WebApiResponse() { RecordCount = 0, data = null };
+        }
     }
     public class EmpBaseSalary
     {
@@ -548,5 +587,13 @@ namespace SmartOffice.BusinessLogic
         public string optName { get; set; }
         public string EmployeeId { get; set; }
         public string optValue { get; set; }
+    }
+
+    public class BelongToUserEntity
+    {
+        public int EmployeeId { get; set; }
+        public string EmployeeName { get; set; }
+        public string OrganizationCode { get; set; }
+        public string Name { get; set; }
     }
 }

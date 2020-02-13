@@ -1487,6 +1487,36 @@ define([], function () {
 				}
 			}, self.PrivateRequest);
 			
+			//挂账用户编码
+			self.BelongToUserId = ko.observable(entity.BelongToUserId);
+			self.BelongToUserId.subscribe(function (oldValue) {
+				//todo
+			}, self.BelongToUserId, "beforeChange");
+			self.BelongToUserId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BelongToUserId);
+			
+			//用户编码名称
+			self.BelongToUserName = ko.observable(entity.BelongToUserName);
+			self.BelongToUserName.subscribe(function (oldValue) {
+				//todo
+			}, self.BelongToUserName, "beforeChange");
+			self.BelongToUserName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BelongToUserName);
+			
 			//婚姻状况
 			self.MaritalStatus = ko.observable(entity.MaritalStatus);
 			self.MaritalStatus.subscribe(function (oldValue) {
