@@ -282,8 +282,8 @@
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                                    ,bindField:Customer.GroupCountryName
                                                                                    ,bindTitle:'母公司所在国家'
-                                                                                   ,selectEvent:selectParentCustomerEvent.bind(Customer,Customer,null)
-                                                                                   ,changedEvent:changeParentCustomerEvent.bind(Customer,Customer)">
+                                                                                   ,selectEvent:selectParentCountryEvent.bind(Customer,Customer,null)
+                                                                                   ,changedEvent:changeParentCountryEvent.bind(Customer,Customer)">
                                                 </my-inputselectbox>
                                             </div>
                                         </div>
@@ -519,12 +519,12 @@
 
                                                             </tr>
                                                         </thead>
-                                                        <tbody data-bind="foreach:Customer.CustomerLines">
+                                                        <tbody data-bind="foreach:ContactList">
                                                             <tr>
                                                                 <th width="30" data-bind="text:$index()+1"></th>
 
                                                                 <td width="180">
-                                                                    <input type="text" class="input-xs" data-bind="value:Name,valueUpdate:'afterkeydown'" />
+                                                                    <input type="text" class="input-xs" data-bind="value:ContactName,valueUpdate:'afterkeydown'" />
                                                                 </td>
                                                                 <td width="100">
                                                                     <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
@@ -656,7 +656,7 @@
                                                                         <th width="100">备注</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody data-bind="foreach:Customer.CustomerLines">
+                                                                <tbody data-bind="foreach:Customer.CustomerConsignees">
                                                                     <tr>
                                                                         <th width="30" data-bind="text:$index()+1"></th>
 
@@ -729,7 +729,7 @@
                                                                 <th width="100">备注</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody data-bind="foreach:Customer.CustomerLines">
+                                                        <tbody data-bind="foreach:Customer.CustomerProperties">
                                                             <tr>
                                                                 <th width="30" data-bind="text:$index()+1"></th>
 
