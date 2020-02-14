@@ -266,7 +266,7 @@
                                             <div class="col-sm-8">
                                                 <div class="input-class">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-GroupName'
-                                                                                   ,bindField:Customer.GroupName
+                                                                                   ,bindField:Customer.GroupCode
                                                                                    ,bindTitle:'母公司'
                                                                                    ,selectEvent:selectCustomerEvent.bind(Customer,Customer,null)
                                                                                    ,changedEvent:changeCustomerEvent.bind(Customer,Customer)">
@@ -280,10 +280,10 @@
                                         <div class="col-sm-3">
                                             <div class="input-class">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                                   ,bindField:Customer.AreaName
-                                                                                   ,bindTitle:'国家'
-                                                                                   ,selectEvent:selectCompanyEvent.bind(Customer,Customer,null)
-                                                                                   ,changedEvent:changeCompanyEvent.bind(Customer,Customer)">
+                                                                                   ,bindField:Customer.GroupCountryName
+                                                                                   ,bindTitle:'母公司所在国家'
+                                                                                   ,selectEvent:selectParentCountryEvent.bind(Customer,Customer,null)
+                                                                                   ,changedEvent:changeParentCountryEvent.bind(Customer,Customer)">
                                                 </my-inputselectbox>
                                             </div>
                                         </div>
@@ -467,8 +467,8 @@
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-Service'
                                                                                    ,bindField:Customer.Service
                                                                                    ,bindTitle:'客服'
-                                                                                   ,selectEvent:selectCompanyEvent.bind(Customer,Customer,null)
-                                                                                   ,changedEvent:changeCompanyEvent.bind(Customer,Customer)">
+                                                                                   ,selectEvent:selectEmployeeCustomerEvent.bind(Customer,Customer,null)
+                                                                                   ,changedEvent:changeEmployeeCustomerEvent.bind(Customer,Customer)">
                                                     </my-inputselectbox>
                                                 </div>
                                             </div>
@@ -519,12 +519,12 @@
 
                                                             </tr>
                                                         </thead>
-                                                        <tbody data-bind="foreach:Customer.CustomerLines">
+                                                        <tbody data-bind="foreach:ContactList">
                                                             <tr>
                                                                 <th width="30" data-bind="text:$index()+1"></th>
 
                                                                 <td width="180">
-                                                                    <input type="text" class="input-xs" data-bind="value:Name,valueUpdate:'afterkeydown'" />
+                                                                    <input type="text" class="input-xs" data-bind="value:ContactName,valueUpdate:'afterkeydown'" />
                                                                 </td>
                                                                 <td width="100">
                                                                     <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
@@ -656,7 +656,7 @@
                                                                         <th width="100">备注</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody data-bind="foreach:Customer.CustomerLines">
+                                                                <tbody data-bind="foreach:Customer.CustomerConsignees">
                                                                     <tr>
                                                                         <th width="30" data-bind="text:$index()+1"></th>
 
@@ -729,7 +729,7 @@
                                                                 <th width="100">备注</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody data-bind="foreach:Customer.CustomerLines">
+                                                        <tbody data-bind="foreach:Customer.CustomerProperties">
                                                             <tr>
                                                                 <th width="30" data-bind="text:$index()+1"></th>
 

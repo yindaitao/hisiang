@@ -964,12 +964,12 @@ define([], function () {
 				}
 			}, self.GroupName);
 			
-			//母公司所在国家
-			self.GroupCountry = ko.observable(entity.GroupCountry);
-			self.GroupCountry.subscribe(function (oldValue) {
+			//母公司所在国家编码
+			self.GroupCountryCode = ko.observable(entity.GroupCountryCode);
+			self.GroupCountryCode.subscribe(function (oldValue) {
 				//todo
-			}, self.GroupCountry, "beforeChange");
-			self.GroupCountry.subscribe(function (newValue) {
+			}, self.GroupCountryCode, "beforeChange");
+			self.GroupCountryCode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -977,7 +977,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.GroupCountry);
+			}, self.GroupCountryCode);
+			
+			//母公司所在国家名称
+			self.GroupCountryName = ko.observable(entity.GroupCountryName);
+			self.GroupCountryName.subscribe(function (oldValue) {
+				//todo
+			}, self.GroupCountryName, "beforeChange");
+			self.GroupCountryName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.GroupCountryName);
 			
 			//是否上市
 			self.isMarket = ko.observable(entity.isMarket);

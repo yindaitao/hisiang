@@ -4,10 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         CustomerModel: "Views/Models/CustomerModel",
+        ContactModel:"Views/Models/ContactModel",
     },
 });
-define(['Enumerator', 'CustomerModel'],
-    function(Enumerator, CustomerModel) {
+define(['Enumerator', 'CustomerModel','ContactModel'],
+    function (Enumerator, CustomerModel, ContactModel) {
         var CustomerViewModel = function(app, options) {
             var self = this;
 
@@ -19,6 +20,12 @@ define(['Enumerator', 'CustomerModel'],
 
             //业务Model
             var myModel = new CustomerModel();
+
+            //联系人Model
+            var myContactModel = new ContactModel();
+
+            //联系人明细
+            self.ContactList = ko.observableArray();
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -32,8 +39,11 @@ define(['Enumerator', 'CustomerModel'],
             //当前选择的发票信息
             self.CustomerInvoice = new myModel.CustomerInvoice({});
 
+            //联系人
+            self.Contact = new myContactModel.Contact({});
+
             //联系人表格
-            self.CustomerContactGridView = new MagicBox.GridView();
+            self.ContactGridView = new MagicBox.GridView();
 
             //发票表格
             self.CustomerInvoiceGridView = new MagicBox.GridView();
@@ -88,12 +98,12 @@ define(['Enumerator', 'CustomerModel'],
                     {
 
                         //gridView 初始化 联系人
-                        self.CustomerContactGridView.initializer({
-                            objectName: "CustomerContactGridView",
+                        self.ContactGridView.initializer({
+                            objectName: "ContactGridView",
                             tableId: self.modelId + "-contact-gridview",
                             isNavigator: false,
-                            model: myModel.CustomerLine,
-                            models: self.Customer.CustomerLines,
+                            model: myContactModel.Contact,
+                            models: self.ContactList,
                         });
 
                         //gridView 初始化 发票信息
@@ -101,8 +111,8 @@ define(['Enumerator', 'CustomerModel'],
                             objectName: "CustomerInvoiceGridView",
                             tableId: self.modelId + "-invoices-gridview",
                             isNavigator: false,
-                            model: myModel.CustomerLine,
-                            models: self.Customer.CustomerLines,
+                            model: myModel.CustomerInvoice,
+                            models: self.Customer.CustomerInvoices,
                         });
 
                         //gridView 初始化 收货信息
@@ -110,8 +120,8 @@ define(['Enumerator', 'CustomerModel'],
                             objectName: "CustomerConsigneeGridView",
                             tableId: self.modelId + "-consignee-gridview",
                             isNavigator: false,
-                            model: myModel.CustomerLine,
-                            models: self.Customer.CustomerLines,
+                            model: myModel.CustomerConsignee,
+                            models: self.Customer.CustomerConsignees,
                         });
 
                         //gridView 初始化 属性
@@ -119,14 +129,14 @@ define(['Enumerator', 'CustomerModel'],
                             objectName: "CustomerPropertyGridView",
                             tableId: self.modelId + "-property-gridview",
                             isNavigator: false,
-                            model: myModel.CustomerLine,
-                            models: self.Customer.CustomerLines,
+                            model: myModel.CustomerProperty,
+                            models: self.Customer.CustomerProperties,
                         });
 
 
                         //gridView 加载数据状态
                         ko.computed(function() {
-                            var State1 = self.CustomerContactGridView.loading();
+                            var State1 = self.ContactGridView.loading();
                             var State2 = self.CustomerInvoiceGridView.loading();
                             var State3 = self.CustomerConsigneeGridView.loading();
                             var State4 = self.CustomerPropertyGridView.loading();
@@ -220,13 +230,22 @@ define(['Enumerator', 'CustomerModel'],
                             app.message("请输入公司编码");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Customer.BPName())) {
+                        if (Common.Utilities.isEmpty(self.Customer.CustName())) {
                             app.message("请输入公司名称");
                             return false;
                         }
                         //子对象删除行处理
-                        DeleteDataList.forEach(function(line) {
-                            self.Customer.CustomerLines().push(line);
+                        ContactDeleteDataList.forEach(function(line) {
+                            self.Customer.ContactList().push(line);
+                        });
+                        InvoiceDeleteDataList.forEach(function (line) {
+                            self.Customer.CustomerInvoices().push(line);
+                        });
+                        ConsigneeDeleteDataList.forEach(function (line) {
+                            self.Customer.CustomerConsignees().push(line);
+                        });
+                        PropertyDeleteDataList.forEach(function (line) {
+                            self.Customer.CustomerProperties().push(line);
                         });
 
 
@@ -284,10 +303,10 @@ define(['Enumerator', 'CustomerModel'],
                         self.ContactNewLineEvent = function() {
                             try {
                                 
-                                self.CustomerContactGridView.addRow({
+                                self.ContactGridView.addRow({
                                     CustCode: self.Customer.CustCode(),
-                                    LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(ContactDeleteDataList)),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(ContactDeleteDataList)),
+                                    //LineNum: Common.Utilities.GetNextLineNum(self.Customer.ContactList().concat(ContactDeleteDataList)),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.ContactList().concat(ContactDeleteDataList)),
                                     UIStatus: "New"
                                 });
                             } catch (e) {
@@ -299,7 +318,7 @@ define(['Enumerator', 'CustomerModel'],
                         //删除行
                         self.ContactDeleteLineEvent = function() {
                             try {
-                                var line = self.CustomerContactGridView.selectedRow;
+                                var line = self.ContactGridView.selectedRow;
                                 if (Common.Utilities.isEmpty(line)) {
                                     app.message("未选中任何行");
                                     return;
@@ -311,7 +330,7 @@ define(['Enumerator', 'CustomerModel'],
                                     self.Customer.UIStatus("Modify");
                                 }
                                 self.isSave(true);
-                                self.CustomerContactGridView.deleteRow();
+                                self.ContactGridView.deleteRow();
                             } catch (e) {
                                 app.message(e);
                             }
@@ -327,9 +346,9 @@ define(['Enumerator', 'CustomerModel'],
                         self.InvoiceNewLineEvent = function() {
                             try {
                                 self.CustomerInvoiceGridView.addRow({
-                                    CustCode: self.Customer.CustCode(),
-                                    LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(InvoiceDeleteDataList)),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(InvoiceDeleteDataList)),
+                                    //CustCode: self.Customer.CustCode(),
+                                    LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerInvoices().concat(InvoiceDeleteDataList)),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerInvoices().concat(InvoiceDeleteDataList)),
                                     UIStatus: "New"
                                 });
                             } catch (e) {
@@ -369,9 +388,9 @@ define(['Enumerator', 'CustomerModel'],
                         self.ConsigneeNewLineEvent = function() {
                             try {
                                 self.CustomerConsigneeGridView.addRow({
-                                    CustCode: self.Customer.CustCode(),
-                                    LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(ConsigneeDeleteDataList)),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(ConsigneeDeleteDataList)),
+                                    //CustCode: self.Customer.CustCode(),
+                                    LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerConsignees().concat(ConsigneeDeleteDataList)),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerConsignees().concat(ConsigneeDeleteDataList)),
                                     UIStatus: "New"
                                 });
                             } catch (e) {
@@ -408,12 +427,13 @@ define(['Enumerator', 'CustomerModel'],
                         var PropertyDeleteDataList = [];
 
                         //添加行
-                        self.PropertyNewLineEvent = function() {
+                        self.PropertyNewLineEvent = function () {
+                            console.log("111111111111");
                             try {
                                 self.CustomerPropertyGridView.addRow({
-                                    CustCode: self.Customer.CustCode(),
-                                    LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(PropertyDeleteDataList)),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerLines().concat(PropertyDeleteDataList)),
+                                    //CustCode: self.Customer.CustCode(),
+                                    LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerProperties().concat(PropertyDeleteDataList)),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerProperties().concat(PropertyDeleteDataList)),
                                     UIStatus: "New"
                                 });
                             } catch (e) {
@@ -1307,10 +1327,11 @@ define(['Enumerator', 'CustomerModel'],
                     };
                 }
 
-                /////////////母公司/////////////////////////////////////////////////////////
+                /////////////母公司地区/////////////////////////////////////////////////////////
+                
                 {
                     //记账公司
-                    self.selectCustomerEvent = function (obj, conditions) {
+                    self.selectParentCountryEvent = function (obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
@@ -1319,23 +1340,23 @@ define(['Enumerator', 'CustomerModel'],
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/Customer/GetRecords",
+                                url: "api/Country/GetRecords",
                                 isSingle: true,
-                                title: "母公司",
-                                searchField: "母公司",
-                                primaryKey: "CustName",
+                                title: "国家",
+                                searchField: "国家",
+                                primaryKey: "Name",
                                 init: {
                                     fields: [
-                                        { name: "CustCode", description: "编码", width: 100 },
-                                        { name: "CustName", description: "名称", width: 250 }
+                                        { name: "Code", description: "编码", width: 100 },
+                                        { name: "Name", description: "名称", width: 250 }
 
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.CustCode = ko.observable(entity.CustCode);
-                                    myself.CustName = ko.observable(entity.CustName);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
 
                                 },
                                 searchCriteria: {
@@ -1343,13 +1364,13 @@ define(['Enumerator', 'CustomerModel'],
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    obj.GroupCode(selectedData.CustCode);
-                                    obj.GroupName(selectedData.CustName);
+                                    obj.GroupCountryCode(selectedData.Code);
+                                    obj.GroupCountryName(selectedData.Name);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.GroupCode(null);
-                                        obj.GroupName(null);
+                                        obj.GroupCountryCode(null);
+                                        obj.GroupCountryName(null);
                                     }
                                 }
                             };
@@ -1360,11 +1381,11 @@ define(['Enumerator', 'CustomerModel'],
                     };
 
                     //值改变时触发
-                    self.changeCustomerEvent = function (obj, value) {
+                    self.changeParentCountryEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
-                                obj.GroupCode(null);
-                                obj.GroupName(null);
+                                obj.GroupCountryCode(null);
+                                obj.GroupCountryName(null);
                                 return;
                             }
                             app.loading(true);
@@ -1379,17 +1400,17 @@ define(['Enumerator', 'CustomerModel'],
                                     Conditions: conditions
                                 }
                             };
-                            var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/Country/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    obj.GroupCode(response.data[0].CustCode);
-                                    obj.GroupName(response.data[0].CustName);
+                                    obj.GroupCountryCode(response.data[0].Code);
+                                    obj.GroupCountryName(response.data[0].Name);
                                 } else {
-                                    self.selectCustomerEvent(obj, conditions);
+                                    self.selectParentCountryEvent(obj, conditions);
                                 }
                             } else {
-                                obj.GroupCode(null);
-                                obj.GroupName(null);
+                                obj.GroupCountryCode(null);
+                                obj.GroupCountryName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -1401,7 +1422,208 @@ define(['Enumerator', 'CustomerModel'],
                     };
                 }
 
+                /////////////客服/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectEmployeeCustomerEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: true,
+                                title: "客服",
+                                searchField: "客服",
+                                primaryKey: "UserName",
+                                init: {
+                                    fields: [
+                                        { name: "UserCode", description: "编码", width: 100 },
+                                        { name: "UserName", description: "名称", width: 250 }
 
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserCode = ko.observable(entity.UserCode);
+                                    myself.UserName = ko.observable(entity.UserName);
+
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.ServiceId(selectedData.UserCode);
+                                    obj.Service(selectedData.UserName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.ServiceId(null);
+                                        obj.Service(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeEmployeeCustomerEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.ServiceId(null);
+                                obj.Service(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.ServiceId(response.data[0].UserCode);
+                                    obj.Service(response.data[0].UserName);
+                                } else {
+                                    self.selectEmployeeCustomerEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.ServiceId(null);
+                                obj.Service(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+                //表格 - 漏斗
+                {
+                    ///////发票类型/////////////////////////////////////////////////////////
+                    //{
+                    //    //获取执行人
+                    //    self.selectedVatEvent = function (line, conditions) {
+                    //        try {
+                    //            var conds = [
+                    //                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                    //            ];
+                    //            if (conditions > 0) {
+                    //                conds = conditions;
+                    //            }
+                    //            var args = {
+                    //                url: "api/Customer/GetRecords",
+                    //                isSingle: true,
+                    //                title: "公司",
+                    //                searchField: "公司",
+                    //                primaryKey: "CustName",
+                    //                init: {
+                    //                    fields: [
+                    //                        { name: "CustCode", description: "名称", width: 100 },
+                    //                        { name: "CustName", description: "税率", width: 250 },
+                                            
+                    //                    ]
+                    //                },
+                    //                model: function (entity) {
+                    //                    var myself = this;
+                    //                    myself.Choosed = ko.observable(false);
+                    //                    myself.Code = ko.observable(entity.Code);
+                    //                    myself.Name = ko.observable(entity.Name);
+                                        
+                    //                },
+                    //                searchCriteria: {
+                    //                    LoadChildren: "NoLoad",
+                    //                    Conditions: conds
+                    //                },
+                    //                selectedCallBack: function (selectedData) {
+                    //                    line.VatCode(selectedData.Code);
+                    //                    line.VatName(selectedData.Name);
+                                        
+                    //                },
+                    //                noSelectedValueCallBack: function () {
+                    //                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                    //                        line.VatCode(null);
+                    //                        line.VatName(null);
+                    //                        line.VatRate(null);
+                    //                    }
+                    //                }
+                    //            };
+                    //            Common.ChooseFormList.show(app, args);
+                    //        } catch (e) {
+                    //            app.message(e);
+                    //        }
+                    //    };
+
+                    //    //执行人的值改变时触发
+                    //    self.changeVatEvent = function (line, value) {
+                    //        try {
+                    //            if (Common.Utilities.isEmpty(value)) {
+                    //                line.VatCode(null);
+                    //                line.VatName(null);
+                    //                line.VatRate(null);
+                    //                return;
+                    //            }
+                    //            app.loading(true);
+                    //            var conditions = [
+                    //                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                    //                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value },
+                    //            ];
+                    //            //获取执行人
+                    //            var criteria = {
+                    //                type: "Search",
+                    //                Parameter: {
+                    //                    LoadChildren: "NoLoad",
+                    //                    Conditions: conditions,
+                    //                },
+                    //            };
+                    //            var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords", criteria);
+                    //            if (response.RecordCount >= 1) {
+                    //                if (response.RecordCount === 1) {
+                    //                    line.VatCode(response.data[0].Code);
+                    //                    line.VatName(response.data[0].Name);
+                    //                    line.VatRate(response.data[0].Rate);
+                    //                } else {
+                    //                    self.selectedVatEvent(line, conditions);
+                    //                }
+                    //            } else {
+                    //                line.VatCode(null);
+                    //                line.VatName(null);
+                    //                line.VatRate(null);
+                    //                app.message("您输入的值不存在，请重新输入");
+                    //            }
+                    //        }
+                    //        catch (e) {
+                    //            app.message(e);
+                    //        } finally {
+                    //            app.loading(false);
+                    //        }
+                    //    }
+                    //}
+
+
+                    
+
+                }
+
+                
             }
 
         };

@@ -474,22 +474,7 @@ define([], function () {
 					}
 				}
 			}, self.SolveDatetime);
-					
-			//UI状态
-			self.UIStatus = ko.observable(entity.UIStatus);
-            self.UIStatus.subscribe(function (oldValue) {
-                //todo
-            }, self.UIStatus, "beforeChange");
-            self.UIStatus.subscribe(function (newValue) {
-                if (newValue === "Original") {
-					self.Status(false);
-                    myModel.Status(false);
-                }
-                else {
-					self.Status(true);
-                    myModel.Status(true);
-                }
-            }, self.UIStatus);
+
 
             //付费的客户公司Id
             self.CompanyId = ko.observable(entity.CompanyId);
@@ -520,6 +505,25 @@ define([], function () {
                     }
                 }
             }, self.CompanyName);
+
+
+			//UI状态
+			self.UIStatus = ko.observable(entity.UIStatus);
+            self.UIStatus.subscribe(function (oldValue) {
+                //todo
+            }, self.UIStatus, "beforeChange");
+            self.UIStatus.subscribe(function (newValue) {
+                if (newValue === "Original") {
+					self.Status(false);
+                    myModel.Status(false);
+                }
+                else {
+					self.Status(true);
+                    myModel.Status(true);
+                }
+            }, self.UIStatus);
+
+            
 
 			/***************************************************************************/
 			

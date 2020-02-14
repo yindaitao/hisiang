@@ -14,9 +14,9 @@
                 <div class="viewform-body small">
                     <div class="Question-frame">
                         <div class="row">
-                            <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                            <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
-                            <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave">保存</button>
+                            <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===true">添加</button>
+                            <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===true">删除</button>
+                            <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()===true">保存</button>
                             <button type="button" class="btn btn-default"
                                     data-bind="click:solveEvent,
                                             enable:
@@ -28,14 +28,14 @@
                                 已解决
                             </button>
                             <!--<button type="button" class="btn btn-default"
-                    data-bind="click:confirmEvent,
-                    enable: Question.UIStatus()!=='New'
-                    && Question.Closed()==='Yes'
-                    && Question.DocStatus()==='Open'
-                    && Question.DiscovererId()===Number(app.user.userId())
-                    ">
-                确认
-            </button>-->
+                                    data-bind="click:confirmEvent,
+                                    enable: Question.UIStatus()!=='New'
+                                    && Question.Closed()==='Yes'
+                                    && Question.DocStatus()==='Open'
+                                    && Question.DiscovererId()===Number(app.user.userId())
+                                    ">
+                                确认
+                            </button>-->
                         </div>
                         <hr>
 
@@ -45,8 +45,8 @@
                                 <a href="#HtmlStringTemplate-tabinfo-1">问题描述</a>
                             </li>
                             <!--<li>
-                <a href="#HtmlStringTemplate-tabinfo-3">问题详情</a>
-            </li>-->
+                                <a href="#HtmlStringTemplate-tabinfo-3">问题详情</a>
+                            </li>-->
                             <li>
                                 <a href="#HtmlStringTemplate-tabinfo-4">解决方案</a>
                             </li>
@@ -120,11 +120,11 @@
                                                             <div class="input-class">
                                                                 <input class="form-control input-text input-xs" type="text" placeholder="提出人" data-bind="value:Question.DiscovererId,valueUpdate:'afterkeydown'" />
                                                                 <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox_1'
-                                                ,bindField:Question.DiscovererName
-                                                ,bindTitle:'提出人'
-                                                ,selectEvent:selectUserEvent.bind(Question,Question,null)
-                                                ,changedEvent:changeUserEvent.bind(Question,Question)">
-                                                                                 </my-inputselectbox>-->
+                                                                ,bindField:Question.DiscovererName
+                                                                ,bindTitle:'提出人'
+                                                                ,selectEvent:selectUserEvent.bind(Question,Question,null)
+                                                                ,changedEvent:changeUserEvent.bind(Question,Question)">
+                                                                                                 </my-inputselectbox>-->
                                                             </div>
                                                         </div>
                                                     </div>
@@ -162,9 +162,9 @@
                                                 </div>
                                             </div>
                                             <!--<div class="col-sm-2">
-                                <label class="control-label">问题描述</label>
-                            </div>
-                            <div class="col-sm-8">-->
+                                                <label class="control-label">问题描述</label>
+                                            </div>
+                                            <div class="col-sm-8">-->
                                             <div class="input-class">
                                                 <!--<input class="form-control input-text input-xs" type="text" placeholder="问题描述" data-bind="value:Question.Description,valueUpdate:'afterkeydown'" />-->
                                                 <my-richeditor id="HtmlStringTemplate-richeditor"
@@ -181,14 +181,14 @@
                             </div>
 
                             <!--<div id="HtmlStringTemplate-tabinfo-3" class="tab-pane fade">
-                <div class="panel-tab">
+                                <div class="panel-tab">
 
-                    <div class="row">
-                            <div class="col-md-8">
-                            </div>
-                        </div>
-                </div>
-            </div>-->
+                                    <div class="row">
+                                            <div class="col-md-8">
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>-->
 
                             <div id="HtmlStringTemplate-tabinfo-4" class="tab-pane fade">
                                 <div class="panel-tab">
@@ -242,48 +242,48 @@
                                     </div>
 
                                     <!--<div class="row">
-                        <div class="col-sm-2">
-                            <label class="control-label">备注</label>
-                        </div>
-                        <div class="col-sm-10">
-                            <div class="input-class">
-                                <textarea class="form-control input-text input-xs" rows="4" type="text" placeholder="备注" data-bind="value:Question.Remarks,valueUpdate:'afterkeydown'" />
-                            </div>
-                        </div>
-                    </div>-->
+                                        <div class="col-sm-2">
+                                            <label class="control-label">备注</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <textarea class="form-control input-text input-xs" rows="4" type="text" placeholder="备注" data-bind="value:Question.Remarks,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>-->
                                     <!--<div class="row">
 
-                                         <div class="col-sm-2">
-                                             <label class="control-label">确认人</label>
-                                         </div>
-                                         <div class="col-sm-8">
-                                             <div class="input-class">
+                                                         <div class="col-sm-2">
+                                                             <label class="control-label">确认人</label>
+                                                         </div>
+                                                         <div class="col-sm-8">
+                                                             <div class="input-class">
 
-                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox_3'
-                    ,bindField:Question.ConfirmorName
-                    ,bindTitle:'提出人'
-                    ,selectEvent:selectUserEvent2.bind(Question,Question,null)
-                    ,changedEvent:changeUserEvent2.bind(Question,Question)">
-                                                 </my-inputselectbox>
-                                             </div>
-                                         </div>
+                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox_3'
+                                    ,bindField:Question.ConfirmorName
+                                    ,bindTitle:'提出人'
+                                    ,selectEvent:selectUserEvent2.bind(Question,Question,null)
+                                    ,changedEvent:changeUserEvent2.bind(Question,Question)">
+                                                                 </my-inputselectbox>
+                                                             </div>
+                                                         </div>
 
-                                     </div>
-                                     <div class="row">
+                                                     </div>
+                                                     <div class="row">
 
-                                         <div class="col-sm-2">
-                                             <label class="control-label">确认时间</label>
-                                         </div>
-                                         <div class="col-sm-8">
-                                             <div class="input-class">
+                                                         <div class="col-sm-2">
+                                                             <label class="control-label">确认时间</label>
+                                                         </div>
+                                                         <div class="col-sm-8">
+                                                             <div class="input-class">
 
-                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox_4',
-                                            bindField:Question.ConfirmDatetime,bindTitle:'确认时间'">
-                                                 </my-inputdatebox>
-                                             </div>
-                                         </div>
+                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox_4',
+                                                            bindField:Question.ConfirmDatetime,bindTitle:'确认时间'">
+                                                                 </my-inputdatebox>
+                                                             </div>
+                                                         </div>
 
-                                     </div>-->
+                                                     </div>-->
                                 </div>
                             </div>
 
@@ -332,7 +332,7 @@
                     </div>
                 </div>
             </div>
-    </div>
         </div>
+    </div>
     <!-- /ko -->
 </div>

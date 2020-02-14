@@ -191,11 +191,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 客服/客服团队
         /// </summary>
-        [PropertyMapping(FieldName = "ServiceId", DbType = typeof(Int32))]
-        public System.Int32? ServiceId
+        [PropertyMapping(FieldName = "ServiceId", DbType = typeof(String))]
+        public System.String ServiceId
         {
-            get { return this.GetPropertyValue<System.Int32?>("ServiceId"); }
-            set { this.SetPropertyValue<System.Int32?>("ServiceId", value); }
+            get { return this.GetPropertyValue<System.String>("ServiceId"); }
+            set { this.SetPropertyValue<System.String>("ServiceId", value); }
         }
         
         /// <summary>
@@ -301,13 +301,23 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 母公司所在国家
+        /// 母公司所在国家编码
         /// </summary>
-        [PropertyMapping(FieldName = "GroupCountry", DbType = typeof(String))]
-        public System.String GroupCountry
+        [PropertyMapping(FieldName = "GroupCountryCode", DbType = typeof(String))]
+        public System.String GroupCountryCode
         {
-            get { return this.GetPropertyValue<System.String>("GroupCountry"); }
-            set { this.SetPropertyValue<System.String>("GroupCountry", value); }
+            get { return this.GetPropertyValue<System.String>("GroupCountryCode"); }
+            set { this.SetPropertyValue<System.String>("GroupCountryCode", value); }
+        }
+        
+        /// <summary>
+        /// 母公司所在国家名称
+        /// </summary>
+        [PropertyMapping(FieldName = "GroupCountryName", DbType = typeof(String), IsLink = true, LinkTable = "Country", ShowField = "Name", LeftField = "GroupCountryName", RightField = "Code")]
+        public System.String GroupCountryName
+        {
+            get { return this.GetPropertyValue<System.String>("GroupCountryName"); }
+            set { this.SetPropertyValue<System.String>("GroupCountryName", value); }
         }
         
         /// <summary>

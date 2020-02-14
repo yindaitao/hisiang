@@ -42,8 +42,9 @@
       <Field Name="AlertUserType" Description="提醒人员方式" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emAlertUserType" Description="提醒人员方式">
           <ValidValue Name="BySpecify" Value="S" Description="指定人员"/>
-          <ValidValue Name="ByMatrix" Value="M" Description="按表格指定"/>
+          <ValidValue Name="ByMatrix" Value="M" Description="按表格指定人员发邮件"/>
           <ValidValue Name="ByEmail" Value="E" Description="对外发邮件"/>
+          <ValidValue Name="ByMatrixSendWeChat" Value="W" Description="按表格指定人员发微信"/>
         </ValidDataType>
       </Field>
 
