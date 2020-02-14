@@ -63,7 +63,6 @@ define(['Enumerator', 'MessageRecordsModel'],
                 self.Conditions.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
                 self.Conditions.push({ FieldName: "To", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" });
                 self.Conditions.push({ FieldName: "isRead", Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
-                console.log(self.Conditions)
                 //GridView加载数据
                 self.MessageRecordsGridView.dataLoading({
                     url: "api/MessageRecords/GetMessageRecords",

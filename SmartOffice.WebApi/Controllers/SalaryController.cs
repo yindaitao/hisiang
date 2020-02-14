@@ -1,5 +1,6 @@
 ﻿using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
+using MagicBox.Core;
 using MagicBox.WebApi;
 using SmartOffice.BusinessLogic;
 using SmartOffice.Models;
@@ -87,7 +88,7 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new SalaryManager();
                 var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
-                return manager.GetSalaryDetail(CurrentUserId, entity.solution, entity.date);
+                return manager.GetSalaryDetail(CurrentUserId, entity.solution, entity.date, entity.keyvalue);
             }
             catch (Exception ex)
             {
@@ -108,7 +109,40 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new SalaryManager();
                 var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
-                return manager.SalaryCalculate(CurrentUserId, entity.solution, entity.date);
+                //如果已经生成,直接查询
+                var user = UserManager.GetUser(CurrentUserId);
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Year";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = Convert.ToDateTime(entity.date + "-01").ToString("yyyy");
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Month";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = Convert.ToDateTime(entity.date + "-01").ToString("MM");
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "SolutionId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.solution;
+                var parser = new BusinessObjectParser();
+                var ret = parser.Search<Salary>(cri);
+                ReportResult retult = null;
+                if (ret.ResultFlag && ret.BusinessObjects.FirstOrDefault() != null)
+                {
+                    retult = manager.GetSalaryDetail(CurrentUserId, entity.solution, entity.date, entity.keyvalue);
+                }
+                else
+                {
+                    retult = manager.SalaryCalculate(CurrentUserId, entity.solution, entity.date);
+                }
+                return retult;
             }
             catch (Exception ex)
             {
@@ -357,6 +391,7 @@ namespace SmartOffice.WebApi.Controllers
     {
         public string solution { get; set; }
         public string date { get; set; }
+        public string keyvalue { get; set; }
     }
 
     public class RemarkDetailParam

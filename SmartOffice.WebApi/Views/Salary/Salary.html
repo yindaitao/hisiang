@@ -43,18 +43,18 @@
                             </div>
                             <div class="col-sm-4">
                                 <div class="row">
-                                    <div class="col-sm-2">
+                                    <!--<div class="col-sm-2">
                                         <select class="form-control input-xs">
                                             <option>请选择</option>
                                             <option>按记账公司</option>
                                             <option>按姓名</option>
                                         </select>
-                                    </div>
-                                    <div class="col-sm-5">
-                                        <input class="form-control input-xs" type="text" placeholder="请输入关键字">
+                                    </div>-->
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="请输入关键字" data-bind="value:KeyValue">
                                     </div>
                                     <div class="col-sm-2">
-                                        <button type="button" class="btn btn-default btn-xs" style="margin-top:-1px;">查找</button>
+                                        <button type="button" class="btn btn-default btn-xs" style="margin-top:-1px;" data-bind="click: btnSearchEvent">查找</button>
                                     </div>
                                 </div>
                             </div>

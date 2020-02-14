@@ -34,6 +34,8 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
 
             self.SalaryItemGridView = new MagicBox.GridView();
 
+            //薪资项目查询关键字
+            self.SalaryItemKeyValue = ko.observable();
 
             //Model
             var mySalaryItemModel = new SalaryItemModel();
@@ -560,7 +562,47 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
+
+                    //查询薪资项目
+                    self.btnSearchSalaryItemEvent = function () {
+                        //gridView 加载数据
+                        self.SalaryItemGridView.dataLoading({
+                            url: "api/SalaryItem/GetRecords",
+                            model: mySalaryItemModel.SalaryItem,
+                            models: self.SalaryItemList,
+                            data: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalarySolution.DocEntry(), Relationship: "AND" },
+                                    { FieldName: "FieldName", Operation: "CONTAIN", ConditionValue: self.SalaryItemKeyValue(), Relationship: "AND" }
+                                ],
+                                Sorts: [
+                                    { FieldName: "VisOrder", type: "Ascending" }
+                                ]
+                            }
+                        });
+                    };
+
+                    //薪资项目查询刷新按钮
+                    self.btnRefreshSalaryItemEvent = function () {
+                        //gridView 加载数据
+                        self.SalaryItemGridView.dataLoading({
+                            url: "api/SalaryItem/GetRecords",
+                            model: mySalaryItemModel.SalaryItem,
+                            models: self.SalaryItemList,
+                            data: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalarySolution.DocEntry(), Relationship: "AND" }
+                                ],
+                                Sorts: [
+                                    { FieldName: "VisOrder", type: "Ascending" }
+                                ]
+                            }
+                        });
+                        self.SalaryItemKeyValue("");
+                    };
                 }
 
 
