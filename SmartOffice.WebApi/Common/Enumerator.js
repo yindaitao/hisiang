@@ -60,15 +60,17 @@ var Enumerator = {
     //提醒人员方式
     emAlertUserType: ko.observableArray([
         { Code: "BySpecify", Value: "S", Name: "指定人员", },
-        { Code: "ByMatrix", Value: "M", Name: "按表格指定", },
+        { Code: "ByMatrix", Value: "M", Name: "按表格指定人员发邮件", },
         { Code: "ByEmail", Value: "E", Name: "对外发邮件", },
+        { Code: "ByMatrixSendWeChat", Value: "W", Name: "按表格指定人员发微信", },
     ]),
 
     //提醒人员方式(展示方式为二维表时有效)
     emAlertUserTypeOnlyMatrix: ko.observableArray([
         { Code: "BySpecify", Value: "S", Name: "指定人员", },
-        { Code: "ByMatrix", Value: "M", Name: "按表格指定", },
+        { Code: "ByMatrix", Value: "M", Name: "按表格指定人员发邮件", },
         { Code: "ByEmail", Value: "E", Name: "对外发邮件", },
+        { Code: "ByMatrixSendWeChat", Value: "W", Name: "按表格指定人员发微信", },
     ]),
 
     //提醒人员方式(展示方式为文本内容时有效)

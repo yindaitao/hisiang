@@ -1,0 +1,282 @@
+﻿using MagicBox.Common.WebApi;
+using MagicBox.Log;
+using MagicBox.Models;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Threading.Tasks;
+using static MagicBox.MagicBoxEnumerator;
+
+namespace SmartOffice.WindowsServices.Alert
+{
+    public class SendServices
+    {
+        internal static stateObj Send(object state)
+        {
+
+            var obj = state as stateObj;
+            var alert = obj.alert;
+            //var alert = (state as MagicBox.Models.Alert);
+            var db = MagicBox.Database.DatabaseFactory.CreateDatabase();
+            if (alert.AlertType == emAlertType.Alert)
+            {
+                #region 需要提醒内容
+                if (alert.ShowType == emShowType.Matrix)
+                {
+                    var dt = db.ExecuteDataTable(alert.QueryString); if (dt.Rows.Count > 0)
+                    {
+                        switch (alert.AlertUserType)
+                        {
+                            case emAlertUserType.ByMatrix:
+                                #region 按表格内容发送邮件文件内容
+                                sendMessage(alert.Name, dt, alert.ColNameForUser, alert.ColNameForContent, alert.ColNameForEmail);
+                                #endregion
+                                break;
+                            case emAlertUserType.BySpecify:
+                                #region 按指定人员发送表格数据
+                                //在站内消息和微信都显示一个合计数据，邮件显示明细数据
+                                var content = $"您有【{dt.Rows.Count.ToString()}】条数据未处理，请及时登陆进行进行操作处理。";
+                                sendMessage(alert.AlertLines, alert.Name, content, dt);
+                                #endregion
+                                break;
+                            case emAlertUserType.ByEmail:
+                                #region 给指定邮箱发邮件文本或表格
+                                //显示查询语句详细内容
+                                sendMessage(alert.EmailAddress, alert.Name, dt);
+                                #endregion
+                                break;
+                            case emAlertUserType.ByMatrixSendWeChat:
+                                #region 按表格内容发送微信
+                                sendMessage(alert.Name, dt, alert.ColNameForUser, alert.ColNameForContent);
+                                #endregion
+                                break;
+                        }
+                    }
+                }
+                else
+                {
+                    #region 按文本内容显示
+                    var content = db.ExecuteScalar(alert.QueryString);
+                    if (content != null)
+                    {
+                        switch (alert.AlertUserType)
+                        {
+                            case emAlertUserType.BySpecify:
+                                #region 按指定人员 
+                                sendMessage(alert.AlertLines, alert.Name, content.ToString());
+                                #endregion
+                                break;
+                            case emAlertUserType.ByEmail:
+                                #region 按指定邮箱发送邮件                                      
+                                sendMessage(alert.EmailAddress, alert.Name, content.ToString());
+                                #endregion
+                                break;
+                        }
+                    }
+                    #endregion
+                }
+                #endregion
+            }
+            else
+            {
+                #region 无需提醒，只需执行即可
+                var result = db.ExecuteScalar(alert.QueryString);
+                #endregion
+            }
+            return obj;
+        }
+
+        #region 发送消息
+
+        /// <summary>
+        /// 按指定人员发送文本消息内容
+        /// </summary>
+        /// <param name="alertLines"></param>
+        /// <param name="subject"></param>
+        /// <param name="content"></param>
+        private static void sendMessage(IAlertLines alertLines, string subject, string content, DataTable dt = null)
+        {
+            var oaURL = ConfigurationManager.AppSettings["SOUrl"];
+            var oaUser = ConfigurationManager.AppSettings["SOUser"];
+            var oaPwd = ConfigurationManager.AppSettings["SOPwd"];
+            var headers = new WebHeaderCollection();
+            headers.Add("Authorization", "Basic bWFnaWM6MTIzNA==");
+            if (WebApiMethod.Login(oaURL + "/Token", oaUser, oaPwd, headers))
+            {
+                foreach (var line in alertLines)
+                {
+                    try
+                    {
+                        var entity = new SendMessageEntity
+                        {
+                            toUser = line.UserId,
+                            subject = subject,
+                            content = content,
+                            WechatCurrentDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"),
+                            toMailAddress = line.isEmail == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes ? line.EmailAddress : null,
+                            dtForEmail = dt
+                        };
+                        SendToSO(oaURL, entity);
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Writer($"给【{line.UserName}】推送内容时发生错误：{ex.Message}");
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 根据表格数据发送文本消息
+        /// </summary>
+        /// <param name="subject"></param>
+        /// <param name="dt"></param>
+        /// <param name="colNameForUserId"></param>
+        /// <param name="colNameForContent"></param>
+        private static void sendMessage(string subject, DataTable dt, string colNameForUserId, string colNameForContent, string colNameForEmail)
+        {
+            var oaURL = ConfigurationManager.AppSettings["SOUrl"];
+            var oaUser = ConfigurationManager.AppSettings["SOUser"];
+            var oaPwd = ConfigurationManager.AppSettings["SOPwd"];
+            var headers = new WebHeaderCollection();
+            headers.Add("Authorization", "Basic bWFnaWM6MTIzNA==");
+            if (WebApiMethod.Login(oaURL + "/Token", oaUser, oaPwd, headers))
+            {
+
+                foreach (DataRow row in dt.Rows)
+                {
+                    try
+                    {
+                        var entity = new SendMessageEntity
+                        {
+                            toUser = Convert.ToInt32(row[colNameForUserId].ToString()),
+                            subject = subject,
+                            content = row[colNameForContent].ToString(),
+                            WechatCurrentDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"),
+                            toMailAddress = colNameForEmail == null ? null : row[colNameForEmail].ToString()
+                        };
+                        SendToSO(oaURL, entity);
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Writer($"给【{row[colNameForUserId].ToString()}】推送内容时发生错误：{ex.Message}");
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 根据表格数据发送文本消息
+        /// </summary>
+        /// <param name="subject"></param>
+        /// <param name="dt"></param>
+        /// <param name="colNameForUserId"></param>
+        /// <param name="colNameForContent"></param>
+        private static void sendMessage(string subject, DataTable dt, string colNameForUserId, string colNameForContent)
+        {
+            var oaURL = ConfigurationManager.AppSettings["SOUrl"];
+            var oaUser = ConfigurationManager.AppSettings["SOUser"];
+            var oaPwd = ConfigurationManager.AppSettings["SOPwd"];
+            var headers = new WebHeaderCollection();
+            headers.Add("Authorization", "Basic bWFnaWM6MTIzNA==");
+            if (WebApiMethod.Login(oaURL + "/Token", oaUser, oaPwd, headers))
+            {
+
+                foreach (DataRow row in dt.Rows)
+                {
+                    try
+                    {
+                        var entity = new SendMessageEntity
+                        {
+                            toUser = Convert.ToInt32(row[colNameForUserId].ToString()),
+                            subject = subject,
+                            content = row[colNameForContent].ToString(),
+                            WechatCurrentDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff")
+                        };
+                        SendToSO(oaURL, entity);
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Writer($"给【{row[colNameForUserId].ToString()}】推送内容时发生错误：{ex.Message}");
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 按指邮箱地址发送消息内容
+        /// </summary>
+        /// <param name="alertLines"></param>
+        /// <param name="subject"></param>
+        /// <param name="content"></param>
+        private static void sendMessage(string emailAddress, string subject, string content)
+        {
+            var oaURL = ConfigurationManager.AppSettings["SOUrl"];
+            var oaUser = ConfigurationManager.AppSettings["SOUser"];
+            var oaPwd = ConfigurationManager.AppSettings["SOPwd"];
+            var headers = new WebHeaderCollection();
+            headers.Add("Authorization", "Basic bWFnaWM6MTIzNA==");
+            if (WebApiMethod.Login(oaURL + "/Token", oaUser, oaPwd, headers))
+            {
+                var entity = new SendMessageEntity
+                {
+                    subject = subject,
+                    content = content,
+                    toMailAddress = emailAddress
+                };
+                SendToSO(oaURL, entity);
+            }
+        }
+
+        /// <summary>
+        /// 按指邮箱地址发送消息内容
+        /// </summary>
+        /// <param name="alertLines"></param>
+        /// <param name="subject"></param>
+        /// <param name="content"></param>
+        private static void sendMessage(string emailAddress, string subject, DataTable dt)
+        {
+            var oaURL = ConfigurationManager.AppSettings["SOUrl"];
+            var oaUser = ConfigurationManager.AppSettings["SOUser"];
+            var oaPwd = ConfigurationManager.AppSettings["SOPwd"];
+            var headers = new WebHeaderCollection();
+            headers.Add("Authorization", "Basic bWFnaWM6MTIzNA==");
+            if (WebApiMethod.Login(oaURL + "/Token", oaUser, oaPwd, headers))
+            {
+                var entity = new SendMessageEntity
+                {
+                    subject = subject,
+                    toMailAddress = emailAddress,
+                    dtForEmail = dt
+                };
+                SendToSO(oaURL, entity);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="SOUrl"></param>
+        /// <param name="entity"></param>
+        private static void SendToSO(string SOUrl, SendMessageEntity entity)
+        {
+            var requestJson = JsonConvert.SerializeObject(entity);
+            Logger.Writer($"===============================================================\r\n推送内容：\r\n" + requestJson);
+            var resultJson = WebApiMethod.PostMethod(SOUrl + "/api/MessageRecords/SendAlertMessage", requestJson, "application/json", true);
+            Logger.Writer($"OA操作结果\r\n{resultJson}\r\n===============================================================");
+
+            var result = JsonConvert.DeserializeObject<WebApiResponse>(resultJson);
+            if (result.RecordCount <= 0)
+            {
+                throw new Exception(result.data.ToString());
+            }
+        }
+        #endregion
+
+    }
+}
