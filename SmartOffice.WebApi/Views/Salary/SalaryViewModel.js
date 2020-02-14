@@ -33,6 +33,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
             //当前月份
             self.currentYearMonth = ko.observable();
 
+            //关键字
+            self.KeyValue = ko.observable();
+
             self.fields = ko.observableArray();
 
             self.results = ko.observableArray();
@@ -67,7 +70,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                         isAuto: true,
                         isNavigator: false,
                         fields: self.fields,
-                        models: self.results
+                        models: self.results,
+                        issum: true
                     });
 
                     var criteria = {
@@ -155,13 +159,58 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                             type: "POST",
                             dataType: "json",
                             contentType: "application/json",
-                            data: JSON.stringify(obj)
+                            data: JSON.stringify(obj),
+                            issum: true
                         };
                         self.SalaryGridView.dataLoading(args);
+
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
+
+                //查询按钮
+                self.btnSearchEvent = function (value) {
+                    try {
+                        if (Common.Utilities.isEmpty(self.currentSolutionId())) {
+                            toastr.error("请选择薪资方案");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.currentYearMonth())) {
+                            toastr.error("请选择月份");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.KeyValue())) {
+                            toastr.error("请输入关键字");
+                            return false;
+                        }
+                        //获取薪资状态表数据
+                        getSalaryStatusData(self.currentYearMonth());
+
+                        var obj = {
+                            solution: self.currentSolutionId(),
+                            date: self.currentYearMonth(),
+                            keyvalue: self.KeyValue()
+                        };
+
+                        //获取薪资明细
+                        self.fields([]);
+                        self.results([]);
+                        //报表没有参数
+                        var args = {
+                            url: "api/Salary/GetSalaryDetail",
+                            type: "POST",
+                            dataType: "json",
+                            contentType: "application/json",
+                            data: JSON.stringify(obj),
+                            issum: true
+                        };
+                        self.SalaryGridView.dataLoading(args);
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
 
                 //选择薪酬方案
                 self.selectSolutionChangedEvent = function (value) {
@@ -185,9 +234,11 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                 type: "POST",
                                 dataType: "json",
                                 contentType: "application/json",
-                                data: JSON.stringify(obj)
+                                data: JSON.stringify(obj),
+                                issum: true
                             };
                             self.SalaryGridView.dataLoading(args);
+                            //self.CalcSumNum();
                         }
                     } catch (e) {
                         app.message(e);
@@ -219,9 +270,11 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                             type: "POST",
                             dataType: "json",
                             contentType: "application/json",
-                            data: JSON.stringify(obj)
+                            data: JSON.stringify(obj),
+                            issum: true
                         };
                         self.SalaryGridView.dataLoading(args);
+                        //self.CalcSumNum();
                     } catch (e) {
                         app.message(e);
                     }
@@ -252,9 +305,11 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                             type: "POST",
                             dataType: "json",
                             contentType: "application/json",
-                            data: JSON.stringify(obj)
+                            data: JSON.stringify(obj),
+                            issum: true
                         };
                         self.SalaryGridView.dataLoading(args);
+                        //self.CalcSumNum();
                     } catch (e) {
                         app.message(e);
                     }
@@ -297,7 +352,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //提交审核
                 self.sbumitApproveEvent = function () {
@@ -374,7 +429,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
             }
 
@@ -618,6 +673,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                 //打开原始单据
                                 var AimArrData = []; var AimArrData1 = []; var RemarksText = ""; var RemarksText1 = "";
                                 self.results().forEach(function (item, index) {
+                                    //if (index < self.results().length && !item["IsSumLine"]) {
                                     if (item["私人记账"] === "否") {
                                         let newItem = {};
                                         ko.utils.arrayForEach([selectedData], function (_item, _index) {
@@ -674,6 +730,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                             AimArrData1.push(_newItem);
                                         }
                                     }
+                                    //}
                                 });
                                 if (AimArrData.length <= 0 && AimArrData1.length <= 0) {
                                     toastr.error("没有可分摊数据");
@@ -851,7 +908,27 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                         detailRemark = retRD.data.NormalRemark;
                                                     }
                                                 }
-                                                self.OpenRequestForm(obj, Arr, RequestRemark + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail, "Common", null);
+
+                                                /*查询有没有生成-【有：提示已经生成报销单，无：打开报销单界面】-开始*/
+                                                var criteria = {
+                                                    type: "Search",
+                                                    Parameter: {
+                                                        Conditions: [
+                                                            { FieldName: "InvDate", Operation: "EQUAL", ConditionValue: self.currentYearMonth(), Relationship: "AND" },
+                                                            { FieldName: "CostTypeCode", Operation: "EQUAL", ConditionValue: Arr[0]["CostTypeCode"], Relationship: "AND" },
+                                                            { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: Arr[0]["记账公司"], Relationship: "AND" },
+                                                            { FieldName: "Canceled", Operation: "NOT_EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                                                        ]
+                                                    }
+                                                };
+                                                var searchRequest = Common.Utilities.ajaxAsync("api/ReimbursementRequest/GetRecords", criteria);
+                                                if (searchRequest.RecordCount <= 0) {
+                                                    self.OpenRequestForm(obj, Arr, RequestRemark + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail, "Common", null);
+                                                } else {
+                                                    toastr.error(self.currentYearMonth() + "," + Arr[0]["公司"] + "," + Arr[0]["CostTypeName"] + "已添加报销单");
+                                                }
+                                                /*查询有没有生成-【有：提示已经生成报销单，无：打开报销单界面】-结束*/
+
                                             }
                                         }
                                         Arr = [];
@@ -881,11 +958,30 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                 if (BelongToUsers.RecordCount > 0) {
                                                     if (BelongToUsers.data.length === 1) {
                                                         //有挂账人采取报销
-                                                        self.OpenRequestForm(obj, Arr, RequestRemark + "【私人记账】" + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail, "Private", BelongToUsers.data[0]);
+
+                                                        /*查询有没有生成-【有：提示已经生成报销单，无：打开报销单界面】-开始*/
+                                                        var criteria1 = {
+                                                            type: "Search",
+                                                            Parameter: {
+                                                                Conditions: [
+                                                                    { FieldName: "InvDate", Operation: "EQUAL", ConditionValue: self.currentYearMonth(), Relationship: "AND" },
+                                                                    { FieldName: "CostTypeCode", Operation: "EQUAL", ConditionValue: Arr[0]["CostTypeCode"], Relationship: "AND" },
+                                                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: Arr[0]["记账公司"], Relationship: "AND" },
+                                                                    { FieldName: "Canceled", Operation: "NOT_EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                                    { FieldName: "EmployeePersonId", Operation: "EQUAL", ConditionValue: BelongToUsers.data[0].EmployeeId, Relationship: "AND" }
+                                                                ]
+                                                            }
+                                                        };
+                                                        var searchRequest1 = Common.Utilities.ajaxAsync("api/ReimbursementRequest/GetRecords", criteria1);
+                                                        if (searchRequest1.RecordCount <= 0) {
+                                                            self.OpenRequestForm(obj, Arr, RequestRemark + "【私人记账】" + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail, "Private", BelongToUsers.data[0]);
+                                                        } else {
+                                                            toastr.error("【私人记账】" + self.currentYearMonth() + "," + Arr[0]["公司"] + "," + Arr[0]["CostTypeName"] + ",挂账人【" + BelongToUsers.data[0].EmployeeName + "】已添加报销单");
+                                                        }
+                                                        /*查询有没有生成-【有：提示已经生成报销单，无：打开报销单界面】-结束*/
                                                     }
                                                     //不同挂账人分开报销
                                                     if (BelongToUsers.data.length > 1) {
-
                                                         ko.utils.arrayForEach(BelongToUsers.data, function (itm, idx) {
                                                             let SameBelongUser = [];
                                                             ko.utils.arrayForEach(Arr, function (_itm, _idx) {
@@ -893,7 +989,27 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                                     SameBelongUser.push(_itm);
                                                                 }
                                                             });
-                                                            self.OpenRequestForm(obj, SameBelongUser, RequestRemark + "【私人记账】" + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail, "Private", itm);
+
+                                                            /*查询有没有生成-【有：提示已经生成报销单，无：打开报销单界面】-开始*/
+                                                            var criteria1 = {
+                                                                type: "Search",
+                                                                Parameter: {
+                                                                    Conditions: [
+                                                                        { FieldName: "InvDate", Operation: "EQUAL", ConditionValue: self.currentYearMonth(), Relationship: "AND" },
+                                                                        { FieldName: "CostTypeCode", Operation: "EQUAL", ConditionValue: Arr[0]["CostTypeCode"], Relationship: "AND" },
+                                                                        { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: Arr[0]["记账公司"], Relationship: "AND" },
+                                                                        { FieldName: "Canceled", Operation: "NOT_EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                                        { FieldName: "EmployeePersonId", Operation: "EQUAL", ConditionValue: itm.EmployeeId, Relationship: "AND" }
+                                                                    ]
+                                                                }
+                                                            };
+                                                            var searchRequest1 = Common.Utilities.ajaxAsync("api/ReimbursementRequest/GetRecords", criteria1);
+                                                            if (searchRequest1.RecordCount <= 0) {
+                                                                self.OpenRequestForm(obj, SameBelongUser, RequestRemark + "【私人记账】" + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail, "Private", itm);
+                                                            } else {
+                                                                toastr.error("【私人记账】" + self.currentYearMonth() + "," + Arr[0]["公司"] + "," + Arr[0]["CostTypeName"] + ",挂账人【" + itm.EmployeeName + "】已添加报销单");
+                                                            }
+                                                            /*查询有没有生成-【有：提示已经生成报销单，无：打开报销单界面】-结束*/
                                                         });
                                                     }
                                                 }

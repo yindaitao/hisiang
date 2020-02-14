@@ -179,7 +179,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 挂账用户编码
         /// </summary>
-        System.Int32?  BelongToUserId { get; set; }
+        System.String  BelongToUserId { get; set; }
         
         /// <summary>
         /// 用户编码名称

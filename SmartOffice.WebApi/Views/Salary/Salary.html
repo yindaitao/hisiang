@@ -14,11 +14,11 @@
                 <div class="viewform-body">
                     <div class="Salary">
                         <div class="row">
-                            <div class="col-sm-5">
-                                <div class="col-sm-2">
+                            <div class="col-sm-3">
+                                <div class="col-sm-5">
                                     <label class="control-label">薪酬方案</label>
                                 </div>
-                                <div class="col-sm-8">
+                                <div class="col-md-7 col-sm-pull-2">
                                     <select class="form-control input-xs"
                                             data-bind="options:solutionList,optionsText:'Name',
                                                                 optionsValue:'Code',
@@ -32,7 +32,7 @@
                                 <div class="col-sm-5">
                                     <label class="control-label">薪酬月份</label>
                                 </div>
-                                <div class="col-sm-7">
+                                <div class="col-md-7 col-sm-pull-2">
                                     <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
                                                                                  ,bindField:currentYearMonth
                                                                                  ,bindSelectType:'Month'
@@ -41,13 +41,30 @@
                                     </my-inputdatebox>
                                 </div>
                             </div>
+                            <div class="col-sm-4">
+                                <div class="row">
+                                    <!--<div class="col-sm-2">
+                                        <select class="form-control input-xs">
+                                            <option>请选择</option>
+                                            <option>按记账公司</option>
+                                            <option>按姓名</option>
+                                        </select>
+                                    </div>-->
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="请输入关键字" data-bind="value:KeyValue">
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <button type="button" class="btn btn-default btn-xs" style="margin-top:-1px;" data-bind="click: btnSearchEvent">查找</button>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="col-sm-2 text-center">
                                 <!-- ko if:SalaryStatus.Approve()==='No'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryCalculateEvent">薪资计算</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryRecalculateEvent,enable:results()!==null && results().length > 0">重算</button>
                                 <!-- /ko -->
                             </div>
-                            <div class="col-sm-4 text-right">
+                            <div class="col-sm-1 text-right">
                                 <!--ko if:SalaryStatus.Canceled()==='No'-->
                                 <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Pending'-->
                                 <span class="label label-info label-tag-lg">审批中</span>

@@ -26,6 +26,7 @@ MagicBox.GridView = function () {
         lineIsEdit: null,//是否可以对此行的单元格进行编辑，默认true可以编辑。
         requestDataType: null,//请求数据的类型，WebAPIRequest对象的type类型参数
         dataLoadCompleted: null,//数量加载成功后执行回调
+        issum: null//加载完成回调函数
     }
     /*----------------------------------------------------------------*/
     //初始化绑定对象
@@ -665,6 +666,7 @@ MagicBox.GridView = function () {
         parameters.models = options === undefined || options.models === undefined ? null : options.models;
         parameters.fields = options === undefined || options.fields === undefined ? null : options.fields;
         parameters.lineIsEdit = options === undefined || options.lineIsEdit === undefined ? null : options.lineIsEdit;
+        parameters.issum = options === undefined || options.issum === undefined ? null : options.issum;
         /*----------------------*/
         //判断HTML中是否已创建过html代码
         if ($("#" + parameters.tableId + " .MagicBox-GridView-body").length <= 0) {
@@ -750,10 +752,14 @@ MagicBox.GridView = function () {
             parameters.lineIsEdit = options === undefined || options.lineIsEdit === undefined ? null : options.lineIsEdit;
             parameters.requestDataType = options === undefined || options.requestDataType === undefined ? "Initialize" : options.requestDataType;
             parameters.dataLoadCompleted = options.dataLoadCompleted;
+            parameters.issum = options === undefined || options.issum === undefined ? null : options.issum;
             //加载数据
             self.refresh();
+
             //设备导航条可以使用
             self.isPageEdit(true);
+
+
         } catch (e) {
             throw e;
         }
@@ -825,6 +831,22 @@ MagicBox.GridView = function () {
         try {
             if (parameters.isAuto) {
                 parameters.models(null);
+                //加合计行
+                if (parameters.issum && entities.length > 1) {
+                    let _item = {}; let num = 0;
+                    ko.utils.arrayForEach(parameters.fields(), function (item, index) {
+                        if (item.issum) {
+                            num = 0;
+                            ko.utils.arrayForEach(entities, function (itm, idx) {
+                                num += parseFloat(itm[item.Name]);
+                            });
+                            _item[item.Name] = parseFloat(num).toFixed(2);
+                        }
+                    });
+                    _item["IsSumLine"] = true;
+                    entities.push(_item);
+                }
+
                 parameters.models(entities);
             }
             else {
@@ -873,6 +895,7 @@ MagicBox.GridView = function () {
                 ResetWidth();
             }
             /*-----------------------------------------*/
+
         } catch (e) {
             alert(e);
             throw e;

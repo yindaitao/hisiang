@@ -47,6 +47,10 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         public int index { get; set; }
         /// <summary>
+        /// 是否参与合计
+        /// </summary>
+        public bool issum { get; set; }
+        /// <summary>
         /// 字段名称
         /// </summary>
         public string Name { get; set; }

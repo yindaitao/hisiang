@@ -114,6 +114,17 @@
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:VisOrderSalaryItemEvent">重新排序</button>
                                                 </div>
+                                                <div class="col-sm-5">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <input class="form-control input-xs" type="text" placeholder="请输入名称关键字" data-bind="value:SalaryItemKeyValue">
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:btnSearchSalaryItemEvent">查询</button>
+                                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:btnRefreshSalaryItemEvent">重置</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
                                             <div id="HtmlStringTemplate-item-gridview" class="SalarySolutionLines-gridview">
                                                 <table>
