@@ -54,7 +54,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 客服/客服团队
         /// </summary>
-        System.Int32?  ServiceId { get; set; }
+        System.String  ServiceId { get; set; }
         
         /// <summary>
         /// 客服/客服团队名称
@@ -107,9 +107,14 @@ namespace SmartOffice.Models
         System.String  GroupName { get; set; }
         
         /// <summary>
-        /// 母公司所在国家
+        /// 母公司所在国家编码
         /// </summary>
-        System.String  GroupCountry { get; set; }
+        System.String  GroupCountryCode { get; set; }
+        
+        /// <summary>
+        /// 母公司所在国家名称
+        /// </summary>
+        System.String  GroupCountryName { get; set; }
         
         /// <summary>
         /// 是否上市

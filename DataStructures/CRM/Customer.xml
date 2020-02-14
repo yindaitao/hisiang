@@ -31,7 +31,7 @@
       <Field Name="Owner" Description="负责人/负责团队名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="OwnerId"  RightField="UserId"/>
       <Field Name="AssignDate" Description="指派时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
-      <Field Name="ServiceId" Description="客服/客服团队" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="ServiceId" Description="客服/客服团队" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Service" Description="客服/客服团队名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="ServiceId"  RightField="UserId"/>
 
       <Field Name="CustCode" Description="客户编码" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -56,7 +56,10 @@
 
       <Field Name="GroupCode" Description="母公司编码" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="GroupName" Description="母公司名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="GroupCountry" Description="母公司所在国家" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <!--<Field Name="GroupCountry" Description="母公司所在国家" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>-->
+      
+      <Field Name="GroupCountryCode" Description="母公司所在国家编码" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="GroupCountryName" Description="母公司所在国家名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Country" ShowField="Name" LeftField="GroupCountryName"  RightField="Code"/>
 
       <Field Name="isMarket" Description="是否上市" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emYesOrNo" Description="">

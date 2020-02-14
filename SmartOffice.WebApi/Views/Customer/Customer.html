@@ -266,7 +266,7 @@
                                             <div class="col-sm-8">
                                                 <div class="input-class">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-GroupName'
-                                                                                   ,bindField:Customer.GroupName
+                                                                                   ,bindField:Customer.GroupCode
                                                                                    ,bindTitle:'母公司'
                                                                                    ,selectEvent:selectCustomerEvent.bind(Customer,Customer,null)
                                                                                    ,changedEvent:changeCustomerEvent.bind(Customer,Customer)">
@@ -280,10 +280,10 @@
                                         <div class="col-sm-3">
                                             <div class="input-class">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                                   ,bindField:Customer.AreaName
-                                                                                   ,bindTitle:'国家'
-                                                                                   ,selectEvent:selectCompanyEvent.bind(Customer,Customer,null)
-                                                                                   ,changedEvent:changeCompanyEvent.bind(Customer,Customer)">
+                                                                                   ,bindField:Customer.GroupCountryName
+                                                                                   ,bindTitle:'母公司所在国家'
+                                                                                   ,selectEvent:selectParentCustomerEvent.bind(Customer,Customer,null)
+                                                                                   ,changedEvent:changeParentCustomerEvent.bind(Customer,Customer)">
                                                 </my-inputselectbox>
                                             </div>
                                         </div>
@@ -467,8 +467,8 @@
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-Service'
                                                                                    ,bindField:Customer.Service
                                                                                    ,bindTitle:'客服'
-                                                                                   ,selectEvent:selectCompanyEvent.bind(Customer,Customer,null)
-                                                                                   ,changedEvent:changeCompanyEvent.bind(Customer,Customer)">
+                                                                                   ,selectEvent:selectEmployeeCustomerEvent.bind(Customer,Customer,null)
+                                                                                   ,changedEvent:changeEmployeeCustomerEvent.bind(Customer,Customer)">
                                                     </my-inputselectbox>
                                                 </div>
                                             </div>

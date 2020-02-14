@@ -1307,10 +1307,10 @@ define(['Enumerator', 'CustomerModel'],
                     };
                 }
 
-                /////////////母公司/////////////////////////////////////////////////////////
+                /////////////母公司地区/////////////////////////////////////////////////////////
                 {
                     //记账公司
-                    self.selectCustomerEvent = function (obj, conditions) {
+                    self.selectParentCustomerEvent = function (obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
@@ -1321,8 +1321,8 @@ define(['Enumerator', 'CustomerModel'],
                             var args = {
                                 url: "api/Customer/GetRecords",
                                 isSingle: true,
-                                title: "母公司",
-                                searchField: "母公司",
+                                title: "母公司地区",
+                                searchField: "母公司地区",
                                 primaryKey: "CustName",
                                 init: {
                                     fields: [
@@ -1343,13 +1343,13 @@ define(['Enumerator', 'CustomerModel'],
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    obj.GroupCode(selectedData.CustCode);
-                                    obj.GroupName(selectedData.CustName);
+                                    obj.GroupCountryCode(selectedData.CustCode);
+                                    obj.GroupCountryName(selectedData.CustName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.GroupCode(null);
-                                        obj.GroupName(null);
+                                        obj.GroupCountryCode(null);
+                                        obj.GroupCountryName(null);
                                     }
                                 }
                             };
@@ -1360,11 +1360,11 @@ define(['Enumerator', 'CustomerModel'],
                     };
 
                     //值改变时触发
-                    self.changeCustomerEvent = function (obj, value) {
+                    self.changeParentCustomerEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
-                                obj.GroupCode(null);
-                                obj.GroupName(null);
+                                obj.GroupCountryCode(null);
+                                obj.GroupCountryName(null);
                                 return;
                             }
                             app.loading(true);
@@ -1382,14 +1382,108 @@ define(['Enumerator', 'CustomerModel'],
                             var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    obj.GroupCode(response.data[0].CustCode);
-                                    obj.GroupName(response.data[0].CustName);
+                                    obj.GroupCountryCode(response.data[0].CustCode);
+                                    obj.GroupCountryName(response.data[0].CustName);
                                 } else {
-                                    self.selectCustomerEvent(obj, conditions);
+                                    self.selectParentCustomerEvent(obj, conditions);
                                 }
                             } else {
-                                obj.GroupCode(null);
-                                obj.GroupName(null);
+                                obj.GroupCountryCode(null);
+                                obj.GroupCountryName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+                /////////////客服/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectEmployeeCustomerEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: true,
+                                title: "客服",
+                                searchField: "客服",
+                                primaryKey: "UserName",
+                                init: {
+                                    fields: [
+                                        { name: "UserCode", description: "编码", width: 100 },
+                                        { name: "UserName", description: "名称", width: 250 }
+
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserCode = ko.observable(entity.UserCode);
+                                    myself.UserName = ko.observable(entity.UserName);
+
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.ServiceId(selectedData.UserCode);
+                                    obj.Service(selectedData.UserName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.ServiceId(null);
+                                        obj.Service(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeEmployeeCustomerEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.ServiceId(null);
+                                obj.Service(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.ServiceId(response.data[0].UserCode);
+                                    obj.Service(response.data[0].UserName);
+                                } else {
+                                    self.selectEmployeeCustomerEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.ServiceId(null);
+                                obj.Service(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

@@ -36,40 +36,28 @@ namespace SmartOffice.BusinessLogic
             }
         }
 
-        /// <summary>
-        /// 返回一个新的编码
-        /// </summary>
-        /// <returns></returns>
-        public string GetNewCode()
-        {
-            var parser = new BusinessObjectParser();
-            var result = parser.SearchCounter<IQuestion>();
-            result = result == 0 ? 0 : result;
-            result++;
-            var resourceId = "OA" + result.ToString("0000");
-            return resourceId;
-        }
-        /// <summary>
-        /// 获取账户信息
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        public WebApiResponse GetQuestionAccounts(WebApiRequest request)
-        {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            if (cri.Conditions.Where(key => key.FieldName == "BPCode").Count() <= 0)
-            {
-                throw new Exception("请选择业务伙伴");
-            }
-            var parser = new BusinessObjectParser();
-            var result = parser.Search<IQuestion>(cri);
-            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-            return new WebApiResponse
-            {
-                RecordCount = result.BusinessObjects.Count,
-                data = result.BusinessObjects
-            };
-        }
+
+        ///// <summary>
+        ///// 获取账户信息
+        ///// </summary>
+        ///// <param name="request"></param>
+        ///// <returns></returns>
+        //public WebApiResponse GetQuestionAccounts(WebApiRequest request)
+        //{
+        //    var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+        //    if (cri.Conditions.Where(key => key.FieldName == "BPCode").Count() <= 0)
+        //    {
+        //        throw new Exception("请选择业务伙伴");
+        //    }
+        //    var parser = new BusinessObjectParser();
+        //    var result = parser.Search<IQuestion>(cri);
+        //    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+        //    return new WebApiResponse
+        //    {
+        //        RecordCount = result.BusinessObjects.Count,
+        //        data = result.BusinessObjects
+        //    };
+        //}
 
 
         

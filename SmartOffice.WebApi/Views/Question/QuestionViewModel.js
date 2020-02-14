@@ -6,8 +6,8 @@
         QuestionModel: "View/Models/QuestionModel",
     },
 });
-define(['Enumerator', 'QuestionModel', 'ChooseFormList'],
-    function (Enumerator, QuestionModel, ChooseFormList) {
+define(['Enumerator', 'QuestionModel'],
+    function (Enumerator, QuestionModel) {
         var QuestionViewModel = function (app, options) {
             var self = this;
 
@@ -69,7 +69,8 @@ define(['Enumerator', 'QuestionModel', 'ChooseFormList'],
                                                     FieldName: "DocEntry", Operation: "EQUAL"
                                                     //FieldName: "QuestionId", Operation: "EQUAL"
                                                     ,
-                                                    ConditionValue: options.baseObject.DocEntry()
+                                                    ConditionValue: options.baseObject.DocEntry(),
+                                                    Relationship: "AND"
                                                 },
                                             ],
                                         },
@@ -78,7 +79,7 @@ define(['Enumerator', 'QuestionModel', 'ChooseFormList'],
                                         if (response.RecordCount >= 1) {
 
                                             Common.Utilities.InitNewObject(myModel.Question, response.data[0], self.Question);
-
+                                            
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -239,6 +240,7 @@ define(['Enumerator', 'QuestionModel', 'ChooseFormList'],
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
+                                
                                 self.closing();
                                 app.loading(false);
                                 if (options.callback) {
