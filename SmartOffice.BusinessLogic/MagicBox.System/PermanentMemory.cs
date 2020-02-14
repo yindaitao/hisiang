@@ -469,6 +469,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.InvoiceDate = request.InvoiceDate;
                                     newObj.InvoiceNo = request.InvoiceNo;
                                     newObj.InvoiceQty = request.InvoiceQty;
+                                    newObj.Enclosure = request.Enclosure;
 
                                     foreach (var item in request.PaymentRequestDividingLines)//分摊明细
                                     {

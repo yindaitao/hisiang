@@ -201,6 +201,14 @@ namespace SmartOffice.Models
         /// </summary>
         System.Int32 InvoiceQty { get; set; }
 
+        /// <summary>
+        /// 附件
+        /// </summary>
+        System.String Enclosure { get; set; }
+
+        #endregion
+        #region Collection
+
         #endregion
         #region Collection
 

@@ -181,6 +181,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                    
                                 </div>
                                 <div class="col-sm-6">
                                     <div class="row">
@@ -323,6 +324,21 @@
                                         </div>
                                     </div>
                                     <!-- /ko -->
+                                    <div class="row">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">附件</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <div class="input-class">
+                                                <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(PaymentRequest.Enclosure())"
+                                                           params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                                </my-upload>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="row">

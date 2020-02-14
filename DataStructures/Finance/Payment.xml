@@ -164,6 +164,9 @@
       <Field Name="InvoiceNo" Description="发票号" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="InvoiceQty" Description="单据张数" DbType="int" PSize="" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
+      <Field Name="Enclosure" Description="附件" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+
     </Table>
     <!--分摊明细子表-->
     <Table Name="PaymentDividingLine" Description="付款申请分摊指定明细" Type="DocumentLine"  ClassName="PaymentDividingLine" CollectionClassName="PaymentDividingLines">

@@ -580,6 +580,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 附件
+        /// </summary>
+        [PropertyMapping(FieldName = "Enclosure", DbType = typeof(String))]
+        public System.String Enclosure
+        {
+            get { return this.GetPropertyValue<System.String>("Enclosure"); }
+            set { this.SetPropertyValue<System.String>("Enclosure", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

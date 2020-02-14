@@ -1282,6 +1282,21 @@ define([], function() {
                 }
             }, self.InvoiceQty);
 
+            //附件
+            self.Enclosure = ko.observable(entity.Enclosure);
+            self.Enclosure.subscribe(function (oldValue) {
+                //todo
+            }, self.Enclosure, "beforeChange");
+            self.Enclosure.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Enclosure);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function(oldValue) {
