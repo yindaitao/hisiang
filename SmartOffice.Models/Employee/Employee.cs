@@ -445,11 +445,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 挂账用户编码
         /// </summary>
-        [PropertyMapping(FieldName = "BelongToUserId", DbType = typeof(Int32))]
-        public System.Int32? BelongToUserId
+        [PropertyMapping(FieldName = "BelongToUserId", DbType = typeof(String))]
+        public System.String BelongToUserId
         {
-            get { return this.GetPropertyValue<System.Int32?>("BelongToUserId"); }
-            set { this.SetPropertyValue<System.Int32?>("BelongToUserId", value); }
+            get { return this.GetPropertyValue<System.String>("BelongToUserId"); }
+            set { this.SetPropertyValue<System.String>("BelongToUserId", value); }
         }
         
         /// <summary>
