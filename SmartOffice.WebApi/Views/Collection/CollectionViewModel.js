@@ -657,7 +657,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                 url: "api/BusinessPartner/GetRecords",
                                 isSingle: true,
                                 title: "收款公司",
-                                searchField: "名称",
+                                searchField: "公司名称",
                                 primaryKey: "BPName",
                                 init: {
                                     fields: [
@@ -810,7 +810,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                 url: "api/BusinessPartner/GetBusinessPartnerAccounts",
                                 isSingle: true,
                                 title: "业务伙伴账户信息",
-                                searchField: "账户名称",
+                                searchField: "开户名",
                                 primaryKey: "AccountName",
                                 init: {
                                     fields: [
@@ -930,7 +930,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                 url: "api/Bank/GetRecords",
                                 isSingle: true,
                                 title: "请选择银行",
-                                searchField: "名称",
+                                searchField: "银行",
                                 primaryKey: "BankName",
                                 init: {
                                     fields: [

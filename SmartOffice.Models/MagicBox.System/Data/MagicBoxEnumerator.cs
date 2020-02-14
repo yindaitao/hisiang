@@ -53,12 +53,16 @@ namespace MagicBox
             BySpecify,
 
             [Value("M")]
-            [Description("按表格指定")]
+            [Description("按表格指定人员发邮件")]
             ByMatrix,
 
             [Value("E")]
             [Description("对外发邮件")]
             ByEmail,
+
+            [Value("W")]
+            [Description("按表格指定人员发微信")]
+            ByMatrixSendWeChat,
 
         }
 
