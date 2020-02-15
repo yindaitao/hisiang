@@ -1745,6 +1745,8 @@ define([], function () {
                 }
             }, self.OperatingRemarks);
 
+            //私人费用人Id            self.EmployeePersonId = ko.observable(entity.EmployeePersonId);            self.EmployeePersonId.subscribe(function (oldValue) {                //todo            }, self.EmployeePersonId, "beforeChange");            self.EmployeePersonId.subscribe(function (newValue) {                if (self.UIStatus() !== undefined) {                    if (self.UIStatus() === "Original") {                        self.UIStatus("Modify");                        self.Status(true);                        myModel.Status(true);                    }                }            }, self.EmployeePersonId);            //私人费用人名称            self.EmployeePersonName = ko.observable(entity.EmployeePersonName);            self.EmployeePersonName.subscribe(function (oldValue) {                //todo            }, self.EmployeePersonName, "beforeChange");            self.EmployeePersonName.subscribe(function (newValue) {                if (self.UIStatus() !== undefined) {                    if (self.UIStatus() === "Original") {                        self.UIStatus("Modify");                        self.Status(true);                        myModel.Status(true);                    }                }            }, self.EmployeePersonName);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {
@@ -1760,8 +1762,6 @@ define([], function () {
                     myModel.Status(true);
                 }
             }, self.UIStatus);
-
-            //私人费用人Id            self.EmployeePersonId = ko.observable(entity.EmployeePersonId);            self.EmployeePersonId.subscribe(function (oldValue) {                //todo            }, self.EmployeePersonId, "beforeChange");            self.EmployeePersonId.subscribe(function (newValue) {                if (self.UIStatus() !== undefined) {                    if (self.UIStatus() === "Original") {                        self.UIStatus("Modify");                        self.Status(true);                        myModel.Status(true);                    }                }            }, self.EmployeePersonId);            //私人费用人名称            self.EmployeePersonName = ko.observable(entity.EmployeePersonName);            self.EmployeePersonName.subscribe(function (oldValue) {                //todo            }, self.EmployeePersonName, "beforeChange");            self.EmployeePersonName.subscribe(function (newValue) {                if (self.UIStatus() !== undefined) {                    if (self.UIStatus() === "Original") {                        self.UIStatus("Modify");                        self.Status(true);                        myModel.Status(true);                    }                }            }, self.EmployeePersonName);
 
             /***************************************************************************/
 
