@@ -5,21 +5,21 @@ using System.Text;
 using MagicBox;
 using MagicBox.Core;
 
-namespace SmartOffice.Models
+namespace MagicBox.Models
 {
     /// <summary>
-    /// 公司
+    /// 角色/职位
     /// </summary>
-    public class Company : BusinessObjectBase, ICompany
+    public class Role : BusinessObjectBase, IRole
     {
         /// <summary>
-        /// 公司
+        /// 角色/职位
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "Company")]
+		[PropertyMapping(PropertyType = true, TableName = "Role")]
         public override string TableName
         {
-            get { return "Company"; }
+            get { return "Role"; }
         }
         #region properties
         
@@ -38,10 +38,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo Activated
+        public MagicBoxEnumerator.emYesOrNo Activated
         {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated", value); }
         }
         
         /// <summary>
@@ -127,9 +127,9 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 编码
+        /// 付费的客户公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
         public System.String CompanyId
         {
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
@@ -137,9 +137,9 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 名称
+        /// 付费的客户公司
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
         public System.String CompanyName
         {
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
@@ -147,68 +147,47 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 简称
+        /// 编码
         /// </summary>
-        [PropertyMapping(FieldName = "ShortName", DbType = typeof(String))]
-        public System.String ShortName
+        [PropertyMapping(FieldName = "Code", DbType = typeof(String), IsPrimary = true)]
+        public System.String Code
         {
-            get { return this.GetPropertyValue<System.String>("ShortName"); }
-            set { this.SetPropertyValue<System.String>("ShortName", value); }
-        }
-
-        /// <summary>
-        /// 公司注册日期
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "RegiesterDate", DbType = typeof(DateTime))]
-        public System.DateTime? RegiesterDate
-        {
-            get { return this.GetPropertyValue<System.DateTime?>("RegiesterDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("RegiesterDate", value); }
+            get { return this.GetPropertyValue<System.String>("Code"); }
+            set { this.SetPropertyValue<System.String>("Code", value); }
         }
         
         /// <summary>
-        /// 公司法人
+        /// 名称
         /// </summary>
-        [PropertyMapping(FieldName = "Corporation", DbType = typeof(String))]
-        public System.String Corporation
+        [PropertyMapping(FieldName = "Name", DbType = typeof(String))]
+        public System.String Name
         {
-            get { return this.GetPropertyValue<System.String>("Corporation"); }
-            set { this.SetPropertyValue<System.String>("Corporation", value); }
-        }
-        
-        /// <summary>
-        /// 公司概述
-        /// </summary>
-        [PropertyMapping(FieldName = "Summary", DbType = typeof(String))]
-        public System.String Summary
-        {
-            get { return this.GetPropertyValue<System.String>("Summary"); }
-            set { this.SetPropertyValue<System.String>("Summary", value); }
+            get { return this.GetPropertyValue<System.String>("Name"); }
+            set { this.SetPropertyValue<System.String>("Name", value); }
         }
         
         /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        public Enumerator.emUIStatus UIStatus
+        public MagicBoxEnumerator.emUIStatus UIStatus
         {
             get
             {
-                var uistatus = Enumerator.emUIStatus.Original;
+                var uistatus = MagicBoxEnumerator.emUIStatus.Original;
                 switch ((this as IBusinessObjectStatus).Status)
                 {
                     case emBusinessObjectStatus.Original:
-                        uistatus = Enumerator.emUIStatus.Original;
+                        uistatus = MagicBoxEnumerator.emUIStatus.Original;
                         break;
                     case emBusinessObjectStatus.New:
-                        uistatus = Enumerator.emUIStatus.New;
+                        uistatus = MagicBoxEnumerator.emUIStatus.New;
                         break;
                     case emBusinessObjectStatus.Update:
-                        uistatus = Enumerator.emUIStatus.Modify;
+                        uistatus = MagicBoxEnumerator.emUIStatus.Modify;
                         break;
                     case emBusinessObjectStatus.Delete:
-                        uistatus = Enumerator.emUIStatus.Delete;
+                        uistatus = MagicBoxEnumerator.emUIStatus.Delete;
                         break;
                 }
                 return uistatus;
@@ -217,16 +196,16 @@ namespace SmartOffice.Models
             {
                 switch (value)
                 {
-                    case Enumerator.emUIStatus.New:
+                    case MagicBoxEnumerator.emUIStatus.New:
                         (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.New;
                         break;
-                    case Enumerator.emUIStatus.Delete:
+                    case MagicBoxEnumerator.emUIStatus.Delete:
                         (this as IBusinessObjectBase).Delete();
                         break;
-                    case Enumerator.emUIStatus.Modify:
+                    case MagicBoxEnumerator.emUIStatus.Modify:
                         (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
                         break;
-                    case Enumerator.emUIStatus.Original:
+                    case MagicBoxEnumerator.emUIStatus.Original:
                         (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Original;
                         break;
                 }
@@ -237,12 +216,12 @@ namespace SmartOffice.Models
         
         #endregion
         /// <summary>
-        /// 公司构造函数
+        /// 角色/职位构造函数
         /// </summary>
-        public Company()
+        public Role()
         {
             
-            this.ObjectType = "Company";
+            this.ObjectType = "Role";
         }
     }
 }
