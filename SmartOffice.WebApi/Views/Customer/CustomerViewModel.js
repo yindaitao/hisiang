@@ -768,6 +768,8 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                     //记账公司
                     self.selectAreaEvent = function (obj, conditions) {
                         try {
+                            
+
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                             ];
@@ -857,13 +859,14 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                     };
                 }
 
-                /////////////国家/////////////////////////////////////////////////////////
+                /////////////国家Country/////////////////////////////////////////////////////////
                 {
                     //记账公司
                     self.selectCountryEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "AreaCode", Operation: "EQUAL", ConditionValue: self.Customer.AreaCode(), Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -951,13 +954,14 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                     };
                 }
 
-                /////////////省份/////////////////////////////////////////////////////////
+                /////////////省份Province/////////////////////////////////////////////////////////
                 {
                     //记账公司
                     self.selectProvinceEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CountryCode", Operation: "EQUAL", ConditionValue: self.Customer.CountryCode(), Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -1045,13 +1049,14 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                     };
                 }
 
-                /////////////城市/////////////////////////////////////////////////////////
+                /////////////城市City/////////////////////////////////////////////////////////
                 {
                     //记账公司
                     self.selectCityEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "ProvinceCode", Operation: "EQUAL", ConditionValue: self.Customer.ProvinceCode(), Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -1139,13 +1144,14 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                     };
                 }
 
-                /////////////区县/////////////////////////////////////////////////////////
+                /////////////区县County/////////////////////////////////////////////////////////
                 {
                     //记账公司
                     self.selectCountyEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CityCode", Operation: "EQUAL", ConditionValue: self.Customer.CityCode(), Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;

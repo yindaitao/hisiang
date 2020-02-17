@@ -930,7 +930,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                 url: "api/Bank/GetRecords",
                                 isSingle: true,
                                 title: "请选择银行",
-                                searchField: "银行",
+                                searchField: "简码",
                                 primaryKey: "BankName",
                                 init: {
                                     fields: [

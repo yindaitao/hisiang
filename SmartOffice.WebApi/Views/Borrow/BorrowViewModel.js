@@ -616,6 +616,7 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                                     self.Borrow.BankAccount(selectedData.Account);
                                     self.Borrow.CommiessionCurrency(selectedData.Currency);
                                     self.Borrow.VoucherNo(selectedData.VoucherRoleO);
+                                    self.Borrow.PayDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -624,6 +625,7 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                                         self.Borrow.BankAccount(null);
                                         self.Borrow.CommiessionCurrency(null);
                                         self.Borrow.VoucherNo(null);
+                                        self.Borrow.PayDate(null);
                                     }
                                 }
                             };
@@ -642,6 +644,7 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                                 self.Borrow.BankAccount(null);
                                 self.Borrow.CommiessionCurrency(null);
                                 self.Borrow.VoucherNo(null);
+                                self.Borrow.PayDate(null);
                                 return;
                             }
                             app.loading(true);
@@ -676,6 +679,7 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                                     self.Borrow.BankAccount(response.data[0].Account);
                                     self.Borrow.CommiessionCurrency(response.data[0].Currency);
                                     self.Borrow.VoucherNo(response.data[0].VoucherRoleO);
+                                    self.Borrow.PayDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                                 } else {
                                     self.selectedBankNameEvent(conditions);
                                 }
@@ -685,6 +689,7 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                                 self.Borrow.BankAccount(null);
                                 self.Borrow.CommiessionCurrency(null);
                                 self.Borrow.VoucherNo(null);
+                                self.Borrow.PayDate(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
