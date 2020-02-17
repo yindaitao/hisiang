@@ -1600,6 +1600,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     self.Reimbursement.BankAccount(selectedData.Account);
                                     self.Reimbursement.CommiessionCurrency(selectedData.Currency);
                                     self.Reimbursement.VoucherNo(selectedData.VoucherRoleO);
+                                    self.Reimbursement.PayDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1608,6 +1609,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                         self.Reimbursement.BankAccount(null);
                                         self.Reimbursement.CommiessionCurrency(null);
                                         self.Reimbursement.VoucherNo(null);
+                                        self.Reimbursement.PayDate(null);
                                     }
                                 }
                             };
@@ -1633,6 +1635,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                 self.Reimbursement.BankAccount(null);
                                 self.Reimbursement.CommiessionCurrency(null);
                                 self.Reimbursement.VoucherNo(null);
+                                self.Reimbursement.PayDate(null);
                                 return;
                             }
                             app.loading(true);
@@ -1667,6 +1670,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     self.Reimbursement.BankAccount(response.data[0].Account);
                                     self.Reimbursement.CommiessionCurrency(response.data[0].Currency);
                                     self.Reimbursement.VoucherNo(response.data[0].VoucherRoleO);
+                                    self.Reimbursement.PayDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                                 } else {
                                     self.selectedBankNameEvent(conditions);
                                 }
@@ -1676,6 +1680,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                 self.Reimbursement.BankAccount(null);
                                 self.Reimbursement.CommiessionCurrency(null);
                                 self.Reimbursement.VoucherNo(null);
+                                self.Reimbursement.PayDate(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
