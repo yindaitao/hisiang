@@ -107,11 +107,11 @@ define(['Enumerator', 'QuestionModel', 'QuestionViewModel'],
             self.deleteEvent = function () {
                 try {
                     app.loading(true);
-                    
+
                     //获取选中行的 DocEntry
                     var Question = self.QuestionListGridView.selectedRow;
-                    
-                    if (Question.Closed()==='Yes') {
+
+                    if (Question.Closed() === 'Yes') {
                         app.message("已关闭问题不能刪除");
                         return false;
                     }
