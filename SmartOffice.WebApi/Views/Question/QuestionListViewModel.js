@@ -107,8 +107,14 @@ define(['Enumerator', 'QuestionModel', 'QuestionViewModel'],
             self.deleteEvent = function () {
                 try {
                     app.loading(true);
+                    
                     //获取选中行的 DocEntry
                     var Question = self.QuestionListGridView.selectedRow;
+                    
+                    if (Question.Closed()==='Yes') {
+                        app.message("已关闭问题不能刪除");
+                        return false;
+                    }
                     Question.UIStatus("Delete");
                     Common.Utilities.ajax("/api/Question/Save", ko.toJSON(Question), function (response) {
                         if (response.RecordCount >= 1) {
@@ -225,12 +231,38 @@ define(['Enumerator', 'QuestionModel', 'QuestionViewModel'],
 
                             LoadChildren: "NoLoad",
                             Conditions: cons,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
                         },
                     });
                 } catch (e) {
                     app.message(e);
                 }
             }
+
+            //advancedSearchEvent
+            //self.advancedSearchEvent = function (cons) {
+            //    try {
+            //        cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
+            //        //gridView 加载数据
+            //        self.BorrowRequestListGridView.dataLoading({
+            //            url: "api/BorrowRequest/GetRecords",
+            //            model: myBorrowRequestModel.BorrowRequest,
+            //            models: self.BorrowRequestList,
+            //            data: {
+
+            //                LoadChildren: "NoLoad",
+            //                Conditions: cons,
+            //                Sorts: [
+            //                    { FieldName: "DocEntry", type: "Descending" }
+            //                ]
+            //            },
+            //        });
+            //    } catch (e) {
+            //        app.message(e);
+            //    }
+            //}
 
             //导出
             self.exportEvent = function () {
