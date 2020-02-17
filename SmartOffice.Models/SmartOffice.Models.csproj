@@ -134,8 +134,8 @@
     <Compile Include="City\ICity.cs" />
     <Compile Include="Collection\Collection.cs" />
     <Compile Include="Collection\ICollection.cs" />
-    <Compile Include="Company\Company.cs" />
-    <Compile Include="Company\ICompany.cs" />
+    <Compile Include="MagicBox.System\Company\Company.cs" />
+    <Compile Include="MagicBox.System\Company\ICompany.cs" />
     <Compile Include="Contact\Contact.cs" />
     <Compile Include="Contact\IContact.cs" />
     <Compile Include="Contract\Contract.cs" />
@@ -358,8 +358,8 @@
     <Compile Include="Repayment\Repayment.cs" />
     <Compile Include="Repayment\RepaymentLine.cs" />
     <Compile Include="Repayment\RepaymentLines.cs" />
-    <Compile Include="Role\IRole.cs" />
-    <Compile Include="Role\Role.cs" />
+    <Compile Include="MagicBox.System\Role\IRole.cs" />
+    <Compile Include="MagicBox.System\Role\Role.cs" />
     <Compile Include="SalaryAdjust\ISalaryAdjust.cs" />
     <Compile Include="SalaryAdjust\SalaryAdjust.cs" />
     <Compile Include="SalaryBaseItem\ISalaryBaseItem.cs" />

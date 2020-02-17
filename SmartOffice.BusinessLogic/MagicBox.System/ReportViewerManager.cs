@@ -216,7 +216,7 @@ namespace MagicBox.BusinessLogic
 
             #region 检查报表是否有权限
             var response = this.GetRecordsForCompany(new Criteria(), currentUserId);
-            if (response.RecordCount <= 0) throw new Exception(response.data.ToString());
+            if (response.RecordCount < 0) throw new Exception(response.data.ToString());
             var reports = response.data as IList<Report>;
             CheckReportAuth(result, reports);
             #endregion

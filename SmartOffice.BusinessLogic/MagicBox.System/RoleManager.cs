@@ -1,14 +1,13 @@
-﻿using MagicBox.BusinessLogic;
-using MagicBox.Common.WebApi;
+﻿using MagicBox.Common.WebApi;
 using MagicBox.Core;
-using SmartOffice.Models;
+using MagicBox.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SmartOffice.BusinessLogic
+namespace MagicBox.BusinessLogic
 {
     /// <summary>
     /// 角色

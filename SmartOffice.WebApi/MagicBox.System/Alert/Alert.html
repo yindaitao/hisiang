@@ -16,7 +16,7 @@
                         <div class="row">
                             <div class="col-sm-8">
                                 <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                                <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
+                                <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===false && Alert.isRunning() === 'No'">删除</button>
                                 <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
                             </div>
                             <div class="col-sm-4">
@@ -191,6 +191,12 @@
                                             <!-- /ko -->
                                         </div>
                                     </div>
+
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <input class="form-control input-xs" type="text" placeholder="备注" data-bind="value:Alert.Remarks,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="row">
                                     <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
@@ -206,7 +212,8 @@
                                             <div class="panel-tab Alert-panel-tab">
                                                 <div class="row">
                                                     <div class="col-sm-12">
-                                                        <textarea class="form-control input-xs" rows="15" placeholder="查询条件"
+                                                        <label class="bg-success text-danger">此处必需是SQL语句；例如：SELECT N‘此处添加SQL语句’ AS [Content]</label>
+                                                        <textarea class="form-control input-xs" rows="14" placeholder="查询条件"
                                                                   data-bind="value:Alert.QueryString,valueUpdate:'afterkeydown'"></textarea>
                                                     </div>
                                                 </div>
@@ -261,11 +268,6 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-sm-12">
-                                        <textarea class="form-control input-xs" rows="4" placeholder="备注" data-bind="value:Alert.Remarks"></textarea>
                                     </div>
                                 </div>
                             </div>
