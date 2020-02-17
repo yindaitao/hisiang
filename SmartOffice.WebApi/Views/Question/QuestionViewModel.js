@@ -374,7 +374,7 @@ define(['Enumerator', 'QuestionModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/User/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     obj.DiscovererId(response.data[0].UserId);
@@ -468,7 +468,7 @@ define(['Enumerator', 'QuestionModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/User/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     obj.SolverId(response.data[0].UserId);
@@ -562,7 +562,7 @@ define(['Enumerator', 'QuestionModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/User/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     obj.ConfirmorId(response.data[0].UserId);
