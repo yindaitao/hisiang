@@ -905,7 +905,7 @@
     <Compile Include="Controllers\PrintReportController.cs" />
     <Compile Include="Controllers\ScheduleController.cs" />
     <Compile Include="Controllers\TripController.cs" />
-    <Compile Include="Controllers\WMTemplateController.cs" />
+    <Compile Include="Controllers\MagicBox.System\WMTemplateController.cs" />
     <Compile Include="Controllers\WorkRecordController.cs" />
     <Compile Include="Controllers\WriteOffForBorrowController.cs" />
     <Compile Include="Controllers\BorrowController.cs" />

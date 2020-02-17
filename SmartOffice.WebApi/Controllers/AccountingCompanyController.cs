@@ -11,6 +11,7 @@ using System.Web.Http;
 
 namespace SmartOffice.WebApi.Controllers
 {
+    [Authorize]
     public class AccountingCompanyController : ApiControllerManager
     {
         /// <summary>
