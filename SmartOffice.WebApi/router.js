@@ -180,7 +180,7 @@ define([
     CountyListViewModel,
     SourceListViewModel,
     PropertyListViewModel,
-    IndustryListViewModel,
+    IndustryListViewModel
 ) {
     return new function () {
         var self = this;
