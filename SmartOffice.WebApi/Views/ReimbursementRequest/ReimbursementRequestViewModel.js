@@ -116,14 +116,13 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     self.ReimbursementRequest.Remarks(options.baseObject.RemarksText);
                                     if (options.baseObject.FromType === "Common") {
                                         self.ReimbursementRequest.ReimbursementType("Share");
+                                        self.ReimbursementRequest.ShareType("Part");
                                     }
                                     if (options.baseObject.FromType === "Private") {
                                         self.ReimbursementRequest.ReimbursementType("Person");
                                         self.ReimbursementRequest.EmployeePersonId(options.baseObject.BelongUsers.EmployeeId);
                                         self.ReimbursementRequest.EmployeePersonName(options.baseObject.BelongUsers.EmployeeName);
                                     }
-
-                                    self.ReimbursementRequest.ShareType("Part");
                                     self.ReimbursementRequest.CostTypeCode(options.baseObject.Data[0].CostTypeCode);
                                     self.ReimbursementRequest.CostTypeName(options.baseObject.Data[0].CostTypeName);
                                     self.ReimbursementRequest.CostTypeType(options.baseObject.Type);
