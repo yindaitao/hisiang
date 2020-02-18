@@ -27,6 +27,16 @@
       <Field Name="BusinessTypeName" Description="单据描述" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="BusinessObject" ShowField="ObjectName" LeftField="BusinessType"  RightField="ObjectCode"/>
 
       <Field Name="QueryString" Description="查询名称" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+      <Field Name="DocType" Description="内外部类型" DbType="char" PSize="1" SSize="" DefaultValue="I" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emDocType" Description="内外部类型">
+          <ValidValue Name="Interal" Value="I" Description="内部单据"/>
+          <ValidValue Name="External" Value="E" Description="外部单据"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="ExternalFileName" Description="外部连接库名称" DbType="nvarchar(100)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="ExternalDll" Description="外部连接库" DbType="nvarchar(500)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
     </Table>
     <Table Name="ApprovalTemplateOriginator" Description="审批模板-创建者" Type="MasterDataLine"  ClassName="ApprovalTemplateOriginator" CollectionClassName="ApprovalTemplateOriginators">
       <Field Name="Code" Description="编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>

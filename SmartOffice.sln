@@ -130,11 +130,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Attendance", "Attendance", 
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF-41E4-4A07-B92D-10E2344E0E68}"
 	ProjectSection(SolutionItems) = preProject
+		DataStructures\Views\Backlog.sql = DataStructures\Views\Backlog.sql
 		DataStructures\Views\Backlog.xml = DataStructures\Views\Backlog.xml
 		DataStructures\Views\JournalEntry.sql = DataStructures\Views\JournalEntry.sql
 		DataStructures\Views\JournalEntry.xml = DataStructures\Views\JournalEntry.xml
 		DataStructures\Views\sql.sql = DataStructures\Views\sql.sql
-		DataStructures\Views\TaskList.sql = DataStructures\Views\TaskList.sql
 		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
 		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
 		DataStructures\Views\WriteOffForBorrow.sql = DataStructures\Views\WriteOffForBorrow.sql
@@ -181,6 +181,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CRM", "CRM", "{645C0CC3-8EC
 		DataStructures\CRM\Source.xml = DataStructures\CRM\Source.xml
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.WindowsServices.U8", "SmartOffice.WindowsServices.U8\SmartOffice.WindowsServices.U8.csproj", "{1D7F78B2-5382-4565-AF59-3871E2E38E5C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.Approve.Hisiang", "SmartOffice.Approve.Hisiang\SmartOffice.Approve.Hisiang.csproj", "{813EBC94-698F-44DD-836D-9C04B7B322E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.ExternalApproveServices", "SmartOffice.ExternalApproveServices\SmartOffice.ExternalApproveServices.csproj", "{2CA8C652-5CE0-4477-BB86-5F5E261CC1BC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -207,6 +213,18 @@ Global
 		{CE59A3F1-3B4F-478A-B001-102F9F65988C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CE59A3F1-3B4F-478A-B001-102F9F65988C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CE59A3F1-3B4F-478A-B001-102F9F65988C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D7F78B2-5382-4565-AF59-3871E2E38E5C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D7F78B2-5382-4565-AF59-3871E2E38E5C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D7F78B2-5382-4565-AF59-3871E2E38E5C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D7F78B2-5382-4565-AF59-3871E2E38E5C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{813EBC94-698F-44DD-836D-9C04B7B322E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{813EBC94-698F-44DD-836D-9C04B7B322E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{813EBC94-698F-44DD-836D-9C04B7B322E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{813EBC94-698F-44DD-836D-9C04B7B322E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2CA8C652-5CE0-4477-BB86-5F5E261CC1BC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2CA8C652-5CE0-4477-BB86-5F5E261CC1BC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2CA8C652-5CE0-4477-BB86-5F5E261CC1BC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2CA8C652-5CE0-4477-BB86-5F5E261CC1BC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

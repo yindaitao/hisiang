@@ -16,13 +16,13 @@ namespace MagicBox.Models
         /// 审批模板
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "ApprovalTemplate")]
+        [PropertyMapping(PropertyType = true, TableName = "ApprovalTemplate")]
         public override string TableName
         {
             get { return "ApprovalTemplate"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -32,7 +32,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 可用
         /// </summary>
@@ -43,7 +43,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated", value); }
         }
-        
+
         /// <summary>
         /// 创建人Id
         /// </summary>
@@ -53,7 +53,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-        
+
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -63,7 +63,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-        
+
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -74,7 +74,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-        
+
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -84,7 +84,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-        
+
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -94,7 +94,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-        
+
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -105,7 +105,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
             set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -145,7 +145,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 编码
         /// </summary>
@@ -155,7 +155,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Code"); }
             set { this.SetPropertyValue<System.String>("Code", value); }
         }
-        
+
         /// <summary>
         /// 名称
         /// </summary>
@@ -165,7 +165,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Name"); }
             set { this.SetPropertyValue<System.String>("Name", value); }
         }
-        
+
         /// <summary>
         /// 业务对象
         /// </summary>
@@ -195,7 +195,38 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("QueryString"); }
             set { this.SetPropertyValue<System.String>("QueryString", value); }
         }
-        
+
+        /// <summary>
+        /// 内外部类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "DocType", DbType = typeof(String), DefaultValue = "I")]
+        public MagicBoxEnumerator.emDocType DocType
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emDocType>("DocType"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emDocType>("DocType", value); }
+        }
+
+        /// <summary>
+        /// 外部连接库名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ExternalFileName", DbType = typeof(String))]
+        public System.String ExternalFileName
+        {
+            get { return this.GetPropertyValue<System.String>("ExternalFileName"); }
+            set { this.SetPropertyValue<System.String>("ExternalFileName", value); }
+        }
+
+        /// <summary>
+        /// 外部连接库
+        /// </summary>
+        [PropertyMapping(FieldName = "ExternalDll", DbType = typeof(String))]
+        public System.String ExternalDll
+        {
+            get { return this.GetPropertyValue<System.String>("ExternalDll"); }
+            set { this.SetPropertyValue<System.String>("ExternalDll", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>
@@ -243,7 +274,7 @@ namespace MagicBox.Models
         }
         #endregion
         #region Collection
-        
+
         /// <summary>
         /// 审批模板-创建者集合
         /// </summary>
@@ -252,7 +283,7 @@ namespace MagicBox.Models
         /// 审批模板-创建者集合
         /// </summary>
         public IApprovalTemplateOriginators ApprovalTemplateOriginators { get { return _ApprovalTemplateOriginators; } }
-        
+
         /// <summary>
         /// 审批模板-阶段集合
         /// </summary>
@@ -261,20 +292,20 @@ namespace MagicBox.Models
         /// 审批模板-阶段集合
         /// </summary>
         public IApprovalTemplateStages ApprovalTemplateStages { get { return _ApprovalTemplateStages; } }
-        
+
         #endregion
         /// <summary>
         /// 审批模板构造函数
         /// </summary>
         public ApprovalTemplate()
         {
-            
-            _ApprovalTemplateOriginators = new ApprovalTemplateOriginators(this);            
+
+            _ApprovalTemplateOriginators = new ApprovalTemplateOriginators(this);
             base.SetPropertyValue<IApprovalTemplateOriginators>("ApprovalTemplateOriginators", _ApprovalTemplateOriginators);
-            
-            _ApprovalTemplateStages = new ApprovalTemplateStages(this);            
+
+            _ApprovalTemplateStages = new ApprovalTemplateStages(this);
             base.SetPropertyValue<IApprovalTemplateStages>("ApprovalTemplateStages", _ApprovalTemplateStages);
-            
+
             this.ObjectType = "ApprovalTemplate";
         }
     }

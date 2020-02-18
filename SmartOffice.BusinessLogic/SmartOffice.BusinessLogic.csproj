@@ -190,6 +190,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\SmartOffice.ExternalApproveServices\SmartOffice.ExternalApproveServices.csproj">
+      <Project>{2ca8c652-5ce0-4477-bb86-5f5e261cc1bc}</Project>
+      <Name>SmartOffice.ExternalApproveServices</Name>
+    </ProjectReference>
     <ProjectReference Include="..\SmartOffice.Models\SmartOffice.Models.csproj">
       <Project>{f706a2f5-de13-4519-abc5-7c2842ce2252}</Project>
       <Name>SmartOffice.Models</Name>

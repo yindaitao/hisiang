@@ -2,6 +2,12 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //内外部类型
+    emDocType: ko.observableArray([
+        { Code: "Interal", Value: "I", Name: "内部单据", },
+        { Code: "External", Value: "E", Name: "外部单据", },
+    ]),
+
     //权限类型
     emAuthType: ko.observableArray([
         { Code: "Private", Value: "V", Name: "私有的", },

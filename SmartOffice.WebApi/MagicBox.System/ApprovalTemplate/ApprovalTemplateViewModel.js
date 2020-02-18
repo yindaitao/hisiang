@@ -148,6 +148,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
                 bindUIModel.Activated("Yes");
+                bindUIModel.DocType("Interal");
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
@@ -345,99 +346,17 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                 }
             }
 
-            ////////////////////////////////////////////////////////////////////////
-            //{
-            //    //获取用户
-            //    self.selectedUserEvent = function (line, conditions) {
-            //        try {
-            //            var conds = [
-            //                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", },
-            //            ];
-            //            if (conditions) {
-            //                conds = conditions;
-            //            }
-            //            var args = {
-            //                url: "api/User/GetUsers",
-            //                //isSingle: true,
-            //                title: "请选择用户",
-            //                searchField: "名称",
-            //                primaryKey: "UserId",
-            //                init: {
-            //                    fields: [
-            //                        { name: "UserName", description: "用户名称", width: 150 },
-            //                        { name: "OrganizationName", description: "组织机构", width: 250 },
-            //                        { name: "UserId", description: "用户编码", width: 80 },
-            //                    ]
-            //                },
-            //                model: function (User) {
-            //                    var myself = this;
-            //                    myself.Choosed = ko.observable(false);
-            //                    myself.UserName = ko.observable(User.UserName);
-            //                    myself.OrganizationName = ko.observable(User.OrganizationName);
-            //                    myself.UserId = ko.observable(User.UserId);
-            //                },
-            //                searchCriteria: {
-            //                    LoadChildren: "NoLoad",
-            //                    Conditions: conds
-            //                },
-            //                selectedCallBack: function (selectedData) {
-            //                    line.UserId(selectedData.UserId);
-            //                    line.UserName(selectedData.UserName);
-            //                    line.OrganizationName(selectedData.OrganizationName);
-            //                },
-            //                noSelectedValueCallBack: function () {
-            //                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-            //                        line.UserId(null);
-            //                        line.UserName(null);
-            //                        line.OrganizationName(null);
-            //                    }
-            //                }
-            //            }
-            //            Common.ChooseFormList.show(app, args);
-            //        } catch (e) {
-            //            app.message(e);
-            //        }
-            //    }
 
-            //    //用户值发生变化后触发
-            //    self.changeUserEvent = function (line, value) {
-            //        try {
-            //            app.loading(true);
-            //            var conditions = [
-            //                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
-            //            ];
-            //            //条件
-            //            var criteria = {
-            //                type: "Search",
-            //                Parameter: {
-            //                    LoadChildren: "NoLoad",
-            //                    Conditions: conditions,
-            //                },
-            //            };
-            //            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
-            //            if (response.RecordCount >= 1) {
-            //                if (response.RecordCount === 1) {
-            //                    line.UserId(response.data[0].UserId);
-            //                    line.UserName(response.data[0].UserName);
-            //                    line.OrganizationName(response.data[0].OrganizationName);
+            //上传文件
+            self.uploadComplatedEvent = function (line, fileObject) {
+                try {
+                    line.ExternalDll(fileObject[0].filePath);
+                    line.ExternalFileName(fileObject[0].rawFileName);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
 
-            //                } else {
-            //                    self.selectedUserEvent(line, conditions)
-            //                }
-            //            } else {
-            //                line.UserId(null);
-            //                line.UserName(null);
-            //                line.OrganizationName(null);
-            //                app.message("您输入的值不存在，请重新输入");
-            //            }
-            //        }
-            //        catch (e) {
-            //            app.message(e);
-            //        } finally {
-            //            app.loading(false);
-            //        }
-            //    }
-            //}
             //////////////////////////////////////////////////////////////////////
             {
                 //获取审批模板-阶段

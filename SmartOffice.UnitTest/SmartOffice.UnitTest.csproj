@@ -58,6 +58,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\SmartOffice.ExternalApproveServices\SmartOffice.ExternalApproveServices.csproj">
+      <Project>{2ca8c652-5ce0-4477-bb86-5f5e261cc1bc}</Project>
+      <Name>SmartOffice.ExternalApproveServices</Name>
+    </ProjectReference>
     <ProjectReference Include="..\SmartOffice.WindowsServices.Alert\SmartOffice.WindowsServices.Alert.csproj">
       <Project>{481F03FF-2A81-4386-9251-9DBAF2E8F938}</Project>
       <Name>SmartOffice.WindowsServices.Alert</Name>
