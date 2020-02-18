@@ -32,6 +32,27 @@ namespace SmartOffice.BusinessLogic
                 {
                     entity.CompanyId = companyId;
                     var result = Save(entity, currentUserId, parser);
+                    //判断是否备用金账户，如果是备用金账户，则添加到备用金管理里
+                    if (entity.IsPettyCash == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                    {
+                        var cri = new Criteria();
+                        var con = cri.Conditions.New();
+                        con.FieldName = "PettyCashCode";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = entity.Code;
+                        var resultPettyCash = parser.Search<IPettyCash>(cri);
+                        if (resultPettyCash.ResultFlag == false) throw new Exception(resultPettyCash.ResultMessage);
+                        var pettyCash = resultPettyCash.BusinessObjects.FirstOrDefault();
+                        if (pettyCash == null)
+                        {
+                            pettyCash = new PettyCash();
+                            pettyCash.CompanyId = entity.CompanyId;
+                            pettyCash.PettyCashCode = entity.Code;
+                            pettyCash.Balance = 0;
+                            var resultSavePettyCash = parser.Save<IPettyCash>(pettyCash);
+                            if (resultSavePettyCash.ResultFlag == false) throw new Exception(resultSavePettyCash.ResultMessage);
+                        }
+                    }
                     if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
                 }
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);

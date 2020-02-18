@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SmartOffice.BusinessLogic
+namespace MagicBox.BusinessLogic
 {
     /// <summary>
     /// 微信模板消息

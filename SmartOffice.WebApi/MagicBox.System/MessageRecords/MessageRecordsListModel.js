@@ -111,8 +111,8 @@ define(['Enumerator', 'MessageRecordsModel'],
                 try {
                     app.loading(true);
                     var handleDataList = [];
-                    line.isRead("Yes");
-                    line.UIStatus("Modify");
+                    line.isRead = "Yes";
+                    line.UIStatus = "Modify";
                     handleDataList.push(line);
 
                     Common.Utilities.ajax("api/MessageRecords/Save", ko.toJSON(handleDataList), function (response) {

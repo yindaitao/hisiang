@@ -6,10 +6,10 @@ using System.Net.Http;
 using System.Web.Http;
 using MagicBox.WebApi;
 using MagicBox.Common.WebApi;
-using SmartOffice.BusinessLogic;
-using SmartOffice.Models;
+using MagicBox.Models;
+using MagicBox.BusinessLogic;
 
-namespace SmartOffice.Controllers
+namespace MagicBox.Controllers
 {
     /// <summary>
     /// 付费客户

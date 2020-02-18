@@ -1,7 +1,6 @@
-﻿using MagicBox.Common.WebApi;
+﻿using MagicBox.BusinessLogic;
+using MagicBox.Common.WebApi;
 using MagicBox.Models;
-using MagicBox.WebApi;
-using SmartOffice.BusinessLogic;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,11 +8,12 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 
-namespace SmartOffice.WebApi.Controllers
+namespace MagicBox.WebApi.Controllers
 {
     /// <summary>
     /// 微信模板消息
     /// </summary>
+    [Authorize]
     public class WMTemplateController : ApiControllerManager
     {
         /// <summary>
@@ -28,7 +28,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new WMTemplateManager();
-                return manager.GetRecordsForCompany(request,CurrentUserId);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {

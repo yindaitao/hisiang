@@ -1,7 +1,6 @@
-﻿using MagicBox.Common.WebApi;
-using MagicBox.WebApi;
-using SmartOffice.BusinessLogic;
-using SmartOffice.Models;
+﻿using MagicBox.BusinessLogic;
+using MagicBox.Common.WebApi;
+using MagicBox.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +8,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 
-namespace SmartOffice.WebApi.Controllers
+namespace MagicBox.WebApi.Controllers
 {
     /// <summary>
     /// 角色

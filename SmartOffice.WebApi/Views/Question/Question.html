@@ -15,7 +15,9 @@
                     <div class="Question-frame">
                         <div class="row">
                             <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===true">添加</button>
+                            <!-- ko if:Question.Closed()==='No'-->
                             <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===true">删除</button>
+                            <!-- /ko -->
                             <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()===true">保存</button>
                             <button type="button" class="btn btn-default"
                                     data-bind="click:solveEvent,

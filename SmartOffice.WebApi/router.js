@@ -52,7 +52,12 @@
         CustomerListViewModel: "Views/Customer/CustomerListViewModel",
         ContactListViewModel: "Views/Contact/ContactListViewModel",
         
-        QuestionListViewModel: "Views/Question/QuestionListViewModel"
+        QuestionListViewModel: "Views/Question/QuestionListViewModel",
+        AreaListViewModel: "Views/Area/AreaListViewModel",
+        CountryListViewModel: "Views/Country/CountryListViewModel",
+        ProvinceListViewModel: "Views/Province/ProvinceListViewModel",
+        CityListViewModel: "Views/City/CityListViewModel",
+        CountyListViewModel: "Views/County/CountyListViewModel",
     }
 });
 define([
@@ -106,6 +111,11 @@ define([
     'CustomerListViewModel',
     'ContactListViewModel',
     'QuestionListViewModel',
+    'AreaListViewModel',
+    'CountryListViewModel',
+    'ProvinceListViewModel',
+    'CityListViewModel',
+    'CountyListViewModel',
     'Views/Common.js'
 ], function(
     ReimbursementRequestListViewModel,
@@ -156,9 +166,15 @@ define([
     EmpBaseSalaryViewModel,
     WorkReportListViewModel,
     CustomerListViewModel,
-    ContactListViewModel,
+        ContactListViewModel,
+
     
-    QuestionListViewModel
+        QuestionListViewModel,
+        AreaListViewModel,
+        CountryListViewModel,
+        ProvinceListViewModel,
+        CityListViewModel,
+        CountyListViewModel,
 ) {
     return new function() {
         var self = this;
@@ -776,6 +792,66 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Question/QuestionList.html",
                         factory: QuestionListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "AreaList":
+                    //地区
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Area/AreaList.html",
+                        factory: AreaListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "CountryList":
+                    //国家
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Country/CountryList.html",
+                        factory: CountryListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "ProvinceList":
+                    //省份
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Province/ProvinceList.html",
+                        factory: ProvinceListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "CityList":
+                    //城市
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/City/CityList.html",
+                        factory: CityListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "CountyList":
+                    //区县
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/County/CountyList.html",
+                        factory: CountyListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

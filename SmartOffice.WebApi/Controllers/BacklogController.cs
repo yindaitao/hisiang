@@ -10,6 +10,10 @@ using System.Web.Http;
 
 namespace SmartOffice.WebApi.Controllers
 {
+    /// <summary>
+    ///待办事项
+    /// </summary>
+    [Authorize]
     public class BacklogController : ApiControllerManager
     {
         /// <summary>
@@ -32,6 +36,6 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
-        
+
     }
 }

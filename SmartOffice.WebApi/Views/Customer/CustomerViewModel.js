@@ -768,6 +768,8 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                     //记账公司
                     self.selectAreaEvent = function (obj, conditions) {
                         try {
+                            
+
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                             ];
@@ -801,6 +803,14 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.AreaCode(selectedData.Code);
                                     obj.AreaName(selectedData.Name);
+                                    self.Customer.CountryCode(null);
+                                    self.Customer.CountryName(null);
+                                    self.Customer.ProvinceCode(null);
+                                    self.Customer.ProvinceName(null);
+                                    self.Customer.CityCode(null);
+                                    self.Customer.CityName(null);
+                                    self.Customer.CountyCode(null);
+                                    self.Customer.CountyName(null);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -821,6 +831,8 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.AreaCode(null);
                                 obj.AreaName(null);
+                                obj.CountryCode(null);
+                                obj.CountryName(null);
                                 return;
                             }
                             app.loading(true);
@@ -857,13 +869,14 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                     };
                 }
 
-                /////////////国家/////////////////////////////////////////////////////////
+                /////////////国家Country/////////////////////////////////////////////////////////
                 {
                     //记账公司
                     self.selectCountryEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "AreaCode", Operation: "EQUAL", ConditionValue: self.Customer.AreaCode(), Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -895,6 +908,12 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.CountryCode(selectedData.Code);
                                     obj.CountryName(selectedData.Name);
+                                    self.Customer.ProvinceCode(null);
+                                    self.Customer.ProvinceName(null);
+                                    self.Customer.CityCode(null);
+                                    self.Customer.CityName(null);
+                                    self.Customer.CountyCode(null);
+                                    self.Customer.CountyName(null);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -915,6 +934,9 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.CountryCode(null);
                                 obj.CountryName(null);
+                                obj.ProvinceCode(null);
+                                obj.ProvinceName(null);
+
                                 return;
                             }
                             app.loading(true);
@@ -951,13 +973,14 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                     };
                 }
 
-                /////////////省份/////////////////////////////////////////////////////////
+                /////////////省份Province/////////////////////////////////////////////////////////
                 {
                     //记账公司
                     self.selectProvinceEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CountryCode", Operation: "EQUAL", ConditionValue: self.Customer.CountryCode(), Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -989,6 +1012,10 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.ProvinceCode(selectedData.Code);
                                     obj.ProvinceName(selectedData.Name);
+                                    self.Customer.CityCode(null);
+                                    self.Customer.CityName(null);
+                                    self.Customer.CountyCode(null);
+                                    self.Customer.CountyName(null);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1045,13 +1072,14 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                     };
                 }
 
-                /////////////城市/////////////////////////////////////////////////////////
+                /////////////城市City/////////////////////////////////////////////////////////
                 {
                     //记账公司
                     self.selectCityEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "ProvinceCode", Operation: "EQUAL", ConditionValue: self.Customer.ProvinceCode(), Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -1083,6 +1111,8 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.CityCode(selectedData.Code);
                                     obj.CityName(selectedData.Name);
+                                    self.Customer.CountyCode(null);
+                                    self.Customer.CountyName(null);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1103,6 +1133,8 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.CityCode(null);
                                 obj.CityName(null);
+                                self.Customer.CountyCode(null);
+                                self.Customer.CountyName(null);
                                 return;
                             }
                             app.loading(true);
@@ -1139,13 +1171,14 @@ define(['Enumerator', 'CustomerModel','ContactModel'],
                     };
                 }
 
-                /////////////区县/////////////////////////////////////////////////////////
+                /////////////区县County/////////////////////////////////////////////////////////
                 {
                     //记账公司
                     self.selectCountyEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CityCode", Operation: "EQUAL", ConditionValue: self.Customer.CityCode(), Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;
