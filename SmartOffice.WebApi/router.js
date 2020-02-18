@@ -58,6 +58,9 @@
         ProvinceListViewModel: "Views/Province/ProvinceListViewModel",
         CityListViewModel: "Views/City/CityListViewModel",
         CountyListViewModel: "Views/County/CountyListViewModel",
+        SourceListViewModel: "Views/Source/SourceListViewModel",
+        PropertyListViewModel: "Views/Property/PropertyListViewModel",
+        IndustryListViewModel: "Views/Industry/IndustryListViewModel",
     }
 });
 define([
@@ -116,6 +119,9 @@ define([
     'ProvinceListViewModel',
     'CityListViewModel',
     'CountyListViewModel',
+    'SourceListViewModel',
+    'PropertyListViewModel',
+    'IndustryListViewModel',
     'Views/Common.js'
 ], function(
     ReimbursementRequestListViewModel,
@@ -166,15 +172,16 @@ define([
     EmpBaseSalaryViewModel,
     WorkReportListViewModel,
     CustomerListViewModel,
-        ContactListViewModel,
-
-    
-        QuestionListViewModel,
-        AreaListViewModel,
-        CountryListViewModel,
-        ProvinceListViewModel,
-        CityListViewModel,
-        CountyListViewModel,
+    ContactListViewModel,
+    QuestionListViewModel,
+    AreaListViewModel,
+    CountryListViewModel,
+    ProvinceListViewModel,
+    CityListViewModel,
+    CountyListViewModel,
+    SourceListViewModel,
+    PropertyListViewModel,
+    IndustryListViewModel,
 ) {
     return new function() {
         var self = this;
@@ -852,6 +859,42 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/County/CountyList.html",
                         factory: CountyListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "SourceList":
+                    //业务伙伴-来源
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Source/SourceList.html",
+                        factory: SourceListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "PropertyList":
+                    //业务伙伴-属性
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Property/PropertyList.html",
+                        factory: PropertyListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "IndustryList":
+                    //业务伙伴-行业
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Industry/IndustryList.html",
+                        factory: IndustryListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
