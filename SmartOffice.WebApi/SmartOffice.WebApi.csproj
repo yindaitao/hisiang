@@ -332,6 +332,15 @@
     <Content Include="Views\County\County.css" />
     <Content Include="Views\County\CountyList.html" />
     <Content Include="Views\County\CountyListViewModel.js" />
+    <Content Include="Views\Industry\Industry.css" />
+    <Content Include="Views\Industry\IndustryList.html" />
+    <Content Include="Views\Industry\IndustryListViewModel.js" />
+    <Content Include="Views\Source\Source.css" />
+    <Content Include="Views\Source\SourceList.html" />
+    <Content Include="Views\Source\SourceListViewModel.js" />
+    <Content Include="Views\Property\Property.css" />
+    <Content Include="Views\Property\PropertyList.html" />
+    <Content Include="Views\Property\PropertyListViewModel.js" />
     <Content Include="Views\Province\Province.css" />
     <Content Include="Views\Province\ProvinceList.html" />
     <Content Include="Views\Province\ProvinceListViewModel.js" />
