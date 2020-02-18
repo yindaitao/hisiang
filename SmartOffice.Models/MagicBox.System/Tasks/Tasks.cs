@@ -110,10 +110,10 @@ namespace MagicBox.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "HandleDate", DbType = typeof(DateTime))]
-        public System.DateTime HandleDate
+        public System.DateTime? HandleDate
         {
-            get { return this.GetPropertyValue<System.DateTime>("HandleDate"); }
-            set { this.SetPropertyValue<System.DateTime>("HandleDate", value); }
+            get { return this.GetPropertyValue<System.DateTime?>("HandleDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("HandleDate", value); }
         }
 
         #endregion
