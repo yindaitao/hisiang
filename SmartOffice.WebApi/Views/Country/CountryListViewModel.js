@@ -327,6 +327,7 @@ define(['Enumerator', 'CountryModel'],
                         app.loading(true);
                         var conditions = [
                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
                             
                         ];
                         //获取执行人

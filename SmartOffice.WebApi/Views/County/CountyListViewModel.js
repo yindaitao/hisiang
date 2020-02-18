@@ -281,7 +281,7 @@ define(['Enumerator', 'CountyModel'],
                             url: "api/City/GetRecords",
                             isSingle: true,
                             title: "选择城市",
-                            searchField: "名称",
+                            searchField: "城市名称",
                             primaryKey: "Code",
                             init: {
                                 fields: [
@@ -327,7 +327,7 @@ define(['Enumerator', 'CountyModel'],
                         app.loading(true);
                         var conditions = [
                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-
+                            { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
                         ];
                         //获取执行人
                         var criteria = {
