@@ -31,6 +31,18 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="MagicBox.Common">
+      <HintPath>..\Dlls\MagicBox.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="MagicBox.Core">
+      <HintPath>..\Dlls\MagicBox.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="MagicBox.Database">
+      <HintPath>..\Dlls\MagicBox.Database.dll</HintPath>
+    </Reference>
+    <Reference Include="MagicBox.Log">
+      <HintPath>..\Dlls\MagicBox.Log.dll</HintPath>
+    </Reference>
     <Reference Include="MagicBox.WindowsServices.Common">
       <HintPath>..\Dlls\WinServices\MagicBox.WindowsServices.Common.dll</HintPath>
     </Reference>
@@ -44,6 +56,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="U8SysSetting.cs" />
     <Compile Include="Vendor.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -51,6 +64,12 @@
     <Content Include="Template\Vendor.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SmartOffice.Models\SmartOffice.Models.csproj">
+      <Project>{f706a2f5-de13-4519-abc5-7c2842ce2252}</Project>
+      <Name>SmartOffice.Models</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

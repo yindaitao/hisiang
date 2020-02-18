@@ -394,6 +394,8 @@
     <Compile Include="StaffTransfer\StaffTransfer.cs" />
     <Compile Include="MagicBox.System\TempFilePath\ITempFilePath.cs" />
     <Compile Include="MagicBox.System\TempFilePath\TempFilePath.cs" />
+    <Compile Include="MagicBox.System\Tasks\ITasks.cs" />
+    <Compile Include="MagicBox.System\Tasks\Tasks.cs" />
     <Compile Include="Trip\ITrip.cs" />
     <Compile Include="Trip\ITripCompanion.cs" />
     <Compile Include="Trip\ITripCompanions.cs" />

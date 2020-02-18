@@ -75,6 +75,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 		DataStructures\MagicBox.System\Organization.xml = DataStructures\MagicBox.System\Organization.xml
 		DataStructures\MagicBox.System\PrintReport.xml = DataStructures\MagicBox.System\PrintReport.xml
 		DataStructures\MagicBox.System\Report.xml = DataStructures\MagicBox.System\Report.xml
+		DataStructures\MagicBox.System\Tasks.xml = DataStructures\MagicBox.System\Tasks.xml
 		DataStructures\MagicBox.System\User.xml = DataStructures\MagicBox.System\User.xml
 		DataStructures\MagicBox.System\WMTemplate.xml = DataStructures\MagicBox.System\WMTemplate.xml
 	EndProjectSection
