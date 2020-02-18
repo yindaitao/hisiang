@@ -917,7 +917,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                             { FieldName: "InvDate", Operation: "EQUAL", ConditionValue: self.currentYearMonth(), Relationship: "AND" },
                                                             { FieldName: "CostTypeCode", Operation: "EQUAL", ConditionValue: Arr[0]["CostTypeCode"], Relationship: "AND" },
                                                             { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: Arr[0]["记账公司"], Relationship: "AND" },
-                                                            { FieldName: "Canceled", Operation: "NOT_EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                                                            { FieldName: "Canceled", Operation: "NOT_EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                            { FieldName: "ReimbursementType", Operation: "EQUAL", ConditionValue: "Share", Relationship: "AND" }
                                                         ]
                                                     }
                                                 };
@@ -968,7 +969,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                                     { FieldName: "CostTypeCode", Operation: "EQUAL", ConditionValue: Arr[0]["CostTypeCode"], Relationship: "AND" },
                                                                     { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: Arr[0]["记账公司"], Relationship: "AND" },
                                                                     { FieldName: "Canceled", Operation: "NOT_EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                                                    { FieldName: "EmployeePersonId", Operation: "EQUAL", ConditionValue: BelongToUsers.data[0].EmployeeId, Relationship: "AND" }
+                                                                    { FieldName: "EmployeePersonId", Operation: "EQUAL", ConditionValue: BelongToUsers.data[0].EmployeeId, Relationship: "AND" },
+                                                                    { FieldName: "ReimbursementType", Operation: "EQUAL", ConditionValue: "Person", Relationship: "AND" }
                                                                 ]
                                                             }
                                                         };
@@ -999,7 +1001,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                                                         { FieldName: "CostTypeCode", Operation: "EQUAL", ConditionValue: Arr[0]["CostTypeCode"], Relationship: "AND" },
                                                                         { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: Arr[0]["记账公司"], Relationship: "AND" },
                                                                         { FieldName: "Canceled", Operation: "NOT_EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                                                        { FieldName: "EmployeePersonId", Operation: "EQUAL", ConditionValue: itm.EmployeeId, Relationship: "AND" }
+                                                                        { FieldName: "EmployeePersonId", Operation: "EQUAL", ConditionValue: itm.EmployeeId, Relationship: "AND" },
+                                                                        { FieldName: "ReimbursementType", Operation: "EQUAL", ConditionValue: "Person", Relationship: "AND" }
                                                                     ]
                                                                 }
                                                             };
