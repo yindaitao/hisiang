@@ -280,7 +280,7 @@ define(['Enumerator', 'ProvinceModel'],
                             url: "api/Area/GetRecords",
                             isSingle: true,
                             title: "选择国家",
-                            searchField: "名称",
+                            searchField: "国家名称",
                             primaryKey: "Code",
                             init: {
                                 fields: [
@@ -326,7 +326,7 @@ define(['Enumerator', 'ProvinceModel'],
                         app.loading(true);
                         var conditions = [
                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-
+                            { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
                         ];
                         //获取执行人
                         var criteria = {
