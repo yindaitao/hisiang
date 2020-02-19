@@ -321,6 +321,11 @@
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />
     <Content Include="Scripts\zoomify\zoomify.min.js" />
+    <Content Include="Views\JESetting\JESetting.css" />
+    <Content Include="Views\JESetting\JESetting.html" />
+    <Content Include="Views\JESetting\JESettingList.html" />
+    <Content Include="Views\JESetting\JESettingListViewModel.js" />
+    <Content Include="Views\JESetting\JESettingViewModel.js" />
     <Content Include="Views\AccountingCompany\AccountingCompany.css" />
     <Content Include="Views\AccountingCompany\AccountingCompany.html" />
     <Content Include="Views\AccountingCompany\AccountingCompanyList.html" />
@@ -335,6 +340,7 @@
     <Content Include="Views\Industry\Industry.css" />
     <Content Include="Views\Industry\IndustryList.html" />
     <Content Include="Views\Industry\IndustryListViewModel.js" />
+    <Content Include="Views\Models\JESettingModel.js" />
     <Content Include="Views\Source\Source.css" />
     <Content Include="Views\Source\SourceList.html" />
     <Content Include="Views\Source\SourceListViewModel.js" />
@@ -884,6 +890,7 @@
     <Compile Include="Controllers\AttendanceRecordController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\AreaController.cs" />
+    <Compile Include="Controllers\JESettingController.cs" />
     <Compile Include="Controllers\CityController.cs" />
     <Compile Include="Controllers\CountyController.cs" />
     <Compile Include="Controllers\ContactController.cs" />
