@@ -6,10 +6,11 @@
         CustomerModel: "Views/Models/CustomerModel",
         ContactModel: "Views/Models/ContactModel",
         ContactViewModel: "Views/Contact/ContactViewModel",
+        EventViewModel: "Views/Event/EventViewModel",
     },
 });
-define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel'],
-    function (Enumerator, CustomerModel, ContactModel) {
+define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','EventViewModel'],
+    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel) {
         var CustomerViewModel = function(app, options) {
             var self = this;
 
@@ -230,13 +231,64 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel'],
                         if (Common.Utilities.isEmpty(self.Customer.CustCode())) {
                             app.message("请输入公司编码");
                             return false;
-                        }
+                        } 
                         if (Common.Utilities.isEmpty(self.Customer.CustName())) {
                             app.message("请输入公司名称");
                             return false;
                         }
+                        //公司唯一判断
+                        if (self.Customer.CustName()) {
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    Conditions: [
+                                        { FieldName: "CustName", Operation: "EQUAL", ConditionValue: self.Customer.CustName(), Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company()}
+                                    ]
+                                }
+                            };
+                            Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function (response) {
+                                if (response.RecordCount >= 1) {
+                                    //有返回值
+                                    app.message("公司名称已被使用");
+                                    return false;
+
+                                }
+                                else {
+                                    Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
+                                        //执行成功
+                                        function (response) {
+                                            if (response.RecordCount >= 1) {
+                                                Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
+                                                self.Customer.UIStatus("Modify");
+                                                if (options.Method === "Search") {
+                                                    self.isSave(false);
+                                                    app.loading(false);
+                                                }
+                                                else {
+                                                    options.Models.splice(0, 0, new myModel.Customer(response.data));
+                                                    self.isSave(false);
+                                                }
+                                                toastr.success('保存成功!');
+                                                app.loading(false);
+                                                if (options.callback) {
+                                                    options.callback();
+                                                }
+                                            }
+                                            else {
+                                                app.message(response.data);
+                                            }
+                                        },
+                                        //执行错误
+                                        function (e) {
+                                            app.message(e);
+                                        }
+                                    );
+                                }
+                            });
+                        } 
                         //子对象删除行处理
-                        ContactDeleteDataList.forEach(function(line) {
+                        ContactDeleteDataList.forEach(function (line) {
                             self.Customer.ContactList().push(line);
                         });
                         InvoiceDeleteDataList.forEach(function (line) {
@@ -249,37 +301,8 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel'],
                             self.Customer.CustomerProperties().push(line);
                         });
 
-
-                        Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
-                            //执行成功
-                            function(response) {
-                                if (response.RecordCount >= 1) {
-                                    Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
-                                    self.Customer.UIStatus("Modify");
-                                    if (options.Method === "Search") {
-                                        self.isSave(false);
-                                        app.loading(false);
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.Customer(response.data));
-                                        self.isSave(false);
-                                    }
-                                    toastr.success('保存成功!');
-                                    app.loading(false);
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
-                                }
-                                else {
-                                    app.message(response.data);
-                                }
-                            },
-                            //执行错误
-                            function(e) {
-                                app.message(e);
-                            }
-                        );
-                    } catch (e) {
+                    }
+                    catch (e) {
                         app.message(e);
                     }
                 };
@@ -293,6 +316,35 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel'],
                     }
                 };
 
+                //添加事件事件
+                self.ContactNewCustomerEvent = function () {
+                    console.log(self.Customer.CustCode());
+                    try {
+                        var event = "Customer";
+                        var cc = self.Customer.CustCode();
+                        var cn = self.Customer.CustName();
+                        var obje = { cc, cn , event};
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "Event",
+                            BusinessObjectType: EventViewModel,
+                            html: "Views/Event/Event.html",
+                            Method: "Event",//New And Search
+                            Models: self.EventList,
+                            baseObject: obje,
+                            //callback: function () {
+                            //    self.ContactListGridView.refresh();
+                            //}
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+
+
                 //gridview添加行删除行处理
                 {
                     //联系人表格
@@ -301,40 +353,44 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel'],
                         var ContactDeleteDataList = [];
 
                         //添加行
-                        //self.ContactNewLineEvent = function() {
-                        //    try {
+                        self.ContactNewLinesEvent = function() {
+                            try {
                                 
-                        //        self.ContactGridView.addRow({
-                        //            CustCode: self.Customer.CustCode(),
-                        //            VisOrder: Common.Utilities.GetNextLineNum(self.ContactList().concat(ContactDeleteDataList)),
-                        //            UIStatus: "New"
-                        //        });
-                        //    } catch (e) {
-                        //        app.message(e);
-                        //    }
-                        //};
+                                self.ContactGridView.addRow({
+                                    CustCode: self.Customer.CustCode(),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.ContactList().concat(ContactDeleteDataList)),
+                                    UIStatus: "New"
+                                });
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
                         //添加事件
                         self.ContactNewLineEvent = function () {
+                            console.log(self.Customer.CustCode());
                             try {
+                                var cc = self.Customer.CustCode();
+                                var cn = self.Customer.CustName();
+                                var obje = { cc, cn};
                                 app.loading(true);
                                 var args = {
                                     app: app,
                                     BusinessObjectName: "Contact",
                                     BusinessObjectType: ContactViewModel,
                                     html: "Views/Contact/Contact.html",
-                                    Method: "New",//New And Search
+                                    Method: "Customer",//New And Search
                                     Models: self.ContactList,
-                                    baseObject: null,
-                                    callback: function () {
-                                        self.ContactListGridView.refresh();
-                                    }
+                                    baseObject: obje,
+                                    //callback: function () {
+                                    //    self.ContactListGridView.refresh();
+                                    //}
                                 };
                                 Common.Utilities.show(args);
                             } catch (e) {
                                 app.message(e);
                             }
                         }
-
 
 
                         //删除行

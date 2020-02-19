@@ -83,6 +83,7 @@
     <Compile Include="AccountingCompanyManager.cs" />
     <Compile Include="AttendanceRecordManager.cs" />
     <Compile Include="BacklogManager.cs" />
+    <Compile Include="JESettingManager.cs" />
     <Compile Include="CountyManager.cs" />
     <Compile Include="CountryManager.cs" />
     <Compile Include="AreaManager.cs" />
@@ -91,6 +92,7 @@
     <Compile Include="IndustryManager.cs" />
     <Compile Include="PropertyManager.cs" />
     <Compile Include="ProvinceManager.cs" />
+    <Compile Include="EventManager.cs" />
     <Compile Include="QuestionManager.cs" />
     <Compile Include="SourceManager.cs" />
     <Compile Include="CustomerManager.cs" />

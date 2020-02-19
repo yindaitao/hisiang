@@ -4,11 +4,12 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ContactModel: "Views/Models/ContactModel",
+        EventViewModel: "Views/Event/EventViewModel",
     },
 });
-define(['Enumerator', 'ContactModel'],
-    function(Enumerator, ContactModel) {
-        var ContactViewModel = function(app, options) {
+define(['Enumerator', 'ContactModel', 'EventViewModel'],
+    function (Enumerator, ContactModel, EventViewModel) {
+        var ContactViewModel = function (app, options) {
             var self = this;
 
             //对象名称
@@ -30,7 +31,7 @@ define(['Enumerator', 'ContactModel'],
             self.Contact = new myModel.Contact({});
 
             //ViewModel初始化
-            self.initialize = function() {
+            self.initialize = function () {
                 try {
                     /*-------------------------------------------------------------*/
                     //初始化数据
@@ -55,14 +56,24 @@ define(['Enumerator', 'ContactModel'],
                                             ]
                                         }
                                     };
-                                    Common.Utilities.ajax("api/Contact/GetRecords", JSON.stringify(criteria), function(response) {
+                                    Common.Utilities.ajax("api/Contact/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Contact, response.data[0], self.Contact);
                                         }
                                         flagData(true);
-                                    }, function(error) {
+                                    }, function (error) {
                                         throw error;
                                     });
+                                }
+                                break;
+                            case "Customer"://customer获得custcode，custname
+                                {
+                                    console.log(options.baseObject.cc);
+                                    CreateNewObject(myModel.Contact, "", self.Contact);
+                                    self.Contact.CustCode(options.baseObject.cc);
+                                    self.Contact.CustName(options.baseObject.cn);
+                                    flagData(true);
+
                                 }
                                 break;
                         }
@@ -73,7 +84,7 @@ define(['Enumerator', 'ContactModel'],
                     {
 
                         //gridView 加载数据状态
-                        ko.computed(function() {
+                        ko.computed(function () {
                             if (flagData() === true) {
                                 app.loading(false);
                             }
@@ -95,12 +106,12 @@ define(['Enumerator', 'ContactModel'],
 
 
             //关闭
-            self.closing = function(data, event) {
+            self.closing = function (data, event) {
                 var args = {
                     modelId: self.modelId,
                 };
                 if (self.isSave()) {
-                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function(result) {
+                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
                         if (result) {
                             app.ContactClose(args);
                         }
@@ -113,7 +124,7 @@ define(['Enumerator', 'ContactModel'],
             /*==============================================================================*/
 
             //新对象初始化赋值
-            var CreateNewObject = function(jsModel, data, bindUIModel) {
+            var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
                 bindUIModel.CreatorId(app.user.userId());
@@ -128,7 +139,7 @@ define(['Enumerator', 'ContactModel'],
             {
 
                 //窗体最大化按钮
-                self.winformMaxEvent = function(element) {
+                self.winformMaxEvent = function (element) {
                     try {
                         if ($(element).hasClass("max-max")) {
                             $("#" + self.modelId + " .content-frame").css("height", document.body.clientHeight - 220);
@@ -143,9 +154,9 @@ define(['Enumerator', 'ContactModel'],
                 }
 
                 //删除事件
-                self.deleteEvent = function() {
+                self.deleteEvent = function () {
                     try {
-                        app.message("确认要作废此数据？", "YesNo", function(result) {
+                        app.message("确认要作废此数据？", "YesNo", function (result) {
                             if (result) {
                                 app.loading(true);
                                 self.Contact.UIStatus("Delete");
@@ -158,7 +169,7 @@ define(['Enumerator', 'ContactModel'],
                 };
 
                 //保存事件
-                self.saveEvent = function(myself, event, callback) {
+                self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
                         if (Common.Utilities.isEmpty(self.Contact.ContactCode())) {
@@ -169,45 +180,72 @@ define(['Enumerator', 'ContactModel'],
                             app.message("请输入联系人名称");
                             return false;
                         }
-                        
-
-
-                        Common.Utilities.ajax("api/Contact/Save", ko.toJSON(self.Contact),
-                            //执行成功
-                            function(response) {
+                        if (Common.Utilities.isEmpty(self.Contact.Phone1())) {
+                            app.message("请输入联系人电话");
+                            return false;
+                        }
+                        if (self.Contact.Phone1()) {
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    Conditions: [
+                                        { FieldName: "Phone1", Operation: "EQUAL", ConditionValue: self.Contact.Phone1(), Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "OR" },
+                                        { FieldName: "Phone2", Operation: "EQUAL", ConditionValue: self.Contact.Phone1(), Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company()}
+                                    ]
+                                }
+                            };
+                            Common.Utilities.ajax("api/Contact/GetRecords", JSON.stringify(criteria), function (response) {
                                 if (response.RecordCount >= 1) {
-                                    Common.Utilities.InitNewObject(myModel.Contact, response.data, self.Contact);
-                                    self.Contact.UIStatus("Modify");
-                                    if (options.Method === "Search") {
-                                        self.isSave(false);
-                                        app.loading(false);
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.Contact(response.data));
-                                        self.isSave(false);
-                                    }
-                                    toastr.success('保存成功!');
-                                    app.loading(false);
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
+                                    //有返回值
+                                    app.message("电话1已被使用");
+                                    return false;
+
+                                } else {
+                                    Common.Utilities.ajax("api/Contact/Save", ko.toJSON(self.Contact),
+                                        //执行成功
+                                        function (response) {
+                                            if (response.RecordCount >= 1) {
+                                                Common.Utilities.InitNewObject(myModel.Contact, response.data, self.Contact);
+                                                self.Contact.UIStatus("Modify");
+                                                if (options.Method === "Search") {
+                                                    self.isSave(false);
+                                                    app.loading(false);
+                                                }
+                                                else {
+                                                    options.Models.splice(0, 0, new myModel.Contact(response.data));
+                                                    self.isSave(false);
+                                                }
+                                                toastr.success('保存成功!');
+                                                app.loading(false);
+                                                if (options.callback) {
+                                                    options.callback();
+                                                }
+                                            }
+                                            else {
+                                                app.message(response.data);
+                                            }
+                                        },
+                                        //执行错误
+                                        function (e) {
+                                            app.message(e);
+                                        }
+                                    );
                                 }
-                                else {
-                                    app.message(response.data);
-                                }
-                            },
-                            //执行错误
-                            function(e) {
-                                app.message(e);
-                            }
-                        );
-                    } catch (e) {
+
+
+                            });
+                        }
+
+                    }
+                    catch (e) {
                         app.message(e);
                     }
                 };
 
                 //添加事件
-                self.newEvent = function() {
+                self.newEvent = function () {
                     try {
                         CreateNewObject(myModel.Contact, "", self.Contact);
                     } catch (e) {
@@ -215,8 +253,35 @@ define(['Enumerator', 'ContactModel'],
                     }
                 };
 
+                //添加事件事件
+                self.ContactNewCustomerEvent = function () {
+
+                    try {
+                        var event = "Contact";
+                        var cc = self.Contact.ContactCode();
+                        var cn = self.Contact.ContactName();
+                        var obje = { cc, cn, event };
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "Event",
+                            BusinessObjectType: EventViewModel,
+                            html: "Views/Event/Event.html",
+                            Method: "Event",//New And Search
+                            Models: self.EventList,
+                            baseObject: obje,
+                            //callback: function () {
+                            //    self.ContactListGridView.refresh();
+                            //}
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
                 //获取一个新编码
-                self.getNewCodeEvent = function() {
+                self.getNewCodeEvent = function () {
                     try {
                         var newCcde = Common.Utilities.ajaxAsync("api/Contact/GetNewCode", null);
                         self.Contact.ContactCode(newCcde);
@@ -231,7 +296,7 @@ define(['Enumerator', 'ContactModel'],
                 /////////////记账公司/////////////////////////////////////////////////////////
                 {
                     //记账公司
-                    self.selectCompanyEvent = function(obj, conditions) {
+                    self.selectCompanyEvent = function (obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
@@ -252,7 +317,7 @@ define(['Enumerator', 'ContactModel'],
                                         { name: "FSType", description: "财务系统", width: 100 }
                                     ]
                                 },
-                                model: function(entity) {
+                                model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.ACCode = ko.observable(entity.ACCode);
@@ -264,11 +329,11 @@ define(['Enumerator', 'ContactModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function(selectedData) {
+                                selectedCallBack: function (selectedData) {
                                     obj.InvCompanyId(selectedData.ACCode);
                                     obj.InvCompanyName(selectedData.ACName);
                                 },
-                                noSelectedValueCallBack: function() {
+                                noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.InvCompanyId(null);
                                         obj.InvCompanyName(null);
@@ -282,7 +347,7 @@ define(['Enumerator', 'ContactModel'],
                     };
 
                     //值改变时触发
-                    self.changeCompanyEvent = function(obj, value) {
+                    self.changeCompanyEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.InvCompanyId(null);

@@ -61,6 +61,7 @@
         SourceListViewModel: "Views/Source/SourceListViewModel",
         PropertyListViewModel: "Views/Property/PropertyListViewModel",
         IndustryListViewModel: "Views/Industry/IndustryListViewModel",
+        EventListViewModel: "Views/Event/EventListViewModel",
     }
 });
 define([
@@ -123,6 +124,7 @@ define([
     'SourceListViewModel',
     'PropertyListViewModel',
     'IndustryListViewModel',
+    'EventListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -183,7 +185,8 @@ define([
     CountyListViewModel,
     SourceListViewModel,
     PropertyListViewModel,
-    IndustryListViewModel
+        IndustryListViewModel,
+        EventListViewModel
 ) {
     return new function () {
         var self = this;
@@ -909,6 +912,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Industry/IndustryList.html",
                         factory: IndustryListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "EventList":
+                    //事件
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Event/EventList.html",
+                        factory: EventListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

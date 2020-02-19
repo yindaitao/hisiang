@@ -134,6 +134,12 @@
     <Compile Include="City\ICity.cs" />
     <Compile Include="Collection\Collection.cs" />
     <Compile Include="Collection\ICollection.cs" />
+    <Compile Include="JESetting\IJESetting.cs" />
+    <Compile Include="JESetting\IJESettingLine.cs" />
+    <Compile Include="JESetting\IJESettingLines.cs" />
+    <Compile Include="JESetting\JESetting.cs" />
+    <Compile Include="JESetting\JESettingLine.cs" />
+    <Compile Include="JESetting\JESettingLines.cs" />
     <Compile Include="MagicBox.System\Company\Company.cs" />
     <Compile Include="MagicBox.System\Company\ICompany.cs" />
     <Compile Include="Contact\Contact.cs" />

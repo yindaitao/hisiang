@@ -51,6 +51,9 @@
       <Field Name="CumulClearMonth" Description="累计清除月份" DbType="nvarchar(30)" PSize="" SSize="" DefaultValue="01" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="SRDefaultOrgCode" Description="薪资报销单默认部门编码" DbType="nvarchar(30)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="OrganizationName" Description="薪资报销单默认部门名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="SRDefaultOrgCode"  RightField="Code"/>
+
+      <Field Name="CollDefaultOrgCode" Description="收款单默认部门编码" DbType="nvarchar(30)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="CollDefaultOrgName" Description="收款单默认部门名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="CollDefaultOrgCode"  RightField="Code"/>
     </Table>
   </TableStructure>
   <ObjectStructure>

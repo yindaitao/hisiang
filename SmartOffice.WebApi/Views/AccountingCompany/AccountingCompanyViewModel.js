@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        AccountingCompanyModel: "Views/Models/AccountingCompanyModel"
+        AccountingCompanyModel: "Views/Models/AccountingCompanyModel",
+        JESettingViewModel: "Views/JESetting/JESettingViewModel"
     }
 });
-define(['Enumerator', 'AccountingCompanyModel'],
-    function (Enumerator, AccountingCompanyModel) {
+define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel'],
+    function (Enumerator, AccountingCompanyModel, JESettingViewModel) {
         var AccountingCompanyViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -25,7 +26,7 @@ define(['Enumerator', 'AccountingCompanyModel'],
 
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
-  
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -71,7 +72,7 @@ define(['Enumerator', 'AccountingCompanyModel'],
                             app.loading(true);
                         }
                     });
-                    
+
                 }
                 catch (e) {
                     app.message(e);
@@ -105,7 +106,7 @@ define(['Enumerator', 'AccountingCompanyModel'],
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
             };
-            
+
             //事件处理
             {
                 //添加事件
@@ -179,6 +180,27 @@ define(['Enumerator', 'AccountingCompanyModel'],
                     }
                 };
 
+                //创建凭证模板
+                self.createJESettingEvent = function () {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            Method: "New",
+                            BusinessObjectName: "JESetting",
+                            BusinessObjectType: JESettingViewModel,
+                            html: "Views/JESetting/JESetting.html",
+                            Models: null,
+                            baseObject: null,
+                            callback: function () {
+
+                            }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
             }
 
             /////////////合作伙伴/////////////////////////////////////////////////////////
@@ -265,7 +287,7 @@ define(['Enumerator', 'AccountingCompanyModel'],
 
                                 obj.BPCode(response.data[0].BPCode);
                                 obj.BPName(response.data[0].BPName);
-                                
+
                             } else {
                                 self.selectBusinessNameEvent(obj, conditions);
                             }
