@@ -236,13 +236,14 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                             app.message("请输入公司名称");
                             return false;
                         }
-                        if (self.Customer.CustCode()) {
+                        //公司唯一判断
+                        if (self.Customer.CustName()) {
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
                                     Conditions: [
-                                        { FieldName: "CustName", Operation: "EQUAL", ConditionValue: self.Customer.CustName(), Relationship: "AND" }
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                        { FieldName: "CustName", Operation: "EQUAL", ConditionValue: self.Customer.CustName(), Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company()}
                                     ]
                                 }
                             };
@@ -252,7 +253,8 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                                     app.message("公司名称已被使用");
                                     return false;
 
-                                } else {
+                                }
+                                else {
                                     Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
                                         //执行成功
                                         function (response) {
@@ -283,19 +285,10 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                                         }
                                     );
                                 }
-
-
                             });
                         } 
-
-                    } catch (e) {
-                        app.message(e);
-                    }
-                        
-                            
-
                         //子对象删除行处理
-                        ContactDeleteDataList.forEach(function(line) {
+                        ContactDeleteDataList.forEach(function (line) {
                             self.Customer.ContactList().push(line);
                         });
                         InvoiceDeleteDataList.forEach(function (line) {
@@ -308,8 +301,10 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                             self.Customer.CustomerProperties().push(line);
                         });
 
-
-                        
+                    }
+                    catch (e) {
+                        app.message(e);
+                    }
                 };
 
                 //添加事件
@@ -358,18 +353,19 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                         var ContactDeleteDataList = [];
 
                         //添加行
-                        //self.ContactNewLineEvent = function() {
-                        //    try {
+                        self.ContactNewLinesEvent = function() {
+                            try {
                                 
-                        //        self.ContactGridView.addRow({
-                        //            CustCode: self.Customer.CustCode(),
-                        //            VisOrder: Common.Utilities.GetNextLineNum(self.ContactList().concat(ContactDeleteDataList)),
-                        //            UIStatus: "New"
-                        //        });
-                        //    } catch (e) {
-                        //        app.message(e);
-                        //    }
-                        //};
+                                self.ContactGridView.addRow({
+                                    CustCode: self.Customer.CustCode(),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.ContactList().concat(ContactDeleteDataList)),
+                                    UIStatus: "New"
+                                });
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
                         //添加事件
                         self.ContactNewLineEvent = function () {
                             console.log(self.Customer.CustCode());
@@ -395,7 +391,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                                 app.message(e);
                             }
                         }
-
 
 
                         //删除行

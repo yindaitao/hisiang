@@ -238,9 +238,11 @@ define(['Enumerator', 'ContactModel', 'EventViewModel'],
                             });
                         }
 
-                    } catch (e) {
+                    }
+                    catch (e) {
                         app.message(e);
                     }
+                };
 
                 //添加事件
                 self.newEvent = function () {

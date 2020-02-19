@@ -183,7 +183,8 @@ define(['Enumerator', 'BusinessPartnerModel'],
                                     //有返回值
                                     app.message("公司名称已被使用");
                                     return false;
-                                } else {
+                                }
+                                else {
                                     Common.Utilities.ajax("api/BusinessPartner/Save", ko.toJSON(self.BusinessPartner),
                                         //执行成功
                                         function (response) {
@@ -220,11 +221,9 @@ define(['Enumerator', 'BusinessPartnerModel'],
                         //子对象删除行处理
                         DeleteDataList.forEach(function (line) {
                             self.BusinessPartner.BusinessPartnerLines().push(line);
-                        });
-
-
-                        
-                    } catch (e) {
+                        }); 
+                    }
+                    catch (e) {
                         app.message(e);
                     }
                 };
