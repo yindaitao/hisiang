@@ -6,10 +6,11 @@
         CustomerModel: "Views/Models/CustomerModel",
         ContactModel: "Views/Models/ContactModel",
         ContactViewModel: "Views/Contact/ContactViewModel",
+        EventViewModel: "Views/Event/EventViewModel",
     },
 });
-define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel'],
-    function (Enumerator, CustomerModel, ContactModel) {
+define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','EventViewModel'],
+    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel) {
         var CustomerViewModel = function(app, options) {
             var self = this;
 
@@ -293,6 +294,35 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel'],
                     }
                 };
 
+                //添加事件事件
+                self.ContactNewCustomerEvent = function () {
+                    console.log(self.Customer.CustCode());
+                    try {
+                        var event = "Customer";
+                        var cc = self.Customer.CustCode();
+                        var cn = self.Customer.CustName();
+                        var obje = { cc, cn , event};
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "Event",
+                            BusinessObjectType: EventViewModel,
+                            html: "Views/Event/Event.html",
+                            Method: "Event",//New And Search
+                            Models: self.EventList,
+                            baseObject: obje,
+                            //callback: function () {
+                            //    self.ContactListGridView.refresh();
+                            //}
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+
+
                 //gridview添加行删除行处理
                 {
                     //联系人表格
@@ -315,19 +345,23 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel'],
                         //};
                         //添加事件
                         self.ContactNewLineEvent = function () {
+                            console.log(self.Customer.CustCode());
                             try {
+                                var cc = self.Customer.CustCode();
+                                var cn = self.Customer.CustName();
+                                var obje = { cc, cn};
                                 app.loading(true);
                                 var args = {
                                     app: app,
                                     BusinessObjectName: "Contact",
                                     BusinessObjectType: ContactViewModel,
                                     html: "Views/Contact/Contact.html",
-                                    Method: "New",//New And Search
+                                    Method: "Customer",//New And Search
                                     Models: self.ContactList,
-                                    baseObject: null,
-                                    callback: function () {
-                                        self.ContactListGridView.refresh();
-                                    }
+                                    baseObject: obje,
+                                    //callback: function () {
+                                    //    self.ContactListGridView.refresh();
+                                    //}
                                 };
                                 Common.Utilities.show(args);
                             } catch (e) {

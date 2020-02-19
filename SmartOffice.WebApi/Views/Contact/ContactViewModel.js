@@ -4,10 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ContactModel: "Views/Models/ContactModel",
+        EventViewModel: "Views/Event/EventViewModel",
     },
 });
-define(['Enumerator', 'ContactModel'],
-    function(Enumerator, ContactModel) {
+define(['Enumerator', 'ContactModel','EventViewModel'],
+    function (Enumerator, ContactModel, EventViewModel) {
         var ContactViewModel = function(app, options) {
             var self = this;
 
@@ -63,6 +64,16 @@ define(['Enumerator', 'ContactModel'],
                                     }, function(error) {
                                         throw error;
                                     });
+                                }
+                                break;
+                            case "Customer"://customer获得custcode，custname
+                                {
+                                    console.log(options.baseObject.cc);
+                                    CreateNewObject(myModel.Contact, "", self.Contact);
+                                    self.Contact.CustCode(options.baseObject.cc);
+                                    self.Contact.CustName(options.baseObject.cn);
+                                    flagData(true);
+                                    
                                 }
                                 break;
                         }
@@ -214,6 +225,33 @@ define(['Enumerator', 'ContactModel'],
                         app.message(e);
                     }
                 };
+
+                //添加事件事件
+                self.ContactNewCustomerEvent = function () {
+                    
+                    try {
+                        var event = "Contact";
+                        var cc = self.Contact.ContactCode();
+                        var cn = self.Contact.ContactName();
+                        var obje = { cc, cn, event };
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "Event",
+                            BusinessObjectType: EventViewModel,
+                            html: "Views/Event/Event.html",
+                            Method: "Event",//New And Search
+                            Models: self.EventList,
+                            baseObject: obje,
+                            //callback: function () {
+                            //    self.ContactListGridView.refresh();
+                            //}
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
 
                 //获取一个新编码
                 self.getNewCodeEvent = function() {
