@@ -9,9 +9,9 @@
         EventViewModel: "Views/Event/EventViewModel",
     },
 });
-define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','EventViewModel'],
+define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel'],
     function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel) {
-        var CustomerViewModel = function(app, options) {
+        var CustomerViewModel = function (app, options) {
             var self = this;
 
             //对象名称
@@ -57,7 +57,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
             self.CustomerPropertyGridView = new MagicBox.GridView();
 
             //ViewModel初始化
-            self.initialize = function() {
+            self.initialize = function () {
                 try {
                     /*-------------------------------------------------------------*/
                     //初始化数据
@@ -82,12 +82,12 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                                             ]
                                         }
                                     };
-                                    Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function(response) {
+                                    Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Customer, response.data[0], self.Customer);
                                         }
                                         flagData(true);
-                                    }, function(error) {
+                                    }, function (error) {
                                         throw error;
                                     });
                                 }
@@ -137,7 +137,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
 
 
                         //gridView 加载数据状态
-                        ko.computed(function() {
+                        ko.computed(function () {
                             var State1 = self.ContactGridView.loading();
                             var State2 = self.CustomerInvoiceGridView.loading();
                             var State3 = self.CustomerConsigneeGridView.loading();
@@ -162,12 +162,12 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
 
 
             //关闭
-            self.closing = function(data, event) {
+            self.closing = function (data, event) {
                 var args = {
                     modelId: self.modelId,
                 };
                 if (self.isSave()) {
-                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function(result) {
+                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
                         if (result) {
                             app.CustomerClose(args);
                         }
@@ -180,7 +180,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
             /*==============================================================================*/
 
             //新对象初始化赋值
-            var CreateNewObject = function(jsModel, data, bindUIModel) {
+            var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
                 bindUIModel.CreatorId(app.user.userId());
@@ -195,7 +195,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
             {
 
                 //窗体最大化按钮
-                self.winformMaxEvent = function(element) {
+                self.winformMaxEvent = function (element) {
                     try {
                         if ($(element).hasClass("max-max")) {
                             $("#" + self.modelId + " .content-frame").css("height", document.body.clientHeight - 220);
@@ -210,9 +210,9 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                 }
 
                 //删除事件
-                self.deleteEvent = function() {
+                self.deleteEvent = function () {
                     try {
-                        app.message("确认要作废此数据？", "YesNo", function(result) {
+                        app.message("确认要作废此数据？", "YesNo", function (result) {
                             if (result) {
                                 app.loading(true);
                                 self.Customer.UIStatus("Delete");
@@ -225,90 +225,89 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                 };
 
                 //保存事件
-                self.saveEvent = function(myself, event, callback) {
+                self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
                         if (Common.Utilities.isEmpty(self.Customer.CustCode())) {
                             app.message("请输入公司编码");
                             return false;
-                        } 
+                        }
                         if (Common.Utilities.isEmpty(self.Customer.CustName())) {
                             app.message("请输入公司名称");
                             return false;
                         }
-                        //公司唯一判断
                         if (self.Customer.CustName()) {
                             var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    Conditions: [
-                                        { FieldName: "CustName", Operation: "EQUAL", ConditionValue: self.Customer.CustName(), Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company()}
-                                    ]
-                                }
-                            };
-                            Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function (response) {
-                                if (response.RecordCount >= 1) {
-                                    //有返回值
-                                    app.message("公司名称已被使用");
-                                    return false;
-
-                                }
-                                else {
-                                    Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
-                                        //执行成功
-                                        function (response) {
-                                            if (response.RecordCount >= 1) {
-                                                Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
-                                                self.Customer.UIStatus("Modify");
-                                                if (options.Method === "Search") {
-                                                    self.isSave(false);
-                                                    app.loading(false);
-                                                }
-                                                else {
-                                                    options.Models.splice(0, 0, new myModel.Customer(response.data));
-                                                    self.isSave(false);
-                                                }
-                                                toastr.success('保存成功!');
-                                                app.loading(false);
-                                                if (options.callback) {
-                                                    options.callback();
-                                                }
-                                            }
-                                            else {
-                                                app.message(response.data);
-                                            }
-                                        },
-                                        //执行错误
-                                        function (e) {
-                                            app.message(e);
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "CustName", Operation: "EQUAL", ConditionValue: self.Customer.CustName(), Relationship: "AND" },
+                                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                            ]
                                         }
-                                    );
-                                }
-                            });
-                        } 
-                        //子对象删除行处理
-                        ContactDeleteDataList.forEach(function (line) {
-                            self.Customer.ContactList().push(line);
-                        });
-                        InvoiceDeleteDataList.forEach(function (line) {
-                            self.Customer.CustomerInvoices().push(line);
-                        });
-                        ConsigneeDeleteDataList.forEach(function (line) {
-                            self.Customer.CustomerConsignees().push(line);
-                        });
-                        PropertyDeleteDataList.forEach(function (line) {
-                            self.Customer.CustomerProperties().push(line);
-                        });
+                                    };
+                                    Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function(response) {
+                                        if (response.RecordCount >= 1) {
+                                            app.message("公司名称重复");
+                                            return false;
+                                        } else {
+                                            //子对象删除行处理
+                                            ContactDeleteDataList.forEach(function (line) {
+                                                self.Customer.ContactList().push(line);
+                                            });
+                                            InvoiceDeleteDataList.forEach(function (line) {
+                                                self.Customer.CustomerInvoices().push(line);
+                                            });
+                                            ConsigneeDeleteDataList.forEach(function (line) {
+                                                self.Customer.CustomerConsignees().push(line);
+                                            });
+                                            PropertyDeleteDataList.forEach(function (line) {
+                                                self.Customer.CustomerProperties().push(line);
+                                            });
 
-                    }
-                    catch (e) {
+
+                                            Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
+                                                //执行成功
+                                                function (response) {
+                                                    if (response.RecordCount >= 1) {
+                                                        Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
+                                                        self.Customer.UIStatus("Modify");
+                                                        if (options.Method === "Search") {
+                                                            self.isSave(false);
+                                                            app.loading(false);
+                                                        }
+                                                        else {
+                                                            console.log(options.Models);
+                                                            options.Models.splice(0, 0, new myModel.Customer(response.data));
+                                                            self.isSave(false);
+                                                        }
+                                                        toastr.success('保存成功!');
+                                                        app.loading(false);
+                                                        if (options.callback) {
+                                                            options.callback();
+                                                        }
+                                                    }
+                                                    else {
+                                                        app.message(response.data);
+                                                    }
+                                                },
+                                                //执行错误
+                                                function (e) {
+                                                    app.message(e);
+                                                }
+                                            );
+                                        }
+                                        
+                                    });
+                        }
+                        
+                    } catch (e) {
                         app.message(e);
                     }
                 };
 
                 //添加事件
-                self.newEvent = function() {
+                self.newEvent = function () {
                     try {
                         CreateNewObject(myModel.Customer, "", self.Customer);
                     } catch (e) {
@@ -323,7 +322,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                         var event = "Customer";
                         var cc = self.Customer.CustCode();
                         var cn = self.Customer.CustName();
-                        var obje = { cc, cn , event};
+                        var obje = { cc, cn, event };
                         app.loading(true);
                         var args = {
                             app: app,
@@ -353,26 +352,25 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                         var ContactDeleteDataList = [];
 
                         //添加行
-                        self.ContactNewLinesEvent = function() {
-                            try {
-                                
-                                self.ContactGridView.addRow({
-                                    CustCode: self.Customer.CustCode(),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.ContactList().concat(ContactDeleteDataList)),
-                                    UIStatus: "New"
-                                });
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
+                        //self.ContactNewLineEvent = function() {
+                        //    try {
 
+                        //        self.ContactGridView.addRow({
+                        //            CustCode: self.Customer.CustCode(),
+                        //            VisOrder: Common.Utilities.GetNextLineNum(self.ContactList().concat(ContactDeleteDataList)),
+                        //            UIStatus: "New"
+                        //        });
+                        //    } catch (e) {
+                        //        app.message(e);
+                        //    }
+                        //};
                         //添加事件
                         self.ContactNewLineEvent = function () {
                             console.log(self.Customer.CustCode());
                             try {
                                 var cc = self.Customer.CustCode();
                                 var cn = self.Customer.CustName();
-                                var obje = { cc, cn};
+                                var obje = { cc, cn };
                                 app.loading(true);
                                 var args = {
                                     app: app,
@@ -393,8 +391,9 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                         }
 
 
+
                         //删除行
-                        self.ContactDeleteLineEvent = function() {
+                        self.ContactDeleteLineEvent = function () {
                             try {
                                 var line = self.ContactGridView.selectedRow;
                                 if (Common.Utilities.isEmpty(line)) {
@@ -421,7 +420,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                         var InvoiceDeleteDataList = [];
 
                         //添加行
-                        self.InvoiceNewLineEvent = function() {
+                        self.InvoiceNewLineEvent = function () {
                             try {
                                 self.CustomerInvoiceGridView.addRow({
                                     //CustCode: self.Customer.CustCode(),
@@ -436,7 +435,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
 
 
                         //删除行
-                        self.InvoiceDeleteLineEvent = function() {
+                        self.InvoiceDeleteLineEvent = function () {
                             try {
                                 var line = self.CustomerInvoiceGridView.selectedRow;
                                 if (Common.Utilities.isEmpty(line)) {
@@ -463,7 +462,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                         var ConsigneeDeleteDataList = [];
 
                         //添加行
-                        self.ConsigneeNewLineEvent = function() {
+                        self.ConsigneeNewLineEvent = function () {
                             try {
                                 self.CustomerConsigneeGridView.addRow({
                                     //CustCode: self.Customer.CustCode(),
@@ -478,7 +477,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
 
 
                         //删除行
-                        self.ConsigneeDeleteLineEvent = function() {
+                        self.ConsigneeDeleteLineEvent = function () {
                             try {
                                 var line = self.CustomerConsigneeGridView.selectedRow;
                                 if (Common.Utilities.isEmpty(line)) {
@@ -521,7 +520,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
 
 
                         //删除行
-                        self.PropertyDeleteLineEvent = function() {
+                        self.PropertyDeleteLineEvent = function () {
                             try {
                                 var line = self.CustomerPropertyGridView.selectedRow;
                                 if (Common.Utilities.isEmpty(line)) {
@@ -545,7 +544,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                 }
 
                 //获取一个新编码
-                self.getNewCodeEvent = function() {
+                self.getNewCodeEvent = function () {
                     try {
                         var newCcde = Common.Utilities.ajaxAsync("api/Customer/GetNewCode", null);
                         self.Customer.CustCode(newCcde);
@@ -560,7 +559,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                 /////////////记账公司/////////////////////////////////////////////////////////
                 {
                     //记账公司
-                    self.selectCompanyEvent = function(obj, conditions) {
+                    self.selectCompanyEvent = function (obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
@@ -581,7 +580,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                                         { name: "FSType", description: "财务系统", width: 100 }
                                     ]
                                 },
-                                model: function(entity) {
+                                model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.ACCode = ko.observable(entity.ACCode);
@@ -593,11 +592,11 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function(selectedData) {
+                                selectedCallBack: function (selectedData) {
                                     obj.InvCompanyId(selectedData.ACCode);
                                     obj.InvCompanyName(selectedData.ACName);
                                 },
-                                noSelectedValueCallBack: function() {
+                                noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.InvCompanyId(null);
                                         obj.InvCompanyName(null);
@@ -611,7 +610,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                     };
 
                     //值改变时触发
-                    self.changeCompanyEvent = function(obj, value) {
+                    self.changeCompanyEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.InvCompanyId(null);
@@ -674,7 +673,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                                     fields: [
                                         { name: "Code", description: "编码", width: 100 },
                                         { name: "Name", description: "名称", width: 250 }
-                                        
+
                                     ]
                                 },
                                 model: function (entity) {
@@ -682,7 +681,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                                     myself.Choosed = ko.observable(false);
                                     myself.Code = ko.observable(entity.Code);
                                     myself.Name = ko.observable(entity.Name);
-                                   
+
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -846,7 +845,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                     //记账公司
                     self.selectAreaEvent = function (obj, conditions) {
                         try {
-                            
+
 
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
@@ -1445,7 +1444,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                 }
 
                 /////////////母公司地区/////////////////////////////////////////////////////////
-                
+
                 {
                     //记账公司
                     self.selectParentCountryEvent = function (obj, conditions) {
@@ -1657,7 +1656,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                     //                    fields: [
                     //                        { name: "CustCode", description: "名称", width: 100 },
                     //                        { name: "CustName", description: "税率", width: 250 },
-                                            
+
                     //                    ]
                     //                },
                     //                model: function (entity) {
@@ -1665,7 +1664,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                     //                    myself.Choosed = ko.observable(false);
                     //                    myself.Code = ko.observable(entity.Code);
                     //                    myself.Name = ko.observable(entity.Name);
-                                        
+
                     //                },
                     //                searchCriteria: {
                     //                    LoadChildren: "NoLoad",
@@ -1674,7 +1673,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                     //                selectedCallBack: function (selectedData) {
                     //                    line.VatCode(selectedData.Code);
                     //                    line.VatName(selectedData.Name);
-                                        
+
                     //                },
                     //                noSelectedValueCallBack: function () {
                     //                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1737,11 +1736,11 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel','Event
                     //}
 
 
-                    
+
 
                 }
 
-                
+
             }
 
         };

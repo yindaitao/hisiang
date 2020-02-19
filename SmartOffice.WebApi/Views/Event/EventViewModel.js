@@ -246,7 +246,7 @@ define(['Enumerator', 'EventModel'],
                                     self.isSave(false);
                                 }
                                 else {
-                                    options.Models.splice(0, 0, new myModel.Event(response.data));
+                                    //options.Models.splice(0, 0, new myModel.Event(response.data));
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
