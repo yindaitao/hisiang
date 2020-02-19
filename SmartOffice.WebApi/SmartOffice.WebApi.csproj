@@ -347,6 +347,11 @@
     <Content Include="Views\Event\EventListViewModel.js" />
     <Content Include="Views\Event\EventViewModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
+    <Content Include="Views\Notice\MyNotice.css" />
+    <Content Include="Views\Notice\MyNotice.html" />
+    <Content Include="Views\Notice\MyNoticeList.html" />
+    <Content Include="Views\Notice\MyNoticeListViewModel.js" />
+    <Content Include="Views\Notice\MyNoticeViewModel.js" />
     <Content Include="Views\Source\Source.css" />
     <Content Include="Views\Source\SourceList.html" />
     <Content Include="Views\Source\SourceListViewModel.js" />
