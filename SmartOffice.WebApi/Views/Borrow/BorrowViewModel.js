@@ -288,7 +288,7 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                         app.message(e);
                     }
                 };
-                
+
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
@@ -324,7 +324,7 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                             function (response) {
                                 if (response.RecordCount >= 1) {
                                     console.log("保存");
-                                    
+
                                     if (options.Method === "Search") {
                                         if (options.callback) {
                                             options.callback();

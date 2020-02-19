@@ -4,6 +4,7 @@ using MagicBox.Models;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,13 +21,15 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         public static void Instance(ApprovalNoteManager manager)
         {
+            //内部单据使用
             manager.ApproveNoticeInteralEvent += Manager_ApproveNoticeInteralEvent;
-
+            //系统外部单据使用
             manager.ApproveNoticeExternalEvent += Manager_ApproveNoticeExternalEvent;
         }
 
         /// <summary>
         /// 此方法中，不需要考虑事务的问题，因为事项已在上游事件中处理
+        /// 内部单据使用
         /// </summary>
         /// <param name="parser"></param>
         /// <param name="bo"></param>
@@ -86,7 +89,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.InvDate = request.InvDate;
                                     newObj.PersonName = request.PersonName;
                                     newObj.EmployeePersonId = request.EmployeePersonId;
-                                    
+
 
                                     foreach (var oldLine in request.ReimbursementRequestLines)
                                     {
@@ -561,7 +564,7 @@ namespace MagicBox.BusinessLogic
                 }
                 else
                 {
-                    //系统外单据
+                    throw new Exception("此业务不是系统内部对象");
 
                 }
             }
@@ -572,7 +575,7 @@ namespace MagicBox.BusinessLogic
         }
 
         /// <summary>
-        /// 
+        /// 系统外单据单据使用
         /// </summary>
         /// <param name="approveStatus"></param>
         /// <param name="entity"></param>
@@ -580,68 +583,37 @@ namespace MagicBox.BusinessLogic
         {
             try
             {
-                var frpUrl = System.Configuration.ConfigurationManager.AppSettings["frpUrl"];
-                var frpUser = System.Configuration.ConfigurationManager.AppSettings["frpUser"];
-                var frpPwd = System.Configuration.ConfigurationManager.AppSettings["frpPwd"];
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "Code";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.Template;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Activated";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "Y";
+                var parser = new BusinessObjectParser();
+                var result = parser.Search<IApprovalTemplate>(cri);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                var at = result.BusinessObjects.FirstOrDefault();
+                if (at == null) throw new Exception($"【{entity.Template}】审核模板不存在，请联系管理员");
 
-                switch (entity.BusinessType)
+                if (at.DocType == MagicBoxEnumerator.emDocType.External)
                 {
-                    case "FRP-Payment":
+                    var assemblyFile = urlConvertorlocal(at.ExternalDll);
+                    if (File.Exists(assemblyFile) == false) throw new Exception($"【{at.ExternalDll}】程序集文件不存在，请联系管理员");
+                    var assembly = System.Reflection.Assembly.LoadFrom(assemblyFile);
+                    foreach (var type in assembly.GetTypes())
+                    {
+                        if (type.BaseType != typeof(SmartOffice.ExternalApproveServices.ApproveService)) continue;
 
-                        if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
-                        {
-                            var obj = new
-                            {
-                                DocSerialNo = entity.BusinessOrderNo,
-                                ApproveStatus = entity.ApproveStatus.ToString()
-                            };
-                            var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-                            var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PaymentRequest/Approve", json, "application/json", true);
-                            Logger.Writer("请求地址：" + frpUrl + "/api/PaymentRequest/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
-                            try
-                            {
-                                var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
-                                if (result.RecordCount <= 0)
-                                {
-                                    throw new Exception(result.data.ToString());
-                                }
-                            }
-                            catch
-                            {
-                                throw new Exception(resultJson);
-                            }
-                        }
-
+                        var instance = assembly.CreateInstance(type.FullName) as SmartOffice.ExternalApproveServices.IApproveService;
+                        instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString());
                         break;
-
-                    case "PrePayment":
-
-                        if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
-                        {
-                            var obj = new
-                            {
-                                DocSerialNo = entity.BusinessOrderNo,
-                                ApproveStatus = entity.ApproveStatus.ToString()
-                            };
-                            var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-                            var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PrePayment/Approve", json, "application/json", true);
-                            Logger.Writer("请求地址：" + frpUrl + "/api/PrePayment/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
-                            try
-                            {
-                                var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
-                                if (result.RecordCount <= 0)
-                                {
-                                    throw new Exception(result.data.ToString());
-                                }
-                            }
-                            catch
-                            {
-                                throw new Exception(resultJson);
-                            }
-                        }
-
-                        break;
+                    }
                 }
+
             }
             catch (Exception ex)
             {
@@ -649,12 +621,18 @@ namespace MagicBox.BusinessLogic
             }
         }
 
-        internal class resultClass
+        /// <summary>
+        /// 相对路径转换成服务器本地物理路径
+        /// </summary>
+        /// <param name="filepath"></param>
+        /// <returns></returns>
+        private static string urlConvertorlocal(string filepath)
         {
-
-            public int RecordCount { get; set; }
-            public object data { get; set; }
+            string rootDir = System.Web.HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
+            string localFilePath = rootDir + filepath.Replace(@"/", @"\"); //转换成绝对路径
+            return localFilePath;
         }
+
 
     }
 }

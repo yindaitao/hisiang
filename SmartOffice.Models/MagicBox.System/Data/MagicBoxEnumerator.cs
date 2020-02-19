@@ -9,6 +9,21 @@ namespace MagicBox
 {
     public class MagicBoxEnumerator : MagicBox.Core.Data.Enumerator
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        public enum emDocType
+        {
+
+            [Value("I")]
+            [Description("内部单据")]
+            Interal,
+
+            [Value("E")]
+            [Description("外部单据")]
+            External,
+
+        }
 
         /// <summary>
         /// 处理类型

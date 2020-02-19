@@ -127,8 +127,6 @@ var myFileUploadViewModel = function (params) {
     //上传
     self.upload = function () {
         try {
-            console.log("======================");
-            //debugger;
             self.fileList().forEach(function (obj) {
                 var fd = new FormData();
                 fd.append("data", obj.file, obj.fileName);
@@ -145,6 +143,8 @@ var myFileUploadViewModel = function (params) {
                 var postURL = null;
                 if (self.myUploadType() === "image") {
                     postURL = "api/Upload/PostImage";
+                } else if (self.myUploadType() === "dll") {
+                    postURL = "api/Upload/ExternalDlls";
                 } else {
                     postURL = "api/Upload/PostFile";
                 }

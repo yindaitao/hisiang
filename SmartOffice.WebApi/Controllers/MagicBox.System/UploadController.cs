@@ -25,6 +25,7 @@ namespace MagicBox.Controllers
     [Authorize]
     public class UploadController : ApiController
     {
+        #region upload
         /// <summary>
         /// 匿名上传文件
         /// </summary>
@@ -75,9 +76,8 @@ namespace MagicBox.Controllers
             }
             #endregion
             //文件存放的地址
-            string filePath = ConfigurationManager.AppSettings["files"].ToString();
-            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
-            var provider = new MyStreamProvider(filePath);
+            var myfp = GetFilePath();
+            var provider = new MyStreamProvider(myfp.filePath);
             try
             {
                 // Read the form data and return an async task.
@@ -118,6 +118,10 @@ namespace MagicBox.Controllers
             }
         }
 
+        /// <summary>
+        /// 上传任意文件
+        /// </summary>
+        /// <returns></returns>
         [Zip]
         [HttpPost]
         [Route("api/Upload/PostFile")]
@@ -131,9 +135,8 @@ namespace MagicBox.Controllers
             }
             #endregion
             //文件存放的地址
-            string filePath = ConfigurationManager.AppSettings["files"].ToString();
-            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
-            var provider = new MyStreamProvider(filePath);
+            var myfp = GetFilePath();
+            var provider = new MyStreamProvider(myfp.filePath);
             try
             {
                 // Read the form data and return an async task.
@@ -169,7 +172,10 @@ namespace MagicBox.Controllers
             }
         }
 
-        ///[Zip]
+        /// <summary>
+        /// 上传图片
+        /// </summary>
+        /// <returns></returns>
         [HttpPost]
         [Route("api/Upload/PostImage")]
         public async Task<HttpResponseMessage> PostImage()
@@ -182,9 +188,8 @@ namespace MagicBox.Controllers
             }
             #endregion
             //文件存放的地址
-            string filePath = ConfigurationManager.AppSettings["files"].ToString();
-            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
-            var provider = new MyStreamProvider(filePath);
+            var myfp = GetFilePath();
+            var provider = new MyStreamProvider(myfp.filePath);
             try
             {
                 // Read the form data and return an async task.
@@ -220,33 +225,120 @@ namespace MagicBox.Controllers
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, e);
             }
         }
-        //本地路径转换成URL相对路径
-        private string urlconvertor(string imagesurl1)
+
+        [Zip]
+        [HttpPost]
+        [Route("api/Upload/PostWangImage")]
+        public async Task<wangImgUpload> PostWangImage()
         {
-            string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
-            string imagesurl2 = imagesurl1.Replace(tmpRootDir, ""); //转换成相对路径
-            imagesurl2 = imagesurl2.Replace(@"\", @"/");
-            return imagesurl2;
-        }
-        //相对路径转换成服务器本地物理路径
-        private string urlconvertorlocal(string imagesurl1)
-        {
-            string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
-            string imagesurl2 = tmpRootDir + imagesurl1.Replace(@"/", @"\"); //转换成绝对路径
-            return imagesurl2;
+            #region check
+            // Check if the request contains multipart/form-data.
+            if (Request.Content.IsMimeMultipartContent() == false)
+            {
+                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+            }
+            #endregion
+            //文件存放的地址
+            var myfp = GetFilePath();
+            var provider = new MyStreamProvider(myfp.filePath);
+            try
+            {
+                // Read the form data and return an async task.
+                await Request.Content.ReadAsMultipartAsync(provider);
+
+                var uploadFiles = new List<uploadFile>();
+                List<string> ImgURLArr = new List<string>();
+                // This illustrates how to get the file names for uploaded files.
+                for (int i = 0; i < provider.FileData.Count; i++)
+                {
+                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
+                    string fileName = file.LocalFileName;
+
+                    var fileInfo = new FileInfo(file.LocalFileName);
+                    var varPath = urlconvertor(fileInfo.FullName);
+                    //System.Web.Hosting.HostingEnvironment.MapPath("~/")
+                    uploadFiles.Add(new uploadFile
+                    {
+                        filePath = varPath,
+                        fileSize = fileInfo.Length,
+                        rawFileName = file.OldFileName,
+                        newFileName = fileInfo.Name
+                    });
+                    //相对路径
+                    var filePath = ConfigurationManager.AppSettings["files"].ToString() + "\\" + myfp.folder + "\\";
+                    ImgURLArr.Add(filePath + fileInfo.Name);
+                }
+                wangImgUpload wangImgUpload = new wangImgUpload();
+                wangImgUpload.errno = 0;
+                wangImgUpload.data = ImgURLArr;
+                Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(wangImgUpload));
+                return wangImgUpload;
+            }
+            catch (Exception e)
+            {
+                Logger.Writer(e);
+                return new wangImgUpload();
+            }
         }
 
-        private string getimagefullpath(string recpath)
+        /// <summary>
+        /// 上传外部审批单据的程序集（Dll）存放的位置
+        /// </summary>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/Upload/ExternalDlls")]
+        public async Task<HttpResponseMessage> ExternalDlls()
         {
-            return HttpContext.Current.Request.PhysicalApplicationPath + recpath.Replace(@"/", @"\");
+            #region check
+            // Check if the request contains multipart/form-data.
+            if (Request.Content.IsMimeMultipartContent() == false)
+            {
+                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+            }
+            #endregion
+            //文件存放的地址
+            var filePath = AppDomain.CurrentDomain.BaseDirectory + "\\ExternalDlls";
+            var provider = new MyStreamOldFileProvider(filePath);
+            try
+            {
+                // Read the form data and return an async task.
+                await Request.Content.ReadAsMultipartAsync(provider);
+
+                var uploadFiles = new List<uploadFile>();
+                // This illustrates how to get the file names for uploaded files.
+                for (int i = 0; i < provider.FileData.Count; i++)
+                {
+                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
+                    string fileName = file.LocalFileName;
+
+                    var fileInfo = new FileInfo(file.LocalFileName);
+                    var varPath = urlconvertor(fileInfo.FullName);
+                    uploadFiles.Add(new uploadFile
+                    {
+                        filePath = varPath,//fileInfo.FullName,
+                        fileSize = fileInfo.Length,
+                        rawFileName = file.OldFileName,
+                        newFileName = fileInfo.Name
+                    });
+
+                }
+                return new HttpResponseMessage()
+                {
+                    Content = new StringContent(Newtonsoft.Json.JsonConvert.SerializeObject(uploadFiles))
+                };
+            }
+            catch (Exception e)
+            {
+                Logger.Writer(e);
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, e);
+            }
         }
-        public class uploadFile
-        {
-            public string filePath { get; set; }
-            public long fileSize { get; set; }
-            public string rawFileName { get; set; }
-            public string newFileName { get; set; }
-        }
+
+
+        #endregion
+
+        #region delete
 
         [Zip]
         [HttpPost]
@@ -313,6 +405,55 @@ namespace MagicBox.Controllers
             }
         }
 
+        #endregion
+
+        #region methods
+
+        private myFilePath GetFilePath()
+        {
+            string folder = DateTime.Now.ToString("yyyy-MM");
+            string filePath = ConfigurationManager.AppSettings["files"].ToString();
+            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath + "\\" + folder;
+            return new myFilePath
+            {
+                folder = folder,
+                filePath = filePath
+            };
+        }
+        class myFilePath
+        {
+            public string folder { get; set; }
+            public string filePath { get; set; }
+        }
+        //本地路径转换成URL相对路径
+        private string urlconvertor(string imagesurl1)
+        {
+            string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
+            string imagesurl2 = imagesurl1.Replace(tmpRootDir, ""); //转换成相对路径
+            imagesurl2 = imagesurl2.Replace(@"\", @"/");
+            return imagesurl2;
+        }
+        //相对路径转换成服务器本地物理路径
+        private string urlconvertorlocal(string imagesurl1)
+        {
+            string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
+            string imagesurl2 = tmpRootDir + imagesurl1.Replace(@"/", @"\"); //转换成绝对路径
+            return imagesurl2;
+        }
+
+        private string getimagefullpath(string recpath)
+        {
+            return HttpContext.Current.Request.PhysicalApplicationPath + recpath.Replace(@"/", @"\");
+        }
+
+        public class uploadFile
+        {
+            public string filePath { get; set; }
+            public long fileSize { get; set; }
+            public string rawFileName { get; set; }
+            public string newFileName { get; set; }
+        }
+
         private void createFile(int index, string filePath, string name, string fileName)
         {
             for (var i = 0; i <= index; i++)
@@ -358,66 +499,7 @@ namespace MagicBox.Controllers
                 return fileFullName;
             }
         }
-        [Zip]
-        [HttpPost]
-        [Route("api/Upload/PostWangImage")]
-        public async Task<wangImgUpload> PostWangImage()
-        {
-            #region check
-            // Check if the request contains multipart/form-data.
-            if (Request.Content.IsMimeMultipartContent() == false)
-            {
-                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
-            }
-            #endregion
-            //文件存放的地址1
-            //string filePath = ConfigurationManager.AppSettings["files"].ToString();
-            string folder = DateTime.Now.ToString("yyyy-MM-dd");
-            //filePath = filePath + "\\" + folder;
-            string filePath = ConfigurationManager.AppSettings["files"].ToString();
-            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath + "\\" + folder;
-            var provider = new MyStreamProvider(filePath);
-            try
-            {
-                // Read the form data and return an async task.
-                await Request.Content.ReadAsMultipartAsync(provider);
 
-                var uploadFiles = new List<uploadFile>();
-                List<string> ImgURLArr = new List<string>();
-                // This illustrates how to get the file names for uploaded files.
-                for (int i = 0; i < provider.FileData.Count; i++)
-                {
-                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
-                    string fileName = file.LocalFileName;
-
-                    var fileInfo = new FileInfo(file.LocalFileName);
-                    var varPath = urlconvertor(fileInfo.FullName);
-                    //System.Web.Hosting.HostingEnvironment.MapPath("~/")
-                    uploadFiles.Add(new uploadFile
-                    {
-                        filePath = varPath,
-                        fileSize = fileInfo.Length,
-                        rawFileName = file.OldFileName,
-                        newFileName = fileInfo.Name
-                    });
-                    ////相对路径
-                    //string RelativePath = filePath.Substring(2, filePath.Length - 2) + "\\";
-                    //ImgURLArr.Add(RelativePath + fileInfo.Name);
-                    filePath = ConfigurationManager.AppSettings["files"].ToString() + "\\" + folder + "\\";
-                    ImgURLArr.Add(filePath + fileInfo.Name);
-                }
-                wangImgUpload wangImgUpload = new wangImgUpload();
-                wangImgUpload.errno = 0;
-                wangImgUpload.data = ImgURLArr;
-                Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(wangImgUpload));
-                return wangImgUpload;
-            }
-            catch (Exception e)
-            {
-                Logger.Writer(e);
-                return new wangImgUpload();
-            }
-        }
         public class wangImgUpload
         {
             // errno 即错误代码，0 表示没有错误。
@@ -428,6 +510,8 @@ namespace MagicBox.Controllers
             public List<string> data { get; set; }
             public wangImgUpload() { }
         }
+        #endregion
+
     }
 
     public class deletefilepath
