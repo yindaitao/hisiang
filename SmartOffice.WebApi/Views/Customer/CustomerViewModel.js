@@ -238,69 +238,69 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         }
                         if (self.Customer.CustName()) {
                             var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "CustName", Operation: "EQUAL", ConditionValue: self.Customer.CustName(), Relationship: "AND" },
-                                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function(response) {
-                                        if (response.RecordCount >= 1) {
-                                            app.message("公司名称重复");
-                                            return false;
-                                        } else {
-                                            //子对象删除行处理
-                                            ContactDeleteDataList.forEach(function (line) {
-                                                self.Customer.ContactList().push(line);
-                                            });
-                                            InvoiceDeleteDataList.forEach(function (line) {
-                                                self.Customer.CustomerInvoices().push(line);
-                                            });
-                                            ConsigneeDeleteDataList.forEach(function (line) {
-                                                self.Customer.CustomerConsignees().push(line);
-                                            });
-                                            PropertyDeleteDataList.forEach(function (line) {
-                                                self.Customer.CustomerProperties().push(line);
-                                            });
-
-
-                                            Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
-                                                //执行成功
-                                                function (response) {
-                                                    if (response.RecordCount >= 1) {
-                                                        Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
-                                                        self.Customer.UIStatus("Modify");
-                                                        if (options.Method === "Search") {
-                                                            self.isSave(false);
-                                                            app.loading(false);
-                                                        }
-                                                        else {
-                                                            console.log(options.Models);
-                                                            options.Models.splice(0, 0, new myModel.Customer(response.data));
-                                                            self.isSave(false);
-                                                        }
-                                                        toastr.success('保存成功!');
-                                                        app.loading(false);
-                                                        if (options.callback) {
-                                                            options.callback();
-                                                        }
-                                                    }
-                                                    else {
-                                                        app.message(response.data);
-                                                    }
-                                                },
-                                                //执行错误
-                                                function (e) {
-                                                    app.message(e);
-                                                }
-                                            );
-                                        }
-                                        
+                                type: "Search",
+                                Parameter: {
+                                    Conditions: [
+                                        { FieldName: "CustName", Operation: "EQUAL", ConditionValue: self.Customer.CustName(), Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                    ]
+                                }
+                            };
+                            Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function (response) {
+                                if (response.RecordCount >= 1) {
+                                    app.message("公司名称重复");
+                                    return false;
+                                } else {
+                                    //子对象删除行处理
+                                    ContactDeleteDataList.forEach(function (line) {
+                                        self.Customer.ContactList().push(line);
                                     });
+                                    InvoiceDeleteDataList.forEach(function (line) {
+                                        self.Customer.CustomerInvoices().push(line);
+                                    });
+                                    ConsigneeDeleteDataList.forEach(function (line) {
+                                        self.Customer.CustomerConsignees().push(line);
+                                    });
+                                    PropertyDeleteDataList.forEach(function (line) {
+                                        self.Customer.CustomerProperties().push(line);
+                                    });
+
+
+                                    Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
+                                        //执行成功
+                                        function (response) {
+                                            if (response.RecordCount >= 1) {
+                                                Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
+                                                self.Customer.UIStatus("Modify");
+                                                if (options.Method === "Search") {
+                                                    self.isSave(false);
+                                                    app.loading(false);
+                                                }
+                                                else {
+                                                    console.log(options.Models);
+                                                    options.Models.splice(0, 0, new myModel.Customer(response.data));
+                                                    self.isSave(false);
+                                                }
+                                                toastr.success('保存成功!');
+                                                app.loading(false);
+                                                if (options.callback) {
+                                                    options.callback();
+                                                }
+                                            }
+                                            else {
+                                                app.message(response.data);
+                                            }
+                                        },
+                                        //执行错误
+                                        function (e) {
+                                            app.message(e);
+                                        }
+                                    );
+                                }
+
+                            });
                         }
-                        
+
                     } catch (e) {
                         app.message(e);
                     }
@@ -322,7 +322,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         var event = "Customer";
                         var cc = self.Customer.CustCode();
                         var cn = self.Customer.CustName();
-                        var obje = { cc, cn, event };
+                        var obje = { cc: cc, cn: cn, event: event };
                         app.loading(true);
                         var args = {
                             app: app,
@@ -370,7 +370,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             try {
                                 var cc = self.Customer.CustCode();
                                 var cn = self.Customer.CustName();
-                                var obje = { cc, cn };
+                                var obje = { cc: cc, cn: cn };
                                 app.loading(true);
                                 var args = {
                                     app: app,

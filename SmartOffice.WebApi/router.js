@@ -185,8 +185,8 @@ define([
     CountyListViewModel,
     SourceListViewModel,
     PropertyListViewModel,
-        IndustryListViewModel,
-        EventListViewModel
+    IndustryListViewModel,
+    EventListViewModel
 ) {
     return new function () {
         var self = this;
