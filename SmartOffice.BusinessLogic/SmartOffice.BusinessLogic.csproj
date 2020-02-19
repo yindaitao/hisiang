@@ -92,6 +92,7 @@
     <Compile Include="IndustryManager.cs" />
     <Compile Include="PropertyManager.cs" />
     <Compile Include="ProvinceManager.cs" />
+    <Compile Include="EventManager.cs" />
     <Compile Include="QuestionManager.cs" />
     <Compile Include="SourceManager.cs" />
     <Compile Include="CustomerManager.cs" />

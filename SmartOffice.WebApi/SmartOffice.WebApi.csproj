@@ -340,6 +340,11 @@
     <Content Include="Views\Industry\Industry.css" />
     <Content Include="Views\Industry\IndustryList.html" />
     <Content Include="Views\Industry\IndustryListViewModel.js" />
+    <Content Include="Views\Event\Event.css" />
+    <Content Include="Views\Event\Event.html" />
+    <Content Include="Views\Event\EventList.html" />
+    <Content Include="Views\Event\EventListViewModel.js" />
+    <Content Include="Views\Event\EventViewModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
     <Content Include="Views\Source\Source.css" />
     <Content Include="Views\Source\SourceList.html" />
@@ -897,6 +902,7 @@
     <Compile Include="Controllers\IndustryController.cs" />
     <Compile Include="Controllers\PropertyController.cs" />
     <Compile Include="Controllers\ProvinceController.cs" />
+    <Compile Include="Controllers\EventController.cs" />
     <Compile Include="Controllers\QuestionController.cs" />
     <Compile Include="Controllers\SourceController.cs" />
     <Compile Include="Controllers\CountryController.cs" />

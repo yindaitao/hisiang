@@ -41,6 +41,26 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 验证是否有请求数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [Route("api/WorkRecord/ValidateIsHaveGooutTripRequest")]
+        [HttpPost]
+        public WebApiResponse ValidateIsHaveGooutTripRequest(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new WorkRecordManager();
+                return manager.ValidateIsHaveGooutTripRequest(CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取数据记录
         /// </summary>
         /// <param name="request"></param>

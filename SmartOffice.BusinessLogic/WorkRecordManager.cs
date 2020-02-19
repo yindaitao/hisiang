@@ -52,5 +52,22 @@ namespace SmartOffice.BusinessLogic
                 throw ex;
             }
         }
+
+        /// <summary>
+        /// 验证是否有请求数据
+        /// </summary>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse ValidateIsHaveGooutTripRequest(int currentUserId)
+        {
+            string strSql = "exec P_ValidateIsHaveGooutTripRequest " + currentUserId;
+            var parser = new BusinessObjectParser();
+            var tab = parser.ExecuteDataTable(strSql);
+            if (tab == null || tab.Rows.Count <= 0)
+            {
+                throw new Exception("验证时出现异常,Table为null");
+            }
+            return new WebApiResponse() { RecordCount = tab.Rows.Count, data = tab.Rows[0][0].ToString() };
+        }
     }
 }

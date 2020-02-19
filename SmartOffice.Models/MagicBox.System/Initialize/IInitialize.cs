@@ -110,10 +110,20 @@ namespace SmartOffice.Models
         /// 薪资报销单默认部门名称
         /// </summary>
         System.String  OrganizationName { get; set; }
-        
+
+        /// <summary>
+        /// 收款单默认部门编码
+        /// </summary>
+        System.String CollDefaultOrgCode { get; set; }
+
+        /// <summary>
+        /// 收款单默认部门名称
+        /// </summary>
+        System.String CollDefaultOrgName { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

@@ -471,7 +471,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                     /*
                         加载微信二维码扫描
                     */
-                    self.fallowQRCode();
+                    //self.fallowQRCode();
                     /*================================================================================*/
 
                 } catch (e) {

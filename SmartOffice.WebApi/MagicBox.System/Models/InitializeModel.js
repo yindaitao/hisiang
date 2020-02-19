@@ -458,7 +458,37 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.OrganizationName);
+            }, self.OrganizationName);
+
+            //收款单默认部门编码
+            self.CollDefaultOrgCode = ko.observable(entity.CollDefaultOrgCode);
+            self.CollDefaultOrgCode.subscribe(function (oldValue) {
+                //todo
+            }, self.CollDefaultOrgCode, "beforeChange");
+            self.CollDefaultOrgCode.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.CollDefaultOrgCode);
+
+            //收款单默认部门名称
+            self.CollDefaultOrgName = ko.observable(entity.CollDefaultOrgName);
+            self.CollDefaultOrgName.subscribe(function (oldValue) {
+                //todo
+            }, self.CollDefaultOrgName, "beforeChange");
+            self.CollDefaultOrgName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.CollDefaultOrgName);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
