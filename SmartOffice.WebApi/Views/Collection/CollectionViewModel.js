@@ -163,12 +163,30 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
 
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                bindUIModel.InvOrganizationCode(app.user.organization());
-                bindUIModel.InvOrganizationName(app.user.organizationname());
-                bindUIModel.InvOrganizationName(app.user.organizationname());
+                //bindUIModel.InvOrganizationCode(app.user.organization());
+                //bindUIModel.InvOrganizationName(app.user.organizationname());
                 bindUIModel.BaseType("-999");
                 bindUIModel.BaseEntry("-999");
 
+
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
+                        ]
+                    },
+
+                };
+                Common.Utilities.ajax("api/Initialize/GetInitialize", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        
+                        bindUIModel.InvOrganizationCode(response.data[0].CollDefaultOrgCode);
+                        bindUIModel.InvOrganizationName(response.data[0].CollDefaultOrgName);
+                    }
+                }, function (error) {
+                    app.message(error);
+                });
 
             };
 
@@ -248,6 +266,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                         app.loading(true);
                         //保存前验证
                         {
+                            
 
                             if (Common.Utilities.isEmpty(self.Collection.PayType())) {
                                 app.message("请选择支付方式");

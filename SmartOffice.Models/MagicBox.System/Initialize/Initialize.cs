@@ -308,7 +308,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("OrganizationName"); }
             set { this.SetPropertyValue<System.String>("OrganizationName", value); }
         }
-        
+
+        /// <summary>
+        /// 收款单默认部门编码
+        /// </summary>
+        [PropertyMapping(FieldName = "CollDefaultOrgCode", DbType = typeof(String))]
+        public System.String CollDefaultOrgCode
+        {
+            get { return this.GetPropertyValue<System.String>("CollDefaultOrgCode"); }
+            set { this.SetPropertyValue<System.String>("CollDefaultOrgCode", value); }
+        }
+
+        /// <summary>
+        /// 收款单默认部门名称
+        /// </summary>
+        [PropertyMapping(FieldName = "CollDefaultOrgName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "CollDefaultOrgCode", RightField = "Code")]
+        public System.String CollDefaultOrgName
+        {
+            get { return this.GetPropertyValue<System.String>("CollDefaultOrgName"); }
+            set { this.SetPropertyValue<System.String>("CollDefaultOrgName", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>
