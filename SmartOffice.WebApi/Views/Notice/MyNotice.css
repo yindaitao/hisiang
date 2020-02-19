@@ -1,0 +1,14 @@
+﻿.NoticeList {
+    width: 800px;
+}
+
+.NoticeList-gridview {
+    width: 800px;
+    height: 400px;
+}
+.NoticeLines-gridview {
+    height: 150px;
+}
+.Notice-frame {
+    width: 650px;
+}

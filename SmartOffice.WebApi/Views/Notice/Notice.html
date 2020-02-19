@@ -55,7 +55,7 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-4">
+                                <!--<div class="col-md-4">
                                     <div class="col-sm-4">
                                         <label class="control-label">内容</label>
                                     </div>
@@ -64,7 +64,8 @@
                                             <input class="form-control input-text input-xs" type="text" placeholder="内容" data-bind="value:Notice.Content,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
-                                </div>
+                                </div>-->
+
                                 <div class="col-md-4">
                                     <div class="col-sm-4">
                                         <label class="control-label">范围</label>
@@ -76,7 +77,9 @@
                                                                 optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Notice.Limit,
-                                                                optionsCaption:'请选择'" />
+                                                                optionsCaption:'请选择',
+                                                                event: { change: LimitChange}
+                                                                " />
                                         </div>
                                     </div>
                                 </div>
@@ -112,11 +115,19 @@
 
 
 
-                                
-                                    <div class="row">
+
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <!-- ko if:Notice.Limit()==='Part'-->
                                         <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
                                         <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
-
+                                        <!-- /ko -->
+                                    </div>
+                                        <div class="col-sm-3">
+                                            <!-- ko if:Notice.Limit()==='Part'-->
+                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
+                                            <!-- /ko -->
+                                        </div>
                                     </div>
                                     <hr />
                                     <div id="HtmlStringTemplate-gridview" class="NoticeLines-gridview">
@@ -128,8 +139,8 @@
                                                     <th width="120">行号</th>
                                                     <th width="100">备注</th>
                                                     <!--<th width="100">行状态</th>
-                                                    <th width="100">关闭</th>
-                                                    <th width="100">取消</th>-->
+                    <th width="100">关闭</th>
+                    <th width="100">取消</th>-->
 
 
                                                     <th width="100">公司名称</th>
@@ -153,29 +164,29 @@
                                                         <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
                                                     </td>
                                                     <!--<td width="100">
-                                                        <select class="form-control input-xs"
-                                                                data-bind="options:Enumerator.emLineStatus
-                                                                        ,optionsText:'Name'
-                                                                        ,optionsValue:'Code'
-                                                                        ,value:LineStatus
-                                                                        ,optionsCaption:'请选择'" />
-                                                    </td>
-                                                    <td width="100">
-                                                        <select class="form-control input-xs"
-                                                                data-bind="options:Enumerator.emYesOrNo
-                                                                        ,optionsText:'Name'
-                                                                        ,optionsValue:'Code'
-                                                                        ,value:Closed
-                                                                        ,optionsCaption:'请选择'" />
-                                                    </td>
-                                                    <td width="100">
-                                                        <select class="form-control input-xs"
-                                                                data-bind="options:Enumerator.emYesOrNo
-                                                                        ,optionsText:'Name'
-                                                                        ,optionsValue:'Code'
-                                                                        ,value:Canceled
-                                                                        ,optionsCaption:'请选择'" />
-                                                    </td>-->
+                        <select class="form-control input-xs"
+                                data-bind="options:Enumerator.emLineStatus
+                                        ,optionsText:'Name'
+                                        ,optionsValue:'Code'
+                                        ,value:LineStatus
+                                        ,optionsCaption:'请选择'" />
+                    </td>
+                    <td width="100">
+                        <select class="form-control input-xs"
+                                data-bind="options:Enumerator.emYesOrNo
+                                        ,optionsText:'Name'
+                                        ,optionsValue:'Code'
+                                        ,value:Closed
+                                        ,optionsCaption:'请选择'" />
+                    </td>
+                    <td width="100">
+                        <select class="form-control input-xs"
+                                data-bind="options:Enumerator.emYesOrNo
+                                        ,optionsText:'Name'
+                                        ,optionsValue:'Code'
+                                        ,value:Canceled
+                                        ,optionsCaption:'请选择'" />
+                    </td>-->
 
 
 
@@ -183,18 +194,18 @@
                                                     <td width="100">
                                                         <!--<input type="text" class="input-xs" data-bind="value:InvCompanyName,valueUpdate:'afterkeydown'" />-->
                                                         <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName-'+($index()+1)
-                                                                                   ,bindField:InvCompanyName
-                                                                                   ,bindTitle:'公司名称'
-                                                                                   ,selectEvent:$parent.selectedInvCompanyNameNameEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeInvCompanyNameNameEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false">
-                                                        </my-inputselectbox>-->
+                                                   ,bindField:InvCompanyName
+                                                   ,bindTitle:'公司名称'
+                                                   ,selectEvent:$parent.selectedInvCompanyNameNameEvent.bind($data,$data,null)
+                                                   ,changedEvent:$parent.changeInvCompanyNameNameEvent.bind($data,$data)
+                                                   ,enable:$parent.OrderDisable()===false">
+                        </my-inputselectbox>-->
                                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-InvOrganizationName-'+($index()+1)
                                                                                    ,bindField:$data.InvCompanyName
                                                                                    ,bindTitle:'选择公司'
                                                                                    ,selectEvent:$parent.selectLineCompanyEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeLineCompanyEvent.bind($data,$data)
-                                                                                   
+
                                                                                    ">
                                                         </my-inputselectbox>
                                                     </td>
@@ -205,28 +216,28 @@
                                                                                    ,bindTitle:'选择部门'
                                                                                    ,selectEvent:$parent.selectLineDepartmentEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeLineDepartmentEvent.bind($data,$data)
-                                                                                   
+
                                                                                    ">
                                                         </my-inputselectbox>
                                                     </td>
                                                     <td width="100">
                                                         <!--<input type="text" class="input-xs" data-bind="value:Payment,valueUpdate:'afterkeydown'" />-->
                                                         <!--<my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2-'+($index()+1)
-                         ,bindField:UserName
-                         ,bindTitle:'日期'
-                         ">
-                                                        </my-inputdatebox>-->
+                        ,bindField:UserName
+                        ,bindTitle:'日期'
+                        ">
+                                                       </my-inputdatebox>-->
                                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
                                                                                    ,bindField:$data.UserName
                                                                                    ,bindTitle:'选择人员'
                                                                                    ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeUserEvent.bind($data,$data)
-                                                                                   
+
                                                                                    ">
                                                         </my-inputselectbox>
                                                     </td>
                                                     <td width="100">
-                                                        
+
                                                         <select class="form-control input-xs"
                                                                 data-bind="options:Enumerator.emYesOrNo
                                                                         ,optionsText:'Name'
@@ -242,67 +253,76 @@
                                             </tbody>
                                         </table>
                                     </div>
-                                
-
-
-
-
-                                <div class="row">
-                                    <div class="col-sm-1">
-                                        <label class="control-label">备注</label>
-                                    </div>
-                                    <div class="col-sm-11">
+                                    <div class="row">
                                         <div class="input-class">
-                                            <textarea class="form-control input-xs" rows="4" data-bind="value:Notice.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="问题描述" data-bind="value:Question.Description,valueUpdate:'afterkeydown'" />-->
+                                            <my-richeditor id="HtmlStringTemplate-richeditor"
+                                                           params="element:'HtmlStringTemplate-richeditor'
+                                                               ,bindText:Notice.Content">
+                                            </my-richeditor>
+                                            <!--</div>-->
+                                        </div>
+                                    </div>
+
+
+
+
+                                    <div class="row">
+                                        <div class="col-sm-1">
+                                            <label class="control-label">备注</label>
+                                        </div>
+                                        <div class="col-sm-11">
+                                            <div class="input-class">
+                                                <textarea class="form-control input-xs" rows="4" data-bind="value:Notice.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">创建人</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Notice.Creator,valueUpdate:'afterkeydown'">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">创建时间</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Notice.CreateDate,valueUpdate:'afterkeydown'">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">修改人</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Notice.Updator,valueUpdate:'afterkeydown'">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">修改时间</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Notice.UpdateDate,valueUpdate:'afterkeydown'">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="col-sm-2">
-                                        <div class="col-sm-5">
-                                            <label class="control-label">创建人</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Notice.Creator,valueUpdate:'afterkeydown'">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">创建时间</label>
-                                        </div>
-                                        <div class="col-sm-8">
-                                            <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Notice.CreateDate,valueUpdate:'afterkeydown'">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-2">
-                                        <div class="col-sm-5">
-                                            <label class="control-label">修改人</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Notice.Updator,valueUpdate:'afterkeydown'">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">修改时间</label>
-                                        </div>
-                                        <div class="col-sm-8">
-                                            <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Notice.UpdateDate,valueUpdate:'afterkeydown'">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
+                    </div>
+
+                    <div class="viewform-footer">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    </div>
+
+
                 </div>
-
-                <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
-                </div>
-
-
             </div>
         </div>
     </div>
-        </div>
     <!-- /ko -->
 </div>

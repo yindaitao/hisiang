@@ -33,6 +33,7 @@ define(['Enumerator', 'NoticeModel'],
             self.initialize = function () {
                 try {
                     app.loading(false);
+                    console.log(1);
                     //初始化数据
                     {
                         
@@ -273,6 +274,7 @@ define(['Enumerator', 'NoticeModel'],
                                 DocEntry: self.Notice.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Notice.NoticeLines().concat(DeleteDataList)),
                                 VisOrder: Common.Utilities.GetNextLineNum(self.Notice.NoticeLines().concat(DeleteDataList)),
+                                isRead:'N',
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -335,6 +337,153 @@ define(['Enumerator', 'NoticeModel'],
                         app.message(e);
                     }
                 };
+                //范围选择
+                self.LimitChange = function () {
+                    try {
+                        console.log(self.Notice.Limit);
+                        if (self.Notice.Limit === 'Part') {
+                            var a = '';
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+                var eachOrganization = function (obj, array) {
+                    if (array === undefined) {
+                        array = [];
+                        //除了离职员工外
+                        array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                        array.push({ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" });
+                    }
+                    ko.utils.arrayForEach(obj, function (item, index) {
+
+                        array.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "OR" });
+
+                        if (item.children.length > 0) {
+                            eachOrganization(item.children, array);
+                        }
+
+                    });
+                    return array;
+                }
+                //选择组织机构
+                self.selectOrganizationEvent = function () {
+                    try {
+
+                        app.loading(true);
+                        var treeId = "#" + self.modelId + "-Organizationtree";
+                        MagicBox.Tree.initializer(treeId);
+                        var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                        //使用正则全部匹配
+                        var reg = new RegExp("HtmlStringTemplate", "g");
+                        var newString = self.modelId;
+                        htmlContent = htmlContent.replace(reg, newString);
+
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                ],
+                            },
+                        };
+
+                        Common.Utilities.ajax("api/Organization/GetOrganizationTree", JSON.stringify(criteria), function (result) {
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "组织机构",
+                                    data: {
+                                        organizationUser: organizationUser,
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+
+                                        app.loading(true);
+
+                                        //获取当前部门下的部门
+                                        {
+                                            Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(line.code()),
+                                                function (res) {
+                                                    if (res.length > 0) {
+                                                        var conds = eachOrganization(res);
+                                                        if (conds.length > 0) {
+                                                            conds[2]["BracketOpenNum"] = 1;
+                                                            conds[conds.length - 1]["BracketCloseNum"] = 1;
+                                                        }
+
+                                                        //获取组织下的人员
+                                                        {
+                                                            var criteria = {
+                                                                type: "Search",
+                                                                Parameter: {
+                                                                    LoadChildren: "NoLoad",
+                                                                    Conditions: conds
+                                                                }
+                                                            };
+
+                                                            Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
+                                                                function (res) {
+                                                                    if (res.RecordCount > 0) {
+                                                                        //自动添加行
+                                                                        ko.utils.arrayForEach(res.data, function (item, index) {
+                                                                            self.NoticeLineGridView.addRow({
+                                                                                DocEntry: self.Notice.DocEntry(),
+                                                                                LineNum: Common.Utilities.GetNextLineNum(self.Notice.NoticeLines().concat(DeleteDataList)),
+                                                                                VisOrder: Common.Utilities.GetNextLineNum(self.Notice.NoticeLines().concat(DeleteDataList)),
+                                                                                UIStatus: "New",
+                                                                                InvCompanyId: item.InvCompanyId,
+                                                                                InvCompanyName: item.InvCompanyName,
+                                                                                InvOrganizationCode: item.OrganizationCode,
+                                                                                InvOrganizationName: item.OrganizationName,
+                                                                                UserId: item.UserId,
+                                                                                isRead: 'N',
+                                                                                UserName: item.EmployeeName
+                                                                            });
+                                                                        });
+
+                                                                        app.loading(false);
+                                                                    }
+
+                                                                },
+                                                                function (err) {
+                                                                    app.message(err);
+                                                                });
+                                                        }
+
+
+                                                    }
+                                                },
+                                                function (err) {
+                                                    app.message(err);
+                                                });
+                                        }
+
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+
+                        }, function (error) {
+                            app.message(error);
+                        });
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
             }
 
             //列表漏斗
