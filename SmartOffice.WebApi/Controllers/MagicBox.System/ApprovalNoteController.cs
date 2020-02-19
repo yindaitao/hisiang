@@ -75,7 +75,7 @@ namespace MagicBox.Controllers
                 var manager = new ApprovalNoteManager();
 
                 //驻留内存
-                MagicBox.BusinessLogic.PermanentMemory.Instance(manager);
+                PermanentMemory.Instance(manager);
 
                 return manager.Save(Entity);
             }
@@ -120,7 +120,7 @@ namespace MagicBox.Controllers
             {
                 var manager = new ApprovalNoteManager();
                 //驻留内存
-                MagicBox.BusinessLogic.PermanentMemory.Instance(manager);
+                PermanentMemory.Instance(manager);
 
                 return manager.Approve(appContent);
             }

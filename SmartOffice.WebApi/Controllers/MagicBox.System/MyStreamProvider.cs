@@ -54,6 +54,48 @@ namespace MagicBox.Controllers
         }
     }
 
+    /// <summary>
+    /// 不更新文件名处理器
+    /// </summary>
+    public class MyStreamOldFileProvider : MultipartFormDataStreamProvider
+    {
+        public string FilePath { get; set; }
+
+        /// <summary>
+        /// 原文件名
+        /// </summary>
+        public string OldFileName { get; set; }
+        /// <summary>
+        /// 扩展名
+        /// </summary>
+        public string Extension { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="uploadPath"></param>
+        public MyStreamOldFileProvider(string uploadPath) : base(uploadPath)
+        {
+            if (Directory.Exists(uploadPath) == false) Directory.CreateDirectory(uploadPath);
+            FilePath = uploadPath;
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="headers"></param>
+        /// <returns></returns>
+        public override string GetLocalFileName(HttpContentHeaders headers)
+        {
+            //扩展名
+            Extension = Path.GetExtension(headers.ContentDisposition.FileName.Replace("\"", string.Empty));
+            //客户端文件全名
+            var fileFullName = RootPath + "\\" + headers.ContentDisposition.FileName.Replace("\"", string.Empty);
+            //原文件名
+            OldFileName = fileFullName.Substring(fileFullName.LastIndexOf("\\") + 1);
+            return OldFileName;
+        }
+    }
+
     public class myMultipartFormDataStreamProvider : MultipartFormDataStreamProvider
     {
         public string FilePath { get; set; }
