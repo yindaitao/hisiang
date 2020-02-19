@@ -337,7 +337,6 @@
     <Content Include="Views\County\County.css" />
     <Content Include="Views\County\CountyList.html" />
     <Content Include="Views\County\CountyListViewModel.js" />
-    <Content Include="Views\Customer\CustomerViewModel2.js" />
     <Content Include="Views\Industry\Industry.css" />
     <Content Include="Views\Industry\IndustryList.html" />
     <Content Include="Views\Industry\IndustryListViewModel.js" />
