@@ -192,7 +192,7 @@ define(['Enumerator', 'ContactModel', 'EventViewModel'],
                                         { FieldName: "Phone1", Operation: "EQUAL", ConditionValue: self.Contact.Phone1(), Relationship: "AND" },
                                         { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "OR" },
                                         { FieldName: "Phone2", Operation: "EQUAL", ConditionValue: self.Contact.Phone1(), Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company()}
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
                                     ]
                                 }
                             };
@@ -260,7 +260,7 @@ define(['Enumerator', 'ContactModel', 'EventViewModel'],
                         var event = "Contact";
                         var cc = self.Contact.ContactCode();
                         var cn = self.Contact.ContactName();
-                        var obje = { cc, cn, event };
+                        var obje = { cc: cc, cn: cn, event: event };
                         app.loading(true);
                         var args = {
                             app: app,

@@ -26,7 +26,7 @@ namespace SmartOffice.Controllers
         {
             try
             {
-                var manager = new JournalEntryManager();
+                var manager = new JournalEntryViewManager();
                 return manager.GetRecords(request);
             }
             catch (Exception ex)

@@ -377,7 +377,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         var event = "Customer";
                         var cc = self.Customer.CustCode();
                         var cn = self.Customer.CustName();
-                        var obje = { cc, cn, event };
+                        var obje = { cc: cc, cn: cn, event: event };
                         app.loading(true);
                         var args = {
                             app: app,
@@ -425,7 +425,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             try {
                                 var cc = self.Customer.CustCode();
                                 var cn = self.Customer.CustName();
-                                var obje = { cc, cn };
+                                var obje = { cc: cc, cn: cn };
                                 app.loading(true);
                                 var args = {
                                     app: app,

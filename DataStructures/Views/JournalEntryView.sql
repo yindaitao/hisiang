@@ -26,7 +26,7 @@ as
 			group by T0.DocEntry,t1.JEType
 	) t1 on t0.DocEntry = t1.DocEntry
 
-alter View [dbo].[JournalEntry]
+alter View [dbo].[JournalEntryView]
 as
 
 		select t0.ObjType,t0.DocEntry,t0.ReimbursementTypeCode Code,t0.ReimbursementTypeName Name

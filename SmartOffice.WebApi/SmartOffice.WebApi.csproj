@@ -337,7 +337,6 @@
     <Content Include="Views\County\County.css" />
     <Content Include="Views\County\CountyList.html" />
     <Content Include="Views\County\CountyListViewModel.js" />
-    <Content Include="Views\Customer\CustomerViewModel2.js" />
     <Content Include="Views\Industry\Industry.css" />
     <Content Include="Views\Industry\IndustryList.html" />
     <Content Include="Views\Industry\IndustryListViewModel.js" />
@@ -347,6 +346,12 @@
     <Content Include="Views\Event\EventListViewModel.js" />
     <Content Include="Views\Event\EventViewModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
+    <Content Include="Views\Models\JournalEntryModel.js" />
+    <Content Include="Views\Notice\MyNotice.css" />
+    <Content Include="Views\Notice\MyNotice.html" />
+    <Content Include="Views\Notice\MyNoticeList.html" />
+    <Content Include="Views\Notice\MyNoticeListViewModel.js" />
+    <Content Include="Views\Notice\MyNoticeViewModel.js" />
     <Content Include="Views\Source\Source.css" />
     <Content Include="Views\Source\SourceList.html" />
     <Content Include="Views\Source\SourceListViewModel.js" />
@@ -419,8 +424,8 @@
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
     <Content Include="Views\JournalEntry\JournalEntry.css" />
-    <Content Include="Views\JournalEntry\JournalEntry.html" />
-    <Content Include="Views\JournalEntry\JournalEntryViewModel.js" />
+    <Content Include="Views\JournalEntry\JournalEntryView.html" />
+    <Content Include="Views\JournalEntry\JournalEntryViewViewModel.js" />
     <Content Include="Views\Models\AttendanceRecordModel.js" />
     <Content Include="Views\Models\CollectionModel.js" />
     <Content Include="Views\Models\PaymentModel.js" />
@@ -448,7 +453,7 @@
     <Content Include="Views\SalarySolution\SalarySolutionListViewModel.js" />
     <Content Include="Views\SalarySolution\SalarySolutionViewModel.js" />
     <Content Include="Views\Models\EmployeeModel.js" />
-    <Content Include="Views\Models\JournalEntryModel.js" />
+    <Content Include="Views\Models\JournalEntryViewModel.js" />
     <Content Include="Views\Models\PaymentRequestModel.js" />
     <Content Include="Views\Models\PunishModel.js" />
     <Content Include="Views\Models\RecruitRequestModel.js" />

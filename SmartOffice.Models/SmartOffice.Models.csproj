@@ -140,6 +140,16 @@
     <Compile Include="JESetting\JESetting.cs" />
     <Compile Include="JESetting\JESettingLine.cs" />
     <Compile Include="JESetting\JESettingLines.cs" />
+    <Compile Include="JournalEntry\IJournalEntry.cs" />
+    <Compile Include="JournalEntry\IJournalEntryLine.cs" />
+    <Compile Include="JournalEntry\IJournalEntryLineCashFlow.cs" />
+    <Compile Include="JournalEntry\IJournalEntryLineCashFlows.cs" />
+    <Compile Include="JournalEntry\IJournalEntryLines.cs" />
+    <Compile Include="JournalEntry\JournalEntry.cs" />
+    <Compile Include="JournalEntry\JournalEntryLine.cs" />
+    <Compile Include="JournalEntry\JournalEntryLineCashFlow.cs" />
+    <Compile Include="JournalEntry\JournalEntryLineCashFlows.cs" />
+    <Compile Include="JournalEntry\JournalEntryLines.cs" />
     <Compile Include="MagicBox.System\Company\Company.cs" />
     <Compile Include="MagicBox.System\Company\ICompany.cs" />
     <Compile Include="Contact\Contact.cs" />
@@ -215,8 +225,8 @@
     <Compile Include="HolidayType\IHolidayTypeLines.cs" />
     <Compile Include="Industry\IIndustry.cs" />
     <Compile Include="Industry\Industry.cs" />
-    <Compile Include="JournalEntry\IJournalEntry.cs" />
-    <Compile Include="JournalEntry\JournalEntry.cs" />
+    <Compile Include="JournalEntryView\IJournalEntryView.cs" />
+    <Compile Include="JournalEntryView\JournalEntryView.cs" />
     <Compile Include="Knowladge\IKnowladge.cs" />
     <Compile Include="Knowladge\Knowladge.cs" />
     <Compile Include="Leave\ILeave.cs" />

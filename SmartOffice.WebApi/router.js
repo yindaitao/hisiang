@@ -35,6 +35,7 @@
         StaffContractListViewModel: "Views/StaffContract/StaffContractListViewModel",
         ContractListViewModel: "Views/Contract/ContractListViewModel",
         NoticeListViewModel: "Views/Notice/NoticeListViewModel",
+        MyNoticeListViewModel: "Views/Notice/MyNoticeListViewModel",
         PunishListViewModel: "Views/Punish/PunishListViewModel",
         RecruitRequestListViewModel: "Views/RecruitRequest/RecruitRequestListViewModel",
         SalaryAdjustListViewModel: "Views/SalaryAdjust/SalaryAdjustListViewModel",
@@ -97,6 +98,7 @@ define([
     'StaffContractListViewModel',
     'ContractListViewModel',
     'NoticeListViewModel',
+    'MyNoticeListViewModel',
     'PunishListViewModel',
     'RecruitRequestListViewModel',
     'SalaryAdjustListViewModel',
@@ -158,6 +160,7 @@ define([
     StaffContractListViewModel,
     ContractListViewModel,
     NoticeListViewModel,
+    MyNoticeListViewModel,
     PunishListViewModel,
     RecruitRequestListViewModel,
     SalaryAdjustListViewModel,
@@ -182,8 +185,8 @@ define([
     CountyListViewModel,
     SourceListViewModel,
     PropertyListViewModel,
-        IndustryListViewModel,
-        EventListViewModel
+    IndustryListViewModel,
+    EventListViewModel
 ) {
     return new function () {
         var self = this;
@@ -597,6 +600,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Notice/NoticeList.html",
                         factory: NoticeListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "MyNoticeList":
+                    //公告/通知
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Notice/MyNoticeList.html",
+                        factory: MyNoticeListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

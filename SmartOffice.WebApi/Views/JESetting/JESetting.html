@@ -25,19 +25,19 @@
                         <hr>
                         <div class="row" data-bind="allDisable:OrderDisable">
                             <div class="row">
-                                <div class="col-md-4">
+                                <div class="col-md-2">
                                     <div class="col-sm-4">
                                         <label class="control-label">编码</label>
                                     </div>
                                     <div class="col-sm-8">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="编码" data-bind="value:JESetting.JECode,valueUpdate:'afterkeydown'" />
+                                                   placeholder="编码" data-bind="value:JESetting.JECode,valueUpdate:'afterkeydown',disable:JESetting.UIStatus()!=='New'" />
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="col-sm-4">
+                                    <div class="col-sm-2 text-right">
                                         <label class="control-label">名称</label>
                                     </div>
                                     <div class="col-sm-8">
@@ -47,11 +47,11 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
+                                <div class="col-md-2 col-sm-offset-4">
+                                    <div class="col-sm-6 text-right">
                                         <label class="control-label">可用</label>
                                     </div>
-                                    <div class="col-sm-8">
+                                    <div class="col-sm-6">
                                         <div class="input-class">
                                             <select class="form-control input-xs"
                                                     data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code', value:JESetting.Activated"></select>
@@ -60,8 +60,8 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
                                         <label class="control-label">记账公司</label>
                                     </div>
                                     <div class="col-sm-8">
@@ -76,10 +76,8 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
                                         <label class="control-label">费用类型</label>
                                     </div>
                                     <div class="col-sm-8">
@@ -97,8 +95,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-6">
-
-                                    <div class="col-sm-4">
+                                    <div class="col-sm-3">
                                         <label class="control-label">进项税科目代码</label>
                                     </div>
                                     <div class="col-sm-3">
@@ -107,7 +104,7 @@
                                                    placeholder="进项税科目代码" data-bind="value:JESetting.JAcctCode,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
-                                    <div class="col-sm-5">
+                                    <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
                                                    placeholder="进项税科目名称" data-bind="value:JESetting.JAcctName,valueUpdate:'afterkeydown'" />
@@ -115,7 +112,7 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
-                                    <div class="col-sm-4">
+                                    <div class="col-sm-3 text-right">
                                         <label class="control-label">销项税科目代码</label>
                                     </div>
                                     <div class="col-sm-3">
@@ -124,7 +121,7 @@
                                                    placeholder="销项税科目代码" data-bind="value:JESetting.XAcctCode,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
-                                    <div class="col-sm-5">
+                                    <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
                                                    placeholder="销项税科目名称" data-bind="value:JESetting.XAcctName,valueUpdate:'afterkeydown'" />
@@ -133,36 +130,40 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-4">
-                                    <label class="control-label">手续费科目代码</label>
-                                </div>
-                                <div class="col-sm-3">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text"
-                                               placeholder="手续费科目代码" data-bind="value:JESetting.CAcctCode,valueUpdate:'afterkeydown'" />
+                                <div class="col-sm-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">手续费科目代码</label>
                                     </div>
-                                </div>
-                                <div class="col-sm-5">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text"
-                                               placeholder="手续费科目名称" data-bind="value:JESetting.CAcctCode,valueUpdate:'afterkeydown'" />
+                                    <div class="col-sm-3">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="手续费科目代码" data-bind="value:JESetting.CAcctCode,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="手续费科目名称" data-bind="value:JESetting.CAcctCode,valueUpdate:'afterkeydown'" />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-4">
-                                    <label class="control-label">记账科目代码</label>
-                                </div>
-                                <div class="col-sm-3">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text"
-                                               placeholder="记账科目代码" data-bind="value:JESetting.AcctCode,valueUpdate:'afterkeydown'" />
+                                <div class="col-sm-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">记账科目代码</label>
                                     </div>
-                                </div>
-                                <div class="col-sm-5">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text"
-                                               placeholder="记账科目名称" data-bind="value:JESetting.AcctName,valueUpdate:'afterkeydown'" />
+                                    <div class="col-sm-3">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="记账科目代码" data-bind="value:JESetting.AcctCode,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="记账科目名称" data-bind="value:JESetting.AcctName,valueUpdate:'afterkeydown'" />
+                                        </div>
                                     </div>
                                 </div>
                             </div>

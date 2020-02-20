@@ -1,8 +1,8 @@
 ﻿
-.JournalEntry {
+.JournalEntryView {
     width: 700px;
 }
 
-.JournalEntry-gridview {
+.JournalEntryView-gridview {
     height: 460px;
 }
