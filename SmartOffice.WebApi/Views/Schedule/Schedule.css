@@ -4,7 +4,7 @@
 
 /*表格大小*/
 .ScheduleList-gridview {
-    height: 250px;
+    height: 350px;
 }
 
 /*窗体大小*/
@@ -22,5 +22,5 @@
 }
 
 .ScheduleLine-gridview {
-    height: 155px;
+    height: 255px;
 }

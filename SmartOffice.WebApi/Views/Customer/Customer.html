@@ -20,6 +20,9 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:ContactNewCustomerEvent,enable:isSave()===false">跟 踪</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="enable:isSave()===false">报 价</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="enable:isSave()===false">订 单</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="enable:isSave()===false">合 同</button>
                             </div>
                         </div>
                         <hr>
@@ -433,10 +436,15 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <textarea class="form-control input-xs" rows="25" placeholder="行为记录" readonly>
-<>
-</textarea>
-
+                                                <div>
+                                                    <textarea class="form-control input-xs" rows="25" placeholder="行为记录" readonly data-bind="html:aaa"></textarea>
+                                                    <!--<div data-bind="html:aaa" style="min-height: 484px;background-color: gainsboro;overflow-y:auto;"></div>-->
+                                                    <!--<my-richeditor id="HtmlStringTemplate-richeditor-123"
+                                                                   params="element:'HtmlStringTemplate-richeditor'
+                                                               ,bindText:aaa">
+                                                    </my-richeditor>-->
+                                                </div>
+                                                
                                             </div>
                                         </div>
                                     </div>
@@ -728,17 +736,24 @@
                                                         <thead>
                                                             <tr>
                                                                 <th width="30">序号</th>
-                                                                <th width="180">公司名称</th>
+                                                                
+                                                                <th width="100">名称</th>
                                                                 <th width="100">备注</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody data-bind="foreach:Customer.CustomerProperties">
                                                             <tr>
                                                                 <th width="30" data-bind="text:$index()+1"></th>
-
-                                                                <td width="180">
-                                                                    <input type="text" class="input-xs" data-bind="value:PropertyName,valueUpdate:'afterkeydown'" />
+                                                                <td width="100">
+                                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
+                                                                                   ,bindField:PropertyName
+                                                                                   ,bindTitle:'属性名称'
+                                                                                   ,selectEvent:$parent.selectedPropertyEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changePropertyEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false">
+                                                                    </my-inputselectbox>
                                                                 </td>
+                                                               
                                                                 <td width="100">
                                                                     <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
                                                                 </td>

@@ -105,7 +105,8 @@
                                                                 optionsValue:'Code',
                                                                 value:ReimbursementRequest.ReimbursementType,
                                                                 optionsCaption:'请选择',
-                                                        ,event: {change: selectChange.bind(ReimbursementRequest.ReimbursementType(),ReimbursementRequest.ReimbursementType())}" />
+                                                                event: {change: selectChange.bind(ReimbursementRequest.ReimbursementType(),ReimbursementRequest.ReimbursementType())},
+                                                                enable:OrderDisable()===false"/>
                                                 </div>
                                             </div>
                                         </div>
@@ -121,7 +122,8 @@
                                                                ,bindField:ReimbursementRequest.EmployeePersonName
                                                                ,bindTitle:'姓名'
                                                                ,selectEvent:selectEmployeePersonNameEvent.bind(ReimbursementRequest,ReimbursementRequest,null)
-                                                               ,changedEvent:changeEmployeePersonName.bind(ReimbursementRequest,ReimbursementRequest)">
+                                                               ,changedEvent:changeEmployeePersonName.bind(ReimbursementRequest,ReimbursementRequest)
+                                                               ,enable:OrderDisable()===false">
                                                     </my-inputselectbox>
 
                                                 </div>

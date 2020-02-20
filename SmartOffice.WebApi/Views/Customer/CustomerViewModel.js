@@ -56,6 +56,9 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             //属性表格
             self.CustomerPropertyGridView = new MagicBox.GridView();
 
+            //
+            self.aaa = ko.observable("");
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -85,6 +88,31 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                     Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Customer, response.data[0], self.Customer);
+                                            Common.Utilities.ajax("api/Customer/CustCodeEventRequest", ko.toJSON({ CompanyId: self.Customer.CompanyId(), UserId: self.Customer.CustCode() }),
+                                                //执行成功
+                                                function (response1) {
+                                                    if (response1.RecordCount >= 1) {
+                                                        console.log(response1);
+                                                        //Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
+                                                        let strContent = "";
+                                                        ko.utils.arrayForEach(response1.data, function (item, index) {
+                                                            console.log("aaaaaaaaaaaaaa");
+                                                            console.log(item);
+                                                            strContent = "[" + item.RecordDate +"]" + item.Content  + strContent;
+                                                        });
+                                                        self.aaa(strContent);
+                                                        
+                                                    }
+                                                    else {
+                                                        app.message(response1.data);
+                                                    }
+                                                },
+                                                //执行错误
+                                                function (e) {
+                                                    app.message(e);
+                                                }
+                                            );
+
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -159,6 +187,32 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 }
             };
             /*=================================================================================================*/
+
+            //文本框初始化
+            self.textInit = function () {
+                try {
+                    Common.Utilities.ajax("api/Customer/ValidateIsHaveGooutTripRequest", ko.toJSON(self.Customer),
+                        //执行成功
+                        function (response) {
+                            if (response.RecordCount >= 1) {
+                                Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
+                                consoel.log(response);
+                            }
+                            else {
+                                app.message(response.data);
+                            }
+                        },
+                        //执行错误
+                        function (e) {
+                            app.message(e);
+                        }
+                    );
+
+
+                } catch (e) {
+
+                }
+            }
 
 
             //关闭
@@ -238,69 +292,70 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         }
                         if (self.Customer.CustName()) {
                             var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "CustName", Operation: "EQUAL", ConditionValue: self.Customer.CustName(), Relationship: "AND" },
-                                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function(response) {
-                                        if (response.RecordCount >= 1) {
-                                            app.message("公司名称重复");
-                                            return false;
-                                        } else {
-                                            //子对象删除行处理
-                                            ContactDeleteDataList.forEach(function (line) {
-                                                self.Customer.ContactList().push(line);
-                                            });
-                                            InvoiceDeleteDataList.forEach(function (line) {
-                                                self.Customer.CustomerInvoices().push(line);
-                                            });
-                                            ConsigneeDeleteDataList.forEach(function (line) {
-                                                self.Customer.CustomerConsignees().push(line);
-                                            });
-                                            PropertyDeleteDataList.forEach(function (line) {
-                                                self.Customer.CustomerProperties().push(line);
-                                            });
-
-
-                                            Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
-                                                //执行成功
-                                                function (response) {
-                                                    if (response.RecordCount >= 1) {
-                                                        Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
-                                                        self.Customer.UIStatus("Modify");
-                                                        if (options.Method === "Search") {
-                                                            self.isSave(false);
-                                                            app.loading(false);
-                                                        }
-                                                        else {
-                                                            console.log(options.Models);
-                                                            options.Models.splice(0, 0, new myModel.Customer(response.data));
-                                                            self.isSave(false);
-                                                        }
-                                                        toastr.success('保存成功!');
-                                                        app.loading(false);
-                                                        if (options.callback) {
-                                                            options.callback();
-                                                        }
-                                                    }
-                                                    else {
-                                                        app.message(response.data);
-                                                    }
-                                                },
-                                                //执行错误
-                                                function (e) {
-                                                    app.message(e);
-                                                }
-                                            );
-                                        }
-                                        
+                                type: "Search",
+                                Parameter: {
+                                    Conditions: [
+                                        { FieldName: "CustName", Operation: "EQUAL", ConditionValue: self.Customer.CustName(), Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                    ]
+                                }
+                            };
+                            Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function (response) {
+                                if (response.RecordCount >= 1 && response.data[0].CustCode !== self.Customer.CustCode()) {
+                                    console.log(response.data[0].CustCode);
+                                    app.message("公司名称重复");
+                                    return false;
+                                } else {
+                                    //子对象删除行处理
+                                    ContactDeleteDataList.forEach(function (line) {
+                                        self.Customer.ContactList().push(line);
                                     });
+                                    InvoiceDeleteDataList.forEach(function (line) {
+                                        self.Customer.CustomerInvoices().push(line);
+                                    });
+                                    ConsigneeDeleteDataList.forEach(function (line) {
+                                        self.Customer.CustomerConsignees().push(line);
+                                    });
+                                    PropertyDeleteDataList.forEach(function (line) {
+                                        self.Customer.CustomerProperties().push(line);
+                                    });
+
+
+                                    Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
+                                        //执行成功
+                                        function (response) {
+                                            if (response.RecordCount >= 1) {
+                                                Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
+                                                self.Customer.UIStatus("Modify");
+                                                if (options.Method === "Search") {
+                                                    self.isSave(false);
+                                                    app.loading(false);
+                                                }
+                                                else {
+                                                    console.log(options.Models);
+                                                    options.Models.splice(0, 0, new myModel.Customer(response.data));
+                                                    self.isSave(false);
+                                                }
+                                                toastr.success('保存成功!');
+                                                app.loading(false);
+                                                if (options.callback) {
+                                                    options.callback();
+                                                }
+                                            }
+                                            else {
+                                                app.message(response.data);
+                                            }
+                                        },
+                                        //执行错误
+                                        function (e) {
+                                            app.message(e);
+                                        }
+                                    );
+                                }
+
+                            });
                         }
-                        
+
                     } catch (e) {
                         app.message(e);
                     }
@@ -1444,7 +1499,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 }
 
                 /////////////母公司地区/////////////////////////////////////////////////////////
-
                 {
                     //记账公司
                     self.selectParentCountryEvent = function (obj, conditions) {
@@ -1633,107 +1687,108 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                     };
                 }
 
+
                 //表格 - 漏斗
                 {
-                    ///////发票类型/////////////////////////////////////////////////////////
-                    //{
-                    //    //获取执行人
-                    //    self.selectedVatEvent = function (line, conditions) {
-                    //        try {
-                    //            var conds = [
-                    //                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                    //            ];
-                    //            if (conditions > 0) {
-                    //                conds = conditions;
-                    //            }
-                    //            var args = {
-                    //                url: "api/Customer/GetRecords",
-                    //                isSingle: true,
-                    //                title: "公司",
-                    //                searchField: "公司",
-                    //                primaryKey: "CustName",
-                    //                init: {
-                    //                    fields: [
-                    //                        { name: "CustCode", description: "名称", width: 100 },
-                    //                        { name: "CustName", description: "税率", width: 250 },
+                    /////////////发票类型/////////////////////////////////////////////////////////
+                    {
+                        //获取执行人
+                        self.selectedPropertyEvent = function (line, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                ];
+                                if (conditions > 0) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/Property/GetRecords",
+                                    isSingle: true,
+                                    title: "属性",
+                                    searchField: "名称",
+                                    primaryKey: "VatName",
+                                    init: {
+                                        fields: [
+                                            { name: "Name", description: "名称", width: 150 },
+                                            
+                                            { name: "Code", description: "代码", width: 60 },
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.Code = ko.observable(entity.Code);
+                                        myself.Name = ko.observable(entity.Name);
+                                        
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        line.PropertyCode(selectedData.Code);
+                                        line.PropertyName(selectedData.Name);
+                                        
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            line.PropertyCode(null);
+                                            line.PropertyName(null);
+                                           
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
 
-                    //                    ]
-                    //                },
-                    //                model: function (entity) {
-                    //                    var myself = this;
-                    //                    myself.Choosed = ko.observable(false);
-                    //                    myself.Code = ko.observable(entity.Code);
-                    //                    myself.Name = ko.observable(entity.Name);
-
-                    //                },
-                    //                searchCriteria: {
-                    //                    LoadChildren: "NoLoad",
-                    //                    Conditions: conds
-                    //                },
-                    //                selectedCallBack: function (selectedData) {
-                    //                    line.VatCode(selectedData.Code);
-                    //                    line.VatName(selectedData.Name);
-
-                    //                },
-                    //                noSelectedValueCallBack: function () {
-                    //                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                    //                        line.VatCode(null);
-                    //                        line.VatName(null);
-                    //                        line.VatRate(null);
-                    //                    }
-                    //                }
-                    //            };
-                    //            Common.ChooseFormList.show(app, args);
-                    //        } catch (e) {
-                    //            app.message(e);
-                    //        }
-                    //    };
-
-                    //    //执行人的值改变时触发
-                    //    self.changeVatEvent = function (line, value) {
-                    //        try {
-                    //            if (Common.Utilities.isEmpty(value)) {
-                    //                line.VatCode(null);
-                    //                line.VatName(null);
-                    //                line.VatRate(null);
-                    //                return;
-                    //            }
-                    //            app.loading(true);
-                    //            var conditions = [
-                    //                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                    //                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value },
-                    //            ];
-                    //            //获取执行人
-                    //            var criteria = {
-                    //                type: "Search",
-                    //                Parameter: {
-                    //                    LoadChildren: "NoLoad",
-                    //                    Conditions: conditions,
-                    //                },
-                    //            };
-                    //            var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords", criteria);
-                    //            if (response.RecordCount >= 1) {
-                    //                if (response.RecordCount === 1) {
-                    //                    line.VatCode(response.data[0].Code);
-                    //                    line.VatName(response.data[0].Name);
-                    //                    line.VatRate(response.data[0].Rate);
-                    //                } else {
-                    //                    self.selectedVatEvent(line, conditions);
-                    //                }
-                    //            } else {
-                    //                line.VatCode(null);
-                    //                line.VatName(null);
-                    //                line.VatRate(null);
-                    //                app.message("您输入的值不存在，请重新输入");
-                    //            }
-                    //        }
-                    //        catch (e) {
-                    //            app.message(e);
-                    //        } finally {
-                    //            app.loading(false);
-                    //        }
-                    //    }
-                    //}
+                        //执行人的值改变时触发
+                        self.changePropertyEvent = function (line, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    line.PropertyCode(null);
+                                    line.PropertyName(null);
+                                    
+                                    return;
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value },
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions,
+                                    },
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/Vat/GetRecords", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        line.PropertyCode(response.data[0].Code);
+                                        line.PropertyName(response.data[0].Name);
+                                       
+                                    } else {
+                                        self.selectedPropertyEvent(line, conditions);
+                                    }
+                                } else {
+                                    line.PropertyCode(null);
+                                    line.PropertyName(null);
+                                   
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        }
+                    }
 
 
 

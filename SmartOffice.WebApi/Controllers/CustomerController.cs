@@ -78,5 +78,27 @@ namespace SmartOffice.Controllers
             }
         }
 
+
+        /// <summary>
+        /// 验证是否有请求数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [Route("api/Customer/CustCodeEventRequest")]
+        [HttpPost]
+        public WebApiResponse CustCodeEventRequest(CustomerRqParam Entity)
+        {
+            try
+            {
+                var manager = new CustomerManager();
+                return manager.CustCodeEventRequest(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
     }
+    
 }
