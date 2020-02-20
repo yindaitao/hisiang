@@ -40,6 +40,10 @@ define(['Enumerator', 'JESettingModel'],
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.JESetting, "", self.JESetting);
+                                    if (options.baseObject !== null) {
+                                        self.JESetting.InvCompanyId(options.baseObject.ACCode());
+                                        self.JESetting.InvCompanyName(options.baseObject.ACName());
+                                    }
                                     flagData(true);
                                 }
                                 break;
@@ -258,11 +262,11 @@ define(['Enumerator', 'JESettingModel'],
                                 isSingle: true,
                                 title: "记账公司",
                                 searchField: "记账公司名称",
-                                primaryKey: "JEName",
+                                primaryKey: "ACName",
                                 init: {
                                     fields: [
                                         { name: "ShortName", description: "简称", width: 100 },
-                                        { name: "JEName", description: "记账公司名称", width: 250 },
+                                        { name: "ACName", description: "记账公司名称", width: 250 },
                                         { name: "FSType", description: "财务系统", width: 100 }
                                     ]
                                 },
@@ -270,7 +274,7 @@ define(['Enumerator', 'JESettingModel'],
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.ACCode = ko.observable(entity.ACCode);
-                                    myself.JEName = ko.observable(entity.JEName);
+                                    myself.ACName = ko.observable(entity.ACName);
                                     myself.ShortName = ko.observable(entity.ShortName);
                                     myself.FSType = ko.observable(entity.FSType);
                                 },
@@ -280,7 +284,7 @@ define(['Enumerator', 'JESettingModel'],
                                 },
                                 selectedCallBack: function (selectedData) {
                                     obj.InvCompanyId(selectedData.ACCode);
-                                    obj.InvCompanyName(selectedData.JEName);
+                                    obj.InvCompanyName(selectedData.ACName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -306,7 +310,7 @@ define(['Enumerator', 'JESettingModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "JEName", Operation: "CONTAIN", ConditionValue: value }
+                                { FieldName: "ACName", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
@@ -320,7 +324,7 @@ define(['Enumerator', 'JESettingModel'],
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     obj.InvCompanyId(response.data[0].ACCode);
-                                    obj.InvCompanyName(response.data[0].JEName);
+                                    obj.InvCompanyName(response.data[0].ACName);
                                 } else {
                                     self.selectCompanyEvent(obj, conditions);
                                 }

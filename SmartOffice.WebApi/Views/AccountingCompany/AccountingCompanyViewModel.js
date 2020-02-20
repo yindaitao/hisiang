@@ -191,7 +191,7 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel'],
                             BusinessObjectType: JESettingViewModel,
                             html: "Views/JESetting/JESetting.html",
                             Models: null,
-                            baseObject: null,
+                            baseObject: self.AccountingCompany,
                             callback: function () {
 
                             }

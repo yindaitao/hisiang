@@ -33,7 +33,7 @@
                                     <div class="col-sm-8">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="编码" data-bind="value:AccountingCompany.ACCode,valueUpdate:'afterkeydown'" />
+                                                   placeholder="编码" data-bind="value:AccountingCompany.ACCode,valueUpdate:'afterkeydown',disable:AccountingCompany.UIStatus()!=='New'" />
                                         </div>
                                     </div>
                                 </div>
