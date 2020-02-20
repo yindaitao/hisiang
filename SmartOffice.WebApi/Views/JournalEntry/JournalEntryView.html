@@ -12,9 +12,9 @@
                     <h4 class="viewform-title" id="HtmlStringTemplate">财务记账凭证</h4>
                 </div>
                 <div class="viewform-body">
-                    <div class="JournalEntry">
+                    <div class="JournalEntryView">
                         <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="JournalEntry-gridview">
+                            <div id="HtmlStringTemplate-gridview" class="JournalEntryView-gridview">
                                 <table>
                                     <thead>
                                         <tr>
@@ -24,7 +24,7 @@
                                             <th width="70" data-field="Amount">金额</th>
                                         </tr>
                                     </thead>
-                                    <tbody data-bind="foreach:JournalEntryList">
+                                    <tbody data-bind="foreach:JournalEntryViewList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
                                             <td width="150" data-bind="text:Name"></td>

@@ -18,8 +18,6 @@ namespace SmartOffice.WindowsServices.U8
     /// </summary>
     public class Vendor : IWindowsService
     {
-        const string company = "seajet";
-
         public void Run()
         {
             try
@@ -34,7 +32,7 @@ namespace SmartOffice.WindowsServices.U8
                 var con = cri.Conditions.New();
                 con.FieldName = "CompanyId";
                 con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = company;
+                con.ConditionValue = @const.company;
                 con.Relationship = Relationship.AND;
                 con = cri.Conditions.New();
                 con.FieldName = "BusinessType";
@@ -60,7 +58,7 @@ namespace SmartOffice.WindowsServices.U8
                 con = cri.Conditions.New();
                 con.FieldName = "CompanyId";
                 con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = company;
+                con.ConditionValue = @const.company;
                 var resultSearchAC = parser.Search<IAccountingCompany>(cri);
                 if (resultSearchAC.ResultFlag == false) throw new Exception(resultSearchAC.ResultMessage);
                 foreach (var ac in resultSearchAC.BusinessObjects)

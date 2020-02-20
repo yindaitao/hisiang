@@ -346,6 +346,7 @@
     <Content Include="Views\Event\EventListViewModel.js" />
     <Content Include="Views\Event\EventViewModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
+    <Content Include="Views\Models\JournalEntryModel.js" />
     <Content Include="Views\Notice\MyNotice.css" />
     <Content Include="Views\Notice\MyNotice.html" />
     <Content Include="Views\Notice\MyNoticeList.html" />
@@ -423,8 +424,8 @@
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
     <Content Include="Views\JournalEntry\JournalEntry.css" />
-    <Content Include="Views\JournalEntry\JournalEntry.html" />
-    <Content Include="Views\JournalEntry\JournalEntryViewModel.js" />
+    <Content Include="Views\JournalEntry\JournalEntryView.html" />
+    <Content Include="Views\JournalEntry\JournalEntryViewViewModel.js" />
     <Content Include="Views\Models\AttendanceRecordModel.js" />
     <Content Include="Views\Models\CollectionModel.js" />
     <Content Include="Views\Models\PaymentModel.js" />
@@ -452,7 +453,7 @@
     <Content Include="Views\SalarySolution\SalarySolutionListViewModel.js" />
     <Content Include="Views\SalarySolution\SalarySolutionViewModel.js" />
     <Content Include="Views\Models\EmployeeModel.js" />
-    <Content Include="Views\Models\JournalEntryModel.js" />
+    <Content Include="Views\Models\JournalEntryViewModel.js" />
     <Content Include="Views\Models\PaymentRequestModel.js" />
     <Content Include="Views\Models\PunishModel.js" />
     <Content Include="Views\Models\RecruitRequestModel.js" />

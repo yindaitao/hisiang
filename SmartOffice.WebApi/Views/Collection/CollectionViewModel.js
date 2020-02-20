@@ -4,11 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         CollectionModel: "Views/Models/CollectionModel",
-        JournalEntryViewModel: "Views/JournalEntry/JournalEntryViewModel",
+        JournalEntryViewViewModel: "Views/JournalEntry/JournalEntryViewViewModel",
     },
 });
-define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
-    function(Enumerator, CollectionModel, JournalEntryViewModel) {
+define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
+    function (Enumerator, CollectionModel, JournalEntryViewViewModel) {
         var CollectionViewModel = function(app, options) {
             var self = this;
 
@@ -379,9 +379,9 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                             modelForm: true,
                             app: app,
                             Method: "Search",
-                            BusinessObjectName: "JournalEntry",
-                            BusinessObjectType: JournalEntryViewModel,
-                            html: "Views/JournalEntry/JournalEntry.html",
+                            BusinessObjectName: "JournalEntryView",
+                            BusinessObjectType: JournalEntryViewViewModel,
+                            html: "Views/JournalEntry/JournalEntryView.html",
                             Models: null,
                             baseObject: self.Collection,
                             callback: function(value) {

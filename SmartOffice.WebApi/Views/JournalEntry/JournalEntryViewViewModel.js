@@ -3,28 +3,28 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        JournalEntryModel: "Views/Models/JournalEntryModel",
+        JournalEntryViewModel: "Views/Models/JournalEntryViewModel",
     },
 });
-define(['Enumerator', 'JournalEntryModel'],
-    function (Enumerator, JournalEntryModel) {
-        var JournalEntryViewModel = function (app, options) {
+define(['Enumerator', 'JournalEntryViewModel'],
+    function (Enumerator, JournalEntryViewModel) {
+        var JournalEntryViewViewModel = function (app, options) {
             var self = this;
 
             //模块信息
-            self.myName = "JournalEntryInfo";
+            self.myName = "JournalEntryViewInfo";
 
             //模块Id
             self.modelId = options.modelId;
 
             //Model
-            var myJournalEntryModel = new JournalEntryModel();
+            var myJournalEntryViewModel = new JournalEntryViewModel();
 
             //列表
-            self.JournalEntryGridView = new MagicBox.GridView();
+            self.JournalEntryViewGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.JournalEntryList = ko.observableArray();
+            self.JournalEntryViewList = ko.observableArray();
             
             self.sum = {
                 //余额额
@@ -35,17 +35,17 @@ define(['Enumerator', 'JournalEntryModel'],
             self.initialize = function () {
                 try {
                     //gridView 初始化
-                    self.JournalEntryGridView.initializer({
-                        objectName: "JournalEntryGridView",
+                    self.JournalEntryViewGridView.initializer({
+                        objectName: "JournalEntryViewGridView",
                         tableId: self.modelId + "-gridview",
                         isNavigator: false,
                     });
 
                     //gridView 加载数据
-                    self.JournalEntryGridView.dataLoading({
+                    self.JournalEntryViewGridView.dataLoading({
                         url: "api/JournalEntry/GetRecords",
-                        model: myJournalEntryModel.JournalEntry,
-                        models: self.JournalEntryList,
+                        model: myJournalEntryViewModel.JournalEntryView,
+                        models: self.JournalEntryViewList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: [
@@ -57,7 +57,7 @@ define(['Enumerator', 'JournalEntryModel'],
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.JournalEntryGridView.loading();
+                        var State = self.JournalEntryViewGridView.loading();
                         if (State === false)
                             app.loading(false);
                         else
@@ -72,7 +72,7 @@ define(['Enumerator', 'JournalEntryModel'],
                         ko.computed(function () {
                             self.sum.amount(0);
                             //总冲销金额
-                            ko.utils.arrayForEach(self.JournalEntryList(), function (item, index) {                               
+                            ko.utils.arrayForEach(self.JournalEntryViewList(), function (item, index) {                               
                                     self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.Amount())).Digits2());
                             });
                         });
@@ -90,9 +90,9 @@ define(['Enumerator', 'JournalEntryModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                    app.JournalEntryClose(args);
+                    app.JournalEntryViewClose(args);
             }
 
         }
-        return JournalEntryViewModel;
+        return JournalEntryViewViewModel;
     });

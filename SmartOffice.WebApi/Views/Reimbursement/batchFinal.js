@@ -4,11 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ReimbursementModel: "Views/Models/ReimbursementModel",
-        JournalEntryViewModel: "Views/JournalEntry/JournalEntryViewModel",
+        JournalEntryViewViewModel: "Views/JournalEntry/JournalEntryViewViewModel",
     },
 });
-define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
-    function (Enumerator, ReimbursementModel, JournalEntryViewModel) {
+define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
+    function (Enumerator, ReimbursementModel, JournalEntryViewViewModel) {
         var ReimbursementViewModel = function (app, options) {
             var self = this;
             //对象名称
