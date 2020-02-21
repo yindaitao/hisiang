@@ -94,9 +94,6 @@ define(['Enumerator', 'GooutModel'],
                     {
                         //计算外出时长
                         ko.computed(function () {
-                            console.log("^&*&(^%^#@!@#$%^&*()(*&^%$#@!@#$%^&");
-                            console.log(self.Goout.GooutHoursText());
-                            console.log(self.Goout.UIStatus());
                             if (!Common.Utilities.isEmpty(self.Goout.EndDate()) && !Common.Utilities.isEmpty(self.Goout.BeginDate())) {
                                 var endTime = self.Goout.EndDate();
                                 var startTime = self.Goout.BeginDate();

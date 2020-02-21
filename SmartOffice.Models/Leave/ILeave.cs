@@ -55,11 +55,11 @@ namespace SmartOffice.Models
         /// 请假时长
         /// </summary>
         System.Decimal  LeaveHours { get; set; }
-
+        
         /// <summary>
         /// 请假时长文字
         /// </summary>
-        Enumerator.emLeaveDate LeaveHoursText { get; set; }
+        Enumerator.emLeaveDate  LeaveHoursText { get; set; }
         
         /// <summary>
         /// 请假类型
@@ -80,6 +80,11 @@ namespace SmartOffice.Models
         /// 附件
         /// </summary>
         System.String  Attachment { get; set; }
+        
+        /// <summary>
+        /// 是否加班倒休
+        /// </summary>
+        Enumerator.emYesOrNo  IsChangeShifts { get; set; }
         
         #endregion
         #region Collection

@@ -57,6 +57,13 @@
                                         <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Leave.DocEntry,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
+                                <div class="col-sm-6 text-right">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsChangeShifts'
+                                                      ,bindTrueValue:'Yes'
+                                                      ,bindField:Leave.IsChangeShifts
+                                                      ,bindTitle:'是否加班倒休'">
+                                    </my-inputcheckbox>
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2">
@@ -64,17 +71,25 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="input-class">
+                                        <!-- ko if:Leave.IsChangeShifts()==='No' -->
                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                                                        bindField:Leave.HolidayTypeName,
                                                                                        bindTitle:'请假类型',
                                                                                        selectEvent:selectHolidayType.bind(null,null),
                                                                                        changedEvent:changeHolidayType.bind($data)">
                                         </my-inputselectbox>
+                                        <!--/ko-->
+                                        <!-- ko if:Leave.IsChangeShifts()==='Yes' -->
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" data-bind="value:Leave.HolidayTypeName" />
+                                        <!--/ko-->
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <!-- ko if:isSalary()==='Yes' -->
                                     <label class="control-label">还有<span class="badge badge-danger" data-bind="text:salaryDays">2</span>天数带薪假</label>
+                                    <!-- /ko -->
+                                    <!-- ko if:Leave.IsChangeShifts()==='Yes' -->
+                                    <label class="control-label">还有<span class="badge badge-danger">2</span>天可调休假</label>
                                     <!-- /ko -->
                                 </div>
                             </div>
