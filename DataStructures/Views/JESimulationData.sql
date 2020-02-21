@@ -1,4 +1,23 @@
-﻿alter View JournalEntryViewBT
+﻿Create View AccountCode
+AS
+SELECT T.AcctCode,T.AcctName
+FROM (
+	select AcctCode,AcctName FROM JESetting
+	UNION ALL
+	select XAcctCode,XAcctName FROM JESetting
+	UNION ALL
+	select JAcctCode,JAcctName FROM JESetting
+	UNION ALL
+	select CAcctCode,CAcctName FROM JESetting
+	UNION ALL
+	SELECT AcctCode,AcctName FROM JESettingLine
+) T
+Where ISNULL(T.AcctCode,'') <> ''
+Group By T.AcctCode,T.AcctName
+
+go
+
+alter View JournalEntryViewBT
 AS
 		--管理费用，销售费用
 		Select T3.CompanyId,T3.InvCompanyId,T3.ObjType,T0.DocEntry,'A'[Type],t0.ReimbursementTypeCode Code,t1.ReimbursementTypeName Name
