@@ -41,6 +41,31 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  AcctName { get; set; }
         
+        /// <summary>
+        /// 启用现金流
+        /// </summary>
+        Enumerator.emYesOrNo?  isCashFlow { get; set; }
+        
+        /// <summary>
+        /// 启用业务伙伴核算
+        /// </summary>
+        Enumerator.emYesOrNo?  isBusinessPartner { get; set; }
+        
+        /// <summary>
+        /// 启用部门核算
+        /// </summary>
+        Enumerator.emYesOrNo?  isDepartment { get; set; }
+        
+        /// <summary>
+        /// 启用人员核算
+        /// </summary>
+        Enumerator.emYesOrNo?  isPerson { get; set; }
+        
+        /// <summary>
+        /// 启用项目核算
+        /// </summary>
+        Enumerator.emYesOrNo?  isProject { get; set; }
+        
         #endregion
         #region Collection
 		

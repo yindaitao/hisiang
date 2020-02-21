@@ -66,6 +66,10 @@
       <Project>{481F03FF-2A81-4386-9251-9DBAF2E8F938}</Project>
       <Name>SmartOffice.WindowsServices.Alert</Name>
     </ProjectReference>
+    <ProjectReference Include="..\SmartOffice.WindowsServices.U8\SmartOffice.WindowsServices.U8.csproj">
+      <Project>{1D7F78B2-5382-4565-AF59-3871E2E38E5C}</Project>
+      <Name>SmartOffice.WindowsServices.U8</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

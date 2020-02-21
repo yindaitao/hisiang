@@ -345,6 +345,7 @@
     <Content Include="Views\Event\EventList.html" />
     <Content Include="Views\Event\EventListViewModel.js" />
     <Content Include="Views\Event\EventViewModel.js" />
+    <Content Include="Views\Models\JESettingCashFlowModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
     <Content Include="Views\Models\JournalEntryModel.js" />
     <Content Include="Views\Notice\MyNotice.css" />

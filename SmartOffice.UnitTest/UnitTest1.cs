@@ -1,5 +1,27 @@
-﻿using System;
+﻿using SmartOffice.WindowsServices.U8;
+using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace SmartOffice.WindowsServices.U8.Tests
+{
+    [TestClass()]
+    public class UnitTest1
+    {
+        [TestMethod()]
+        public void RunTest()
+        {
+            var v = new Voucher();
+            v.Run();
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void StopTest()
+        {
+            Assert.Fail();
+        }
+    }
+}
 
 namespace SmartOffice.UnitTest
 {

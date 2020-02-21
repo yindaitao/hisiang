@@ -62,6 +62,7 @@
         PropertyListViewModel: "Views/Property/PropertyListViewModel",
         IndustryListViewModel: "Views/Industry/IndustryListViewModel",
         EventListViewModel: "Views/Event/EventListViewModel",
+        JESettingListViewModel: "Views/JESetting/JESettingListViewModel",
     }
 });
 define([
@@ -125,6 +126,7 @@ define([
     'PropertyListViewModel',
     'IndustryListViewModel',
     'EventListViewModel',
+    'JESettingListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -186,7 +188,8 @@ define([
     SourceListViewModel,
     PropertyListViewModel,
     IndustryListViewModel,
-    EventListViewModel
+    EventListViewModel,
+    JESettingListViewModel
 ) {
     return new function () {
         var self = this;
@@ -924,6 +927,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Event/EventList.html",
                         factory: EventListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "JESettingList":
+                    //凭证模板配置
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/JESetting/JESettingList.html",
+                        factory: JESettingListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
