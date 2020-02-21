@@ -137,6 +137,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 科目名称
+        /// </summary>
+        [PropertyMapping(FieldName = "AcctName", DbType = typeof(String), IsLink = true, LinkTable = "AccountCode", ShowField = "AcctName", LeftField = "AcctCode", RightField = "AcctName")]
+        public System.String AcctName
+        {
+            get { return this.GetPropertyValue<System.String>("AcctName"); }
+            set { this.SetPropertyValue<System.String>("AcctName", value); }
+        }
+        
+        /// <summary>
         /// 借方金额
         /// </summary>
         [PropertyMapping(FieldName = "Debit", DbType = typeof(Decimal))]

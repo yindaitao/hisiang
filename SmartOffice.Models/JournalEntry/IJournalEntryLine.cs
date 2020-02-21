@@ -22,6 +22,11 @@ namespace SmartOffice.Models
         System.String  AcctCode { get; set; }
         
         /// <summary>
+        /// 科目名称
+        /// </summary>
+        System.String  AcctName { get; set; }
+        
+        /// <summary>
         /// 借方金额
         /// </summary>
         System.Decimal  Debit { get; set; }

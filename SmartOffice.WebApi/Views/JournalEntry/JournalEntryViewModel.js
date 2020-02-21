@@ -76,6 +76,7 @@ define(['Enumerator', 'JournalEntryModel'],
                                 };
                                 Common.Utilities.ajax("api/JournalEntry/GetSimulationData", JSON.stringify(cri), function (res) {
                                     if (res.RecordCount >= 1) {
+                                        //测算数据
                                         for (var i = 0; i < res.data.length; i++) {
                                             var line = res.data[i];
                                             var newLine = new myModel.JournalEntryLine({
@@ -83,14 +84,17 @@ define(['Enumerator', 'JournalEntryModel'],
                                                 LineNum: i + 1,
                                                 AbstractContent: "【" + options.baseObject.VoucherNo() + "】" + options.baseObject.CostTypeName(),
                                                 AcctCode: line.AcctCode,
+                                                AcctName: line.AcctName,
                                                 Debit: line.Debit,
                                                 Credit: line.Credit,
                                                 UIStatus: 'New'
                                             });
+                                            self.JournalEntry.Year((new Date()).format("yyyy"));
+                                            self.JournalEntry.Period((new Date()).format("M"));
+                                            self.JournalEntry.DocDate((new Date()).format("yyyy-MM-dd"));
                                             self.JournalEntry.JournalEntryLines.push(newLine);
                                         }
-                                        //测算数据
-                                        console.log(res);
+                                        self.JournalEntry.Enter(app.user.userName());
                                     }
                                     flagData(true);
                                 }, function (e) {
@@ -143,6 +147,20 @@ define(['Enumerator', 'JournalEntryModel'],
 
                     /*-------------------------------------------------------------*/
                     //TODO
+
+                    //金额合计
+                    {
+                        //还款金额
+                        ko.computed(function () {
+                            self.sum.Debit(0);
+                            self.sum.Credit(0);
+                            //总金额
+                            ko.utils.arrayForEach(self.JournalEntry.JournalEntryLines(), function (item, index) {
+                                self.sum.Debit((Common.Convert.ToDouble(self.sum.Debit()) + Common.Convert.ToDouble(item.Debit())).Digits2());
+                                self.sum.Credit((Common.Convert.ToDouble(self.sum.Credit()) + Common.Convert.ToDouble(item.Credit())).Digits2());
+                            });
+                        });
+                    }
                 }
                 catch (e) {
                     app.message(e);
