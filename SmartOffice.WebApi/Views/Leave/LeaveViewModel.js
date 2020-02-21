@@ -46,6 +46,20 @@ define(['Enumerator', 'LeaveModel'],
             self.InitializeDay = ko.observable();
             self.HolidayScheduleList = ko.observableArray();
 
+            //是否加班存休选项值改变事件
+            self.Leave.IsChangeShifts.subscribe(function (data) {
+                if (data === "No" || data === false) {
+                    self.Leave.HolidayType("");
+                    self.Leave.HolidayTypeName("");
+                    return false;
+                }
+                if (data === true) {
+                    self.Leave.HolidayType("IsChangeShifts");
+                    self.Leave.HolidayTypeName("加班倒休");
+                }
+            });
+
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -204,6 +218,7 @@ define(['Enumerator', 'LeaveModel'],
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
+                bindUIModel.IsChangeShifts("No");
                 bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Leave"));
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());

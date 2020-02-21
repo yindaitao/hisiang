@@ -26,9 +26,13 @@ define(['Enumerator', 'ExtraWorkModel'],
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
+            //初始化表数据
+            self.InitializeEntity = ko.observable();
+
             //标准上班时间和标准下班时间
             self.FirstOnTime = ko.observable();
             self.SecondOffTime = ko.observable();
+
             // 系统初始化表里的每天工作时长
             self.InitializeDay = ko.observable();
             self.HolidayScheduleList = ko.observableArray();
@@ -36,10 +40,27 @@ define(['Enumerator', 'ExtraWorkModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    app.loading(false);
-                    self.getSchedule();
-                    self.getHolidaySchedule();
-                    self.getInitialize();
+                    /*初始化表数据*/
+                    //var ajaxJSON = {
+                    //    type: "Search",
+                    //    Parameter: {
+                    //        Conditions: [
+                    //            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                    //            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                    //        ]
+                    //    }
+                    //};
+                    //var repRet = Common.Utilities.ajaxAsync("api/Initialize/GetInitialize", ajaxJSON);
+                    //if (repRet.RecordCount >= 1) {
+                    //    self.InitializeEntity(repRet.data[0]);
+                    //}
+                    //else {
+                    //    app.message(repRet.data);
+                    //}
+                    //app.loading(false);
+                    //self.getSchedule();
+                    //self.getHolidaySchedule();
+                    //self.getInitialize();
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
@@ -93,7 +114,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                     {
                         //计算时长
                         ko.computed(function () {
-                            
+
                             if (!Common.Utilities.isEmpty(self.ExtraWork.EndDate()) && !Common.Utilities.isEmpty(self.ExtraWork.BeginDate())) {
                                 var endTime = self.ExtraWork.EndDate();
                                 var startTime = self.ExtraWork.BeginDate();
@@ -103,14 +124,14 @@ define(['Enumerator', 'ExtraWorkModel'],
                                 startTime = startTime.replace(/-/g, '/');
                                 var time1 = new Date(startTime);
                                 time1 = time1.getTime();
-                                if (time1>time2) {
+                                if (time1 > time2) {
                                     self.ExtraWork.Hours(0);
                                     self.ExtraWork.EndDate("");
                                 }
                                 if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
                                     if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
                                         if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
-                                            var endDate1 = endTime.slice(0,10) + " " + self.SecondOffTime();
+                                            var endDate1 = endTime.slice(0, 10) + " " + self.SecondOffTime();
                                             endDate1 = endDate1.replace(/-/g, '/');
                                             var Etime = new Date(endDate1);
                                             Etime = Etime.getTime();
@@ -120,7 +141,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                                             EOtime = EOtime.getTime();
                                             var endTimeH = parseInt(endTime.slice(11, 13));
                                             var BeginTimeH = parseInt(startTime.slice(11, 13));
-                                            var endTimeM = parseInt(endTime.slice(14,16));
+                                            var endTimeM = parseInt(endTime.slice(14, 16));
                                             var BeginTimeM = parseInt(startTime.slice(14, 16));
                                             for (var i in self.HolidayScheduleList()) {
                                                 var date = endTime.slice(0, 10);
@@ -249,7 +270,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                         app.message(e);
                     }
                 );
-            }
+            };
 
             //关闭
             self.closing = function (data, event) {
@@ -320,6 +341,8 @@ define(['Enumerator', 'ExtraWorkModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
+                        
+
                         if (Common.Utilities.isEmpty(self.ExtraWork.Hours())) {
                             app.message("输入加班时长");
                             return false;
