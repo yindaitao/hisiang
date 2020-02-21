@@ -1,0 +1,117 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">财务记账凭证</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="JournalEntryView">
+                        <div class="row" data-bind="allDisable:OrderDisable">
+                            <div class="row">
+                                <div class="col-sm-1 text-right">
+                                    <label class="control-label">记</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="col-sm-4">
+                                        <input class="form-control input-text input-xs" placeholder="2020" readonly disabled
+                                               data-bind="value:JournalEntry.Year" />
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input class="form-control input-text input-xs" placeholder="02" readonly disabled
+                                               data-bind="value:JournalEntry.Period" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-1">
+                                    <input class="form-control input-text input-xs" placeholder="凭证号" readonly disabled
+                                           data-bind="value:JournalEntry.VoucherNo" />
+                                </div>
+                                <div class="col-sm-3 col-sm-offset-5">
+
+                                    <div class="col-sm-5 text-right">
+                                        <label class="control-label">制单日期</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" placeholder="制单日期"
+                                               data-bind="value:JournalEntry.DocDate" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div id="HtmlStringTemplate-gridview" class="JournalEntry-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="200" data-field="AbstractContent">摘要</th>
+                                                <th width="80" data-field="AcctCode">科目</th>
+                                                <th width="70" data-field="Debit">借</th>
+                                                <th width="70" data-field="Credit">货</th>
+                                                <th width="80" data-field="Settlement">结算方式</th>
+                                                <th width="80" data-field="DocumentNo">票据号</th>
+                                                <th width="80" data-field="DocumentDate">票据日期</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:JournalEntry.JournalEntryLines">
+                                            <tr>
+                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                <td width="200">
+                                                    <input type="text" class="input-xs" data-bind="value:AbstractContent,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="80">
+                                                    <input type="text" class="input-xs" data-bind="value:AcctCode,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="80">
+                                                    <input type="text" class="input-xs" data-bind="value:Debit,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="80">
+                                                    <input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="80">
+                                                    <input type="text" class="input-xs" data-bind="value:Settlement,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="80">
+                                                    <input type="text" class="input-xs" data-bind="value:DocumentNo,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="80">
+                                                    <input type="text" class="input-xs" data-bind="value:DocumentDate,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="3"></td>
+                                                <td data-bind="text:sum.Debit"></td>
+                                                <td data-bind="text:sum.Credit"></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-10 text-right">
+                                    <label class="control-label">制单人</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <input class="form-control input-text input-xs" placeholder="制单人" readonly disabled
+                                           data-bind="value:JournalEntry.Enter" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-success" data-bind="click:saveEvent ,enable:isSave">提交到财务系统</button>
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

@@ -35,5 +35,48 @@ namespace SmartOffice.Controllers
             }
         }
 
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/JournalEntry/GetEntity")]
+        public WebApiResponse GetEntity(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new JournalEntryManager();
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/JournalEntry/GetSimulationData")]
+        public WebApiResponse GetSimulationData(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new JESimulationDataManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
     }
 }

@@ -6,3 +6,7 @@
 .JournalEntryView-gridview {
     height: 460px;
 }
+
+.JournalEntry-gridview {
+    height: 260px;
+}

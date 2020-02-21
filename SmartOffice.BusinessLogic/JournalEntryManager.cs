@@ -11,9 +11,16 @@ using System.Threading.Tasks;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 财务凭证处理
+    /// 凭证模拟数据
     /// </summary>
-    public class JournalEntryManager : MasterData<IJournalEntry>
+    public class JESimulationDataManager : MasterData<IJESimulationData>
+    {
+    }
+
+    /// <summary>
+    /// 财务凭证
+    /// </summary>
+    public class JournalEntryManager : DocumentData<JournalEntry>
     {
     }
 }
