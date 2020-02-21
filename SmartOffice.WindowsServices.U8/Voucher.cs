@@ -148,6 +148,8 @@ namespace SmartOffice.WindowsServices.U8
                         {
                             je.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                             je.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                            var u8voucher_id = xml.SelectSingleNode("//ufinterface/item").Attributes["u8voucher_id"].Value;
+                            je.VoucherNo = u8voucher_id;
                         }
                         je.Remarks = resultXml;
 
