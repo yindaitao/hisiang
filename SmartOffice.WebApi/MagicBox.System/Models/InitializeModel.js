@@ -458,37 +458,67 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-            }, self.OrganizationName);
-
-            //收款单默认部门编码
-            self.CollDefaultOrgCode = ko.observable(entity.CollDefaultOrgCode);
-            self.CollDefaultOrgCode.subscribe(function (oldValue) {
-                //todo
-            }, self.CollDefaultOrgCode, "beforeChange");
-            self.CollDefaultOrgCode.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.CollDefaultOrgCode);
-
-            //收款单默认部门名称
-            self.CollDefaultOrgName = ko.observable(entity.CollDefaultOrgName);
-            self.CollDefaultOrgName.subscribe(function (oldValue) {
-                //todo
-            }, self.CollDefaultOrgName, "beforeChange");
-            self.CollDefaultOrgName.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.CollDefaultOrgName);
+			}, self.OrganizationName);
+			
+			//收款单默认部门编码
+			self.CollDefaultOrgCode = ko.observable(entity.CollDefaultOrgCode);
+			self.CollDefaultOrgCode.subscribe(function (oldValue) {
+				//todo
+			}, self.CollDefaultOrgCode, "beforeChange");
+			self.CollDefaultOrgCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CollDefaultOrgCode);
+			
+			//收款单默认部门名称
+			self.CollDefaultOrgName = ko.observable(entity.CollDefaultOrgName);
+			self.CollDefaultOrgName.subscribe(function (oldValue) {
+				//todo
+			}, self.CollDefaultOrgName, "beforeChange");
+			self.CollDefaultOrgName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CollDefaultOrgName);
+			
+			//每月加班倒休次数
+			self.ChangeShiftsCountEveryMonth = ko.observable(entity.ChangeShiftsCountEveryMonth);
+			self.ChangeShiftsCountEveryMonth.subscribe(function (oldValue) {
+				//todo
+			}, self.ChangeShiftsCountEveryMonth, "beforeChange");
+			self.ChangeShiftsCountEveryMonth.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ChangeShiftsCountEveryMonth);
+			
+			//加班倒休延长使用月份
+			self.ChangeShiftsExtendUseMonth = ko.observable(entity.ChangeShiftsExtendUseMonth);
+			self.ChangeShiftsExtendUseMonth.subscribe(function (oldValue) {
+				//todo
+			}, self.ChangeShiftsExtendUseMonth, "beforeChange");
+			self.ChangeShiftsExtendUseMonth.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ChangeShiftsExtendUseMonth);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

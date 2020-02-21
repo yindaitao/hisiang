@@ -54,6 +54,11 @@
 
       <Field Name="CollDefaultOrgCode" Description="收款单默认部门编码" DbType="nvarchar(30)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="CollDefaultOrgName" Description="收款单默认部门名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="CollDefaultOrgCode"  RightField="Code"/>
+      
+      <!--加班倒休初始设置字段，ChangeShiftsCountEveryMonth：每月可以申请加班倒休的次数，ChangeShiftsExtendUseMonth：加班倒休可以延期使用的月份数,以自然月为基本单位。eg:1 ,本月跟下月可用，2,本月、下月、下下月可用-->
+      <Field Name="ChangeShiftsCountEveryMonth" Description="每月加班倒休次数" DbType="int" PSize="" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="ChangeShiftsExtendUseMonth" Description="加班倒休延长使用月份" DbType="int" PSize="" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+
     </Table>
   </TableStructure>
   <ObjectStructure>
