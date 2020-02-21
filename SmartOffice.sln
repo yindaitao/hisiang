@@ -90,6 +90,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26
 		DataStructures\Finance\Deplete.xml = DataStructures\Finance\Deplete.xml
 		DataStructures\Finance\DepleteDetails.xml = DataStructures\Finance\DepleteDetails.xml
 		DataStructures\Finance\JESetting.xml = DataStructures\Finance\JESetting.xml
+		DataStructures\Finance\JESettingCashFlow.xml = DataStructures\Finance\JESettingCashFlow.xml
 		DataStructures\Finance\JournalEntry.xml = DataStructures\Finance\JournalEntry.xml
 		DataStructures\Finance\Payment.xml = DataStructures\Finance\Payment.xml
 		DataStructures\Finance\PettyCash.xml = DataStructures\Finance\PettyCash.xml

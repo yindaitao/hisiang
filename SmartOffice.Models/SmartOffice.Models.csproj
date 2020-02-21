@@ -134,6 +134,8 @@
     <Compile Include="City\ICity.cs" />
     <Compile Include="Collection\Collection.cs" />
     <Compile Include="Collection\ICollection.cs" />
+    <Compile Include="JESettingCashFlow\IJESettingCashFlow.cs" />
+    <Compile Include="JESettingCashFlow\JESettingCashFlow.cs" />
     <Compile Include="JESetting\IJESetting.cs" />
     <Compile Include="JESetting\IJESettingLine.cs" />
     <Compile Include="JESetting\IJESettingLines.cs" />

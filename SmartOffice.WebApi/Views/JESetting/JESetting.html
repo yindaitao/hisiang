@@ -131,38 +131,82 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-6">
-                                    <div class="col-sm-3">
-                                        <label class="control-label">手续费科目代码</label>
-                                    </div>
-                                    <div class="col-sm-3">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="手续费科目代码" data-bind="value:JESetting.CAcctCode,valueUpdate:'afterkeydown'" />
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">手续费科目代码</label>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text"
+                                                       placeholder="手续费科目代码" data-bind="value:JESetting.CAcctCode,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text"
+                                                       placeholder="手续费科目名称" data-bind="value:JESetting.CAcctCode,valueUpdate:'afterkeydown'" />
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="col-sm-6">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="手续费科目名称" data-bind="value:JESetting.CAcctCode,valueUpdate:'afterkeydown'" />
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">记账科目代码</label>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text"
+                                                       placeholder="记账科目代码" data-bind="value:JESetting.AcctCode,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text"
+                                                       placeholder="记账科目名称" data-bind="value:JESetting.AcctName,valueUpdate:'afterkeydown'" />
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <div class="col-sm-3">
-                                        <label class="control-label">记账科目代码</label>
-                                    </div>
-                                    <div class="col-sm-3">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="记账科目代码" data-bind="value:JESetting.AcctCode,valueUpdate:'afterkeydown'" />
+                                <div class="col-sm-6 text-right">
+                                    <div class="row">
+                                        <div class="col-sm-4">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-isBusinessPartner',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:JESetting.isBusinessPartner,
+                                                          bindTitle:'启用业务伙伴核算'">
+                                            </my-inputcheckbox>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-isDepartment',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:JESetting.isDepartment,
+                                                          bindTitle:'启用部门核算'">
+                                            </my-inputcheckbox>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-isPerson',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:JESetting.isPerson,
+                                                          bindTitle:'启用人员核算'">
+                                            </my-inputcheckbox>
                                         </div>
                                     </div>
-                                    <div class="col-sm-6">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="记账科目名称" data-bind="value:JESetting.AcctName,valueUpdate:'afterkeydown'" />
+                                    <div class="row">
+                                        <div class="col-sm-4">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-isProject',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:JESetting.isProject,
+                                                          bindTitle:'启用项目核算'">
+                                            </my-inputcheckbox>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-isCashFlow',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:JESetting.isCashFlow,
+                                                          bindTitle:'启用现金流'">
+                                            </my-inputcheckbox>
+                                        </div>
+                                        <div class="col-sm-4 text-center" data-bind="visible:JESetting.isCashFlow()==='Yes'">
+                                            <button class="btn btn-info btn-xs">现金流明细</button>
                                         </div>
                                     </div>
                                 </div>
@@ -182,6 +226,11 @@
                                                 <th width="80" data-field="JEType" data-emtype="Yes" data-emname="emJEType">可用</th>
                                                 <th width="80" data-field="AcctCode">记账科目代码</th>
                                                 <th width="280" data-field="AcctName">记账科目名称</th>
+                                                <th width="90" data-field="isCashFlow">现金流</th>
+                                                <th width="80" data-field="isBusinessPartner">业务伙伴</th>
+                                                <th width="50" data-field="isDepartment">部门</th>
+                                                <th width="50" data-field="isPerson">人员</th>
+                                                <th width="50" data-field="isProject">项目</th>
                                                 <th width="80" data-field="Remarks">备注</th>
                                             </tr>
                                         </thead>
@@ -206,6 +255,45 @@
                                                 </td>
                                                 <td width="280">
                                                     <input type="text" class="input-xs" data-bind="value:AcctName,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="90">
+                                                    <div class="row">
+                                                        <div class="col-sm-6">
+                                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-isCashFlow-'+($index()+1),
+                                                                          bindTrueValue:'Yes',
+                                                                          bindField:isCashFlow">
+                                                            </my-inputcheckbox>
+                                                        </div>
+                                                        <div class="col-sm-6" data-bind="visible:isCashFlow()==='Yes'">
+                                                            <div class="col-sm-11 col-sm-offset-1 text-center">
+                                                                <button class="btn btn-xs">现金流明细</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td width="50">
+                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-isBusinessPartner-'+($index()+1),
+                                                                          bindTrueValue:'Yes',
+                                                                          bindField:isBusinessPartner">
+                                                    </my-inputcheckbox>
+                                                </td>
+                                                <td width="50">
+                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-isDepartment-'+($index()+1),
+                                                                          bindTrueValue:'Yes',
+                                                                          bindField:isDepartment">
+                                                    </my-inputcheckbox>
+                                                </td>
+                                                <td width="50">
+                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-isPerson-'+($index()+1),
+                                                                          bindTrueValue:'Yes',
+                                                                          bindField:isPerson">
+                                                    </my-inputcheckbox>
+                                                </td>
+                                                <td width="50">
+                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-isProject-'+($index()+1),
+                                                                          bindTrueValue:'Yes',
+                                                                          bindField:isProject">
+                                                    </my-inputcheckbox>
                                                 </td>
                                                 <td width="80">
                                                     <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'">

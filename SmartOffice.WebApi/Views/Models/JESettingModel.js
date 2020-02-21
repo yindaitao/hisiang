@@ -188,6 +188,81 @@ define([], function () {
 					}
 				}
 			}, self.AcctName);
+			
+			//启用现金流
+			self.isCashFlow = ko.observable(entity.isCashFlow);
+			self.isCashFlow.subscribe(function (oldValue) {
+				//todo
+			}, self.isCashFlow, "beforeChange");
+			self.isCashFlow.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isCashFlow);
+			
+			//启用业务伙伴核算
+			self.isBusinessPartner = ko.observable(entity.isBusinessPartner);
+			self.isBusinessPartner.subscribe(function (oldValue) {
+				//todo
+			}, self.isBusinessPartner, "beforeChange");
+			self.isBusinessPartner.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isBusinessPartner);
+			
+			//启用部门核算
+			self.isDepartment = ko.observable(entity.isDepartment);
+			self.isDepartment.subscribe(function (oldValue) {
+				//todo
+			}, self.isDepartment, "beforeChange");
+			self.isDepartment.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isDepartment);
+			
+			//启用人员核算
+			self.isPerson = ko.observable(entity.isPerson);
+			self.isPerson.subscribe(function (oldValue) {
+				//todo
+			}, self.isPerson, "beforeChange");
+			self.isPerson.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isPerson);
+			
+			//启用项目核算
+			self.isProject = ko.observable(entity.isProject);
+			self.isProject.subscribe(function (oldValue) {
+				//todo
+			}, self.isProject, "beforeChange");
+			self.isProject.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isProject);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -637,6 +712,81 @@ define([], function () {
 					}
 				}
 			}, self.AcctName);
+			
+			//启用现金流
+			self.isCashFlow = ko.observable(entity.isCashFlow);
+			self.isCashFlow.subscribe(function (oldValue) {
+				//todo
+			}, self.isCashFlow, "beforeChange");
+			self.isCashFlow.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isCashFlow);
+			
+			//启用业务伙伴核算
+			self.isBusinessPartner = ko.observable(entity.isBusinessPartner);
+			self.isBusinessPartner.subscribe(function (oldValue) {
+				//todo
+			}, self.isBusinessPartner, "beforeChange");
+			self.isBusinessPartner.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isBusinessPartner);
+			
+			//启用部门核算
+			self.isDepartment = ko.observable(entity.isDepartment);
+			self.isDepartment.subscribe(function (oldValue) {
+				//todo
+			}, self.isDepartment, "beforeChange");
+			self.isDepartment.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isDepartment);
+			
+			//启用人员核算
+			self.isPerson = ko.observable(entity.isPerson);
+			self.isPerson.subscribe(function (oldValue) {
+				//todo
+			}, self.isPerson, "beforeChange");
+			self.isPerson.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isPerson);
+			
+			//启用项目核算
+			self.isProject = ko.observable(entity.isProject);
+			self.isProject.subscribe(function (oldValue) {
+				//todo
+			}, self.isProject, "beforeChange");
+			self.isProject.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isProject);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
