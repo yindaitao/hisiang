@@ -308,7 +308,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("OrganizationName"); }
             set { this.SetPropertyValue<System.String>("OrganizationName", value); }
         }
-
+        
         /// <summary>
         /// 收款单默认部门编码
         /// </summary>
@@ -318,7 +318,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CollDefaultOrgCode"); }
             set { this.SetPropertyValue<System.String>("CollDefaultOrgCode", value); }
         }
-
+        
         /// <summary>
         /// 收款单默认部门名称
         /// </summary>
@@ -328,7 +328,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CollDefaultOrgName"); }
             set { this.SetPropertyValue<System.String>("CollDefaultOrgName", value); }
         }
-
+        
+        /// <summary>
+        /// 每月加班倒休次数
+        /// </summary>
+        [PropertyMapping(FieldName = "ChangeShiftsCountEveryMonth", DbType = typeof(Int32), DefaultValue = "1")]
+        public System.Int32 ChangeShiftsCountEveryMonth
+        {
+            get { return this.GetPropertyValue<System.Int32>("ChangeShiftsCountEveryMonth"); }
+            set { this.SetPropertyValue<System.Int32>("ChangeShiftsCountEveryMonth", value); }
+        }
+        
+        /// <summary>
+        /// 加班倒休延长使用月份
+        /// </summary>
+        [PropertyMapping(FieldName = "ChangeShiftsExtendUseMonth", DbType = typeof(Int32), DefaultValue = "1")]
+        public System.Int32 ChangeShiftsExtendUseMonth
+        {
+            get { return this.GetPropertyValue<System.Int32>("ChangeShiftsExtendUseMonth"); }
+            set { this.SetPropertyValue<System.Int32>("ChangeShiftsExtendUseMonth", value); }
+        }
+        
         /// <summary>
         /// UI状态
         /// </summary>

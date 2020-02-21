@@ -110,20 +110,30 @@ namespace SmartOffice.Models
         /// 薪资报销单默认部门名称
         /// </summary>
         System.String  OrganizationName { get; set; }
-
+        
         /// <summary>
         /// 收款单默认部门编码
         /// </summary>
-        System.String CollDefaultOrgCode { get; set; }
-
+        System.String  CollDefaultOrgCode { get; set; }
+        
         /// <summary>
         /// 收款单默认部门名称
         /// </summary>
-        System.String CollDefaultOrgName { get; set; }
-
+        System.String  CollDefaultOrgName { get; set; }
+        
+        /// <summary>
+        /// 每月加班倒休次数
+        /// </summary>
+        System.Int32  ChangeShiftsCountEveryMonth { get; set; }
+        
+        /// <summary>
+        /// 加班倒休延长使用月份
+        /// </summary>
+        System.Int32  ChangeShiftsExtendUseMonth { get; set; }
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }
