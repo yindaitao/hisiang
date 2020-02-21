@@ -77,6 +77,27 @@ namespace SmartOffice.Controllers
             }
         }
 
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/JournalEntry/Save")]
+        public WebApiResponse Save(JournalEntry Entity)
+        {
+            try
+            {
+                var manager = new JournalEntryManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
 
     }
 }

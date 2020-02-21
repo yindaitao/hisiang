@@ -37,76 +37,15 @@ define(['Enumerator', 'JournalEntryModel'],
                 Credit: ko.observable()
             }
 
+            var flagData = ko.observable(false);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     /*-------------------------------------------------------------*/
                     //初始化数据
                     {
-                        var flagData = ko.observable(false);
-                        var criteria = {
-                            type: "Search",
-                            Parameter: {
-                                Conditions: [
-                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: options.baseObject.CompanyId(), Relationship: "AND" },
-                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: options.baseObject.InvCompanyId(), Relationship: "AND" },
-                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: options.baseObject.ObjectType(), Relationship: "AND" },
-                                    { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
-                                ]
-                            }
-                        };
-                        Common.Utilities.ajax("api/JournalEntry/GetEntity", JSON.stringify(criteria), function (response) {
-                            if (response.RecordCount >= 1) {
-                                //加载数据
-                                Common.Utilities.InitNewObject(myModel.JournalEntry, response.data[0], self.JournalEntry);
-                            } else {
-                                //创建新订单
-                                CreateNewObject(myModel.JournalEntry, "", self.JournalEntry);
-                                //加载测算数据
-                                var cri = {
-                                    type: "Search",
-                                    Parameter: {
-                                        Conditions: [
-                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: options.baseObject.CompanyId(), Relationship: "AND" },
-                                            { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: options.baseObject.InvCompanyId(), Relationship: "AND" },
-                                            { FieldName: "ObjType", Operation: "EQUAL", ConditionValue: options.baseObject.ObjectType(), Relationship: "AND" },
-                                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
-                                        ]
-                                    }
-                                };
-                                Common.Utilities.ajax("api/JournalEntry/GetSimulationData", JSON.stringify(cri), function (res) {
-                                    if (res.RecordCount >= 1) {
-                                        //测算数据
-                                        for (var i = 0; i < res.data.length; i++) {
-                                            var line = res.data[i];
-                                            var newLine = new myModel.JournalEntryLine({
-                                                DocEntry: self.JournalEntry.DocEntry(),
-                                                LineNum: i + 1,
-                                                AbstractContent: "【" + options.baseObject.VoucherNo() + "】" + options.baseObject.CostTypeName(),
-                                                AcctCode: line.AcctCode,
-                                                AcctName: line.AcctName,
-                                                Debit: line.Debit,
-                                                Credit: line.Credit,
-                                                UIStatus: 'New'
-                                            });
-                                            self.JournalEntry.Year((new Date()).format("yyyy"));
-                                            self.JournalEntry.Period((new Date()).format("M"));
-                                            self.JournalEntry.DocDate((new Date()).format("yyyy-MM-dd"));
-                                            self.JournalEntry.JournalEntryLines.push(newLine);
-                                        }
-                                        self.JournalEntry.Enter(app.user.userName());
-                                    }
-                                    flagData(true);
-                                }, function (e) {
-                                    flagData(false);
-                                    app.message(e);
-                                });
-                            }
-                            flagData(true);
-                        }, function (error) {
-                            flagData(false);
-                            app.message(error);
-                        });
+                        dataloading('initializer');
                     }
 
                     //gridView 初始化
@@ -168,6 +107,91 @@ define(['Enumerator', 'JournalEntryModel'],
             };
             /*=================================================================================================*/
 
+            var dataloading = function (type, value) {
+                flagData(false);
+                var criteria = null;
+                if (type === 'initializer') {
+                    criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: options.baseObject.CompanyId(), Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: options.baseObject.InvCompanyId(), Relationship: "AND" },
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: options.baseObject.ObjectType(), Relationship: "AND" },
+                                { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                            ]
+                        }
+                    };
+                } else {
+                    criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: value, Relationship: "AND" },
+                            ]
+                        }
+                    };
+                }
+                Common.Utilities.ajax("api/JournalEntry/GetEntity", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        //加载数据
+                        Common.Utilities.InitNewObject(myModel.JournalEntry, response.data[0], self.JournalEntry);
+                    } else {
+                        //创建新订单
+                        CreateNewObject(myModel.JournalEntry, "", self.JournalEntry);
+                        //加载测算数据
+                        var cri = {
+                            type: "Search",
+                            Parameter: {
+                                Conditions: [
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: options.baseObject.CompanyId(), Relationship: "AND" },
+                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: options.baseObject.InvCompanyId(), Relationship: "AND" },
+                                    { FieldName: "ObjType", Operation: "EQUAL", ConditionValue: options.baseObject.ObjectType(), Relationship: "AND" },
+                                    { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                                ],
+                                Sorts: [
+                                    { FieldName: "Debit", type: "Descending" }
+                                ]
+                            }
+                        };
+                        Common.Utilities.ajax("api/JournalEntry/GetSimulationData", JSON.stringify(cri), function (res) {
+                            if (res.RecordCount >= 1) {
+                                //测算数据
+                                for (var i = 0; i < res.data.length; i++) {
+                                    var line = res.data[i];
+                                    var newLine = new myModel.JournalEntryLine({
+                                        DocEntry: self.JournalEntry.DocEntry(),
+                                        LineNum: i + 1,
+                                        AbstractContent: "【" + options.baseObject.VoucherNo() + "】" + options.baseObject.CostTypeName(),
+                                        AcctCode: line.AcctCode,
+                                        AcctName: line.AcctName,
+                                        Debit: line.Debit,
+                                        Credit: line.Credit,
+                                        UIStatus: 'New'
+                                    });
+                                    self.JournalEntry.BaseType(options.baseObject.ObjectType());
+                                    self.JournalEntry.BaseEntry(options.baseObject.DocEntry());
+                                    self.JournalEntry.InvCompanyId(options.baseObject.InvCompanyId());
+                                    self.JournalEntry.InvCompanyName(options.baseObject.InvCompanyName());
+                                    self.JournalEntry.Year((new Date()).format("yyyy"));
+                                    self.JournalEntry.Period((new Date()).format("M"));
+                                    self.JournalEntry.DocDate((new Date()).format("yyyy-MM-dd"));
+                                    self.JournalEntry.JournalEntryLines.push(newLine);
+                                }
+                                self.JournalEntry.Enter(app.user.userName());
+                            }
+                            flagData(true);
+                        }, function (e) {
+                            flagData(false);
+                            app.message(e);
+                        });
+                    }
+                    flagData(true);
+                }, function (error) {
+                    flagData(false);
+                    app.message(error);
+                });
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -205,69 +229,45 @@ define(['Enumerator', 'JournalEntryModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.JournalEntry.BPCode())) {
-                            app.message("请输入公司编码");
+
+                        if (Common.Utilities.isEmpty(self.JournalEntry.Year())
+                            || Common.Utilities.isEmpty(self.JournalEntry.Period())
+                            || Common.Utilities.isEmpty(self.JournalEntry.DocDate())
+                            || Common.Utilities.isEmpty(self.JournalEntry.Enter())
+                        ) {
+                            app.message("会计年度、期间、制单日期、制单人不能为空，请检查");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.JournalEntry.BPName())) {
-                            app.message("请输入公司名称");
+                        if (self.sum.Debit() !== self.sum.Credit()) {
+                            app.message("借货不平，请检查");
                             return false;
                         }
-                        //公司唯一判断
-                        if (self.JournalEntry.BPName()) {
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    Conditions: [
-                                        { FieldName: "BPName", Operation: "EQUAL", ConditionValue: self.JournalEntry.BPName(), Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
-                                    ]
-                                }
-                            };
-                            Common.Utilities.ajax("api/JournalEntry/GetRecords", JSON.stringify(criteria), function (response) {
+                        for (var i = 0; i < self.JournalEntry.JournalEntryLines().length; i++) {
+                            var line = self.JournalEntry.JournalEntryLines()[i];
+                            if (Common.Utilities.isEmpty(line.AcctCode())) {
+                                app.message("科目不能为空，请检查");
+                                return false;
+                            }
+                        }
+                        Common.Utilities.ajax("api/JournalEntry/Save", ko.toJSON(self.JournalEntry),
+                            //执行成功
+                            function (response) {
                                 if (response.RecordCount >= 1) {
-                                    //有返回值
-                                    app.message("公司名称已被使用");
-                                    return false;
-                                }
-                                else {
-                                    Common.Utilities.ajax("api/JournalEntry/Save", ko.toJSON(self.JournalEntry),
-                                        //执行成功
-                                        function (response) {
-                                            if (response.RecordCount >= 1) {
-                                                Common.Utilities.InitNewObject(myModel.JournalEntry, response.data, self.JournalEntry);
-                                                self.JournalEntry.UIStatus("Modify");
-                                                if (options.Method === "Search") {
-                                                    self.isSave(false);
-                                                    app.loading(false);
-                                                }
-                                                else {
-                                                    options.Models.splice(0, 0, new myModel.JournalEntry(response.data));
-                                                    self.isSave(false);
-                                                }
-                                                toastr.success('保存成功!');
-                                                app.loading(false);
-                                                if (options.callback) {
-                                                    options.callback();
-                                                }
-                                            }
-                                            else {
-                                                app.message(response.data);
-                                            }
-                                        },
-                                        //执行错误
-                                        function (e) {
-                                            app.message(e);
-                                        }
-                                    );
+
+                                    toastr.success('保存成功!');
+                                    self.isSave(false);
+                                    dataloading('agent', response.data.DocEntry);
 
                                 }
-                            });
-                        }
-                        //子对象删除行处理
-                        DeleteDataList.forEach(function (line) {
-                            self.JournalEntry.JournalEntryLines().push(line);
-                        });
+                                else {
+                                    app.message(response.data);
+                                }
+                            },
+                            //执行错误
+                            function (e) {
+                                app.message(e);
+                            }
+                        );
                     }
                     catch (e) {
                         app.message(e);

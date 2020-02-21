@@ -12,6 +12,11 @@
                     <h4 class="viewform-title" id="HtmlStringTemplate">财务记账凭证</h4>
                 </div>
                 <div class="viewform-body">
+                    <div class="row text-right" data-bind="visible:isSave()===false">
+                        <div class="col-sm-1">
+                            <span class="label label-success">已记账</span>
+                        </div>
+                    </div>
                     <div class="JournalEntryView">
                         <div class="row" data-bind="allDisable:OrderDisable">
                             <div class="row">
@@ -96,7 +101,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-10 text-right">
+                                <div class="col-sm-1">
                                     <label class="control-label">制单人</label>
                                 </div>
                                 <div class="col-sm-2">
@@ -107,7 +112,7 @@
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-success" data-bind="click:saveEvent ,enable:isSave">提交到财务系统</button>
+                    <button type="button" class="btn btn-success" data-bind="click:saveEvent,visible:isSave">提交到财务系统</button>
                     <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
                 </div>
             </div>
