@@ -3,7 +3,6 @@ var myFileUploadViewModel = function (params) {
     var self = this;
 
     self.modelId = (typeof params.element).toString() === "string" ? params.element : params.element();
-    console.log(self.modelId);
 
     //文件多选单选
     self.ismultiple = ko.observable(false);
