@@ -13,19 +13,28 @@
                 </div>
                 <div class="viewform-body">
                     <div class="row text-right" data-bind="visible:isSave()===false">
-                        <div class="col-sm-1">
-                            <span class="label label-success">已记账</span>
+                        <div class="row">
+                            <div class="col-sm-1">
+                                <span class="label label-success">已记账</span>
+                            </div>
+                            <div class="col-sm-6" data-bind="visible:Common.Utilities.isEmpty(JournalEntry.VoucherNo())===false">
+                                <div class="col-sm-2">
+                                    <label class="control-label">凭证号</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <input class="form-control input-text input-xs" readonly disabled placeholder="凭证号" data-bind="value:JournalEntry.VoucherNo" />
+                                </div>
+                            </div>
                         </div>
+                        <hr />
                     </div>
                     <div class="JournalEntryView">
                         <div class="row" data-bind="allDisable:OrderDisable">
                             <div class="row">
-                                <div class="col-sm-1">
+                                <div class="col-sm-3">
                                     <div class="col-sm-1">
                                         <label class="control-label">记</label>
                                     </div>
-                                </div>
-                                <div class="col-sm-2">
                                     <div class="col-sm-4">
                                         <input class="form-control input-text input-xs" placeholder="年度" data-bind="value:JournalEntry.Year,valueUpdate:'afterkeydown'" />
                                     </div>
@@ -33,13 +42,7 @@
                                         <input class="form-control input-text input-xs" placeholder="期间" data-bind="value:JournalEntry.Period,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
-                                <div class="col-sm-1">
-                                    <label class="control-label">凭证号</label>
-                                </div>
-                                <div class="col-sm-2">
-                                    <input class="form-control input-text input-xs" readonly disabled placeholder="凭证号" data-bind="value:JournalEntry.VoucherNo" />
-                                </div>
-                                <div class="col-sm-3 col-sm-offset-3">
+                                <div class="col-sm-3 col-sm-offset-6">
 
                                     <div class="col-sm-5 text-right">
                                         <label class="control-label">制单日期</label>

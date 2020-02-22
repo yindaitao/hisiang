@@ -151,8 +151,10 @@ namespace SmartOffice.WindowsServices.U8
                             var u8voucher_id = xml.SelectSingleNode("//ufinterface/item").Attributes["u8voucher_id"].Value;
                             je.VoucherNo = u8voucher_id;
                         }
-                        je.Remarks = resultXml;
-
+                        else
+                        {
+                            je.Remarks = resultXml;
+                        }
                         var resultSaveJE = parser.Save<IJournalEntry>(je);
                         if (resultSaveJE.ResultFlag == false) throw new Exception(resultSaveJE.ResultMessage);
                         #endregion
