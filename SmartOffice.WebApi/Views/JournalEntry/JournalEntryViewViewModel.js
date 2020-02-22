@@ -3,11 +3,11 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        JournalEntryModel: "Views/Models/JournalEntryViewModel",
+        JEViewModel: "Views/Models/JournalEntryViewModel",
     },
 });
-define(['Enumerator', 'JournalEntryModel'],
-    function (Enumerator, JournalEntryModel) {
+define(['Enumerator', 'JEViewModel'],
+    function (Enumerator, JEViewModel) {
         var JournalEntryViewModel = function (app, options) {
             var self = this;
 
@@ -18,7 +18,7 @@ define(['Enumerator', 'JournalEntryModel'],
             self.modelId = options.modelId;
 
             //Model
-            var myJournalEntryModel = new JournalEntryModel();
+            var myJEViewModel = new JEViewModel();
 
             //列表
             self.JournalEntryGridView = new MagicBox.GridView();
@@ -44,7 +44,7 @@ define(['Enumerator', 'JournalEntryModel'],
                     //gridView 加载数据
                     self.JournalEntryGridView.dataLoading({
                         url: "api/JournalEntry/GetRecords",
-                        model: myJournalEntryModel.JournalEntryView,
+                        model: myJEViewModel.JournalEntryView,
                         models: self.JournalEntryList,
                         data: {
                             LoadChildren: "NoLoad",
