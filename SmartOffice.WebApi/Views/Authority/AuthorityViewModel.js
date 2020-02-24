@@ -50,7 +50,7 @@ define(['Enumerator', 'AuthorityModel'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                                                { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: options.baseObject.AuthCode(), Relationship: "AND" }
                                             ]
                                         }
                                     };
