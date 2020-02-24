@@ -131,7 +131,8 @@ namespace SmartOffice.BusinessLogic
             var result = parser.Search<ICustomer>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var Customer = result.BusinessObjects.FirstOrDefault();
-            if (Customer != null) throw new Exception("客户名称重复，请检查");
+            if (Customer != null&&Customer.CustCode!= entity.CustCode) throw new Exception("客户名称重复，请检查");
+            
             //throw new NotImplementedException();
         }
 

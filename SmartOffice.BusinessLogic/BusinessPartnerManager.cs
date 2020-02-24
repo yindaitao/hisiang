@@ -102,7 +102,7 @@ namespace SmartOffice.BusinessLogic
             var result = parser.Search<IBusinessPartner>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var BusinessPartner = result.BusinessObjects.FirstOrDefault();
-            if (BusinessPartner != null) throw new Exception("客户名称重复，请检查");
+            if (BusinessPartner != null&& BusinessPartner.BPCode!= entity.BPCode) throw new Exception("客户名称重复，请检查");
         }
     }
 }

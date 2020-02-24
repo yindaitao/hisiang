@@ -64,7 +64,7 @@ namespace SmartOffice.BusinessLogic
             var result = parser.Search<Contact>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var Contact = result.BusinessObjects.FirstOrDefault();
-            if (Contact != null) throw new Exception("客户名称重复，请检查");
+            if (Contact != null&& Contact.ContactCode!= entity.ContactCode) throw new Exception("联系人电话重复，请检查");
         }
     }
 }
