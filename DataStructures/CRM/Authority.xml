@@ -30,6 +30,10 @@
       <Field Name="ParentName" Description="父项名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Authority" ShowField="AuthName" LeftField="AuthCode"  RightField="AuthCode"/>
       <Field Name="AuthCode" Description="编码" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="AuthName" Description="公司名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+      <Field Name="UserId" Description="团队负责人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="UserName" Description="团队负责人" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="UserId"  RightField="UserId"/>
+
     </Table>
     <Table Name="AuthorityUserLine" Description="数据权限用户" Type="MasterDataLine" ClassName="AuthorityUserLine" CollectionClassName="AuthorityUserLines">
       <Field Name="AuthCode" Description="编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -39,7 +43,7 @@
       <Field Name="Version" Description="数据版本" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Remarks" Description="备注" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="Remarks" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
-      <Field Name="UserId" Description="用户Id" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="UserId" Description="用户Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="UserName" Description="用户名" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="UserId"  RightField="UserId"/>
 
     </Table>

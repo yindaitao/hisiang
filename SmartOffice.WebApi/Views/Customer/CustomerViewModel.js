@@ -98,10 +98,10 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                                         ko.utils.arrayForEach(response1.data, function (item, index) {
                                                             console.log("aaaaaaaaaaaaaa");
                                                             console.log(item);
-                                                            strContent = "[" + item.RecordDate +"]" + item.Content  + strContent;
+                                                            strContent = "[" + item.RecordDate + "]" + item.Content + strContent;
                                                         });
                                                         self.aaa(strContent);
-                                                        
+
                                                     }
                                                     else {
                                                         app.message(response1.data);
@@ -243,6 +243,9 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.Activated("Yes");
+
+                bindUIModel.OwnerId(app.user.userId());
+                bindUIModel.Owner(app.user.userName());
             };
 
             //事件处理
@@ -1710,7 +1713,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                     init: {
                                         fields: [
                                             { name: "Name", description: "名称", width: 150 },
-                                            
+
                                             { name: "Code", description: "代码", width: 60 },
                                         ]
                                     },
@@ -1719,7 +1722,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                         myself.Choosed = ko.observable(false);
                                         myself.Code = ko.observable(entity.Code);
                                         myself.Name = ko.observable(entity.Name);
-                                        
+
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
@@ -1728,13 +1731,13 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                     selectedCallBack: function (selectedData) {
                                         line.PropertyCode(selectedData.Code);
                                         line.PropertyName(selectedData.Name);
-                                        
+
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                             line.PropertyCode(null);
                                             line.PropertyName(null);
-                                           
+
                                         }
                                     }
                                 };
@@ -1750,7 +1753,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                 if (Common.Utilities.isEmpty(value)) {
                                     line.PropertyCode(null);
                                     line.PropertyName(null);
-                                    
+
                                     return;
                                 }
                                 app.loading(true);
@@ -1771,14 +1774,14 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                     if (response.RecordCount === 1) {
                                         line.PropertyCode(response.data[0].Code);
                                         line.PropertyName(response.data[0].Name);
-                                       
+
                                     } else {
                                         self.selectedPropertyEvent(line, conditions);
                                     }
                                 } else {
                                     line.PropertyCode(null);
                                     line.PropertyName(null);
-                                   
+
                                     app.message("您输入的值不存在，请重新输入");
                                 }
                             }

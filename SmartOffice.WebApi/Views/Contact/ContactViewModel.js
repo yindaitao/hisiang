@@ -133,6 +133,9 @@ define(['Enumerator', 'ContactModel', 'EventViewModel'],
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.Activated("Yes");
+
+                bindUIModel.OwnerId(app.user.userId());
+                bindUIModel.Owner(app.user.userName());
             };
 
             //事件处理

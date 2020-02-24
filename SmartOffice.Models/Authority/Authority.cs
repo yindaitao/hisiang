@@ -198,6 +198,26 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 团队负责人Id
+        /// </summary>
+        [PropertyMapping(FieldName = "UserId", DbType = typeof(String))]
+        public System.String UserId
+        {
+            get { return this.GetPropertyValue<System.String>("UserId"); }
+            set { this.SetPropertyValue<System.String>("UserId", value); }
+        }
+        
+        /// <summary>
+        /// 团队负责人
+        /// </summary>
+        [PropertyMapping(FieldName = "UserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "UserId", RightField = "UserId")]
+        public System.String UserName
+        {
+            get { return this.GetPropertyValue<System.String>("UserName"); }
+            set { this.SetPropertyValue<System.String>("UserName", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
