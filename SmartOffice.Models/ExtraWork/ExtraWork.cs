@@ -260,7 +260,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emExtraWorkType>("ExtraWorkType"); }
             set { this.SetPropertyValue<Enumerator.emExtraWorkType>("ExtraWorkType", value); }
         }
-
+        
         /// <summary>
         /// 加班补偿
         /// </summary>
@@ -271,7 +271,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emCompensate>("Compensate"); }
             set { this.SetPropertyValue<Enumerator.emCompensate>("Compensate", value); }
         }
-
+        
         /// <summary>
         /// 开始时间
         /// </summary>
@@ -303,7 +303,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Hours"); }
             set { this.SetPropertyValue<System.Decimal>("Hours", value); }
         }
-
+        
         /// <summary>
         /// 加班时长文字
         /// </summary>
@@ -314,7 +314,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emExtraWorkDate>("ExtraWorkHoursText"); }
             set { this.SetPropertyValue<Enumerator.emExtraWorkDate>("ExtraWorkHoursText", value); }
         }
-
+        
         /// <summary>
         /// 加班事由
         /// </summary>

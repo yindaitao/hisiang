@@ -1196,6 +1196,22 @@ namespace SmartOffice
             Salary,
 
         }
+
+        /// <summary>
+        /// 加班补偿方式
+        /// </summary>
+        public enum emExtraWorkCompensationType
+        {
+
+            [Value("O")]
+            [Description("加班费补偿")]
+            OvertimePay,
+
+            [Value("C")]
+            [Description("换班倒休")]
+            ChangeShifts,
+
+        }
     }
 }
 

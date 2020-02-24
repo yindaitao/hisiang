@@ -134,12 +134,16 @@
     <Compile Include="City\ICity.cs" />
     <Compile Include="Collection\Collection.cs" />
     <Compile Include="Collection\ICollection.cs" />
+    <Compile Include="JESettingCashFlow\IJESettingCashFlow.cs" />
+    <Compile Include="JESettingCashFlow\JESettingCashFlow.cs" />
     <Compile Include="JESetting\IJESetting.cs" />
     <Compile Include="JESetting\IJESettingLine.cs" />
     <Compile Include="JESetting\IJESettingLines.cs" />
     <Compile Include="JESetting\JESetting.cs" />
     <Compile Include="JESetting\JESettingLine.cs" />
     <Compile Include="JESetting\JESettingLines.cs" />
+    <Compile Include="JESimulationData\IJESimulationData.cs" />
+    <Compile Include="JESimulationData\JESimulationData.cs" />
     <Compile Include="JournalEntry\IJournalEntry.cs" />
     <Compile Include="JournalEntry\IJournalEntryLine.cs" />
     <Compile Include="JournalEntry\IJournalEntryLineCashFlow.cs" />

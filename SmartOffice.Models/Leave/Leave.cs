@@ -285,7 +285,6 @@ namespace SmartOffice.Models
         /// <summary>
         /// 请假时长文字
         /// </summary>
-       
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "LeaveHoursText", DbType = typeof(String), DefaultValue = "H")]
         public Enumerator.emLeaveDate LeaveHoursText
@@ -293,7 +292,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emLeaveDate>("LeaveHoursText"); }
             set { this.SetPropertyValue<Enumerator.emLeaveDate>("LeaveHoursText", value); }
         }
-
+        
         /// <summary>
         /// 请假类型
         /// </summary>
@@ -332,6 +331,17 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("Attachment"); }
             set { this.SetPropertyValue<System.String>("Attachment", value); }
+        }
+        
+        /// <summary>
+        /// 是否加班倒休
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsChangeShifts", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsChangeShifts
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsChangeShifts"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsChangeShifts", value); }
         }
         
         /// <summary>

@@ -87,43 +87,53 @@ namespace SmartOffice.WindowsServices.U8
                         xml.SelectSingleNode("//voucher_head/enter").InnerText = je.Enter;
                         #endregion
                         #region body
-                        var oldNote = xml.SelectSingleNode("//voucher_body/entry");
-                        xml.SelectSingleNode("//voucher_body/entry").RemoveAll();
+                        var oldNodeString = xml.SelectSingleNode("//voucher_body/entry").OuterXml;
+                        var deleteNode = xml.SelectSingleNode("//voucher_body/entry");
+                        deleteNode.ParentNode.RemoveChild(deleteNode);
                         foreach (var line in je.JournalEntryLines)
                         {
-                            oldNote.SelectSingleNode("entry_id").InnerText = line.LineNum.ToString();
-                            oldNote.SelectSingleNode("account_code").InnerText = line.AcctCode;
-                            oldNote.SelectSingleNode("abstract").InnerText = line.AbstractContent;
-                            oldNote.SelectSingleNode("natural_debit_currency").InnerText = line.Debit.ToString();
-                            oldNote.SelectSingleNode("natural_credit_currency").InnerText = line.Credit.ToString();
-                            oldNote.SelectSingleNode("settlement").InnerText = line.Settlement;
-                            oldNote.SelectSingleNode("document_id").InnerText = line.DocumentNo;
-                            oldNote.SelectSingleNode("document_date").InnerText = line.DocumentDate.Value.ToString("yyyy-MM-dd");
-                            oldNote.SelectSingleNode("currency").InnerText = line.Currency;
-                            oldNote.SelectSingleNode("unit_price").InnerText = line.Price.ToString();
-                            oldNote.SelectSingleNode("exchange_rate2").InnerText = line.ExchangeRate.ToString();
-                            oldNote.SelectSingleNode("debit_quantity").InnerText = line.Quantity.ToString();
-                            oldNote.SelectSingleNode("auxiliary_accounting/item[name='dept_id']").InnerText = line.dept_id;
-                            oldNote.SelectSingleNode("auxiliary_accounting/item[name='personnel_id']").InnerText = line.cperson_id;
-                            oldNote.SelectSingleNode("auxiliary_accounting/item[name='cust_id']").InnerText = line.ccus_id;
-                            oldNote.SelectSingleNode("auxiliary_accounting/item[name='supplier_id']").InnerText = line.csup_id;
-                            oldNote.SelectSingleNode("auxiliary_accounting/item[name='item_id']").InnerText = line.citem_id;
-                            oldNote.SelectSingleNode("auxiliary_accounting/item[name='item_class']").InnerText = line.item_class;
-                            oldNote.SelectSingleNode("auxiliary_accounting/item[name='operator']").InnerText = line.SaleName;
+                            var newNode = new XmlDocument();
+                            newNode.LoadXml(oldNodeString);
+
+                            newNode.SelectSingleNode("//entry_id").InnerText = line.LineNum.ToString();
+                            newNode.SelectSingleNode("//account_code").InnerText = line.AcctCode;
+                            newNode.SelectSingleNode("//abstract").InnerText = line.AbstractContent;
+                            newNode.SelectSingleNode("//natural_debit_currency").InnerText = getValue(line.Debit);
+                            newNode.SelectSingleNode("//natural_credit_currency").InnerText = getValue(line.Credit);
+                            newNode.SelectSingleNode("//settlement").InnerText = line.Settlement;
+                            newNode.SelectSingleNode("//document_id").InnerText = line.DocumentNo;
+                            newNode.SelectSingleNode("//document_date").InnerText = getValue(line.DocumentDate);
+                            newNode.SelectSingleNode("//currency").InnerText = line.Currency;
+                            newNode.SelectSingleNode("//unit_price").InnerText = getValue(line.Price);
+                            newNode.SelectSingleNode("//exchange_rate2").InnerText = getValue(line.ExchangeRate);
+                            newNode.SelectSingleNode("//debit_quantity").InnerText = getValue(line.Quantity);
+                            newNode.SelectSingleNode("//auxiliary_accounting/item[@name='dept_id']").InnerText = line.dept_id;
+                            newNode.SelectSingleNode("//auxiliary_accounting/item[@name='personnel_id']").InnerText = line.cperson_id;
+                            newNode.SelectSingleNode("//auxiliary_accounting/item[@name='cust_id']").InnerText = line.ccus_id;
+                            newNode.SelectSingleNode("//auxiliary_accounting/item[@name='supplier_id']").InnerText = line.csup_id;
+                            newNode.SelectSingleNode("//auxiliary_accounting/item[@name='item_id']").InnerText = line.citem_id;
+                            newNode.SelectSingleNode("//auxiliary_accounting/item[@name='item_class']").InnerText = line.item_class;
+                            newNode.SelectSingleNode("//auxiliary_accounting/item[@name='operator']").InnerText = line.SaleName;
+
                             #region 现金流
-                            var oldCashFlowNote = oldNote.SelectSingleNode("detail/cash_flow_statement");
-                            oldNote.SelectSingleNode("detail/cash_flow_statement").RemoveAll();
+                            var oldCashFlowNodeString = newNode.SelectSingleNode("//detail/cash_flow_statement").OuterXml;
+                            var deleteLineNode = newNode.SelectSingleNode("//detail/cash_flow_statement");
+                            deleteLineNode.ParentNode.RemoveChild(deleteLineNode);
                             foreach (var cashFlow in line.JournalEntryLineCashFlows)
                             {
+                                var newCashFlowXml = new XmlDocument();
+                                newCashFlowXml.Load(oldCashFlowNodeString);
+                                newCashFlowXml.SelectSingleNode("cash_flow").Attributes["cash_item"].Value = cashFlow.cash_item;
+                                newCashFlowXml.SelectSingleNode("cash_flow").Attributes["natural_debit_currency"].Value = getValue(cashFlow.Debit);
+                                newCashFlowXml.SelectSingleNode("cash_flow").Attributes["natural_credit_currency"].Value = getValue(cashFlow.Credit);
 
-                                oldCashFlowNote.SelectSingleNode("cash_flow").Attributes["cash_item"].Value = cashFlow.cash_item;
-                                oldCashFlowNote.SelectSingleNode("cash_flow").Attributes["natural_debit_currency"].Value = cashFlow.Debit.ToString();
-                                oldCashFlowNote.SelectSingleNode("cash_flow").Attributes["natural_credit_currency"].Value = cashFlow.Credit.ToString();
-
-                                oldNote.SelectSingleNode("detail/cash_flow_statement").AppendChild(oldCashFlowNote);
+                                var newCashFlowNode = newNode.SelectSingleNode("detail/cash_flow_statement").OwnerDocument.ImportNode(newCashFlowXml.LastChild, true);
+                                newNode.SelectSingleNode("detail/cash_flow_statement").AppendChild(newCashFlowNode);
                             }
                             #endregion
-                            xml.SelectSingleNode("voucher").AppendChild(oldNote);
+
+                            var node = xml.SelectSingleNode("//voucher/voucher_body").OwnerDocument.ImportNode(newNode.LastChild, true);
+                            xml.SelectSingleNode("//voucher/voucher_body").AppendChild(node);
                         }
                         #endregion
                         #endregion
@@ -138,19 +148,16 @@ namespace SmartOffice.WindowsServices.U8
                         {
                             je.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                             je.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                        }
-                        else if (rntCode == "1")
-                        {
-                            Console.WriteLine("凭证已经存在,不能保存");
+                            var u8voucher_id = xml.SelectSingleNode("//ufinterface/item").Attributes["u8voucher_id"].Value;
+                            je.VoucherNo = u8voucher_id;
                         }
                         else
                         {
                             je.Remarks = resultXml;
                         }
-                        #endregion
-
                         var resultSaveJE = parser.Save<IJournalEntry>(je);
                         if (resultSaveJE.ResultFlag == false) throw new Exception(resultSaveJE.ResultMessage);
+                        #endregion
 
                         #region task handle
                         if (je.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && je.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close)
@@ -173,6 +180,26 @@ namespace SmartOffice.WindowsServices.U8
                 Logger.Writer(ex);
             }
         }
+
+
+        private string getValue(DateTime? value)
+        {
+            if (value == null)
+                return null;
+            else
+                return value.Value.ToString("yyyy-MM-dd");
+        }
+
+        private string getValue(decimal? value)
+        {
+            if (value == null)
+                return null;
+            else
+                return value.Value.ToString();
+        }
+
+
+
 
         public void Stop()
         {

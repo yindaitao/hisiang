@@ -49,7 +49,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-12">
+                                <div class="row">
                                     <div class="col-md-4">
                                         <div class="col-sm-4">
                                             <label class="control-label">姓名</label>
@@ -137,12 +137,12 @@
                                 </div>
                                 <!--私人记账·结束-->
                                 <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="col-md-4">
-                                            <div class="col-sm-4">
+                                    <div class="row">
+                                        <div class="col-sm-8">
+                                            <div class="col-sm-2">
                                                 <label class="control-label">所属公司</label>
                                             </div>
-                                            <div class="col-sm-7">
+                                            <div class="col-sm-8">
                                                 <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Employee.InvCompanyId())}">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                             ,bindField:Employee.InvCompanyName
@@ -150,8 +150,6 @@
                                                                             ,selectEvent:selectCompanyEvent.bind(Employee,Employee,null)
                                                                             ,changedEvent:changeCompanyEvent.bind(Employee,Employee)">
                                                     </my-inputselectbox>
-                                                    <!--,selectEvent:selectCompanyEvent.bind(Employee,Employee,null)
-                                                    ,changedEvent:changeCompanyEvent.bind(Employee,Employee)-->
                                                 </div>
                                             </div>
                                         </div>

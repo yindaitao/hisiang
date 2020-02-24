@@ -17,7 +17,7 @@
                         data-bind="options:searchFields,optionsText:'Name',value:currentSearchField,event:{change:FieldNameChange},attr:{id:'selectBox'+FormUuid()}"></select>
             </div>
 
-            <input id="inputKeyValues" type="text" placeholder="请输入要查的内容" class="form-control input-sm" 
+            <input type="text" placeholder="请输入要查的内容" class="form-control input-sm" 
                    data-bind="value:currentFieldValue
                         ,event:{keypress:enterKey}, valueUpdate: 'afterkeydown'
                         ,visible:DropOrInput()==='Input'">

@@ -96,10 +96,11 @@
                                                             <div class="input-class">
                                                                 <!--<input class="form-control input-xs" type="text" placeholder="名称" data-bind="value:Reimbursement.PersonName,valueUpdate:'afterkeydown'">-->
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                               ,bindField:Reimbursement.EmployeePersonName
-                                                               ,bindTitle:'姓名'
-                                                               ,selectEvent:selectEmployeePersonNameEvent.bind(Reimbursement,Reimbursement,null)
-                                                               ,changedEvent:changeEmployeePersonName.bind(Reimbursement,Reimbursement)">
+                                                                                   ,bindField:Reimbursement.EmployeePersonName
+                                                                                   ,bindTitle:'姓名'
+                                                                                   ,selectEvent:selectEmployeePersonNameEvent.bind(Reimbursement,Reimbursement,null)
+                                                                                   ,changedEvent:changeEmployeePersonName.bind(Reimbursement,Reimbursement)
+                                                                                   ,enable:OrderDisable()===false">
                                                                 </my-inputselectbox>
                                                             </div>
                                                         </div>

@@ -189,6 +189,21 @@ define([], function () {
 				}
 			}, self.AcctCode);
 			
+			//科目名称
+			self.AcctName = ko.observable(entity.AcctName);
+			self.AcctName.subscribe(function (oldValue) {
+				//todo
+			}, self.AcctName, "beforeChange");
+			self.AcctName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AcctName);
+			
 			//借方金额
 			self.Debit = ko.observable(entity.Debit);
 			self.Debit.subscribe(function (oldValue) {

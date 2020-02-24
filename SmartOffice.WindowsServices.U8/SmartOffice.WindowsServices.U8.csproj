@@ -57,10 +57,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="const.cs" />
-    <Compile Include="Models\JournalEntry.cs" />
-    <Compile Include="Models\JournalEntryLine.cs" />
-    <Compile Include="Models\JournalEntryLineCashFlow.cs" />
-    <Compile Include="Models\JournalEntryLineStatement.cs" />
     <Compile Include="U8SysSetting.cs" />
     <Compile Include="Vendor.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

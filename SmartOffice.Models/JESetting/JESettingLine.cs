@@ -135,6 +135,61 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 启用现金流
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isCashFlow", DbType = typeof(String))]
+        public Enumerator.emYesOrNo? isCashFlow
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo?>("isCashFlow"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo?>("isCashFlow", value); }
+        }
+        
+        /// <summary>
+        /// 启用业务伙伴核算
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isBusinessPartner", DbType = typeof(String))]
+        public Enumerator.emYesOrNo? isBusinessPartner
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo?>("isBusinessPartner"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo?>("isBusinessPartner", value); }
+        }
+        
+        /// <summary>
+        /// 启用部门核算
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isDepartment", DbType = typeof(String))]
+        public Enumerator.emYesOrNo? isDepartment
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo?>("isDepartment"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo?>("isDepartment", value); }
+        }
+        
+        /// <summary>
+        /// 启用人员核算
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isPerson", DbType = typeof(String))]
+        public Enumerator.emYesOrNo? isPerson
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo?>("isPerson"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo?>("isPerson", value); }
+        }
+        
+        /// <summary>
+        /// 启用项目核算
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isProject", DbType = typeof(String))]
+        public Enumerator.emYesOrNo? isProject
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo?>("isProject"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo?>("isProject", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

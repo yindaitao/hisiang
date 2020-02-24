@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ufinterface roottag="voucher" billtype="gl" docid="" receiver="777" sender="777" proc="Add" codeexchanged="N" renewproofno="n" exportneedexch="N" timestamp="">
+<ufinterface roottag="voucher" billtype="gl" docid="" receiver="777" sender="777" proc="Add" renewproofno="Y" newadd="N" import="Y" codeexchanged="N" exportneedexch="N" timestamp="">
   <voucher id="">
     <voucher_head>
       <company/>

@@ -54,6 +54,14 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="col-md-6">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">加班补偿方式</label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <select class="form-control input-xs col-sm-pull-2" data-bind="options:Enumerator.emCompensate,optionsText:'Name',optionsValue:'Code', value:ExtraWork.Compensate"></select>
+                                    </div>
+                                </div>
                             </div>
                             <!-- ko if:ExtraWork.Canceled()==='Yes' -->
                             <div class="row">
