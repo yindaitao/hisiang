@@ -546,7 +546,7 @@ namespace MagicBox.BusinessLogic
                                             }
                                             arhEntity.RemainValue = arhEntity.RemainValue - request.LeaveHours;
                                             arhEntity.UpdatorId = request.UpdatorId;
-                                            arhEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.New;
+                                            arhEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
                                             var arhUpdateRet = parser.Save<AvailableRemainHoliday>(arhEntity);
                                             if (!arhUpdateRet.ResultFlag)
                                             {
