@@ -1,6 +1,7 @@
 ﻿using MagicBox.Core;
 using MagicBox.Log;
 using MagicBox.Models;
+using SmartOffice.BusinessLogic;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
@@ -507,10 +508,59 @@ namespace MagicBox.BusinessLogic
                             {
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
                                     var request = (bo as ILeave);
+                                    #region 存休减量处理
+                                    if (request.IsChangeShifts == Core.Data.Enumerator.emYesOrNo.Yes)
+                                    {
+                                        var cri = new Criteria();
+                                        var con = cri.Conditions.New();
+                                        con.FieldName = "UserId";
+                                        con.Operation = emOperateSymbol.EQUAL;
+                                        con.ConditionValue = request.CreatorId;
+                                        con.Relationship = Relationship.AND;
+                                        con = cri.Conditions.New();
+                                        con.FieldName = "Canceled";
+                                        con.Operation = emOperateSymbol.EQUAL;
+                                        con.ConditionValue = "N";
+                                        con.Relationship = Relationship.AND;
+                                        con = cri.Conditions.New();
+                                        con.FieldName = "CompanyId";
+                                        con.Operation = emOperateSymbol.EQUAL;
+                                        con.ConditionValue = request.CompanyId;
+                                        var arhRet = parser.Search<AvailableRemainHoliday>(cri);
+                                        if (!arhRet.ResultFlag)
+                                        {
+                                            throw new Exception("存量表查询时异常," + arhRet.ResultMessage.ToString());
+                                        }
+                                        if (arhRet.BusinessObjects.FirstOrDefault() == null)
+                                        {
+                                            //创建一条记录
+                                            throw new Exception("当前申请人【" + request.Creator + "】无存休,无法通过审批");
+                                        }
+                                        if (arhRet.BusinessObjects.FirstOrDefault() != null)
+                                        {
+                                            //更新一条记录
+                                            var arhEntity = arhRet.BusinessObjects.FirstOrDefault();
+                                            if (request.LeaveHours > arhEntity.RemainValue)
+                                            {
+                                                throw new Exception("请假时长大于存休时长,不允许通过审核");
+                                            }
+                                            arhEntity.RemainValue = arhEntity.RemainValue - request.LeaveHours;
+                                            arhEntity.UpdatorId = request.UpdatorId;
+                                            arhEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.New;
+                                            var arhUpdateRet = parser.Save<AvailableRemainHoliday>(arhEntity);
+                                            if (!arhUpdateRet.ResultFlag)
+                                            {
+                                                throw new Exception("更新存量表时异常,信息:" + arhUpdateRet.ResultMessage.ToString());
+                                            }
+                                        }
+                                    }
+                                    #endregion
+                                    #region 申请单处理
                                     request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
                                     request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
                                     var ret = parser.Save<ILeave>(request);
                                     if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                    #endregion
                                     break;
                                 default:
                                     break;
@@ -549,10 +599,110 @@ namespace MagicBox.BusinessLogic
                             {
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
                                     var request = (bo as IExtraWork);
+                                    #region 存休增量处理
+                                    if (request.Compensate == SmartOffice.Enumerator.emCompensate.Rest)
+                                    {
+                                        var cri = new Criteria();
+                                        cri.LoadChildren = emLoadChildren.Load;
+                                        var con = cri.Conditions.New();
+                                        con.FieldName = "UserId";
+                                        con.Operation = emOperateSymbol.EQUAL;
+                                        con.ConditionValue = request.CreatorId;
+                                        con.Relationship = Relationship.AND;
+                                        con = cri.Conditions.New();
+                                        con.FieldName = "Canceled";
+                                        con.Operation = emOperateSymbol.EQUAL;
+                                        con.ConditionValue = "N";
+                                        con.Relationship = Relationship.AND;
+                                        con = cri.Conditions.New();
+                                        con.FieldName = "CompanyId";
+                                        con.Operation = emOperateSymbol.EQUAL;
+                                        con.ConditionValue = request.CompanyId;
+                                        var arhRet = parser.Search<AvailableRemainHoliday>(cri);
+                                        if (!arhRet.ResultFlag)
+                                        {
+                                            throw new Exception("存量表查询时异常," + arhRet.ResultMessage.ToString());
+                                        }
+                                        if (arhRet.BusinessObjects.FirstOrDefault() == null)
+                                        {
+                                            //创建一条记录
+                                            var arhEntityNew = new AvailableRemainHoliday();
+                                            arhEntityNew.CreatorId = request.CreatorId;
+                                            arhEntityNew.DocEntry = new AvailableRemainHolidayManager().GetMaxDocEntry();
+                                            arhEntityNew.DocNum = arhEntityNew.DocEntry.ToString();
+                                            arhEntityNew.CompanyId = request.CompanyId;
+                                            arhEntityNew.UserId = request.CreatorId;
+                                            arhEntityNew.RemainValue = request.Hours;
+                                            arhEntityNew.UIStatus = SmartOffice.Enumerator.emUIStatus.New;
+                                            var Line = new AvailableRemainHolidayLine();
+                                            Line.DocEntry = arhEntityNew.DocEntry;
+                                            Line.ApprovedYesDate = DateTime.Now;
+                                            Line.Canceled = Core.Data.Enumerator.emYesOrNo.No;
+                                            Line.Closed = Core.Data.Enumerator.emYesOrNo.No;
+                                            Line.LineNum = 1;
+                                            Line.RequestDate = request.CreateDate;
+                                            Line.UIStatus = SmartOffice.Enumerator.emUIStatus.New;
+                                            arhEntityNew.AvailableRemainHolidayLines.Add(Line);
+                                            var arhInsertRet = parser.Save<AvailableRemainHoliday>(arhEntityNew);
+                                            if (!arhInsertRet.ResultFlag)
+                                            {
+                                                throw new Exception("存储存量表时异常,信息:" + arhInsertRet.ResultMessage.ToString());
+                                            }
+                                        }
+                                        if (arhRet.BusinessObjects.FirstOrDefault() != null)
+                                        {
+                                            //更新一条记录
+                                            var arhEntity = arhRet.BusinessObjects.FirstOrDefault();
+                                            //验证是否超次数
+                                            #region 验证是否超次数
+                                            cri = new Criteria();
+                                            con = cri.Conditions.New();
+                                            con.FieldName = "CompanyId";
+                                            con.Operation = emOperateSymbol.EQUAL;
+                                            con.ConditionValue = request.CompanyId;
+                                            con.Relationship = Relationship.AND;
+                                            con = cri.Conditions.New();
+                                            con.FieldName = "Activated";
+                                            con.Operation = emOperateSymbol.EQUAL;
+                                            con.ConditionValue = "Y";
+                                            var initSeaRet = parser.Search<Initialize>(cri);
+                                            if (!initSeaRet.ResultFlag)
+                                            {
+                                                throw new Exception("查询初始化表异常,信息:" + initSeaRet.ResultMessage.ToString());
+                                            }
+                                            var initEntity = initSeaRet.BusinessObjects.FirstOrDefault();
+                                            var logCount = arhEntity.AvailableRemainHolidayLines.ToList().FindAll(c => Convert.ToDateTime(c.ApprovedYesDate).ToString("yyyy-MM") == Convert.ToDateTime(request.BeginDate).ToString("yyyy-MM")).Count;
+                                            if (logCount >= initEntity.ChangeShiftsCountEveryMonth)
+                                            {
+                                                throw new Exception("已超过系统限制次数");
+                                            }
+                                            #endregion
+                                            arhEntity.RemainValue = arhEntity.RemainValue + request.Hours;
+                                            arhEntity.UpdatorId = request.UpdatorId;
+                                            arhEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.New;
+                                            var Line = new AvailableRemainHolidayLine();
+                                            Line.DocEntry = arhEntity.DocEntry;
+                                            Line.ApprovedYesDate = DateTime.Now;
+                                            Line.Canceled = Core.Data.Enumerator.emYesOrNo.No;
+                                            Line.Closed = Core.Data.Enumerator.emYesOrNo.No;
+                                            Line.LineNum = (arhEntity.AvailableRemainHolidayLines.Count() + 1);
+                                            Line.RequestDate = request.CreateDate;
+                                            Line.UIStatus = SmartOffice.Enumerator.emUIStatus.New;
+                                            arhEntity.AvailableRemainHolidayLines.Add(Line);
+                                            var arhUpdateRet = parser.Save<AvailableRemainHoliday>(arhEntity);
+                                            if (!arhUpdateRet.ResultFlag)
+                                            {
+                                                throw new Exception("更新存量表时异常,信息:" + arhUpdateRet.ResultMessage.ToString());
+                                            }
+                                        }
+                                    }
+                                    #endregion
+                                    #region 申请单处理
                                     request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
                                     request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
                                     var ret = parser.Save<IExtraWork>(request);
                                     if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                    #endregion
                                     break;
                                 default:
                                     break;

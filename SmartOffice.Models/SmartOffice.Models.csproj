@@ -88,6 +88,12 @@
     <Compile Include="Authority\IAuthority.cs" />
     <Compile Include="Authority\IAuthorityUserLine.cs" />
     <Compile Include="Authority\IAuthorityUserLines.cs" />
+    <Compile Include="AvailableRemainHoliday\AvailableRemainHoliday.cs" />
+    <Compile Include="AvailableRemainHoliday\AvailableRemainHolidayLine.cs" />
+    <Compile Include="AvailableRemainHoliday\AvailableRemainHolidayLines.cs" />
+    <Compile Include="AvailableRemainHoliday\IAvailableRemainHoliday.cs" />
+    <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLine.cs" />
+    <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLines.cs" />
     <Compile Include="Backlog\Backlog.cs" />
     <Compile Include="Backlog\IBacklog.cs" />
     <Compile Include="Bank\Bank.cs" />
