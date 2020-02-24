@@ -444,7 +444,7 @@
                                                                ,bindText:aaa">
                                                     </my-richeditor>-->
                                                 </div>
-                                                
+
                                             </div>
                                         </div>
                                     </div>
@@ -535,10 +535,10 @@
                                                                 <th width="30" data-bind="text:$index()+1"></th>
 
                                                                 <td width="180">
-                                                                    <input type="text" class="input-xs" data-bind="value:ContactName,valueUpdate:'afterkeydown'" />
+                                                                    <input type="text" class="input-xs" readonly disabled data-bind="value:ContactName" />
                                                                 </td>
                                                                 <td width="100">
-                                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                                    <input type="text" class="input-xs" readonly disabled data-bind="value:Remarks" />
                                                                 </td>
                                                             </tr>
                                                         </tbody>
@@ -570,7 +570,7 @@
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody data-bind="foreach:Customer.CustomerInvoices">
-                                                                    <tr>
+                                                                    <tr data-bind="click:$parent.CustomerInvoicesSelectedRowEvent.bind($data,$data)">
                                                                         <th width="30" data-bind="text:$index()+1"></th>
 
                                                                         <td width="180">
@@ -736,7 +736,7 @@
                                                         <thead>
                                                             <tr>
                                                                 <th width="30">序号</th>
-                                                                
+
                                                                 <th width="100">名称</th>
                                                                 <th width="100">备注</th>
                                                             </tr>
@@ -753,7 +753,7 @@
                                                                                    ,enable:$parent.OrderDisable()===false">
                                                                     </my-inputselectbox>
                                                                 </td>
-                                                               
+
                                                                 <td width="100">
                                                                     <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
                                                                 </td>

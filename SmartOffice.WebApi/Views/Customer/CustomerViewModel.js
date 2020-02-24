@@ -38,9 +38,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             //收款核销
             self.Customer = new myModel.Customer({});
 
-            //当前选择的发票信息
-            self.CustomerInvoice = new myModel.CustomerInvoice({});
-
             //联系人
             self.Contact = new myContactModel.Contact({});
 
@@ -113,6 +110,8 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             model: myContactModel.Contact,
                             models: self.ContactList,
                         });
+                        //加载联系人数据
+                        self.contactDataLoading();
 
                         //gridView 初始化 发票信息
                         self.CustomerInvoiceGridView.initializer({
@@ -165,6 +164,23 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 }
             };
             /*=================================================================================================*/
+
+            self.contactDataLoading = function () {
+
+                //gridView 加载数据
+                self.ContactGridView.dataLoading({
+                    url: "api/Contact/GetRecords",
+                    model: myContactModel.Contact,
+                    models: self.ContactList,
+                    data: {
+                        LoadChildren: "NoLoad",
+                        Conditions: [
+                            { FieldName: "CustCode", Operation: "EQUAL", ConditionValue: options.baseObject.CustCode() }
+                        ]
+                    },
+                });
+
+            }
 
             //文本框初始化
             self.textInit = function () {
@@ -526,12 +542,13 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         //添加行
                         self.InvoiceNewLineEvent = function () {
                             try {
-                                self.CustomerInvoiceGridView.addRow({
+                                var newLine = self.CustomerInvoiceGridView.addRow({
                                     //CustCode: self.Customer.CustCode(),
                                     LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerInvoices().concat(InvoiceDeleteDataList)),
                                     VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerInvoices().concat(InvoiceDeleteDataList)),
                                     UIStatus: "New"
                                 });
+                                self.CustomerInvoicesSelectedRowEvent(newLine);
                             } catch (e) {
                                 app.message(e);
                             }
@@ -554,6 +571,33 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                 }
                                 self.isSave(true);
                                 self.CustomerInvoiceGridView.deleteRow();
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+
+                        //当前选择的发票信息
+                        self.CustomerInvoice = new myModel.CustomerInvoice({});
+
+                        //行单击事件
+                        self.CustomerInvoicesSelectedRowEvent = function (line) {
+                            //console.log(arlineg1.LineNum());
+                            try {
+                                //name值
+                                {
+                                    if (self.CustomerInvoice.nameSubscribe) {
+                                        self.CustomerInvoice.nameSubscribe.dispose();
+                                        self.CustomerInvoice.nameSubscribe = null;
+                                    }
+                                    self.CustomerInvoice.Name(line.Name());
+                                    self.CustomerInvoice.nameSubscribe = self.CustomerInvoice.Name.subscribe(function (newValue) {
+                                        //console.log(newValue);
+                                        //console.log(this.Name());
+                                        this.Name(newValue);
+                                        //console.log(self.CustomerInvoice.Name() + "   " + this.Name());
+                                    }, line);
+                                }
+
                             } catch (e) {
                                 app.message(e);
                             }
