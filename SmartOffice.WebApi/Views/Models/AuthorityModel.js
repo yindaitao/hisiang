@@ -442,6 +442,36 @@ define([], function () {
 					}
 				}
 			}, self.AuthName);
+			
+			//团队负责人Id
+			self.UserId = ko.observable(entity.UserId);
+			self.UserId.subscribe(function (oldValue) {
+				//todo
+			}, self.UserId, "beforeChange");
+			self.UserId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.UserId);
+			
+			//团队负责人
+			self.UserName = ko.observable(entity.UserName);
+			self.UserName.subscribe(function (oldValue) {
+				//todo
+			}, self.UserName, "beforeChange");
+			self.UserName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.UserName);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

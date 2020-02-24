@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MagicBox.Log;
+using MagicBox;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -16,8 +17,73 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class CustomerManager : MasterData<Customer>
     {
-        public CustomerManager()
+        /// <summary>
+        /// 有权限
+        ///     1、客户创建者
+        ///     2、业务负责人
+        ///     3、名下所有业务员
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetCustomerList(WebApiRequest request, int currentUserId)
         {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                //用户管理员
+                if (user.UserType == MagicBoxEnumerator.emUserType.UserManager)
+                {
+                    #region 管理员
+                    var lastCon = cri.Conditions.LastOrDefault();
+                    if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                    var con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = user.CompanyId;
+                    con.Relationship = Relationship.AND;
+                    #endregion
+                }
+                else
+                {
+                    if (request.type != RequestType.SearchApproved)
+                    {
+                        var lastCon = cri.Conditions.LastOrDefault();
+                        if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                        #region 创建人
+                        var con = cri.Conditions.New();
+                        con.BracketOpenNum = 1;
+                        con.FieldName = "CreatorId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = currentUserId;
+                        #endregion
+                        #region 业务负责人
+                        con.Relationship = Relationship.OR;
+                        con = cri.Conditions.New();
+                        con.FieldName = "OwnerId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = currentUserId;
+                        #endregion
+                        #region 当前权限下的所有业务的数据
+                        var list = AuthorityManager.GetAuthUserList(currentUserId);
+                        foreach (var au in list)
+                        {
+
+                            con.Relationship = Relationship.OR;
+                            con = cri.Conditions.New();
+                            con.FieldName = "OwnerId";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = au.Code;
+
+                        }
+                        #endregion
+                        con.BracketCloseNum = 1;
+                    }
+                }
+            }
+            var response = Search(cri);
+            return response;
         }
 
         /// <summary>
@@ -49,7 +115,24 @@ namespace SmartOffice.BusinessLogic
                     throw new Exception("此业务伙伴已使用，不允许删除");
                 }
             }
+            var parser = new BusinessObjectParser();
+
+            checkNameInfo(entity, parser);
             return base.Save(entity, currentUserId);
+        }
+
+        private void checkNameInfo(Customer entity, BusinessObjectParser parser)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "CustName";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.CustName;
+            var result = parser.Search<ICustomer>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            var Customer = result.BusinessObjects.FirstOrDefault();
+            if (Customer != null) throw new Exception("客户名称重复，请检查");
+            //throw new NotImplementedException();
         }
 
 
@@ -59,19 +142,21 @@ namespace SmartOffice.BusinessLogic
         /// <param name="request"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse CustCodeEventRequest(CustomerRqParam entity,int currentUserId)
+        public WebApiResponse CustCodeEventRequest(CustomerRqParam entity, int currentUserId)
         {
             var user = UserManager.GetUser(currentUserId);
-            string strSql = "exec P_SELECTCUSTOMEREVENT '" + entity.CompanyId+"','"+ entity.UserId+"'";
+            string strSql = "exec P_SELECTCUSTOMEREVENT '" + entity.CompanyId + "','" + entity.UserId + "'";
             var parser = new BusinessObjectParser();
             var tab = parser.ExecuteDataTable(strSql);
             if (tab == null || tab.Rows.Count <= 0)
             {
-                
+
                 throw new Exception("验证时出现异常,Table为null");
             }
-            return new WebApiResponse() { RecordCount = tab.Rows.Count, data = tab};
+            return new WebApiResponse() { RecordCount = tab.Rows.Count, data = tab };
         }
+
+
     }
     public class CustomerRqParam
     {

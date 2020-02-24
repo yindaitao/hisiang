@@ -86,11 +86,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 用户Id
         /// </summary>
-        [PropertyMapping(FieldName = "UserId", DbType = typeof(String))]
-        public System.String UserId
+        [PropertyMapping(FieldName = "UserId", DbType = typeof(Int32))]
+        public System.Int32 UserId
         {
-            get { return this.GetPropertyValue<System.String>("UserId"); }
-            set { this.SetPropertyValue<System.String>("UserId", value); }
+            get { return this.GetPropertyValue<System.Int32>("UserId"); }
+            set { this.SetPropertyValue<System.Int32>("UserId", value); }
         }
         
         /// <summary>

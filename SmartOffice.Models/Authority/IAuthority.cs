@@ -56,6 +56,16 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  AuthName { get; set; }
         
+        /// <summary>
+        /// 团队负责人Id
+        /// </summary>
+        System.Int32  UserId { get; set; }
+        
+        /// <summary>
+        /// 团队负责人
+        /// </summary>
+        System.String  UserName { get; set; }
+        
         #endregion
         #region Collection
 		

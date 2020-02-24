@@ -167,63 +167,42 @@ define(['Enumerator', 'BusinessPartnerModel'],
                             app.message("请输入公司名称");
                             return false;
                         }
-                        //公司唯一判断
-                        if (self.BusinessPartner.BPName()) {
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    Conditions: [
-                                        { FieldName: "BPName", Operation: "EQUAL", ConditionValue: self.BusinessPartner.BPName(), Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company()}
-                                    ]
-                                }
-                            };
-                            Common.Utilities.ajax("api/BusinessPartner/GetRecords", JSON.stringify(criteria), function (response) {
-                                if (response.RecordCount >= 1) {
-                                    //有返回值
-                                    app.message("公司名称已被使用");
-                                    return false;
-                                }
-                                else {
-                                    Common.Utilities.ajax("api/BusinessPartner/Save", ko.toJSON(self.BusinessPartner),
-                                        //执行成功
-                                        function (response) {
-                                            if (response.RecordCount >= 1) {
-                                                Common.Utilities.InitNewObject(myModel.BusinessPartner, response.data, self.BusinessPartner);
-                                                self.BusinessPartner.UIStatus("Modify");
-                                                if (options.Method === "Search") {
-                                                    self.isSave(false);
-                                                    app.loading(false);
-                                                }
-                                                else {
-                                                    options.Models.splice(0, 0, new myModel.BusinessPartner(response.data));
-                                                    self.isSave(false);
-                                                }
-                                                toastr.success('保存成功!');
-                                                app.loading(false);
-                                                if (options.callback) {
-                                                    options.callback();
-                                                }
-                                            }
-                                            else {
-                                                app.message(response.data);
-                                            }
-                                        },
-                                        //执行错误
-                                        function (e) {
-                                            app.message(e);
-                                        }
-                                    );
-
-                                }
-                            });
-                        }
                         //子对象删除行处理
                         DeleteDataList.forEach(function (line) {
                             self.BusinessPartner.BusinessPartnerLines().push(line);
-                        }); 
-                    }
-                    catch (e) {
+                        });
+
+
+                        Common.Utilities.ajax("api/BusinessPartner/Save", ko.toJSON(self.BusinessPartner),
+                            //执行成功
+                            function (response) {
+                                if (response.RecordCount >= 1) {
+                                    Common.Utilities.InitNewObject(myModel.BusinessPartner, response.data, self.BusinessPartner);
+                                    self.BusinessPartner.UIStatus("Modify");
+                                    if (options.Method === "Search") {
+                                        self.isSave(false);
+                                        app.loading(false);
+                                    }
+                                    else {
+                                        options.Models.splice(0, 0, new myModel.BusinessPartner(response.data));
+                                        self.isSave(false);
+                                    }
+                                    toastr.success('保存成功!');
+                                    app.loading(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
+                                }
+                                else {
+                                    app.message(response.data);
+                                }
+                            },
+                            //执行错误
+                            function (e) {
+                                app.message(e);
+                            }
+                        );
+                    } catch (e) {
                         app.message(e);
                     }
                 };
