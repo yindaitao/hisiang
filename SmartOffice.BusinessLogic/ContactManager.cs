@@ -46,11 +46,25 @@ namespace SmartOffice.BusinessLogic
             {
                 if (entity.Used == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
-                    throw new Exception("此业务伙伴已使用，不允许删除");
+                    throw new Exception("此业务员已使用，不允许删除");
                 }
             }
+            var parser = new BusinessObjectParser();
+            checkCNameInfo(entity, parser);
             return base.Save(entity, currentUserId);
         }
 
+        private void checkCNameInfo(Contact entity, BusinessObjectParser parser)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "Phone1";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.Phone1;
+            var result = parser.Search<Contact>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            var Contact = result.BusinessObjects.FirstOrDefault();
+            if (Contact != null) throw new Exception("客户名称重复，请检查");
+        }
     }
 }

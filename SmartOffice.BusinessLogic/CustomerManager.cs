@@ -104,7 +104,24 @@ namespace SmartOffice.BusinessLogic
                     throw new Exception("此业务伙伴已使用，不允许删除");
                 }
             }
+            var parser = new BusinessObjectParser();
+
+            checkNameInfo(entity, parser);
             return base.Save(entity, currentUserId);
+        }
+
+        private void checkNameInfo(Customer entity, BusinessObjectParser parser)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "CustName";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.CustName;
+            var result = parser.Search<ICustomer>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            var Customer = result.BusinessObjects.FirstOrDefault();
+            if (Customer != null) throw new Exception("客户名称重复，请检查");
+            //throw new NotImplementedException();
         }
 
 
@@ -127,6 +144,8 @@ namespace SmartOffice.BusinessLogic
             }
             return new WebApiResponse() { RecordCount = tab.Rows.Count, data = tab };
         }
+
+
     }
     public class CustomerRqParam
     {
