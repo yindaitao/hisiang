@@ -59,7 +59,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 团队负责人Id
         /// </summary>
-        System.String  UserId { get; set; }
+        System.Int32  UserId { get; set; }
         
         /// <summary>
         /// 团队负责人

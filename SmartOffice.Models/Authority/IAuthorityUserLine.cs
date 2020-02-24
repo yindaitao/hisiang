@@ -19,7 +19,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 用户Id
         /// </summary>
-        System.String  UserId { get; set; }
+        System.Int32  UserId { get; set; }
         
         /// <summary>
         /// 用户名
