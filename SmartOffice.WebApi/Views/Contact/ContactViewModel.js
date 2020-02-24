@@ -169,6 +169,80 @@ define(['Enumerator', 'ContactModel', 'EventViewModel'],
                 };
 
                 //保存事件
+                //self.saveEvent = function (myself, event, callback) {
+                //    try {
+                //        app.loading(true);
+                //        if (Common.Utilities.isEmpty(self.Contact.ContactCode())) {
+                //            app.message("请输入联系人编码");
+                //            return false;
+                //        }
+                //        if (Common.Utilities.isEmpty(self.Contact.ContactName())) {
+                //            app.message("请输入联系人名称");
+                //            return false;
+                //        }
+                //        if (Common.Utilities.isEmpty(self.Contact.Phone1())) {
+                //            app.message("请输入联系人电话");
+                //            return false;
+                //        }
+                //        if (self.Contact.Phone1()) {
+                //            var criteria = {
+                //                type: "Search",
+                //                Parameter: {
+                //                    Conditions: [
+                //                        { FieldName: "Phone1", Operation: "EQUAL", ConditionValue: self.Contact.Phone1(), Relationship: "AND" },
+                //                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "OR" },
+                //                        { FieldName: "Phone2", Operation: "EQUAL", ConditionValue: self.Contact.Phone1(), Relationship: "AND" },
+                //                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                //                    ]
+                //                }
+                //            };
+                //            Common.Utilities.ajax("api/Contact/GetRecords", JSON.stringify(criteria), function (response) {
+                //                if (response.RecordCount >= 1) {
+                //                    //有返回值
+                //                    app.message("电话1已被使用");
+                //                    return false;
+
+                //                } else {
+                //                    Common.Utilities.ajax("api/Contact/Save", ko.toJSON(self.Contact),
+                //                        //执行成功
+                //                        function (response) {
+                //                            if (response.RecordCount >= 1) {
+                //                                Common.Utilities.InitNewObject(myModel.Contact, response.data, self.Contact);
+                //                                self.Contact.UIStatus("Modify");
+                //                                if (options.Method === "Search") {
+                //                                    self.isSave(false);
+                //                                    app.loading(false);
+                //                                }
+                //                                else {
+                //                                    options.Models.splice(0, 0, new myModel.Contact(response.data));
+                //                                    self.isSave(false);
+                //                                }
+                //                                toastr.success('保存成功!');
+                //                                app.loading(false);
+                //                                if (options.callback) {
+                //                                    options.callback();
+                //                                }
+                //                            }
+                //                            else {
+                //                                app.message(response.data);
+                //                            }
+                //                        },
+                //                        //执行错误
+                //                        function (e) {
+                //                            app.message(e);
+                //                        }
+                //                    );
+                //                }
+
+
+                //            });
+                //        }
+
+                //    }
+                //    catch (e) {
+                //        app.message(e);
+                //    }
+                //};
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
@@ -184,62 +258,39 @@ define(['Enumerator', 'ContactModel', 'EventViewModel'],
                             app.message("请输入联系人电话");
                             return false;
                         }
-                        if (self.Contact.Phone1()) {
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    Conditions: [
-                                        { FieldName: "Phone1", Operation: "EQUAL", ConditionValue: self.Contact.Phone1(), Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "OR" },
-                                        { FieldName: "Phone2", Operation: "EQUAL", ConditionValue: self.Contact.Phone1(), Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
-                                    ]
-                                }
-                            };
-                            Common.Utilities.ajax("api/Contact/GetRecords", JSON.stringify(criteria), function (response) {
+
+
+
+                        Common.Utilities.ajax("api/Contact/Save", ko.toJSON(self.Contact),
+                            //执行成功
+                            function (response) {
                                 if (response.RecordCount >= 1) {
-                                    //有返回值
-                                    app.message("电话1已被使用");
-                                    return false;
-
-                                } else {
-                                    Common.Utilities.ajax("api/Contact/Save", ko.toJSON(self.Contact),
-                                        //执行成功
-                                        function (response) {
-                                            if (response.RecordCount >= 1) {
-                                                Common.Utilities.InitNewObject(myModel.Contact, response.data, self.Contact);
-                                                self.Contact.UIStatus("Modify");
-                                                if (options.Method === "Search") {
-                                                    self.isSave(false);
-                                                    app.loading(false);
-                                                }
-                                                else {
-                                                    options.Models.splice(0, 0, new myModel.Contact(response.data));
-                                                    self.isSave(false);
-                                                }
-                                                toastr.success('保存成功!');
-                                                app.loading(false);
-                                                if (options.callback) {
-                                                    options.callback();
-                                                }
-                                            }
-                                            else {
-                                                app.message(response.data);
-                                            }
-                                        },
-                                        //执行错误
-                                        function (e) {
-                                            app.message(e);
-                                        }
-                                    );
+                                    Common.Utilities.InitNewObject(myModel.Contact, response.data, self.Contact);
+                                    self.Contact.UIStatus("Modify");
+                                    if (options.Method === "Search") {
+                                        self.isSave(false);
+                                        app.loading(false);
+                                    }
+                                    else {
+                                        options.Models.splice(0, 0, new myModel.Contact(response.data));
+                                        self.isSave(false);
+                                    }
+                                    toastr.success('保存成功!');
+                                    app.loading(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                 }
-
-
-                            });
-                        }
-
-                    }
-                    catch (e) {
+                                else {
+                                    app.message(response.data);
+                                }
+                            },
+                            //执行错误
+                            function (e) {
+                                app.message(e);
+                            }
+                        );
+                    } catch (e) {
                         app.message(e);
                     }
                 };

@@ -87,8 +87,22 @@ namespace SmartOffice.BusinessLogic
                     throw new Exception("此业务伙伴已使用，不允许删除");
                 }
             }
+            var parser = new BusinessObjectParser();
+            CheckPnameInfo(entity, parser);
             return base.Save(entity, currentUserId);
         }
 
+        private void CheckPnameInfo(BusinessPartner entity, BusinessObjectParser parser)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "BPName";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.BPName;
+            var result = parser.Search<IBusinessPartner>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            var BusinessPartner = result.BusinessObjects.FirstOrDefault();
+            if (BusinessPartner != null) throw new Exception("客户名称重复，请检查");
+        }
     }
 }
