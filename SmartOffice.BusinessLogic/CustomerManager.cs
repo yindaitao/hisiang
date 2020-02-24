@@ -148,11 +148,12 @@ namespace SmartOffice.BusinessLogic
             string strSql = "exec P_SELECTCUSTOMEREVENT '" + entity.CompanyId + "','" + entity.UserId + "'";
             var parser = new BusinessObjectParser();
             var tab = parser.ExecuteDataTable(strSql);
-            if (tab == null || tab.Rows.Count <= 0)
-            {
+            //if (tab == null || tab.Rows.Count <= 0)
+            //{
 
-                throw new Exception("验证时出现异常,Table为null");
-            }
+            //    return new WebApiResponse() { data = "无数据" };
+            //}
+            
             return new WebApiResponse() { RecordCount = tab.Rows.Count, data = tab };
         }
 
