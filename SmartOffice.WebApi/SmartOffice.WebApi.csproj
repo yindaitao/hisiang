@@ -356,6 +356,11 @@
     <Content Include="Views\Notice\MyNoticeList.html" />
     <Content Include="Views\Notice\MyNoticeListViewModel.js" />
     <Content Include="Views\Notice\MyNoticeViewModel.js" />
+    <Content Include="Views\Authority\Authority.css" />
+    <Content Include="Views\Authority\Authority.html" />
+    <Content Include="Views\Authority\AuthorityList.html" />
+    <Content Include="Views\Authority\AuthorityListViewModel.js" />
+    <Content Include="Views\Authority\AuthorityViewModel.js" />
     <Content Include="Views\Source\Source.css" />
     <Content Include="Views\Source\SourceList.html" />
     <Content Include="Views\Source\SourceListViewModel.js" />
@@ -913,6 +918,7 @@
     <Compile Include="Controllers\PropertyController.cs" />
     <Compile Include="Controllers\ProvinceController.cs" />
     <Compile Include="Controllers\EventController.cs" />
+    <Compile Include="Controllers\AuthorityController.cs" />
     <Compile Include="Controllers\QuestionController.cs" />
     <Compile Include="Controllers\SourceController.cs" />
     <Compile Include="Controllers\CountryController.cs" />

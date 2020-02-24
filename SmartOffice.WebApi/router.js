@@ -63,6 +63,7 @@
         IndustryListViewModel: "Views/Industry/IndustryListViewModel",
         EventListViewModel: "Views/Event/EventListViewModel",
         JESettingListViewModel: "Views/JESetting/JESettingListViewModel",
+        AuthorityListViewModel: "Views/Authority/AuthorityListViewModel",
     }
 });
 define([
@@ -127,6 +128,7 @@ define([
     'IndustryListViewModel',
     'EventListViewModel',
     'JESettingListViewModel',
+    'AuthorityListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -189,7 +191,8 @@ define([
     PropertyListViewModel,
     IndustryListViewModel,
     EventListViewModel,
-    JESettingListViewModel
+    JESettingListViewModel,
+    AuthorityListViewModel
 ) {
     return new function () {
         var self = this;
@@ -939,6 +942,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/JESetting/JESettingList.html",
                         factory: JESettingListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "AuthorityList":
+                    //CRM数据权限
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Authority/AuthorityList.html",
+                        factory: AuthorityListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
