@@ -42,6 +42,11 @@ define(['Enumerator', 'LeaveModel', 'LeaveViewModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         var State = self.LeaveListGridView.loading();
+                        /*ko.utils.arrayForEach(self.LeaveList(), function (item, index) {
+                            if (item.HolidayType() === 'IsChangeShifts') {
+                                item.HolidayTypeName("加班倒休");
+                            }
+                        });*/
                         if (State === false)
                             app.loading(false);
                         else
@@ -158,7 +163,7 @@ define(['Enumerator', 'LeaveModel', 'LeaveViewModel'],
                     app.message(e);
                 }
             };
-            
+
             //打开订单详情模块
             self.showDetail = function (line) {
                 try {
