@@ -347,6 +347,7 @@
     <Content Include="Views\Event\EventViewModel.js" />
     <Content Include="Views\JournalEntry\JournalEntryViewModel.js" />
     <Content Include="Views\JournalEntry\JournalEntry.html" />
+    <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
     <Content Include="Views\Models\JESettingCashFlowModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
     <Content Include="Views\Models\JESimulationDataModel.js" />
@@ -903,6 +904,7 @@
     <Compile Include="ApplicationOAuthProvider.cs" />
     <Compile Include="Controllers\AccountingCompanyController.cs" />
     <Compile Include="Controllers\AttendanceRecordController.cs" />
+    <Compile Include="Controllers\AvailableRemainHolidayController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\AreaController.cs" />
     <Compile Include="Controllers\JESettingController.cs" />
