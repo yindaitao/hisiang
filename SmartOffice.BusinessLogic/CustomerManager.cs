@@ -66,6 +66,17 @@ namespace SmartOffice.BusinessLogic
                         con.ConditionValue = currentUserId;
                         #endregion
                         #region 当前权限下的所有业务的数据
+                        var list = AuthorityManager.GetAuthUserList(currentUserId);
+                        foreach (var au in list)
+                        {
+
+                            con.Relationship = Relationship.OR;
+                            con = cri.Conditions.New();
+                            con.FieldName = "OwnerId";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = au.Code;
+
+                        }
                         #endregion
                         con.BracketCloseNum = 1;
                     }

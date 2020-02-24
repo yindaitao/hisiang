@@ -17,9 +17,9 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class AuthorityManager : MasterData<Authority>
     {
-        public IList<AuthUser> GetAuthUserList(int userId,IList<AuthUser> list=null)
+        public static IList<AuthUser> GetAuthUserList(int userId, IList<AuthUser> list = null)
         {
-            if (list == null)               list= new List<AuthUser>();
+            if (list == null) list = new List<AuthUser>();
             var cri = new Criteria();
             var con = cri.Conditions.New();
             con.FieldName = "UserId";
@@ -30,20 +30,21 @@ namespace SmartOffice.BusinessLogic
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             foreach (var authority in result.BusinessObjects)
             {
-                new AuthUser {
+                list.Add(new AuthUser
+                {
                     isUser = false,
                     Code = authority.AuthCode,
                     Name = authority.AuthName
-                };
+                });
                 foreach (var user in authority.AuthorityUserLines)
                 {
-                    new AuthUser
+                    list.Add(new AuthUser
                     {
                         isUser = true,
-                        Code = user.UserId,
+                        Code = user.UserId.ToString(),
                         Name = user.UserName
-                    };
-                    //GetAuthUserList(user.UserId,list);
+                    });
+                    GetAuthUserList(user.UserId, list);
                 }
             }
 
