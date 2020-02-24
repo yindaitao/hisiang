@@ -72,7 +72,7 @@ namespace SmartOffice.BusinessLogic
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = entity.HolidayType;
                 var retHolidayType = parser.Search<IHolidayType>(cri);
-                if (retHolidayType.ResultFlag)
+                if (retHolidayType.ResultFlag && retHolidayType.BusinessObjects.Count > 0)
                 {
                     var HolidayTypeEntity = retHolidayType.BusinessObjects[0];
                     if (!string.IsNullOrEmpty(HolidayTypeEntity.Code))

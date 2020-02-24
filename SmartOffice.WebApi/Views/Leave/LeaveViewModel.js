@@ -46,6 +46,8 @@ define(['Enumerator', 'LeaveModel'],
             self.InitializeDay = ko.observable();
             self.HolidayScheduleList = ko.observableArray();
 
+            //剩余加班存休总量
+            self.RemainHoliday = ko.observable(0);
             //是否加班存休选项值改变事件
             self.Leave.IsChangeShifts.subscribe(function (data) {
                 if (data === "No" || data === false) {
@@ -53,9 +55,20 @@ define(['Enumerator', 'LeaveModel'],
                     self.Leave.HolidayTypeName("");
                     return false;
                 }
-                if (data === true) {
+                if (data === true || data === "Yes") {
                     self.Leave.HolidayType("IsChangeShifts");
                     self.Leave.HolidayTypeName("加班倒休");
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            LoadChildren: "Load",
+                            Conditions: [{ FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" }, { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }]
+                        }
+                    };
+                    var response = Common.Utilities.ajaxAsync("api/AvailableRemainHoliday/GetRecords", criteria);
+                    if (response.RecordCount >= 1) {
+                        self.RemainHoliday(parseFloat(response.data[0].RemainValue).toFixed(1));
+                    }
                 }
             });
 
@@ -616,6 +629,12 @@ define(['Enumerator', 'LeaveModel'],
                 //提交审批
                 self.submitApproveEvent = function () {
                     try {
+                        if (self.Leave.IsChangeShifts() === "Yes") {
+                            if (self.Leave.LeaveHours() > self.RemainHoliday()) {
+                                app.message("请假时长大于可用存休时长不允许提交审批");
+                                return false;
+                            }
+                        }
                         app.loading(true);
                         self.OrderDisable(false);
                         self.Leave.Approve("Yes");

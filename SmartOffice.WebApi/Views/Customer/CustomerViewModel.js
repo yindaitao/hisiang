@@ -85,30 +85,8 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                     Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Customer, response.data[0], self.Customer);
-                                            Common.Utilities.ajax("api/Customer/CustCodeEventRequest", ko.toJSON({ CompanyId: self.Customer.CompanyId(), UserId: self.Customer.CustCode() }),
-                                                //执行成功
-                                                function (response1) {
-                                                    if (response1.RecordCount >= 1) {
-                                                        console.log(response1);
-                                                        //Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
-                                                        let strContent = "";
-                                                        ko.utils.arrayForEach(response1.data, function (item, index) {
-                                                            console.log("aaaaaaaaaaaaaa");
-                                                            console.log(item);
-                                                            strContent = "[" + item.RecordDate + "]" + item.Content + strContent;
-                                                        });
-                                                        self.aaa(strContent);
-
-                                                    }
-                                                    else {
-                                                        app.message(response1.data);
-                                                    }
-                                                },
-                                                //执行错误
-                                                function (e) {
-                                                    app.message(e);
-                                                }
-                                            );
+                                            //文本框初始化
+                                            self.textInit();
 
                                         }
                                         flagData(true);
@@ -207,15 +185,23 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             //文本框初始化
             self.textInit = function () {
                 try {
-                    Common.Utilities.ajax("api/Customer/ValidateIsHaveGooutTripRequest", ko.toJSON(self.Customer),
+                    Common.Utilities.ajax("api/Customer/CustCodeEventRequest", ko.toJSON({ CompanyId: self.Customer.CompanyId(), UserId: self.Customer.CustCode() }),
+
                         //执行成功
-                        function (response) {
-                            if (response.RecordCount >= 1) {
-                                Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
-                                consoel.log(response);
+                        function (response1) {
+                            if (response1.RecordCount < 1) { self.aaa("无数据"); }
+                            if (response1.RecordCount >= 1) {
+                                console.log(response1);
+                                //Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
+                                let strContent = "";
+                                ko.utils.arrayForEach(response1.data, function (item, index) {
+                                    strContent = "[" + item.RecordDate + "]" + item.Content + strContent;
+                                });
+                                self.aaa(strContent);
+
                             }
                             else {
-                                app.message(response.data);
+                                //app.message(response1.data);
                             }
                         },
                         //执行错误
@@ -465,7 +451,9 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             Models: self.EventList,
                             baseObject: obje,
                             callback: function () {
-                                self.ContactListGridView.refresh();
+                                //self.ContactListGridView.refresh();
+                                console.log("asdasfsdfhjfglkhflljjhglgfjsfdhs");
+                                self.textInit();
                             }
                         };
                         Common.Utilities.show(args);

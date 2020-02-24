@@ -82,6 +82,7 @@
   <ItemGroup>
     <Compile Include="AccountingCompanyManager.cs" />
     <Compile Include="AttendanceRecordManager.cs" />
+    <Compile Include="AvailableRemainHolidayManager.cs" />
     <Compile Include="BacklogManager.cs" />
     <Compile Include="AuthorityManager.cs" />
     <Compile Include="JESettingManager.cs" />

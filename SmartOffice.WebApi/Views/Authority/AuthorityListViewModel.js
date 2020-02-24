@@ -57,7 +57,7 @@ define(['Enumerator', 'AuthorityModel', 'AuthorityViewModel'],
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
                             Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
+                                { FieldName: "AuthCode", type: "Descending" }
                             ]
                         }
                     });

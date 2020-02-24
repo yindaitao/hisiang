@@ -121,6 +121,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Attendance", "Attendance", "{47DED581-1C90-4047-9D37-2E3E2D6E2F7A}"
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\Attendance\AttendanceRecord.xml = DataStructures\Attendance\AttendanceRecord.xml
+		DataStructures\Attendance\AvailableRemainHoliday.xml = DataStructures\Attendance\AvailableRemainHoliday.xml
 		DataStructures\Attendance\ExtraWork.xml = DataStructures\Attendance\ExtraWork.xml
 		DataStructures\Attendance\Goout.xml = DataStructures\Attendance\Goout.xml
 		DataStructures\Attendance\HolidayDelay.xml = DataStructures\Attendance\HolidayDelay.xml
