@@ -7,10 +7,11 @@
         ContactModel: "Views/Models/ContactModel",
         ContactViewModel: "Views/Contact/ContactViewModel",
         EventViewModel: "Views/Event/EventViewModel",
+        ContactListViewModel: "Views/Contact/ContactListViewModel",
     },
 });
-define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel'],
-    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel) {
+define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel','ContactListViewModel'],
+    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel, ContactListViewModel) {
         var CustomerViewModel = function (app, options) {
             var self = this;
 
@@ -87,6 +88,8 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                             Common.Utilities.InitNewObject(myModel.Customer, response.data[0], self.Customer);
                                             //文本框初始化
                                             self.textInit();
+                                            //加载联系人数据
+                                            self.contactDataLoading();
 
                                         }
                                         flagData(true);
@@ -110,8 +113,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             model: myContactModel.Contact,
                             models: self.ContactList,
                         });
-                        //加载联系人数据
-                        self.contactDataLoading();
+                        
 
                         //gridView 初始化 发票信息
                         self.CustomerInvoiceGridView.initializer({
@@ -166,16 +168,16 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             /*=================================================================================================*/
 
             self.contactDataLoading = function () {
-
                 //gridView 加载数据
                 self.ContactGridView.dataLoading({
+                    
                     url: "api/Contact/GetRecords",
                     model: myContactModel.Contact,
                     models: self.ContactList,
                     data: {
                         LoadChildren: "NoLoad",
                         Conditions: [
-                            //{ FieldName: "CustCode", Operation: "EQUAL", ConditionValue: options.baseObject.CustCode() }
+                            { FieldName: "CustCode", Operation: "EQUAL", ConditionValue: options.baseObject.CustCode() }
                         ]
                     },
                 });
@@ -216,6 +218,14 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 }
             }
 
+            //打开联系人列表
+            self.showContactList = function (value) {
+                try {
+                    
+                } catch (e) {
+                    app.message(e);
+                }
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -278,6 +288,67 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                 self.saveEvent();
                             }
                         });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+
+                //指派事件
+                self.ContactNewWithEvent = function () {
+                    try {
+
+
+
+                        var conds = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                        ];
+                        //if (conditions) {
+                        //    conds = conditions;
+                        //}
+                        var args = {
+                            url: "api/User/GetUsers",
+                            isSingle: true,
+                            title: "指派人员",
+                            searchField: "UserName", 
+                            primaryKey: "UserName",
+                            init: {
+                                fields: [
+                                    { name: "UserId", description: "编码", width: 100 },
+                                    { name: "UserName", description: "名称", width: 250 }
+
+                                ]
+                            },
+                            model: function (entity) {
+                                var myself = this;
+                                myself.Choosed = ko.observable(false);
+                                myself.UserId = ko.observable(entity.UserId);
+                                myself.UserName = ko.observable(entity.UserName);
+
+                            },
+                            searchCriteria: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds
+                            },
+                            selectedCallBack: function (selectedData) {
+                                self.Customer.OwnerId(selectedData.UserId);
+                                self.Customer.Owner(selectedData.UserName);
+                                console.log(self.Customer.Owner());
+                            },
+                            noSelectedValueCallBack: function () {
+                                //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                //    obj.OwnerId(null);
+                                //    obj.Owner(null);
+                                //}
+                            }
+                        };
+                        Common.ChooseFormList.show(app, args);
+
+
+
+
+                        
                     } catch (e) {
                         app.message(e);
                     }
@@ -368,6 +439,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
+                        console.log();
                         if (Common.Utilities.isEmpty(self.Customer.CustCode())) {
                             app.message("请输入公司编码");
                             return false;

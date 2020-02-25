@@ -321,6 +321,8 @@
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />
     <Content Include="Scripts\zoomify\zoomify.min.js" />
+    <Content Include="Views\Customer\CustomerWithListViewModel.js" />
+    <Content Include="Views\Customer\CustomerWithList.html" />
     <Content Include="Views\JESetting\JESetting.css" />
     <Content Include="Views\JESetting\JESetting.html" />
     <Content Include="Views\JESetting\JESettingList.html" />

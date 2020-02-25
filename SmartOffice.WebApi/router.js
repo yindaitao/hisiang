@@ -64,6 +64,7 @@
         EventListViewModel: "Views/Event/EventListViewModel",
         JESettingListViewModel: "Views/JESetting/JESettingListViewModel",
         AuthorityListViewModel: "Views/Authority/AuthorityListViewModel",
+        CustomerWithListViewModel: "Views/Customer/CustomerWithListViewModel",
     }
 });
 define([
@@ -129,6 +130,7 @@ define([
     'EventListViewModel',
     'JESettingListViewModel',
     'AuthorityListViewModel',
+    'CustomerWithListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -192,7 +194,8 @@ define([
     IndustryListViewModel,
     EventListViewModel,
     JESettingListViewModel,
-    AuthorityListViewModel
+    AuthorityListViewModel,
+    CustomerWithListViewModel
 ) {
     return new function () {
         var self = this;
@@ -954,6 +957,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Authority/AuthorityList.html",
                         factory: AuthorityListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "CustomerWithList":
+                    //指配
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Customer/CustomerWithList.html",
+                        factory: CustomerWithListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
