@@ -136,7 +136,7 @@ namespace MagicBox.BusinessLogic
                     {
                         #region table
                         //把表格转换成HTML二维表
-                        body += $@"<table style='border-collapse: collapse;margin: 0 auto;text-align: center;'>
+                        body += $@"<table style='border-collapse: collapse;text-align: center;'>
                                     <thead>
                                     <tr style='border-collapse: collapse;margin: 0 auto;text-align: center;background-color:chocolate;border:1px solid black;'>";
                         #region columns
