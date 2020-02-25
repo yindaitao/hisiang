@@ -66,5 +66,34 @@ namespace SmartOffice.BusinessLogic
             var Contact = result.BusinessObjects.FirstOrDefault();
             if (Contact != null&& Contact.ContactCode!= entity.ContactCode) throw new Exception("联系人电话重复，请检查");
         }
+
+        /// <summary>
+        /// 验证是否有请求数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse ContactEventRequest(ContactRqParam entity, int currentUserId)
+        {
+            var user = UserManager.GetUser(currentUserId);
+            string strSql = "exec P_SELECTCONTACTEVENT '" + entity.CompanyId + "','" + entity.UserId + "'";
+            var parser = new BusinessObjectParser();
+            var tab = parser.ExecuteDataTable(strSql);
+            //if (tab == null || tab.Rows.Count <= 0)
+            //{
+
+            //    return new WebApiResponse() { data = "无数据" };
+            //}
+
+            return new WebApiResponse() { RecordCount = tab.Rows.Count, data = tab };
+        }
+
+    }
+
+    public class ContactRqParam
+    {
+        public string CompanyId { get; set; }
+        public string UserId { get; set; }
+
     }
 }

@@ -78,5 +78,25 @@ namespace SmartOffice.Controllers
             }
         }
 
+        /// <summary>
+        /// 验证是否有请求数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [Route("api/Contact/ContactEventRequest")]
+        [HttpPost]
+        public WebApiResponse ContactEventRequest(ContactRqParam Entity)
+        {
+            try
+            {
+                var manager = new ContactManager();
+                return manager.ContactEventRequest(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
     }
 }

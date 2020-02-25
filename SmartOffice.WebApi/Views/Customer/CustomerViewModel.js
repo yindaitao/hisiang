@@ -53,7 +53,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             //属性表格
             self.CustomerPropertyGridView = new MagicBox.GridView();
 
-            //
+            //文本框绑定ko
             self.aaa = ko.observable("");
 
             //ViewModel初始化
@@ -175,7 +175,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                     data: {
                         LoadChildren: "NoLoad",
                         Conditions: [
-                            { FieldName: "CustCode", Operation: "EQUAL", ConditionValue: options.baseObject.CustCode() }
+                            //{ FieldName: "CustCode", Operation: "EQUAL", ConditionValue: options.baseObject.CustCode() }
                         ]
                     },
                 });
@@ -435,7 +435,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
 
                 //添加事件事件
                 self.ContactNewCustomerEvent = function () {
-                    console.log(self.Customer.CustCode());
                     try {
                         var event = "Customer";
                         var cc = self.Customer.CustCode();
@@ -452,7 +451,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             baseObject: obje,
                             callback: function () {
                                 //self.ContactListGridView.refresh();
-                                console.log("asdasfsdfhjfglkhflljjhglgfjsfdhs");
                                 self.textInit();
                             }
                         };
@@ -486,7 +484,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         //};
                         //添加事件
                         self.ContactNewLineEvent = function () {
-                            console.log(self.Customer.CustCode());
                             try {
                                 var cc = self.Customer.CustCode();
                                 var cn = self.Customer.CustName();
@@ -653,7 +650,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
 
                         //添加行
                         self.PropertyNewLineEvent = function () {
-                            console.log("111111111111");
                             try {
                                 self.CustomerPropertyGridView.addRow({
                                     //CustCode: self.Customer.CustCode(),

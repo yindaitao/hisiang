@@ -30,6 +30,9 @@ define(['Enumerator', 'ContactModel', 'EventViewModel'],
             //收款核销
             self.Contact = new myModel.Contact({});
 
+            //文本框绑定ko
+            self.aaa = ko.observable("");
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -59,6 +62,8 @@ define(['Enumerator', 'ContactModel', 'EventViewModel'],
                                     Common.Utilities.ajax("api/Contact/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Contact, response.data[0], self.Contact);
+                                            //文本框初始化
+                                            self.textInit();
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -103,7 +108,39 @@ define(['Enumerator', 'ContactModel', 'EventViewModel'],
                 }
             };
             /*=================================================================================================*/
+            //文本框初始化
+            self.textInit = function () {
+                try {
+                    Common.Utilities.ajax("api/Contact/ContactEventRequest", ko.toJSON({ CompanyId: self.Contact.CompanyId(), UserId: self.Contact.ContactCode() }),
 
+                        //执行成功
+                        function (response1) {
+                            if (response1.RecordCount < 1) { self.aaa("无数据"); }
+                            if (response1.RecordCount >= 1) {
+                                console.log(response1);
+                                //Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
+                                let strContent = "";
+                                ko.utils.arrayForEach(response1.data, function (item, index) {
+                                    strContent = "[" + item.RecordDate + "]" + item.Content + strContent;
+                                });
+                                self.aaa(strContent);
+
+                            }
+                            else {
+                                //app.message(response1.data);
+                            }
+                        },
+                        //执行错误
+                        function (e) {
+                            app.message(e);
+                        }
+                    );
+
+
+                } catch (e) {
+
+                }
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -324,9 +361,9 @@ define(['Enumerator', 'ContactModel', 'EventViewModel'],
                             Method: "Event",//New And Search
                             Models: self.EventList,
                             baseObject: obje,
-                            //callback: function () {
-                            //    self.ContactListGridView.refresh();
-                            //}
+                            callback: function () {
+                                self.textInit();
+                            }
                         };
                         Common.Utilities.show(args);
                     } catch (e) {
