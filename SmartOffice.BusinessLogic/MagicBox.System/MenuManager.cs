@@ -136,6 +136,7 @@ namespace MagicBox.BusinessLogic
                         if (aum == null)
                         {
                             AuthMenus.Remove(am);
+                            i -= 1;
                         }
                     }
                 }
@@ -148,6 +149,7 @@ namespace MagicBox.BusinessLogic
                     if (aum == null)
                     {
                         AuthMenus.Remove(am);
+                        i -= 1;
                     }
                 }
                 #endregion

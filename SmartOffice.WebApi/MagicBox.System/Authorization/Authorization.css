@@ -6,7 +6,10 @@
     height: 460px;
     border: 1px solid #999;
     padding: 2px;
-    overflow: auto;
+}
+
+.Auth-userList-gridview {
+    height: 410px;
 }
 
 .Auth-right-frame {

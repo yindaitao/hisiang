@@ -1,14 +1,12 @@
 ﻿using MagicBox.Common.JSONConverter;
 using MagicBox.Common.WebApi;
 using MagicBox.Core;
-using SmartOffice.Models;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using SmartOffice.BusinessLogic;
 using MagicBox.Models;
 
 namespace MagicBox.BusinessLogic
@@ -246,35 +244,39 @@ namespace MagicBox.BusinessLogic
             var parser = new BusinessObjectParser();
             try
             {
-                #region 删除原权限数据
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "UserId";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = request.userId;
 
-                var result = parser.Search<IAuthorization>(cri);
                 parser.BeginTransaction();
-                if (result.ResultFlag)
+                foreach (var user in request.userList)
                 {
-                    foreach (var item in result.BusinessObjects.ToList())
+                    #region 删除原权限数据
+                    var cri = new Criteria();
+                    var con = cri.Conditions.New();
+                    con.FieldName = "UserId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = user.UserId;
+
+                    var result = parser.Search<IAuthorization>(cri);
+                    if (result.ResultFlag)
                     {
-                        item.Delete();
-                        var itemResult = parser.Save<IAuthorization>(item);
-                        if (itemResult.ResultFlag == false)
+                        foreach (var item in result.BusinessObjects.ToList())
                         {
-                            throw (new Exception(itemResult.ResultMessage));
+                            item.Delete();
+                            var itemResult = parser.Save<IAuthorization>(item);
+                            if (itemResult.ResultFlag == false)
+                            {
+                                throw (new Exception(itemResult.ResultMessage));
+                            }
                         }
                     }
+                    else
+                    {
+                        throw (new Exception(result.ResultMessage));
+                    }
+                    #endregion
+                    #region 添加新的数据
+                    Save(parser, request.userAuth, user.UserId, CurrentUserId);
+                    #endregion
                 }
-                else
-                {
-                    throw (new Exception(result.ResultMessage));
-                }
-                #endregion
-                #region 添加新的数据
-                Save(parser, request.userAuth, request.userId, CurrentUserId);
-                #endregion
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                 return new WebApiResponse
                 {
@@ -326,7 +328,7 @@ namespace MagicBox.BusinessLogic
 
         public class auth
         {
-            public int userId { get; set; }
+            public List<User> userList { get; set; }
             public List<UserAuthorization> userAuth { get; set; }
         }
         /// <summary>
