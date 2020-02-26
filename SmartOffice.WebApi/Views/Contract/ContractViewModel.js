@@ -32,6 +32,9 @@ define(['Enumerator', 'ContractModel'],
 
             var flagData = ko.observable(false);
 
+            //子表集合
+            self.ContractPaymentTerms = ko.observableArray();
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -77,6 +80,38 @@ define(['Enumerator', 'ContractModel'],
                             app.loading(true);
                         }
                     });
+
+
+                    /*=================================================================================*/
+                    //TODO
+                    //监控子表集合，判断是否有删除行的行为
+                    {
+                        //行数据计算
+                        ko.computed(function () {
+                            console.log("line computed");
+
+                            self.ContractPaymentTerms([]);
+
+                            if (self.Contract.UIStatus() !== "Original") {
+                                self.Contract.SumAmount(0);
+                                self.Contract.ContractPaymentTerms().forEach(function (line) {
+                                    console.log("line computed salesOrderLine");
+                                    if (line.UIStatus() !== "Delete") {
+                                        self.ContractPaymentTerms.push(line);
+                                        self.Contract.SumAmount(Common.Convert.ToDouble(self.Contract.SumAmount()).Digits2() + Common.Convert.ToDouble(line.Amount()).Digits2());
+                                    }
+                                });
+                            }
+                        });
+
+                    }
+
+
+
+
+
+
+
                 }
                 catch (e) {
                     app.message(e);
@@ -400,6 +435,105 @@ define(['Enumerator', 'ContractModel'],
                                 obj.BPCode(null);
                                 obj.ShortName(null);
                                 obj.BPName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+                /////////////发票类型/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectedVatEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            ];
+                            if (conditions > 0) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Vat/GetRecords",
+                                isSingle: true,
+                                title: "发票类型",
+                                searchField: "名称",
+                                primaryKey: "VatName",
+                                init: {
+                                    fields: [
+                                        { name: "Name", description: "名称", width: 150 },
+                                        { name: "Rate", description: "税率", width: 80 },
+                                        { name: "Code", description: "代码", width: 60 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                    myself.Rate = ko.observable(entity.Rate);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.VatCode(selectedData.Code);
+                                    line.VatName(selectedData.Name);
+                                    line.VatRate(selectedData.Rate);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        line.VatCode(null);
+                                        line.VatName(null);
+                                        line.VatRate(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeVatEvent = function (line, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                line.VatCode(null);
+                                line.VatName(null);
+                                line.VatRate(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Vat/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.VatCode(response.data[0].Code);
+                                    line.VatName(response.data[0].Name);
+                                    line.VatRate(response.data[0].Rate);
+                                } else {
+                                    self.selectedVatEvent(line, conditions);
+                                }
+                            } else {
+                                line.VatCode(null);
+                                line.VatName(null);
+                                line.VatRate(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

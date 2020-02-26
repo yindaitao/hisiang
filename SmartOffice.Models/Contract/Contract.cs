@@ -261,6 +261,46 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 总金额
+        /// </summary>
+        [PropertyMapping(FieldName = "SumAmount", DbType = typeof(Decimal))]
+        public System.Decimal SumAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("SumAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("SumAmount", value); }
+        }
+        
+        /// <summary>
+        /// 税率类型
+        /// </summary>
+        [PropertyMapping(FieldName = "VatCode", DbType = typeof(String), DefaultValue = "1")]
+        public System.String VatCode
+        {
+            get { return this.GetPropertyValue<System.String>("VatCode"); }
+            set { this.SetPropertyValue<System.String>("VatCode", value); }
+        }
+        
+        /// <summary>
+        /// 税率类型名称
+        /// </summary>
+        [PropertyMapping(FieldName = "VatName", DbType = typeof(String), IsLink = true, LinkTable = "Vat", ShowField = "Name", LeftField = "VatCode", RightField = "Code")]
+        public System.String VatName
+        {
+            get { return this.GetPropertyValue<System.String>("VatName"); }
+            set { this.SetPropertyValue<System.String>("VatName", value); }
+        }
+        
+        /// <summary>
+        /// 税率
+        /// </summary>
+        [PropertyMapping(FieldName = "VatRate", DbType = typeof(Decimal))]
+        public System.Decimal VatRate
+        {
+            get { return this.GetPropertyValue<System.Decimal>("VatRate"); }
+            set { this.SetPropertyValue<System.Decimal>("VatRate", value); }
+        }
+        
+        /// <summary>
         /// 合同编号
         /// </summary>
         [PropertyMapping(FieldName = "ContractCode", DbType = typeof(String))]
@@ -306,10 +346,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "ContractStatus", DbType = typeof(String))]
-        public Enumerator.emApproveStatus? ContractStatus
+        public Enumerator.emContractStatus? ContractStatus
         {
-            get { return this.GetPropertyValue<Enumerator.emApproveStatus?>("ContractStatus"); }
-            set { this.SetPropertyValue<Enumerator.emApproveStatus?>("ContractStatus", value); }
+            get { return this.GetPropertyValue<Enumerator.emContractStatus?>("ContractStatus"); }
+            set { this.SetPropertyValue<Enumerator.emContractStatus?>("ContractStatus", value); }
         }
         
         /// <summary>
@@ -395,7 +435,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 合同文件
+        /// 合同文件路径
         /// </summary>
         [PropertyMapping(FieldName = "FilePath", DbType = typeof(String))]
         public System.String FilePath

@@ -216,6 +216,46 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">税率类型</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectboxVatName'
+                                                                   ,bindField:Contract.VatName
+                                                                   ,bindTitle:'税率'
+                                                                   ,selectEvent:selectedVatEvent.bind(Contract,Contract,null)
+                                                                   ,changedEvent:changeVatEvent.bind(Contract,Contract)">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">税率</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="税率" data-bind="value:Contract.VatRate,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">总金额</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="number" disabled="disabled" placeholder="总金额" data-bind="value:Contract.SumAmount,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
                             <div class="row">
                                 <div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(Contract.Attachment())">
@@ -235,6 +275,7 @@
                                     </div>
                                 </div>
                             </div>
+
 
                             <div class="row">
                                 <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">

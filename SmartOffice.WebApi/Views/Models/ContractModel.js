@@ -608,6 +608,66 @@ define([], function () {
 				}
 			}, self.BPName);
 			
+			//总金额
+			self.SumAmount = ko.observable(entity.SumAmount);
+			self.SumAmount.subscribe(function (oldValue) {
+				//todo
+			}, self.SumAmount, "beforeChange");
+			self.SumAmount.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SumAmount);
+			
+			//税率类型
+			self.VatCode = ko.observable(entity.VatCode);
+			self.VatCode.subscribe(function (oldValue) {
+				//todo
+			}, self.VatCode, "beforeChange");
+			self.VatCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VatCode);
+			
+			//税率类型名称
+			self.VatName = ko.observable(entity.VatName);
+			self.VatName.subscribe(function (oldValue) {
+				//todo
+			}, self.VatName, "beforeChange");
+			self.VatName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VatName);
+			
+			//税率
+			self.VatRate = ko.observable(entity.VatRate);
+			self.VatRate.subscribe(function (oldValue) {
+				//todo
+			}, self.VatRate, "beforeChange");
+			self.VatRate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VatRate);
+			
 			//合同编号
 			self.ContractCode = ko.observable(entity.ContractCode);
 			self.ContractCode.subscribe(function (oldValue) {
@@ -803,7 +863,7 @@ define([], function () {
 				}
 			}, self.ContractTerm);
 			
-			//合同文件
+			//合同文件路径
 			self.FilePath = ko.observable(entity.FilePath);
 			self.FilePath.subscribe(function (oldValue) {
 				//todo

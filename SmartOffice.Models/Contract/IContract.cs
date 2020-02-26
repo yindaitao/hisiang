@@ -52,6 +52,26 @@ namespace SmartOffice.Models
         System.String  BPName { get; set; }
         
         /// <summary>
+        /// 总金额
+        /// </summary>
+        System.Decimal  SumAmount { get; set; }
+        
+        /// <summary>
+        /// 税率类型
+        /// </summary>
+        System.String  VatCode { get; set; }
+        
+        /// <summary>
+        /// 税率类型名称
+        /// </summary>
+        System.String  VatName { get; set; }
+        
+        /// <summary>
+        /// 税率
+        /// </summary>
+        System.Decimal  VatRate { get; set; }
+        
+        /// <summary>
         /// 合同编号
         /// </summary>
         System.String  ContractCode { get; set; }
@@ -74,7 +94,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 合同状态
         /// </summary>
-        Enumerator.emApproveStatus?  ContractStatus { get; set; }
+        Enumerator.emContractStatus?  ContractStatus { get; set; }
         
         /// <summary>
         /// 合同开始时间
@@ -117,7 +137,7 @@ namespace SmartOffice.Models
         System.String  ContractTerm { get; set; }
         
         /// <summary>
-        /// 合同文件
+        /// 合同文件路径
         /// </summary>
         System.String  FilePath { get; set; }
         
