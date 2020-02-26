@@ -493,7 +493,7 @@
                                 <div class="row">
                                     <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
                                         <li class="active">
-                                            <a href="#HtmlStringTemplate-contact-tabinfo" data-bind="click:showContactList">联系人</a>
+                                            <a href="#HtmlStringTemplate-contact-tabinfo">联系人</a>
                                         </li>
                                         <li>
                                             <a href="#HtmlStringTemplate-invoices-tabinfo">发票信息</a>
@@ -534,11 +534,13 @@
                                                             <tr>
                                                                 <th width="30" data-bind="text:$index()+1"></th>
 
+                                                                
                                                                 <td width="180">
-                                                                    <input type="text" class="input-xs" readonly disabled data-bind="value:ContactName" />
+                                                                    <a href="#" data-bind="text:ContactName,click:$parent.showContactDetail"></a>
                                                                 </td>
+                                                                
                                                                 <td width="100">
-                                                                    <input type="text" class="input-xs" readonly disabled data-bind="value:Remarks" />
+                                                                    <input type="text" class="input-xs" readonly disabled="disabled" data-bind="value:Remarks" />
                                                                 </td>
                                                             </tr>
                                                         </tbody>
@@ -574,10 +576,10 @@
                                                                         <th width="30" data-bind="text:$index()+1"></th>
 
                                                                         <td width="180">
-                                                                            <input type="text" class="input-xs" data-bind="value:Name,valueUpdate:'afterkeydown'" />
+                                                                            <input type="text" class="input-xs" readonly disabled="disabled" data-bind="value:Name,valueUpdate:'afterkeydown'" />
                                                                         </td>
                                                                         <td width="100">
-                                                                            <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                                            <input type="text" class="input-xs" readonly disabled="disabled" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -668,7 +670,7 @@
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody data-bind="foreach:Customer.CustomerConsignees">
-                                                                    <tr>
+                                                                    <tr data-bind="click:$parent.CustomerConsigneesSelectedRowEvent.bind($data,$data)">
                                                                         <th width="30" data-bind="text:$index()+1"></th>
 
                                                                         <td width="180">
@@ -688,7 +690,7 @@
                                                                 <label class="control-label">收货人</label>
                                                             </div>
                                                             <div class="col-sm-5">
-                                                                <input class="form-control input-text input-xs" type="text" placeholder="收货人" data-bind="value:CustomerInvoice.Name,valueUpdate:'afterkeydown'" />
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="收货人" data-bind="value:CustomerConsignee.Name,valueUpdate:'afterkeydown'" />
                                                             </div>
                                                         </div>
                                                         <div class="row">
@@ -696,7 +698,7 @@
                                                                 <label class="control-label">电话</label>
                                                             </div>
                                                             <div class="col-sm-6">
-                                                                <input class="form-control input-text input-xs" type="text" placeholder="电话" data-bind="value:CustomerInvoice.Tel,valueUpdate:'afterkeydown'" />
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="电话" data-bind="value:CustomerConsignee.Tel,valueUpdate:'afterkeydown'" />
                                                             </div>
                                                         </div>
                                                         <div class="row">
@@ -704,7 +706,7 @@
                                                                 <label class="control-label">收货地址</label>
                                                             </div>
                                                             <div class="col-sm-10">
-                                                                <textarea class="form-control input-xs" rows="4" data-bind="value:CustomerInvoice.Address,valueUpdate:'afterkeydown'" placeholder="收货地址"></textarea>
+                                                                <textarea class="form-control input-xs" rows="4" data-bind="value:CustomerConsignee.Address,valueUpdate:'afterkeydown'" placeholder="收货地址"></textarea>
                                                             </div>
                                                         </div>
                                                         <div class="row">
@@ -712,7 +714,7 @@
                                                                 <label class="control-label">备注</label>
                                                             </div>
                                                             <div class="col-sm-10">
-                                                                <input class="form-control input-text input-xs" type="text" placeholder="备注" data-bind="value:CustomerInvoice.Remarks,valueUpdate:'afterkeydown'" />
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="备注" data-bind="value:CustomerConsignee.Remarks,valueUpdate:'afterkeydown'" />
                                                             </div>
                                                         </div>
                                                     </div>

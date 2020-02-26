@@ -81,6 +81,7 @@ define(['Enumerator', 'ContactModel', 'ContactViewModel'],
             //打开订单详情模块
             self.showDetail = function (value) {
                 try {
+                    console.log(value);
                     app.loading(true);
                     var args = {
                         app: app,

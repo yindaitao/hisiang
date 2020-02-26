@@ -10,7 +10,7 @@
         ContactListViewModel: "Views/Contact/ContactListViewModel",
     },
 });
-define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel','ContactListViewModel'],
+define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel', 'ContactListViewModel'],
     function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel, ContactListViewModel) {
         var CustomerViewModel = function (app, options) {
             var self = this;
@@ -113,7 +113,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             model: myContactModel.Contact,
                             models: self.ContactList,
                         });
-                        
+
 
                         //gridView 初始化 发票信息
                         self.CustomerInvoiceGridView.initializer({
@@ -170,7 +170,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             self.contactDataLoading = function () {
                 //gridView 加载数据
                 self.ContactGridView.dataLoading({
-                    
+
                     url: "api/Contact/GetRecords",
                     model: myContactModel.Contact,
                     models: self.ContactList,
@@ -218,14 +218,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 }
             }
 
-            //打开联系人列表
-            self.showContactList = function (value) {
-                try {
-                    
-                } catch (e) {
-                    app.message(e);
-                }
-            }
 
             //关闭
             self.closing = function (data, event) {
@@ -311,7 +303,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             url: "api/User/GetUsers",
                             isSingle: true,
                             title: "指派人员",
-                            searchField: "UserName", 
+                            searchField: "UserName",
                             primaryKey: "UserName",
                             init: {
                                 fields: [
@@ -348,7 +340,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
 
 
 
-                        
+
                     } catch (e) {
                         app.message(e);
                     }
@@ -649,23 +641,101 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         self.CustomerInvoice = new myModel.CustomerInvoice({});
 
                         //行单击事件
-                        self.CustomerInvoicesSelectedRowEvent = function (line) {
+                        self.CustomerInvoicesSelectedRowEvent = function (line, data) {
                             //console.log(arlineg1.LineNum());
+                            console.log(line);
+                            console.log("-------------------------");
+                            console.log(data)
                             try {
+                                //self.CustomerInvoicesSelectedRowEvent() = line;
                                 //name值
                                 {
-                                    if (self.CustomerInvoice.nameSubscribe) {
-                                        self.CustomerInvoice.nameSubscribe.dispose();
-                                        self.CustomerInvoice.nameSubscribe = null;
+                                    if (self.CustomerInvoice.nameSubscribeCIName) {
+                                        self.CustomerInvoice.nameSubscribeCIName.dispose();
+                                        self.CustomerInvoice.nameSubscribeCIName = null;
                                     }
                                     self.CustomerInvoice.Name(line.Name());
-                                    self.CustomerInvoice.nameSubscribe = self.CustomerInvoice.Name.subscribe(function (newValue) {
+                                    self.CustomerInvoice.nameSubscribeCIName = self.CustomerInvoice.Name.subscribe(function (newValue) {
                                         //console.log(newValue);
                                         //console.log(this.Name());
-                                        this.Name(newValue);
+                                        line.Name(newValue);
                                         //console.log(self.CustomerInvoice.Name() + "   " + this.Name());
                                     }, line);
+
                                 }
+
+
+                                //纳税人识别号
+                                {
+                                    if (self.CustomerInvoice.nameSubscribeCIUniqueCode) {
+                                        self.CustomerInvoice.nameSubscribeCIUniqueCode.dispose();
+                                        self.CustomerInvoice.nameSubscribeCIUniqueCode = null;
+                                    }
+                                    self.CustomerInvoice.UniqueCode(line.UniqueCode());
+                                    self.CustomerInvoice.nameSubscribeCIUniqueCode = self.CustomerInvoice.UniqueCode.subscribe(function (newValue) {
+                                        this.UniqueCode(newValue);
+                                    }, line);
+                                }
+                                //地址
+                                {
+                                    if (self.CustomerInvoice.nameSubscribeCIAddress) {
+                                        self.CustomerInvoice.nameSubscribeCIAddress.dispose();
+                                        self.CustomerInvoice.nameSubscribeCIAddress = null;
+                                    }
+                                    self.CustomerInvoice.Address(line.Address());
+                                    self.CustomerInvoice.nameSubscribeCIAddress = self.CustomerInvoice.Address.subscribe(function (newValue) {
+                                        this.Address(newValue);
+                                    }, line);
+                                }
+                                //电话
+                                {
+                                    if (self.CustomerInvoice.nameSubscribeCITel) {
+                                        self.CustomerInvoice.nameSubscribeCITel.dispose();
+                                        self.CustomerInvoice.nameSubscribeCITel = null;
+                                    }
+                                    self.CustomerInvoice.Tel(line.Tel());
+                                    self.CustomerInvoice.nameSubscribeCITel = self.CustomerInvoice.Tel.subscribe(function (newValue) {
+                                        this.Tel(newValue);
+                                    }, line);
+                                }
+                                //银行
+                                {
+                                    if (self.CustomerInvoice.nameSubscribeCIBank) {
+                                        self.CustomerInvoice.nameSubscribeCIBank.dispose();
+                                        self.CustomerInvoice.nameSubscribeCIBank = null;
+                                    }
+                                    self.CustomerInvoice.Bank(line.Bank());
+                                    self.CustomerInvoice.nameSubscribeCIBank = self.CustomerInvoice.Bank.subscribe(function (newValue) {
+                                        this.Bank(newValue);
+                                    }, line);
+                                }
+
+                                //开户号
+                                {
+                                    if (self.CustomerInvoice.nameSubscribeCIAccount) {
+                                        self.CustomerInvoice.nameSubscribeCIAccount.dispose();
+                                        self.CustomerInvoice.nameSubscribeCIAccount = null;
+                                    }
+                                    self.CustomerInvoice.Account(line.Account());
+                                    self.CustomerInvoice.nameSubscribeCIAccount = self.CustomerInvoice.Account.subscribe(function (newValue) {
+                                        this.Account(newValue);
+                                    }, line);
+                                }
+                                //Remarks值
+                                {
+                                    if (self.CustomerInvoice.nameSubscribeCIRemarks) {
+                                        self.CustomerInvoice.nameSubscribeCIRemarks.dispose();
+                                        self.CustomerInvoice.nameSubscribeCIRemarks = null;
+                                    }
+                                    self.CustomerInvoice.Remarks(line.Remarks());
+                                    self.CustomerInvoice.nameSubscribeCIRemarks = self.CustomerInvoice.Remarks.subscribe(function (newValue) {
+                                        this.Remarks(newValue);
+                                    }, line);
+                                }
+                                //self.CustomerInvoice.UIStatus("Original");
+                                //console.log("self.CustomerInvoice");
+                                //console.log(self.CustomerInvoice);
+
 
                             } catch (e) {
                                 app.message(e);
@@ -681,12 +751,13 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         //添加行
                         self.ConsigneeNewLineEvent = function () {
                             try {
-                                self.CustomerConsigneeGridView.addRow({
+                                var newLine = self.CustomerConsigneeGridView.addRow({
                                     //CustCode: self.Customer.CustCode(),
                                     LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerConsignees().concat(ConsigneeDeleteDataList)),
                                     VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerConsignees().concat(ConsigneeDeleteDataList)),
                                     UIStatus: "New"
                                 });
+                                self.CustomerConsigneesSelectedRowEvent(newLine);
                             } catch (e) {
                                 app.message(e);
                             }
@@ -709,6 +780,68 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                 }
                                 self.isSave(true);
                                 self.CustomerConsigneeGridView.deleteRow();
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+
+                        //当前选择的发票信息
+                        self.CustomerConsignee = new myModel.CustomerConsignee({});
+
+                        //行单击事件
+                        self.CustomerConsigneesSelectedRowEvent = function (line) {
+                            try {
+                                //收货人
+                                {
+                                    if (self.CustomerConsignee.nameSubscribeCCName) {
+                                        self.CustomerConsignee.nameSubscribeCCName.dispose();
+                                        self.CustomerConsignee.nameSubscribeCCName = null;
+                                    }
+                                    self.CustomerConsignee.Name(line.Name());
+                                    self.CustomerConsignee.nameSubscribeCCName = self.CustomerConsignee.Name.subscribe(function (newValue) {
+                                        this.Name(newValue);
+                                    }, line);
+
+                                }
+
+                                //电话
+                                {
+                                    if (self.CustomerConsignee.nameSubscribeCCTel) {
+                                        self.CustomerConsignee.nameSubscribeCCTel.dispose();
+                                        self.CustomerConsignee.nameSubscribeCCTel = null;
+                                    }
+                                    self.CustomerConsignee.Tel(line.Tel());
+                                    self.CustomerConsignee.nameSubscribeCCTel = self.CustomerConsignee.Tel.subscribe(function (newValue) {
+                                        this.Tel(newValue);
+                                    }, line);
+                                }
+
+                                //地址
+                                {
+                                    if (self.CustomerConsignee.nameSubscribeCCAddress) {
+                                        self.CustomerConsignee.nameSubscribeCCAddress.dispose();
+                                        self.CustomerConsignee.nameSubscribeCCAddress = null;
+                                    }
+                                    self.CustomerConsignee.Address(line.Address());
+                                    self.CustomerConsignee.nameSubscribeCCAddress = self.CustomerConsignee.Address.subscribe(function (newValue) {
+                                        this.Address(newValue);
+                                    }, line);
+                                }
+
+                                //Remarks值
+                                {
+                                    if (self.CustomerConsignee.nameSubscribeCCRemarks) {
+                                        self.CustomerConsignee.nameSubscribeCCRemarks.dispose();
+                                        self.CustomerConsignee.nameSubscribeCCRemarks = null;
+                                    }
+                                    self.CustomerConsignee.Remarks(line.Remarks());
+                                    self.CustomerConsignee.nameSubscribeCCRemarks = self.CustomerConsignee.Remarks.subscribe(function (newValue) {
+                                        this.Remarks(newValue);
+                                    }, line);
+                                }
+
+
+
                             } catch (e) {
                                 app.message(e);
                             }
@@ -768,6 +901,32 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         app.message(e);
                     }
                 }
+
+                //打开联系人详情
+                self.showContactDetail = function (value) {
+                    try {
+                        var line = self.ContactGridView.selectedRow;
+                        console.log(value);
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            Method: "Search",
+                            BusinessObjectName: "Contact",
+                            BusinessObjectType: ContactViewModel,
+                            html: "Views/Contact/Contact.html",
+                            Models: self.ContactList,
+                            baseObject: value,
+                            callback: function () {
+                                self.ContactGridView.refresh();
+                            }
+                        };
+                        Common.Utilities.show(args);
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
             }
 
             //漏斗事件
