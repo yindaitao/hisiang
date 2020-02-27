@@ -285,6 +285,10 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                     }
                 };
 
+                //客户添加合同页面
+                self.ContactNewContractEvent = function () {
+
+                }
 
                 //指派事件
                 self.ContactNewWithEvent = function () {

@@ -85,26 +85,26 @@ define(['Enumerator', 'ContractModel'],
                     /*=================================================================================*/
                     //TODO
                     //监控子表集合，判断是否有删除行的行为
-                    {
-                        //行数据计算
-                        ko.computed(function () {
-                            console.log("line computed");
+                    //{
+                    //    //行数据计算
+                    //    ko.computed(function () {
+                    //        console.log("line computed");
 
-                            self.ContractPaymentTerms([]);
+                    //        self.ContractPaymentTerms([]);
 
-                            if (self.Contract.UIStatus() !== "Original") {
-                                self.Contract.SumAmount(0);
-                                self.Contract.ContractPaymentTerms().forEach(function (line) {
-                                    console.log("line computed salesOrderLine");
-                                    if (line.UIStatus() !== "Delete") {
-                                        self.ContractPaymentTerms.push(line);
-                                        self.Contract.SumAmount(Common.Convert.ToDouble(self.Contract.SumAmount()).Digits2() + Common.Convert.ToDouble(line.Amount()).Digits2());
-                                    }
-                                });
-                            }
-                        });
+                    //        if (self.Contract.UIStatus() !== "Original") {
+                    //            self.Contract.SumAmount(0);
+                    //            self.Contract.ContractPaymentTerms().forEach(function (line) {
+                    //                console.log("line computed salesOrderLine");
+                    //                if (line.UIStatus() !== "Delete") {
+                    //                    self.ContractPaymentTerms.push(line);
+                    //                    self.Contract.SumAmount(Common.Convert.ToDouble(self.Contract.SumAmount()).Digits2() + Common.Convert.ToDouble(line.Amount()).Digits2());
+                    //                }
+                    //            });
+                    //        }
+                    //    });
 
-                    }
+                    //}
 
 
 

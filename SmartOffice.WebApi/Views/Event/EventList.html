@@ -14,7 +14,7 @@
                 <div class="viewform-body">
                     <div class="EventList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
-                                            ,newEvent:newEvent
+                                            
                                             ,searchEvent:searchEvent
                                             ,deleteEvent:deleteEvent
                                             ,exportEvent:exportEvent
@@ -30,7 +30,7 @@
                                                 <input type="checkbox">
                                             </th>
                                             <th width="80" data-field="BaseType">基础对象</th>
-                                            <th width="30" data-field="BaseEntry">基础对象编码</th>
+                                            <th width="50" data-field="BaseEntry">基础对象编码</th>
                                             <th width="150" data-field="EventType" data-emtype="Yes" data-emname="emEventType">事件/活动类型</th>
                                             <th width="100" data-field="RecordDate">发生时间</th>
 
@@ -52,7 +52,7 @@
                                             <td width="80">
                                                 <a href="#" data-bind="text:BaseType,click:$parent.openDetail"></a>
                                             </td>
-                                            <td width="30">
+                                            <td width="50">
                                                 <a href="#" data-bind="text:BaseEntry,click:$parent.openDetail"></a>
                                             </td>
                                             <td width="150">

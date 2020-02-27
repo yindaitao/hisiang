@@ -13,86 +13,92 @@
                 </div>
                 <div class="viewform-body">
                     <div class="CustomerList">
-                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                        <div class="row">
+                            <div class="col-sm-2 text-left">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:ContactNewWithEvent">指 派</button>
+                            </div>
+                            <div class="col-sm-10 text-right">
+                                <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,searchEvent:searchEvent
                                             ,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
-                        <button type="button" class="btn btn-default btn-sm" data-bind="click:ContactNewWithEvent">指 派</button>
-                        <hr>
-                        <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="CustomerList-gridview">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th width="30">#</th>
-                                            <th width="70" data-field="CustCode">编号</th>
-                                            <th width="100" data-field="ShortName">简码</th>
-                                            <th width="200" data-field="CustName">公司名称</th>
-                                            <th width="100" data-field="Owner">业务员</th>
+                            </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div id="HtmlStringTemplate-gridview" class="CustomerList-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="70" data-field="CustCode">编号</th>
+                                                <th width="100" data-field="ShortName">简码</th>
+                                                <th width="200" data-field="CustName">公司名称</th>
+                                                <th width="100" data-field="Owner">业务员</th>
 
-                                            <th width="100" data-field="Phone">公司电话</th>
-                                            <th width="120" data-field="UniqueCode">公司税号</th>
-
-
-                                            <th width="50" data-field="CountryName">国家</th>
-                                            <th width="50" data-field="ProvinceName">省</th>
-
-                                            <th width="240" data-field="RegAddress">注册地址</th>
-                                            <th width="240" data-field="OfficeAddress">办公地址</th>
-                                            <th width="50" data-field="Activated">活动</th>
-                                            <th width="120" data-field="Remarks">备注</th>
-                                            <th width="60" data-field="Creator">创建人</th>
-                                            <th width="100" data-field="CreateDate">创建时间</th>
-                                            <th width="60" data-field="Updator">更新人</th>
-                                            <th width="100" data-field="UpdateDate">更新时间</th>
-
-                                        </tr>
-                                    </thead>
-                                    <tbody data-bind="foreach:CustomerList">
-                                        <tr>
-                                            <td width="30" data-bind="text:$index()+1"></td>
-                                            <td width="70" data-bind="text:CustCode"></td>
-                                            <td width="100" data-bind="text:ShortName"></td>
-                                            <td width="200" data-bind="text:CustName"></td>
-                                            
-
-                                            <td width="100" data-bind="text:Owner"></td>
-                                            
-                                            <td width="100" data-bind="text:Tel"></td>
-                                            <td width="120" data-bind="text:UniqueCode"></td>
+                                                <th width="100" data-field="Phone">公司电话</th>
+                                                <th width="120" data-field="UniqueCode">公司税号</th>
 
 
+                                                <th width="50" data-field="CountryName">国家</th>
+                                                <th width="50" data-field="ProvinceName">省</th>
+
+                                                <th width="240" data-field="RegAddress">注册地址</th>
+                                                <th width="240" data-field="OfficeAddress">办公地址</th>
+                                                <th width="50" data-field="Activated">活动</th>
+                                                <th width="120" data-field="Remarks">备注</th>
+                                                <th width="60" data-field="Creator">创建人</th>
+                                                <th width="100" data-field="CreateDate">创建时间</th>
+                                                <th width="60" data-field="Updator">更新人</th>
+                                                <th width="100" data-field="UpdateDate">更新时间</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:CustomerList">
+                                            <tr>
+                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                <td width="70" data-bind="text:CustCode"></td>
+                                                <td width="100" data-bind="text:ShortName"></td>
+                                                <td width="200" data-bind="text:CustName"></td>
+
+
+                                                <td width="100" data-bind="text:Owner"></td>
+
+                                                <td width="100" data-bind="text:Tel"></td>
+                                                <td width="120" data-bind="text:UniqueCode"></td>
 
 
 
-                                            <td width="50" data-bind="text:CountryName"></td>
-                                            <td width="50" data-bind="text:ProvinceName"></td>
 
-                                            <td width="240" data-bind="text:RegAddress"></td>
-                                            <td width="240" data-bind="text:OfficeAddress"></td>
 
-                                            <td width="50">
-                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                <td width="50" data-bind="text:CountryName"></td>
+                                                <td width="50" data-bind="text:ProvinceName"></td>
+
+                                                <td width="240" data-bind="text:RegAddress"></td>
+                                                <td width="240" data-bind="text:OfficeAddress"></td>
+
+                                                <td width="50">
+                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:Activated"></my-inputcheckbox>
-                                            </td>
+                                                </td>
 
-                                            <td width="120" data-bind="text:Remarks"></td>
-                                            <td width="60" data-bind="text:Creator"></td>
-                                            <td width="100" data-bind="text:CreateDate"></td>
-                                            <td width="60" data-bind="text:Updator"></td>
-                                            <td width="100" data-bind="text:UpdateDate"></td>
+                                                <td width="120" data-bind="text:Remarks"></td>
+                                                <td width="60" data-bind="text:Creator"></td>
+                                                <td width="100" data-bind="text:CreateDate"></td>
+                                                <td width="60" data-bind="text:Updator"></td>
+                                                <td width="100" data-bind="text:UpdateDate"></td>
 
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
+                        </div>
+                        <div class="viewform-footer">
+                            <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                        </div>
                     </div>
-                </div>
-                <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
-                </div>
-            </div>
         </div>
     </div>
     <!-- /ko -->

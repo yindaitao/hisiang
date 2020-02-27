@@ -20,9 +20,9 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:ContactNewCustomerEvent,enable:isSave()===false">跟 踪</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="enable:isSave()===false">报 价</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="enable:isSave()===false,click:ContactNewContractEvent">添加报价</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="enable:isSave()===false">订 单</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="enable:isSave()===false">合 同</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="enable:isSave()===false">添加合同</button>
                             </div>
                         </div>
                         <hr>
