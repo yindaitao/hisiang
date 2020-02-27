@@ -8,10 +8,11 @@
         ContactViewModel: "Views/Contact/ContactViewModel",
         EventViewModel: "Views/Event/EventViewModel",
         ContactListViewModel: "Views/Contact/ContactListViewModel",
+        ContractModel: "Views/Contract/ContractViewModel",
     },
 });
-define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel', 'ContactListViewModel'],
-    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel, ContactListViewModel) {
+define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel','ContractViewModel'],
+    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel, ContractViewModel) {
         var CustomerViewModel = function (app, options) {
             var self = this;
 
@@ -287,6 +288,31 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
 
                 //客户添加合同页面
                 self.ContactNewContractEvent = function () {
+                    try
+                    {
+                        var bpn = self.Customer.CustName();
+                        var bpc = self.Customer.CustCode();
+                        var bpsn = self.Customer.ShortName();
+                        var basetype = "Customer";
+                        var obje = { bpn: bpn, bpc: bpc, bpsn: bpsn, basetype: basetype };
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "Contract",
+                            BusinessObjectType: ContractViewModel,
+                            html: "Views/Contract/Contract.html",
+                            Method: "Customer",//New And Search
+                            Models: self.ContractList,
+                            baseObject: obje,
+                            callback: function () {
+                                //self.ContactListGridView.refresh();
+                            }
+                        };
+                        Common.Utilities.show(args);
+
+                    } catch (e) {
+
+                    }
 
                 }
 
@@ -350,88 +376,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                     }
                 };
 
-                //保存事件
-                //self.saveEvent = function (myself, event, callback) {
-                //    try {
-                //        app.loading(true);
-                //        if (Common.Utilities.isEmpty(self.Customer.CustCode())) {
-                //            app.message("请输入公司编码");
-                //            return false;
-                //        }
-                //        if (Common.Utilities.isEmpty(self.Customer.CustName())) {
-                //            app.message("请输入公司名称");
-                //            return false;
-                //        }
-                //        if (self.Customer.CustName()) {
-                //            var criteria = {
-                //                type: "Search",
-                //                Parameter: {
-                //                    Conditions: [
-                //                        { FieldName: "CustName", Operation: "EQUAL", ConditionValue: self.Customer.CustName(), Relationship: "AND" },
-                //                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
-                //                    ]
-                //                }
-                //            };
-                //            Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function (response) {
-                //                if (response.RecordCount >= 1 && response.data[0].CustCode !== self.Customer.CustCode()) {
-                //                    console.log(response.data[0].CustCode);
-                //                    app.message("公司名称重复");
-                //                    return false;
-                //                } else {
-                //                    //子对象删除行处理
-                //                    ContactDeleteDataList.forEach(function (line) {
-                //                        self.Customer.ContactList().push(line);
-                //                    });
-                //                    InvoiceDeleteDataList.forEach(function (line) {
-                //                        self.Customer.CustomerInvoices().push(line);
-                //                    });
-                //                    ConsigneeDeleteDataList.forEach(function (line) {
-                //                        self.Customer.CustomerConsignees().push(line);
-                //                    });
-                //                    PropertyDeleteDataList.forEach(function (line) {
-                //                        self.Customer.CustomerProperties().push(line);
-                //                    });
-
-
-                //                    Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
-                //                        //执行成功
-                //                        function (response) {
-                //                            if (response.RecordCount >= 1) {
-                //                                Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
-                //                                self.Customer.UIStatus("Modify");
-                //                                if (options.Method === "Search") {
-                //                                    self.isSave(false);
-                //                                    app.loading(false);
-                //                                }
-                //                                else {
-                //                                    console.log(options.Models);
-                //                                    options.Models.splice(0, 0, new myModel.Customer(response.data));
-                //                                    self.isSave(false);
-                //                                }
-                //                                toastr.success('保存成功!');
-                //                                app.loading(false);
-                //                                if (options.callback) {
-                //                                    options.callback();
-                //                                }
-                //                            }
-                //                            else {
-                //                                app.message(response.data);
-                //                            }
-                //                        },
-                //                        //执行错误
-                //                        function (e) {
-                //                            app.message(e);
-                //                        }
-                //                    );
-                //                }
-
-                //            });
-                //        }
-
-                //    } catch (e) {
-                //        app.message(e);
-                //    }
-                //};
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);

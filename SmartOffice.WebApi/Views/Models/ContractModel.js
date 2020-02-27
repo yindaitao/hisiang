@@ -563,12 +563,12 @@ define([], function () {
 				}
 			}, self.ApproveNoteEntry);
 			
-			//编码
-			self.BPCode = ko.observable(entity.BPCode);
-			self.BPCode.subscribe(function (oldValue) {
+			//业务类型
+			self.BaseType = ko.observable(entity.BaseType);
+			self.BaseType.subscribe(function (oldValue) {
 				//todo
-			}, self.BPCode, "beforeChange");
-			self.BPCode.subscribe(function (newValue) {
+			}, self.BaseType, "beforeChange");
+			self.BaseType.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -576,7 +576,52 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BPCode);
+			}, self.BaseType);
+			
+			//编码
+			self.BaseEntry = ko.observable(entity.BaseEntry);
+			self.BaseEntry.subscribe(function (oldValue) {
+				//todo
+			}, self.BaseEntry, "beforeChange");
+			self.BaseEntry.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BaseEntry);
+			
+			//简码
+			self.CustShortName = ko.observable(entity.CustShortName);
+			self.CustShortName.subscribe(function (oldValue) {
+				//todo
+			}, self.CustShortName, "beforeChange");
+			self.CustShortName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CustShortName);
+			
+			//公司名称
+			self.CustName = ko.observable(entity.CustName);
+			self.CustName.subscribe(function (oldValue) {
+				//todo
+			}, self.CustName, "beforeChange");
+			self.CustName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CustName);
 			
 			//简码
 			self.ShortName = ko.observable(entity.ShortName);
