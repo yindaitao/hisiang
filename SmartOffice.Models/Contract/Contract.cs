@@ -231,19 +231,49 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 业务类型
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]
+        public System.String BaseType
+        {
+            get { return this.GetPropertyValue<System.String>("BaseType"); }
+            set { this.SetPropertyValue<System.String>("BaseType", value); }
+        }
+        
+        /// <summary>
         /// 编码
         /// </summary>
-        [PropertyMapping(FieldName = "BPCode", DbType = typeof(String))]
-        public System.String BPCode
+        [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(String))]
+        public System.String BaseEntry
         {
-            get { return this.GetPropertyValue<System.String>("BPCode"); }
-            set { this.SetPropertyValue<System.String>("BPCode", value); }
+            get { return this.GetPropertyValue<System.String>("BaseEntry"); }
+            set { this.SetPropertyValue<System.String>("BaseEntry", value); }
         }
         
         /// <summary>
         /// 简码
         /// </summary>
-        [PropertyMapping(FieldName = "ShortName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "ShortName", LeftField = "BPCode", RightField = "BPCode")]
+        [PropertyMapping(FieldName = "CustShortName", DbType = typeof(String), IsLink = true, LinkTable = "Customer", ShowField = "ShortName", LeftField = "BaseEntry", RightField = "CustCode")]
+        public System.String CustShortName
+        {
+            get { return this.GetPropertyValue<System.String>("CustShortName"); }
+            set { this.SetPropertyValue<System.String>("CustShortName", value); }
+        }
+        
+        /// <summary>
+        /// 公司名称
+        /// </summary>
+        [PropertyMapping(FieldName = "CustName", DbType = typeof(String), IsLink = true, LinkTable = "Customer", ShowField = "CustName", LeftField = "BaseEntry", RightField = "CustCode")]
+        public System.String CustName
+        {
+            get { return this.GetPropertyValue<System.String>("CustName"); }
+            set { this.SetPropertyValue<System.String>("CustName", value); }
+        }
+        
+        /// <summary>
+        /// 简码
+        /// </summary>
+        [PropertyMapping(FieldName = "ShortName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "ShortName", LeftField = "BaseEntry", RightField = "BPCode")]
         public System.String ShortName
         {
             get { return this.GetPropertyValue<System.String>("ShortName"); }
@@ -253,7 +283,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 公司名称
         /// </summary>
-        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BaseEntry", RightField = "BPCode")]
         public System.String BPName
         {
             get { return this.GetPropertyValue<System.String>("BPName"); }

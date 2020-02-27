@@ -43,30 +43,33 @@
                         </div>
                         <hr>
                         <div class="row">
+                            <!--ko if:Contract.BaseType()==="BusinessPartner"-->
                             <div class="row">
                                 <div class="col-sm-1">
                                     <label class="control-label">业务伙伴</label>
                                 </div>
                                 <div class="col-sm-3">
-                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Contract.BPCode())}">
-                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                               ,bindField:Contract.ShortName
-                                                               ,bindTitle:'简称'
-                                                               ,selectEvent:selectBusinessPartnerEvent.bind(Contract,Contract,null)
-                                                               ,changedEvent:changeBusinessPartnerEvent.bind(Contract,Contract)
-                                                               ,enable:OrderDisable()===false">
-                                        </my-inputselectbox>
+                                    <div class="input-class">
+                                        <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                       ,bindField:Contract.ShortName
+                                       ,bindTitle:'简称'
+                                       ,selectEvent:selectBusinessPartnerEvent.bind(Contract,Contract,null)
+                                       ,changedEvent:changeBusinessPartnerEvent.bind(Contract,Contract)
+                                       ,enable:OrderDisable()===false">
+                </my-inputselectbox>-->
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="合同类型" data-bind="value:Contract.ShortName,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                                 <div class="col-sm-5">
-                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Contract.BPCode())}">
-                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                               ,bindField:Contract.BPName
-                                                               ,bindTitle:'业务伙伴名称'
-                                                               ,selectEvent:selectBusinessPartnerEvent.bind(Contract,Contract,null)
-                                                               ,changedEvent:changeBusinessPartnerEvent.bind(Contract,Contract)
-                                                               ,enable:OrderDisable()===false">
-                                        </my-inputselectbox>
+                                    <div class="input-class">
+                                        <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                       ,bindField:Contract.BPName
+                                       ,bindTitle:'业务伙伴名称'
+                                       ,selectEvent:selectBusinessPartnerEvent.bind(Contract,Contract,null)
+                                       ,changedEvent:changeBusinessPartnerEvent.bind(Contract,Contract)
+                                       ,enable:OrderDisable()===false">
+                </my-inputselectbox>-->
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="合同类型" data-bind="value:Contract.BPName,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                                 <div class="col-md-3">
@@ -87,6 +90,47 @@
                                 </div>
 
                             </div>
+                            <!-- /ko -->
+                            <!--ko if:Contract.BaseType()==="Customer"-->
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">业务伙伴</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="合同类型" data-bind="value:Contract.CustShortName,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-5">
+                                    <div class="input-class">
+
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="合同类型" data-bind="value:Contract.CustName,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="col-sm-4 text-right">
+                                        <label class="control-label">状态</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emContractStatus,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Contract.ContractStatus,
+                                                                optionsCaption:'请选择',
+
+                                                " />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- /ko -->
+
+
+
+
 
                             <div class="row">
                                 <div class="col-sm-1">
