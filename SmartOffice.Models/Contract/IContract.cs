@@ -37,9 +37,24 @@ namespace SmartOffice.Models
         System.Int32?  ApproveNoteEntry { get; set; }
         
         /// <summary>
+        /// 业务类型
+        /// </summary>
+        System.String  BaseType { get; set; }
+        
+        /// <summary>
         /// 编码
         /// </summary>
-        System.String  BPCode { get; set; }
+        System.String  BaseEntry { get; set; }
+        
+        /// <summary>
+        /// 简码
+        /// </summary>
+        System.String  CustShortName { get; set; }
+        
+        /// <summary>
+        /// 公司名称
+        /// </summary>
+        System.String  CustName { get; set; }
         
         /// <summary>
         /// 简码

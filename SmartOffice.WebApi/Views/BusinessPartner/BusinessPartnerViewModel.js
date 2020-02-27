@@ -4,10 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         BusinessPartnerModel: "Views/Models/BusinessPartnerModel",
+        ContractModel: "Views/Contract/ContractViewModel",
     },
 });
-define(['Enumerator', 'BusinessPartnerModel'],
-    function (Enumerator, BusinessPartnerModel) {
+define(['Enumerator', 'BusinessPartnerModel','ContractViewModel'],
+    function (Enumerator, BusinessPartnerModel, ContractViewModel) {
         var BusinessPartnerViewModel = function (app, options) {
             var self = this;
 
@@ -267,7 +268,39 @@ define(['Enumerator', 'BusinessPartnerModel'],
                         app.message(e);
                     }
                 }
+
+                //添加合同
+                self.NewContractEvent = function () {
+                    try {
+                        var bpn = self.BusinessPartner.BPName();
+                        var bpc = self.BusinessPartner.BPCode();
+                        var bpsn = self.BusinessPartner.ShortName();
+                        var basetype = "BusinessPartner";
+                        var obje = { bpn: bpn, bpc: bpc, bpsn: bpsn, basetype: basetype };
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "Contract",
+                            BusinessObjectType: ContractViewModel,
+                            html: "Views/Contract/Contract.html",
+                            Method: "BusinessPartner",//New And Search
+                            Models: self.ContractList,
+                            baseObject: obje,
+                            callback: function () {
+                                //self.ContactListGridView.refresh();
+                            }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
             }
+
+            
+
+
+            
 
             //漏斗事件
             {

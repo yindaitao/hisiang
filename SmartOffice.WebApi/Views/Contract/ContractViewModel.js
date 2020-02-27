@@ -10,8 +10,10 @@ define(['Enumerator', 'ContractModel'],
     function (Enumerator, ContractModel) {
         var ContractViewModel = function (app, options) {
             var self = this;
+
             //对象名称
             self.myName = "ContractInfo";
+
             //对象的唯一Id
             self.modelId = options.modelId;
 
@@ -57,6 +59,28 @@ define(['Enumerator', 'ContractModel'],
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.Contract, "", self.Contract);
+                                    flagData(true);
+                                }
+                                break;
+                            case "BusinessPartner"://businesspartner创建订单
+                                {
+                                    CreateNewObject(myModel.Contract, "", self.Contract);
+                                    self.Contract.BaseType(options.baseObject.basetype);
+                                    self.Contract.BPName(options.baseObject.bpn);
+                                    self.Contract.BaseEntry(options.baseObject.bpc);
+                                    self.Contract.ShortName(options.baseObject.bpsn);
+                                    
+                                    flagData(true);
+                                }
+                                break;
+                            case "Customer"://Customer创建订单
+                                {
+                                    CreateNewObject(myModel.Contract, "", self.Contract);
+                                    self.Contract.BaseType(options.baseObject.basetype);
+                                    self.Contract.CustName(options.baseObject.bpn);
+                                    self.Contract.BaseEntry(options.baseObject.bpc);
+                                    self.Contract.CustShortName(options.baseObject.bpsn);
+
                                     flagData(true);
                                 }
                                 break;
@@ -207,7 +231,7 @@ define(['Enumerator', 'ContractModel'],
                                         }
                                     }
                                     else {
-                                        options.Models.splice(0, 0, new myModel.Contract(response.data));
+                                        //options.Models.splice(0, 0, new myModel.Contract(response.data));
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
@@ -346,105 +370,105 @@ define(['Enumerator', 'ContractModel'],
             {
 
                 /////////////收款公司/////////////////////////////////////////////////////////
-                {
-                    //收款公司
-                    self.selectBusinessPartnerEvent = function (obj, conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            ];
-                            if (conditions) {
-                                conds = conditions;
-                            }
-                            var args = {
-                                url: "api/BusinessPartner/GetRecords",
-                                isSingle: true,
-                                title: "收款公司",
-                                searchField: "公司名称",
-                                primaryKey: "BPName",
-                                init: {
-                                    fields: [
-                                        { name: "BPCode", description: "公司编码", width: 80 },
-                                        { name: "ShortName", description: "公司简称", width: 120 },
-                                        { name: "BPName", description: "公司名称", width: 250 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.BPCode = ko.observable(entity.BPCode);
-                                    myself.BPName = ko.observable(entity.BPName);
-                                    myself.ShortName = ko.observable(entity.ShortName);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    obj.BPCode(selectedData.BPCode);
-                                    obj.ShortName(selectedData.ShortName);
-                                    obj.BPName(selectedData.BPName);
+                //{
+                //    //收款公司
+                //    self.selectBusinessPartnerEvent = function (obj, conditions) {
+                //        try {
+                //            var conds = [
+                //                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                //            ];
+                //            if (conditions) {
+                //                conds = conditions;
+                //            }
+                //            var args = {
+                //                url: "api/BusinessPartner/GetRecords",
+                //                isSingle: true,
+                //                title: "收款公司",
+                //                searchField: "公司名称",
+                //                primaryKey: "BPName",
+                //                init: {
+                //                    fields: [
+                //                        { name: "BPCode", description: "公司编码", width: 80 },
+                //                        { name: "ShortName", description: "公司简称", width: 120 },
+                //                        { name: "BPName", description: "公司名称", width: 250 }
+                //                    ]
+                //                },
+                //                model: function (entity) {
+                //                    var myself = this;
+                //                    myself.Choosed = ko.observable(false);
+                //                    myself.BPCode = ko.observable(entity.BPCode);
+                //                    myself.BPName = ko.observable(entity.BPName);
+                //                    myself.ShortName = ko.observable(entity.ShortName);
+                //                },
+                //                searchCriteria: {
+                //                    LoadChildren: "NoLoad",
+                //                    Conditions: conds
+                //                },
+                //                selectedCallBack: function (selectedData) {
+                //                    obj.BPCode(selectedData.BPCode);
+                //                    obj.ShortName(selectedData.ShortName);
+                //                    obj.BPName(selectedData.BPName);
 
-                                },
-                                noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.BPCode(null);
-                                        obj.ShortName(null);
-                                        obj.BPName(null);
-                                    }
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
+                //                },
+                //                noSelectedValueCallBack: function () {
+                //                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                //                        obj.BPCode(null);
+                //                        obj.ShortName(null);
+                //                        obj.BPName(null);
+                //                    }
+                //                }
+                //            };
+                //            Common.ChooseFormList.show(app, args);
+                //        } catch (e) {
+                //            app.message(e);
+                //        }
+                //    };
 
-                    //值改变时触发
-                    self.changeBusinessPartnerEvent = function (obj, value) {
-                        try {
-                            if (Common.Utilities.isEmpty(value)) {
-                                obj.BPCode(null);
-                                obj.ShortName(null);
-                                obj.BPName(null);
-                                return;
-                            }
-                            app.loading(true);
-                            var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "BPName", Operation: "CONTAIN", ConditionValue: value },
-                            ];
-                            //获取执行人
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    obj.BPCode(response.data[0].BPCode);
-                                    obj.ShortName(response.data[0].ShortName);
-                                    obj.BPName(response.data[0].BPName);
-                                } else {
-                                    self.selectBusinessPartnerEvent(obj, conditions);
-                                }
-                            } else {
-                                obj.BPCode(null);
-                                obj.ShortName(null);
-                                obj.BPName(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
-                        }
-                    }
-                }
+                //    //值改变时触发
+                //    self.changeBusinessPartnerEvent = function (obj, value) {
+                //        try {
+                //            if (Common.Utilities.isEmpty(value)) {
+                //                obj.BPCode(null);
+                //                obj.ShortName(null);
+                //                obj.BPName(null);
+                //                return;
+                //            }
+                //            app.loading(true);
+                //            var conditions = [
+                //                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                //                { FieldName: "ShortName", Operation: "CONTAIN", ConditionValue: value },
+                //            ];
+                //            //获取执行人
+                //            var criteria = {
+                //                type: "Search",
+                //                Parameter: {
+                //                    LoadChildren: "NoLoad",
+                //                    Conditions: conditions,
+                //                },
+                //            };
+                //            var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
+                //            if (response.RecordCount >= 1) {
+                //                if (response.RecordCount === 1) {
+                //                    obj.BPCode(response.data[0].BPCode);
+                //                    obj.ShortName(response.data[0].ShortName);
+                //                    obj.BPName(response.data[0].BPName);
+                //                } else {
+                //                    self.selectBusinessPartnerEvent(obj, conditions);
+                //                }
+                //            } else {
+                //                obj.BPCode(null);
+                //                obj.ShortName(null);
+                //                obj.BPName(null);
+                //                app.message("您输入的值不存在，请重新输入");
+                //            }
+                //        }
+                //        catch (e) {
+                //            app.message(e);
+                //        } finally {
+                //            app.loading(false);
+                //        }
+                //    }
+                //}
                 /////////////发票类型/////////////////////////////////////////////////////////
                 {
                     //获取执行人
