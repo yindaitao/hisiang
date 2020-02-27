@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
+        UserModel: "MagicBox.System/Models/UserModel",
     },
 });
-define(['Enumerator', 
+define(['Enumerator', 'UserModel',
     '/components/MagicBox/tree/js/tree.js'],
-    function (Enumerator) {
+    function (Enumerator, UserModel) {
         return function AuthorizationViewModel(app, options) {
             var self = this;
 
@@ -15,39 +16,41 @@ define(['Enumerator',
 
             self.modelId = options.modelId;
 
-            //UI 组织结构与用户  model
-            self.organizationUser = ko.observableArray();
-
             //UI菜单 model
             self.treeMenu = ko.observableArray();
 
-           
+            //Model
+            var myUserModel = new UserModel();
+
+            //用户列表
+            self.UserList = ko.observableArray();
+
+            //列表
+            self.UserListGridView = new MagicBox.GridView();
+
+            //选中用户列表
+            self.selectedUserList = ko.observableArray();
+
+            //menu可操作
+            self.menuEdit = ko.observable(false);
+
+            //检索用户名称
+            self.searchUserName = ko.observable();
+
+            var flagMenu = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    var flagUser = ko.observable(false);
-                    /*------------------------------------*/
-                    MagicBox.Tree.initializer("#" + self.modelId + "-AuthorizationUsertree");
-                    //加载组织结构及用户
-                    var criteria = {
-                        type: "Search",
-                        Parameter: {
-                            LoadChildren: "NoLoad",
-                            Conditions: [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
-                            ],
-                        },
-                    };
-                    Common.Utilities.ajax("api/Authorization/GetOrganizations", JSON.stringify(criteria), function (result) {
-                        ko.mapping.fromJS(result, {}, self.organizationUser);
-                        flagUser(true);
-                    }, function (error) {
-                        app.message(error);
+                    //gridView 初始化
+                    self.UserListGridView.initializer({
+                        objectName: "UserListGridView",
+                        tableId: self.modelId + "-gridview",
+                        displayCount: 100,
+                        model: myUserModel.User,
+                        models: self.UserList,
                     });
 
-                    var flagMenu = ko.observable(false);
                     /*------------------------------------*/
                     MagicBox.Tree.initializer("#" + self.modelId + "-MenuBusinesstree");
                     //加载菜单
@@ -59,20 +62,23 @@ define(['Enumerator',
                     });
                     /*------------------------------------*/
                     ko.computed(function () {
-                        if (flagUser() && flagMenu()) {
+                        if (flagMenu()) {
                             app.loading(false);
                         } else {
                             app.loading(true);
                         }
                     });
 
+                    ko.computed(function () {
+                        if (self.selectedUserList().length > 0) {
+                            self.menuEdit(true);
+                        }
+                    });
                 }
                 catch (e) {
                     app.message(e);
                 }
             };
-
-            self.currentSelectedUser = ko.observable(null);
 
             //对象关闭
             self.closing = function () {
@@ -102,19 +108,17 @@ define(['Enumerator',
             self.save = function () {
                 try {
                     app.loading(true);
-                    var element = $("#" + self.modelId + "-AuthorizationUsertree .selectedItem");
-                    var item = ko.dataFor(element[0]);
-                    if (item === undefined && item.type() !== "User") {
+                    if (self.selectedUserList().length <= 0) {
                         app.message("请选择需要设置的用户！");
                         return;
                     }
-                    var userId = item.code();
                     var obj = {
-                        userId: item.code(),
+                        userList: ko.toJS(self.selectedUserList()),
                         userAuth: ko.toJS(self.treeMenu())
                     };
                     Common.Utilities.ajax("api/Authorization/Save", JSON.stringify(obj), function (res) {
-                        self.currentSelectedUser(null);
+
+                        self.menuEdit(false);
                         self.isSave(false);
                         app.loading(false);
                     }, function (err) {
@@ -126,18 +130,212 @@ define(['Enumerator',
                 }
             }
 
-            //用户节点勾选事件
+            //事件
             {
-                self.userClickEvent = function (item) {
+
+                var eachOrganization = function (obj, array) {
+                    if (array === undefined) {
+                        array = [];
+                        array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                    }
+                    ko.utils.arrayForEach(obj, function (item, index) {
+
+                        array.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "OR" });
+
+                        if (item.children.length > 0) {
+                            eachOrganization(item.children, array);
+                        }
+
+                    });
+                    return array;
+                }
+
+                //选择组织机构
+                self.selectOrganizationEvent = function () {
                     try {
-                        self.currentSelectedUser(item.code());
+                        self.menuEdit(false);
+                        self.UserList([]);
                         app.loading(true);
-                        Common.Utilities.ajax("api/Authorization/GetTreeUserAuthorization", item.code(), function (result) {
-                            ko.mapping.fromJS(result, {}, self.treeMenu);
-                            app.loading(false);
+                        var treeId = "#" + self.modelId + "-Organizationtree";
+                        MagicBox.Tree.initializer(treeId);
+                        var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                        //使用正则全部匹配
+                        var reg = new RegExp("HtmlStringTemplate", "g");
+                        var newString = self.modelId;
+                        htmlContent = htmlContent.replace(reg, newString);
+
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                ],
+                            },
+                        };
+
+                        Common.Utilities.ajax("api/Organization/GetOrganizationTree", JSON.stringify(criteria), function (result) {
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "组织机构",
+                                    data: {
+                                        organizationUser: organizationUser,
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+
+                                        app.loading(true);
+
+                                        //获取当前部门下的部门
+                                        {
+                                            Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(line.code()),
+                                                function (res) {
+                                                    if (res.length > 0) {
+
+                                                        var conds = eachOrganization(res);
+                                                        if (conds.length > 0) {
+                                                            conds[1]["BracketOpenNum"] = 1;
+                                                            conds[conds.length - 1]["BracketCloseNum"] = 1;
+                                                        }
+
+                                                        //获取组织下的人员
+                                                        {
+                                                            var criteria = {
+                                                                type: "Search",
+                                                                Parameter: {
+                                                                    LoadChildren: "NoLoad",
+                                                                    Conditions: conds
+                                                                }
+                                                            };
+
+                                                            Common.Utilities.ajax("api/User/GetUsers", JSON.stringify(criteria),
+                                                                function (res) {
+                                                                    if (res.RecordCount > 0) {
+
+                                                                        //自动添加行
+                                                                        ko.utils.arrayForEach(res.data, function (item, index) {
+                                                                            self.UserListGridView.addRow({
+                                                                                OrganizationCode: item.OrganizationCode,
+                                                                                OrganizationName: item.OrganizationName,
+                                                                                UserId: item.UserId,
+                                                                                UserName: item.UserName
+                                                                            });
+                                                                        });
+
+                                                                        app.loading(false);
+                                                                    }
+
+                                                                },
+                                                                function (err) {
+                                                                    app.message(err);
+                                                                });
+                                                        }
+
+
+                                                    }
+                                                },
+                                                function (err) {
+                                                    app.message(err);
+                                                });
+                                        }
+
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+
                         }, function (error) {
-                            throw error;
+                            app.message(error);
                         });
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //用户选中事件
+                self.userSelectedEvent = function (arg1, arg2, arg3, arg4, arg5, arg6) {
+                    try {
+                        console.log(arg1);
+                        self.selectedUserList([]);
+                        ko.utils.arrayForEach(self.UserList(), function (user) {
+                            if (user.Choosed() === "Yes") {
+                                self.selectedUserList.push(user);
+                            }
+                        });
+                        getUserAuth(arg1);
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                var getUserAuth = function (user) {
+                    try {
+                        self.menuEdit(true);
+                        flagMenu(false);
+                        Common.Utilities.ajax("api/Authorization/GetTreeUserAuthorization", JSON.stringify(user.UserId()), function (result) {
+                            ko.mapping.fromJS(result, {}, self.treeMenu);
+                            flagMenu(true);
+                        }, function (error) {
+                            app.message(error);
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //检索用户事件
+                self.searchUserEvent = function () {
+                    try {
+                        self.menuEdit(false);
+                        app.loading(true);
+                        self.UserList([]);
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: self.searchUserName(), Relationship: "AND" },
+                                ]
+                            }
+                        };
+                        Common.Utilities.ajax("api/User/GetUsers", JSON.stringify(criteria),
+                            function (res) {
+                                if (res.RecordCount > 0) {
+
+                                    //自动添加行
+                                    ko.utils.arrayForEach(res.data, function (item, index) {
+                                        var newLine = self.UserListGridView.addRow({
+                                            //Choosed: "Yes",
+                                            OrganizationCode: item.OrganizationCode,
+                                            OrganizationName: item.OrganizationName,
+                                            UserId: item.UserId,
+                                            UserName: item.UserName
+                                        });
+                                        //getUserAuth(newLine);
+                                    });
+
+                                    app.loading(false);
+                                }
+
+                            },
+                            function (err) {
+                                app.message(err);
+                            });
                     } catch (e) {
                         app.message(e);
                     }
@@ -178,6 +376,7 @@ define(['Enumerator',
 
                 self.menuClickEvent = function (line, element) {
                     try {
+                        console.log("menuClickEvent");
                         self.isSave(true);
                         line["isNew"](line.isVisible());
                         line["isDelete"](line.isVisible());
@@ -186,7 +385,9 @@ define(['Enumerator',
                         line["isPrint"](line.isVisible());
                         line["isExport"](line.isVisible());
                         line["isImport"](line.isVisible());
-                        setParentLevelSelectItem($(element).parent().parent().parent().parent().parent(), line.isVisible());
+                        var el = $(element).parent().parent().parent().parent();
+                        console.log(el);
+                        setParentLevelSelectItem(el, line.isVisible());
                     }
                     catch (e) {
                         app.message(e);
@@ -194,8 +395,9 @@ define(['Enumerator',
                 }
 
                 var setParentLevelSelectItem = function (element, value) {
-                    var parentElement = $(element).parent().parent();
-                    var data = ko.dataFor($(element).parent().parent()[0]);
+                    var parentElement = $(element);
+                    console.log(parentElement);
+                    var data = ko.dataFor(parentElement[0]);
                     if (data.hasOwnProperty("isVisible")) {
                         data["isVisible"](value);
                         data["isNew"](value);
@@ -205,7 +407,7 @@ define(['Enumerator',
                         data["isPrint"](value);
                         data["isExport"](value);
                         data["isImport"](value);
-                        setParentLevelSelectItem(parentElement[0], value);
+                        setParentLevelSelectItem(parentElement.parent().parent(), value);
                     }
                 }
             }
