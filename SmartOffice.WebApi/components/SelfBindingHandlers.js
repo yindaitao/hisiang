@@ -9,6 +9,7 @@
     'components/listFromToolbar/mylistFromToolbar',
     'components/simpleFromToolbar/mySimpleFromToolbar',
     'components/imageShow/myImageShow',
+    'components/imageShow/myFileUri',
     'components/image/myImage'
 ],
     function () {
@@ -80,7 +81,7 @@
                     var value = valueAccessor();
                     //debugger
                     if (ko.isObservable(value)) {
-                        if (event.date != null && event.date instanceof Date) {
+                        if (event.date !== null && event.date instanceof Date) {
                             value(event.date.toDate());
                         } else {
                             if (typeof event.date === "boolean") {
@@ -256,6 +257,12 @@
         ko.components.register('my-image', {
             viewModel: myImageViewModel,
             template: Common.Utilities.getHtmlString("components/image/myImage.html")
+        });
+
+        //文件连接控件
+        ko.components.register('my-fileuri', {
+            viewModel: myFileUriViewModel,
+            template: Common.Utilities.getHtmlString("components/imageShow/myFileUri.html")
         });
 
     });
