@@ -348,7 +348,9 @@ define(['Enumerator', 'UserModel',
                 self.collectionClickEvent = function (line, element) {
                     try {
                         self.isSave(true);
-                        setParentLevelSelectItem($(element).parent().parent().parent().parent().parent(), line.isVisible());
+                        var el = $(element).parent().parent().parent().parent();
+                        console.log(el);
+                        setParentLevelSelectItem(el, line.isVisible());
                         setNextLevelSelectItem(line.children, line.isVisible());
                     }
                     catch (e) {
@@ -395,6 +397,7 @@ define(['Enumerator', 'UserModel',
                 }
 
                 var setParentLevelSelectItem = function (element, value) {
+                    if (value === "No") return;
                     var parentElement = $(element);
                     console.log(parentElement);
                     var data = ko.dataFor(parentElement[0]);
