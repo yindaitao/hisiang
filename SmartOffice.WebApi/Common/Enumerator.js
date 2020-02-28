@@ -169,6 +169,7 @@ var Enumerator = {
         { Code: "RequestCheque", Value: "F", Name: "申请支票", },
         { Code: "OtherMoneyPay", Value: "G", Name: "其他现金支付", },
         { Code: "OtherBankPay", Value: "H", Name: "其他银行汇款", },
+        { Code: "NoPayment", Value: "N", Name: "无需支付", },
     ]),
 
     //最终状态类型
