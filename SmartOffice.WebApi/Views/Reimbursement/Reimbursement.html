@@ -445,7 +445,15 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
-                                                                <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
+                                                                <!--<a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>-->
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())===false-->
+                                                                <div style="position:absolute;">
+                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:ImgName,
+                                                    bindFilePath:Imgs">
+                                                                    </my-fileuri>
+                                                                </div>
+                                                                <!-- /ko -->
                                                             </td>
                                                         </tr>
                                                     </tbody>

@@ -261,23 +261,36 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(StaffContract.Attachment())">
+                                <!-- ko if:Common.Utilities.isEmpty(StaffContract.Attachment()) -->
+                                <!--<div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(StaffContract.Attachment())">-->
                                     <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(StaffContract.Attachment())"
                                                params="element:'HtmlStringTemplate-upload'
-                                                                                ,title:'合同文件'
-                                                                                ,autoClosedUploadForm:true
-                                                                                ,successCallback:uploadComplatedEvent.bind(StaffContract,StaffContract)">
+                                                        ,title:'合同文件'
+                                                        ,autoClosedUploadForm:true
+                                                        ,successCallback:uploadComplatedEvent.bind(StaffContract,StaffContract)">
                                     </my-upload>
-                                </div>
+                                <!--</div>-->
+                                <!-- /ko -->
                                 <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(StaffContract.Attachment())===false">
                                     <div class="col-sm-2">
                                         <label class="control-label">合同附件</label>
                                     </div>
                                     <div class="col-sm-10">
-                                        <a data-bind="text:StaffContract.Attachment,attr:{href:StaffContract.FilePath()},visible:Common.Utilities.isEmpty(StaffContract.Attachment())===false" target="view_window"></a>
+                                        <!--<a data-bind="text:StaffContract.Attachment,attr:{href:StaffContract.FilePath()},visible:Common.Utilities.isEmpty(StaffContract.Attachment())===false" target="view_window"></a>-->
+                                        <div data-bind="visible:Common.Utilities.isEmpty(StaffContract.Attachment())===false">
+                                            <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:StaffContract.Attachment,
+                                                    bindFilePath:StaffContract.FilePath">
+                                            </my-fileuri>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
+
+
+
+
+
 
                             <div class="row">
                                 <div class="col-sm-1">

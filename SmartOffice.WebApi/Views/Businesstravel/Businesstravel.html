@@ -419,6 +419,7 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())-->
                                                                 <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload1-'+($index()+1)},visible:Common.Utilities.isEmpty(Imgs())"
                                                                            params="element:'HtmlStringTemplate-upload1-'+($index()+1)
                                                                            ,title:'上传发票'
@@ -427,7 +428,17 @@
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
                                                                            ,enable:$parent.OrderDisable()===false">
                                                                 </my-upload>
-                                                                <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
+                                                                <!-- /ko -->
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())===false-->
+                                                                <div style="position:absolute;">
+                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:ImgName,
+                                                    bindFilePath:Imgs">
+                                                                    </my-fileuri>
+                                                                </div>
+
+                                                                <!-- /ko -->
+                                                                <!--<a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>-->
                                                             </td>
                                                             <td width="50">
                                                                 <input type="text" class="input-xs isnumber" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
@@ -486,6 +497,7 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())-->
                                                                 <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2-'+($index()+1)},visible:Common.Utilities.isEmpty(Imgs())"
                                                                            params="element:'HtmlStringTemplate-upload2-'+($index()+1)
                                                                            ,title:'上传发票'
@@ -494,7 +506,16 @@
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
                                                                            ,enable:$parent.OrderDisable()===false">
                                                                 </my-upload>
-                                                                <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
+                                                                <!-- /ko -->
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())===false-->
+                                                                <div style="position:absolute;">
+                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:ImgName,
+                                                    bindFilePath:Imgs">
+                                                                    </my-fileuri>
+                                                                </div>
+                                                                <!-- /ko -->
+                                                                <!--<a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>-->
                                                             </td>
                                                             <td width="50">
                                                                 <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
