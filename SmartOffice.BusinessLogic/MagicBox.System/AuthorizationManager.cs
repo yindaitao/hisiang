@@ -118,10 +118,21 @@ namespace MagicBox.BusinessLogic
         /// 
         /// </summary>
         /// <returns></returns>
-        public IList<UserAuthorization> GetTreeUserAuthorization(int? UserId)
+        public IList<UserAuthorization> GetTreeUserAuthorization(string companyId, int? UserId)
         {
             var manager = new MenuManager();
-            var treeMenuList = manager.GetTreeMenu();
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.BracketOpenNum = 1;
+            con.FieldName = "CompanyId";
+            con.Operation = emOperateSymbol.IS_NULL;
+            con.Relationship = Relationship.OR;
+            con = cri.Conditions.New();
+            con.FieldName = "CompanyId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = companyId;
+            con.BracketCloseNum = 1;
+            var treeMenuList = manager.GetTreeMenu(null, "-1", cri.Conditions);
             var treeList = GetUserMenuAuth(treeMenuList, null, UserId);
             return treeList;
         }

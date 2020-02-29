@@ -122,6 +122,36 @@ define([], function () {
                 myModel.Status(true);}
             }, self.Version);
 
+            //公司编码
+            self.CompanyId = ko.observable(entity.CompanyId);
+            self.CompanyId.subscribe(function (oldValue) {
+                //todo
+            }, self.CompanyId, "beforeChange");
+            self.CompanyId.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.CompanyId);
+
+            //公司名称
+            self.CompanyName = ko.observable(entity.CompanyName);
+            self.CompanyName.subscribe(function (oldValue) {
+                //todo
+            }, self.CompanyName, "beforeChange");
+            self.CompanyName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.CompanyName);
+
             //备注
             self.Remarks = ko.observable(entity.Remarks);
             self.Remarks.subscribe(function (oldValue) {
