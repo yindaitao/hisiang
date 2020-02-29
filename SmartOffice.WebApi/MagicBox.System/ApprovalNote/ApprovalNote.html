@@ -89,8 +89,13 @@
                             </div>
                             <hr />
                             <div class="row">
-                                <textarea class="form-control input-xs" rows="6" placeholder="审批意见"
-                                          data-bind="value:ApprovalNote.ApprovalComments,valueUpdate:'afterkeydown'"></textarea>
+                                <div class="input-class">
+                                    <my-richeditor id="HtmlStringTemplate-richeditor"
+                                                   params="element:'HtmlStringTemplate-richeditor'
+                                                           ,height:100
+                                                           ,bindText:ApprovalNote.ApprovalComments">
+                                    </my-richeditor>
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-6">

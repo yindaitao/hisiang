@@ -201,11 +201,13 @@
                 createViewModel: function (params, componentInfo) {
 
                     var editor = new window.wangEditor("#" + componentInfo.element.id);
+
                     // 隐藏“网络图片”tab
                     editor.customConfig.showLinkImg = false;
                     //editor.customConfig.uploadImgShowBase64 = true;  // 使用 base64 保存图片
                     // 配置服务器端地址
-                    editor.customConfig.uploadImgServer = 'api/Upload/PostWangImage'
+                    editor.customConfig.uploadImgServer = 'api/Upload/PostWangImage';
+
                     var flag = true;
                     editor.customConfig.onchange = function (html) {
                         if (flag) {
@@ -213,18 +215,21 @@
                             params.bindText(html);
                             flag = true;
                         }
-                    }
+                    };
+
                     editor.create();
+
+                    if (params.height) $("#" + componentInfo.element.id + " .w-e-text-container").css("height", params.height);
 
                     ko.computed({
                         read: function () {
-                            if (Common.Utilities.isEmpty(params.bindText()) == false) {
+                            if (Common.Utilities.isEmpty(params.bindText()) === false) {
                                 editor.txt.html(params.bindText());
 
                             }
                         },
                         disposeWhen: function () {
-                            if (Common.Utilities.isEmpty(params.bindText()) == false) {
+                            if (Common.Utilities.isEmpty(params.bindText()) === false) {
                                 editor.txt.html(params.bindText());
                                 return true;
                             } else {
