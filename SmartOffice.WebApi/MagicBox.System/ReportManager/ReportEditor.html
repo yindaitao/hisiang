@@ -34,7 +34,10 @@
                                         <label class="control-label">模板（格式）文件</label>
                                     </div>
                                     <div class="col-sm-9">
-                                        <a data-bind="text:Report.TemplateName,attr:{href:Report.TemplateFilePath()},visible:Common.Utilities.isEmpty(Report.TemplateName())===false" target="view_window"></a>
+                                        <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:Report.TemplateName,
+                                                    bindFilePath:Report.TemplateFilePath">
+                                        </my-fileuri>
                                     </div>
                                 </div>
                             </div>

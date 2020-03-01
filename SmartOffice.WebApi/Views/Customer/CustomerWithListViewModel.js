@@ -262,6 +262,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                             var line = self.CustomerListGridView.selectedRow;
                             line.Owner(selectedData.UserName);
                             line.OwnerId(selectedData.UserId);
+                            line.AssignDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                             Common.Utilities.ajax("api/Customer/Save", ko.toJSON(line),
                                 //执行成功
                                 function (response) {

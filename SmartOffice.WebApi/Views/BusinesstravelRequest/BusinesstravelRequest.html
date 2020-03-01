@@ -356,9 +356,11 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="106">
-                                                                <div class="row" data-bind="visible:Common.Utilities.isEmpty(Imgs())">
+                                                                <!--<div class="row" data-bind="visible:Common.Utilities.isEmpty(Imgs())">-->
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())-->
+                                                                <div class="row">
                                                                     <div class="col-sm-6">
-                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload1-'+($index()+1)},visible:Common.Utilities.isEmpty(Imgs())"
+                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload1-'+($index()+1)}"
                                                                                    params="element:'HtmlStringTemplate-upload1-'+($index()+1)
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
@@ -368,7 +370,7 @@
                                                                         </my-upload>
                                                                     </div>
                                                                     <div class="col-sm-6">
-                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()},visible:Common.Utilities.isEmpty(Imgs())"
+                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
                                                                                    params="element:'HtmlStringTemplate-upload-'+$index()
                                                                            ,title:'手机上传'
                                                                            ,buttonClickEvent:$parent.showUploaderQRCodeEvent.bind($data,$data)
@@ -376,7 +378,16 @@
                                                                         </my-upload>
                                                                     </div>
                                                                 </div>
-                                                                <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
+                                                                <!-- /ko -->
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())===false-->
+                                                                <div style="position:absolute;">
+                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:ImgName,
+                                                    bindFilePath:Imgs">
+                                                                    </my-fileuri>
+                                                                </div>
+                                                                    <!-- /ko -->
+                                                                    <!--<a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>-->
                                                             </td>
                                                             <td width="50">
                                                                 <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
@@ -440,9 +451,11 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="106">
-                                                                <div class="row" data-bind="visible:Common.Utilities.isEmpty(Imgs())">
+                                                                <!--<div class="row" data-bind="visible:Common.Utilities.isEmpty(Imgs())">-->
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())-->
+                                                                <div class="row">
                                                                     <div class="col-sm-6">
-                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2-'+($index()+1)},visible:Common.Utilities.isEmpty(Imgs())"
+                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2-'+($index()+1)}"
                                                                                    params="element:'HtmlStringTemplate-upload2-'+($index()+1)
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
@@ -452,7 +465,7 @@
                                                                         </my-upload>
                                                                     </div>
                                                                     <div class="col-sm-6">
-                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2-'+$index()},visible:Common.Utilities.isEmpty(Imgs())"
+                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2-'+$index()}"
                                                                                    params="element:'HtmlStringTemplate-upload2-'+$index()
                                                                            ,title:'手机上传'
                                                                            ,buttonClickEvent:$parent.showUploaderQRCodeEvent.bind($data,$data)
@@ -460,7 +473,16 @@
                                                                         </my-upload>
                                                                     </div>
                                                                 </div>
-                                                                <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
+                                                                <!-- /ko -->
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())===false-->
+                                                                <!--<a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>-->
+                                                                <div style="position:absolute;">
+                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:ImgName,
+                                                    bindFilePath:Imgs">
+                                                                    </my-fileuri>
+                                                                </div>
+                                                                <!-- /ko -->
                                                             </td>
                                                             <td width="50">
                                                                 <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />

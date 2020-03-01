@@ -268,8 +268,8 @@ define(['Enumerator', 'StaffContractModel'],
                             var args = {
                                 url: "api/Employee/GetRecords",
                                 isSingle: true,
-                                title: "汇报对象",
-                                searchField: "汇报对象",
+                                title: "工号",
+                                searchField: "姓名",
                                 primaryKey: "EmployeeName",
                                 init: {
                                     fields: [

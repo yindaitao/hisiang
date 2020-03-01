@@ -302,7 +302,9 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(Contract.Attachment())">
+                                <!-- ko if:Common.Utilities.isEmpty(Contract.Attachment()) -->
+                                <!--<div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(Contract.Attachment())">-->
+                                <div class="col-sm-4">
                                     <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Contract.Attachment())"
                                                params="element:'HtmlStringTemplate-upload'
                                                                                 ,title:'合同文件'
@@ -310,12 +312,19 @@
                                                                                 ,successCallback:uploadComplatedEvent.bind(Contract,Contract)">
                                     </my-upload>
                                 </div>
+                                <!-- /ko -->
                                 <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(Contract.Attachment())===false">
                                     <div class="col-sm-2">
                                         <label class="control-label">合同附件</label>
                                     </div>
                                     <div class="col-sm-10">
-                                        <a data-bind="text:Contract.Attachment,attr:{href:Contract.FilePath()},visible:Common.Utilities.isEmpty(Contract.Attachment())===false" target="view_window"></a>
+                                        <!--<a data-bind="text:Contract.Attachment,attr:{href:Contract.FilePath()},visible:Common.Utilities.isEmpty(Contract.Attachment())===false" target="view_window"></a>-->
+                                        <div data-bind="visible:Common.Utilities.isEmpty(Contract.Attachment())===false">
+                                            <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:Contract.Attachment,
+                                                    bindFilePath:Contract.FilePath">
+                                            </my-fileuri>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

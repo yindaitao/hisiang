@@ -347,31 +347,6 @@ namespace MagicBox.Controllers
         {
             try
             {
-                ////存在路径
-                //var filePath = ConfigurationManager.ConnectionStrings["path"].ToString();
-                //var file = filePath + "/" + filePath;
-                //System.Threading.Thread.Sleep(2000);
-                var file = filePath;// urlconvertorlocal(filePath);
-                if (File.Exists(file)) File.Delete(file);
-
-                return new HttpResponseMessage(HttpStatusCode.OK);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex);
-            }
-        }
-        [Zip]
-        [HttpPost]
-        [Route("api/Upload/deleteImage")]
-        public HttpResponseMessage deleteImage([FromBody]string filePath)
-        {
-            try
-            {
-                ////存在路径
-                //var filePath = ConfigurationManager.ConnectionStrings["path"].ToString();
-                //var file = filePath + "/" + filePath;
-                //System.Threading.Thread.Sleep(2000);                
                 var file = urlconvertorlocal(filePath);
                 if (File.Exists(file)) File.Delete(file);
 
@@ -382,6 +357,7 @@ namespace MagicBox.Controllers
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex);
             }
         }
+       
 
         [HttpPost]
         [Route("api/Upload/appDeleteImage")]

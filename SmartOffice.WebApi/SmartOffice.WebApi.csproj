@@ -161,6 +161,8 @@
     <Content Include="components\ImageListShow\ImageListShow.html" />
     <Content Include="components\ImageListShow\ImageListShow.js" />
     <Content Include="components\ImageListShow\ImageListShowManager.js" />
+    <Content Include="components\imageShow\myFileUri.html" />
+    <Content Include="components\imageShow\myFileUri.js" />
     <Content Include="components\image\myImage.html" />
     <Content Include="components\image\myImage.js" />
     <Content Include="components\inputCheckBox\myInputCheckBox.html" />

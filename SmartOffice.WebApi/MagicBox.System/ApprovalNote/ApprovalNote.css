@@ -12,6 +12,8 @@
 
 .ApprovalNote-frame {
     width: 950px;
+    height: 600px;
+    overflow: scroll;
 }
 
 .ApprovalNote-line-gridview {

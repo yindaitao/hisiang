@@ -141,3 +141,8 @@ div[class='page-content'] .page-header {
 .page-header.navbar .top-menu .navbar-nav > li.dropdown > .dropdown-toggle:last-child {
     padding-right: 10px !important;
 }
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0;
+}

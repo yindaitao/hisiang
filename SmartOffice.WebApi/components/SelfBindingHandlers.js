@@ -9,6 +9,7 @@
     'components/listFromToolbar/mylistFromToolbar',
     'components/simpleFromToolbar/mySimpleFromToolbar',
     'components/imageShow/myImageShow',
+    'components/imageShow/myFileUri',
     'components/image/myImage'
 ],
     function () {
@@ -80,7 +81,7 @@
                     var value = valueAccessor();
                     //debugger
                     if (ko.isObservable(value)) {
-                        if (event.date != null && event.date instanceof Date) {
+                        if (event.date !== null && event.date instanceof Date) {
                             value(event.date.toDate());
                         } else {
                             if (typeof event.date === "boolean") {
@@ -200,11 +201,13 @@
                 createViewModel: function (params, componentInfo) {
 
                     var editor = new window.wangEditor("#" + componentInfo.element.id);
+
                     // 隐藏“网络图片”tab
                     editor.customConfig.showLinkImg = false;
                     //editor.customConfig.uploadImgShowBase64 = true;  // 使用 base64 保存图片
                     // 配置服务器端地址
-                    editor.customConfig.uploadImgServer = 'api/Upload/PostWangImage'
+                    editor.customConfig.uploadImgServer = 'api/Upload/PostWangImage';
+
                     var flag = true;
                     editor.customConfig.onchange = function (html) {
                         if (flag) {
@@ -212,18 +215,21 @@
                             params.bindText(html);
                             flag = true;
                         }
-                    }
+                    };
+
                     editor.create();
+
+                    if (params.height) $("#" + componentInfo.element.id + " .w-e-text-container").css("height", params.height);
 
                     ko.computed({
                         read: function () {
-                            if (Common.Utilities.isEmpty(params.bindText()) == false) {
+                            if (Common.Utilities.isEmpty(params.bindText()) === false) {
                                 editor.txt.html(params.bindText());
 
                             }
                         },
                         disposeWhen: function () {
-                            if (Common.Utilities.isEmpty(params.bindText()) == false) {
+                            if (Common.Utilities.isEmpty(params.bindText()) === false) {
                                 editor.txt.html(params.bindText());
                                 return true;
                             } else {
@@ -256,6 +262,12 @@
         ko.components.register('my-image', {
             viewModel: myImageViewModel,
             template: Common.Utilities.getHtmlString("components/image/myImage.html")
+        });
+
+        //文件连接控件
+        ko.components.register('my-fileuri', {
+            viewModel: myFileUriViewModel,
+            template: Common.Utilities.getHtmlString("components/imageShow/myFileUri.html")
         });
 
     });
