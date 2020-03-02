@@ -177,7 +177,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 已读
+        /// 是否查阅
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "isRead", DbType = typeof(String), DefaultValue = "N")]
@@ -185,6 +185,17 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("isRead"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("isRead", value); }
+        }
+        
+        /// <summary>
+        /// 是否反馈
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isFeedback", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo isFeedback
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("isFeedback"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("isFeedback", value); }
         }
         
         /// <summary>

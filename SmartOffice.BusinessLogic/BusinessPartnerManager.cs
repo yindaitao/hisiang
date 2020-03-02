@@ -99,6 +99,11 @@ namespace SmartOffice.BusinessLogic
             con.FieldName = "BPName";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = entity.BPName;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "CompanyId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.CompanyId;
             var result = parser.Search<IBusinessPartner>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var BusinessPartner = result.BusinessObjects.FirstOrDefault();

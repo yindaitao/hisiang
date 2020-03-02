@@ -337,6 +337,34 @@ define(['Enumerator', 'NoticeModel'],
                         app.message(e);
                     }
                 };
+                
+                //发送事件
+                self.sendMessageEvent = function () {
+                    try {
+                        app.loading(true);
+                        var lines = self.Notice.NoticeLines()
+                        var get = [];
+                        console.log((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                        for (var i = 0; i < lines.length; i++) {
+                            var obje = { toUser: lines[i].UserId(), toMailAddress: '', subject: "公告", content: self.Notice.Subject(), WechatCurrentDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"), dtForEmail: '' };
+                            Common.Utilities.ajax("api/MessageRecords/SendAlertMessage", ko.toJSON(obje),
+                                function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        console.log(response.data);
+                                    }
+                                }, function (error) {
+                                    throw error;
+                                });
+                            
+                        }
+                        
+                        toastr.success('发送成功!');
+
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
                 //范围选择
                 self.LimitChange = function () {
                     try {
@@ -385,6 +413,7 @@ define(['Enumerator', 'NoticeModel'],
                                 LoadChildren: "NoLoad",
                                 Conditions: [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                                 ],
                             },
                         };
@@ -445,7 +474,8 @@ define(['Enumerator', 'NoticeModel'],
                                                                                 InvOrganizationName: item.OrganizationName,
                                                                                 UserId: item.UserId,
                                                                                 isRead: 'N',
-                                                                                UserName: item.EmployeeName
+                                                                                UserName: item.EmployeeName,
+                                                                                isFeedback:'N'
                                                                             });
                                                                         });
 
@@ -570,13 +600,14 @@ define(['Enumerator', 'NoticeModel'],
                             var newString = self.modelId;
                             htmlContent = htmlContent.replace(reg, newString);
 
+
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
                                     Conditions: [
                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: obj.InvCompanyId() },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                                     ],
                                 },
                             };
@@ -630,7 +661,7 @@ define(['Enumerator', 'NoticeModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: line.InvCompanyId(), Relationship: "AND"},
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND"},
                                 { FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: line.InvOrganizationCode() },
                             ];
                             if (conditions) {
