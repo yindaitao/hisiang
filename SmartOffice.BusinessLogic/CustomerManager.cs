@@ -128,6 +128,11 @@ namespace SmartOffice.BusinessLogic
             con.FieldName = "CustName";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = entity.CustName;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "CompanyId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.CompanyId;
             var result = parser.Search<ICustomer>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var Customer = result.BusinessObjects.FirstOrDefault();
