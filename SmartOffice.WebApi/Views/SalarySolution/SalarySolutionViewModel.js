@@ -44,6 +44,9 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
 
             var flagData = ko.observable(false);
 
+            //是否复制薪资方案
+            self.isCopySolution = ko.observable(false);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -207,6 +210,10 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         //    app.message("请选择请假类型");
                         //    return false;
                         //}
+                        if (self.isCopySolution()) {
+                            self.copySaveEvent();
+                            return false;
+                        }
 
                         //子对象删除行处理
                         DeleteDataList.forEach(function (line) {
@@ -245,6 +252,44 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                     }
                 };
 
+                //复制解决方案保存
+                self.copySaveEvent = function () {
+                    try {
+                        app.loading(true);
+                        Common.Utilities.ajax("api/SalarySolution/Save", ko.toJSON(self.SalarySolution),
+                            //执行成功
+                            function (response) {
+                                if (response.RecordCount >= 1) {
+                                    /*保存薪资方案项目-开始*/
+                                    ko.utils.arrayForEach(self.SalaryItemList(), function (item, index) {
+                                        Common.Utilities.ajax("api/SalaryItem/Save", ko.toJSON(item), function () { }, function () { });
+                                    });
+                                    /*保存薪资方案项目-结束*/
+                                    Common.Utilities.InitNewObject(myModel.SalarySolution, response.data, self.SalarySolution);
+                                    options.Models.splice(0, 0, new myModel.SalarySolution(response.data));
+                                    self.isSave(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
+                                    toastr.success('保存成功!');
+                                    app.loading(false);
+                                }
+                                else {
+                                    app.message(response.data);
+                                }
+                            },
+                            //执行错误
+                            function (e) {
+                                app.loading(false);
+                                app.message(e);
+                            }
+                        );
+                    } catch (e) {
+                        app.loading(false);
+                        app.message(e);
+                    }
+                };
+
                 //添加事件
                 self.newEvent = function () {
                     try {
@@ -254,6 +299,25 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                     }
                 };
 
+                //复制解决方案
+                self.copySolutionEvent = function () {
+                    self.isSave(true);
+                    self.isCopySolution(true);
+                    self.SalarySolution.SolutionName("");
+                    self.SalarySolution.UIStatus("New");
+                    //获取薪资方案最大编号
+                    self.SalarySolution.DocEntry(Common.Utilities.GetMaxDocEntry("SalarySolution"));
+                    ko.utils.arrayForEach(self.SalarySolution.SalarySolutionLines(), function (item, index) {
+                        item.DocEntry(self.SalarySolution.DocEntry());
+                        item.UIStatus("New");
+                    });
+                    let salaryItemMaxDocEntry = Common.Utilities.GetMaxDocEntry("SalaryItem");
+                    ko.utils.arrayForEach(self.SalaryItemList(), function (item, index) {
+                        item.DocEntry(parseInt(salaryItemMaxDocEntry) + index);
+                        item.UIStatus("New");
+                        item.SolutionId(self.SalarySolution.DocEntry());
+                    });
+                };
 
                 //gridview(报销费用)添加行删除行处理
                 {
