@@ -239,6 +239,11 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                         return false;
                                     }
                                 }
+                                if (Common.Utilities.isEmpty(self.Collection.PayType())) {
+                                    app.message("请选择支付方式");
+                                    return false;
+                                }
+
                                 //if (self.Collection.Amount() > 0 && self.Collection.CollectionType() === 'NoNeedPay') {
                                 //    app.message("需要支付的金额不为零，不能选择无需支付");
                                 //    self.Collection.CollectionType("");
