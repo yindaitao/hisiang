@@ -1577,6 +1577,21 @@ define([], function () {
 				}
 			}, self.RecruitChannel);
 			
+			//加班计薪项
+			self.OvertimePayItem = ko.observable(entity.OvertimePayItem);
+			self.OvertimePayItem.subscribe(function (oldValue) {
+				//todo
+			}, self.OvertimePayItem, "beforeChange");
+			self.OvertimePayItem.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.OvertimePayItem);
+			
 			//政治面貌
 			self.PoliticalStatus = ko.observable(entity.PoliticalStatus);
 			self.PoliticalStatus.subscribe(function (oldValue) {

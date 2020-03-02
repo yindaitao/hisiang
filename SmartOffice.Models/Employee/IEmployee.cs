@@ -207,6 +207,11 @@ namespace SmartOffice.Models
         System.String  RecruitChannel { get; set; }
         
         /// <summary>
+        /// 加班计薪项
+        /// </summary>
+        System.Int32  OvertimePayItem { get; set; }
+        
+        /// <summary>
         /// 政治面貌
         /// </summary>
         System.String  PoliticalStatus { get; set; }
