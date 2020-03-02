@@ -282,9 +282,13 @@ define(['Enumerator', 'QuestionModel'],
             //已解决
             self.solveEvent = function () {
                 try {
-                    self.Question.SolveDatetime((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                    self.Question.Closed("Yes");
-                    self.saveEvent();
+                        self.Question.SolveDatetime((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                        self.Question.Closed("Yes");
+                        self.saveEvent();
+                    
+                    
+
+                    
                 } catch (e) {
                     app.message(e);
                 }
@@ -505,7 +509,7 @@ define(['Enumerator', 'QuestionModel'],
                                 url: "api/User/GetUsers",
                                 isSingle: true,
                                 title: "用户编码",
-                                searchField: "用户编码",
+                                searchField: "用户名称",
                                 primaryKey: "UserName",
                                 init: {
                                     fields: [
@@ -525,13 +529,13 @@ define(['Enumerator', 'QuestionModel'],
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    obj.ConfirmorId(selectedData.UserId);
-                                    obj.ConfirmorName(selectedData.UserName);
+                                    obj.SolverSureId(selectedData.UserId);
+                                    obj.SolverSureName(selectedData.UserName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.ConfirmorId(null);
-                                        obj.ConfirmorName(null);
+                                        obj.SolverSureId(null);
+                                        obj.SolverSureName(null);
                                     }
                                 }
                             };
@@ -545,8 +549,8 @@ define(['Enumerator', 'QuestionModel'],
                     self.changeUserEvent2 = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
-                                obj.ConfirmorId(null);
-                                obj.ConfirmorName(null);
+                                obj.SolverSureId(null);
+                                obj.SolverSureName(null);
                                 return;
                             }
                             app.loading(true);
@@ -565,14 +569,14 @@ define(['Enumerator', 'QuestionModel'],
                             var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    obj.ConfirmorId(response.data[0].UserId);
-                                    obj.ConfirmorName(response.data[0].UserName);
+                                    obj.SolverSureId(response.data[0].UserId);
+                                    obj.SolverSureName(response.data[0].UserName);
                                 } else {
                                     self.selectUserEvent(obj, conditions);
                                 }
                             } else {
-                                obj.ConfirmorId(null);
-                                obj.ConfirmorName(null);
+                                obj.SolverSureId(null);
+                                obj.SolverSureName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

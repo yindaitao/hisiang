@@ -52,6 +52,31 @@ namespace SmartOffice.Models
         System.String  DiscovererId { get; set; }
         
         /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
+        
+        /// <summary>
+        /// 实际解决人Id
+        /// </summary>
+        System.Int32?  SolverSureId { get; set; }
+        
+        /// <summary>
+        /// 实际解决人名称
+        /// </summary>
+        System.String  SolverSureName { get; set; }
+        
+        /// <summary>
+        /// 发现时间
+        /// </summary>
+        System.DateTime?  StartWorkDatetime { get; set; }
+        
+        /// <summary>
         /// 发现时间
         /// </summary>
         System.DateTime?  DiscoverDatetime { get; set; }
@@ -95,20 +120,10 @@ namespace SmartOffice.Models
         /// 解决时间
         /// </summary>
         System.DateTime?  SolveDatetime { get; set; }
-
-        /// <summary>
-        /// 付费的客户公司Id
-        /// </summary>
-        System.String CompanyId { get; set; }
-
-        /// <summary>
-        /// 付费的客户公司
-        /// </summary>
-        System.String CompanyName { get; set; }
-
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }
