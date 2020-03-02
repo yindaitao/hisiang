@@ -9,7 +9,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">外部流程管理列表</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">外部审批流程管理列表</h4>
                 </div>
                 <div class="viewform-body">
                     <div class="ExternalList">
@@ -33,11 +33,7 @@
                                                 <input type="checkbox">
                                             </th>
                                             <th width="100" data-field="ObjectCode">编码</th>
-                                            <th width="100" data-field="ObjectName">名称</th>
-                                            <th width="80" data-field="AutoKey">键</th>
-                                            <th width="80" data-field="IsLog" data-emtype="Yes" data-emname="emYesOrNo">是否日志</th>
-                                            <th width="80" data-field="LogInst">登录</th>
-                                            <th width="80" data-field="IsApprove" data-emtype="Yes" data-emname="emYesOrNo">是否审批</th>
+                                            <th width="300" data-field="ObjectName">名称</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:ExternalList">
@@ -50,25 +46,9 @@
                                                 <input type="text" placeholder="编码" class="form-control input-sm"
                                                        data-bind="value:ObjectCode,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
                                             </td>
-                                            <td width="100">
+                                            <td width="300">
                                                 <input type="text" placeholder="名称" class="form-control input-sm"
                                                        data-bind="value:ObjectName,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
-                                            </td>
-                                            <td width="100">
-                                                <input type="text" class="form-control input-sm"
-                                                       data-bind="value:AutoKey,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
-                                            </td>
-                                            <td width="100">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsLog,enable:UIStatus()==='New'" />
-                                            </td>
-                                            <td width="100">
-                                                <input type="text" class="form-control input-sm"
-                                                       data-bind="value:LogInst,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
-                                            </td>
-                                            <td width="100">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsApprove,enable:UIStatus()==='New'" />
                                             </td>
                                         </tr>
 

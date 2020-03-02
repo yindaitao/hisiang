@@ -36,7 +36,7 @@ namespace SmartOffice.BusinessLogic
             var sort = cri.Sorts.New();
             sort.FieldName = "VisOrder";
             sort.type = SortType.Ascending;
-            var result = parser.Search<ISalaryItem>(cri);
+            var result = parser.Search<SalaryItem>(cri);
             if (result.BusinessObjects.Count > 0)
             {
                 var resultn = result.BusinessObjects.ToList();
@@ -48,15 +48,21 @@ namespace SmartOffice.BusinessLogic
                     {
                         index = index + 1;
                         item.VisOrder = index;
-                        if (item.Status == emBusinessObjectStatus.Original) continue;
-                        parser.Save<ISalaryItem>(item);
+                        item.UIStatus = Enumerator.emUIStatus.Modify;
+                        //if (item.Status == emBusinessObjectStatus.Original) continue;
+                        var ret = parser.Save<ISalaryItem>(item);
+                        if (!ret.ResultFlag)
+                        {
+                            throw new Exception("更新数据异常:" + ret.ResultMessage.ToString());
+                        }
                     }
                     parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                     return new WebApiResponse() { RecordCount = resultn.Count, data = "排序成功" };
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
                     parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                    throw new Exception(ex.Message.ToString());
                 }
             }
             return new WebApiResponse() { RecordCount = 1, data = "排序成功" };

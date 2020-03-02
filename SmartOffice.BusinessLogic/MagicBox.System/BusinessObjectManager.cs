@@ -8,21 +8,43 @@ using SmartOffice.Models;
 namespace MagicBox.BusinessLogic
 {
     /// <summary>
-    /// 
+    /// 业务对象管理
     /// </summary>
     public class BusinessObjectManager : BusinessObjectSearch<BusinessObject>
     {
+
         /// <summary>
-        /// 
+        /// 获取业务对象
         /// </summary>
-        /// <param name="ObjectCode"></param>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public override WebApiResponse GetRecords(WebApiRequest request)
+        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+
+            //只加载外部对象
+            var con = cri.Conditions.New();
+            con.FieldName = "IsExternal";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "Y";
+            con.Relationship = Relationship.AND;
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                var lastCon = cri.Conditions.LastOrDefault();
+                if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+            }
+
             var response = Search(cri);
             return response;
+
         }
+
 
         /// <summary>
         /// 获取审批对象
@@ -112,7 +134,10 @@ namespace MagicBox.BusinessLogic
         {
             var parser = new BusinessObjectParser();
             try
-            { 
+            {
+                #region 检查对象有没有在被使用，如果在使用则不允许删除
+
+                #endregion
                 //开启事务
                 parser.BeginTransaction();
                 var cri = new Criteria();
@@ -120,18 +145,18 @@ namespace MagicBox.BusinessLogic
                 con.FieldName = "ObjectCode";
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = ObjectCode;
-                var data= parser.Search<IBusinessObject>(cri);
-                if (data.ResultFlag==false)
+                var data = parser.Search<IBusinessObject>(cri);
+                if (data.ResultFlag == false)
                 {
                     throw new Exception(data.ResultMessage);
                 }
                 foreach (var item in data.BusinessObjects)
                 {
-                    item.Delete();  
-                    var result=parser.Save<IBusinessObject>(item);
+                    item.Delete();
+                    var result = parser.Save<IBusinessObject>(item);
                     if (data.ResultFlag == false) throw new Exception(data.ResultMessage);
                 }
-                var Count=data.BusinessObjects.Count;
+                var Count = data.BusinessObjects.Count;
                 //结束事务
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                 return Count;

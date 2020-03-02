@@ -72,10 +72,10 @@ define(['Enumerator', 'BusinessObjectModel'],
                     self.BusinessObjectGridView.addRow({
                         ObjectCode: null,
                         ObjectName: null,
-                        AutoKey: null,
-                        IsLog: null,
-                        LogInst: null,
-                        IsApprove: null,
+                        AutoKey: 1,
+                        CompanyId: app.user.company(),
+                        IsExternal: 'Y',
+                        IsApprove: 'Y',
                         UIStatus: "New"
                     });
                 } catch (e) {

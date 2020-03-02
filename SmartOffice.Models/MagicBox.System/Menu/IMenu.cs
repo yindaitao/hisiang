@@ -15,7 +15,17 @@ namespace MagicBox.Models
         /// 显示顺序
         /// </summary>
         System.Int32?  VisOrder { get; set; }
-        
+
+        /// <summary>
+        /// 公司编码
+        /// </summary>
+        System.String CompanyId { get; set; }
+
+        /// <summary>
+        /// 公司名称
+        /// </summary>
+        System.String CompanyName { get; set; }
+
         /// <summary>
         /// 菜单编码
         /// </summary>

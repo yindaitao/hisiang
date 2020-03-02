@@ -29,7 +29,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new BusinessObjectManager();
-                return manager.GetRecords(request);
+                return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -94,7 +94,7 @@ namespace MagicBox.Controllers
             {
                 var manager = new BusinessObjectManager();
                 return manager.Delete(ObjectCode);
-                
+
             }
             catch (Exception ex)
             {

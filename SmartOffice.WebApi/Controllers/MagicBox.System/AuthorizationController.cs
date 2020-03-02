@@ -68,7 +68,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new AuthorizationManager();
-                return manager.GetTreeUserAuthorization(UserId);
+                return manager.GetTreeUserAuthorization(BranchId, UserId);
             }
             catch (Exception ex)
             {

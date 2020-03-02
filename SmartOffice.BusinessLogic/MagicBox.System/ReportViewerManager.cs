@@ -171,6 +171,7 @@ namespace MagicBox.BusinessLogic
                         menu = MenuSearchResult.BusinessObjects.FirstOrDefault();
                         menu.Name = report.ReportName;
                     }
+                    menu.CompanyId = UserManager.GetUser(CurrentUserId).CompanyId;
                     var resultMenu = parser.Save<IMenu>(menu);
                     if (resultMenu.ResultFlag == false) throw new Exception(resultMenu.ResultMessage);
 
@@ -240,6 +241,7 @@ namespace MagicBox.BusinessLogic
                     if (menu == null)
                     {
                         result.Remove(item);
+                        i--;
                     }
                 }
                 if (item.MenuDataType == MagicBoxEnumerator.emMenuDataType.Collection)
