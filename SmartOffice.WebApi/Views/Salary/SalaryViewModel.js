@@ -230,7 +230,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                             };
                             //报表没有参数
                             var args = {
-                                url: "api/Salary/SalaryCalculate",
+                                url: "api/Salary/GetSalaryDetail",
                                 type: "POST",
                                 dataType: "json",
                                 contentType: "application/json",
