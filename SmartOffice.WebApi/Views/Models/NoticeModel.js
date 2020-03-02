@@ -249,7 +249,7 @@ define([], function () {
 				}
 			}, self.UserName);
 			
-			//已读
+			//是否查阅
 			self.isRead = ko.observable(entity.isRead);
 			self.isRead.subscribe(function (oldValue) {
 				//todo
@@ -263,6 +263,21 @@ define([], function () {
 					}
 				}
 			}, self.isRead);
+			
+			//是否反馈
+			self.isFeedback = ko.observable(entity.isFeedback);
+			self.isFeedback.subscribe(function (oldValue) {
+				//todo
+			}, self.isFeedback, "beforeChange");
+			self.isFeedback.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isFeedback);
 			
 			//反馈
 			self.Feedback = ko.observable(entity.Feedback);
@@ -682,6 +697,21 @@ define([], function () {
 					}
 				}
 			}, self.Attachment);
+			
+			//发送时间
+			self.SendDate = ko.observable(entity.SendDate);
+			self.SendDate.subscribe(function (oldValue) {
+				//todo
+			}, self.SendDate, "beforeChange");
+			self.SendDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SendDate);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

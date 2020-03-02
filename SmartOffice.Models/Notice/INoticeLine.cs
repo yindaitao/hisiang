@@ -42,9 +42,14 @@ namespace SmartOffice.Models
         System.String  UserName { get; set; }
         
         /// <summary>
-        /// 已读
+        /// 是否查阅
         /// </summary>
         Enumerator.emYesOrNo  isRead { get; set; }
+        
+        /// <summary>
+        /// 是否反馈
+        /// </summary>
+        Enumerator.emYesOrNo  isFeedback { get; set; }
         
         /// <summary>
         /// 反馈

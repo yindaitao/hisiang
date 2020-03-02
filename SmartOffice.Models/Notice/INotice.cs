@@ -56,6 +56,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  Attachment { get; set; }
         
+        /// <summary>
+        /// 发送时间
+        /// </summary>
+        System.DateTime?  SendDate { get; set; }
+        
         #endregion
         #region Collection
 		

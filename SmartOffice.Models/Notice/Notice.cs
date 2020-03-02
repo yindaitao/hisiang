@@ -272,6 +272,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 发送时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "SendDate", DbType = typeof(DateTime))]
+        public System.DateTime? SendDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("SendDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("SendDate", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
