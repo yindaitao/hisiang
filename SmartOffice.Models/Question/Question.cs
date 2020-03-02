@@ -83,27 +83,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-
-        /// <summary>
-        /// 付费的客户公司Id
-        /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
-        public System.String CompanyId
-        {
-            get { return this.GetPropertyValue<System.String>("CompanyId"); }
-            set { this.SetPropertyValue<System.String>("CompanyId", value); }
-        }
-
-        /// <summary>
-        /// 付费的客户公司
-        /// </summary>
-        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
-        public System.String CompanyName
-        {
-            get { return this.GetPropertyValue<System.String>("CompanyName"); }
-            set { this.SetPropertyValue<System.String>("CompanyName", value); }
-        }
-
+        
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -246,6 +226,57 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("DiscovererId"); }
             set { this.SetPropertyValue<System.String>("DiscovererId", value); }
+        }
+        
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        public System.String CompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
+        }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
+        public System.String CompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyName"); }
+            set { this.SetPropertyValue<System.String>("CompanyName", value); }
+        }
+        
+        /// <summary>
+        /// 实际解决人Id
+        /// </summary>
+        [PropertyMapping(FieldName = "SolverSureId", DbType = typeof(Int32))]
+        public System.Int32? SolverSureId
+        {
+            get { return this.GetPropertyValue<System.Int32?>("SolverSureId"); }
+            set { this.SetPropertyValue<System.Int32?>("SolverSureId", value); }
+        }
+        
+        /// <summary>
+        /// 实际解决人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "SolverSureName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "SolverSureId", RightField = "UserId")]
+        public System.String SolverSureName
+        {
+            get { return this.GetPropertyValue<System.String>("SolverSureName"); }
+            set { this.SetPropertyValue<System.String>("SolverSureName", value); }
+        }
+        
+        /// <summary>
+        /// 发现时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "StartWorkDatetime", DbType = typeof(DateTime))]
+        public System.DateTime? StartWorkDatetime
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("StartWorkDatetime"); }
+            set { this.SetPropertyValue<System.DateTime?>("StartWorkDatetime", value); }
         }
         
         /// <summary>

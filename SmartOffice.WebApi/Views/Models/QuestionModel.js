@@ -340,6 +340,81 @@ define([], function () {
 				}
 			}, self.DiscovererId);
 			
+			//付费的客户公司Id
+			self.CompanyId = ko.observable(entity.CompanyId);
+			self.CompanyId.subscribe(function (oldValue) {
+				//todo
+			}, self.CompanyId, "beforeChange");
+			self.CompanyId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CompanyId);
+			
+			//付费的客户公司
+			self.CompanyName = ko.observable(entity.CompanyName);
+			self.CompanyName.subscribe(function (oldValue) {
+				//todo
+			}, self.CompanyName, "beforeChange");
+			self.CompanyName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CompanyName);
+			
+			//实际解决人Id
+			self.SolverSureId = ko.observable(entity.SolverSureId);
+			self.SolverSureId.subscribe(function (oldValue) {
+				//todo
+			}, self.SolverSureId, "beforeChange");
+			self.SolverSureId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SolverSureId);
+			
+			//实际解决人名称
+			self.SolverSureName = ko.observable(entity.SolverSureName);
+			self.SolverSureName.subscribe(function (oldValue) {
+				//todo
+			}, self.SolverSureName, "beforeChange");
+			self.SolverSureName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SolverSureName);
+			
+			//发现时间
+			self.StartWorkDatetime = ko.observable(entity.StartWorkDatetime);
+			self.StartWorkDatetime.subscribe(function (oldValue) {
+				//todo
+			}, self.StartWorkDatetime, "beforeChange");
+			self.StartWorkDatetime.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.StartWorkDatetime);
+			
 			//发现时间
 			self.DiscoverDatetime = ko.observable(entity.DiscoverDatetime);
 			self.DiscoverDatetime.subscribe(function (oldValue) {
@@ -474,39 +549,7 @@ define([], function () {
 					}
 				}
 			}, self.SolveDatetime);
-
-
-            //付费的客户公司Id
-            self.CompanyId = ko.observable(entity.CompanyId);
-            self.CompanyId.subscribe(function (oldValue) {
-                //todo
-            }, self.CompanyId, "beforeChange");
-            self.CompanyId.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.CompanyId);
-
-            //付费的客户公司
-            self.CompanyName = ko.observable(entity.CompanyName);
-            self.CompanyName.subscribe(function (oldValue) {
-                //todo
-            }, self.CompanyName, "beforeChange");
-            self.CompanyName.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.CompanyName);
-
-
+					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {
@@ -522,8 +565,6 @@ define([], function () {
                     myModel.Status(true);
                 }
             }, self.UIStatus);
-
-            
 
 			/***************************************************************************/
 			
