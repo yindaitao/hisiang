@@ -218,7 +218,7 @@ define(['Enumerator', 'NoticeModel'],
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
-                                    self.closing();
+                                    
                                     app.loading(false);
                                     if (options.callback) {
                                         options.callback();
@@ -342,11 +342,25 @@ define(['Enumerator', 'NoticeModel'],
                 self.sendMessageEvent = function () {
                     try {
                         app.loading(true);
-                        var lines = self.Notice.NoticeLines()
-                        var get = [];
-                        console.log((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                        for (var i = 0; i < lines.length; i++) {
-                            var obje = { toUser: lines[i].UserId(), toMailAddress: '', subject: "公告", content: self.Notice.Subject(), WechatCurrentDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"), dtForEmail: '' };
+                        console.log(self.Notice.Limit());
+                        if (self.Notice.Limit() === 'All') {
+
+
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    Conditions: [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                                    ]
+                                }
+                            };
+                            Common.Utilities.ajax("api/User/GetUsers", JSON.stringify(criteria), function (response) {
+                                if (response.RecordCount >= 1) {
+                                    
+                                    var allLines = response;
+                                    for (var i = 0; i < response.RecordCount; i++) {
+                            var obje = { toUser: allLines.data[i].UserId, toMailAddress: '', subject: "公告", content: self.Notice.Subject(), WechatCurrentDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"), dtForEmail: '' };
                             Common.Utilities.ajax("api/MessageRecords/SendAlertMessage", ko.toJSON(obje),
                                 function (response) {
                                     if (response.RecordCount >= 1) {
@@ -355,10 +369,43 @@ define(['Enumerator', 'NoticeModel'],
                                 }, function (error) {
                                     throw error;
                                 });
-                            
+
+                                    }
+                                    toastr.success('发送成功!');
+                                    app.loading(false);
+                                }
+                                
+                            }, function (error) {
+                                throw error;
+                            });
+
+
+
+                        } else {
+
+                            var lines = self.Notice.NoticeLines()
+
+                            var get = [];
+
+                            for (var i = 0; i < lines.length; i++) {
+                                var obje = { toUser: lines[i].UserId(), toMailAddress: '', subject: "公告", content: self.Notice.Subject(), WechatCurrentDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"), dtForEmail: '' };
+                                Common.Utilities.ajax("api/MessageRecords/SendAlertMessage", ko.toJSON(obje),
+                                    function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            console.log(response.data);
+                                        }
+                                    }, function (error) {
+                                        throw error;
+                                    });
+
+                            }
+
+                            toastr.success('发送成功!');
+                            app.loading(false);
+
                         }
                         
-                        toastr.success('发送成功!');
+
 
 
                     } catch (e) {
@@ -662,7 +709,7 @@ define(['Enumerator', 'NoticeModel'],
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND"},
-                                { FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: line.InvOrganizationCode() },
+                                //{ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: line.InvOrganizationCode() },
                             ];
                             if (conditions) {
                                 conds = conditions;

@@ -35,6 +35,7 @@
         StaffContractListViewModel: "Views/StaffContract/StaffContractListViewModel",
         ContractListViewModel: "Views/Contract/ContractListViewModel",
         NoticeListViewModel: "Views/Notice/NoticeListViewModel",
+        //NoticeViewModel: "Views/Notice/NoticeViewModel",
         MyNoticeListViewModel: "Views/Notice/MyNoticeListViewModel",
         PunishListViewModel: "Views/Punish/PunishListViewModel",
         RecruitRequestListViewModel: "Views/RecruitRequest/RecruitRequestListViewModel",
@@ -65,6 +66,7 @@
         JESettingListViewModel: "Views/JESetting/JESettingListViewModel",
         AuthorityListViewModel: "Views/Authority/AuthorityListViewModel",
         CustomerWithListViewModel: "Views/Customer/CustomerWithListViewModel",
+        NoticeViewModel: "Views/Notice/NoticeViewModel",
     }
 });
 define([
@@ -101,6 +103,7 @@ define([
     'StaffContractListViewModel',
     'ContractListViewModel',
     'NoticeListViewModel',
+        //'NoticeViewModel',
     'MyNoticeListViewModel',
     'PunishListViewModel',
     'RecruitRequestListViewModel',
@@ -131,6 +134,7 @@ define([
     'JESettingListViewModel',
     'AuthorityListViewModel',
     'CustomerWithListViewModel',
+    'NoticeViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -166,6 +170,7 @@ define([
     StaffContractListViewModel,
     ContractListViewModel,
     NoticeListViewModel,
+    //NoticeViewModel,
     MyNoticeListViewModel,
     PunishListViewModel,
     RecruitRequestListViewModel,
@@ -195,7 +200,7 @@ define([
     EventListViewModel,
     JESettingListViewModel,
     AuthorityListViewModel,
-    CustomerWithListViewModel
+    CustomerWithListViewModel,
 ) {
     return new function () {
         var self = this;
@@ -614,6 +619,18 @@ define([
                         }
                     });
                     break;
+                //case "NoticeList":
+                //    //公告
+                //    app.register({
+                //        modelId: modelId,
+                //        modelType: ModelCode,
+                //        htmlURL: "Views/Notice/Notice.html",
+                //        factory: NoticeViewModel,
+                //        initialize: function (mySelf) {
+                //            mySelf.initialize();
+                //        }
+                //    });
+                //    break;
                 case "MyNoticeList":
                     //公告/通知
                     app.register({
@@ -974,6 +991,18 @@ define([
                         }
                     });
                     break;
+                //case "Notice":
+                //    //公告
+                //    app.register({
+                //        modelId: modelId,
+                //        modelType: ModelCode,
+                //        htmlURL: "Views/Notice/Notice.html",
+                //        factory: NoticeViewModel,
+                //        initialize: function (mySelf) {
+                //            mySelf.initialize();
+                //        }
+                //    });
+                //    break;
                 default:
                     app.message("正在建设中……");
                     return;
