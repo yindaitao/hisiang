@@ -519,6 +519,21 @@ define([], function () {
 					}
 				}
 			}, self.ChangeShiftsExtendUseMonth);
+			
+			//付款功能只用于内部结算
+			self.PaymentInnerSettle = ko.observable(entity.PaymentInnerSettle);
+			self.PaymentInnerSettle.subscribe(function (oldValue) {
+				//todo
+			}, self.PaymentInnerSettle, "beforeChange");
+			self.PaymentInnerSettle.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.PaymentInnerSettle);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
