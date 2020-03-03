@@ -134,14 +134,15 @@ namespace SmartOffice.WebApi.Controllers
                 var parser = new BusinessObjectParser();
                 var ret = parser.Search<Salary>(cri);
                 ReportResult retult = null;
-                if (ret.ResultFlag && ret.BusinessObjects.FirstOrDefault() != null)
-                {
-                    retult = manager.GetSalaryDetail(CurrentUserId, entity.solution, entity.date, entity.keyvalue);
-                }
-                else
-                {
-                    retult = manager.SalaryCalculate(CurrentUserId, entity.solution, entity.date);
-                }
+                //if (ret.ResultFlag && ret.BusinessObjects.FirstOrDefault() != null)
+                //{
+                //    retult = manager.GetSalaryDetail(CurrentUserId, entity.solution, entity.date, entity.keyvalue);
+                //}
+                //else
+                //{
+                //    retult = manager.SalaryCalculate(CurrentUserId, entity.solution, entity.date);
+                //}
+                retult = manager.SalaryCalculate(CurrentUserId, entity.solution, entity.date);
                 return retult;
             }
             catch (Exception ex)
