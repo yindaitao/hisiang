@@ -97,6 +97,27 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 通过记账公司获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/GetSalaryDetailByAccountingCompany")]
+        public ReportResult GetSalaryDetailByAccountingCompany(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
+                return manager.GetSalaryDetailByAccountingCompany(CurrentUserId, entity.solution, entity.date, entity.keyvalue, entity.InvCompanyId, entity.SalaryType);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 计算薪资数据
         /// </summary>
         /// <param name="request"></param>
@@ -366,7 +387,7 @@ namespace SmartOffice.WebApi.Controllers
         public WebApiResponse GetRemarkDetail(RemarkDetailParam entity)
         {
             var manager = new SalaryManager();
-            return manager.GetRemarkDetail(entity.SolutionId, entity.Year, entity.Month, entity.CompanyId, entity.InvCompanyId, entity.FieldCode);
+            return manager.GetRemarkDetail(entity.SolutionId, entity.Year, entity.Month, entity.CompanyId, entity.InvCompanyId, entity.FieldCode,entity.SalaryType);
         }
 
         /// <summary>
@@ -393,6 +414,8 @@ namespace SmartOffice.WebApi.Controllers
         public string solution { get; set; }
         public string date { get; set; }
         public string keyvalue { get; set; }
+        public string InvCompanyId { get; set; }
+        public string SalaryType { get; set; }
     }
 
     public class RemarkDetailParam
@@ -403,6 +426,7 @@ namespace SmartOffice.WebApi.Controllers
         public string CompanyId { get; set; }
         public string InvCompanyId { get; set; }
         public string FieldCode { get; set; }
+        public string SalaryType { get; set; }
 
     }
 

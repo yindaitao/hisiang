@@ -14,112 +14,291 @@
                 <div class="viewform-body">
                     <div class="Salary">
                         <div class="row">
-                            <div class="col-sm-3">
-                                <div class="col-sm-5">
-                                    <label class="control-label">薪酬方案</label>
-                                </div>
-                                <div class="col-md-7 col-sm-pull-2">
-                                    <select class="form-control input-xs"
-                                            data-bind="options:solutionList,optionsText:'Name',
-                                                                optionsValue:'Code',
-                                                                value:currentSolutionId,
-                                                                optionsCaption:'请选择',
-                                                                event: {change: selectSolutionChangedEvent.bind(currentSolutionId(),currentSolutionId)}">
-                                    </select>
-                                </div>
+                            <div class="col-sm-10">
+                                <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                    <li data-bind="click:tabClickEvent.bind($data,'1')">
+                                        <a href="#HtmlStringTemplate-tabinfo-calcSalary">薪资计算</a>
+                                    </li>
+                                    <li class="active" data-bind="click:tabClickEvent.bind($data,'2')">
+                                        <a href="#HtmlStringTemplate-tabinfo-searchSalary">薪资查询</a>
+                                    </li>
+                                </ul>
                             </div>
                             <div class="col-sm-2">
-                                <div class="col-sm-5">
-                                    <label class="control-label">薪酬月份</label>
+                                <div class="col-sm-1 text-right">
+                                    <!--ko if:SalaryStatus.Canceled()==='No'-->
+                                    <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Pending'-->
+                                    <span class="label label-info label-tag-lg">审批中</span>
+                                    <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                        <span class="glyphicon glyphicon-paperclip"></span>
+                                    </button>
+                                    <!-- /ko -->
+                                    <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'--><!--&&SalaryStatus.Closed()==='Yes'&&SalaryStatus.DocStatus()==='Close'-->
+                                    <span data-bind="text:SalaryStatus.ApproveComments"></span>
+                                    <span class="label label-success label-tag-lg">已审核通过</span>
+                                    <!-- /ko -->
+                                    <!-- ko if: SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open') -->
+                                    <span class="label label-warning label-tag-lg">已拒绝</span>
+                                    <span data-bind="text:SalaryStatus.ApproveComments"></span>
+                                    <!-- /ko -->
+                                    <!-- /ko -->
                                 </div>
-                                <div class="col-md-7 col-sm-pull-2">
-                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
+                            </div>
+                        </div>
+
+                        <div class="tab-content">
+                            <!--薪资查询-->
+                            <div id="HtmlStringTemplate-tabinfo-searchSalary" class="tab-pane fade in active">
+                                <div class="panel-tab">
+                                    <div class="row">
+                                        <!--<div class="col-sm-3">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">薪酬方案</label>
+                                            </div>
+                                            <div class="col-md-7 col-sm-pull-2">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:solutionList,optionsText:'Name',
+                                                                            optionsValue:'Code',
+                                                                            value:currentSolutionId,
+                                                                            optionsCaption:'请选择',
+                                                                            event: {change: selectSolutionChangedEvent.bind(currentSolutionId(),currentSolutionId)}">
+                                                </select>
+                                            </div>
+                                        </div>-->
+                                        <div class="col-sm-3">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">方案类型</label>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emSalaryType,optionsText:'Name',optionsValue:'Code',value:currentSalaryType,event:{change:selectSalaryTypeChangedEvent.bind()}">
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">记账公司</label>
+                                            </div>
+                                            <div class="col-md-7 col-sm-pull-2">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-currentSolutionName'
+                                                                            ,bindField:currentInvCompanyName()
+                                                                            ,bindTitle:'所属公司'
+                                                                            ,selectEvent:selectCompanyEvent.bind('','','')
+                                                                            ,changedEvent:changeCompanyEvent.bind(null,currentInvCompanyName())">
+                                                </my-inputselectbox>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">薪酬月份</label>
+                                            </div>
+                                            <div class="col-md-7 col-sm-pull-2">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
                                                                                  ,bindField:currentYearMonth
                                                                                  ,bindSelectType:'Month'
                                                                                  ,bindTitle:'选择月份'
                                                      ,changedEvent:dataChangedEvent">
-                                    </my-inputdatebox>
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="row">
-                                    <!--<div class="col-sm-2">
-                                        <select class="form-control input-xs">
-                                            <option>请选择</option>
-                                            <option>按记账公司</option>
-                                            <option>按姓名</option>
-                                        </select>
-                                    </div>-->
-                                    <div class="col-sm-7">
-                                        <input class="form-control input-xs" type="text" placeholder="请输入关键字" data-bind="value:KeyValue">
-                                    </div>
-                                    <div class="col-sm-2">
-                                        <button type="button" class="btn btn-default btn-xs" style="margin-top:-1px;" data-bind="click: btnSearchEvent">查找</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-2 text-center">
-                                <!-- ko if:SalaryStatus.Approve()==='No'-->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryCalculateEvent">薪资计算</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryRecalculateEvent,enable:results()!==null && results().length > 0">重算</button>
-                                <!-- /ko -->
-                            </div>
-                            <div class="col-sm-1 text-right">
-                                <!--ko if:SalaryStatus.Canceled()==='No'-->
-                                <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Pending'-->
-                                <span class="label label-info label-tag-lg">审批中</span>
-                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
-                                    <span class="glyphicon glyphicon-paperclip"></span>
-                                </button>
-                                <!-- /ko -->
-                                <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'--><!--&&SalaryStatus.Closed()==='Yes'&&SalaryStatus.DocStatus()==='Close'-->
-                                <span data-bind="text:SalaryStatus.ApproveComments"></span>
-                                <span class="label label-success label-tag-lg">已审核通过</span>
-                                <!-- /ko -->
-                                <!-- ko if: SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open') -->
-                                <span class="label label-warning label-tag-lg">已拒绝</span>
-                                <span data-bind="text:SalaryStatus.ApproveComments"></span>
-                                <!-- /ko -->
-                                <!-- /ko -->
-                            </div>
-                        </div>
-                        <hr />
-                        <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="Salary-gridview">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th width="20"></th>
-                                            <!-- ko foreach:fields-->
-                                            <!--ko if:Name!=='工号'&&Name!=='部门'&&Name!=='记账公司'&&Name!=='记账人'-->
-                                            <th width="80" data-bind="text:Name"></th>
-                                            <!--/ko-->
-                                            <!-- /ko -->
+                                                </my-inputdatebox>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="row">
+                                                <!--<div class="col-sm-2">
+                                                    <select class="form-control input-xs">
+                                                        <option>请选择</option>
+                                                        <option>按记账公司</option>
+                                                        <option>按姓名</option>
+                                                    </select>
+                                                </div>-->
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-xs" type="text" placeholder="请输入关键字" data-bind="value:KeyValue">
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    <button type="button" class="btn btn-default btn-xs" style="margin-top:-1px;" data-bind="click: btnSearchEvent">查找</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--<div class="col-sm-2 text-center">-->
+                                        <!-- ko if:SalaryStatus.Approve()==='No'-->
+                                        <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:salaryCalculateEvent">薪资计算</button>
+                                        <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryRecalculateEvent,enable:results()!==null && results().length > 0">重算</button>-->
+                                        <!-- /ko -->
+                                        <!--</div>-->
 
-                                        </tr>
-                                    </thead>
-                                    <tbody data-bind="foreach:results">
-                                        <tr>
-                                            <td data-bind="text:$index()+1"></td>
-                                            <!-- ko foreach:$parent.fields-->
-                                            <!--ko if:$data.Name!=='工号'&&$data.Name!=='部门'&&$data.Name!=='记账公司'&&$data.Name!=='记账人'-->
-                                            <td data-bind="text:$parent[$data.Name]"></td>
-                                            <!--/ko-->
+                                    </div>
+                                    <hr />
+                                    <div class="row">
+                                        <div id="HtmlStringTemplate-gridview" class="Salary-gridview">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th width="20"></th>
+                                                        <!-- ko foreach:fields-->
+                                                        <!--ko if:Name!=='工号'&&Name!=='部门'&&Name!=='记账公司'&&Name!=='记账人'-->
+                                                        <th width="80" data-bind="text:Name"></th>
+                                                        <!--/ko-->
+                                                        <!-- /ko -->
+
+                                                    </tr>
+                                                </thead>
+                                                <tbody data-bind="foreach:results">
+                                                    <tr>
+                                                        <td data-bind="text:$index()+1"></td>
+                                                        <!-- ko foreach:$parent.fields-->
+                                                        <!--ko if:$data.Name!=='工号'&&$data.Name!=='部门'&&$data.Name!=='记账公司'&&$data.Name!=='记账人'-->
+                                                        <td data-bind="text:$parent[$data.Name]"></td>
+                                                        <!--/ko-->
+                                                        <!-- /ko -->
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--薪资计算-->
+                            <div id="HtmlStringTemplate-tabinfo-calcSalary" class="tab-pane fade in">
+                                <div class="panel-tab">
+                                    <div class="row">
+                                        <!--<div class="col-sm-3">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">薪酬方案</label>
+                                            </div>
+                                            <div class="col-md-7 col-sm-pull-2">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:solutionList,optionsText:'Name',
+                                                                            optionsValue:'Code',
+                                                                            value:currentSolutionId,
+                                                                            optionsCaption:'请选择',
+                                                                            event: {change: selectSolutionChangedEvent.bind(currentSolutionId(),currentSolutionId)}">
+                                                </select>
+                                            </div>
+                                        </div>-->
+                                        <!--<div class="col-sm-2">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">方案类型</label>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emSalaryType,optionsText:'Name',optionsValue:'Code',value:currentSalaryType()">
+                                                </select>
+                                            </div>
+                                        </div>-->
+                                        <!--<div class="col-sm-3">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">记账公司</label>
+                                            </div>
+                                            <div class="col-md-7 col-sm-pull-2">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-currentSolutionName'
+                                                                            ,bindField:currentSolutionName()
+                                                                            ,bindTitle:'所属公司'
+                                                                            ,selectEvent:selectCompanyEvent.bind('','','')
+                                                                            ,changedEvent:changeCompanyEvent.bind(null,currentSolutionName())">
+                                                </my-inputselectbox>
+                                            </div>
+                                        </div>-->
+                                        <div class="col-sm-2">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">薪酬月份</label>
+                                            </div>
+                                            <div class="col-md-7 col-sm-pull-2">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date2'
+                                                                                 ,bindField:currentYearMonth2
+                                                                                 ,bindSelectType:'Month'
+                                                                                 ,bindTitle:'选择月份'
+                                                     ,changedEvent:dataChangedEvent2">
+                                                </my-inputdatebox>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2 text-center">
+                                            <!-- ko if:SalaryStatus.Approve()==='No'-->
+                                            <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryCalculateEvent">薪资计算</button>
+                                            <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryRecalculateEvent,enable:results()!==null && results().length > 0">重算</button>
                                             <!-- /ko -->
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div id="HtmlStringTemplate-gridview1" class="SalarySolution-gridview" style="margin-right:5px;">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="23">
+                                                                <input type="checkbox">
+                                                            </th>
+                                                            <th width="230" data-field="SolutionName">方案</th>
+                                                            <th width="130" data-field="SalaryType" data-emtype="Yes" data-emname="emSalaryType">类型</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:SalarySolutionList">
+                                                        <tr data-bind="click:$parent.SalarySolutionItemClick.bind($data,$data)">
+                                                            <td width="30" data-bind="text:$index()+1"></td>
+                                                            <th width="23">
+                                                                <input type="checkbox" data-bind="checked:Choosed">
+                                                            </th>
+                                                            <td width="130">
+                                                                <label data-bind="text:SolutionName" />
+                                                            </td>
+                                                            <td width="130">
+                                                                <select disabled class="form-control input-xs"
+                                                                        data-bind="options:Enumerator.emSalaryType,optionsText:'Name',optionsValue:'Code',value:SalaryType" />
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div id="HtmlStringTemplate-gridview2" class="SalarySolution-gridview" style="margin-left:5px;">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="230" data-field="SolutionName">方案名称</th>
+                                                            <th width="130" data-field="Approve" data-emtype="Yes" data-emname="emYesOrNo">审批</th>
+                                                            <th width="130" data-field="ApproveStatus" data-emtype="Yes" data-emname="emApproveStatus">审批状态</th>
+                                                            <th width="230" data-field="ApproveComments">审批意见</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:SalaryStatusList">
+                                                        <tr>
+                                                            <td width="30" data-bind="text:$index()+1"></td>
+                                                            <td width="230">
+                                                                <label data-bind="text:SolutionName" />
+                                                            </td>
+                                                            <td width="130">
+                                                                <select disabled class="form-control input-xs"
+                                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Approve" />
+                                                            </td>
+                                                            <td width="130">
+                                                                <select disabled class="form-control input-xs"
+                                                                        data-bind="options:Enumerator.emApproveStatus,optionsText:'Name',optionsValue:'Code',value:ApproveStatus" />
+                                                            </td>
+                                                            <td width="230">
+                                                                <label data-bind="text:ApproveComments" />
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
+
+
                     </div>
                 </div>
                 <div class="viewform-footer">
                     <div class="col-sm-12">
                         <div class="col-sm-8 text-left">
-                            <!-- ko if:SalaryStatus.Approve()==='No' || (SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open'))-->
+                            <!-- ko if:(SalaryStatus.Approve()==='No' || (SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open')))&&TabActivitedFlag()==='1'-->
                             <button type="button" class="btn btn-danger btn-sm" data-bind="click:sbumitApproveEvent">提交审核</button>
                             <!-- /ko -->
-                            <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'&&(SalaryStatus.Closed()!=='Yes'||SalaryStatus.DocStatus()!=='Close')-->
+                            <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'&&(SalaryStatus.Closed()!=='Yes'||SalaryStatus.DocStatus()!=='Close')&&TabActivitedFlag()==='2'-->
                             <!--ko if:currentSolutionType()==='Salary'-->
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventA">薪酬费用</button>
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventP">代缴个税</button>
@@ -129,7 +308,16 @@
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventC">公积金费用</button>
                             <!--/ko-->
                             <!-- /ko -->
-                            <button type="button" class="btn btn-success btn-sm" data-bind="click:editSomebodySalaryEvent,enable:SalaryGridView.isSelected ">修改工资数据</button>
+                            <label data-bind="text:currentSolutionType()"></label>
+                            <!-- ko if:TabActivitedFlag()==='2'-->
+                            <!--ko if:currentSalaryType()==='Salary'-->
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:SalaryMakeRequest">薪酬或个税报销</button>
+                            <!--/ko-->
+                            <!--ko if:currentSalaryType()==='Insure'-->
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:InsureMakeRequest">社保或公积金报销</button>
+                            <!--/ko-->
+                            <!-- /ko -->
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:editSomebodySalaryEvent,enable:SalaryGridView.isSelected ">修改/查看工资数据</button>
                         </div>
                         <div class="col-sm-4 text-right">
                             <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>

@@ -255,6 +255,10 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                 //复制解决方案保存
                 self.copySaveEvent = function () {
                     try {
+                        if (Common.Utilities.isEmpty(self.SalarySolution.SolutionName())) {
+                            app.message("请填写方案名称");
+                            return false;
+                        }
                         app.loading(true);
                         Common.Utilities.ajax("api/SalarySolution/Save", ko.toJSON(self.SalarySolution),
                             //执行成功
