@@ -26,8 +26,9 @@ MagicBox.GridView = function () {
         lineIsEdit: null,//是否可以对此行的单元格进行编辑，默认true可以编辑。
         requestDataType: null,//请求数据的类型，WebAPIRequest对象的type类型参数
         dataLoadCompleted: null,//数量加载成功后执行回调
-        issum: null//加载完成回调函数
-    }
+        issum: null,//加载完成回调函数
+        callback: null//回调函数
+    };
     /*----------------------------------------------------------------*/
     //初始化绑定对象
     /*----------------------------------------------------------------*/
@@ -701,6 +702,11 @@ MagicBox.GridView = function () {
         self.isSelected(true);
     };
 
+    //获取表格记录总条数
+    self.GetRecords = function () {
+        return self.records();
+    };
+
     //清除选择中
     self.clearSelectedRow = function () {
         self.selectedRow = undefined;
@@ -753,6 +759,7 @@ MagicBox.GridView = function () {
             parameters.requestDataType = options === undefined || options.requestDataType === undefined ? "Initialize" : options.requestDataType;
             parameters.dataLoadCompleted = options.dataLoadCompleted;
             parameters.issum = options === undefined || options.issum === undefined ? null : options.issum;
+            parameters.callback = options === undefined || options.callback === undefined ? null : options.callback;
             //加载数据
             self.refresh();
 

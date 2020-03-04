@@ -210,33 +210,46 @@
                                                 </my-inputdatebox>
                                             </div>
                                         </div>
-                                        <div class="col-sm-2 text-center">
+                                        <div class="col-sm-8">
+                                            <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:SearchSalaStatusEvent">查询</button>-->
+                                        </div>
+                                        <div class="col-sm-2 text-right">
+                                            <!-- ko if:IsSelectSalarySolutions()-->
+                                            <!-- /ko-->
                                             <!-- ko if:SalaryStatus.Approve()==='No'-->
-                                            <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryCalculateEvent">薪资计算</button>
-                                            <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryRecalculateEvent,enable:results()!==null && results().length > 0">重算</button>
+                                            <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:salaryCalculateEventNew">薪资计算</button>
+                                            <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryRecalculateEventNew">重算</button>-->
                                             <!-- /ko -->
                                         </div>
                                     </div>
                                     <hr />
                                     <div class="row">
-                                        <div class="col-md-4">
+                                        <div class="col-md-8">
                                             <div id="HtmlStringTemplate-gridview1" class="SalarySolution-gridview" style="margin-right:5px;">
                                                 <table>
                                                     <thead>
                                                         <tr>
                                                             <th width="30">#</th>
                                                             <th width="23">
-                                                                <input type="checkbox">
+                                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                                                                   bindTrueValue:'Yes',
+                                                                                                   bindClick:allSelectedEvent.bind($data,$data,$element,$context),
+                                                                                                   bindField:AllSelectedCheckbox">
+                                                                </my-inputcheckbox>
                                                             </th>
                                                             <th width="230" data-field="SolutionName">方案</th>
                                                             <th width="130" data-field="SalaryType" data-emtype="Yes" data-emname="emSalaryType">类型</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody data-bind="foreach:SalarySolutionList">
-                                                        <tr data-bind="click:$parent.SalarySolutionItemClick.bind($data,$data)">
+                                                        <tr>
                                                             <td width="30" data-bind="text:$index()+1"></td>
                                                             <th width="23">
-                                                                <input type="checkbox" data-bind="checked:Choosed">
+                                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'+$index(),
+                                                                                                   bindTrueValue:'Yes',
+                                                                                                   bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
+                                                                                                   bindField:Choosed">
+                                                                </my-inputcheckbox>
                                                             </th>
                                                             <td width="130">
                                                                 <label data-bind="text:SolutionName" />
@@ -250,8 +263,29 @@
                                                 </table>
                                             </div>
                                         </div>
-                                        <div class="col-md-8">
-                                            <div id="HtmlStringTemplate-gridview2" class="SalarySolution-gridview" style="margin-left:5px;">
+                                        <div class="col-md-4">
+                                            <!-- ko if:SalaryStatus.Approve()==='No'-->
+                                            <div class="row" style="margin-left:5px;margin-right:5px;">
+                                                <div class="col-sm-12">
+                                                    <button type="button" class="btn btn-primary btn-lg btn-block" data-bind="click:salaryCalculateEventNew">薪资计算</button>
+                                                </div>
+                                            </div>
+                                            <div class="row" style="margin-left:5px;margin-right:5px;margin-top:2px;">
+                                                <div class="col-sm-12">
+                                                    <button type="button" class="btn btn-warning btn-lg btn-block" data-bind="click:salaryRecalculateEventNew">重算薪资</button>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
+                                            <div class="row" style="margin-left:5px;margin-right:5px;margin-top:2px;">
+                                                <div class="col-sm-12">
+                                                    <!-- ko if:(SalaryStatus.Approve()==='No' || (SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open')))&&TabActivitedFlag()==='1'-->
+                                                    <button type="button" class="btn btn-danger btn-lg btn-block" data-bind="click:sbumitApproveEvent">提交审核</button>
+                                                    <!-- /ko -->
+                                                </div>
+                                            </div>
+
+
+                                            <!--<div id="HtmlStringTemplate-gridview2" class="SalarySolution-gridview" style="margin-left:5px;">
                                                 <table>
                                                     <thead>
                                                         <tr>
@@ -263,7 +297,7 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody data-bind="foreach:SalaryStatusList">
-                                                        <tr>
+                                                        <tr data-bind="click:$parent.SalaryStatusItemClick.bind($data,$data)">
                                                             <td width="30" data-bind="text:$index()+1"></td>
                                                             <td width="230">
                                                                 <label data-bind="text:SolutionName" />
@@ -282,7 +316,7 @@
                                                         </tr>
                                                     </tbody>
                                                 </table>
-                                            </div>
+                                            </div>-->
                                         </div>
                                     </div>
                                 </div>
@@ -295,9 +329,7 @@
                 <div class="viewform-footer">
                     <div class="col-sm-12">
                         <div class="col-sm-8 text-left">
-                            <!-- ko if:(SalaryStatus.Approve()==='No' || (SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open')))&&TabActivitedFlag()==='1'-->
-                            <button type="button" class="btn btn-danger btn-sm" data-bind="click:sbumitApproveEvent">提交审核</button>
-                            <!-- /ko -->
+
                             <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'&&(SalaryStatus.Closed()!=='Yes'||SalaryStatus.DocStatus()!=='Close')&&TabActivitedFlag()==='2'-->
                             <!--ko if:currentSolutionType()==='Salary'-->
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventA">薪酬费用</button>
@@ -308,7 +340,6 @@
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventC">公积金费用</button>
                             <!--/ko-->
                             <!-- /ko -->
-                            <label data-bind="text:currentSolutionType()"></label>
                             <!-- ko if:TabActivitedFlag()==='2'-->
                             <!--ko if:currentSalaryType()==='Salary'-->
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:SalaryMakeRequest">薪酬或个税报销</button>
@@ -316,8 +347,9 @@
                             <!--ko if:currentSalaryType()==='Insure'-->
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:InsureMakeRequest">社保或公积金报销</button>
                             <!--/ko-->
-                            <!-- /ko -->
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:editSomebodySalaryEvent,enable:SalaryGridView.isSelected ">修改/查看工资数据</button>
+                            <!-- /ko -->
+
                         </div>
                         <div class="col-sm-4 text-right">
                             <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>

@@ -381,6 +381,32 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 薪资计算(不带展示)
+        /// 1、判断当前月份的考勤数据是否已审核
+        /// 2、判断计件工资数据是否已审核
+        /// </summary>
+        /// <param name="CurrentUserId"></param>
+        /// <param name="Solution"></param>
+        /// <param name="YearMonth"></param>
+        /// <returns></returns>
+        public WebApiResponse SalaryCalculateNoShow(int CurrentUserId, string Solution, string YearMonth)
+        {
+            var user = UserManager.GetUser(CurrentUserId);
+            var parser = new BusinessObjectParser();
+            //计算薪资
+            var resultDT = parser.ExecuteDataTable($"EXEC SP_SALARYCALCULATE '{user.CompanyId}','{Solution}','{YearMonth}'");
+            if (resultDT.Columns[0].ColumnName == "ErrorNumber")
+            {
+                throw new Exception(resultDT.Rows[0]["ErrorMessage"].ToString());
+            }
+            if (resultDT == null || resultDT.Rows.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = "计算薪资失败" };
+            }
+            return new WebApiResponse() { RecordCount = resultDT.Rows.Count, data = resultDT };
+        }
+
+        /// <summary>
         /// 薪资计算
         /// 1、判断当前月份的考勤数据是否已审核
         /// 2、判断计件工资数据是否已审核
@@ -415,6 +441,32 @@ namespace SmartOffice.BusinessLogic
                 }
             }
             return rrt;
+        }
+
+        /// <summary>
+        /// 薪资计算
+        /// 1、判断当前月份的考勤数据是否已审核
+        /// 2、判断计件工资数据是否已审核
+        /// </summary>
+        /// <param name="CurrentUserId"></param>
+        /// <param name="Solution"></param>
+        /// <param name="YearMonth"></param>
+        /// <returns></returns>
+        public WebApiResponse SalaryRecalculateNoShow(int CurrentUserId, string Solution, string YearMonth)
+        {
+            var user = UserManager.GetUser(CurrentUserId);
+            var parser = new BusinessObjectParser();
+            //计算薪资
+            var resultDT = parser.ExecuteDataTable($"EXEC [SP_SalaryRecalculate] '{user.CompanyId}','{Solution}','{YearMonth}'");
+            if (resultDT.Columns[0].ColumnName == "ErrorNumber")
+            {
+                throw new Exception(resultDT.Rows[0]["ErrorMessage"].ToString());
+            }
+            if (resultDT == null || resultDT.Rows.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = "重新计算薪酬失败" };
+            }
+            return new WebApiResponse() { RecordCount = resultDT.Rows.Count, data = resultDT };
         }
 
         /// <summary>

@@ -173,6 +173,52 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 计算薪资数据(不带薪资展示)
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/SalaryCalculateNoShow")]
+        public WebApiResponse SalaryCalculateNoShow(SalaryCalculate request)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                //var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.ToString());
+                //如果已经生成,直接查询
+                var user = UserManager.GetUser(CurrentUserId);
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Year";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = Convert.ToDateTime(request.date + "-01").ToString("yyyy");
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Month";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = Convert.ToDateTime(request.date + "-01").ToString("MM");
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "SolutionId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = request.solution;
+                var parser = new BusinessObjectParser();
+                var ret = parser.Search<Salary>(cri);
+                return manager.SalaryCalculateNoShow(CurrentUserId, request.solution, request.date);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
+        /// <summary>
         /// 重新计算薪资数据
         /// </summary>
         /// <param name="request"></param>
@@ -186,6 +232,27 @@ namespace SmartOffice.WebApi.Controllers
                 var manager = new SalaryManager();
                 var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
                 return manager.SalaryRecalculate(CurrentUserId, entity.solution, entity.date);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 重新计算薪资数据(不带展示)
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/SalaryRecalculateNoShow")]
+        public WebApiResponse SalaryRecalculateNoShow(SalaryCalculate request)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                //var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.ToString());
+                return manager.SalaryRecalculateNoShow(CurrentUserId, request.solution, request.date);
             }
             catch (Exception ex)
             {
@@ -387,7 +454,7 @@ namespace SmartOffice.WebApi.Controllers
         public WebApiResponse GetRemarkDetail(RemarkDetailParam entity)
         {
             var manager = new SalaryManager();
-            return manager.GetRemarkDetail(entity.SolutionId, entity.Year, entity.Month, entity.CompanyId, entity.InvCompanyId, entity.FieldCode,entity.SalaryType);
+            return manager.GetRemarkDetail(entity.SolutionId, entity.Year, entity.Month, entity.CompanyId, entity.InvCompanyId, entity.FieldCode, entity.SalaryType);
         }
 
         /// <summary>
