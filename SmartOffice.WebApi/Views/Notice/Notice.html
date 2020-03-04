@@ -45,30 +45,31 @@
                         </div>
                         <hr>
                         <div class="row">
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">主题</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="主题" data-bind="value:Notice.Subject,valueUpdate:'afterkeydown'" />
-                                        </div>
+                            <div class="col-md-10">
+                                <div class="col-sm-2">
+                                    <label class="control-label">主题</label>
+                                </div>
+                                <div class="col-sm-10">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="主题" data-bind="value:Notice.Subject,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
+                            </div>
+                            <div class="row">
+
 
                                 <!--<div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">内容</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="内容" data-bind="value:Notice.Content,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>-->
+            <div class="col-sm-4">
+                <label class="control-label">内容</label>
+            </div>
+            <div class="col-sm-7">
+                <div class="input-class">
+                    <input class="form-control input-text input-xs" type="text" placeholder="内容" data-bind="value:Notice.Content,valueUpdate:'afterkeydown'" />
+                </div>
+            </div>
+        </div>-->
 
-                                <div class="col-md-4">
+                                <div class="col-md-5">
                                     <div class="col-sm-4">
                                         <label class="control-label">范围</label>
                                     </div>
@@ -87,7 +88,7 @@
                                 </div>
 
 
-                                <div class="col-md-4">
+                                <div class="col-md-5">
                                     <div class="col-sm-4">
                                         <label class="control-label">发送时间</label>
                                     </div>
@@ -102,9 +103,6 @@
 
                             <div class="row">
                                 <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">附件</label>
-                                    </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
                                             <!--<input class="form-control input-text input-xs" type="text" placeholder="合同文件" data-bind="value:Notice.FilePath,valueUpdate:'afterkeydown'" />-->
@@ -118,6 +116,7 @@
                                     </div>
                                 </div>
                             </div>
+                            <hr>
 
                             <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
                                 <li class="active">
@@ -175,9 +174,12 @@
 
 
 
-                                                        <th width="100">部门名称</th>
-                                                        <th width="100">使用人名称</th>
+                                                        <!--<th width="100">部门名称</th>-->
+                                                        <th width="100">发送人名称</th>
+
+
                                                         <th width="100">是否阅读</th>
+
                                                         <th width="100">是否反馈</th>
                                                         <th width="100">反馈</th>
                                                         <th width="100">备注</th>
@@ -192,8 +194,8 @@
 
 
 
-                                                        <td width="100">
-                                                            <!--<input type="text" class="input-xs" data-bind="value:InvOrganizationName,valueUpdate:'afterkeydown'" />-->
+                                                        <!--<td width="100">
+                                                            
                                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-InvOrganizationName-'+($index()+1)
                                                                                    ,bindField:$data.InvOrganizationName
                                                                                    ,bindTitle:'选择部门'
@@ -202,7 +204,7 @@
 
                                                                                    ">
                                                             </my-inputselectbox>
-                                                        </td>
+                                                        </td>-->
                                                         <td width="100">
                                                             <!--<input type="text" class="input-xs" data-bind="value:UserName,valueUpdate:'afterkeydown'" />-->
                                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
@@ -214,6 +216,10 @@
                                                                                    ">
                                                             </my-inputselectbox>
                                                         </td>
+
+
+
+
                                                         <td width="100">
 
                                                             <select class="form-control input-xs"
@@ -223,6 +229,10 @@
                                                                         ,value:isRead
                                                                         ,optionsCaption:'请选择'" />
                                                         </td>
+
+
+
+
                                                         <td width="100">
 
                                                             <select class="form-control input-xs"
@@ -232,6 +242,7 @@
                                                                         ,value:isFeedback
                                                                         ,optionsCaption:'请选择'" />
                                                         </td>
+
                                                         <td width="100">
                                                             <input type="text" class="input-xs" data-bind="value:Feedback,valueUpdate:'afterkeydown'" />
                                                         </td>
@@ -259,7 +270,7 @@
 
 
                                 </div>
-                                <div class="row">
+                                <!--<div class="row">
                                     <div class="col-sm-1">
                                         <label class="control-label">备注</label>
                                     </div>
@@ -268,7 +279,7 @@
                                             <textarea class="form-control input-xs" rows="4" data-bind="value:Notice.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                         </div>
                                     </div>
-                                </div>
+                                </div>-->
                                 <div class="row">
                                     <div class="col-sm-2">
                                         <div class="col-sm-5">

@@ -31,8 +31,10 @@ define(['Enumerator', 'NoticeModel', 'NoticeViewModel'],
             self.Conditions = [];
 
             //ViewModel初始化
+            
             self.initialize = function () {
                 try {
+                    //self.newEvent();
                     //gridView 初始化
                     self.NoticeListGridView.initializer({
                         objectName: "NoticeListGridView",

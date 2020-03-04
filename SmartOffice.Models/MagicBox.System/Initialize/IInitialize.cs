@@ -131,6 +131,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.Int32  ChangeShiftsExtendUseMonth { get; set; }
         
+        /// <summary>
+        /// 付款功能只用于内部结算
+        /// </summary>
+        Enumerator.emYesOrNo  PaymentInnerSettle { get; set; }
+        
         #endregion
         #region Collection
 		

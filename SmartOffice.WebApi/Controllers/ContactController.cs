@@ -49,7 +49,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ContactManager();
-                return manager.GetRecordsForCompany(request, CurrentUserId);
+                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
             }
             catch (Exception ex)
             {

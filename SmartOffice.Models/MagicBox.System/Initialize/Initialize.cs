@@ -350,6 +350,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 付款功能只用于内部结算
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "PaymentInnerSettle", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo PaymentInnerSettle
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("PaymentInnerSettle"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("PaymentInnerSettle", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
