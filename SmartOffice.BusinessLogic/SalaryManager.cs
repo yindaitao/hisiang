@@ -58,7 +58,58 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             entity.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
             entity.ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
+            //同步保存其他
+            parser.BeginTransaction();
             SaveInApprove(parser, entity, CurrentUserId);
+            try
+            {
+                var criSS = new Criteria();
+                var conSS = criSS.Conditions.New();
+                conSS.FieldName = "Year";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = entity.Year;
+                conSS.Relationship = Relationship.AND;
+                conSS = criSS.Conditions.New();
+                conSS.FieldName = "Month";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = entity.Month;
+                conSS.Relationship = Relationship.AND;
+                conSS = criSS.Conditions.New();
+                conSS.FieldName = "CompanyId";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = entity.CompanyId;
+                var retSS = parser.Search<SalaryStatus>(criSS);
+                if (!retSS.ResultFlag)
+                {
+                    throw new Exception("查询数据异常:" + retSS.ResultMessage.ToString());
+                }
+                foreach (var item in retSS.BusinessObjects.ToList())
+                {
+                    if (item.DocEntry != entity.DocEntry)
+                    {
+                        item.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                        item.Approve = entity.Approve;
+                        item.ApproveComments = entity.ApproveComments;
+                        item.ApproveStatus = entity.ApproveStatus;
+                        item.ApproveNoteEntry = entity.ApproveNoteEntry;
+                        item.Canceled = entity.Canceled;
+                        item.Closed = entity.Closed;
+                        item.DocStatus = entity.DocStatus;
+                        var ret = parser.Save<SalaryStatus>(item);
+                        if (!ret.ResultFlag)
+                        {
+                            throw new Exception("异常:" + ret.ResultMessage.ToString());
+                        }
+                    }
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw new Exception("异常:" + ex.Message.ToString());
+            }
+
             return new WebApiResponse()
             {
                 RecordCount = 1,

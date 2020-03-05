@@ -340,7 +340,7 @@
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventC">公积金费用</button>
                             <!--/ko-->
                             <!-- /ko -->
-                            <!-- ko if:TabActivitedFlag()==='2'-->
+                            <!-- ko if:TabActivitedFlag()==='2'&&SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'-->
                             <!--ko if:currentSalaryType()==='Salary'-->
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:SalaryMakeRequest">薪酬或个税报销</button>
                             <!--/ko-->
