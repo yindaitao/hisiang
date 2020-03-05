@@ -130,9 +130,6 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                         dataLoadCompleted: {
                             state: "",
                             Callback: function (state, module) {
-                                console.log("解决方案加载完成");
-                                console.log(state);
-                                console.log(module()[module().length - 1].DocEntry());
                                 self.currentSolutionId(module()[module().length - 1].DocEntry());
                             }
                         }
@@ -658,14 +655,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                         dataLoadCompleted: {
                             state: "",
                             Callback: function (param1, param2) {
-                                console.log("果真可以执行");
-                                console.log(param1);
-                                console.log(param2);
                             }
                         }
                     });
-                    console.log("看下记录条数");
-                    console.log(self.SalaryStatusListGridView.GetRecords());
                 };
                 //TabClick
                 self.tabClickEvent = function (obj, value) {
@@ -1776,8 +1768,6 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
 
                 //值改变时触发
                 self.changeCompanyEvent = function (obj, value) {
-                    console.log("触发了");
-                    console.log(value);
                     try {
                         if (Common.Utilities.isEmpty(value)) {
                             self.currentInvCompanyId(null);
@@ -1864,7 +1854,6 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                     var selectList = [];
                     ko.utils.arrayForEach(self.SalarySolutionList(), function (item, index) {
                         if (item.Choosed() === 'Yes') {
-                            console.log(item);
                             isSelected = true;
                             selectList.push(item);
                         }
