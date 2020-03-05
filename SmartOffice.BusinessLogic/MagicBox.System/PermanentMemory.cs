@@ -708,6 +708,44 @@ namespace MagicBox.BusinessLogic
                                     break;
                             }
                             break;
+                        case "SalaryStatus":
+                            var requestEntity = (bo as SalaryStatus);
+                            var criSS = new Criteria();
+                            var conSS = criSS.Conditions.New();
+                            conSS.FieldName = "Year";
+                            conSS.Operation = emOperateSymbol.EQUAL;
+                            conSS.ConditionValue = requestEntity.Year;
+                            conSS.Relationship = Relationship.AND;
+                            conSS = criSS.Conditions.New();
+                            conSS.FieldName = "Month";
+                            conSS.Operation = emOperateSymbol.EQUAL;
+                            conSS.ConditionValue = requestEntity.Month;
+                            conSS.Relationship = Relationship.AND;
+                            conSS = criSS.Conditions.New();
+                            conSS.FieldName = "CompanyId";
+                            conSS.Operation = emOperateSymbol.EQUAL;
+                            conSS.ConditionValue = requestEntity.CompanyId;
+                            var retSS = parser.Search<SalaryStatus>(criSS);
+                            if (!retSS.ResultFlag)
+                            {
+                                throw new Exception("查询数据异常:" + retSS.ResultMessage.ToString());
+                            }
+                            foreach (var item in retSS.BusinessObjects.ToList())
+                            {
+                                if (item.DocEntry != requestEntity.DocEntry)
+                                {
+                                    item.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                                    item.Approve = requestEntity.Approve;
+                                    item.ApproveComments = requestEntity.ApproveComments;
+                                    item.ApproveStatus = requestEntity.ApproveStatus;
+                                    item.ApproveNoteEntry = requestEntity.ApproveNoteEntry;
+                                    item.Canceled = requestEntity.Canceled;
+                                    item.Closed = requestEntity.Closed;
+                                    item.DocStatus = requestEntity.DocStatus;
+                                    parser.Save<SalaryStatus>(item);
+                                }
+                            }
+                            break;
                         default:
                             break;
                     }
@@ -715,7 +753,6 @@ namespace MagicBox.BusinessLogic
                 else
                 {
                     throw new Exception("此业务不是系统内部对象");
-
                 }
             }
             catch (Exception ex)
