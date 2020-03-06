@@ -99,6 +99,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
             //ViewModel初始化
             self.initialize = function () {
                 try {
+                    app.loading(true);
                     //gridView 薪资方案初始化
                     self.SalarySolutionListGridView.initializer({
                         objectName: "SalarySolutionListGridView",
@@ -113,7 +114,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
 
                     //gridView 加载数据
                     self.SalarySolutionListGridView.dataLoading({
-                        url: "api/SalarySolution/GetRecords",
+                        url: "api/SalarySolution/GetRecordsByAuthor",
                         model: mySalarySolutionModel.SalarySolution,
                         models: self.SalarySolutionList,
                         data: {
@@ -131,6 +132,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                             state: "",
                             Callback: function (state, module) {
                                 self.currentSolutionId(module()[module().length - 1].DocEntry());
+                                flagData(true);
                             }
                         }
                     });
@@ -143,7 +145,14 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                         isNavigator: false,
                         fields: self.fields,
                         models: self.results,
-                        issum: true
+                        issum: true,
+                        dataLoadCompleted: {
+                            state: "",
+                            Callback: function (state, module) {
+                                app.loading(false);
+                                flagData(true);
+                            }
+                        }
                     });
 
                     //var criteria = {
@@ -168,14 +177,14 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                     //    app.message(error);
                     //});
 
-                    ////gridView 加载数据状态
-                    //ko.computed(function () {
-                    //    var State = self.SalaryGridView.loading();
-                    //    if (flagData() === true && State === false)
-                    //        app.loading(false);
-                    //    else
-                    //        app.loading(true);
-                    //});
+                    //gridView 加载数据状态
+                    ko.computed(function () {
+                        var State = self.SalaryGridView.loading();
+                        if (flagData() === true && State === false)
+                            app.loading(false);
+                        else
+                            app.loading(true);
+                    });
                     app.loading(false);
 
                 } catch (e) {
@@ -579,6 +588,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                                             else {
                                                 app.message(response.data);
                                             }
+                                            app.loading(false);
                                         },
                                         //执行错误
                                         function (e) {
@@ -590,6 +600,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                                 cancel: function () {
                                     var thisSelf = this;
                                     thisSelf.closing();
+                                    app.loading(false);
                                 }
                             }
                         };
@@ -1633,7 +1644,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                             ]
                         }
                     };
-                    var response = Common.Utilities.ajaxAsync("api/SalarySolution/GetRecords", criteria);
+                    var response = Common.Utilities.ajaxAsync("api/SalarySolution/GetRecordsByAuthor", criteria);
                     if (response.RecordCount > 0) {
                         //
                         self.selectFieldsEventNew("A", "", response.data[0].DocEntry);
@@ -1651,7 +1662,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                             ]
                         }
                     };
-                    var response = Common.Utilities.ajaxAsync("api/SalarySolution/GetRecords", criteria);
+                    var response = Common.Utilities.ajaxAsync("api/SalarySolution/GetRecordsByAuthor", criteria);
                     if (response.RecordCount > 0) {
                         //
                         self.selectFieldsEventNew("C", "", response.data[0].DocEntry);
@@ -1676,7 +1687,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                         date: self.currentYearMonth(),
                         SalaryType: self.currentSalaryType()
                     };
-
+                    app.loading(true);
                     //获取薪资明细
                     self.fields([]);
                     self.results([]);
@@ -1687,7 +1698,13 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                         dataType: "json",
                         contentType: "application/json",
                         data: JSON.stringify(obj),
-                        issum: true
+                        issum: true,
+                        dataLoadCompleted: {
+                            state: "",
+                            Callback: function (state, module) {
+                                app.loading(false);
+                            }
+                        }
                     };
                     self.SalaryGridView.dataLoading(args);
                 };

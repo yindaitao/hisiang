@@ -56,6 +56,9 @@
                                     <li>
                                         <a href="#HtmlStringTemplate-Item-tabinfo">工资项目</a>
                                     </li>
+                                    <li>
+                                        <a href="#HtmlStringTemplate-Author-tabinfo">权限用户</a>
+                                    </li>
                                 </ul>
                                 <div class="tab-content">
                                     <div id="HtmlStringTemplate-Staff-tabinfo" class="tab-pane fade in active">
@@ -162,6 +165,53 @@
                                                             <td width="160" data-bind="text:CreateDate"></td>
                                                             <td width="160" data-bind="text:UpdateDate"></td>
                                                             <td width="120" data-bind="text:Remarks"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="HtmlStringTemplate-Author-tabinfo" class="tab-pane">
+                                        <div class="panel-tab">
+                                            <div class="row">
+                                                <div class="col-sm-5">
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newAuthorLineEvent">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteAuthorLineEvent">删除行</button>
+                                                </div>
+                                                <!--<div class="col-sm-4">
+                                                    <my-buttonfile id="HtmlStringTemplate-upload"
+                                                                   params="element:'HtmlStringTemplate-upload'
+                                                                           ,title:'导入数据'
+                                                                           ,gridViewId:'HtmlStringTemplate-gridview'
+                                                                           ,successCallback:excelImportToGridViewEvent" style="display:inline-block">
+                                                        上传附件
+                                                    </my-buttonfile>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
+                                                </div>-->
+                                            </div>
+                                            <div id="HtmlStringTemplate-Author-gridview" class="SalarySolutionLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="120">编码</th>
+                                                            <th width="120">姓名</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:SalarySolution.SalaryAuthorLines">
+                                                        <tr>
+                                                            <td width="30" data-bind="text:$index()+1"></td>
+                                                            <td width="120" data-bind="text:UserId"></td>
+                                                            <td width="120">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-Author-'+($index()+1)
+                                                                                   ,bindField:$data.UserName
+                                                                                   ,bindTitle:'选择人员'
+                                                                                   ,selectEvent:$parent.selectAuthorEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeAuthorEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false
+                                                                                   ">
+                                                                </my-inputselectbox>
+                                                            </td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
