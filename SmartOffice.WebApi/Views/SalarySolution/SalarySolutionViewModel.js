@@ -326,6 +326,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                     self.isCopySolution(true);
                     self.SalarySolution.SolutionName("");
                     self.SalarySolution.UIStatus("New");
+                    self.SalarySolution.SalaryAuthorLines = ko.observableArray([]);
                     //获取薪资方案最大编号
                     self.SalarySolution.DocEntry(Common.Utilities.GetMaxDocEntry("SalarySolution"));
                     ko.utils.arrayForEach(self.SalarySolution.SalarySolutionLines(), function (item, index) {
