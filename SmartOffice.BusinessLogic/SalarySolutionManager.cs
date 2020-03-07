@@ -29,5 +29,52 @@ namespace SmartOffice.BusinessLogic
         //        data = entity
         //    };
         //}
+
+        /// <summary>
+        /// 根据权限用户获取薪资方案记录
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsByAuthor(WebApiRequest request, int currentUserId)
+        {
+            try
+            {
+                var parser = new BusinessObjectParser();
+                var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                var user = UserManager.GetUser(currentUserId);
+                if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+                {
+                    if (cri.Conditions.Count > 0)
+                    {
+                        var lastCon = cri.Conditions[cri.Conditions.Count - 1];
+                        if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                        var con = cri.Conditions.New();
+                        con.FieldName = "CompanyId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = user.CompanyId;
+                        con.Relationship = Relationship.AND;
+                    }
+                    else { }
+                }
+                var childCri = cri.ChildCriterias.New();
+                childCri.BusinessObjectTypeName = "SalaryAuthorLine";
+                childCri.BusinessObjectSearchType = emChildBusinessObjectSearchType.Search;
+                var childcon = childCri.Conditions.New();
+                childcon.FieldName = "UserId";
+                childcon.Operation = emOperateSymbol.EQUAL;
+                childcon.ConditionValue = currentUserId;
+                var ret = parser.Search<ISalarySolution>(cri);
+                if (!ret.ResultFlag)
+                {
+                    throw new Exception("异常:" + ret.ResultMessage.ToString());
+                }
+                var counter = parser.SearchCounter<SalarySolution>(cri);
+                return new WebApiResponse() { RecordCount = counter, data = ret.BusinessObjects };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("异常:" + ex.Message.ToString());
+            }
+        }
     }
 }

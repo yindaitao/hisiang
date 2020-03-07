@@ -38,6 +38,26 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 根据权限用户获取薪资方案记录
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/SalarySolution/GetRecordsByAuthor")]
+        public WebApiResponse GetRecordsByAuthor(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalarySolutionManager();
+                return manager.GetRecordsByAuthor(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>

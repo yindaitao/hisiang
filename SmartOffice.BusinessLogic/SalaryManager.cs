@@ -332,7 +332,7 @@ namespace SmartOffice.BusinessLogic
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var salary = result.BusinessObjects.FirstOrDefault();
             if (salary == null) throw new Exception($"【{YearMonth}】未生成薪资数据，请生成薪资数据");
-            var dt = parser.ExecuteDataTable($"EXEC SP_SalaryShowByAccountingCompany '{user.CompanyId}','{InvCompanyId}','{SalaryType}','{YearMonth}','{KeyValue}'");
+            var dt = parser.ExecuteDataTable($"EXEC SP_SalaryShowByAccountingCompany '{user.CompanyId}','{InvCompanyId}','{SalaryType}','{YearMonth}','{KeyValue}','{CurrentUserId}'");
             ReportResult rrt = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
             foreach (Field item in rrt.fields)
             {

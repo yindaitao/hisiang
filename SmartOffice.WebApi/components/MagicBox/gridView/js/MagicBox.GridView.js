@@ -845,7 +845,8 @@ MagicBox.GridView = function () {
                         if (item.issum) {
                             num = 0;
                             ko.utils.arrayForEach(entities, function (itm, idx) {
-                                num += parseFloat(itm[item.Name]);
+                                itm[item.Name] = parseFloat(itm[item.Name]).toString() === 'NaN' ? 0 : itm[item.Name];
+                                num += parseFloat(itm[item.Name]).toString() === 'NaN' ? 0 : parseFloat(itm[item.Name]);
                             });
                             _item[item.Name] = parseFloat(num).toFixed(2);
                         }
