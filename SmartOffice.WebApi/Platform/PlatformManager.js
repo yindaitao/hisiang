@@ -503,7 +503,39 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
 
             self.firstPage = new firstPageViewModel(app, self);
 
-            //加载二维码
+            //加载小程序的二维码
+            var fallowMPQRCode = function () {
+                try {
+
+                    var htmlContent = Common.Utilities.getHtmlString("Platform/MPQRCode.html");
+                    //使用正则全部匹配
+                    var reg = new RegExp("HtmlStringTemplate", "g");
+                    var newString = self.modelId;
+                    htmlContent = htmlContent.replace(reg, newString);
+
+                    var args = {
+                        init: {
+                            htmlContent: htmlContent,
+                            bindEventHandle: {
+                                cancel: function () {
+                                    var thisSelf = this;
+                                   
+                                    thisSelf.closing();
+                                }
+                            },
+                            initialize: function (msgSelf) {
+                                var _self = msgSelf;
+                            }
+                        }
+                    };
+                    Common.message.ShowNoTitle(app, args);
+
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            //加载关注公众号二维码
             self.fallowQRCode = function () {
                 try {
                     $.ajax("api/WeChat/followQRCode", {
@@ -541,6 +573,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                                     if (Common.Utilities.isEmpty(result) === false) {
                                                         clearInterval(intvalue);
                                                         _self.closing();
+                                                        fallowMPQRCode();
                                                     }
                                                 });
                                             }

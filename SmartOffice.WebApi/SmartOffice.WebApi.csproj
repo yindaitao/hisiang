@@ -239,6 +239,7 @@
     <Content Include="PersonalProfile\PersonalProfile.html" />
     <Content Include="PersonalProfile\PersonalProfile.js" />
     <Content Include="Platform\img\dispose.png" />
+    <Content Include="Platform\img\MPQRCode.jpg" />
     <Content Include="Platform\img\task-1.png" />
     <Content Include="Platform\img\task-2.png" />
     <Content Include="Platform\img\task-3.png" />
@@ -309,6 +310,7 @@
     <Content Include="MagicBox.System\ReportViewer\ReportViewer.html" />
     <Content Include="MagicBox.System\ReportViewer\ReportViewer.js" />
     <Content Include="Platform\MeetingRoom.html" />
+    <Content Include="Platform\MPQRCode.html" />
     <Content Include="Platform\VideoMeetting.html" />
     <Content Include="Platform\QRCode.html" />
     <Content Include="plugins\qrcode\qrcode.js" />
