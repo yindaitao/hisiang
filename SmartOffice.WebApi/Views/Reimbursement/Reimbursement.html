@@ -20,10 +20,15 @@
                                 <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <!-- ko if:Reimbursement.IsWaitInvoice()==='Yes'-->
+                                <button type="button" class="btn btn-warning btn-sm" data-bind="click:InvoiceUploaderEvent">保存发票信息</button>
+                                <!-- /ko -->
                                 <!-- /ko -->
                                 <!-- ko if:(Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close'&&Reimbursement.Canceled()==='No') -->
+                                <!-- ko if:Reimbursement.IsWaitInvoice()==='No'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:jouranlAccountEvent">凭证</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
+                                <!-- /ko -->
                                 <!-- /ko -->
                                 <!-- /ko -->
                             </div>
@@ -365,6 +370,15 @@
                                                     </my-imageshow>
                                                 </div>
                                             </div>
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-8">
+                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsWaitInvoice',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:Reimbursement.IsWaitInvoice,
+                                                          bindTitle:'后补发票'">
+                                                    </my-inputcheckbox>
+                                                </div>
+                                            </div>
                                         </div>
 
                                     </div>
@@ -396,44 +410,71 @@
                                                         <tr>
                                                             <th width="30">#</th>
                                                             <th width="100">费用名称</th>
-                                                            <th width="120">报销日期</th>
-                                                            <td width="50">币种</td>
-                                                            <th width="80">金额</th>
-                                                            <th width="100">单据张数</th>
+                                                            <th width="70">金额</th>
+                                                            <th width="106">附件</th>
                                                             <th width="180">发票类型</th>
-                                                            <th width="100">附件</th>
+                                                            <th width="90">开票日期</th>
+                                                            <th width="80">不含税金额</th>
+                                                            <th width="60">税额</th>
+                                                            <th width="90">发票代码</th>
+                                                            <th width="90">发票号码</th>
+                                                            <th width="100">备注</th>
+                                                            <th width="40">张数</th>
+                                                            <td width="40">币种</td>
                                                         </tr>
                                                     </thead>
-                                                    <tbody id="_tbody" data-bind="foreach:Reimbursement.ReimbursementLines">
+                                                    <tbody data-bind="foreach:Reimbursement.ReimbursementLines">
                                                         <tr>
                                                             <th width="30" data-bind="text:$index()+1"></th>
 
                                                             <td width="100">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName-'+($index()+1)
+                                                                <div data-bind="visible:($index()+1)===1">
+                                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName-'+($index()+1)
                                                                                    ,bindField:ReimbursementTypeName
                                                                                    ,bindTitle:'费用名称'
                                                                                    ,selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false">
-                                                                </my-inputselectbox>
-
+                                                                                   ,enable: $parent.OrderDisable()===false">
+                                                                    </my-inputselectbox>
+                                                                </div>
+                                                                <div data-bind="visible:($index()+1)>1">
+                                                                    <input type="text" class="input-xs" data-bind="value:ReimbursementTypeName" disabled />
+                                                                </div>
                                                             </td>
-
-                                                            <td width="120">
-                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1)
-                                                                                 ,bindField:DocDate
-                                                                                 ,bindTitle:'报销日期'
-                                                                                 ,enable:$parent.OrderDisable()===false">
-                                                                </my-inputdatebox>
-                                                            </td>
-                                                            <td width="50">
-                                                                <input type="text" class="input-xs" data-bind="value:Currency" />
-                                                            </td>
-                                                            <td width="80">
+                                                            <td width="70">
                                                                 <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
-                                                            <td width="100">
-                                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                            <td width="106">
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs()) -->
+                                                                <div class="row">
+                                                                    <div class="col-sm-6">
+                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
+                                                                                   params="element:'HtmlStringTemplate-upload-'+$index()
+                                                                           ,title:'上传发票'
+                                                                           ,uploadType:'.pdf'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
+                                                                           ,enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')">
+                                                                        </my-upload>
+                                                                    </div>
+                                                                    <div class="col-sm-6">
+                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
+                                                                                   params="element:'HtmlStringTemplate-upload-'+$index()
+                                                                           ,title:'手机上传'
+                                                                           ,buttonClickEvent:$parent.showUploaderQRCodeEvent.bind($data,$data)
+                                                                           ,enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" ">
+                                                                        </my-upload>
+                                                                    </div>
+                                                                </div>
+                                                                <!-- /ko -->
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())===false -->
+                                                                <div style="position:absolute;width:106px">
+                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:ImgName,
+                                                                                                bindFilePath:Imgs">
+                                                                    </my-fileuri>
+                                                                </div>
+                                                                <!-- /ko -->
                                                             </td>
                                                             <td width="180">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
@@ -441,28 +482,50 @@
                                                                                    ,bindTitle:'发票类型'
                                                                                    ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeVatEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false">
+                                                                                   ,enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" ">
                                                                 </my-inputselectbox>
                                                             </td>
+
+                                                            <td width="90">
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1)
+                                                                                 ,bindField:InvoiceDate
+                                                                                 ,bindTitle:'发票日期'
+                                                                                 ,enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" ">
+                                                                </my-inputdatebox>
+                                                            </td>
+                                                            <td width="80">
+                                                                <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" "   />
+                                                            </td>
+                                                            <td width="60">
+                                                                <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" "   />
+                                                            </td>
+                                                            <td width="90">
+                                                                <input type="text" class="input-xs" data-bind="value:InvoiceCode,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" "   />
+                                                            </td>
+                                                            <td width="90">
+                                                                <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" "   />
+                                                            </td>
                                                             <td width="100">
-                                                                <!--<a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>-->
-                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())===false-->
-                                                                <div style="position:absolute;">
-                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
-                                                    bindFileName:ImgName,
-                                                    bindFilePath:Imgs">
-                                                                    </my-fileuri>
-                                                                </div>
-                                                                <!-- /ko -->
+                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" "   />
+                                                            </td>
+                                                            <td width="40">
+                                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                            </td>
+                                                            <td width="40">
+                                                                <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
                                                             </td>
                                                         </tr>
                                                     </tbody>
                                                     <tfoot>
                                                         <tr>
-                                                            <td colspan="4"></td>
-                                                            <td data-bind="text:sum.costAmountTotal"></td>
-                                                            <td data-bind="text:sum.costQtyTotal"></td>
                                                             <td colspan="2"></td>
+                                                            <td data-bind="text:sum.costAmountTotal"></td>
+                                                            <td colspan="3"></td>
+                                                            <td data-bind="text:sum.AmountBeforeVatTotal"></td>
+                                                            <td data-bind="text:sum.AmountVatTotal"></td>
+                                                            <td colspan="3"></td>
+                                                            <td data-bind="text:sum.costQtyTotal"></td>
+                                                            <td colspan="1"></td>
                                                         </tr>
                                                     </tfoot>
                                                 </table>

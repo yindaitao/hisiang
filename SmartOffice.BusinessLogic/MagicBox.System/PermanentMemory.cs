@@ -90,22 +90,27 @@ namespace MagicBox.BusinessLogic
                                     newObj.InvDate = request.InvDate;
                                     newObj.PersonName = request.PersonName;
                                     newObj.EmployeePersonId = request.EmployeePersonId;
+                                    newObj.IsWaitInvoice = request.IsWaitInvoice;
 
 
                                     foreach (var oldLine in request.ReimbursementRequestLines)
                                     {
                                         var newLine = newObj.ReimbursementLines.New();
                                         newLine.LineNum = oldLine.LineNum;
+                                        newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
                                         newLine.Remarks = oldLine.Remarks;
                                         newLine.Amount = oldLine.Amount;
-                                        newLine.DocDate = oldLine.DocDate;
-                                        newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
                                         newLine.Count = oldLine.Count;
                                         newLine.VatCode = oldLine.VatCode;
                                         newLine.VatRate = oldLine.VatRate;
                                         newLine.Currency = oldLine.Currency;
                                         newLine.ImgName = oldLine.ImgName;
                                         newLine.Imgs = oldLine.Imgs;
+                                        newLine.InvoiceDate = oldLine.InvoiceDate;
+                                        newLine.InvoiceNo = oldLine.InvoiceNo;
+                                        newLine.InvoiceCode = oldLine.InvoiceCode;
+                                        newLine.AmountBeforeVat = oldLine.AmountBeforeVat;
+                                        newLine.AmountVat = oldLine.AmountVat;
                                     }
                                     foreach (var item in request.ReimbursementRequestRepaymentLines)//冲销明细
                                     {

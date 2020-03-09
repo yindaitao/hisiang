@@ -90,7 +90,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ReimbursementManager();
-                    return manager.batchFinalSave(reimbursements,CurrentUserId);//完结处理
+                return manager.batchFinalSave(reimbursements, CurrentUserId);//完结处理
             }
             catch (Exception ex)
             {
@@ -127,6 +127,27 @@ namespace SmartOffice.Controllers
             }
         }
 
+
+        /// <summary>
+        /// 保存发票信息
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Reimbursement/SaveInvoice")]
+        public WebApiResponse SaveInvoice(Reimbursement Entity)
+        {
+            try
+            {
+                var manager = new ReimbursementManager();                
+                return manager.SaveInvoice(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
 
     }
 }
