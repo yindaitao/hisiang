@@ -242,6 +242,22 @@ define(['Enumerator', 'HolidayScheduleModel'],
                 }
             };
 
+            //添加
+            self.mySpareEvent1 = function () {
+                var date = new Date();
+                var year = date.getFullYear();
+                self.HolidayScheduleGridView.addRow({
+                    Year: year,
+                    Name: "",
+                    Date: "",
+                    ScheduleType: "",
+                    CreatorId: app.user.userId(),
+                    Creator: app.user.userName(),
+                    CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                    Remarks: null,
+                    UIStatus: "New"
+                });
+            };
 
             //关闭
             self.closing = function (data, event) {

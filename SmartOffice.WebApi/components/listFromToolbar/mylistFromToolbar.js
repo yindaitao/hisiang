@@ -11,6 +11,9 @@ var myListFromToolbarViewModel = function (params) {
     self.FormUuid = ko.observable(self.modelId.split('-')[0]);
 
     self.isNewButton = ko.observable(params.newEvent);
+    self.isSpareButton1 = ko.observable(params.mySpareEvent1);
+    self.isSpareButton2 = ko.observable(params.mySpareEvent2);
+    self.isSpareButton3 = ko.observable(params.mySpareEvent3);
     self.myisSave = params.isSave;
     self.isSaveButton = ko.observable(params.isSave);//params.isSaveVisable === true ? true : false;
 
@@ -20,6 +23,15 @@ var myListFromToolbarViewModel = function (params) {
     //添加按钮
     self.myNewEvent = function () {
         return params.newEvent();
+    };
+    self.mySpareEvent1 = function () {
+        return params.mySpareEvent1();
+    };
+    self.mySpareEvent2 = function () {
+        return params.mySpareEvent2();
+    };
+    self.mySpareEvent3 = function () {
+        return params.mySpareEvent3();
     };
 
     self.isResetWidth = ko.observable(false);
@@ -33,6 +45,11 @@ var myListFromToolbarViewModel = function (params) {
 
     //字段描述
     self.myBindNewTitle = Common.Utilities.isEmpty(params.newTitle) === false ? params.newTitle : "添加";
+
+    //备用按钮描述
+    self.myBindSpareTitle1 = Common.Utilities.isEmpty(params.myBindSpareTitle1) === false ? params.myBindSpareTitle1 : "备用1";
+    self.myBindSpareTitle2 = Common.Utilities.isEmpty(params.myBindSpareTitle2) === false ? params.myBindSpareTitle2 : "备用2";
+    self.myBindSpareTitle3 = Common.Utilities.isEmpty(params.myBindSpareTitle3) === false ? params.myBindSpareTitle3 : "备用3";
 
     self.isDeleteButton = ko.observable(params.deleteEvent);
 
