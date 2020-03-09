@@ -503,7 +503,41 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
 
             self.firstPage = new firstPageViewModel(app, self);
 
-            //加载二维码
+            //加载小程序的二维码
+            var fallowMPQRCode = function () {
+                try {
+                    setTimeout(function () {
+                        var htmlContent = Common.Utilities.getHtmlString("Platform/MPQRCode.html");
+                        //使用正则全部匹配
+                        var reg = new RegExp("HtmlStringTemplate", "g");
+                        var newString = self.modelId;
+                        htmlContent = htmlContent.replace(reg, newString);
+
+                        var args = {
+                            init: {
+                                htmlContent: htmlContent,
+                                initialize: function (msgSelf) {
+                                    var _self = msgSelf;
+                                }
+                            },
+                            bindEventHandle: {
+
+                                cancel: function () {
+                                    var thisSelf = this;
+                                    // 执行一些动作...
+
+                                    thisSelf.closing();
+                                }
+                            }
+                        };
+                        Common.message.ShowNoTitle(app, args);
+                    }, 2000);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            //加载关注公众号二维码
             self.fallowQRCode = function () {
                 try {
                     $.ajax("api/WeChat/followQRCode", {
@@ -523,15 +557,6 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                     data: {
                                         QRCodeURL: ko.observable(result.data)
                                     },
-                                    bindEventHandle: {
-
-                                        cancel: function () {
-                                            var thisSelf = this;
-                                            // 执行一些动作...
-                                            clearInterval(intvalue);
-                                            thisSelf.closing();
-                                        }
-                                    },
                                     initialize: function (msgSelf) {
                                         var _self = msgSelf;
                                         var intvalue = -1;
@@ -541,6 +566,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                                     if (Common.Utilities.isEmpty(result) === false) {
                                                         clearInterval(intvalue);
                                                         _self.closing();
+                                                        fallowMPQRCode();
                                                     }
                                                 });
                                             }
@@ -549,6 +575,15 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                                 _self.closing();
                                             }
                                         }, 1000);
+                                    },
+                                    bindEventHandle: {
+
+                                        cancel: function () {
+                                            var thisSelf = this;
+                                            // 执行一些动作...
+                                            clearInterval(intvalue);
+                                            thisSelf.closing();
+                                        }
                                     }
                                 }
                             };
