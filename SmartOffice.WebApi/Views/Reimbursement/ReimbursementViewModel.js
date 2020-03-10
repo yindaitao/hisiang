@@ -915,17 +915,23 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                     }
                 }
 
-                //上传文件
-                self.uploadComplatedEvent = function (line, fileObject) {
-                    try {
-                        debugger
-                        line.Imgs(fileObject.filePath);
-                        line.ImgName(fileObject.rawFileName);
+                //设置发票行的数据
+                var invoiceInfoSetValue = function (line, fileObject) {
+                    line.Imgs(fileObject.filePath);
+                    line.ImgName(fileObject.rawFileName);
+                    if (Common.Utilities.isEmpty(fileObject.invoiceResult) === false) {
                         line.AmountBeforeVat(fileObject.invoiceResult[0].Invoices[0].Vat);
                         line.AmountVat(fileObject.invoiceResult[0].Invoices[0].AmountVat);
                         line.InvoiceCode(fileObject.invoiceResult[0].Invoices[0].InvoiceCode);
                         line.InvoiceNo(fileObject.invoiceResult[0].Invoices[0].InvoiceNo);
                         line.InvoiceDate(fileObject.invoiceResult[0].Invoices[0].InvoiceDate);
+                    }
+                }
+
+                //上传文件
+                self.uploadComplatedEvent = function (line, fileObject) {
+                    try {
+                        invoiceInfoSetValue(line, fileObject);
                     } catch (e) {
                         app.message(e);
                     }
@@ -954,17 +960,20 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
 
                                     //创建临时文件
                                     Common.Utilities.ajaxAsync("api/TempFile/CreateTempFile", newString.toString());
-
+                                    var delary = 0;
                                     //检查用户在手机端有没有上传
                                     intvalue = setInterval(function () {
                                         try {
+                                            delary += 500;
+                                            if (delary / 1000 > (15 * 60)) {
+                                                clearInterval(intvalue);
+                                                _self.closing();
+                                            }
                                             Common.Utilities.ajax("api/TempFile/GetTempFile", JSON.stringify(newString.toString()), function (response) {
-
                                                 if (response.RecordCount >= 1) {
                                                     clearInterval(intvalue);
 
-                                                    line.ImgName(response.data.FileName);
-                                                    line.Imgs(response.data.FilePath);
+                                                    invoiceInfoSetValue(line, response.data);
 
                                                     _self.closing();
                                                 }
@@ -994,7 +1003,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
 
                         //console.log("qrcode");
                         var qrcode = new QRCode(document.getElementById(newString), {
-                            text: location.origin + "/publicPage/uploader.html?code=" + newString,
+                            text: location.origin + "/publicPage/uploader.html?code=" + newString + "&timestamp=" + new Date().getTime(),
                             width: 256,
                             height: 256,
                             colorDark: "#000000",

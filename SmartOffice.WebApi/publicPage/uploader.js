@@ -22,6 +22,14 @@
 
         $("body").delegate("#selectFiles", "click", function (event) {
             try {
+                //获取当前网页的时间戳
+                var difftime = (new Date()).getTime() - (new Date(parseInt(location.search.split('&')[1].split('=')[1]))).getTime();
+                var month = difftime / (1000 * 60);
+                if (month < 0 || month > 3) {
+                    alert("等待时间过久，请重新扫码，再上传发票");
+                    return;
+                }
+
                 var input = $(this).next();
 
                 //input框变化时
@@ -49,7 +57,7 @@
 
                 //input框单击事件
                 input.click();
-                console.log($(this));
+
             }
             catch (e) {
                 throw e;
@@ -105,6 +113,7 @@
                             return obj.xhr;
                         },
                     }).done(function (response) {
+                        location.search += '237';
                         console.log(response.status);
 
                     }).fail(function (error) {

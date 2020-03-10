@@ -43,7 +43,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="Code"></param>
         /// <param name="CurrentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse GetTempFile(string Code, int CurrentUserId)
+        public uploadFile GetTempFile(string Code, int CurrentUserId)
         {
             var cri = new Criteria();
             var con = cri.Conditions.New();
@@ -56,25 +56,27 @@ namespace MagicBox.BusinessLogic
             var tfp = result.BusinessObjects.FirstOrDefault();
             if (tfp == null || string.IsNullOrEmpty(tfp.FilePath))
             {
-                return new WebApiResponse
-                {
-                    RecordCount = 0,
-                    data = null
-                };
+                throw new Exception("文件没有正确上传，无法获取到文件");
             }
             else
             {
-                return new WebApiResponse
+                return new uploadFile
                 {
-                    RecordCount = 1,
-                    data = new
-                    {
-                        FilePath = tfp.FilePath,
-                        FileName = tfp.FileName
-                    }
+                    filePath = tfp.FilePath,
+                    rawFileName = tfp.FileName,
                 };
             }
         }
 
     }
+
+
+    public class uploadFile
+    {
+        public string filePath { get; set; }
+        public long fileSize { get; set; }
+        public string rawFileName { get; set; }
+        public string newFileName { get; set; }
+    }
+
 }
