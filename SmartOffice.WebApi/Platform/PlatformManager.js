@@ -621,5 +621,52 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                 }
             }
 
+
+            //获取zindex最大的元素
+            function findHighestZIndex(elem) {
+                var highest = 0;
+                var highestElement = null;
+                var elems = document.getElementsByClassName(elem);
+
+                for (var i = 0; i < elems.length; i++) {
+                    var style = document.defaultView.getComputedStyle(elems[i], null);
+                    var zindex = style.getPropertyValue("z-index");
+                    var ElementDisplay = style.getPropertyValue("display");
+
+                    if ((zindex != 'auto') && (+zindex > highest) && (ElementDisplay == 'block')) {
+                        highest = zindex;
+                        highestElement = elems[i];
+                    }
+                }
+
+                return highestElement;
+            }
+            window.addEventListener('keydown', function (event) {
+
+                if (event.keyCode === 27) { // Esc
+                    let ele = $("input:focus,textarea:focus");//光标所在元素的位置不在文本框内
+                    if (ele.length < 1) {//不是在文本框内按得esc
+                        var elem = findHighestZIndex("datetimepicker");
+                        if (!Common.Utilities.isEmpty(elem)) {//存在日期控件
+                            //DatePicker_demo_.Close();
+                            return;
+                        }
+                        elem = findHighestZIndex("viewform fade in");//存在单据窗体
+                        if (!Common.Utilities.isEmpty(elem)) {
+                            //console.log(elem.id);
+                            //console.log(elem.parentNode.id)
+                            var parentId = elem.parentNode.id;
+                            if (Common.Utilities.isEmpty(parentId)) {//报表窗体
+                                parentId = elem.parentNode.parentNode.id;
+                            }
+                            app[parentId]().closing();//执行窗体中的关闭事件
+
+                            elem = findHighestZIndex("viewform fade in");//重新获取 设置活动窗体
+                            app.currentView(elem.parentNode.id);
+                        }
+
+                    }
+                }
+            }, true);
         }
     });
