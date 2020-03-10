@@ -838,6 +838,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 });
                                 self.BusinessTravelRequest.BusinessTravelRequestDividingLines([]);
                             } else {
+
                                 console.log("不需要清空分摊明细");
                             }
                         } catch (e) {

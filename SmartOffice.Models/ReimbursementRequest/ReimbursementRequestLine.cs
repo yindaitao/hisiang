@@ -16,13 +16,13 @@ namespace SmartOffice.Models
         /// 费用报销申请明细
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "ReimbursementRequestLine")]
+        [PropertyMapping(PropertyType = true, TableName = "ReimbursementRequestLine")]
         public override string TableName
         {
             get { return "ReimbursementRequestLine"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 单据编号
         /// </summary>
@@ -32,7 +32,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
         }
-        
+
         /// <summary>
         /// 行号
         /// </summary>
@@ -42,7 +42,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("LineNum"); }
             set { this.SetPropertyValue<System.Int32>("LineNum", value); }
         }
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -52,7 +52,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 顺序号
         /// </summary>
@@ -62,7 +62,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("VisibleOrder"); }
             set { this.SetPropertyValue<System.Int32>("VisibleOrder", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -72,7 +72,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-        
+
         /// <summary>
         /// 备注
         /// </summary>
@@ -82,7 +82,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 行状态
         /// </summary>
@@ -93,7 +93,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emLineStatus>("LineStatus"); }
             set { this.SetPropertyValue<Enumerator.emLineStatus>("LineStatus", value); }
         }
-        
+
         /// <summary>
         /// 关闭
         /// </summary>
@@ -104,7 +104,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Closed"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Closed", value); }
         }
-        
+
         /// <summary>
         /// 取消
         /// </summary>
@@ -115,98 +115,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Canceled"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Canceled", value); }
         }
-        
-        /// <summary>
-        /// 发票类型
-        /// </summary>
-        [PropertyMapping(FieldName = "VatCode", DbType = typeof(String), DefaultValue = "1")]
-        public System.String VatCode
-        {
-            get { return this.GetPropertyValue<System.String>("VatCode"); }
-            set { this.SetPropertyValue<System.String>("VatCode", value); }
-        }
-        
-        /// <summary>
-        /// 发票类型名称
-        /// </summary>
-        [PropertyMapping(FieldName = "VatName", DbType = typeof(String), IsLink = true, LinkTable = "Vat", ShowField = "Name", LeftField = "VatCode", RightField = "Code")]
-        public System.String VatName
-        {
-            get { return this.GetPropertyValue<System.String>("VatName"); }
-            set { this.SetPropertyValue<System.String>("VatName", value); }
-        }
-        
-        /// <summary>
-        /// 税率
-        /// </summary>
-        [PropertyMapping(FieldName = "VatRate", DbType = typeof(Decimal))]
-        public System.Decimal VatRate
-        {
-            get { return this.GetPropertyValue<System.Decimal>("VatRate"); }
-            set { this.SetPropertyValue<System.Decimal>("VatRate", value); }
-        }
-        
-        /// <summary>
-        /// 币种
-        /// </summary>
-        [PropertyMapping(FieldName = "Currency", DbType = typeof(String))]
-        public System.String Currency
-        {
-            get { return this.GetPropertyValue<System.String>("Currency"); }
-            set { this.SetPropertyValue<System.String>("Currency", value); }
-        }
-        
-        /// <summary>
-        /// 金额
-        /// </summary>
-        [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
-        public System.Decimal Amount
-        {
-            get { return this.GetPropertyValue<System.Decimal>("Amount"); }
-            set { this.SetPropertyValue<System.Decimal>("Amount", value); }
-        }
-        
-        /// <summary>
-        /// 单据张数
-        /// </summary>
-        [PropertyMapping(FieldName = "Count", DbType = typeof(Int32))]
-        public System.Int32? Count
-        {
-            get { return this.GetPropertyValue<System.Int32?>("Count"); }
-            set { this.SetPropertyValue<System.Int32?>("Count", value); }
-        }
-        
-        /// <summary>
-        /// 图片名称
-        /// </summary>
-        [PropertyMapping(FieldName = "ImgName", DbType = typeof(String))]
-        public System.String ImgName
-        {
-            get { return this.GetPropertyValue<System.String>("ImgName"); }
-            set { this.SetPropertyValue<System.String>("ImgName", value); }
-        }
-        
-        /// <summary>
-        /// 图片路径
-        /// </summary>
-        [PropertyMapping(FieldName = "Imgs", DbType = typeof(String))]
-        public System.String Imgs
-        {
-            get { return this.GetPropertyValue<System.String>("Imgs"); }
-            set { this.SetPropertyValue<System.String>("Imgs", value); }
-        }
-        
-        /// <summary>
-        /// 报销日期
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "DocDate", DbType = typeof(DateTime))]
-        public System.DateTime DocDate
-        {
-            get { return this.GetPropertyValue<System.DateTime>("DocDate"); }
-            set { this.SetPropertyValue<System.DateTime>("DocDate", value); }
-        }
-        
+
         /// <summary>
         /// 报销类型
         /// </summary>
@@ -216,7 +125,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
             set { this.SetPropertyValue<System.String>("ReimbursementTypeCode", value); }
         }
-        
+
         /// <summary>
         /// 报销类型名称
         /// </summary>
@@ -226,7 +135,137 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
             set { this.SetPropertyValue<System.String>("ReimbursementTypeName", value); }
         }
-        
+
+        /// <summary>
+        /// 金额
+        /// </summary>
+        [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
+        public System.Decimal Amount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("Amount"); }
+            set { this.SetPropertyValue<System.Decimal>("Amount", value); }
+        }
+
+        /// <summary>
+        /// 单据张数
+        /// </summary>
+        [PropertyMapping(FieldName = "Count", DbType = typeof(Int32))]
+        public System.Int32? Count
+        {
+            get { return this.GetPropertyValue<System.Int32?>("Count"); }
+            set { this.SetPropertyValue<System.Int32?>("Count", value); }
+        }
+
+        /// <summary>
+        /// 发票类型
+        /// </summary>
+        [PropertyMapping(FieldName = "VatCode", DbType = typeof(String), DefaultValue = "1")]
+        public System.String VatCode
+        {
+            get { return this.GetPropertyValue<System.String>("VatCode"); }
+            set { this.SetPropertyValue<System.String>("VatCode", value); }
+        }
+
+        /// <summary>
+        /// 发票类型名称
+        /// </summary>
+        [PropertyMapping(FieldName = "VatName", DbType = typeof(String), IsLink = true, LinkTable = "Vat", ShowField = "Name", LeftField = "VatCode", RightField = "Code")]
+        public System.String VatName
+        {
+            get { return this.GetPropertyValue<System.String>("VatName"); }
+            set { this.SetPropertyValue<System.String>("VatName", value); }
+        }
+
+        /// <summary>
+        /// 税率
+        /// </summary>
+        [PropertyMapping(FieldName = "VatRate", DbType = typeof(Decimal))]
+        public System.Decimal? VatRate
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("VatRate"); }
+            set { this.SetPropertyValue<System.Decimal?>("VatRate", value); }
+        }
+
+        /// <summary>
+        /// 不含税金额
+        /// </summary>
+        [PropertyMapping(FieldName = "AmountBeforeVat", DbType = typeof(Decimal))]
+        public System.Decimal? AmountBeforeVat
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("AmountBeforeVat"); }
+            set { this.SetPropertyValue<System.Decimal?>("AmountBeforeVat", value); }
+        }
+
+        /// <summary>
+        /// 税额
+        /// </summary>
+        [PropertyMapping(FieldName = "AmountVat", DbType = typeof(Decimal))]
+        public System.Decimal? AmountVat
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("AmountVat"); }
+            set { this.SetPropertyValue<System.Decimal?>("AmountVat", value); }
+        }
+
+        /// <summary>
+        /// 开票日期
+        /// </summary>
+        [PropertyMapping(FieldName = "InvoiceDate", DbType = typeof(DateTime))]
+        public System.DateTime? InvoiceDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("InvoiceDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("InvoiceDate", value); }
+        }
+
+        /// <summary>
+        /// 发票代码
+        /// </summary>
+        [PropertyMapping(FieldName = "InvoiceCode", DbType = typeof(String))]
+        public System.String InvoiceCode
+        {
+            get { return this.GetPropertyValue<System.String>("InvoiceCode"); }
+            set { this.SetPropertyValue<System.String>("InvoiceCode", value); }
+        }
+
+        /// <summary>
+        /// 发票号码
+        /// </summary>
+        [PropertyMapping(FieldName = "InvoiceNo", DbType = typeof(String))]
+        public System.String InvoiceNo
+        {
+            get { return this.GetPropertyValue<System.String>("InvoiceNo"); }
+            set { this.SetPropertyValue<System.String>("InvoiceNo", value); }
+        }
+
+        /// <summary>
+        /// 币种
+        /// </summary>
+        [PropertyMapping(FieldName = "Currency", DbType = typeof(String))]
+        public System.String Currency
+        {
+            get { return this.GetPropertyValue<System.String>("Currency"); }
+            set { this.SetPropertyValue<System.String>("Currency", value); }
+        }
+
+        /// <summary>
+        /// 图片名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ImgName", DbType = typeof(String))]
+        public System.String ImgName
+        {
+            get { return this.GetPropertyValue<System.String>("ImgName"); }
+            set { this.SetPropertyValue<System.String>("ImgName", value); }
+        }
+
+        /// <summary>
+        /// 图片路径
+        /// </summary>
+        [PropertyMapping(FieldName = "Imgs", DbType = typeof(String))]
+        public System.String Imgs
+        {
+            get { return this.GetPropertyValue<System.String>("Imgs"); }
+            set { this.SetPropertyValue<System.String>("Imgs", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>
@@ -274,14 +313,14 @@ namespace SmartOffice.Models
         }
         #endregion
         #region Collection
-        
+
         #endregion
         /// <summary>
         /// 费用报销申请明细构造函数
         /// </summary>
         public ReimbursementRequestLine()
         {
-            
+
             this.ObjectType = "ReimbursementRequest";
         }
     }

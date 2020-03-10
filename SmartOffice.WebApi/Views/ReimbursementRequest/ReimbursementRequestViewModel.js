@@ -53,6 +53,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 amountTotal: ko.observable(0),
                 //费用明细金额
                 costAmountTotal: ko.observable(0),
+                //不含税金额
+                AmountBeforeVatTotal: ko.observable(0),
+                //税额
+                AmountVatTotal: ko.observable(0),
                 //费用明细单据张数
                 costQtyTotal: ko.observable(0),
                 //冲销明细
@@ -138,7 +142,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         Count: 1,
                                         VatCode: 22,
                                         VatName: "不开发票",
-                                        DocDate: (new Date()).format("yyyy-MM-dd"),
                                         ReimbursementTypeName: options.baseObject.Data[0].ReimbursementTypeName,
                                         ReimbursementTypeCode: options.baseObject.Data[0].ReimbursementTypeCode,
                                         UIStatus: "New"
@@ -271,6 +274,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             self.sum.qtyTotal(0)
                             self.sum.amountTotal(0);
                             self.sum.costAmountTotal(0);
+                            self.sum.AmountBeforeVatTotal(0);
+                            self.sum.AmountVatTotal(0);
                             self.sum.costQtyTotal(0);
                             self.sum.writeOffBorrowTotal(0);
                             self.sum.writeOffAmountTotal(0);
@@ -280,6 +285,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 var line = self.ReimbursementRequest.ReimbursementRequestLines()[i];
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                    self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
+                                    self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                 }
                             }
@@ -478,25 +485,29 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     isNull = true;
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(data.DocDate())) {
-                                    app.message("费用明细,第" + (index + 1) + "行，请选择费用日期");
-                                    isNull = true;
-                                    return false;
-                                }
                                 if (Common.Utilities.isEmpty(data.Amount())) {
                                     app.message("费用明细,第" + (index + 1) + "行，请输入金额");
                                     isNull = true;
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(data.Count())) {
-                                    app.message("费用明细,第" + (index + 1) + "行，请填写单据数量");
-                                    isNull = true;
-                                    return false;
-                                }
-                                if (Common.Utilities.isEmpty(data.VatName())) {
-                                    app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
-                                    isNull = true;
-                                    return false;
+                                if (Common.Utilities.isEmpty(self.ReimbursementRequest.IsWaitInvoice()) || self.ReimbursementRequest.IsWaitInvoice() === 'No') {
+                                    if (Common.Utilities.isEmpty(data.VatName())) {
+                                        app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
+                                        isNull = true;
+                                        return false;
+                                    }
+                                    if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22") {
+                                        if (Common.Utilities.isEmpty(data.InvoiceCode())) {
+                                            app.message("费用明细,第" + (index + 1) + "行，请填写发票代码");
+                                            isNull = true;
+                                            return false;
+                                        }
+                                        if (Common.Utilities.isEmpty(data.InvoiceNo())) {
+                                            app.message("费用明细,第" + (index + 1) + "行，请填写发票号");
+                                            isNull = true;
+                                            return false;
+                                        }
+                                    }
                                 }
                             });
                             if (isNull) {
@@ -659,7 +670,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                     VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                     Currency: "CNY",
-                                    DocDate: (new Date()).format("yyyy-MM-dd"),
+                                    Count: 1,
                                     UIStatus: "New"
                                 });
                             } else if (Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)) > 1) {
@@ -670,7 +681,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     ReimbursementTypeCode: self.ReimbursementRequest.ReimbursementRequestLines()[0].ReimbursementTypeCode(),
                                     ReimbursementTypeName: self.ReimbursementRequest.ReimbursementRequestLines()[0].ReimbursementTypeName(),
                                     Currency: "CNY",
-                                    DocDate: (new Date()).format("yyyy-MM-dd"),
+                                    Count: 1,
                                     UIStatus: "New"
                                 });
                             }
@@ -1122,7 +1133,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                                                                                 app.loading(false);
                                                                             }
-
+                                                                            else {
+                                                                                toastr.warning('部门下员工数据不存在!');
+                                                                                app.loading(false);
+                                                                            }
                                                                         },
                                                                         function (err) {
                                                                             app.message(err);

@@ -279,21 +279,6 @@ define([], function () {
                 }
             }, self.Imgs);
 
-            //报销日期
-            self.DocDate = ko.observable(entity.DocDate);
-            self.DocDate.subscribe(function (oldValue) {
-                //todo
-            }, self.DocDate, "beforeChange");
-            self.DocDate.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.DocDate);
-
             //报销类型
             self.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
             self.ReimbursementTypeCode.subscribe(function (oldValue) {
@@ -323,6 +308,81 @@ define([], function () {
                     }
                 }
             }, self.ReimbursementTypeName);
+
+            //不含税金额
+            self.AmountBeforeVat = ko.observable(entity.AmountBeforeVat);
+            self.AmountBeforeVat.subscribe(function (oldValue) {
+                //todo
+            }, self.AmountBeforeVat, "beforeChange");
+            self.AmountBeforeVat.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.AmountBeforeVat);
+
+            //税额
+            self.AmountVat = ko.observable(entity.AmountVat);
+            self.AmountVat.subscribe(function (oldValue) {
+                //todo
+            }, self.AmountVat, "beforeChange");
+            self.AmountVat.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.AmountVat);
+
+            //开票日期
+            self.InvoiceDate = ko.observable(entity.InvoiceDate);
+            self.InvoiceDate.subscribe(function (oldValue) {
+                //todo
+            }, self.InvoiceDate, "beforeChange");
+            self.InvoiceDate.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.InvoiceDate);
+
+            //发票代码
+            self.InvoiceCode = ko.observable(entity.InvoiceCode);
+            self.InvoiceCode.subscribe(function (oldValue) {
+                //todo
+            }, self.InvoiceCode, "beforeChange");
+            self.InvoiceCode.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.InvoiceCode);
+
+            //发票号码
+            self.InvoiceNo = ko.observable(entity.InvoiceNo);
+            self.InvoiceNo.subscribe(function (oldValue) {
+                //todo
+            }, self.InvoiceNo, "beforeChange");
+            self.InvoiceNo.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.InvoiceNo);
 
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
@@ -1746,6 +1806,7 @@ define([], function () {
             }, self.OperatingRemarks);
 
             //私人费用人Id            self.EmployeePersonId = ko.observable(entity.EmployeePersonId);            self.EmployeePersonId.subscribe(function (oldValue) {                //todo            }, self.EmployeePersonId, "beforeChange");            self.EmployeePersonId.subscribe(function (newValue) {                if (self.UIStatus() !== undefined) {                    if (self.UIStatus() === "Original") {                        self.UIStatus("Modify");                        self.Status(true);                        myModel.Status(true);                    }                }            }, self.EmployeePersonId);            //私人费用人名称            self.EmployeePersonName = ko.observable(entity.EmployeePersonName);            self.EmployeePersonName.subscribe(function (oldValue) {                //todo            }, self.EmployeePersonName, "beforeChange");            self.EmployeePersonName.subscribe(function (newValue) {                if (self.UIStatus() !== undefined) {                    if (self.UIStatus() === "Original") {                        self.UIStatus("Modify");                        self.Status(true);                        myModel.Status(true);                    }                }            }, self.EmployeePersonName);
+            //后补发票            self.IsWaitInvoice = ko.observable(entity.IsWaitInvoice);            self.IsWaitInvoice.subscribe(function (oldValue) {                //todo            }, self.IsWaitInvoice, "beforeChange");            self.IsWaitInvoice.subscribe(function (newValue) {                if (self.UIStatus() !== undefined) {                    if (self.UIStatus() === "Original") {                        self.UIStatus("Modify");                        self.Status(true);                        myModel.Status(true);                    }                }            }, self.IsWaitInvoice);
 
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
