@@ -58,7 +58,58 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             entity.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
             entity.ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
+            //同步保存其他
+            parser.BeginTransaction();
             SaveInApprove(parser, entity, CurrentUserId);
+            try
+            {
+                var criSS = new Criteria();
+                var conSS = criSS.Conditions.New();
+                conSS.FieldName = "Year";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = entity.Year;
+                conSS.Relationship = Relationship.AND;
+                conSS = criSS.Conditions.New();
+                conSS.FieldName = "Month";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = entity.Month;
+                conSS.Relationship = Relationship.AND;
+                conSS = criSS.Conditions.New();
+                conSS.FieldName = "CompanyId";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = entity.CompanyId;
+                var retSS = parser.Search<SalaryStatus>(criSS);
+                if (!retSS.ResultFlag)
+                {
+                    throw new Exception("查询数据异常:" + retSS.ResultMessage.ToString());
+                }
+                foreach (var item in retSS.BusinessObjects.ToList())
+                {
+                    if (item.DocEntry != entity.DocEntry)
+                    {
+                        item.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                        item.Approve = entity.Approve;
+                        item.ApproveComments = entity.ApproveComments;
+                        item.ApproveStatus = entity.ApproveStatus;
+                        item.ApproveNoteEntry = entity.ApproveNoteEntry;
+                        item.Canceled = entity.Canceled;
+                        item.Closed = entity.Closed;
+                        item.DocStatus = entity.DocStatus;
+                        var ret = parser.Save<SalaryStatus>(item);
+                        if (!ret.ResultFlag)
+                        {
+                            throw new Exception("异常:" + ret.ResultMessage.ToString());
+                        }
+                    }
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw new Exception("异常:" + ex.Message.ToString());
+            }
+
             return new WebApiResponse()
             {
                 RecordCount = 1,
@@ -253,6 +304,51 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="CurrentUserId"></param>
+        /// <param name="Solution"></param>
+        /// <param name="YearMonth"></param>
+        /// <param name="KeyValue"></param>
+        /// <param name="InvCompanyId"></param>
+        /// <param name="SalaryType"></param>
+        /// <returns></returns>
+        public ReportResult GetSalaryDetailByAccountingCompany(int CurrentUserId, string Solution, string YearMonth, string KeyValue, string InvCompanyId, string SalaryType)
+        {
+            var user = UserManager.GetUser(CurrentUserId);
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "Year";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = YearMonth.Substring(0, 4);
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "Month";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = YearMonth.Substring(YearMonth.Length - 2);
+
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<ISalary>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            var salary = result.BusinessObjects.FirstOrDefault();
+            if (salary == null) throw new Exception($"【{YearMonth}】未生成薪资数据，请生成薪资数据");
+            var dt = parser.ExecuteDataTable($"EXEC SP_SalaryShowByAccountingCompany '{user.CompanyId}','{InvCompanyId}','{SalaryType}','{YearMonth}','{KeyValue}','{CurrentUserId}'");
+            ReportResult rrt = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
+            foreach (Field item in rrt.fields)
+            {
+                if (item.Name == "工号" || item.Name == "员工" || item.Name == "部门" || item.Name == "部门名称" || item.Name == "记账公司" || item.Name == "公司" || item.Name == "私人记账" || item.Name == "记账人" || item.Name == "备注")
+                {
+                    item.issum = false;
+                }
+                else
+                {
+                    item.issum = true;
+                }
+            }
+            return rrt;
+        }
+
+        /// <summary>
         /// 获取员工基本薪资各项值
         /// </summary>
         /// <param name="UserName">模糊查询姓名</param>
@@ -336,6 +432,32 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 薪资计算(不带展示)
+        /// 1、判断当前月份的考勤数据是否已审核
+        /// 2、判断计件工资数据是否已审核
+        /// </summary>
+        /// <param name="CurrentUserId"></param>
+        /// <param name="Solution"></param>
+        /// <param name="YearMonth"></param>
+        /// <returns></returns>
+        public WebApiResponse SalaryCalculateNoShow(int CurrentUserId, string Solution, string YearMonth)
+        {
+            var user = UserManager.GetUser(CurrentUserId);
+            var parser = new BusinessObjectParser();
+            //计算薪资
+            var resultDT = parser.ExecuteDataTable($"EXEC SP_SALARYCALCULATE '{user.CompanyId}','{Solution}','{YearMonth}'");
+            if (resultDT.Columns[0].ColumnName == "ErrorNumber")
+            {
+                throw new Exception(resultDT.Rows[0]["ErrorMessage"].ToString());
+            }
+            if (resultDT == null || resultDT.Rows.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = "计算薪资失败" };
+            }
+            return new WebApiResponse() { RecordCount = resultDT.Rows.Count, data = resultDT };
+        }
+
+        /// <summary>
         /// 薪资计算
         /// 1、判断当前月份的考勤数据是否已审核
         /// 2、判断计件工资数据是否已审核
@@ -370,6 +492,32 @@ namespace SmartOffice.BusinessLogic
                 }
             }
             return rrt;
+        }
+
+        /// <summary>
+        /// 薪资计算
+        /// 1、判断当前月份的考勤数据是否已审核
+        /// 2、判断计件工资数据是否已审核
+        /// </summary>
+        /// <param name="CurrentUserId"></param>
+        /// <param name="Solution"></param>
+        /// <param name="YearMonth"></param>
+        /// <returns></returns>
+        public WebApiResponse SalaryRecalculateNoShow(int CurrentUserId, string Solution, string YearMonth)
+        {
+            var user = UserManager.GetUser(CurrentUserId);
+            var parser = new BusinessObjectParser();
+            //计算薪资
+            var resultDT = parser.ExecuteDataTable($"EXEC [SP_SalaryRecalculate] '{user.CompanyId}','{Solution}','{YearMonth}'");
+            if (resultDT.Columns[0].ColumnName == "ErrorNumber")
+            {
+                throw new Exception(resultDT.Rows[0]["ErrorMessage"].ToString());
+            }
+            if (resultDT == null || resultDT.Rows.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = "重新计算薪酬失败" };
+            }
+            return new WebApiResponse() { RecordCount = resultDT.Rows.Count, data = resultDT };
         }
 
         /// <summary>
@@ -557,9 +705,9 @@ namespace SmartOffice.BusinessLogic
         /// <param name="InvCompanyId"></param>
         /// <param name="FieldCode"></param>
         /// <returns></returns>
-        public WebApiResponse GetRemarkDetail(string SolutionId, string Year, string Month, string CompanyId, string InvCompanyId, string FieldCode)
+        public WebApiResponse GetRemarkDetail(string SolutionId, string Year, string Month, string CompanyId, string InvCompanyId, string FieldCode, string SalaryType)
         {
-            string strSql = "exec P_GetRemarkDetails '" + SolutionId + "','" + Year + "','" + Month + "','" + CompanyId + "','" + InvCompanyId + "','" + FieldCode + "'";
+            string strSql = "exec P_GetRemarkDetails '" + SolutionId + "','" + Year + "','" + Month + "','" + CompanyId + "','" + InvCompanyId + "','" + FieldCode + "','" + SalaryType + "'";
             var parser = new BusinessObjectParser();
             var ret = parser.ExecuteDataTable(strSql);
             if (ret == null || ret.Rows.Count <= 0)

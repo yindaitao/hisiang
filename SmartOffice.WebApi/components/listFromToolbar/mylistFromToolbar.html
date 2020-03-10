@@ -1,6 +1,9 @@
 ﻿<div class="row">
     <div id="ToolBtnPanel" data-bind="attr:{class:isResetWidth()?'col-sm-2':'col-sm-5'}">
         <div class="btn-group">
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySpareEvent1,visible:isSpareButton1,text:myBindSpareTitle1">备用1</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySpareEvent2,visible:isSpareButton2,text:myBindSpareTitle2">备用2</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySpareEvent3,visible:isSpareButton3,text:myBindSpareTitle3">备用3</button>
             <button type="button" class="btn btn-default  btn-sm" data-bind="click:myNewEvent,visible:isNewButton,text:myBindNewTitle">添加</button>
             <button type="button" class="btn btn-default  btn-sm" data-bind="click:myDeleteEvent,visible:isDeleteButton,text:myBindDeleteTitle">作废</button>
             <button type="button" class="btn btn-default  btn-sm" data-bind="click:mysaveEvent,visible:isSaveButton,enable:myisSave">保存</button>
@@ -17,11 +20,11 @@
                         data-bind="options:searchFields,optionsText:'Name',value:currentSearchField,event:{change:FieldNameChange},attr:{id:'selectBox'+FormUuid()}"></select>
             </div>
 
-            <input type="text" placeholder="请输入要查的内容" class="form-control input-sm" 
+            <input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
                    data-bind="value:currentFieldValue
                         ,event:{keypress:enterKey}, valueUpdate: 'afterkeydown'
                         ,visible:DropOrInput()==='Input'">
-            <select class="form-control input-sm" 
+            <select class="form-control input-sm"
                     data-bind="visible:!(DropOrInput()==='Input')
                     ,options:DropDownOptions,optionsText:'Name',optionsValue:'Value'
                     ,value:emSelectedValue

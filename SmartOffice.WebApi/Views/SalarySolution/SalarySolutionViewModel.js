@@ -30,9 +30,14 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
+            //员工表
             self.SalarySolutionGridView = new MagicBox.GridView();
 
+            //薪资项目
             self.SalaryItemGridView = new MagicBox.GridView();
+
+            //权限用户表
+            self.SalaryAuthorGridView = new MagicBox.GridView();
 
             //薪资项目查询关键字
             self.SalaryItemKeyValue = ko.observable();
@@ -69,6 +74,13 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         models: self.SalaryItemList
                     });
 
+                    //GridView 权限用户表初始化
+                    self.SalaryAuthorGridView.initializer({
+                        objectName: "SalaryAuthorGridView",
+                        tableId: self.modelId + "-Author-gridview",
+                        model: myModel.SalaryAuthorLine,
+                        models: self.SalarySolution.SalaryAuthorLines
+                    });
 
 
                     //初始化数据
@@ -220,6 +232,11 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                             self.SalarySolution.SalarySolutionLines().push(line);
                         });
 
+                        //子对象删除行处理
+                        DeleteAuthorDataList.forEach(function (line) {
+                            self.SalarySolution.SalaryAuthorLines().push(line);
+                        });
+
                         Common.Utilities.ajax("api/SalarySolution/Save", ko.toJSON(self.SalarySolution),
                             //执行成功
                             function (response) {
@@ -255,6 +272,10 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                 //复制解决方案保存
                 self.copySaveEvent = function () {
                     try {
+                        if (Common.Utilities.isEmpty(self.SalarySolution.SolutionName())) {
+                            app.message("请填写方案名称");
+                            return false;
+                        }
                         app.loading(true);
                         Common.Utilities.ajax("api/SalarySolution/Save", ko.toJSON(self.SalarySolution),
                             //执行成功
@@ -305,6 +326,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                     self.isCopySolution(true);
                     self.SalarySolution.SolutionName("");
                     self.SalarySolution.UIStatus("New");
+                    self.SalarySolution.SalaryAuthorLines = ko.observableArray([]);
                     //获取薪资方案最大编号
                     self.SalarySolution.DocEntry(Common.Utilities.GetMaxDocEntry("SalarySolution"));
                     ko.utils.arrayForEach(self.SalarySolution.SalarySolutionLines(), function (item, index) {
@@ -577,10 +599,49 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                     }
 
                 }
+                //gridview(权限用户)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteAuthorDataList = [];
+
+                    //添加行
+                    self.newAuthorLineEvent = function () {
+                        try {
+                            self.SalaryAuthorGridView.addRow({
+                                DocEntry: self.SalarySolution.DocEntry(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
+                                UIStatus: "New"
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteAuthorLineEvent = function () {
+                        try {
+                            var line = self.SalaryAuthorGridView.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteAuthorDataList.push(line);
+                                self.SalarySolution.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.SalaryAuthorGridView.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+                }
 
                 //工资项目事件
                 {
-
                     //添加工资项目事件
                     self.newSalaryItemEvent = function () {
                         try {
@@ -602,7 +663,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
                     //重新排序工资项目事件
                     self.VisOrderSalaryItemEvent = function () {
@@ -807,7 +868,98 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         }
                     }
                 }
+                //选择用户（权限用户选择）
+                {
+                    //获取执行人
+                    self.selectAuthorEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: true,
+                                title: "选择用户",
+                                searchField: "姓名",
+                                primaryKey: "UserName",
+                                init: {
+                                    fields: [
+                                        { name: "UserId", description: "姓名", width: 100 },
+                                        { name: "UserName", description: "部门名称", width: 100 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(entity.UserId);
+                                    myself.UserName = ko.observable(entity.UserName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.UserId(selectedData.UserId);
+                                    line.UserName(selectedData.UserName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        line.UserId(null);
+                                        line.UserName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
 
+                    //值改变时触发
+                    self.changeAuthorEvent = function (line, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                line.UserId(null);
+                                line.UserName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.UserId(response.data[0].UserId);
+                                    line.UserName(response.data[0].UserName);
+                                } else {
+                                    self.selectAuthorEvent(line, conditions);
+                                }
+                            } else {
+                                line.UserId(null);
+                                line.UserName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
             }
 
         };

@@ -4,7 +4,7 @@ var myButtonFileViewModel = function (params) {
     self.modelId = params.element;
 
     //是否可用
-    self.myEnable = ko.observable(params.enable === undefined ? true : params.enable());
+    self.myEnable = params.enable === undefined ? ko.observable(true) : params.enable;
 
     //上传按钮标题
     self.myTitle = ko.observable(params.title);

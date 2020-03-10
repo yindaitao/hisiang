@@ -45,7 +45,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="Entity"></param>
         /// <param name="parser"></param>
         /// <returns></returns>
-        public WebApiResponse AutoReceipt(Reimbursement Entity, int currentUserId, BusinessObjectParser parser)
+        private WebApiResponse AutoReceipt(Reimbursement Entity, int currentUserId, BusinessObjectParser parser)
         {
             if (String.IsNullOrEmpty(Entity.BPCode))
             {
@@ -307,6 +307,24 @@ namespace SmartOffice.BusinessLogic
             {
                 RecordCount = 1,
                 data = Entity
+            };
+        }
+
+        /// <summary>
+        /// 保存发票信息
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse SaveInvoice(Reimbursement entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            var secResult = parser.Save<IReimbursement>(entity);
+            if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = entity
             };
         }
     }

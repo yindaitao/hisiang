@@ -43,6 +43,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
             //借款余额
             self.borrowBalance = ko.observable(0);
 
+            self.isWaitInvoiceUploadFlag = ko.observable(false);
+
             //合计计算
             self.sum = {
                 //分摊明细数量
@@ -51,6 +53,10 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                 amountTotal: ko.observable(0),
                 //费用明细金额
                 costAmountTotal: ko.observable(0),
+                //不含税金额
+                AmountBeforeVatTotal: ko.observable(0),
+                //税额
+                AmountVatTotal: ko.observable(0),
                 //费用明细单据张数
                 costQtyTotal: ko.observable(0),
                 //冲销明细
@@ -142,6 +148,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                             self.sum.qtyTotal(0)
                             self.sum.amountTotal(0);
                             self.sum.costAmountTotal(0);
+                            self.sum.AmountBeforeVatTotal(0);
+                            self.sum.AmountVatTotal(0);
                             self.sum.costQtyTotal(0);
                             self.sum.writeOffBorrowTotal(0);
                             self.sum.writeOffAmountTotal(0);
@@ -152,6 +160,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                 console.log("line computed ReimbursementLine");
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                    self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                    self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                 }
                             }
@@ -372,18 +382,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                     isNull = true;
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(data.DocDate())) {
-                                    app.message("费用明细,第" + (index + 1) + "行，请选择费用日期");
-                                    isNull = true;
-                                    return false;
-                                }
                                 if (Common.Utilities.isEmpty(data.Amount())) {
                                     app.message("费用明细,第" + (index + 1) + "行，请输入金额");
-                                    isNull = true;
-                                    return false;
-                                }
-                                if (Common.Utilities.isEmpty(data.Count())) {
-                                    app.message("费用明细,第" + (index + 1) + "行，请填写单据数量");
                                     isNull = true;
                                     return false;
                                 }
@@ -915,6 +915,148 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                     }
                 }
 
+                //上传文件
+                self.uploadComplatedEvent = function (line, fileObject) {
+                    try {
+                        debugger
+                        line.Imgs(fileObject.filePath);
+                        line.ImgName(fileObject.rawFileName);
+                        line.AmountBeforeVat(fileObject.invoiceResult[0].Invoices[0].Vat);
+                        line.AmountVat(fileObject.invoiceResult[0].Invoices[0].AmountVat);
+                        line.InvoiceCode(fileObject.invoiceResult[0].Invoices[0].InvoiceCode);
+                        line.InvoiceNo(fileObject.invoiceResult[0].Invoices[0].InvoiceNo);
+                        line.InvoiceDate(fileObject.invoiceResult[0].Invoices[0].InvoiceDate);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //显示上传文件的二维码
+                self.showUploaderQRCodeEvent = function (line) {
+                    try {
+
+                        var htmlContent = Common.Utilities.getHtmlString("publicPage/qrcode.html");
+                        //使用正则全部匹配
+                        var reg = new RegExp("HtmlStringTemplate", "g");
+
+                        var newString = Common.Utilities.guid();
+                        htmlContent = htmlContent.replace(reg, newString);
+
+                        var intvalue = -1;
+                        var args = {
+                            init: {
+                                htmlContent: htmlContent,
+                                data: {
+                                    qrcodeId: newString
+                                },
+                                initialize: function (msgSelf) {
+                                    var _self = msgSelf;
+
+                                    //创建临时文件
+                                    Common.Utilities.ajaxAsync("api/TempFile/CreateTempFile", newString.toString());
+
+                                    //检查用户在手机端有没有上传
+                                    intvalue = setInterval(function () {
+                                        try {
+                                            Common.Utilities.ajax("api/TempFile/GetTempFile", JSON.stringify(newString.toString()), function (response) {
+
+                                                if (response.RecordCount >= 1) {
+                                                    clearInterval(intvalue);
+
+                                                    line.ImgName(response.data.FileName);
+                                                    line.Imgs(response.data.FilePath);
+
+                                                    _self.closing();
+                                                }
+                                            });
+                                        }
+                                        catch (e) {
+                                            clearInterval(intvalue);
+                                            _self.closing();
+                                        }
+                                    }, 500);
+
+                                }
+                            },
+                            bindEventHandle: {
+
+                                cancel: function () {
+                                    var thisSelf = this;
+
+                                    console.log("clearInterval");
+                                    // 执行一些动作...
+                                    clearInterval(intvalue);
+                                    thisSelf.closing();
+                                }
+                            }
+                        };
+                        Common.message.ShowNoTitle(app, args);
+
+                        //console.log("qrcode");
+                        var qrcode = new QRCode(document.getElementById(newString), {
+                            text: location.origin + "/publicPage/uploader.html?code=" + newString,
+                            width: 256,
+                            height: 256,
+                            colorDark: "#000000",
+                            colorLight: "#ffffff",
+                            correctLevel: QRCode.CorrectLevel.H
+                        });
+                        //console.log(qrcode);
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                    return false;
+                }
+
+                //保存发票信息
+                self.InvoiceUploaderEvent = function () {
+                    try {
+                        var flag = true;
+                        $.each(self.Reimbursement.ReimbursementLines(), function (index, data) {
+                            if (Common.Utilities.isEmpty(data.VatName()) === false && data.VatCode() !== '22') {
+                                if (Common.Utilities.isEmpty(data.AmountBeforeVat()) || Common.Utilities.isEmpty(data.InvoiceCode()) || Common.Utilities.isEmpty(data.InvoiceNo())) {
+                                    flag = false;
+                                    return false;
+                                }
+                            }
+                        });
+                        if (flag) {
+                            self.Reimbursement.IsWaitInvoice('Yes');
+
+                            Common.Utilities.ajax("api/Reimbursement/SaveInvoice", ko.toJSON(self.Reimbursement),
+                                //执行成功
+                                function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        dataloading(response.data.DocEntry);
+                                        if (options.Method === "Search") {
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
+                                        }
+                                        else {
+                                            options.Models.splice(0, 0, new myModel.Borrow(response.data));
+                                            self.isSave(false);
+                                        }
+                                        toastr.success('保存成功!');
+                                        app.loading(false);
+                                    }
+                                    else {
+                                        app.message(response.data);
+                                    }
+                                },
+                                //执行错误
+                                function (e) {
+                                    app.message(e);
+                                }
+                            );
+
+                        }
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
             }
 
             //漏斗事件
@@ -1722,7 +1864,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.EmployeeId = ko.observable(entity.EmployeeId);
                                     myself.EmployeeName = ko.observable(entity.EmployeeName);
-                                    
+
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1731,13 +1873,13 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.EmployeePersonId(selectedData.EmployeeId);
                                     obj.EmployeePersonName(selectedData.EmployeeName);
-                                    
+
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.EmployeePersonId(null);
                                         obj.EmployeePersonName(null);
-                                        
+
                                     }
                                 }
                             };
@@ -1753,7 +1895,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.EmployeePersonId(null);
                                 obj.EmployeePersonName(null);
-                                
+
                                 return;
                             }
                             app.loading(true);
@@ -1774,7 +1916,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                 if (response.RecordCount === 1) {
                                     obj.EmployeePersonId(response.data[0].EmployeeId);
                                     obj.EmployeePersonName(response.data[0].EmployeeName);
-                                    
+
                                     if (selectedData.Type === "BackupCash") {
                                         obj.IsPettyCash("Yes");
                                     } else {
@@ -1786,7 +1928,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                             } else {
                                 obj.EmployeePersonId(null);
                                 obj.EmployeePersonName(null);
-                                
+
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

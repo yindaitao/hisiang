@@ -11,7 +11,7 @@ var myFileUploadViewModel = function (params) {
     }
 
     //是否可用
-    self.myEnable = ko.observable(params.enable === undefined ? true : params.enable());
+    self.myEnable = params.enable === undefined ? ko.observable(true) : params.enable;
 
     //上传按钮标题
     self.myTitle = ko.observable(params.title);
@@ -75,6 +75,9 @@ var myFileUploadViewModel = function (params) {
             $(input).unbind("change");
             if (self.myUploadType() === '.pdf') {
                 $(input).attr({ 'accept': '.pdf' });
+            }
+            if (self.myUploadType() === "invoice") {
+                $(input).attr({ "accept": "image/jpg,image/jpeg,image/png,application/pdf" });
             }
 
             //input框变化时
@@ -140,7 +143,9 @@ var myFileUploadViewModel = function (params) {
                     });
                 }
                 var postURL = null;
-                if (self.myUploadType() === "image") {
+                if (self.myUploadType() === "invoice") {
+                    postURL = "api/Upload/invoice";
+                } else if (self.myUploadType() === "image") {
                     postURL = "api/Upload/PostImage";
                 } else if (self.myUploadType() === "dll") {
                     postURL = "api/Upload/ExternalDlls";

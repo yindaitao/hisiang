@@ -6,6 +6,11 @@
     height: 500px;
 }
 
+.SalarySolution-gridview {
+    height: 500px;
+    border-right: 1px solid #ededed;
+}
+
 .SalaryDetail-gridview {
     height: 200px;
 }

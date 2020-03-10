@@ -14,7 +14,10 @@
                 <div class="viewform-body">
                     <div class="HolidayScheduleList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
-                                            ,newEvent:newEvent,newTitle:'导入公休时间'
+                                            ,mySpareEvent1:mySpareEvent1
+                                            ,myBindSpareTitle1:'添加'
+                                            ,newEvent:newEvent
+                                            ,newTitle:'导入公休时间'
                                             ,deleteEvent:deleteEvent
                                             ,searchEvent:searchEvent
                                             ,isSave:isSave
@@ -66,7 +69,7 @@
                                             </td>
                                             <td width="80">
                                                 <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emScheduleType,optionsText:'Name',optionsValue:'Code',value:ScheduleType" disabled />
+                                                        data-bind="options:Enumerator.emScheduleType,optionsText:'Name',optionsValue:'Code',value:ScheduleType,,enable:UIStatus()==='New'" />
                                             </td>
                                             <td width="80">
                                                 <select class="form-control input-xs"

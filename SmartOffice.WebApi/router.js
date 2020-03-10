@@ -200,7 +200,7 @@ define([
     EventListViewModel,
     JESettingListViewModel,
     AuthorityListViewModel,
-    CustomerWithListViewModel,
+    CustomerWithListViewModel
 ) {
     return new function () {
         var self = this;
