@@ -451,7 +451,7 @@
                                                                         <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
                                                                                    params="element:'HtmlStringTemplate-upload-'+$index()
                                                                            ,title:'上传发票'
-                                                                           ,uploadType:'.pdf'
+                                                                           ,uploadType:'invoice'
                                                                            ,autoClosedUploadForm:true
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
                                                                            ,enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')">

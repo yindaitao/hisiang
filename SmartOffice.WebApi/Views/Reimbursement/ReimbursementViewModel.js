@@ -918,9 +918,14 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                 //上传文件
                 self.uploadComplatedEvent = function (line, fileObject) {
                     try {
-                        var files = "";
-                        line.Imgs(files + fileObject[0].filePath);
-                        line.ImgName(files + fileObject[0].rawFileName);
+                        debugger
+                        line.Imgs(fileObject.filePath);
+                        line.ImgName(fileObject.rawFileName);
+                        line.AmountBeforeVat(fileObject.invoiceResult[0].Invoices[0].Vat);
+                        line.AmountVat(fileObject.invoiceResult[0].Invoices[0].AmountVat);
+                        line.InvoiceCode(fileObject.invoiceResult[0].Invoices[0].InvoiceCode);
+                        line.InvoiceNo(fileObject.invoiceResult[0].Invoices[0].InvoiceNo);
+                        line.InvoiceDate(fileObject.invoiceResult[0].Invoices[0].InvoiceDate);
                     } catch (e) {
                         app.message(e);
                     }

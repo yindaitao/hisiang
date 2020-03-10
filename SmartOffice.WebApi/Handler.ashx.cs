@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace Magicbox.WebApi
+namespace MagicBox.WebApi
 {
     /// <summary>
     /// Handler 的摘要说明
     /// </summary>
-    public class Handler: MagicBox.WebSocket.Handler
+    public class Handler : MagicBox.WebSocket.Handler
     {
 
         //public void ProcessRequest(HttpContext context)

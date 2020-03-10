@@ -76,6 +76,9 @@ var myFileUploadViewModel = function (params) {
             if (self.myUploadType() === '.pdf') {
                 $(input).attr({ 'accept': '.pdf' });
             }
+            if (self.myUploadType() === "invoice") {
+                $(input).attr({ "accept": "image/jpg,image/jpeg,image/png,application/pdf" });
+            }
 
             //input框变化时
             input.change(function (event) {
@@ -140,7 +143,9 @@ var myFileUploadViewModel = function (params) {
                     });
                 }
                 var postURL = null;
-                if (self.myUploadType() === "image") {
+                if (self.myUploadType() === "invoice") {
+                    postURL = "api/Upload/invoice";
+                } else if (self.myUploadType() === "image") {
                     postURL = "api/Upload/PostImage";
                 } else if (self.myUploadType() === "dll") {
                     postURL = "api/Upload/ExternalDlls";
