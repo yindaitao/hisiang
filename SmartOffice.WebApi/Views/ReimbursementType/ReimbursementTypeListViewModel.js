@@ -201,6 +201,7 @@ define(['Enumerator', 'ReimbursementTypeModel'],
                         CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
                         Remarks: null,
                         UIStatus: "New",
+                        CompanyId: app.user.company(),
                     });
                 } catch (e) {
                     app.message(e);
