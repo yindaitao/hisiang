@@ -67,5 +67,25 @@ namespace SmartOffice.Controllers
         }
 
 
+        /// <summary>
+        /// 保存发票信息
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Payment/SaveInvoice")]
+        public WebApiResponse SaveInvoice(Payment Entity)
+        {
+            try
+            {
+                var manager = new PaymentManager();
+                return manager.SaveInvoice(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }

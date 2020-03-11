@@ -34,7 +34,7 @@
         HolidayDelayListViewModel: "Views/HolidayDelay/HolidayDelayListViewModel",
         StaffContractListViewModel: "Views/StaffContract/StaffContractListViewModel",
         ContractListViewModel: "Views/Contract/ContractListViewModel",
-        NoticeListViewModel: "Views/Notice/NoticeListViewModel",
+        NoticeViewModel: "Views/Notice/NoticeViewModel",
         MyNoticeListViewModel: "Views/Notice/MyNoticeListViewModel",
         PunishListViewModel: "Views/Punish/PunishListViewModel",
         RecruitRequestListViewModel: "Views/RecruitRequest/RecruitRequestListViewModel",
@@ -100,7 +100,7 @@ define([
     'HolidayDelayListViewModel',
     'StaffContractListViewModel',
     'ContractListViewModel',
-    'NoticeListViewModel',
+    'NoticeViewModel',
     'MyNoticeListViewModel',
     'PunishListViewModel',
     'RecruitRequestListViewModel',
@@ -165,7 +165,7 @@ define([
     HolidayDelayListViewModel,
     StaffContractListViewModel,
     ContractListViewModel,
-    NoticeListViewModel,
+    NoticeViewModel,
     MyNoticeListViewModel,
     PunishListViewModel,
     RecruitRequestListViewModel,
@@ -228,8 +228,6 @@ define([
                     });
                     break;
                 case "BorrowRequestList":
-                    console.log(modelId);
-                    console.log(ModelCode);
                     //借款申请单
                     app.register({
                         modelId: modelId,
@@ -609,8 +607,8 @@ define([
                     app.register({
                         modelId: modelId,
                         modelType: ModelCode,
-                        htmlURL: "Views/Notice/NoticeList.html",
-                        factory: NoticeListViewModel,
+                        htmlURL: "Views/Notice/Notice.html",
+                        factory: NoticeViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

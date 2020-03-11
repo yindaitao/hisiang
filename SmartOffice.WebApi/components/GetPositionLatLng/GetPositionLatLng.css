@@ -1,0 +1,11 @@
+﻿.GetPositionLatLng-frame {
+    width: 1000px;
+}
+
+.GetPositionLatLng-gridview {
+    height: 460px;
+}
+
+.header-no-bottom-line {
+    border-bottom: 0px rgba(229,229,229,0);
+}

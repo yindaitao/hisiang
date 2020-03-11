@@ -683,6 +683,21 @@ define([], function () {
 				}
 			}, self.Limit);
 			
+			//全部人员是否需要回复
+			self.AllisFeedback = ko.observable(entity.AllisFeedback);
+			self.AllisFeedback.subscribe(function (oldValue) {
+				//todo
+			}, self.AllisFeedback, "beforeChange");
+			self.AllisFeedback.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AllisFeedback);
+			
 			//附件
 			self.Attachment = ko.observable(entity.Attachment);
 			self.Attachment.subscribe(function (oldValue) {

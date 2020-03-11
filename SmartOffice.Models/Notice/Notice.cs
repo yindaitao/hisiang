@@ -262,6 +262,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 全部人员是否需要回复
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "AllisFeedback", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo AllisFeedback
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("AllisFeedback"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("AllisFeedback", value); }
+        }
+        
+        /// <summary>
         /// 附件
         /// </summary>
         [PropertyMapping(FieldName = "Attachment", DbType = typeof(String))]

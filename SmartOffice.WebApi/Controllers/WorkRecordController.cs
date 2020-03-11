@@ -32,6 +32,25 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new WorkRecordManager();
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [Route("api/WorkRecord/GetRecordsForCurrentUser")]
+        [HttpPost]
+        public WebApiResponse GetRecordsForCurrentUser(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new WorkRecordManager();
                 return manager.GetRecordsForCurrentUser(request, CurrentUserId);
             }
             catch (Exception ex)

@@ -1132,6 +1132,36 @@ define([], function() {
                 }
             }, self.Enclosure);
 
+            //附件名称
+            self.EnclosureName = ko.observable(entity.EnclosureName);
+            self.EnclosureName.subscribe(function (oldValue) {
+                //todo
+            }, self.EnclosureName, "beforeChange");
+            self.EnclosureName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.EnclosureName);
+
+            //后补发票
+            self.IsWaitInvoice = ko.observable(entity.IsWaitInvoice);
+            self.IsWaitInvoice.subscribe(function (oldValue) {
+                //todo
+            }, self.IsWaitInvoice, "beforeChange");
+            self.IsWaitInvoice.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.IsWaitInvoice);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function(oldValue) {
