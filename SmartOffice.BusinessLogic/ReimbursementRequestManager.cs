@@ -75,11 +75,19 @@ namespace SmartOffice.BusinessLogic
                 amountString += entity.WriteOffAmount > 0 ? $";冲销金额：{entity.WriteOffAmount.ToString()}" : "";
                 amountString += entity.Amount > 0 ? $";需支付金额：{entity.Amount.ToString()}" : "";
             }
+            var PersonName = "";
+            if (!string.IsNullOrEmpty(entity.EmployeePersonId))
+            {
+                PersonName = " - " + entity.EmployeePersonName;
+            }
+            else {
+                PersonName = "";
+            }
             #endregion
             //审核内容
             var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
-报销类型：{ReimbursementType}
+报销类型：{ReimbursementType}+{PersonName}
 费用明细：{entity.CostTypeName}{vehicaleInfo}
 {amountString}
 备注：{entity.Remarks} - {entity.OperatingRemarks}
