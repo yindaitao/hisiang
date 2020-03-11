@@ -19,8 +19,8 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
 
 
 
-        var i = 1200;
-        var timer = null;
+        //var i = 1200;
+        //var timer = null;
         
         //timer = setInterval(function () {
 
