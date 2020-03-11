@@ -97,6 +97,7 @@
     <Compile Include="ProvinceManager.cs" />
     <Compile Include="EventManager.cs" />
     <Compile Include="QuestionManager.cs" />
+    <Compile Include="ReceiptInvoiceRequestManager.cs" />
     <Compile Include="SourceManager.cs" />
     <Compile Include="CustomerManager.cs" />
     <Compile Include="Common\OpenXMl\OpenXmlUtilities.cs" />
