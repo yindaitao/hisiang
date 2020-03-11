@@ -271,6 +271,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String OperatingRemarks { get; set; }
 
+        /// <summary>
+        /// 后补发票
+        /// </summary>
+        Enumerator.emYesOrNo IsWaitInvoice { get; set; }
+
         #endregion
         #region Collection
 

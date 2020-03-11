@@ -1,4 +1,5 @@
-﻿using MagicBox.Core;
+﻿using MagicBox.BusinessLogic;
+using MagicBox.Core;
 using MagicBox.Log;
 using MagicBox.Models;
 using MagicBox.WebApi;
@@ -336,6 +337,79 @@ namespace MagicBox.Controllers
         }
 
 
+        /// <summary>
+        /// 上传发票
+        /// </summary>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/Upload/invoice")]
+        public async Task<HttpResponseMessage> invoice()
+        {
+            #region check
+            // Check if the request contains multipart/form-data.
+            if (Request.Content.IsMimeMultipartContent() == false)
+            {
+                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+            }
+            #endregion
+            //文件存放的地址
+            var myfp = GetFilePath();
+            var provider = new MyStreamProvider(myfp.filePath);
+            try
+            {
+                // Read the form data and return an async task.
+                await Request.Content.ReadAsMultipartAsync(provider);
+
+                invoiceUploadFile resultEntity = null;
+                // This illustrates how to get the file names for uploaded files.
+                for (int i = 0; i < provider.FileData.Count; i++)
+                {
+                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
+                    string fileName = file.LocalFileName;
+
+                    var fileInfo = new FileInfo(file.LocalFileName);
+                    var varPath = urlconvertor(fileInfo.FullName);
+                    List<InvoiceParserSerivces.InvoiceList> invoiceResult = null;
+                    #region image parser
+                    if (ConfigurationManager.AppSettings["isInvoiceImageParser"] != null && Convert.ToBoolean(ConfigurationManager.AppSettings["isInvoiceImageParser"]))
+                    {
+                        var base64String = string.Empty;
+                        if (provider.Extension.Contains("pdf"))
+                        {
+                            var image = MagicBox.InvoiceParserSerivces.ConvertEx.PDFToImage(fileInfo.FullName);
+                            base64String = MagicBox.InvoiceParserSerivces.ConvertEx.ImageToBase64(image);
+                        }
+                        if (provider.Extension.Contains("png") || provider.Extension.Contains("jpg") || provider.Extension.Contains("jpeg") || provider.Extension.Contains("bmp"))
+                        {
+                            base64String = MagicBox.InvoiceParserSerivces.ConvertEx.ImageToBase64(fileInfo.FullName);
+                        }
+                        invoiceResult = MagicBox.InvoiceParserSerivces.AliInvoiceService.ImageParser(base64String);
+                    }
+                    #endregion
+                    resultEntity = new invoiceUploadFile
+                    {
+                        filePath = varPath,//fileInfo.FullName,
+                        fileSize = fileInfo.Length,
+                        rawFileName = file.OldFileName,
+                        newFileName = fileInfo.Name,
+                        invoiceResult = invoiceResult
+                    };
+                }
+
+                return new HttpResponseMessage()
+                {
+                    Content = new StringContent(Newtonsoft.Json.JsonConvert.SerializeObject(resultEntity))
+                };
+            }
+            catch (Exception e)
+            {
+                Logger.Writer(e);
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, e);
+            }
+        }
+
+
         #endregion
 
         #region delete
@@ -357,7 +431,7 @@ namespace MagicBox.Controllers
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex);
             }
         }
-       
+
 
         [HttpPost]
         [Route("api/Upload/appDeleteImage")]
@@ -422,14 +496,6 @@ namespace MagicBox.Controllers
             return HttpContext.Current.Request.PhysicalApplicationPath + recpath.Replace(@"/", @"\");
         }
 
-        public class uploadFile
-        {
-            public string filePath { get; set; }
-            public long fileSize { get; set; }
-            public string rawFileName { get; set; }
-            public string newFileName { get; set; }
-        }
-
         private void createFile(int index, string filePath, string name, string fileName)
         {
             for (var i = 0; i <= index; i++)
@@ -488,6 +554,14 @@ namespace MagicBox.Controllers
         }
         #endregion
 
+    }
+
+    /// <summary>
+    /// 发票图片解析时使用
+    /// </summary>
+    public class invoiceUploadFile : uploadFile
+    {
+        public List<MagicBox.InvoiceParserSerivces.InvoiceList> invoiceResult { get; set; }
     }
 
     public class deletefilepath

@@ -504,16 +504,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 加班计薪项
-        /// </summary>
-        [PropertyMapping(FieldName = "OvertimePayItem", DbType = typeof(Int32), DefaultValue = "3")]
-        public System.Int32 OvertimePayItem
-        {
-            get { return this.GetPropertyValue<System.Int32>("OvertimePayItem"); }
-            set { this.SetPropertyValue<System.Int32>("OvertimePayItem", value); }
-        }
-        
-        /// <summary>
         /// 政治面貌
         /// </summary>
         [PropertyMapping(FieldName = "PoliticalStatus", DbType = typeof(String))]

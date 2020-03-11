@@ -197,7 +197,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SolutionName"); }
             set { this.SetPropertyValue<System.String>("SolutionName", value); }
         }
-
+        
         /// <summary>
         /// 薪资类型
         /// </summary>
@@ -208,7 +208,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emSalaryType>("SalaryType"); }
             set { this.SetPropertyValue<Enumerator.emSalaryType>("SalaryType", value); }
         }
-
+        
         /// <summary>
         /// UI状态
         /// </summary>
@@ -266,6 +266,15 @@ namespace SmartOffice.Models
         /// </summary>
         public ISalarySolutionLines SalarySolutionLines { get { return _SalarySolutionLines; } }
         
+        /// <summary>
+        /// 薪酬方案-权限用户集合
+        /// </summary>
+        private ISalaryAuthorLines _SalaryAuthorLines;
+        /// <summary>
+        /// 薪酬方案-权限用户集合
+        /// </summary>
+        public ISalaryAuthorLines SalaryAuthorLines { get { return _SalaryAuthorLines; } }
+        
         #endregion
         /// <summary>
         /// 薪酬方案构造函数
@@ -275,6 +284,9 @@ namespace SmartOffice.Models
             
             _SalarySolutionLines = new SalarySolutionLines(this);            
             base.SetPropertyValue<ISalarySolutionLines>("SalarySolutionLines", _SalarySolutionLines);
+            
+            _SalaryAuthorLines = new SalaryAuthorLines(this);            
+            base.SetPropertyValue<ISalaryAuthorLines>("SalaryAuthorLines", _SalaryAuthorLines);
             
             this.ObjectType = "SalarySolution";
         }

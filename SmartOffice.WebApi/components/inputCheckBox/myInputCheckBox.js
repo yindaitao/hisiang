@@ -10,7 +10,7 @@ var myInputCheckBoxViewModel = function (params) {
     self.treeUsed = ko.observable(params.bindTreeUsed ? true : false);
 
     //是否可用
-    self.myEnable = ko.observable(params.enable === undefined ? true : params.enable());
+    self.myEnable = params.enable === undefined ? ko.observable(true) : params.enable;
 
     //绑定字段
     self.myBindFieldValue = ko.pureComputed({

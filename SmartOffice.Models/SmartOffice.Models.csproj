@@ -94,6 +94,8 @@
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHoliday.cs" />
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLine.cs" />
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLines.cs" />
+    <Compile Include="InvoiceNoCheck\InvoiceCodeQuery.cs" />
+    <Compile Include="InvoiceNoCheck\IInvoiceCodeQuery.cs" />
     <Compile Include="Backlog\Backlog.cs" />
     <Compile Include="Backlog\IBacklog.cs" />
     <Compile Include="Bank\Bank.cs" />
@@ -392,9 +394,13 @@
     <Compile Include="SalaryBaseItem\SalaryBaseItem.cs" />
     <Compile Include="SalaryItem\ISalaryItem.cs" />
     <Compile Include="SalaryItem\SalaryItem.cs" />
+    <Compile Include="SalarySolution\ISalaryAuthorLine.cs" />
+    <Compile Include="SalarySolution\ISalaryAuthorLines.cs" />
     <Compile Include="SalarySolution\ISalarySolution.cs" />
     <Compile Include="SalarySolution\ISalarySolutionLine.cs" />
     <Compile Include="SalarySolution\ISalarySolutionLines.cs" />
+    <Compile Include="SalarySolution\SalaryAuthorLine.cs" />
+    <Compile Include="SalarySolution\SalaryAuthorLines.cs" />
     <Compile Include="SalarySolution\SalarySolution.cs" />
     <Compile Include="SalarySolution\SalarySolutionLine.cs" />
     <Compile Include="SalarySolution\SalarySolutionLines.cs" />

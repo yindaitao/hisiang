@@ -50,7 +50,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalarySolutionViewModel'],
 
                     //gridView 加载数据
                     self.SalarySolutionListGridView.dataLoading({
-                        url: "api/SalarySolution/GetRecords",
+                        url: "api/SalarySolution/GetRecordsByAuthor",
                         model: mySalarySolutionModel.SalarySolution,
                         models: self.SalarySolutionList,
                         data: {
@@ -111,7 +111,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalarySolutionViewModel'],
 
                     //gridView 加载数据
                     self.SalarySolutionListGridView.dataLoading({
-                        url: "api/SalarySolution/GetRecords",
+                        url: "api/SalarySolution/GetRecordsByAuthor",
                         model: mySalarySolutionModel.SalarySolution,
                         models: self.SalarySolutionList,
                         data: {
@@ -133,7 +133,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalarySolutionViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.SalarySolutionListGridView.dataLoading({
-                        url: "api/SalarySolution/GetRecords",
+                        url: "api/SalarySolution/GetRecordsByAuthor",
                         model: mySalarySolutionModel.SalarySolution,
                         models: self.SalarySolutionList,
                         data: {

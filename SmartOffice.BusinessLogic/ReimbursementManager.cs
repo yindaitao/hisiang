@@ -45,7 +45,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="Entity"></param>
         /// <param name="parser"></param>
         /// <returns></returns>
-        public WebApiResponse AutoReceipt(Reimbursement Entity, int currentUserId, BusinessObjectParser parser)
+        private WebApiResponse AutoReceipt(Reimbursement Entity, int currentUserId, BusinessObjectParser parser)
         {
             if (String.IsNullOrEmpty(Entity.BPCode))
             {
@@ -307,6 +307,61 @@ namespace SmartOffice.BusinessLogic
             {
                 RecordCount = 1,
                 data = Entity
+            };
+        }
+
+        /// <summary>
+        /// 保存发票信息
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse SaveInvoice(Reimbursement entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            #region 检查发票号码是否重复
+            var invDic = new Dictionary<string, string>();
+            foreach (var inv in entity.ReimbursementLines)
+            {
+                try
+                {
+                    invDic.Add(inv.InvoiceCode, inv.InvoiceNo);
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception($"此发票已在系统中存在，不允许重复使用。发票代码为【{inv.InvoiceCode}】发票号码为【{inv.InvoiceNo}】\r\n{ex.Message}");
+                }
+            }
+            var cri = new Criteria();
+            foreach (var inv in invDic)
+            {
+                var con = cri.Conditions.New();
+                con.BracketOpenNum = 1;
+                con.FieldName = "InvoiceCode";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = inv.Key;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "InvoiceNo";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = inv.Value;
+                con.BracketCloseNum = 1;
+                con.Relationship = Relationship.OR;
+            }
+            var resultSearch = parser.Search<InvoiceCodeQuery>(cri);
+            if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
+            if (resultSearch.BusinessObjects.Count > 0)
+            {
+                var icq = resultSearch.BusinessObjects.FirstOrDefault();
+                throw new Exception($"此发票已在系统中存在，不允许重复使用。发票代码为【{icq.InvoiceCode}】发票号码为【{icq.InvoiceNo}】");
+            }
+            #endregion
+            var secResult = parser.Save<IReimbursement>(entity);
+            if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = entity
             };
         }
     }
