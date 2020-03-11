@@ -357,6 +357,8 @@ namespace SmartOffice.BusinessLogic
                 foreach (var inv in entity.ReimbursementLines)
                 {
                     var line = request.ReimbursementRequestLines.Where(key => key.LineNum == inv.LineNum).FirstOrDefault();
+                    line.Imgs = inv.Imgs;
+                    line.ImgName = inv.ImgName;
                     line.InvoiceDate = inv.InvoiceDate;
                     line.AmountBeforeVat = inv.AmountBeforeVat;
                     line.AmountVat = inv.AmountVat;

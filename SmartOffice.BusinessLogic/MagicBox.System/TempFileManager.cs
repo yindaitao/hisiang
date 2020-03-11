@@ -54,11 +54,7 @@ namespace MagicBox.BusinessLogic
             var result = parser.Search<ITempFilePath>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var tfp = result.BusinessObjects.FirstOrDefault();
-            if (tfp == null || string.IsNullOrEmpty(tfp.FilePath))
-            {
-                throw new Exception("文件没有正确上传，无法获取到文件");
-            }
-            else
+            if (string.IsNullOrEmpty(tfp.FilePath) == false)
             {
                 return new uploadFile
                 {
@@ -66,6 +62,7 @@ namespace MagicBox.BusinessLogic
                     rawFileName = tfp.FileName,
                 };
             }
+            return null;
         }
 
     }
