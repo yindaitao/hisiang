@@ -366,6 +366,7 @@
     <Content Include="Views\Authority\AuthorityList.html" />
     <Content Include="Views\Authority\AuthorityListViewModel.js" />
     <Content Include="Views\Authority\AuthorityViewModel.js" />
+    <Content Include="Views\Notice\MesNotice.html" />
     <Content Include="Views\Source\Source.css" />
     <Content Include="Views\Source\SourceList.html" />
     <Content Include="Views\Source\SourceListViewModel.js" />

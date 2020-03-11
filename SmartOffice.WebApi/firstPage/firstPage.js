@@ -4,16 +4,37 @@
     paths: {
         Enumerator: "Common/Enumerator",
         UserModel: "MagicBox.System/Models/UserModel",
+        MessageRecordsModel: "MagicBox.System/Models/MessageRecordsModel",
+        NoticeViewModel: "Views/Notice/NoticeViewModel"
     }
 });
-define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
+define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], function (Enumerator, UserModel, MessageRecordsModel, NoticeViewModel) {
     var selfPageViewModel = function (app, parentPlatform) {
+
         var self = this;
+
+
+        //定时器轮播文字
+        var i = 0;
+        setInterval(function () {
+            $("#bbb").css({ left: parseInt(i - 10) + 'px' });
+            if (i < -parseInt($("#bbb").width())) {
+                i = 0;
+            }
+            i = i - 10;
+        }, 100);
+        console.log
+
+
+
+
 
         self.myName = "PlatformInfo";
 
         //Model
         var myUserModel = new UserModel();
+        self.messageRecord = ko.observable("");
+        self.MsgContent = ko.observableArray([]);
 
         //当前用户的待为事项、审批、未读消息
         {
@@ -86,6 +107,92 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
 
         //首页提醒处理
         {
+            //消息提示
+            {
+                //消息提示
+                //文本框绑定ko
+
+                //$("#aaaa")
+
+                var cons = [
+                    { FieldName: "Subject", Operation: "EQUAL", ConditionValue: "公告", Relationship: "AND" },
+                    { FieldName: "isRead", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                    { FieldName: "To", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+
+                ];
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: cons,
+                    },
+                };
+
+                Common.Utilities.ajax("api/MessageRecords/GetMessageRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount > 0) {
+                        let strContent = "";
+                        ko.utils.arrayForEach(response.data, function (item, index) {
+                            //strContent = "<a data-bind='click:firstPage.openMesEvent'>[" + item.DocEntry + "]" + item.Content + "</a>" + strContent;
+                            //strContent = "[" + item.DocEntry + "]" + item.Content + strContent;
+                            self.MsgContent.push({ MesDocEntry: item.DocEntry, DocEntry: item.TargetEntry, Content: item.Content });
+
+                        });
+                        self.messageRecord(strContent);
+
+                    }
+
+                    //self.tasklistCount(response.RecordCount);
+                }, function (error) {
+                    app.message(error);
+                });
+
+                //消息提示
+                //self.openTasklistEvent = function () {
+                //    if (self.tasklistCount() <= 0) return;
+                //    parentPlatform.menuClick({
+                //        Code: "5",
+                //        MenuDataCode: "BacklogList",
+                //        MenuDataType: "Object",
+                //        MenuType: "System",
+                //    });
+                //};
+                self.openMesEvent = function (line) {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            Method: "MesSearch",
+                            BusinessObjectName: "Notice",
+                            BusinessObjectType: NoticeViewModel,
+                            html: "Views/Notice/mesNotice.html",
+                            Models: self.NoticeList,
+                            baseObject: line
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+
+                }
+            }
+
+
+            ////取消消失
+
+            //$(".aaad").click(function () {
+            //    stop = clearInterval(stop);
+            //});
+
+
+
+
+
+
+
+
+
+
+
+
             //待办事项
             {
                 //待办事项
