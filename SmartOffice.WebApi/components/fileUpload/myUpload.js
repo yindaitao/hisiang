@@ -77,7 +77,7 @@ var myFileUploadViewModel = function (params) {
                 $(input).attr({ 'accept': '.pdf' });
             }
             if (self.myUploadType() === "invoice") {
-                $(input).attr({ "accept": "image/jpg,image/jpeg,image/png,application/pdf" });
+                $(input).attr({ "accept": "image/jpeg,image/jpg,image/png,image/svg,image/tif,application/pdf" });
             }
 
             //input框变化时
