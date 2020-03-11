@@ -1,0 +1,25 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header header-no-bottom-line">
+                    <button type="button" class="viewform-header-btn-close" aria-hidden="true" data-bind="click: closing"><i class="glyphicon glyphicon-remove"></i></button>
+                    <h4 class="viewform-title" id="HtmlStringTemplateFormTitle" data-bind="text: title">经纬度坐标拾取</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="GetPositionLatLng-frame">
+                        <div class="row">
+                            <iframe id="geoPage" width=1000 height=500 frameborder=0 style="display:block;" scrolling="no" src="https://lbs.qq.com/tool/getpoint/getpoint.html"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
+

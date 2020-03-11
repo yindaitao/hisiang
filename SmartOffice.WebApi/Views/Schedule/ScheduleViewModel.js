@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ScheduleModel: "Views/Models/ScheduleModel"
+        ScheduleModel: "Views/Models/ScheduleModel",
+        GetPositionLatLng: '/components/GetPositionLatLng/GetPositionLatLng'
     }
 });
-define(['Enumerator', 'ScheduleModel'],
-    function (Enumerator, ScheduleModel) {
+define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseFormList/ChooseFormListManager.js", "/components/GetPositionLatLng/GetPositionLatLngManager.js"],
+    function (Enumerator, ScheduleModel, GetPositionLatLng) {
         var ScheduleViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -529,7 +530,17 @@ define(['Enumerator', 'ScheduleModel'],
 
             }
 
-
+            //坐标拾取
+            {
+                self.GetPosLatLng = function () {
+                    try {
+                        Common.GetPositionLatLng.show(app, {});
+                        app.loading(false);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+            }
         };
         return ScheduleViewModel;
     });
