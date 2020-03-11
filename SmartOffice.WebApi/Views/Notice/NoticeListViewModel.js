@@ -4,11 +4,12 @@
     paths: {
         Enumerator: "Common/Enumerator",
         NoticeModel: "Views/Models/NoticeModel",
-        NoticeViewModel: "Views/Notice/NoticeViewModel"
+        NoticeViewModel: "Views/Notice/NoticeViewModel",
+        checkNoticeViewModel: "Views/Notice/checkNoticeViewModel"
     }
 });
-define(['Enumerator', 'NoticeModel', 'NoticeViewModel'],
-    function (Enumerator, NoticeModel, NoticeViewModel) {
+define(['Enumerator', 'NoticeModel', 'NoticeViewModel','checkNoticeViewModel'],
+    function (Enumerator, NoticeModel, NoticeViewModel, checkNoticeViewModel) {
         var NoticeListViewModel = function (app, options) {
             var self = this;
 
@@ -125,6 +126,7 @@ define(['Enumerator', 'NoticeModel', 'NoticeViewModel'],
 
             //关闭
             self.closing = function (data, event) {
+                console.log(app);
                 var args = {
                     modelId: options.modelId
                 };
@@ -203,8 +205,8 @@ define(['Enumerator', 'NoticeModel', 'NoticeViewModel'],
                         app: app,
                         Method: "Search",
                         BusinessObjectName: "Notice",
-                        BusinessObjectType: NoticeViewModel,
-                        html: "Views/Notice/Notice.html",
+                        BusinessObjectType: checkNoticeViewModel,
+                        html: "Views/Notice/checkNotice.html",
                         Models: self.NoticeList,
                         baseObject: line
                     };

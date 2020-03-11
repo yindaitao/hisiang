@@ -17,11 +17,11 @@
                     <div class="Notice-frame">
                         <div class="row">
                             <div class="col-sm-6">
-                                
+
 
                                 <!-- ko if:Notice.Approve()==='No'||Common.Utilities.isEmpty(Notice.Approve())||(Notice.Approve()==='Yes'&&Notice.ApproveStatus()==='Rejected')-->
-                                
-                                
+
+
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:sendMessageEvent,enable:isSave()===false">发送</button>-->
@@ -59,17 +59,17 @@
 
 
                                 <!--<div class="col-md-4">
-            <div class="col-sm-4">
-                <label class="control-label">内容</label>
-            </div>
-            <div class="col-sm-7">
-                <div class="input-class">
-                    <input class="form-control input-text input-xs" type="text" placeholder="内容" data-bind="value:Notice.Content,valueUpdate:'afterkeydown'" />
-                </div>
-            </div>
-        </div>-->
+                                    <div class="col-sm-4">
+                                        <label class="control-label">内容</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="内容" data-bind="value:Notice.Content,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>-->
 
-                                <div class="col-md-5">
+                                <!--<div class="col-md-5">
                                     <div class="col-sm-4">
                                         <label class="control-label">范围</label>
                                     </div>
@@ -85,7 +85,7 @@
                                                                 " />
                                         </div>
                                     </div>
-                                </div>
+                                </div>-->
 
 
                                 <div class="col-md-5">
@@ -94,7 +94,7 @@
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class disabled">
-                                            
+
                                             <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox8-Notice',
                                                        bindField:Notice.SendDate,bindTitle:'发送时间',bindSelectType:'Minute',enable:OrderDisable()===true"></my-inputdatebox>
                                         </div>
@@ -102,7 +102,7 @@
                                 </div>
                             </div>
 
-                            
+
                             <hr>
 
                             <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
@@ -133,14 +133,20 @@
                                             </div>
                                         </div>
                                         
-    <div class="row">
-        <div class="input-class">
-            <!--<input class="form-control input-text input-xs" type="text" placeholder="问题描述" data-bind="value:Question.Description,valueUpdate:'afterkeydown'" />-->
-                                        <!--<input class="form-control input-text input-xs" type="text" placeholder="回复消息" data-bind="value:Notice.Remarks,valueUpdate:'afterkeydown'" />-->
-                                        <textarea class="form-control input-xs" rows="4" data-bind="value:Notice.Remarks,valueUpdate:'afterkeydown',css:{requireVerification:Common.Utilities.isEmpty(Notice.Remarks())}" placeholder="回复消息"></textarea>
+                                        <div class="row" id="nonediv">
+                                            <div class="input-class">
 
-                                        <!--</div>-->
-                                    </div>
+                                                <div class="row">
+                                                    <div class="col-sm-1">
+                                                        <label class="control-label">回复消息</label>
+                                                    </div>
+                                                    <div class="col-sm-11">
+                                                        <div class="input-class">
+                                                            <textarea class="form-control input-xs" rows="4" data-bind="value:Notice.Remarks,valueUpdate:'afterkeydown',css:{requireVerification:Common.Utilities.isEmpty(Notice.Remarks())}" placeholder="回复消息"></textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                         
                                     </div>
@@ -192,7 +198,7 @@
 
 
                                                         <!--<td width="100">
-                                                            
+
                                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-InvOrganizationName-'+($index()+1)
                                                                                    ,bindField:$data.InvOrganizationName
                                                                                    ,bindTitle:'选择部门'

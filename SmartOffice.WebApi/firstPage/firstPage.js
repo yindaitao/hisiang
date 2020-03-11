@@ -15,15 +15,65 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
 
 
         //定时器轮播文字
-        var i = 0;
+
+
+
+
+        var i = 1200;
+        var timer = null;
+        
+        //timer = setInterval(function () {
+
+        //    $("#bbb").css({ left: parseInt(i - 10) + 'px' });
+        //    if (i < -parseInt($("#bbb").width()) - 500) {
+        //        i = parseInt($("#bbb").width()) + 500;
+        //    }
+        //    i = i - 1;
+
+
+        //    //
+        //    $(".abcdefg").hover(
+        //        function () {
+        //            console.log("2222222222222222222222222222222222");
+        //            clearInterval(timer);
+        //        }, function () {
+        //            console.log("3333333333333333333333");
+        //            console.log(i);
+        //        }
+        //    );
+        //}, 10);
+        
+        //function myfunction() {
+        //$("#bbb").hover(
+        //    function () {
+        //        clearInterval(timer);
+        //    }, function () {
+        //        setInterval(function () {
+
+        //            $("#bbb").css({ left: parseInt(i - 10) + 'px' });
+        //            if (i < -parseInt($("#bbb").width()) - 500) {
+        //                i = parseInt($("#bbb").width()) + 500;
+        //            }
+        //            i = i - 1;
+
+
+        //        }, 10);
+        //    }
+        //); 
+        //}
+
+
+
+
+        var i = 1200;
         setInterval(function () {
             $("#bbb").css({ left: parseInt(i - 10) + 'px' });
-            if (i < -parseInt($("#bbb").width())) {
-                i = 0;
+
+            if (i < -parseInt($("#bbb").width()) - 500) {
+                i = parseInt($("#bbb").width()) + 500;
             }
-            i = i - 10;
-        }, 100);
-        console.log
+            i = i - 1;
+        }, 10);
 
 
 
@@ -98,7 +148,7 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
             self.unreadApproveListCounter = ko.observable(0);
 
             //加载警报消息
-            self.showMessageRecordsEvent = function () { }
+            self.showMessageRecordsEvent = function () { };
 
             //未读的限时通讯消息数
             self.unreadRecordChatCounter = ko.observable(0);
@@ -131,9 +181,7 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                     if (response.RecordCount > 0) {
                         let strContent = "";
                         ko.utils.arrayForEach(response.data, function (item, index) {
-                            //strContent = "<a data-bind='click:firstPage.openMesEvent'>[" + item.DocEntry + "]" + item.Content + "</a>" + strContent;
-                            //strContent = "[" + item.DocEntry + "]" + item.Content + strContent;
-                            self.MsgContent.push({ MesDocEntry: item.DocEntry, DocEntry: item.TargetEntry, Content: item.Content });
+                            self.MsgContent.push({ MesDocEntry: "[" + item.DocEntry + "]", MessageDate: "[" + item.MessageDate + "]", DocEntry: item.TargetEntry, Content: item.Content });
 
                         });
                         self.messageRecord(strContent);

@@ -30,12 +30,9 @@ namespace SmartOffice.Models
         /// 付费的客户公司
         /// </summary>
         System.String  CompanyName { get; set; }
-        
-        /// <summary>
-        /// 审批流水号
-        /// </summary>
-        System.Int32?  ApproveNoteEntry { get; set; }
-        
+
+
+
         /// <summary>
         /// 主题
         /// </summary>
@@ -50,6 +47,11 @@ namespace SmartOffice.Models
         /// 范围
         /// </summary>
         Enumerator.emLimit  Limit { get; set; }
+        
+        /// <summary>
+        /// 全部人员是否需要回复
+        /// </summary>
+        Enumerator.emYesOrNo  AllisFeedback { get; set; }
         
         /// <summary>
         /// 附件

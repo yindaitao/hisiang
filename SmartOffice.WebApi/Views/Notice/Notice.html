@@ -58,18 +58,6 @@
                             </div>
                             <div class="row">
 
-
-                                <!--<div class="col-md-4">
-            <div class="col-sm-4">
-                <label class="control-label">内容</label>
-            </div>
-            <div class="col-sm-7">
-                <div class="input-class">
-                    <input class="form-control input-text input-xs" type="text" placeholder="内容" data-bind="value:Notice.Content,valueUpdate:'afterkeydown'" />
-                </div>
-            </div>
-        </div>-->
-
                                 <div class="col-md-5">
                                     <div class="col-sm-4">
                                         <label class="control-label">范围</label>
@@ -103,6 +91,25 @@
                             </div>
 
                             <div class="row">
+                                <!-- ko if:Notice.Limit()==='All' -->
+                                <div class="col-md-5">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">需要回复</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emYesOrNo,
+                                                                optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Notice.AllisFeedback,
+                                                                optionsCaption:'请选择'
+
+                                                                " />
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /ko -->
                                 <div class="col-md-4">
                                     <div class="col-sm-7">
                                         <div class="input-class">

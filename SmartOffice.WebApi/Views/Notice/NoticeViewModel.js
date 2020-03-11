@@ -4,21 +4,22 @@
     paths: {
         Enumerator: "Common/Enumerator",
         NoticeModel: "Views/Models/NoticeModel",
-        NoticeListViewModel: "Views/Notice/NoticeListViewModel",
+        NoticeListViewModel: "Views/Notice/NoticeListViewModel"
     }
 });
 define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
     function (Enumerator, NoticeModel, NoticeListViewModel) {
         var NoticeViewModel = function (app, options) {
             var self = this;
+
+
+
+
             //对象名称
             self.myName = "NoticeInfo";
 
             //对象的唯一Id
             self.modelId = options.modelId;
-
-            //Model
-            //var myNoticeListViewModel = new NoticeListViewModel();
 
             //业务Model
             var myModel = new NoticeModel();
@@ -75,7 +76,6 @@ define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
                                 break;
                             case "MesSearch"://根据单据号加载
                                 {
-                                    console.log("45454545");
                                     var criteria = {
                                         type: "Search",
                                         Parameter: {
@@ -90,6 +90,21 @@ define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
                                             //debugger
                                             self.OrderDisable(true);
                                         }
+                                        //控制回复控件是否显示
+                                        setInterval(function () {
+                                            var lines = self.Notice.NoticeLines();
+                                            if (self.Notice.Limit() === 'Part') {
+                                                for (var i = 0; i < lines.length; i++) {
+                                                    if (app.user.userId() != lines[i].UserId() && lines[i].Feedback() === 'No') {
+                                                        $("#nonediv").css({ display: "none" });
+                                                    }
+                                                }
+                                            }
+                                            if (self.Notice.Limit() === 'All' && self.Notice.AllisFeedback() === 'No') {
+                                                $("#nonediv").css({ display: "none" });
+                                            }
+
+                                        });
                                         self.OrderDisable(true);
                                         flagData(true);
                                     }, function (error) {
@@ -149,37 +164,58 @@ define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
 
             //关闭
             self.closing = function (data, event) {
-
-
                 var args = {
                     modelId: self.modelId
                 };
+                //if (options.Method === 'MesSearch') {
+                //    self.saveEvent();
+                //    app.NoticeClose(args);} 
+
+                if (options.Method === 'MesSearch') {
+                    if (self.isSave()) {
+                        app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
+                            if (result) {
+                                app.NoticeClose(args);
+                            }
+                        });
+                    }
+                    else {
+                        app.NoticeClose(args);
+                    }
+                } else { 
                 if (self.isSave()) {
-                    console.log(app);
                     app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
                         if (result) {
-                            app.NoticeClose(args);
+                            app.NoticeListClose(args);
                         }
                     });
                 }
                 else {
-                    app.NoticeClose(args);
+                    app.NoticeListClose(args);
+                    }
                 }
             };
 
             //打开历史发送列表
             self.openListEvent = function () {
                 console.log("!!!!!!!!!!!!!!");
+                var modelId1 = app.newGuid("NoticeList");
                 app.register({
-                    modelId: options.modelId,
-                    modelType: options.modelType,
+                    modelId: modelId1,
+                    modelType: "NoticeList",
                     htmlURL: "Views/Notice/NoticeList.html",
                     factory: NoticeListViewModel,
                     initialize: function (mySelf) {
                         mySelf.initialize();
                     }
                 });
-            }
+                var options = {
+                    modelId: modelId1,
+                    modelName: "公告",
+                };
+                //app.navigateToNoticeListViewModel(options);
+                app["navigateToNoticeList"](options);
+            };
 
             //上传文件
             self.uploadComplatedEvent = function (line, fileObject) {
@@ -410,6 +446,8 @@ define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
                 self.sendMessageEvent = function () {
                     try {
                         app.loading(true);
+                        self.Notice.SendDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                        self.saveEvent();
                         if (self.Notice.Limit() === 'All') {
 
 
@@ -432,14 +470,14 @@ define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
                                         Common.Utilities.ajax("api/MessageRecords/SendAlertMessage", ko.toJSON(obje),
                                             function (response) {
                                                 if (response.RecordCount >= 1) {
-
+                                                    toastr.success('发送成功!');
                                                 }
                                             }, function (error) {
                                                 throw error;
                                             });
 
                                     }
-                                    toastr.success('发送成功!');
+
                                     app.loading(false);
                                 }
 
@@ -460,7 +498,7 @@ define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
                                 Common.Utilities.ajax("api/MessageRecords/SendAlertMessage", ko.toJSON(obje),
                                     function (response) {
                                         if (response.RecordCount >= 1) {
-
+                                            toastr.success('发送成功!');
                                         }
                                     }, function (error) {
                                         throw error;
@@ -468,7 +506,7 @@ define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
 
                             }
 
-                            toastr.success('发送成功!');
+
                             app.loading(false);
 
                         }
