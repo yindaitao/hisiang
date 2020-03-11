@@ -160,8 +160,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                 console.log("line computed ReimbursementLine");
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
-                                    self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
-                                    self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                    self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
+                                    self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                 }
                             }
@@ -578,14 +578,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                         reimbursementDividing.UIStatus("Delete");
                                         DeleteDataList3.push(reimbursementDividing);
                                         self.Reimbursement.UIStatus("Modify");
-                                    } else {
-                                        console.log("reimbursementDividing.UIStatus() === 'New'");
-                                    }
-
+                                    } 
                                 });
                                 self.Reimbursement.ReimbursementDividingLines([]);
-                            } else {
-                                console.log("不需要清空分摊明细");
                             }
                         } catch (e) {
                             app.message(e);
@@ -1031,7 +1026,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                             }
                         });
                         if (flag) {
-                            self.Reimbursement.IsWaitInvoice('Yes');
+                            self.Reimbursement.IsWaitInvoice('No');
 
                             Common.Utilities.ajax("api/Reimbursement/SaveInvoice", ko.toJSON(self.Reimbursement),
                                 //执行成功
@@ -1056,6 +1051,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                 },
                                 //执行错误
                                 function (e) {
+                                    self.Reimbursement.IsWaitInvoice('Yes');
                                     app.message(e);
                                 }
                             );
