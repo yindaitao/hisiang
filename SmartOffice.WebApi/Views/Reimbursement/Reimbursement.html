@@ -462,7 +462,7 @@
                                                                                    params="element:'HtmlStringTemplate-upload-'+$index()
                                                                            ,title:'手机上传'
                                                                            ,buttonClickEvent:Common.BusinessLogic.showUploaderQRCodeEvent.bind($data,$data)
-                                                                           ,enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" ">
+                                                                           ,enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')">
                                                                         </my-upload>
                                                                     </div>
                                                                 </div>
@@ -480,7 +480,7 @@
                                                                                    ,bindTitle:'发票类型'
                                                                                    ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeVatEvent.bind($data,$data)
-                                                                                   ,enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" ">
+                                                                                   ,enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')">
                                                                 </my-inputselectbox>
                                                             </td>
 
@@ -488,23 +488,23 @@
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1)
                                                                                  ,bindField:InvoiceDate
                                                                                  ,bindTitle:'发票日期'
-                                                                                 ,enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" ">
+                                                                                 ,enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')">
                                                                 </my-inputdatebox>
                                                             </td>
                                                             <td width="80">
-                                                                <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" "     />
+                                                                <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" />
                                                             </td>
                                                             <td width="60">
-                                                                <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" "     />
+                                                                <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" />
                                                             </td>
                                                             <td width="90">
-                                                                <input type="text" class="input-xs" data-bind="value:InvoiceCode,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" "     />
+                                                                <input type="text" class="input-xs" data-bind="value:InvoiceCode,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" />
                                                             </td>
                                                             <td width="90">
-                                                                <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" "     />
+                                                                <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" />
                                                             </td>
                                                             <td width="100">
-                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" "     />
+                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" />
                                                             </td>
                                                             <td width="40">
                                                                 <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
