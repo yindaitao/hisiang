@@ -42,6 +42,11 @@ namespace MagicBox.Models
         /// </summary>
         public DataTable dtForEmail { get; set; }
 
+        /// <summary>
+        /// 上游单据
+        /// </summary>
+        public int? targetentry { get; set; }
+
     }
 
 }

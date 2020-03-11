@@ -14,7 +14,7 @@ namespace SmartOffice.Controllers
     [Authorize]
     public class ReimbursementRequestController : ApiControllerManager
     {
-        
+
 
         /// <summary>
         /// 获取单据下一个编号
@@ -100,13 +100,25 @@ namespace SmartOffice.Controllers
             }
         }
 
-        //private string urlconvertor(string imagesurl1)
-        //{
-        //    string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
-        //    string imagesurl2 = imagesurl1.Replace(tmpRootDir, ""); //转换成相对路径
-        //    imagesurl2 = imagesurl2.Replace(@"\", @"/");
-        //    return imagesurl2;
-        //}
-
+        /// <summary>
+        /// 保存发票信息
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/ReimbursementRequest/SaveInvoice")]
+        public WebApiResponse SaveInvoice(ReimbursementRequest Entity)
+        {
+            try
+            {
+                var manager = new ReimbursementRequestManager();
+                return manager.SaveInvoice(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }

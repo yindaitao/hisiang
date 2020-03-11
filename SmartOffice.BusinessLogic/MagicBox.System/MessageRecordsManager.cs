@@ -103,6 +103,9 @@ namespace MagicBox.BusinessLogic
                     mr.MessageDate = DateTime.Now;
                     mr.CreatorId = -1;
                     mr.CreateDate = DateTime.Now;
+                    
+                    mr.TargetEntry = entity.targetentry;
+                    
                     var parser = new BusinessObjectParser();
                     var amSaveResult = parser.Save<IMessageRecords>(mr);
                     if (amSaveResult.ResultFlag == false) throw new Exception(amSaveResult.ResultMessage);

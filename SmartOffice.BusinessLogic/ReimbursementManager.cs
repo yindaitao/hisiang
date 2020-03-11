@@ -319,8 +319,64 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse SaveInvoice(Reimbursement entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
-            var secResult = parser.Save<IReimbursement>(entity);
-            if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
+            try
+            {
+                var invDic = new Dictionary<string, string>();
+                foreach (var inv in entity.ReimbursementLines)
+                {
+                    try
+                    {
+                        invDic.Add(inv.InvoiceCode, inv.InvoiceNo);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new Exception($"此发票已在系统中存在，不允许重复使用。发票代码为【{inv.InvoiceCode}】发票号码为【{inv.InvoiceNo}】\r\n{ex.Message}");
+                    }
+                }
+                parser.BeginTransaction();
+                var secResult = parser.Save<IReimbursement>(entity);
+                if (secResult.ResultFlag == false) throw new Exception("错误:" + secResult.ResultMessage);
+
+                //检查发票是否存在
+                CheckInvoiceCodeExists(parser, entity.ObjectType, entity.DocEntry, invDic);
+
+                #region 发票信息回写到报销申请单
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.BaseEntry;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "ObjType";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.BaseType;
+                var resultSearch = parser.Search<IReimbursementRequest>(cri);
+                if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
+                var request = resultSearch.BusinessObjects.FirstOrDefault();
+                foreach (var inv in entity.ReimbursementLines)
+                {
+                    var line = request.ReimbursementRequestLines.Where(key => key.LineNum == inv.LineNum).FirstOrDefault();
+                    line.Imgs = inv.Imgs;
+                    line.ImgName = inv.ImgName;
+                    line.InvoiceDate = inv.InvoiceDate;
+                    line.AmountBeforeVat = inv.AmountBeforeVat;
+                    line.AmountVat = inv.AmountVat;
+                    line.InvoiceCode = inv.InvoiceCode;
+                    line.InvoiceNo = inv.InvoiceNo;
+                }
+                request.IsWaitInvoice = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                var resultSave = parser.Save<IReimbursementRequest>(request);
+                if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
+                #endregion
+
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
             return new WebApiResponse()
             {
                 RecordCount = 1,

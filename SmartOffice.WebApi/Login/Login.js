@@ -92,6 +92,12 @@ define(["Platform", "ChooseFormList", "/components/ChooseFormList/ChooseFormList
             //已登陆，导航到已Platform
             var navigateToLoggedIn = function (persistentData) {
                 try {
+
+                    window.onbeforeunload = function onbeforeunload_handler() {
+                        var warning = "确认退出?";
+                        return warning;
+                    }
+
                     app.loading(true);
                     app.user.userId(persistentData.UserId);
                     app.user.userCode(persistentData.UserCode);
@@ -131,10 +137,6 @@ define(["Platform", "ChooseFormList", "/components/ChooseFormList/ChooseFormList
 
             }
 
-            window.onbeforeunload = function onbeforeunload_handler() {
-                var warning = "确认退出?";
-                return warning;
-            }
 
             //自动登陆
             //return self.login();

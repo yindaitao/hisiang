@@ -10,12 +10,10 @@
 <body>
     <div class="container">
         <div class="center-block text-center" data-bind="if:fileList().length<=0">
-            <button class="btn btn-info btn-lg active" id="selectFiles" style="
-    margin-top: 50%;
-">
+            <button class="btn btn-info btn-lg active" id="selectFiles" style="margin-top: 50%;">
                 请选择要上传的文件
             </button>
-            <input type="file" multiple style="display:none" />
+            <input type="file" accept="image/jpeg,image/jpg,image/png,image/svg,image/tif" multiple style="display:none" />
         </div>
         <div class="center-block" data-bind="if:fileList().length>0" style="margin-top:40%;">
             <div class="panel-group" data-bind="foreach:fileList">

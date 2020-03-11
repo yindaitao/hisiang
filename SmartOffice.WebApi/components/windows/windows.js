@@ -241,6 +241,7 @@ define(function () {
             if (zindexCurrent < zindexs[zindexs.length - 1]) {
                 var newzindex = new Number(zindexs[zindexs.length - 1]) + 1;
                 $(e).css("z-index", newzindex);
+                app.currentView(e.id);
             }
         }
 

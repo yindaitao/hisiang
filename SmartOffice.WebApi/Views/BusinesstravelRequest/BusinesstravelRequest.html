@@ -288,12 +288,17 @@
                                                             <th width="130">到达日期</th>
                                                             <th width="90">到达地点</th>
                                                             <th width="90">交通工具</th>
-                                                            <th width="80">金额</th>
-                                                            <th width="60">张数</th>
-                                                            <th width="160">发票类型</th>
-                                                            <th width="106">发票</th>
-                                                            <td width="50">币种</td>
-                                                            <td width="150">备注</td>
+                                                            <th width="70">金额</th>
+                                                            <th width="106">附件</th>
+                                                            <th width="180">发票类型</th>
+                                                            <th width="90">开票日期</th>
+                                                            <th width="80">不含税金额</th>
+                                                            <th width="60">税额</th>
+                                                            <th width="90">发票代码</th>
+                                                            <th width="90">发票号码</th>
+                                                            <th width="100">备注</th>
+                                                            <th width="40">张数</th>
+                                                            <td width="40">币种</td>
                                                         </tr>
                                                     </thead>
                                                     <tbody data-bind="foreach:BusinessTravelRequest.BusinessTravelRequestLines">
@@ -340,32 +345,20 @@
                                                                         ,value:TrafficType
                                                                         ,optionsCaption:'请选择'" />
                                                             </td>
-                                                            <td width="80">
-                                                                <input type="text" class="input-xs isnumber" data-bind="value:Amount,valueUpdate:'afterkeydown'">
-                                                            </td>
-                                                            <td width="60">
-                                                                <input type="text" class="input-xs isnumber" data-bind="value:Count,valueUpdate:'afterkeydown'">
-                                                            </td>
-                                                            <td width="160">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder11-'+($index()+1)
-                                                                                   ,bindField:VatName
-                                                                                   ,bindTitle:'发票类型'
-                                                                                   ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false">
-                                                                </my-inputselectbox>
+
+                                                            <td width="70">
+                                                                <input type="text" class="input-xs isnumber" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
                                                             <td width="106">
-                                                                <!--<div class="row" data-bind="visible:Common.Utilities.isEmpty(Imgs())">-->
-                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())-->
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs()) -->
                                                                 <div class="row">
                                                                     <div class="col-sm-6">
-                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload1-'+($index()+1)}"
-                                                                                   params="element:'HtmlStringTemplate-upload1-'+($index()+1)
+                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload1-'+$index()}"
+                                                                                   params="element:'HtmlStringTemplate-upload1-'+$index()
                                                                            ,title:'上传发票'
-                                                                           ,uploadType:'.pdf'
+                                                                           ,uploadType:'invoice'
                                                                            ,autoClosedUploadForm:true
-                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
+                                                                           ,successCallback:Common.BusinessLogic.uploadComplatedEvent.bind($data,$data)
                                                                            ,enable:$parent.OrderDisable()===false">
                                                                         </my-upload>
                                                                     </div>
@@ -373,27 +366,56 @@
                                                                         <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
                                                                                    params="element:'HtmlStringTemplate-upload-'+$index()
                                                                            ,title:'手机上传'
-                                                                           ,buttonClickEvent:$parent.showUploaderQRCodeEvent.bind($data,$data)
+                                                                           ,buttonClickEvent:Common.BusinessLogic.showUploaderQRCodeEvent.bind($data,$data)
                                                                            ,enable:$parent.OrderDisable()===false">
                                                                         </my-upload>
                                                                     </div>
                                                                 </div>
                                                                 <!-- /ko -->
-                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())===false-->
-                                                                <div style="position:absolute;">
-                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
-                                                    bindFileName:ImgName,
-                                                    bindFilePath:Imgs">
-                                                                    </my-fileuri>
-                                                                </div>
-                                                                    <!-- /ko -->
-                                                                    <!--<a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>-->
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())===false -->
+                                                                <my-fileuri params="element:'HtmlStringTemplate-fileuri1-'+$index(),
+                                                                                                bindFileName:ImgName,
+                                                                                                bindFilePath:Imgs">
+                                                                </my-fileuri>
+                                                                <!-- /ko -->
                                                             </td>
-                                                            <td width="50">
+                                                            <td width="180">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
+                                                                                   ,bindField:VatName
+                                                                                   ,bindTitle:'发票类型'
+                                                                                   ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false">
+                                                                </my-inputselectbox>
+                                                            </td>
+
+                                                            <td width="90">
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1)
+                                                                                 ,bindField:InvoiceDate
+                                                                                 ,bindTitle:'发票日期'
+                                                                                 ,enable:$parent.OrderDisable()===false">
+                                                                </my-inputdatebox>
+                                                            </td>
+                                                            <td width="80">
+                                                                <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="60">
+                                                                <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="90">
+                                                                <input type="text" class="input-xs" data-bind="value:InvoiceCode,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="90">
+                                                                <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="100">
+                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="40">
+                                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                            </td>
+                                                            <td width="40">
                                                                 <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
-                                                            </td>
-                                                            <td width="150">
-                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
                                                             </td>
                                                         </tr>
                                                     </tbody>
@@ -414,53 +436,51 @@
                                                     <thead>
                                                         <tr>
                                                             <th width="30">#</th>
-                                                            <th width="80">费用名称</th>
-                                                            <th width="80">金额</th>
-                                                            <th width="60">张数</th>
-                                                            <th width="160">发票类型</th>
-                                                            <th width="106">发票</th>
-                                                            <th width="50">币种</th>
-                                                            <th width="150">备注</th>
+                                                            <th width="100">费用名称</th>
+                                                            <th width="70">金额</th>
+                                                            <th width="106">附件</th>
+                                                            <th width="180">发票类型</th>
+                                                            <th width="90">开票日期</th>
+                                                            <th width="80">不含税金额</th>
+                                                            <th width="60">税额</th>
+                                                            <th width="90">发票代码</th>
+                                                            <th width="90">发票号码</th>
+                                                            <th width="100">备注</th>
+                                                            <th width="40">张数</th>
+                                                            <td width="40">币种</td>
                                                         </tr>
                                                     </thead>
                                                     <tbody data-bind="foreach:BusinessTravelRequest.BusinessTravelRequestLines">
                                                         <tr data-bind="visible:$data.DetailType()==='Other'">
                                                             <td width="30" data-bind="text:$index()+1"></td>
-                                                            <td width="80">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName-'+($index()+1)
+
+                                                            <td width="100">
+                                                                <div data-bind="visible:($index()+1)===1">
+                                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName-'+($index()+1)
                                                                                    ,bindField:ReimbursementTypeName
                                                                                    ,bindTitle:'费用名称'
                                                                                    ,selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false">
-                                                                </my-inputselectbox>
+                                                                                   ,enable: $parent.OrderDisable()===false">
+                                                                    </my-inputselectbox>
+                                                                </div>
+                                                                <div data-bind="visible:($index()+1)>1">
+                                                                    <input type="text" class="input-xs" data-bind="value:ReimbursementTypeName" disabled />
+                                                                </div>
                                                             </td>
-                                                            <td width="80">
-                                                                <input type="text" class="input-xs isnumber" data-bind="value:Amount,valueUpdate:'afterkeydown'">
-                                                            </td>
-                                                            <td width="60">
-                                                                <input type="text" class="input-xs isnumber" data-bind="value:Count,valueUpdate:'afterkeydown'">
-                                                            </td>
-                                                            <td width="160">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
-                                                                                   ,bindField:VatName
-                                                                                   ,bindTitle:'发票类型'
-                                                                                   ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false">
-                                                                </my-inputselectbox>
+                                                            <td width="70">
+                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
                                                             <td width="106">
-                                                                <!--<div class="row" data-bind="visible:Common.Utilities.isEmpty(Imgs())">-->
-                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())-->
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs()) -->
                                                                 <div class="row">
                                                                     <div class="col-sm-6">
-                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2-'+($index()+1)}"
-                                                                                   params="element:'HtmlStringTemplate-upload2-'+($index()+1)
+                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2-'+$index()}"
+                                                                                   params="element:'HtmlStringTemplate-upload2-'+$index()
                                                                            ,title:'上传发票'
-                                                                           ,uploadType:'.pdf'
+                                                                           ,uploadType:'invoice'
                                                                            ,autoClosedUploadForm:true
-                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
+                                                                           ,successCallback:Common.BusinessLogic.uploadComplatedEvent.bind($data,$data)
                                                                            ,enable:$parent.OrderDisable()===false">
                                                                         </my-upload>
                                                                     </div>
@@ -468,27 +488,56 @@
                                                                         <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2-'+$index()}"
                                                                                    params="element:'HtmlStringTemplate-upload2-'+$index()
                                                                            ,title:'手机上传'
-                                                                           ,buttonClickEvent:$parent.showUploaderQRCodeEvent.bind($data,$data)
+                                                                           ,buttonClickEvent:Common.BusinessLogic.showUploaderQRCodeEvent.bind($data,$data)
                                                                            ,enable:$parent.OrderDisable()===false">
                                                                         </my-upload>
                                                                     </div>
                                                                 </div>
                                                                 <!-- /ko -->
-                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())===false-->
-                                                                <!--<a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>-->
-                                                                <div style="position:absolute;">
-                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
-                                                    bindFileName:ImgName,
-                                                    bindFilePath:Imgs">
-                                                                    </my-fileuri>
-                                                                </div>
+                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())===false -->
+                                                                <my-fileuri params="element:'HtmlStringTemplate-fileuri2-'+$index(),
+                                                                                                bindFileName:ImgName,
+                                                                                                bindFilePath:Imgs">
+                                                                </my-fileuri>
                                                                 <!-- /ko -->
                                                             </td>
-                                                            <td width="50">
-                                                                <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
+                                                            <td width="180">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
+                                                                                   ,bindField:VatName
+                                                                                   ,bindTitle:'发票类型'
+                                                                                   ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false ">
+                                                                </my-inputselectbox>
                                                             </td>
-                                                            <td width="150">
-                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+
+                                                            <td width="90">
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1)
+                                                                                 ,bindField:InvoiceDate
+                                                                                 ,bindTitle:'发票日期'
+                                                                                 ,enable:$parent.OrderDisable()===false">
+                                                                </my-inputdatebox>
+                                                            </td>
+                                                            <td width="80">
+                                                                <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="60">
+                                                                <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="90">
+                                                                <input type="text" class="input-xs" data-bind="value:InvoiceCode,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="90">
+                                                                <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="100">
+                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="40">
+                                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                            </td>
+                                                            <td width="40">
+                                                                <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
                                                             </td>
                                                         </tr>
                                                     </tbody>

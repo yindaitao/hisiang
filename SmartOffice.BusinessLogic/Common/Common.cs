@@ -14,6 +14,55 @@ namespace SmartOffice
     public class Common
     {
         /// <summary>
+        /// 检查发票是否存在
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="objType"></param>
+        /// <param name="DocEntry"></param>
+        /// <param name="invDic"></param>
+        public static void CheckInvoiceCodeExists(BusinessObjectParser parser, string objType, int DocEntry, Dictionary<string, string> invDic)
+        {
+
+            #region 检查发票号码是否重复           
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.BracketOpenNum = 1;
+            con.FieldName = "ObjType";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = objType;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = DocEntry;
+            con.BracketCloseNum = 1;
+            con.Relationship = Relationship.AND;
+            foreach (var inv in invDic)
+            {
+                con = cri.Conditions.New();
+                con.BracketOpenNum = 1;
+                con.FieldName = "InvoiceCode";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = inv.Key;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "InvoiceNo";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = inv.Value;
+                con.BracketCloseNum = 1;
+                con.Relationship = Relationship.OR;
+            }
+            var resultSearch = parser.Search<InvoiceCodeQuery>(cri);
+            if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
+            if (resultSearch.BusinessObjects.Count > 0)
+            {
+                var icq = resultSearch.BusinessObjects.FirstOrDefault();
+                throw new Exception($"此发票已在系统中存在，不允许重复使用。发票代码为【{icq.InvoiceCode}】发票号码为【{icq.InvoiceNo}】");
+            }
+            #endregion
+        }
+
+        /// <summary>
         /// 保存方法
         /// </summary>
         public enum emSaveMethod
@@ -264,4 +313,5 @@ namespace SmartOffice
         }
 
     }
+
 }
