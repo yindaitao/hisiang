@@ -18,6 +18,7 @@
                             <div class="col-sm-6">
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false&&Schedule.UIStatus()!=='New'">删除</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:copyEvent,enable:isSave()===false">复制排班</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                             </div>
                         </div>

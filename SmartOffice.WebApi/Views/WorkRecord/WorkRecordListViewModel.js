@@ -230,6 +230,55 @@ define(['Enumerator', 'WorkRecordModel'],
                 }
             };
 
+            var line = null;
+            //复制
+            self.copyEvent1 = function () {
+                var i = 0;
+                ko.utils.arrayForEach(self.WorkRecordList(), function (item, index) {
+                    console.log(item.Choosed());
+                    if (item.Choosed()) { i++; line = item; line = item; }
+                });
+                if (i !== 1) {
+                    toastr.warning("请选择一条数据进行复制操作");
+                    return false;
+                }
+                toastr.success("复制成功");
+            };
+
+            //黏贴
+            self.pasteEvent2 = function () {
+                self.WorkRecordGridView.addRow({
+                    UserName: line.UserName(),
+                    CheckDatetime: line.CheckDatetime(),
+                    DistanceToAim: line.DistanceToAim(),
+                    RecordIsEffective: line.RecordIsEffective(),
+                    CheckType: line.CheckType(),
+                    RecordAddress: line.RecordAddress(),
+                    RecordRemarks: line.RecordRemarks(),
+                    Year: null,
+                    Name: null,
+                    Date: null,
+                    CreatorId: line.CreatorId(),
+                    Creator: app.user.userName(),
+                    CompanyId: app.user.company(),
+                    Canceled: line.Canceled(),
+                    Closed: line.Closed(),
+                    DocStatus: line.DocStatus(),
+                    DataFrom: line.DataFrom(),
+                    RecordPicPath: line.RecordPicPath(),
+                    AttendanceAccording: line.AttendanceAccording(),
+                    ScheduleLat: line.ScheduleLat(),
+                    ScheduleLng: line.ScheduleLng(),
+                    ScheduleLmt: line.ScheduleLmt(),
+                    CurentLat: line.CurentLat(),
+                    CurentLng: line.CurentLng(),
+                    UserId: line.UserId(),
+                    CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                    Remarks: null,
+                    UIStatus: "New"
+                });
+            };
+
             //漏斗
             {
                 ///////////////////////////////获取职工名称（Role）///////////////////////////////////////

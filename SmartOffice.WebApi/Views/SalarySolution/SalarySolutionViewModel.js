@@ -586,17 +586,14 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                             };
 
                             reader.onloadend = function (arg1) {
-                                console.log(arg1);
                                 app.loading(false);
-                            }
-
+                            };
                             reader.readAsArrayBuffer(file);
 
                         } catch (e) {
                             app.message(e);
                         }
-
-                    }
+                    };
 
                 }
                 //gridview(权限用户)添加行删除行处理

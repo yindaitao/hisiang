@@ -89,6 +89,37 @@ define(['Enumerator', 'SalarySolutionModel', 'SalarySolutionViewModel'],
                 }
             };
 
+            //模板创建
+            self.mySpareEvent1 = function () {
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: '-1', Relationship: "OR" },
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: '-2', Relationship: "AND" }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/SalarySolution/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        ko.utils.arrayForEach(response.data, function (item, index) {
+                            var args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "SalarySolution",
+                                BusinessObjectType: SalarySolutionViewModel,
+                                html: "Views/SalarySolution/SalarySolution.html",
+                                Models: self.SalarySolutionList,
+                                baseObject: { DocEntry: ko.observable(item.DocEntry) }
+                            };
+                            Common.Utilities.show(args);
+                        });
+                    }
+                }, function (error) {
+                    throw error;
+                });
+            };
+
             //关闭
             self.closing = function (data, event) {
                 var args = {
@@ -158,7 +189,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalarySolutionViewModel'],
                     app.message(e);
                 }
             };
-            
+
             //打开订单详情模块
             self.showDetail = function (line) {
                 try {

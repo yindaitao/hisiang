@@ -175,7 +175,10 @@ define(['Enumerator', 'ScheduleModel', 'ScheduleViewModel'],
                         BusinessObjectType: ScheduleViewModel,
                         html: "Views/Schedule/Schedule.html",
                         Models: self.ScheduleList,
-                        baseObject: line
+                        baseObject: line,
+                        callback: function () {
+                            self.ScheduleGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

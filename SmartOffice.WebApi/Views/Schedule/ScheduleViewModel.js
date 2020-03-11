@@ -96,7 +96,6 @@ define(['Enumerator', 'ScheduleModel'],
                                 startTime = startTime.replace(/-/g, '/');
                                 var time1 = new Date(startTime);
                                 time1 = time1.getTime();
-                                console.log(time1, time2);
                                 var criteria = {};
                                 Common.Utilities.ajax("api/Schedule/GetRecords", JSON.stringify(criteria),
                                     function (res) {
@@ -113,25 +112,24 @@ define(['Enumerator', 'ScheduleModel'],
                                                     startTimeB = startTimeB.replace(/-/g, '/');
                                                     var time3 = new Date(startTimeB);
                                                     time3 = time3.getTime();
-                                                    console.log(time3, time4);
                                                     if (time1 < time3) {
                                                         if (time2 >= time3) {
-                                                            console.log("该排班的时间与已有排班重合，请重新选择");
+                                                            //console.log("该排班的时间与已有排班重合，请重新选择");
                                                         } else {
-                                                            console.log("该排版的时间与已有排班不重合");
+                                                            //console.log("该排版的时间与已有排班不重合");
                                                             self.checkUserUse(false);
                                                             return;
                                                         }
                                                     } else if (time1 > time3) {
                                                         if (time1 <= time4) {
-                                                            console.log("该排班的时间与已有排班重合，请重新选择");
+                                                            //console.log("该排班的时间与已有排班重合，请重新选择");
                                                         } else {
-                                                            console.log("该排班的时间与已有排班不重合");
+                                                            //console.log("该排班的时间与已有排班不重合");
                                                             self.checkUserUse(false);
                                                             return;
                                                         }
                                                     } else if (time1 === time3 || time2 === time4) {
-                                                        console.log("该排班的时间与已有排班重合，请重新选择");
+                                                        //console.log("该排班的时间与已有排班重合，请重新选择");
                                                     }
                                                 }
                                             }
@@ -143,7 +141,7 @@ define(['Enumerator', 'ScheduleModel'],
                             } else {
                                 return;
                             }
-                        });  
+                        });
                     }
                 }
                 catch (e) {
@@ -203,7 +201,7 @@ define(['Enumerator', 'ScheduleModel'],
                         return false;
                     }
                 } else {
-                    console.log("您还未输入时间");
+                    //console.log("您还未输入时间");
                 }
             };
 
@@ -410,6 +408,14 @@ define(['Enumerator', 'ScheduleModel'],
                     } catch (e) {
                         app.message(e);
                     }
+                };
+
+                //复制排班
+                self.copyEvent = function () {
+                    self.Schedule.UIStatus("New");
+                    self.Schedule.ScheduleLines(null);
+                    self.Schedule.ScheduleCode("");
+                    self.Schedule.ScheduleLines([]);
                 };
             }
 

@@ -10,6 +10,8 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
     var selfPageViewModel = function (app, parentPlatform) {
         var self = this;
 
+
+
         self.myName = "PlatformInfo";
 
         //Model

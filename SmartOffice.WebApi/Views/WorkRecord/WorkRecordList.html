@@ -14,6 +14,10 @@
                 <div class="viewform-body">
                     <div class="WorkRecordList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,mySpareEvent1:copyEvent1
+                                            ,mySpareEvent2:pasteEvent2
+                                            ,myBindSpareTitle1:'复制'
+                                            ,myBindSpareTitle2:'粘贴'
                                             ,newEvent:newEvent
                                             ,searchEvent:searchEvent
                                             ,isSave:isSave
@@ -45,6 +49,11 @@
                                             <td width="30" data-bind="text:$index()+1"></td>
                                             <th width="23">
                                                 <input type="checkbox" data-bind="checked:Choosed">
+                                                <!--<my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'+$index(),
+                                                                                                   bindTrueValue:'Yes',
+                                                                                                   bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
+                                                                                                   bindField:Choosed">
+                                                </my-inputcheckbox>-->
                                             </th>
 
                                             <td width="100">
@@ -66,11 +75,11 @@
                                             </td>
                                             <td width="100">
                                                 <select class="form-control input-xs" placeholder="是否有效"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code', value:RecordIsEffective,enable:UIStatus()==='New'"></select>
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code', value:RecordIsEffective,enable:UIStatus()==='New',optionsCaption:'请选择'"></select>
                                             </td>
                                             <td width="100">
                                                 <select class="form-control input-xs" placeholder="打卡类型"
-                                                        data-bind="options:Enumerator.emCheckType,optionsText:'Name',optionsValue:'Code', value:CheckType,enable:UIStatus()==='New'"></select>
+                                                        data-bind="options:Enumerator.emCheckType,optionsText:'Name',optionsValue:'Code', value:CheckType,enable:UIStatus()==='New',optionsCaption:'请选择'"></select>
                                             </td>
                                             <td width="60" data-bind="text:RecordAddress"></td>
                                             <td width="60" data-bind="text:RecordRemarks"></td>
