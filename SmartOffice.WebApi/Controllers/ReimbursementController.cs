@@ -140,7 +140,7 @@ namespace SmartOffice.Controllers
         {
             try
             {
-                var manager = new ReimbursementManager();                
+                var manager = new ReimbursementManager();
                 return manager.SaveInvoice(Entity, CurrentUserId);
             }
             catch (Exception ex)

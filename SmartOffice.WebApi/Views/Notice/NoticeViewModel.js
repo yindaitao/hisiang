@@ -3,20 +3,26 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        NoticeModel: "Views/Models/NoticeModel"
+        NoticeModel: "Views/Models/NoticeModel",
+        NoticeListViewModel: "Views/Notice/NoticeListViewModel",
     }
 });
-define(['Enumerator', 'NoticeModel'],
-    function (Enumerator, NoticeModel) {
+define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
+    function (Enumerator, NoticeModel, NoticeListViewModel) {
         var NoticeViewModel = function (app, options) {
             var self = this;
             //对象名称
             self.myName = "NoticeInfo";
+
             //对象的唯一Id
             self.modelId = options.modelId;
 
+            //Model
+            //var myNoticeListViewModel = new NoticeListViewModel();
+
             //业务Model
             var myModel = new NoticeModel();
+
             //收款核销
             self.Notice = new myModel.Notice({});
 
@@ -36,8 +42,9 @@ define(['Enumerator', 'NoticeModel'],
                     console.log(1);
                     //初始化数据
                     {
-                        
+
                         var flagData = ko.observable(false);
+                        console.log(options.Method);
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -66,6 +73,37 @@ define(['Enumerator', 'NoticeModel'],
                                     });
                                 }
                                 break;
+                            case "MesSearch"://根据单据号加载
+                                {
+                                    console.log("45454545");
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry, Relationship: "AND" }
+                                            ]
+                                        }
+                                    };
+                                    Common.Utilities.ajax("api/Notice/GetRecords", JSON.stringify(criteria), function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.Notice, response.data[0], self.Notice);
+                                            //debugger
+                                            self.OrderDisable(true);
+                                        }
+                                        self.OrderDisable(true);
+                                        flagData(true);
+                                    }, function (error) {
+                                        throw error;
+                                    });
+                                }
+                                break;
+                            default://创建新订单
+                                {
+                                    CreateNewObject(myModel.Notice, "", self.Notice);
+                                    flagData(true);
+                                }
+                                break;
+
                         }
                     }
                     //gridView 初始化
@@ -101,7 +139,7 @@ define(['Enumerator', 'NoticeModel'],
                             }
                         });
                     }
-                    
+
 
                 }
                 catch (e) {
@@ -111,10 +149,13 @@ define(['Enumerator', 'NoticeModel'],
 
             //关闭
             self.closing = function (data, event) {
+
+
                 var args = {
                     modelId: self.modelId
                 };
                 if (self.isSave()) {
+                    console.log(app);
                     app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
                         if (result) {
                             app.NoticeClose(args);
@@ -126,7 +167,19 @@ define(['Enumerator', 'NoticeModel'],
                 }
             };
 
-
+            //打开历史发送列表
+            self.openListEvent = function () {
+                console.log("!!!!!!!!!!!!!!");
+                app.register({
+                    modelId: options.modelId,
+                    modelType: options.modelType,
+                    htmlURL: "Views/Notice/NoticeList.html",
+                    factory: NoticeListViewModel,
+                    initialize: function (mySelf) {
+                        mySelf.initialize();
+                    }
+                });
+            }
 
             //上传文件
             self.uploadComplatedEvent = function (line, fileObject) {
@@ -203,6 +256,16 @@ define(['Enumerator', 'NoticeModel'],
                         DeleteDataList.forEach(function (line) {
                             self.Notice.NoticeLines().push(line);
                         });
+
+                        //保存反馈
+                        var lines = self.Notice.NoticeLines();
+                        for (var i = 0; i < lines.length; i++) {
+                            if (app.user.userId() == lines[i].UserId()) {
+                                lines[i].Feedback(self.Notice.Remarks());
+                                lines[i].isFeedback("Y");
+                                self.Notice.Remarks(null);
+                            }
+                        }
                         Common.Utilities.ajax("api/Notice/Save", ko.toJSON(self.Notice),
                             //执行成功
                             function (response) {
@@ -213,12 +276,17 @@ define(['Enumerator', 'NoticeModel'],
                                         app.loading(false);
                                         self.isSave(false);
                                     }
+                                    if (options.Method === "MesSearch") {
+                                        app.loading(false);
+                                        self.isSave(false);
+                                        self.closing();
+                                    }
                                     else {
-                                        options.Models.splice(0, 0, new myModel.Notice(response.data));
+                                        //options.Models.splice(0, 0, new myModel.Notice(response.data));
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
-                                    
+
                                     app.loading(false);
                                     if (options.callback) {
                                         options.callback();
@@ -274,7 +342,7 @@ define(['Enumerator', 'NoticeModel'],
                                 DocEntry: self.Notice.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Notice.NoticeLines().concat(DeleteDataList)),
                                 VisOrder: Common.Utilities.GetNextLineNum(self.Notice.NoticeLines().concat(DeleteDataList)),
-                                isRead:'N',
+                                isRead: 'N',
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -337,12 +405,11 @@ define(['Enumerator', 'NoticeModel'],
                         app.message(e);
                     }
                 };
-                
+
                 //发送事件
                 self.sendMessageEvent = function () {
                     try {
                         app.loading(true);
-                        console.log(self.Notice.Limit());
                         if (self.Notice.Limit() === 'All') {
 
 
@@ -357,24 +424,25 @@ define(['Enumerator', 'NoticeModel'],
                             };
                             Common.Utilities.ajax("api/User/GetUsers", JSON.stringify(criteria), function (response) {
                                 if (response.RecordCount >= 1) {
-                                    
+
                                     var allLines = response;
                                     for (var i = 0; i < response.RecordCount; i++) {
-                            var obje = { toUser: allLines.data[i].UserId, toMailAddress: '', subject: "公告", content: self.Notice.Subject(), WechatCurrentDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"), dtForEmail: '' };
-                            Common.Utilities.ajax("api/MessageRecords/SendAlertMessage", ko.toJSON(obje),
-                                function (response) {
-                                    if (response.RecordCount >= 1) {
-                                        console.log(response.data);
-                                    }
-                                }, function (error) {
-                                    throw error;
-                                });
+                                        var obje = { toUser: allLines.data[i].UserId, toMailAddress: '', subject: "公告", content: self.Notice.Subject(), WechatCurrentDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"), dtForEmail: '', targetentry: self.Notice.DocEntry() };
+
+                                        Common.Utilities.ajax("api/MessageRecords/SendAlertMessage", ko.toJSON(obje),
+                                            function (response) {
+                                                if (response.RecordCount >= 1) {
+
+                                                }
+                                            }, function (error) {
+                                                throw error;
+                                            });
 
                                     }
                                     toastr.success('发送成功!');
                                     app.loading(false);
                                 }
-                                
+
                             }, function (error) {
                                 throw error;
                             });
@@ -388,11 +456,11 @@ define(['Enumerator', 'NoticeModel'],
                             var get = [];
 
                             for (var i = 0; i < lines.length; i++) {
-                                var obje = { toUser: lines[i].UserId(), toMailAddress: '', subject: "公告", content: self.Notice.Subject(), WechatCurrentDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"), dtForEmail: '' };
+                                var obje = { toUser: lines[i].UserId(), toMailAddress: '', subject: "公告", content: self.Notice.Subject(), WechatCurrentDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"), dtForEmail: '', targetentry: self.Notice.DocEntry() };
                                 Common.Utilities.ajax("api/MessageRecords/SendAlertMessage", ko.toJSON(obje),
                                     function (response) {
                                         if (response.RecordCount >= 1) {
-                                            console.log(response.data);
+
                                         }
                                     }, function (error) {
                                         throw error;
@@ -404,7 +472,7 @@ define(['Enumerator', 'NoticeModel'],
                             app.loading(false);
 
                         }
-                        
+
 
 
 
@@ -415,7 +483,7 @@ define(['Enumerator', 'NoticeModel'],
                 //范围选择
                 self.LimitChange = function () {
                     try {
-                        console.log(self.Notice.Limit);
+
                         if (self.Notice.Limit === 'Part') {
                             var a = '';
                         }
@@ -522,7 +590,7 @@ define(['Enumerator', 'NoticeModel'],
                                                                                 UserId: item.UserId,
                                                                                 isRead: 'N',
                                                                                 UserName: item.EmployeeName,
-                                                                                isFeedback:'N'
+                                                                                isFeedback: 'N'
                                                                             });
                                                                         });
 
@@ -565,7 +633,7 @@ define(['Enumerator', 'NoticeModel'],
 
             //列表漏斗
             {
-            
+
                 {
                     //选择部门
                     self.selectLineCompanyEvent = function (obj) {
@@ -708,7 +776,7 @@ define(['Enumerator', 'NoticeModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND"},
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                                 //{ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: line.InvOrganizationCode() },
                             ];
                             if (conditions) {
@@ -814,7 +882,7 @@ define(['Enumerator', 'NoticeModel'],
                     }
                 }
             }
-            
+
 
 
 

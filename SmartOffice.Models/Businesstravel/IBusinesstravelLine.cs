@@ -42,11 +42,6 @@ namespace SmartOffice.Models
         Enumerator.emTrafficType TrafficType { get; set; }
 
         /// <summary>
-        /// 报销日期
-        /// </summary>
-        System.DateTime DocDate { get; set; }
-
-        /// <summary>
         /// 报销类型
         /// </summary>
         System.String ReimbursementTypeCode { get; set; }
@@ -55,6 +50,16 @@ namespace SmartOffice.Models
         /// 报销类型名称
         /// </summary>
         System.String ReimbursementTypeName { get; set; }
+
+        /// <summary>
+        /// 金额
+        /// </summary>
+        System.Decimal Amount { get; set; }
+
+        /// <summary>
+        /// 单据张数
+        /// </summary>
+        System.Int32? Count { get; set; }
 
         /// <summary>
         /// 发票类型
@@ -69,27 +74,37 @@ namespace SmartOffice.Models
         /// <summary>
         /// 税率
         /// </summary>
-        System.Decimal VatRate { get; set; }
+        System.Decimal? VatRate { get; set; }
+
+        /// <summary>
+        /// 不含税金额
+        /// </summary>
+        System.Decimal? AmountBeforeVat { get; set; }
+
+        /// <summary>
+        /// 税额
+        /// </summary>
+        System.Decimal? AmountVat { get; set; }
+
+        /// <summary>
+        /// 开票日期
+        /// </summary>
+        System.DateTime? InvoiceDate { get; set; }
+
+        /// <summary>
+        /// 发票代码
+        /// </summary>
+        System.String InvoiceCode { get; set; }
+
+        /// <summary>
+        /// 发票号码
+        /// </summary>
+        System.String InvoiceNo { get; set; }
 
         /// <summary>
         /// 币种
         /// </summary>
         System.String Currency { get; set; }
-
-        /// <summary>
-        /// 金额
-        /// </summary>
-        System.Decimal Amount { get; set; }
-
-        /// <summary>
-        /// 含税金额
-        /// </summary>
-        System.Decimal? AmountVat { get; set; }
-
-        /// <summary>
-        /// 单据张数
-        /// </summary>
-        System.Int32? Count { get; set; }
 
         /// <summary>
         /// 图片名称

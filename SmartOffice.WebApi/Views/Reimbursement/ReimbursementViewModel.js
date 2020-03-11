@@ -160,8 +160,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                 console.log("line computed ReimbursementLine");
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
-                                    self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
-                                    self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                    self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
+                                    self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                 }
                             }
@@ -578,14 +578,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                         reimbursementDividing.UIStatus("Delete");
                                         DeleteDataList3.push(reimbursementDividing);
                                         self.Reimbursement.UIStatus("Modify");
-                                    } else {
-                                        console.log("reimbursementDividing.UIStatus() === 'New'");
-                                    }
-
+                                    } 
                                 });
                                 self.Reimbursement.ReimbursementDividingLines([]);
-                            } else {
-                                console.log("不需要清空分摊明细");
                             }
                         } catch (e) {
                             app.message(e);
@@ -915,100 +910,6 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                     }
                 }
 
-                //上传文件
-                self.uploadComplatedEvent = function (line, fileObject) {
-                    try {
-                        debugger
-                        line.Imgs(fileObject.filePath);
-                        line.ImgName(fileObject.rawFileName);
-                        line.AmountBeforeVat(fileObject.invoiceResult[0].Invoices[0].Vat);
-                        line.AmountVat(fileObject.invoiceResult[0].Invoices[0].AmountVat);
-                        line.InvoiceCode(fileObject.invoiceResult[0].Invoices[0].InvoiceCode);
-                        line.InvoiceNo(fileObject.invoiceResult[0].Invoices[0].InvoiceNo);
-                        line.InvoiceDate(fileObject.invoiceResult[0].Invoices[0].InvoiceDate);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //显示上传文件的二维码
-                self.showUploaderQRCodeEvent = function (line) {
-                    try {
-
-                        var htmlContent = Common.Utilities.getHtmlString("publicPage/qrcode.html");
-                        //使用正则全部匹配
-                        var reg = new RegExp("HtmlStringTemplate", "g");
-
-                        var newString = Common.Utilities.guid();
-                        htmlContent = htmlContent.replace(reg, newString);
-
-                        var intvalue = -1;
-                        var args = {
-                            init: {
-                                htmlContent: htmlContent,
-                                data: {
-                                    qrcodeId: newString
-                                },
-                                initialize: function (msgSelf) {
-                                    var _self = msgSelf;
-
-                                    //创建临时文件
-                                    Common.Utilities.ajaxAsync("api/TempFile/CreateTempFile", newString.toString());
-
-                                    //检查用户在手机端有没有上传
-                                    intvalue = setInterval(function () {
-                                        try {
-                                            Common.Utilities.ajax("api/TempFile/GetTempFile", JSON.stringify(newString.toString()), function (response) {
-
-                                                if (response.RecordCount >= 1) {
-                                                    clearInterval(intvalue);
-
-                                                    line.ImgName(response.data.FileName);
-                                                    line.Imgs(response.data.FilePath);
-
-                                                    _self.closing();
-                                                }
-                                            });
-                                        }
-                                        catch (e) {
-                                            clearInterval(intvalue);
-                                            _self.closing();
-                                        }
-                                    }, 500);
-
-                                }
-                            },
-                            bindEventHandle: {
-
-                                cancel: function () {
-                                    var thisSelf = this;
-
-                                    console.log("clearInterval");
-                                    // 执行一些动作...
-                                    clearInterval(intvalue);
-                                    thisSelf.closing();
-                                }
-                            }
-                        };
-                        Common.message.ShowNoTitle(app, args);
-
-                        //console.log("qrcode");
-                        var qrcode = new QRCode(document.getElementById(newString), {
-                            text: location.origin + "/publicPage/uploader.html?code=" + newString,
-                            width: 256,
-                            height: 256,
-                            colorDark: "#000000",
-                            colorLight: "#ffffff",
-                            correctLevel: QRCode.CorrectLevel.H
-                        });
-                        //console.log(qrcode);
-
-                    } catch (e) {
-                        app.message(e);
-                    }
-                    return false;
-                }
-
                 //保存发票信息
                 self.InvoiceUploaderEvent = function () {
                     try {
@@ -1022,7 +923,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                             }
                         });
                         if (flag) {
-                            self.Reimbursement.IsWaitInvoice('Yes');
+                            self.Reimbursement.IsWaitInvoice('No');
 
                             Common.Utilities.ajax("api/Reimbursement/SaveInvoice", ko.toJSON(self.Reimbursement),
                                 //执行成功
@@ -1047,6 +948,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                 },
                                 //执行错误
                                 function (e) {
+                                    self.Reimbursement.IsWaitInvoice('Yes');
                                     app.message(e);
                                 }
                             );

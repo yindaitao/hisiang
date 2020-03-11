@@ -45,6 +45,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
             //借款余额
             self.borrowBalance = ko.observable(0);
 
+            self.isWaitInvoiceUploadFlag = ko.observable(false);
+
             //合计计算
             self.sum = {
                 //分摊明细数量
@@ -967,18 +969,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 }
 
 
-                //上传文件
-                self.uploadComplatedEvent = function (line, fileObject) {
-                    try {
-                        var files = "";
-                        line.Imgs(files + fileObject[0].filePath);
-                        line.ImgName(files + fileObject[0].rawFileName);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-
                 //审批过程
                 self.approveProcessEvent = function () {
                     try {
@@ -1306,82 +1296,55 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     }
                 }
 
-                //显示上传文件的二维码
-                self.showUploaderQRCodeEvent = function (line) {
+
+                //保存发票信息
+                self.InvoiceUploaderEvent = function () {
                     try {
-
-                        var htmlContent = Common.Utilities.getHtmlString("publicPage/qrcode.html");
-                        //使用正则全部匹配
-                        var reg = new RegExp("HtmlStringTemplate", "g");
-
-                        var newString = Common.Utilities.guid();
-                        htmlContent = htmlContent.replace(reg, newString);
-
-                        var intvalue = -1;
-                        var args = {
-                            init: {
-                                htmlContent: htmlContent,
-                                data: {
-                                    qrcodeId: newString
-                                },
-                                initialize: function (msgSelf) {
-                                    var _self = msgSelf;
-
-                                    //创建临时文件
-                                    Common.Utilities.ajaxAsync("api/TempFile/CreateTempFile", newString.toString());
-
-                                    //检查用户在手机端有没有上传
-                                    intvalue = setInterval(function () {
-                                        try {
-                                            Common.Utilities.ajax("api/TempFile/GetTempFile", JSON.stringify(newString.toString()), function (response) {
-
-                                                if (response.RecordCount >= 1) {
-                                                    clearInterval(intvalue);
-
-                                                    line.ImgName(response.data.FileName);
-                                                    line.Imgs(response.data.FilePath);
-
-                                                    _self.closing();
-                                                }
-                                            });
-                                        }
-                                        catch (e) {
-                                            clearInterval(intvalue);
-                                            _self.closing();
-                                        }
-                                    }, 500);
-
-                                }
-                            },
-                            bindEventHandle: {
-
-                                cancel: function () {
-                                    var thisSelf = this;
-
-                                    console.log("clearInterval");
-                                    // 执行一些动作...
-                                    clearInterval(intvalue);
-                                    thisSelf.closing();
+                        var flag = true;
+                        $.each(self.ReimbursementRequest.ReimbursementRequestLines(), function (index, data) {
+                            if (Common.Utilities.isEmpty(data.VatName()) === false && data.VatCode() !== '22') {
+                                if (Common.Utilities.isEmpty(data.AmountBeforeVat()) || Common.Utilities.isEmpty(data.InvoiceCode()) || Common.Utilities.isEmpty(data.InvoiceNo())) {
+                                    flag = false;
+                                    return false;
                                 }
                             }
-                        };
-                        Common.message.ShowNoTitle(app, args);
-
-                        //console.log("qrcode");
-                        var qrcode = new QRCode(document.getElementById(newString), {
-                            text: location.origin + "/publicPage/uploader.html?code=" + newString,
-                            width: 256,
-                            height: 256,
-                            colorDark: "#000000",
-                            colorLight: "#ffffff",
-                            correctLevel: QRCode.CorrectLevel.H
                         });
-                        //console.log(qrcode);
+                        if (flag) {
+                            self.ReimbursementRequest.IsWaitInvoice('No');
+
+                            Common.Utilities.ajax("api/ReimbursementRequest/SaveInvoice", ko.toJSON(self.ReimbursementRequest),
+                                //执行成功
+                                function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        dataloading(response.data.DocEntry);
+                                        if (options.Method === "Search") {
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
+                                        }
+                                        else {
+                                            options.Models.splice(0, 0, new myModel.Borrow(response.data));
+                                            self.isSave(false);
+                                        }
+                                        toastr.success('保存成功!');
+                                        app.loading(false);
+                                    }
+                                    else {
+                                        app.message(response.data);
+                                    }
+                                },
+                                //执行错误
+                                function (e) {
+                                    self.ReimbursementRequest.IsWaitInvoice('Yes');
+                                    app.message(e);
+                                }
+                            );
+
+                        }
 
                     } catch (e) {
                         app.message(e);
                     }
-                    return false;
                 }
 
             }

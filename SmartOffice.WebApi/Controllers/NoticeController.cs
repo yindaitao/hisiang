@@ -28,7 +28,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new NoticeManager();
-                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {

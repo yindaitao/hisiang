@@ -205,13 +205,17 @@ namespace MagicBox.BusinessLogic
                                         newLine.TrafficType = oldLine.TrafficType;
                                         newLine.Amount = oldLine.Amount;
                                         newLine.Count = oldLine.Count;
-                                        newLine.DocDate = oldLine.DocDate;
                                         newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
                                         newLine.VatCode = oldLine.VatCode;
                                         newLine.VatRate = oldLine.VatRate;
                                         newLine.Currency = oldLine.Currency;
                                         newLine.ImgName = oldLine.ImgName;
                                         newLine.Imgs = oldLine.Imgs;
+                                        newLine.InvoiceDate = oldLine.InvoiceDate;
+                                        newLine.InvoiceNo = oldLine.InvoiceNo;
+                                        newLine.InvoiceCode = oldLine.InvoiceCode;
+                                        newLine.AmountBeforeVat = oldLine.AmountBeforeVat;
+                                        newLine.AmountVat = oldLine.AmountVat;
                                     }
                                     foreach (var item in request.BusinessTravelRequestRepaymentLines)//冲销明细
                                     {

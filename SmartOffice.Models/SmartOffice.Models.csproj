@@ -94,6 +94,8 @@
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHoliday.cs" />
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLine.cs" />
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLines.cs" />
+    <Compile Include="InvoiceNoCheck\InvoiceCodeQuery.cs" />
+    <Compile Include="InvoiceNoCheck\IInvoiceCodeQuery.cs" />
     <Compile Include="Backlog\Backlog.cs" />
     <Compile Include="Backlog\IBacklog.cs" />
     <Compile Include="Bank\Bank.cs" />
