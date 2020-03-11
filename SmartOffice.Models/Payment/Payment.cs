@@ -702,6 +702,27 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 附件名称
+        /// </summary>
+        [PropertyMapping(FieldName = "EnclosureName", DbType = typeof(String))]
+        public System.String EnclosureName
+        {
+            get { return this.GetPropertyValue<System.String>("EnclosureName"); }
+            set { this.SetPropertyValue<System.String>("EnclosureName", value); }
+        }
+
+        /// <summary>
+        /// 后补发票
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsWaitInvoice", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsWaitInvoice
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsWaitInvoice"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsWaitInvoice", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

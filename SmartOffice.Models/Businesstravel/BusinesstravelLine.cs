@@ -181,17 +181,6 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
-        /// 报销日期
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "DocDate", DbType = typeof(DateTime))]
-        public System.DateTime DocDate
-        {
-            get { return this.GetPropertyValue<System.DateTime>("DocDate"); }
-            set { this.SetPropertyValue<System.DateTime>("DocDate", value); }
-        }
-
-        /// <summary>
         /// 报销类型
         /// </summary>
         [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String))]
@@ -212,6 +201,26 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 金额
+        /// </summary>
+        [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
+        public System.Decimal Amount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("Amount"); }
+            set { this.SetPropertyValue<System.Decimal>("Amount", value); }
+        }
+
+        /// <summary>
+        /// 单据张数
+        /// </summary>
+        [PropertyMapping(FieldName = "Count", DbType = typeof(Int32))]
+        public System.Int32? Count
+        {
+            get { return this.GetPropertyValue<System.Int32?>("Count"); }
+            set { this.SetPropertyValue<System.Int32?>("Count", value); }
+        }
+
+        /// <summary>
         /// 发票类型
         /// </summary>
         [PropertyMapping(FieldName = "VatCode", DbType = typeof(String), DefaultValue = "1")]
@@ -224,7 +233,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 发票类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "VatName", DbType = typeof(String), DefaultValue = "1", IsLink = true, LinkTable = "Vat", ShowField = "Name", LeftField = "VatCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "VatName", DbType = typeof(String), IsLink = true, LinkTable = "Vat", ShowField = "Name", LeftField = "VatCode", RightField = "Code")]
         public System.String VatName
         {
             get { return this.GetPropertyValue<System.String>("VatName"); }
@@ -235,10 +244,60 @@ namespace SmartOffice.Models
         /// 税率
         /// </summary>
         [PropertyMapping(FieldName = "VatRate", DbType = typeof(Decimal))]
-        public System.Decimal VatRate
+        public System.Decimal? VatRate
         {
-            get { return this.GetPropertyValue<System.Decimal>("VatRate"); }
-            set { this.SetPropertyValue<System.Decimal>("VatRate", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("VatRate"); }
+            set { this.SetPropertyValue<System.Decimal?>("VatRate", value); }
+        }
+
+        /// <summary>
+        /// 不含税金额
+        /// </summary>
+        [PropertyMapping(FieldName = "AmountBeforeVat", DbType = typeof(Decimal))]
+        public System.Decimal? AmountBeforeVat
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("AmountBeforeVat"); }
+            set { this.SetPropertyValue<System.Decimal?>("AmountBeforeVat", value); }
+        }
+
+        /// <summary>
+        /// 税额
+        /// </summary>
+        [PropertyMapping(FieldName = "AmountVat", DbType = typeof(Decimal))]
+        public System.Decimal? AmountVat
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("AmountVat"); }
+            set { this.SetPropertyValue<System.Decimal?>("AmountVat", value); }
+        }
+
+        /// <summary>
+        /// 开票日期
+        /// </summary>
+        [PropertyMapping(FieldName = "InvoiceDate", DbType = typeof(DateTime))]
+        public System.DateTime? InvoiceDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("InvoiceDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("InvoiceDate", value); }
+        }
+
+        /// <summary>
+        /// 发票代码
+        /// </summary>
+        [PropertyMapping(FieldName = "InvoiceCode", DbType = typeof(String))]
+        public System.String InvoiceCode
+        {
+            get { return this.GetPropertyValue<System.String>("InvoiceCode"); }
+            set { this.SetPropertyValue<System.String>("InvoiceCode", value); }
+        }
+
+        /// <summary>
+        /// 发票号码
+        /// </summary>
+        [PropertyMapping(FieldName = "InvoiceNo", DbType = typeof(String))]
+        public System.String InvoiceNo
+        {
+            get { return this.GetPropertyValue<System.String>("InvoiceNo"); }
+            set { this.SetPropertyValue<System.String>("InvoiceNo", value); }
         }
 
         /// <summary>
@@ -249,36 +308,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("Currency"); }
             set { this.SetPropertyValue<System.String>("Currency", value); }
-        }
-
-        /// <summary>
-        /// 金额
-        /// </summary>
-        [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
-        public System.Decimal Amount
-        {
-            get { return this.GetPropertyValue<System.Decimal>("Amount"); }
-            set { this.SetPropertyValue<System.Decimal>("Amount", value); }
-        }
-
-        /// <summary>
-        /// 含税金额
-        /// </summary>
-        [PropertyMapping(FieldName = "AmountVat", DbType = typeof(Decimal))]
-        public System.Decimal? AmountVat
-        {
-            get { return this.GetPropertyValue<System.Decimal?>("AmountVat"); }
-            set { this.SetPropertyValue<System.Decimal?>("AmountVat", value); }
-        }
-
-        /// <summary>
-        /// 单据张数
-        /// </summary>
-        [PropertyMapping(FieldName = "Count", DbType = typeof(Int32))]
-        public System.Int32? Count
-        {
-            get { return this.GetPropertyValue<System.Int32?>("Count"); }
-            set { this.SetPropertyValue<System.Int32?>("Count", value); }
         }
 
         /// <summary>

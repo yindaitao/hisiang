@@ -261,10 +261,18 @@ namespace SmartOffice.Models
         /// </summary>
         System.String Enclosure { get; set; }
 
-        #endregion
-        #region Collection
+        /// <summary>
+        /// 附件名称
+        /// </summary>
+        System.String EnclosureName { get; set; }
+
+        /// <summary>
+        /// 后补发票
+        /// </summary>
+        Enumerator.emYesOrNo IsWaitInvoice { get; set; }
 
         #endregion
+
         #region Collection
 
         /// <summary>

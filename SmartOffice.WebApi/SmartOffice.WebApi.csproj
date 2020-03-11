@@ -157,6 +157,10 @@
     <Content Include="components\DataTime\GridViewDataTime.html" />
     <Content Include="components\fileUpload\myUpload.html" />
     <Content Include="components\fileUpload\myUpload.js" />
+    <Content Include="components\GetPositionLatLng\GetPositionLatLng.css" />
+    <Content Include="components\GetPositionLatLng\GetPositionLatLng.html" />
+    <Content Include="components\GetPositionLatLng\GetPositionLatLng.js" />
+    <Content Include="components\GetPositionLatLng\GetPositionLatLngManager.js" />
     <Content Include="components\ImageListShow\ImageListShow.css" />
     <Content Include="components\ImageListShow\ImageListShow.html" />
     <Content Include="components\ImageListShow\ImageListShow.js" />
