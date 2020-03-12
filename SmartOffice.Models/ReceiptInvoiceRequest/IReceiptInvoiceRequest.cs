@@ -2,7 +2,7 @@ using System;
 using MagicBox;
 using MagicBox.Core;
 
-namespace SmartOffice.Models.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 收款开票申请
@@ -64,42 +64,7 @@ namespace SmartOffice.Models.Models
         /// <summary>
         /// 发票类型
         /// </summary>
-        System.String  VatType { get; set; }
-        
-        /// <summary>
-        /// 发票类型名称
-        /// </summary>
-        System.String  VatTypeName { get; set; }
-        
-        /// <summary>
-        /// 发票类型
-        /// </summary>
         Enumerator.emInvoice  InvoiceType { get; set; }
-        
-        /// <summary>
-        /// 税率
-        /// </summary>
-        System.Decimal  VatRate { get; set; }
-        
-        /// <summary>
-        /// 开票日期
-        /// </summary>
-        System.DateTime?  InvoiceDate { get; set; }
-        
-        /// <summary>
-        /// 币种
-        /// </summary>
-        System.String  Currency { get; set; }
-        
-        /// <summary>
-        /// 图片名称
-        /// </summary>
-        System.String  ImgName { get; set; }
-        
-        /// <summary>
-        /// 图片路径
-        /// </summary>
-        System.String  Imgs { get; set; }
         
         /// <summary>
         /// 发票抬头

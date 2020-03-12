@@ -1212,6 +1212,72 @@ namespace SmartOffice
             ChangeShifts,
 
         }
+
+        /// <summary>
+        /// 开票状态
+        /// </summary>
+        public enum emInvoiceStatus
+        {
+
+            [Value("I")]
+            [Description("操作中")]
+            Imperfect,
+
+            [Value("A")]
+            [Description("已审核")]
+            Approval,
+
+            [Value("O")]
+            [Description("开票中")]
+            Ongoing,
+
+            [Value("F")]
+            [Description("已开票")]
+            Finished,
+
+            [Value("P")]
+            [Description("已收款")]
+            Payment,
+
+            [Value("C")]
+            [Description("作废")]
+            Canceled,
+        }
+
+        /// <summary>
+        /// 开票类型
+        /// </summary>
+        public enum emInvoiceTP
+        {
+
+            [Value("T")]
+            [Description("先票后款")]
+            Ticket,
+
+            [Value("P")]
+            [Description("先款后票")]
+            Payment,
+
+        }
+
+        /// <summary>
+        /// 发票类型
+        /// </summary>
+        public enum emInvoice
+        {
+
+            [Value("U")]
+            [Description("无")]
+            Undesired,
+
+            [Value("S")]
+            [Description("专票")]
+            Special,
+
+            [Value("G")]
+            [Description("普票")]
+            General,
+        }
     }
 }
 

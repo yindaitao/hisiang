@@ -376,6 +376,11 @@
     <Content Include="Views\Notice\MesNotice.html" />
     <Content Include="Views\Notice\checkNotice.html" />
     <Content Include="Views\Notice\checkNoticeViewModel.js" />
+    <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequest.css" />
+    <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequest.html" />
+    <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestList.html" />
+    <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestListViewModel.js" />
+    <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestViewModel.js" />
     <Content Include="Views\Source\Source.css" />
     <Content Include="Views\Source\SourceList.html" />
     <Content Include="Views\Source\SourceListViewModel.js" />
