@@ -5,7 +5,7 @@ using System.Text;
 using MagicBox;
 using MagicBox.Core;
 
-namespace SmartOffice.Models.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 收款发票 - 发票明细

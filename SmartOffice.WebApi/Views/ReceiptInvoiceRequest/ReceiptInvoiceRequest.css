@@ -1,0 +1,25 @@
+﻿
+.ReceiptInvoiceRequestList {
+    width: 850px;
+}
+
+.ReceiptInvoiceRequestList-gridview {
+    height: 500px;
+}
+
+.ReceiptInvoiceRequest-frame {
+    width: 950px;
+}
+
+.ReceiptInvoiceRequestLines-gridview {
+    height: 150px;
+}
+
+.ReceiptInvoiceRequestStatements-gridview {
+    height: 150px;
+}
+
+.ReceiptInvoiceRequestImage {
+    height: 92px !important;
+    width: 92px !important;
+}

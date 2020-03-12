@@ -5,7 +5,7 @@ using System.Text;
 using MagicBox;
 using MagicBox.Core;
 
-namespace SmartOffice.Models.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 收款开票申请
@@ -295,83 +295,12 @@ namespace SmartOffice.Models.Models
         /// <summary>
         /// 发票类型
         /// </summary>
-        [PropertyMapping(FieldName = "VatType", DbType = typeof(String))]
-        public System.String VatType
-        {
-            get { return this.GetPropertyValue<System.String>("VatType"); }
-            set { this.SetPropertyValue<System.String>("VatType", value); }
-        }
-        
-        /// <summary>
-        /// 发票类型名称
-        /// </summary>
-        [PropertyMapping(FieldName = "VatTypeName", DbType = typeof(String), IsLink = true, LinkTable = "IVatGroup", ShowField = "VatName", LeftField = "VatType", RightField = "VatCode")]
-        public System.String VatTypeName
-        {
-            get { return this.GetPropertyValue<System.String>("VatTypeName"); }
-            set { this.SetPropertyValue<System.String>("VatTypeName", value); }
-        }
-        
-        /// <summary>
-        /// 发票类型
-        /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "InvoiceType", DbType = typeof(String), DefaultValue = "S")]
         public Enumerator.emInvoice InvoiceType
         {
             get { return this.GetPropertyValue<Enumerator.emInvoice>("InvoiceType"); }
             set { this.SetPropertyValue<Enumerator.emInvoice>("InvoiceType", value); }
-        }
-        
-        /// <summary>
-        /// 税率
-        /// </summary>
-        [PropertyMapping(FieldName = "VatRate", DbType = typeof(Decimal))]
-        public System.Decimal VatRate
-        {
-            get { return this.GetPropertyValue<System.Decimal>("VatRate"); }
-            set { this.SetPropertyValue<System.Decimal>("VatRate", value); }
-        }
-        
-        /// <summary>
-        /// 开票日期
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "InvoiceDate", DbType = typeof(DateTime))]
-        public System.DateTime? InvoiceDate
-        {
-            get { return this.GetPropertyValue<System.DateTime?>("InvoiceDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("InvoiceDate", value); }
-        }
-        
-        /// <summary>
-        /// 币种
-        /// </summary>
-        [PropertyMapping(FieldName = "Currency", DbType = typeof(String))]
-        public System.String Currency
-        {
-            get { return this.GetPropertyValue<System.String>("Currency"); }
-            set { this.SetPropertyValue<System.String>("Currency", value); }
-        }
-        
-        /// <summary>
-        /// 图片名称
-        /// </summary>
-        [PropertyMapping(FieldName = "ImgName", DbType = typeof(String))]
-        public System.String ImgName
-        {
-            get { return this.GetPropertyValue<System.String>("ImgName"); }
-            set { this.SetPropertyValue<System.String>("ImgName", value); }
-        }
-        
-        /// <summary>
-        /// 图片路径
-        /// </summary>
-        [PropertyMapping(FieldName = "Imgs", DbType = typeof(String))]
-        public System.String Imgs
-        {
-            get { return this.GetPropertyValue<System.String>("Imgs"); }
-            set { this.SetPropertyValue<System.String>("Imgs", value); }
         }
         
         /// <summary>
