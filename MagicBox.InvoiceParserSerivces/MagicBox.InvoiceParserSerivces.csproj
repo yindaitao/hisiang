@@ -61,6 +61,7 @@
     <Compile Include="Models\Invoice\Invoice.cs" />
     <Compile Include="Models\Invoice\InvoiceDetail.cs" />
     <Compile Include="InvoiceList.cs" />
+    <Compile Include="Models\Train\Train.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -27,7 +27,7 @@ namespace MagicBox.InvoiceParserSerivces
             #region 重新封装
 
             var obj = objs.subMsgs.FirstOrDefault();
-            var invoiceJsonString = obj.result;
+            var invoiceJsonString = obj.result.ToString();
             if (obj.type == "增值税发票")
             {
                 foreach (var dic in InvoiceFieldMapping())
@@ -38,11 +38,11 @@ namespace MagicBox.InvoiceParserSerivces
             }
             if (obj.type == "火车票")
             {
-                foreach (var dic in HuochepiaoFieldMapping())
+                foreach (var dic in TrainFieldMapping())
                 {
                     invoiceJsonString = invoiceJsonString.Replace(dic.Key, dic.Value);
                 }
-                resultObj = InvoiceJSONParser(invoiceJsonString);
+                resultObj = TrainJSONParser(invoiceJsonString);
             }
             #endregion
             resultJSONString = Newtonsoft.Json.JsonConvert.SerializeObject(new
@@ -106,6 +106,45 @@ namespace MagicBox.InvoiceParserSerivces
             return inv;
         }
 
+        private static Train TrainJSONParser(string jsonString)
+        {
+            var de = Newtonsoft.Json.JsonConvert.DeserializeObject<TraDataEntity>(jsonString);
+            #region Train
+            var Tra = new Train
+            {
+                StartPlace = de.data.StartPlace,
+                EndPlace = de.data.EndPlace,
+                TrainNumber = de.data.TrainNumber,
+                StartPlaceCn = de.data.StartPlaceCn,
+                EndPlaceCn = de.data.EndPlaceCn,
+                StartTime = de.data.StartTime,
+                SeatNo = de.data.SeatNo,
+                Amount = de.data.Amount,
+                SeatType = de.data.SeatType,
+                Person = de.data.Person,
+                TicketNo = de.data.TicketNo
+            };
+            return Tra;
+            #endregion
+        }
+        //    #region line detail
+        //    foreach (var detail in de.data.InvoiceDetail)
+        //    {
+        //        inv.InvoiceDetail.Add(new InvoiceDetail
+        //        {
+        //            Item = detail.Item,
+        //            Standend = detail.Standend,
+        //            Unit = detail.Unit,
+        //            Qty = detail.Qty,
+        //            Price = detail.Price,
+        //            Amount = detail.Amount,
+        //            VatRate = detail.VatRate,
+        //            Vat = detail.Vat
+        //        });
+        //    }
+        //    #endregion
+
+
         #region 字段映射
         /// <summary>
         /// 发票字段映射
@@ -156,14 +195,14 @@ namespace MagicBox.InvoiceParserSerivces
         /// 火车票字段映射
         /// </summary>
         /// <returns></returns>
-        private static Dictionary<string, string> HuochepiaoFieldMapping()
+        private static Dictionary<string, string> TrainFieldMapping()
         {
             var dic = new Dictionary<string, string>();
             dic.Add("出发站", "StartPlace");
             dic.Add("到达站", "EndPlace");
-            dic.Add("车次", "Checi");
-            dic.Add("出发站拼音", "");
-            dic.Add("到达站拼音", "");
+            dic.Add("车次", "TrainNumber");
+            dic.Add("StartPlace拼音", "StartPlaceCn");
+            dic.Add("EndPlace拼音", "EndPlaceCn");
             dic.Add("开车时间", "StartTime");
             dic.Add("座位号", "SeatNo");
             dic.Add("票价", "Amount");
@@ -292,7 +331,7 @@ namespace MagicBox.InvoiceParserSerivces
         private class JsonData
         {
             public int index { get; set; }
-            public string result { get; set; }
+            public object result { get; set; }
             public string type { get; set; }
         }
 
@@ -304,8 +343,32 @@ namespace MagicBox.InvoiceParserSerivces
         {
             public InvEntity data { get; set; }
         }
+        /// <summary>
+        /// 火车票实体中间层
+        /// </summary>
+        private class TraDataEntity
+        {
+            public TraEntity data { get; set; }
+        }
 
         #region 增值税发票
+        /// <summary>
+        /// 火发票实体
+        /// </summary>
+        private class TraEntity 
+        {
+            public string StartPlace { get; set; }
+            public string EndPlace { get; set; }
+            public string TrainNumber { get; set; }
+            public string StartPlaceCn { get; set; }
+            public string EndPlaceCn { get; set; }
+            public string StartTime { get; set; }
+            public string SeatNo { get; set; }
+            public string Amount { get; set; }
+            public string SeatType { get; set; }
+            public string Person { get; set; }
+            public string TicketNo { get; set; }
+        }
         /// <summary>
         /// 发票实体
         /// </summary>
