@@ -56,6 +56,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AlertHandlingTests.cs" />
+    <Compile Include="AliInvoiceServiceTests.cs" />
     <Compile Include="UnitTest1.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -64,6 +65,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\MagicBox.InvoiceParserSerivces\MagicBox.InvoiceParserSerivces.csproj">
+      <Project>{2A95B34C-E43B-42F7-A49B-A1F27F4CDB36}</Project>
+      <Name>MagicBox.InvoiceParserSerivces</Name>
+    </ProjectReference>
     <ProjectReference Include="..\SmartOffice.ExternalApproveServices\SmartOffice.ExternalApproveServices.csproj">
       <Project>{2ca8c652-5ce0-4477-bb86-5f5e261cc1bc}</Project>
       <Name>SmartOffice.ExternalApproveServices</Name>

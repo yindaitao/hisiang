@@ -18,12 +18,178 @@ namespace MagicBox.InvoiceParserSerivces
     public class AliInvoiceService
     {
 
+
+        public static string JSONParser(string jsonString)
+        {
+            var resultJSONString = string.Empty;
+            object resultObj = null;
+            var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<JsonResult>(jsonString);
+            #region 重新封装
+
+            var obj = objs.subMsgs.FirstOrDefault();
+            var invoiceJsonString = obj.result;
+            if (obj.type == "增值税发票")
+            {
+                foreach (var dic in InvoiceFieldMapping())
+                {
+                    invoiceJsonString = invoiceJsonString.Replace(dic.Key, dic.Value);
+                }
+                resultObj = InvoiceJSONParser(invoiceJsonString);
+            }
+            if (obj.type == "火车票")
+            {
+                foreach (var dic in HuochepiaoFieldMapping())
+                {
+                    invoiceJsonString = invoiceJsonString.Replace(dic.Key, dic.Value);
+                }
+                resultObj = InvoiceJSONParser(invoiceJsonString);
+            }
+            #endregion
+            resultJSONString = Newtonsoft.Json.JsonConvert.SerializeObject(new
+            {
+                type = obj.type,
+                data = resultObj
+            });
+            return resultJSONString;
+        }
+
+        private static Invoice InvoiceJSONParser(string jsonString)
+        {
+            var de = Newtonsoft.Json.JsonConvert.DeserializeObject<DataEntity>(jsonString);
+            #region invoice
+            var inv = new Invoice
+            {
+                InvoiceCode = de.data.InvoiceCode,
+                InvoiceNo = de.data.InvoiceNo,
+                InvoiceDate = de.data.InvoiceDate,
+                CheckCode = de.data.CheckCode,
+                Amount = de.data.Amount,
+                AmountZH = de.data.AmountZH,
+                AmountVat = de.data.AmountVat,
+                Vat = de.data.Vat,
+                VendorName = de.data.VendorName,
+                VendorTaxNo = de.data.VendorTaxNo,
+                VendorAdd = de.data.VendorAdd,
+                VendorBank = de.data.VendorBank,
+                SaleName = de.data.SaleName,
+                SaleTaxNo = de.data.SaleTaxNo,
+                SaleAdd = de.data.SaleAdd,
+                SaleBank = de.data.SaleBank,
+                PeperNo = de.data.PeperNo,
+                InvoiceType = de.data.InvoiceType,
+                InvoiceDetail = new List<InvoiceDetail>(),
+                Batch = de.data.InvoiceInfo.Batch,
+                Year = de.data.InvoiceInfo.Year,
+                TaxHome = de.data.InvoiceInfo.TaxHome,
+                InvoiceIndustry = de.data.InvoiceInfo.InvoiceIndustry,
+                Denomination = de.data.InvoiceInfo.Denomination,
+                Area = de.data.InvoiceInfo.Area,
+                InvoiceCategory = de.data.InvoiceInfo.InvoiceCategory
+            };
+            #region line detail
+            foreach (var detail in de.data.InvoiceDetail)
+            {
+                inv.InvoiceDetail.Add(new InvoiceDetail
+                {
+                    Item = detail.Item,
+                    Standend = detail.Standend,
+                    Unit = detail.Unit,
+                    Qty = detail.Qty,
+                    Price = detail.Price,
+                    Amount = detail.Amount,
+                    VatRate = detail.VatRate,
+                    Vat = detail.Vat
+                });
+            }
+            #endregion
+            #endregion
+            return inv;
+        }
+
+        #region 字段映射
+        /// <summary>
+        /// 发票字段映射
+        /// </summary>
+        /// <returns></returns>
+        private static Dictionary<string, string> InvoiceFieldMapping()
+        {
+            var dic = new Dictionary<string, string>();
+            dic.Add("发票代码", "InvoiceCode");
+            dic.Add("发票号码", "InvoiceNo");
+            dic.Add("开票日期", "InvoiceDate");
+            dic.Add("校验码", "CheckCode");
+            dic.Add("发票金额", "Amount");
+            dic.Add("大写金额", "AmountZH");
+            dic.Add("发票税额", "AmountVat");
+            dic.Add("不含税金额", "Vat");
+            dic.Add("受票方名称", "VendorName");
+            dic.Add("受票方税号", "VendorTaxNo");
+            dic.Add("受票方地址、电话", "VendorAdd");
+            dic.Add("受票方开户行、账号", "VendorBank");
+            dic.Add("销售方名称", "SaleName");
+            dic.Add("销售方税号", "SaleTaxNo");
+            dic.Add("销售方地址、电话", "SaleAdd");
+            dic.Add("销售方开户行、账号", "SaleBank");
+            dic.Add("联次", "PeperNo");
+            dic.Add("发票类型", "InvoiceType");
+            dic.Add("发票详单", "InvoiceDetail");
+            dic.Add("货物或应税劳务、服务名称", "Item");
+            dic.Add("规格型号", "Standend");
+            dic.Add("单位", "Unit");
+            dic.Add("数量", "Qty");
+            dic.Add("单价", "Price");
+            dic.Add("金额", "Amount");
+            dic.Add("税率", "VatRate");
+            dic.Add("税额", "Vat");
+            dic.Add("InvoiceCode解析", "InvoiceInfo");
+            dic.Add("批次号", "Batch");
+            dic.Add("年份", "Year");
+            dic.Add("税务局代码", "TaxHome");
+            dic.Add("发票行业代码", "InvoiceIndustry");
+            dic.Add("金额版", "Denomination");
+            dic.Add("行政区划代码", "Area");
+            dic.Add("发票类别代码", "InvoiceCategory");
+            return dic;
+        }
+
+        /// <summary>
+        /// 火车票字段映射
+        /// </summary>
+        /// <returns></returns>
+        private static Dictionary<string, string> HuochepiaoFieldMapping()
+        {
+            var dic = new Dictionary<string, string>();
+            dic.Add("出发站", "StartPlace");
+            dic.Add("到达站", "EndPlace");
+            dic.Add("车次", "Checi");
+            dic.Add("出发站拼音", "");
+            dic.Add("到达站拼音", "");
+            dic.Add("开车时间", "StartTime");
+            dic.Add("座位号", "SeatNo");
+            dic.Add("票价", "Amount");
+            dic.Add("座位类型", "SeatType");
+            dic.Add("旅客信息", "Person");
+            dic.Add("票号", "TicketNo");
+            return dic;
+        }
+        #endregion
+
+
+
+        #region
         private const String host = "https://ocrapi-mixed-multi-invoice.taobao.com";
         private const String path = "/ocrservice/mixedMultiInvoice";
         private const String method = "POST";
         private const String appcode = "af7fe7e62cc1456cb75e0cc406a72507";
+        #endregion
 
-        public static List<InvoiceList> ImageParser(string base64String)
+        #region parser
+        /// <summary>
+        /// /
+        /// </summary>
+        /// <param name="base64String"></param>
+        /// <returns></returns>
+        public static string ImageParser(string base64String)
         {
             var rb = new RequestBody
             {
@@ -73,88 +239,22 @@ namespace MagicBox.InvoiceParserSerivces
             var reader = new StreamReader(stream, Encoding.GetEncoding("utf-8"));
             var jsonString = reader.ReadToEnd();
             #region 解析
-
             var er = Newtonsoft.Json.JsonConvert.DeserializeObject<errorResult>(jsonString);
             if (er.error_code != null && er.error_msg != null) throw new Exception($"code:{er.error_code};msg:{er.error_msg}");
-
             #endregion
-            foreach (var dic in fieldMapping())
-            {
-                jsonString = jsonString.Replace(dic.Key, dic.Value);
-            }
-            var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<JsonEntity>(jsonString);
-            #region 重新封装
-            var invoiceList = new List<InvoiceList>();
-            foreach (var obj in objs.subMsgs)
-            {
-                #region invoice
-                var inv = new Invoice
-                {
-                    InvoiceCode = obj.result.data.InvoiceCode,
-                    InvoiceNo = obj.result.data.InvoiceNo,
-                    InvoiceDate = obj.result.data.InvoiceDate,
-                    CheckCode = obj.result.data.CheckCode,
-                    Amount = obj.result.data.Amount,
-                    AmountZH = obj.result.data.AmountZH,
-                    AmountVat = obj.result.data.AmountVat,
-                    Vat = obj.result.data.Vat,
-                    VendorName = obj.result.data.VendorName,
-                    VendorTaxNo = obj.result.data.VendorTaxNo,
-                    VendorAdd = obj.result.data.VendorAdd,
-                    VendorBank = obj.result.data.VendorBank,
-                    SaleName = obj.result.data.SaleName,
-                    SaleTaxNo = obj.result.data.SaleTaxNo,
-                    SaleAdd = obj.result.data.SaleAdd,
-                    SaleBank = obj.result.data.SaleBank,
-                    PeperNo = obj.result.data.PeperNo,
-                    InvoiceType = obj.result.data.InvoiceType,
-                    InvoiceDetail = new List<InvoiceDetail>(),
-                    Batch = obj.result.data.InvoiceInfo.Batch,
-                    Year = obj.result.data.InvoiceInfo.Year,
-                    TaxHome = obj.result.data.InvoiceInfo.TaxHome,
-                    InvoiceIndustry = obj.result.data.InvoiceInfo.InvoiceIndustry,
-                    Denomination = obj.result.data.InvoiceInfo.Denomination,
-                    Area = obj.result.data.InvoiceInfo.Area,
-                    InvoiceCategory = obj.result.data.InvoiceInfo.InvoiceCategory
-                };
-                #region line detail
-                foreach (var detail in obj.result.data.InvoiceDetail)
-                {
-                    inv.InvoiceDetail.Add(new InvoiceDetail
-                    {
-                        Item = detail.Item,
-                        Standend = detail.Standend,
-                        Unit = detail.Unit,
-                        Qty = detail.Qty,
-                        Price = detail.Price,
-                        Amount = detail.Amount,
-                        VatRate = detail.VatRate,
-                        Vat = detail.Vat
-                    });
-                }
-                #endregion
-                #endregion
-
-                var invs = new List<Invoice>
-                    {
-                        inv
-                    };
-                invoiceList.Add(new InvoiceList
-                {
-                    index = obj.index,
-                    Invoices = invs
-                });
-
-            }
-            #endregion
-            return invoiceList;
+            var resultJSONString = JSONParser(jsonString);
+            return resultJSONString;
         }
+
 
         private static bool CheckValidationResult(object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors errors)
         {
             return true;
         }
 
+        /// <summary>
+        /// 请求参数
+        /// </summary>
         private class RequestBody
         {
             //图像数据：base64编码，要求base64编码后大小不超过4M，最短边至少15px，最长边最大4096px，支持jpg/png/bmp格式，和url参数只能同时存在一个
@@ -173,80 +273,39 @@ namespace MagicBox.InvoiceParserSerivces
             public bool sortPage { get; set; }
         }
 
-
-        /// <summary>
-        /// 字段映射
-        /// </summary>
-        /// <returns></returns>
-        private static Dictionary<string, string> fieldMapping()
-        {
-            var dic = new Dictionary<string, string>();
-            dic.Add("发票代码", "InvoiceCode");
-            dic.Add("发票号码", "InvoiceNo");
-            dic.Add("开票日期", "InvoiceDate");
-            dic.Add("校验码", "CheckCode");
-            dic.Add("发票金额", "Amount");
-            dic.Add("大写金额", "AmountZH");
-            dic.Add("发票税额", "AmountVat");
-            dic.Add("不含税金额", "Vat");
-            dic.Add("受票方名称", "VendorName");
-            dic.Add("受票方税号", "VendorTaxNo");
-            dic.Add("受票方地址、电话", "VendorAdd");
-            dic.Add("受票方开户行、账号", "VendorBank");
-            dic.Add("销售方名称", "SaleName");
-            dic.Add("销售方税号", "SaleTaxNo");
-            dic.Add("销售方地址、电话", "SaleAdd");
-            dic.Add("销售方开户行、账号", "SaleBank");
-            dic.Add("联次", "PeperNo");
-            dic.Add("发票类型", "InvoiceType");
-            dic.Add("发票详单", "InvoiceDetail");
-            dic.Add("货物或应税劳务、服务名称", "Item");
-            dic.Add("规格型号", "Standend");
-            dic.Add("单位", "Unit");
-            dic.Add("数量", "Qty");
-            dic.Add("单价", "Price");
-            dic.Add("金额", "Amount");
-            dic.Add("税率", "VatRate");
-            dic.Add("税额", "Vat");
-            dic.Add("InvoiceCode解析", "InvoiceInfo");
-            dic.Add("批次号", "Batch");
-            dic.Add("年份", "Year");
-            dic.Add("税务局代码", "TaxHome");
-            dic.Add("发票行业代码", "InvoiceIndustry");
-            dic.Add("金额版", "Denomination");
-            dic.Add("行政区划代码", "Area");
-            dic.Add("发票类别代码", "InvoiceCategory");
-            return dic;
-        }
+        #endregion
 
         #region model
-        #region invoice model
+        #region JSON model
         /// <summary>
         /// JSON对象
         /// </summary>
-        private class JsonEntity
+        private class JsonResult
         {
             public int count { get; set; }
-            public List<InvResult> subMsgs { get; set; }
+            public List<JsonData> subMsgs { get; set; }
         }
 
         /// <summary>
         /// 发票
         /// </summary>
-        private class InvResult
+        private class JsonData
         {
             public int index { get; set; }
-            public InvMidEntity result { get; set; }
+            public string result { get; set; }
+            public string type { get; set; }
         }
 
+        #endregion
         /// <summary>
         /// 发票实体中间层
         /// </summary>
-        private class InvMidEntity
+        private class DataEntity
         {
             public InvEntity data { get; set; }
         }
 
+        #region 增值税发票
         /// <summary>
         /// 发票实体
         /// </summary>
@@ -304,6 +363,7 @@ namespace MagicBox.InvoiceParserSerivces
             public string InvoiceCategory { get; set; }
         }
         #endregion
+
         private class errorResult
         {
             public string error_code { get; set; }
