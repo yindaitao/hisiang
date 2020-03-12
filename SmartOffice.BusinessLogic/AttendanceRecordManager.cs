@@ -458,6 +458,35 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="EntityList">实体集合</param>
+        /// <param name="currentUserId">当前用户</param>
+        /// <returns></returns>
+        public WebApiResponse SaveEntity(AttendanceRecord Entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                var result = Save(Entity, currentUserId, parser);
+                if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = Entity
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+        }
+
+        /// <summary>
         /// 保存列表
         /// </summary>
         /// <param name="EntityList">实体集合</param>

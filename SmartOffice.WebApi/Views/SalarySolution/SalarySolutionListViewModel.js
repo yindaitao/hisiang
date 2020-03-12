@@ -28,7 +28,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalarySolutionViewModel'],
             self.SalarySolutionList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [];
+            self.Conditions = [{ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" }];
 
             //ViewModel初始化
             self.initialize = function () {
@@ -105,7 +105,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalarySolutionViewModel'],
                         ko.utils.arrayForEach(response.data, function (item, index) {
                             var args = {
                                 app: app,
-                                Method: "Search",
+                                Method: "SearchAdd",
                                 BusinessObjectName: "SalarySolution",
                                 BusinessObjectType: SalarySolutionViewModel,
                                 html: "Views/SalarySolution/SalarySolution.html",

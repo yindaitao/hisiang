@@ -45,6 +45,7 @@
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -54,15 +55,20 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AliInvoiceService.cs" />
-    <Compile Include="Class1.cs" />
+    <Compile Include="BaiduInvoiceService.cs" />
     <Compile Include="Convert.cs" />
-    <Compile Include="Invoice.cs" />
-    <Compile Include="InvoiceDetail.cs" />
+    <Compile Include="InvoiceParser.cs" />
+    <Compile Include="Models\Invoice\Invoice.cs" />
+    <Compile Include="Models\Invoice\InvoiceDetail.cs" />
     <Compile Include="InvoiceList.cs" />
+    <Compile Include="Models\Train\Train.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Models\Huochepiao\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

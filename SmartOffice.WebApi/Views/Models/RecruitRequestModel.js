@@ -428,7 +428,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Attachment);
+            }, self.Attachment);
+
+            //合同文件
+            self.FilePath = ko.observable(entity.FilePath);
+            self.FilePath.subscribe(function (oldValue) {
+                //todo
+            }, self.FilePath, "beforeChange");
+            self.FilePath.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.FilePath);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

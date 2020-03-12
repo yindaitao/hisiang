@@ -355,6 +355,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 合同文件
+        /// </summary>
+        [PropertyMapping(FieldName = "FilePath", DbType = typeof(String))]
+        public System.String FilePath
+        {
+            get { return this.GetPropertyValue<System.String>("FilePath"); }
+            set { this.SetPropertyValue<System.String>("FilePath", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
