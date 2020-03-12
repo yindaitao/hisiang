@@ -65,10 +65,15 @@ namespace SmartOffice.Models
         /// 附件
         /// </summary>
         System.String  Attachment { get; set; }
-        
+
+        /// <summary>
+        /// 合同文件
+        /// </summary>
+        System.String FilePath { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

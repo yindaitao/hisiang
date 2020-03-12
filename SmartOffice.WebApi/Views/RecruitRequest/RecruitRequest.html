@@ -43,7 +43,7 @@
                         </div>
                         <hr>
                         <div class="row">
-                            
+
 
                             <div class="row">
                                 <div class="col-md-4">
@@ -75,37 +75,55 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
+
+                            </div>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="col-sm-2">
                                         <label class="control-label">申请内容</label>
                                     </div>
-                                    <div class="col-sm-7">
-                                        
+                                    <div class="col-sm-9">
+
                                         <input class="form-control input-text input-xs" type="text" placeholder="申请内容" data-bind="value:RecruitRequest.Content,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                             </div>
 
 
-                            
-
-                            
 
 
                             <div class="row">
                                 <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">附件</label>
-                                    </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
                                             <!--<input class="form-control input-text input-xs" type="text" placeholder="合同文件" data-bind="value:RecruitRequest.FilePath,valueUpdate:'afterkeydown'" />-->
+                                            <!--<my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(RecruitRequest.Attachment())"
+               params="element:'HtmlStringTemplate-upload'
+                                    ,title:'附件'
+                                    ,autoClosedUploadForm:true
+                                    ,successCallback:uploadComplatedEvent">
+    </my-upload>-->
+                                            <!-- ko if:Common.Utilities.isEmpty(RecruitRequest.Attachment()) -->
                                             <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(RecruitRequest.Attachment())"
                                                        params="element:'HtmlStringTemplate-upload'
-                                                                                ,title:'附件'
-                                                                                ,autoClosedUploadForm:true
-                                                                                ,successCallback:uploadComplatedEvent">
+                                                        ,title:'附件'
+                                                        ,autoClosedUploadForm:true
+                                                        ,successCallback:uploadComplatedEvent.bind(RecruitRequest,RecruitRequest)">
                                             </my-upload>
+                                            <!-- /ko -->
+                                            <!-- ko if:Common.Utilities.isEmpty(RecruitRequest.Attachment())===false -->
+                                            <div class="col-sm-4">
+                                                <label class="control-label">附件</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div data-bind="visible:Common.Utilities.isEmpty(RecruitRequest.Attachment())===false">
+                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:RecruitRequest.Attachment,
+                                                    bindFilePath:RecruitRequest.FilePath">
+                                                    </my-fileuri>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
                                         </div>
                                     </div>
                                 </div>
@@ -140,7 +158,7 @@
 
 
 
-                                                
+
                                                 <th width="100">期数</th>
                                                 <th width="100">金额</th>
                                             </tr>
@@ -163,9 +181,9 @@
 
 
 
-                                                
-                                                
-                                                
+
+
+
                                                 <td width="100">
 
                                                     <input type="number" class="input-xs" data-bind="value:Period,valueUpdate:'afterkeydown'" />
@@ -229,16 +247,16 @@
                                 </div>
                             </div>
                         </div>
-                        </div>
+                    </div>
 
-                <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    <div class="viewform-footer">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    </div>
+
+
                 </div>
-
-
             </div>
         </div>
     </div>
-        </div>
     <!-- /ko -->
 </div>

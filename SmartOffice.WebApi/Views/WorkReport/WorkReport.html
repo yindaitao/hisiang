@@ -65,7 +65,7 @@
 
 
                         <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
-                            <li class="active">
+                            <!--<li class="active">
                                 <a href="#HtmlStringTemplate-tabinfo-1">完成工作</a>
                             </li>
                             <li>
@@ -73,8 +73,8 @@
                             </li>
                             <li>
                                 <a href="#HtmlStringTemplate-tabinfo-4">需要协调工作</a>
-                            </li>
-                            <li>
+                            </li>-->
+                            <li class="active">
                                 <a href="#HtmlStringTemplate-tabinfo-5">工作汇报</a>
                             </li>
                             <li>
@@ -92,12 +92,12 @@
                                                 <label class="control-label">完成工作</label>
                                             </div>
                                             <div class="col-sm-9">-->
-                                                <div class="input-class">
-                                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="完成工作" data-bind="value:WorkReport.Finished,valueUpdate:'afterkeydown'" />-->
-                                                    <my-richeditor id="HtmlStringTemplate-richeditor"
-                                                                   params="element:'HtmlStringTemplate-richeditor'
+                                            <div class="input-class">
+                                                <!--<input class="form-control input-text input-xs" type="text" placeholder="完成工作" data-bind="value:WorkReport.Finished,valueUpdate:'afterkeydown'" />-->
+                                                <my-richeditor id="HtmlStringTemplate-richeditor"
+                                                               params="element:'HtmlStringTemplate-richeditor'
                                                                ,bindText:WorkReport.Finished">
-                                                    </my-richeditor>
+                                                </my-richeditor>
                                                 <!--</div>-->
                                             </div>
                                         </div>
@@ -119,9 +119,9 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <!--<div class="col-sm-2">
-        <label class="control-label">未完成工作</label>
-    </div>
-    <div class="col-sm-9">-->
+                                                <label class="control-label">未完成工作</label>
+                                            </div>
+                                            <div class="col-sm-9">-->
                                             <!--<input class="form-control input-text input-xs" type="text" placeholder="未完成工作" data-bind="value:WorkReport.NotFinished,valueUpdate:'afterkeydown'" />-->
                                             <div class="input-class">
 
@@ -141,9 +141,9 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <!--<div class="col-sm-2">
-        <label class="control-label">需要协调工作</label>
-    </div>
-    <div class="col-sm-9">-->
+                                                <label class="control-label">需要协调工作</label>
+                                            </div>
+                                            <div class="col-sm-9">-->
                                             <div class="input-class">
                                                 <my-richeditor id="HtmlStringTemplate-richeditor-2"
                                                                params="element:'HtmlStringTemplate-richeditor'
@@ -161,17 +161,17 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <!--<div class="col-sm-2">
-        <label class="control-label">工作汇报</label>
-    </div>
-    <div class="col-sm-9">-->
-        <div class="input-class">
+                                                <label class="control-label">工作汇报</label>
+                                            </div>
+                                            <div class="col-sm-9">-->
+                                            <div class="input-class">
 
-                                            <my-richeditor id="HtmlStringTemplate-richeditor-3"
-                                                           params="element:'HtmlStringTemplate-richeditor'
+                                                <my-richeditor id="HtmlStringTemplate-richeditor-3"
+                                                               params="element:'HtmlStringTemplate-richeditor'
                                                                ,bindText:WorkReport.WorkReportText">
-                                            </my-richeditor>
-                                            <!--</div>-->
-                                        </div>
+                                                </my-richeditor>
+                                                <!--</div>-->
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -194,10 +194,10 @@
                                                 <thead>
                                                     <tr>
                                                         <th width="30">#</th>
-                                                        <th width="100">单据编号</th>
-                                                        <th width="120">行号</th>
+                                                        <!--<th width="100">单据编号</th>
+                                                        <th width="120">行号</th>-->
                                                         <th width="100">汇报接收人名称</th>
-                                                        <th width="100">汇报接收人代码</th>
+                                                        <!--<th width="100">汇报接收人代码</th>-->
 
                                                     </tr>
                                                 </thead>
@@ -205,27 +205,27 @@
                                                     <tr>
                                                         <th width="30" data-bind="text:$index()+1"></th>
 
-                                                        <td width="100">
+                                                        <!--<td width="100">
                                                             <input type="text" class="input-xs" data-bind="value:DocEntry,valueUpdate:'afterkeydown'" />
                                                         </td>
                                                         <td width="120">
                                                             <input type="text" class="input-xs" data-bind="value:LineNum,valueUpdate:'afterkeydown'" />
-                                                        </td>
+                                                        </td>-->
                                                         <td width="100">
                                                             <!--<input type="text" class="input-xs" data-bind="value:EmployeeId,valueUpdate:'afterkeydown'" />-->
                                                             <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder1-'+($index()+1)
-                                                                   ,bindField:EmployeeName
-                                                                   ,bindTitle:'人'
-                                                                   ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
-                                                                   ,changedEvent:$parent.changeUserEvent.bind($data,$data)
-                                                                   ">
-                                    </my-inputselectbox>-->
+                                                                                           ,bindField:EmployeeName
+                                                                                           ,bindTitle:'人'
+                                                                                           ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
+                                                                                           ,changedEvent:$parent.changeUserEvent.bind($data,$data)
+                                                                                           ">
+                                                            </my-inputselectbox>-->
                                                             <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                               ,bindField:EmployeeId
-                                               ,bindTitle:'汇报对象'
-                                               ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
-                                               ,changedEvent:$parent.changeUserEvent.bind($data,$data)">
-                                    </my-inputselectbox>-->
+                                                                       ,bindField:EmployeeId
+                                                                       ,bindTitle:'汇报对象'
+                                                                       ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
+                                                                       ,changedEvent:$parent.changeUserEvent.bind($data,$data)">
+                                                            </my-inputselectbox>-->
 
                                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder1-'+($index()+1)
                                                                                    ,bindField:EmployeeName
@@ -235,9 +235,9 @@
                                                                                    ">
                                                             </my-inputselectbox>
                                                         </td>
-                                                        <td width="100">
+                                                        <!--<td width="100">
                                                             <input type="text" class="input-xs" data-bind="value:EmployeeId,valueUpdate:'afterkeydown'" disabled="disabled" />
-                                                        </td>
+                                                        </td>-->
 
 
                                                     </tr>
@@ -249,7 +249,7 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-md-12">
+                                <!--<div class="col-md-12">
                                     <div class="col-sm-2">
                                         <label class="control-label">备注</label>
                                     </div>
@@ -258,25 +258,17 @@
                                             <input class="form-control input-text input-xs" type="text" placeholder="备注" data-bind="value:WorkReport.Remarks,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
-                                </div>
-
-
-
-
-
-
-
-
+                                </div>-->
                                 <!--<div class="row">
-            <div class="col-sm-1">
-                <label class="control-label">备注</label>
-            </div>
-            <div class="col-sm-11">
-                <div class="input-class">
-                    <textarea class="form-control input-xs" rows="4" data-bind="value:WorkReport.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
-                </div>
-            </div>
-        </div>-->
+                                    <div class="col-sm-1">
+                                        <label class="control-label">备注</label>
+                                    </div>
+                                    <div class="col-sm-11">
+                                        <div class="input-class">
+                                            <textarea class="form-control input-xs" rows="4" data-bind="value:WorkReport.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                        </div>
+                                    </div>
+                                </div>-->
                                 <div class="row">
                                     <div class="col-sm-2">
                                         <div class="col-sm-5">

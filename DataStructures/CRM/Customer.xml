@@ -183,6 +183,9 @@
         <ChildTable ParentTableName="Customer" ChildTableName="CustomerProperty">
           <RelationMapping ParentFieldName="CustCode" ChildFieldName="CustCode"/>
         </ChildTable>
+        <ChildTable ParentTableName="Customer" ChildTableName="CustomerUpload">
+          <RelationMapping ParentFieldName="CustCode" ChildFieldName="CustCode"/>
+        </ChildTable>
       </ChildTables>
     </Object>
   </ObjectStructure>
