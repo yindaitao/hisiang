@@ -15,9 +15,7 @@
                     <div class="WorkRecordList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,mySpareEvent1:copyEvent1
-                                            ,mySpareEvent2:pasteEvent2
                                             ,myBindSpareTitle1:'复制'
-                                            ,myBindSpareTitle2:'粘贴'
                                             ,newEvent:newEvent
                                             ,searchEvent:searchEvent
                                             ,isSave:isSave
@@ -82,7 +80,10 @@
                                                         data-bind="options:Enumerator.emCheckType,optionsText:'Name',optionsValue:'Code', value:CheckType,enable:UIStatus()==='New',optionsCaption:'请选择'"></select>
                                             </td>
                                             <td width="60" data-bind="text:RecordAddress"></td>
-                                            <td width="60" data-bind="text:RecordRemarks"></td>
+                                            <td width="60">
+                                                <input type="text" placeholder="备注" class="form-control input-sm"
+                                                       data-bind="value:RecordRemarks,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
+                                            </td>
                                         </tr>
 
                                     </tbody>
