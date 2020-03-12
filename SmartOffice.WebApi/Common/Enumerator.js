@@ -535,5 +535,29 @@ var Enumerator = {
         { Code: "OvertimePay", Value: "O", Name: "加班费补偿", },
         { Code: "ChangeShifts", Value: "C", Name: "换班倒休", },
     ]),
+
+    //开票状态
+    emInvoiceStatus: ko.observableArray([
+        { Code: "Imperfect", Value: "I", Name: "操作中", },
+        { Code: "Approval", Value: "A", Name: "已审核", },
+        { Code: "Ongoing", Value: "O", Name: "开票中", },
+        { Code: "Finished", Value: "F", Name: "已开票", },
+        { Code: "Payment", Value: "P", Name: "已收款", },
+        { Code: "Canceled", Value: "C", Name: "作废", },
+    ]),
+
+    //开票类型
+    emInvoiceTP: ko.observableArray([
+        { Code: "Ticket", Value: "T", Name: "先票后款", },
+        { Code: "Payment", Value: "P", Name: "先款后票", },
+    ]),
+
+    //发票类型
+    emInvoice: ko.observableArray([
+        { Code: "Undesired", Value: "U", Name: "无", },
+        { Code: "Special", Value: "S", Name: "专票", },
+        { Code: "General", Value: "G", Name: "普票", },
+    ]),
+
 };
 

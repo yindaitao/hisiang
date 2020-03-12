@@ -352,6 +352,12 @@
     <Compile Include="ReceiptInvoiceRequest\ReceiptInvoiceRequest.cs" />
     <Compile Include="ReceiptInvoiceRequest\ReceiptInvoiceRequestLine.cs" />
     <Compile Include="ReceiptInvoiceRequest\ReceiptInvoiceRequestLines.cs" />
+    <Compile Include="ReceiptInvoice\IReceiptInvoice.cs" />
+    <Compile Include="ReceiptInvoice\IReceiptInvoiceLine.cs" />
+    <Compile Include="ReceiptInvoice\IReceiptInvoiceLines.cs" />
+    <Compile Include="ReceiptInvoice\ReceiptInvoice.cs" />
+    <Compile Include="ReceiptInvoice\ReceiptInvoiceLine.cs" />
+    <Compile Include="ReceiptInvoice\ReceiptInvoiceLines.cs" />
     <Compile Include="RecruitRequest\IRecruitRequest.cs" />
     <Compile Include="RecruitRequest\RecruitRequest.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequest.cs" />
