@@ -198,7 +198,7 @@ define([
     JESettingListViewModel,
     AuthorityListViewModel,
     CustomerWithListViewModel,
-    ReceiptInvoiceRequestListViewModel,
+    ReceiptInvoiceRequestListViewModel
 ) {
     return new function () {
         var self = this;
