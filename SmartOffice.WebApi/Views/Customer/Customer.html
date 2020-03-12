@@ -504,6 +504,9 @@
                                             <a href="#HtmlStringTemplate-properties-tabinfo">属性</a>
                                         </li>
                                         <li>
+                                            <a href="#HtmlStringTemplate-uploads-tabinfo">附件</a>
+                                        </li>
+                                        <li>
                                             <a href="#HtmlStringTemplate-remarks-tabinfo">备注</a>
                                         </li>
                                     </ul>
@@ -533,11 +536,11 @@
                                                             <tr>
                                                                 <th width="30" data-bind="text:$index()+1"></th>
 
-                                                                
+
                                                                 <td width="180">
                                                                     <a href="#" data-bind="text:ContactName,click:$parent.showContactDetail"></a>
                                                                 </td>
-                                                                
+
                                                                 <td width="100">
                                                                     <input type="text" class="input-xs" readonly disabled="disabled" data-bind="value:Remarks" />
                                                                 </td>
@@ -758,6 +761,60 @@
                                                                 <td width="100">
                                                                     <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
                                                                 </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+
+
+                                            </div>
+                                        </div>
+
+                                        <div id="HtmlStringTemplate-uploads-tabinfo" class="tab-pane fade">
+                                            <div class="panel-tab">
+
+
+                                                <div class="row">
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:UploadNewLineEvent">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:UploadDeleteLineEvent">删除行</button>
+
+                                                </div>
+                                                <hr />
+                                                <div id="HtmlStringTemplate-upload-gridview" class="CustomerLines-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="30">序号</th>
+
+                                                                <th width="100">文件名称</th>
+                                                                <th width="100">文件类型</th>
+                                                                
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody data-bind="foreach:Customer.CustomerUploads">
+                                                            <tr>
+                                                                <th width="30" data-bind="text:$index()+1"></th>
+                                                                <td width="100">
+                                                                    <!--ko if:Common.Utilities.isEmpty(UploadRoute()) -->
+                                                                    <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
+                                                                               params="element:'HtmlStringTemplate-upload-'+$index()
+                                                                           ,title:'上传附件'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
+                                                                    </my-upload>
+                                                                    <!-- /ko -->
+                                                                    <!--ko if:Common.Utilities.isEmpty(UploadRoute())===false -->
+                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:UploadName,
+                                                                                                bindFilePath:UploadRoute">
+                                                                    </my-fileuri>
+                                                                    <!-- /ko -->
+                                                                </td>
+
+                                                                <td width="100">
+                                                                    <input type="text" class="input-xs" data-bind="value:UploadType,valueUpdate:'afterkeydown'" />
+                                                                </td>
+                                                               
                                                             </tr>
                                                         </tbody>
                                                     </table>

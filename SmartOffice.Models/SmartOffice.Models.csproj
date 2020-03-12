@@ -94,6 +94,10 @@
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHoliday.cs" />
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLine.cs" />
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLines.cs" />
+    <Compile Include="Customer\CustomerUpload.cs" />
+    <Compile Include="Customer\CustomerUploads.cs" />
+    <Compile Include="Customer\ICustomerUpload.cs" />
+    <Compile Include="Customer\ICustomerUploads.cs" />
     <Compile Include="InvoiceNoCheck\InvoiceCodeQuery.cs" />
     <Compile Include="InvoiceNoCheck\IInvoiceCodeQuery.cs" />
     <Compile Include="Backlog\Backlog.cs" />
@@ -342,12 +346,6 @@
     <Compile Include="Punish\PunishLines.cs" />
     <Compile Include="Question\IQuestion.cs" />
     <Compile Include="Question\Question.cs" />
-    <Compile Include="ReceiptInvoiceRequest\IReceiptInvoiceRequest.cs" />
-    <Compile Include="ReceiptInvoiceRequest\IReceiptInvoiceRequestLine.cs" />
-    <Compile Include="ReceiptInvoiceRequest\IReceiptInvoiceRequestLines.cs" />
-    <Compile Include="ReceiptInvoiceRequest\ReceiptInvoiceRequest.cs" />
-    <Compile Include="ReceiptInvoiceRequest\ReceiptInvoiceRequestLine.cs" />
-    <Compile Include="ReceiptInvoiceRequest\ReceiptInvoiceRequestLines.cs" />
     <Compile Include="RecruitRequest\IRecruitRequest.cs" />
     <Compile Include="RecruitRequest\RecruitRequest.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequest.cs" />

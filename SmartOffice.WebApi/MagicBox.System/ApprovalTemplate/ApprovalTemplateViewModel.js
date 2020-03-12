@@ -372,7 +372,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                             url: "api/ApprovalStage/GetApprovalStages",
                             isSingle: true,
                             title: "请选择审批阶段",
-                            searchField: "审批阶段",
+                            searchField: "审批阶段名称",
                             primaryKey: "Code",
                             init: {
                                 fields: [
@@ -457,7 +457,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                             url: "api/BusinessObject/GetApproveObjects",
                             isSingle: options.Method !== "New" ? true : false,
                             title: "请选择业务对象",
-                            searchField: "编码",
+                            searchField: "名称",
                             primaryKey: "ObjectCode",
                             init: {
                                 fields: [
