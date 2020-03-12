@@ -370,7 +370,7 @@ namespace MagicBox.Controllers
 
                     var fileInfo = new FileInfo(file.LocalFileName);
                     var varPath = urlconvertor(fileInfo.FullName);
-                    List<InvoiceParserSerivces.InvoiceList> invoiceResult = null;
+                    string invoiceResultString = string.Empty;
                     #region image parser
                     if (ConfigurationManager.AppSettings["isInvoiceImageParser"] != null && Convert.ToBoolean(ConfigurationManager.AppSettings["isInvoiceImageParser"]))
                     {
@@ -384,7 +384,7 @@ namespace MagicBox.Controllers
                         {
                             base64String = MagicBox.InvoiceParserSerivces.ConvertEx.ImageToBase64(fileInfo.FullName);
                         }
-                        invoiceResult = MagicBox.InvoiceParserSerivces.AliInvoiceService.ImageParser(base64String);
+                        invoiceResultString = MagicBox.InvoiceParserSerivces.AliInvoiceService.ImageParser(base64String);
                     }
                     #endregion
                     resultEntity = new invoiceUploadFile
@@ -393,7 +393,7 @@ namespace MagicBox.Controllers
                         fileSize = fileInfo.Length,
                         rawFileName = file.OldFileName,
                         newFileName = fileInfo.Name,
-                        invoiceResult = invoiceResult
+                        invoiceResult = invoiceResultString
                     };
                 }
 
@@ -561,7 +561,7 @@ namespace MagicBox.Controllers
     /// </summary>
     public class invoiceUploadFile : uploadFile
     {
-        public List<MagicBox.InvoiceParserSerivces.InvoiceList> invoiceResult { get; set; }
+        public object invoiceResult { get; set; }
     }
 
     public class deletefilepath

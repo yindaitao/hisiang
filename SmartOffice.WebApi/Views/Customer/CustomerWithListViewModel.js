@@ -53,15 +53,15 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                     });
 
                     //gridView 加载数据
-                    self.CustomerListGridView.dataLoading({
-                        url: "api/Customer/GetRecords",
-                        model: myCustomerModel.Customer,
-                        models: self.CustomerList,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: self.Conditions
-                        },
-                    });
+                    //self.CustomerListGridView.dataLoading({
+                    //    url: "api/Customer/GetRecords",
+                    //    model: myCustomerModel.Customer,
+                    //    models: self.CustomerList,
+                    //    data: {
+                    //        LoadChildren: "NoLoad",
+                    //        Conditions: self.Conditions
+                    //    },
+                    //});
 
                     /*-------------------------------------------------------------*/
                     //TODO

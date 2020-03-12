@@ -55,6 +55,9 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             //属性表格
             self.CustomerPropertyGridView = new MagicBox.GridView();
 
+            //附件表格
+            self.CustomerUploadGridView = new MagicBox.GridView();
+
             //文本框绑定ko
             self.aaa = ko.observable("");
 
@@ -143,6 +146,15 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             models: self.Customer.CustomerProperties,
                         });
 
+                        //gridView 初始化 附件
+                        self.CustomerUploadGridView.initializer({
+                            objectName: "CustomerUploadGridView",
+                            tableId: self.modelId + "-upload-gridview",
+                            isNavigator: false,
+                            model: myModel.CustomerUpload,
+                            models: self.Customer.CustomerUploads,
+                        });
+
 
                         //gridView 加载数据状态
                         ko.computed(function () {
@@ -150,7 +162,9 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             var State2 = self.CustomerInvoiceGridView.loading();
                             var State3 = self.CustomerConsigneeGridView.loading();
                             var State4 = self.CustomerPropertyGridView.loading();
-                            if (flagData() === true && State1 === false && State2 === false && State3 === false && State4 === false) {
+                            var State5 = self.CustomerUploadGridView.loading();
+                            
+                            if (flagData() === true && State1 === false && State2 === false && State3 === false && State4 === false && State5 === false) {
                                 app.loading(false);
                             }
                             else {
@@ -234,6 +248,17 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 }
                 else {
                     app.CustomerClose(args);
+                }
+            };
+
+            //上传文件
+            self.uploadComplatedEvent = function (obj, files) {
+                try {
+                    console.log(files);
+                    obj.UploadRoute(files[0].filePath);
+                    obj.UploadName(files[0].rawFileName);
+                } catch (e) {
+                    app.message(e);
                 }
             };
             /*==============================================================================*/
@@ -401,6 +426,10 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         PropertyDeleteDataList.forEach(function (line) {
                             self.Customer.CustomerProperties().push(line);
                         });
+                        UploadDeleteDataList.forEach(function (line) {
+                            self.Customer.CustomerUploads().push(line);
+                        });
+                        
 
 
                         Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
@@ -837,6 +866,51 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             }
                         }
                     }
+
+
+                    //附件信息表格
+                    {
+                        //被删除行的集合
+                        var UploadDeleteDataList = [];
+
+                        //添加行
+                        self.UploadNewLineEvent = function () {
+                            try {
+                                self.CustomerUploadGridView.addRow({
+                                    //CustCode: self.Customer.CustCode(),
+                                    LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerUploads().concat(UploadDeleteDataList)),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerUploads().concat(UploadDeleteDataList)),
+                                    UIStatus: "New"
+                                });
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+
+                        //删除行
+                        self.UploadDeleteLineEvent = function () {
+                            try {
+                                var line = self.CustomerUploadGridView.selectedRow;
+                                if (Common.Utilities.isEmpty(line)) {
+                                    app.message("未选中任何行");
+                                    return;
+                                }
+                                //新添加的行可以直接删除，不需要传到后台
+                                if (line.UIStatus() !== "New") {
+                                    line.UIStatus("Delete");
+                                    UploadDeleteDataList.push(line);
+                                    self.Customer.UIStatus("Modify");
+                                }
+                                self.isSave(true);
+                                self.CustomerUploadGridView.deleteRow();
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+                    }
+
+                    
 
                 }
 
