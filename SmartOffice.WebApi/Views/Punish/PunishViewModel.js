@@ -131,8 +131,8 @@ define(['Enumerator', 'PunishModel'],
             self.uploadComplatedEvent = function (line, fileObject) {
                 try {
                     var files = "";
-                    line.Imgs(files + fileObject[0].filePath);
-                    line.ImgName(files + fileObject[0].rawFileName);
+                    line.FilePath(files + fileObject[0].filePath);
+                    line.Attachment(files + fileObject[0].rawFileName);
                 } catch (e) {
                     app.message(e);
                 }
@@ -305,8 +305,8 @@ define(['Enumerator', 'PunishModel'],
                     self.uploadComplatedEvent = function (line, fileObject) {
                         try {
                             var files = "";
-                            line.Imgs(files + fileObject[0].filePath);
-                            line.ImgName(files + fileObject[0].rawFileName);
+                            line.FilePath(files + fileObject[0].filePath);
+                            line.Attachment(files + fileObject[0].rawFileName);
                         } catch (e) {
                             app.message(e);
                         }

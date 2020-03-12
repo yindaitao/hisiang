@@ -32,11 +32,6 @@ namespace SmartOffice.Models
         System.String  CompanyName { get; set; }
         
         /// <summary>
-        /// 审批流水号
-        /// </summary>
-        System.Int32?  ApproveNoteEntry { get; set; }
-        
-        /// <summary>
         /// 被处罚人Id
         /// </summary>
         System.Int32?  PunishId { get; set; }
@@ -95,6 +90,11 @@ namespace SmartOffice.Models
         /// 附件
         /// </summary>
         System.String  Attachment { get; set; }
+        
+        /// <summary>
+        /// 合同文件
+        /// </summary>
+        System.String  FilePath { get; set; }
         
         #endregion
         #region Collection

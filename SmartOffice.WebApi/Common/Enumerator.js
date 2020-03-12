@@ -2,6 +2,33 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //执行方式
+    emExecuteMonthd: ko.observableArray([
+        { Code: "ONCE", Value: "1", Name: "一次罚", },
+        { Code: "TIMES", Value: "2", Name: "分期罚", },
+    ]),
+
+    //执行时间
+    emExecuteTime: ko.observableArray([
+        { Code: "NOW", Value: "1", Name: "当前", },
+        { Code: "NEXTMONTH", Value: "2", Name: "次月", },
+    ]),
+
+    //罚奖金的处罚方式
+    emBonusType: ko.observableArray([
+        { Code: "SCALE", Value: "1", Name: "按比例", },
+        { Code: "AMOUNT", Value: "2", Name: "按金额", },
+    ]),
+
+    //处罚类型
+    emPunishType: ko.observableArray([
+        { Code: "WARN", Value: "1", Name: "警告", },
+        { Code: "DEMERIT", Value: "2", Name: "记过", },
+        { Code: "FINE", Value: "3", Name: "罚款", },
+        { Code: "SALARY", Value: "4", Name: "罚月薪", },
+        { Code: "REWARD", Value: "5", Name: "罚奖金", },
+    ]),
+
     //内外部类型
     emDocType: ko.observableArray([
         { Code: "Interal", Value: "I", Name: "内部单据", },
