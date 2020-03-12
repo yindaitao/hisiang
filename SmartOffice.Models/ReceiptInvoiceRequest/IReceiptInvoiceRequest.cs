@@ -2,174 +2,163 @@ using System;
 using MagicBox;
 using MagicBox.Core;
 
-namespace SmartOffice.Models
+namespace SmartOffice.Models.Models
 {
     /// <summary>
     /// 收款开票申请
     /// </summary>
-    public interface IReceiptInvoiceRequest : IBusinessObjectBase, IDocument, IApprove
+    public interface IReceiptInvoiceRequest : IBusinessObjectBase , IDocument, IApprove
     {
         #region properties
-
+        
         /// <summary>
         /// 创建人名称
         /// </summary>
-        System.String Creator { get; set; }
-
+        System.String  Creator { get; set; }
+        
         /// <summary>
         /// 更新人名称
         /// </summary>
-        System.String Updator { get; set; }
-
-      
-
-        /// <summary>
-        /// 审批次数
-        /// </summary>
-        System.Int32? ApprovalCount { get; set; }
-
-       
-        /// <summary>
-        /// 审批状态
-        /// </summary>
-        Enumerator.emReimbursementType ApproveStatus { get; set; }
-
+        System.String  Updator { get; set; }
+        
         /// <summary>
         /// 开票状态
         /// </summary>
-        Enumerator.emInvoiceStatus? InvoiceStatus { get; set; }
-
+        Enumerator.emInvoiceStatus  InvoiceStatus { get; set; }
+        
         /// <summary>
         /// 开票类型
         /// </summary>
-        Enumerator.emInvoiceTP? isFirstMoney { get; set; }
-
+        Enumerator.emInvoiceTP?  isFirstMoney { get; set; }
+        
         /// <summary>
         /// 客户编码
         /// </summary>
-        System.String BPCode { get; set; }
-
+        System.String  BPCode { get; set; }
+        
         /// <summary>
         /// 客户编码名称
         /// </summary>
-        System.String BPName { get; set; }
-
-
+        System.String  BPName { get; set; }
+        
         /// <summary>
         /// 总计
         /// </summary>
-        System.Decimal Amount { get; set; }
-
+        System.Decimal  Amount { get; set; }
+        
         /// <summary>
         /// 未清金额
         /// </summary>
-        System.Decimal OpenAmount { get; set; }
-
+        System.Decimal  OpenAmount { get; set; }
+        
         /// <summary>
         /// 开票公司
         /// </summary>
-        System.String BranchId { get; set; }
-
+        System.String  BranchId { get; set; }
+        
         /// <summary>
         /// 开票公司名称
         /// </summary>
-        System.String BranchName { get; set; }
-
+        System.String  BranchName { get; set; }
+        
         /// <summary>
         /// 发票类型
         /// </summary>
-        System.String VatType { get; set; }
-
+        System.String  VatType { get; set; }
+        
         /// <summary>
         /// 发票类型名称
         /// </summary>
-        System.String VatTypeName { get; set; }
-
+        System.String  VatTypeName { get; set; }
+        
         /// <summary>
         /// 发票类型
         /// </summary>
-        Enumerator.emInvoice? InvoiceType { get; set; }
-
+        Enumerator.emInvoice  InvoiceType { get; set; }
+        
         /// <summary>
         /// 税率
         /// </summary>
-        System.Decimal? VatRate { get; set; }
-
+        System.Decimal  VatRate { get; set; }
+        
         /// <summary>
         /// 开票日期
         /// </summary>
-        System.DateTime? InvoiceDate { get; set; }
-
-
+        System.DateTime?  InvoiceDate { get; set; }
+        
         /// <summary>
         /// 币种
         /// </summary>
-        System.String Currency { get; set; }
-
+        System.String  Currency { get; set; }
+        
         /// <summary>
         /// 图片名称
         /// </summary>
-        System.String ImgName { get; set; }
-
+        System.String  ImgName { get; set; }
+        
         /// <summary>
         /// 图片路径
         /// </summary>
-        System.String Imgs { get; set; }
-
+        System.String  Imgs { get; set; }
+        
         /// <summary>
         /// 发票抬头
         /// </summary>
-        System.String InvoiceTitle { get; set; }
-
+        System.String  InvoiceTitle { get; set; }
+        
         /// <summary>
         /// 纳税人识别号
         /// </summary>
-        System.String TaxNo { get; set; }
-
+        System.String  TaxNo { get; set; }
+        
         /// <summary>
         /// 注册地址
         /// </summary>
-        System.String AddressTel { get; set; }
-
+        System.String  AddressTel { get; set; }
+        
         /// <summary>
         /// 开户行
         /// </summary>
-        System.String Bank { get; set; }
-
+        System.String  Bank { get; set; }
+        
         /// <summary>
         /// 账号
         /// </summary>
-        System.String CardNo { get; set; }
-
+        System.String  CardNo { get; set; }
+        
         /// <summary>
         /// 发票备注
         /// </summary>
-        System.String InvoiceRemarks { get; set; }
-
+        System.String  InvoiceRemarks { get; set; }
+        
         /// <summary>
         /// 快递单号
         /// </summary>
-        System.String ExpressNo { get; set; }
-
+        System.String  ExpressNo { get; set; }
+        
         /// <summary>
         /// 快递地址
         /// </summary>
-        System.String ExpressAddress { get; set; }
-
+        System.String  ExpressAddress { get; set; }
+        
         /// <summary>
         /// 联系人
         /// </summary>
-        System.String ExpressContact { get; set; }
-
+        System.String  ExpressContact { get; set; }
+        
         /// <summary>
         /// 电话
         /// </summary>
-        System.String ExpressTel { get; set; }
-
+        System.String  ExpressTel { get; set; }
+        
         #endregion
         #region Collection
-
-
+		
+        /// <summary>
+        /// 收款发票 - 发票明细集合
+        /// </summary>
+        IReceiptInvoiceRequestLines ReceiptInvoiceRequestLines { get; }
+		
         #endregion
     }
 }

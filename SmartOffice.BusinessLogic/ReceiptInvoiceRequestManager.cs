@@ -45,7 +45,7 @@ namespace SmartOffice.BusinessLogic
         private string approveContent(ReceiptInvoiceRequest entity)
         {
             var isFirstMoney = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emInvoiceTP), entity.isFirstMoney);
-           
+
             #region wechat message template
             var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
             var creator = UserManager.GetUser(entity.CreatorId).UserName;

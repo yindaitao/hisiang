@@ -14,7 +14,7 @@ namespace SmartOffice.Controllers
     [Authorize]
     public class ReceiptInvoiceRequestController : ApiControllerManager
     {
-        
+
 
         /// <summary>
         /// 获取单据下一个编号
@@ -99,6 +99,5 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
-
     }
 }
