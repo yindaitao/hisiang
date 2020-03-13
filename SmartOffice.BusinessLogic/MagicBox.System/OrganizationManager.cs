@@ -224,7 +224,10 @@ namespace MagicBox.BusinessLogic
                 var resultOrg = parser.Search<IOrganization>(cri);
                 if (resultOrg.ResultFlag == false) throw new Exception(resultOrg.ResultMessage);
                 var org = resultOrg.BusinessObjects.FirstOrDefault();
-                organizationList.Add(org);
+                if (org != null && !string.IsNullOrEmpty(org.Code))/*不为空才放入数组*/
+                {
+                    organizationList.Add(org);
+                }
                 //var list = GetOrganizationForOrganization(org.Code, organizationList);
                 //foreach (var line in list)
                 //{
