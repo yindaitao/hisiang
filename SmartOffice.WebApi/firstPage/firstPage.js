@@ -10,76 +10,8 @@
 });
 define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], function (Enumerator, UserModel, MessageRecordsModel, NoticeViewModel) {
     var selfPageViewModel = function (app, parentPlatform) {
-
         var self = this;
-
-
-        //定时器轮播文字
-
-
-
-
-        //var i = 1200;
-        //var timer = null;
-        
-        //timer = setInterval(function () {
-
-        //    $("#bbb").css({ left: parseInt(i - 10) + 'px' });
-        //    if (i < -parseInt($("#bbb").width()) - 500) {
-        //        i = parseInt($("#bbb").width()) + 500;
-        //    }
-        //    i = i - 1;
-
-
-        //    //
-        //    $(".abcdefg").hover(
-        //        function () {
-        //            console.log("2222222222222222222222222222222222");
-        //            clearInterval(timer);
-        //        }, function () {
-        //            console.log("3333333333333333333333");
-        //            console.log(i);
-        //        }
-        //    );
-        //}, 10);
-        
-        //function myfunction() {
-        //$("#bbb").hover(
-        //    function () {
-        //        clearInterval(timer);
-        //    }, function () {
-        //        setInterval(function () {
-
-        //            $("#bbb").css({ left: parseInt(i - 10) + 'px' });
-        //            if (i < -parseInt($("#bbb").width()) - 500) {
-        //                i = parseInt($("#bbb").width()) + 500;
-        //            }
-        //            i = i - 1;
-
-
-        //        }, 10);
-        //    }
-        //); 
-        //}
-
-
-
-
-        var i = 1200;
-        setInterval(function () {
-            $("#bbb").css({ left: parseInt(i - 10) + 'px' });
-
-            if (i < -parseInt($("#bbb").width()) - 500) {
-                i = parseInt($("#bbb").width()) + 500;
-            }
-            i = i - 1;
-        }, 10);
-
-
-
-
-
-        self.myName = "PlatformInfo";
+        self.myName = "firstPage";
 
         //Model
         var myUserModel = new UserModel();
@@ -161,9 +93,6 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
             {
                 //消息提示
                 //文本框绑定ko
-
-                //$("#aaaa")
-
                 var cons = [
                     { FieldName: "Subject", Operation: "EQUAL", ConditionValue: "公告", Relationship: "AND" },
                     { FieldName: "isRead", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
@@ -181,28 +110,60 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                     if (response.RecordCount > 0) {
                         let strContent = "";
                         ko.utils.arrayForEach(response.data, function (item, index) {
-                            self.MsgContent.push({ MesDocEntry: "[" + item.DocEntry + "]", MessageDate: "[" + item.MessageDate + "]", DocEntry: item.TargetEntry, Content: item.Content });
+                            self.MsgContent.push(item);
 
                         });
-                        self.messageRecord(strContent);
+                        var n = 0;
+                        self.messageRecord(self.MsgContent()[n]);
 
+                        var intvalue = -1;
+                        var width = $("#Notice").width();
+                        var widthContent = $("#NoticeContent").width();
+                        $("#NoticeContent").css({ left: width + 'px' });
+
+                        var left = width;
+                        intvalue = setInterval(function () {
+                            left -= 0.95;
+                            $("#NoticeContent").css({ left: left + 'px' });
+                            var curleft = $("#Notice").css("left");
+                            if (left.Digits0() === -widthContent) {
+                                $("#NoticeContent").css({ left: width + 'px' });
+                                left = width;
+                                if (self.MsgContent().length > (n + 1)) {
+                                    n++;
+                                }
+                                self.messageRecord(self.MsgContent()[n]);
+                            }
+                        }, 50);
+                        $("#NoticeContent").mouseenter(function () {
+                            this.style.cursor = "pointer";
+                            clearInterval(intvalue);
+                        });
+
+                        $("#NoticeContent").mouseleave(function () {
+                            intvalue = -1;
+
+                            intvalue = setInterval(function () {
+                                left -= 0.95;
+                                $("#NoticeContent").css({ left: left + 'px' });
+                                var curleft = $("#Notice").css("left");
+                                if (left.Digits0() === -widthContent) {
+                                    $("#NoticeContent").css({ left: width + 'px' });
+                                    left = width;
+                                    if (self.MsgContent().length > (n + 1)) {
+                                        n++;
+                                    }
+                                    self.messageRecord(self.MsgContent()[n]);
+                                }
+                            }, 50);
+                        });
                     }
 
-                    //self.tasklistCount(response.RecordCount);
                 }, function (error) {
                     app.message(error);
                 });
 
-                //消息提示
-                //self.openTasklistEvent = function () {
-                //    if (self.tasklistCount() <= 0) return;
-                //    parentPlatform.menuClick({
-                //        Code: "5",
-                //        MenuDataCode: "BacklogList",
-                //        MenuDataType: "Object",
-                //        MenuType: "System",
-                //    });
-                //};
+
                 self.openMesEvent = function (line) {
                     try {
                         app.loading(true);
@@ -222,23 +183,6 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
 
                 }
             }
-
-
-            ////取消消失
-
-            //$(".aaad").click(function () {
-            //    stop = clearInterval(stop);
-            //});
-
-
-
-
-
-
-
-
-
-
 
 
             //待办事项
