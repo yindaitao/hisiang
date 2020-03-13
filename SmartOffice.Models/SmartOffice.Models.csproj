@@ -349,9 +349,13 @@
     <Compile Include="ReceiptInvoiceRequest\IReceiptInvoiceRequest.cs" />
     <Compile Include="ReceiptInvoiceRequest\IReceiptInvoiceRequestLine.cs" />
     <Compile Include="ReceiptInvoiceRequest\IReceiptInvoiceRequestLines.cs" />
+    <Compile Include="ReceiptInvoiceRequest\IReceiptInvoiceRequestSource.cs" />
+    <Compile Include="ReceiptInvoiceRequest\IReceiptInvoiceRequestSources.cs" />
     <Compile Include="ReceiptInvoiceRequest\ReceiptInvoiceRequest.cs" />
     <Compile Include="ReceiptInvoiceRequest\ReceiptInvoiceRequestLine.cs" />
     <Compile Include="ReceiptInvoiceRequest\ReceiptInvoiceRequestLines.cs" />
+    <Compile Include="ReceiptInvoiceRequest\ReceiptInvoiceRequestSource.cs" />
+    <Compile Include="ReceiptInvoiceRequest\ReceiptInvoiceRequestSources.cs" />
     <Compile Include="ReceiptInvoice\IReceiptInvoice.cs" />
     <Compile Include="ReceiptInvoice\IReceiptInvoiceLine.cs" />
     <Compile Include="ReceiptInvoice\IReceiptInvoiceLines.cs" />
