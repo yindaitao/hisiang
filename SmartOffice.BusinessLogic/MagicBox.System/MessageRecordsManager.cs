@@ -65,6 +65,7 @@ namespace MagicBox.BusinessLogic
                 am.Subject = Subject;
                 am.Content = message;
                 am.isRead = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                am.IsAction = Core.Data.Enumerator.emYesOrNo.No;
                 am.MessageType = MagicBoxEnumerator.emMessageType.System;
                 am.MessageDate = DateTime.Now;
                 am.CreatorId = -1;
@@ -103,9 +104,17 @@ namespace MagicBox.BusinessLogic
                     mr.MessageDate = DateTime.Now;
                     mr.CreatorId = -1;
                     mr.CreateDate = DateTime.Now;
-                    
+                    if (string.IsNullOrEmpty(entity.IsAction.ToString()))
+                    {
+                        mr.IsAction = Core.Data.Enumerator.emYesOrNo.No;
+                    }
+                    if (entity.IsAction == Core.Data.Enumerator.emYesOrNo.Yes)
+                    {
+                        mr.IsAction = Core.Data.Enumerator.emYesOrNo.Yes;
+                        mr.ActionModel = entity.ActionModel;
+                    }
                     mr.TargetEntry = entity.targetentry;
-                    
+
                     var parser = new BusinessObjectParser();
                     var amSaveResult = parser.Save<IMessageRecords>(mr);
                     if (amSaveResult.ResultFlag == false) throw new Exception(amSaveResult.ResultMessage);

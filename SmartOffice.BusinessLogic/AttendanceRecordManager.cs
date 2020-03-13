@@ -471,6 +471,19 @@ namespace SmartOffice.BusinessLogic
                 parser.BeginTransaction();
                 var result = Save(Entity, currentUserId, parser);
                 if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
+                #region 发送警报消息
+                SendMessageEntity mrEntity = new SendMessageEntity()
+                {
+                    toUser = Entity.UserId,
+                    subject = "【" + Entity.ARDate + "】考勤确认",
+                    content = Entity.Remarks,
+                    WechatCurrentDate = DateTime.Now.ToString(),
+                    targetentry = Entity.DocEntry,
+                    IsAction = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes,
+                    ActionModel = "CommonConfirm"
+                };
+                MessageRecordsManager.SendAlertMessage(mrEntity, currentUserId);
+                #endregion
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
 
                 return new WebApiResponse
@@ -551,6 +564,19 @@ namespace SmartOffice.BusinessLogic
                     item.UpdateDate = DateTime.Now;
                     item.SendCount = string.IsNullOrEmpty(item.SendCount.ToString()) ? 1 : item.SendCount + 1;
                     parser.Save<AttendanceRecord>(item);
+                    #region 发送警报消息
+                    SendMessageEntity mrEntity = new SendMessageEntity()
+                    {
+                        toUser = item.UserId,
+                        subject = "【" + item.ARDate + "】考勤确认",
+                        content = item.Remarks,
+                        WechatCurrentDate = DateTime.Now.ToString(),
+                        targetentry = item.DocEntry,
+                        IsAction = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes,
+                        ActionModel = "CommonConfirm"
+                    };
+                    MessageRecordsManager.SendAlertMessage(mrEntity, CurrentUserId);
+                    #endregion
                     index++;
                 }
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);

@@ -47,6 +47,15 @@ namespace MagicBox.Models
         /// </summary>
         public int? targetentry { get; set; }
 
+        /// <summary>
+        /// IsAction
+        /// </summary>
+        public MagicBoxEnumerator.emYesOrNo IsAction { get; set; }
+
+        /// <summary>
+        /// 操作模块
+        /// </summary>
+        public string ActionModel { get; set; }
     }
 
 }

@@ -1,7 +1,6 @@
 using System;
 using MagicBox;
 using MagicBox.Core;
-using MagicBox.Core.Data;
 
 namespace MagicBox.Models
 {
@@ -25,7 +24,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 可用
         /// </summary>
-        Enumerator.emYesOrNo  Activated { get; set; }
+        MagicBoxEnumerator.emYesOrNo  Activated { get; set; }
         
         /// <summary>
         /// 消息主题
@@ -41,11 +40,16 @@ namespace MagicBox.Models
         /// 消息内容
         /// </summary>
         System.String  Content { get; set; }
-
+        
+        /// <summary>
+        /// 消息内容(显示内容)
+        /// </summary>
+        System.String  ShowContent { get; set; }
+        
         /// <summary>
         /// 消息类型
         /// </summary>
-        MagicBoxEnumerator.emMessageType MessageType { get; set; }
+        MagicBoxEnumerator.emMessageType  MessageType { get; set; }
         
         /// <summary>
         /// 目标单据号
@@ -58,28 +62,38 @@ namespace MagicBox.Models
         System.Int32?  From { get; set; }
         
         /// <summary>
+        /// 发件人名称
+        /// </summary>
+        System.String  FromName { get; set; }
+        
+        /// <summary>
         /// 收件人
         /// </summary>
         System.Int32  To { get; set; }
         
         /// <summary>
+        /// 发件人名称
+        /// </summary>
+        System.String  ToName { get; set; }
+        
+        /// <summary>
         /// 已读/已推送
         /// </summary>
-        Enumerator.emYesOrNo  isRead { get; set; }
-
+        MagicBoxEnumerator.emYesOrNo  isRead { get; set; }
+        
         /// <summary>
-        /// 收件人名称
+        /// 是否操作
         /// </summary>
-        System.String FromName { get; set; }
-
+        MagicBoxEnumerator.emYesOrNo  IsAction { get; set; }
+        
         /// <summary>
-        /// 收件人名称
+        /// 操作对象模块
         /// </summary>
-        System.String ToName { get; set; }
-
+        System.String  ActionModel { get; set; }
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }
