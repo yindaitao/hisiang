@@ -511,7 +511,9 @@ namespace MagicBox.BusinessLogic
                     var filePath = urlconvertor(report.TemplateFilePath);
                     var fi = new FileInfo(filePath);
 
-                    var newFile = Environment.SpecialFolder.InternetCache + Guid.NewGuid().ToString("N") + "." + fi.Extension;
+                    var tempPath = AppDomain.CurrentDomain.BaseDirectory + "InternetCache";
+                    if (Directory.Exists(tempPath) == false) Directory.CreateDirectory(tempPath);
+                    var newFile = tempPath + "\\tempFile" + Guid.NewGuid().ToString("N") + fi.Extension;
                     File.Copy(filePath, newFile);
 
                     //按模板格式导出
