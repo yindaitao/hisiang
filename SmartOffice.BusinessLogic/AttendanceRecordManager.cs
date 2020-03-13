@@ -554,12 +554,13 @@ namespace SmartOffice.BusinessLogic
             {
                 foreach (var item in EntityList)
                 {
-                    if (item.IsSendToUser == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                    if (item.IsSendToUser == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && (item.ApproveStatus == MagicBox.Core.Data.Enumerator.emApproveStatus.Approved || item.ApproveStatus == MagicBox.Core.Data.Enumerator.emApproveStatus.Pending))
                     {
                         continue;
                     }
                     item.UIStatus = Enumerator.emUIStatus.Modify;
                     item.IsSendToUser = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    item.ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
                     item.UpdatorId = CurrentUserId;
                     item.UpdateDate = DateTime.Now;
                     item.SendCount = string.IsNullOrEmpty(item.SendCount.ToString()) ? 1 : item.SendCount + 1;
