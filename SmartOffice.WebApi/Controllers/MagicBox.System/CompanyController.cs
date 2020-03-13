@@ -50,7 +50,7 @@ namespace MagicBox.Controllers
         {
             try
             {
-                CompanyManager manager = new CompanyManager();
+                var manager = new CompanyManager();
                 return manager.Save(Company, CurrentUserId);
             }
             catch (Exception ex)
