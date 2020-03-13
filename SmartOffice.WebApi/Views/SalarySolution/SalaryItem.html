@@ -133,14 +133,14 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">费用类型</label>
+                                    <div class="col-sm-4">
+                                        <label class="control-label">报销对应费用类型</label>
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CostType'
                                                                    ,bindField:SalaryItem.CostTypeName
-                                                                   ,bindTitle:'费用类型'
+                                                                   ,bindTitle:'报销对应费用类型'
                                                                    ,selectEvent:selectCostTypeNameEvent.bind(SalaryItem,SalaryItem,null)
                                                                    ,changedEvent:changeCostTypeNameEvent.bind(SalaryItem,SalaryItem)">
                                             </my-inputselectbox>
@@ -148,13 +148,13 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">费用名称</label>
+                                    <div class="col-sm-4">
+                                        <label class="control-label">报销对应费用名称</label>
                                     </div>
                                     <div class="col-sm-6">
                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName'
                                                                                    ,bindField:SalaryItem.ReimbursementTypeName
-                                                                                   ,bindTitle:'费用名称'
+                                                                                   ,bindTitle:'报销对应费用名称'
                                                                                    ,selectEvent:selectedReimbursementTypeNameEvent.bind(SalaryItem,SalaryItem,null)
                                                                                    ,changedEvent:changeReimbursementTypeNameEvent.bind(SalaryItem,null)">
                                         </my-inputselectbox>
