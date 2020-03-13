@@ -231,6 +231,49 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 审批次数
+        /// </summary>
+        [PropertyMapping(FieldName = "ApprovalCount", DbType = typeof(Int32))]
+        public System.Int32? ApprovalCount
+        {
+            get { return this.GetPropertyValue<System.Int32?>("ApprovalCount"); }
+            set { this.SetPropertyValue<System.Int32?>("ApprovalCount", value); }
+        }
+        
+        /// <summary>
+        /// 标记审批中
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "_IsApproving", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo _IsApproving
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("_IsApproving"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("_IsApproving", value); }
+        }
+        
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "FinalState", DbType = typeof(String), DefaultValue = "W")]
+        public Enumerator.emFinalState FinalState
+        {
+            get { return this.GetPropertyValue<Enumerator.emFinalState>("FinalState"); }
+            set { this.SetPropertyValue<Enumerator.emFinalState>("FinalState", value); }
+        }
+        
+        /// <summary>
+        /// 申请日期
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "DocDate", DbType = typeof(DateTime))]
+        public System.DateTime DocDate
+        {
+            get { return this.GetPropertyValue<System.DateTime>("DocDate"); }
+            set { this.SetPropertyValue<System.DateTime>("DocDate", value); }
+        }
+        
+        /// <summary>
         /// 开票状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -251,7 +294,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emInvoiceTP?>("isFirstMoney"); }
             set { this.SetPropertyValue<Enumerator.emInvoiceTP?>("isFirstMoney", value); }
         }
-        
+
+        /// <summary>
+        /// 完结日期
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "PayDate", DbType = typeof(DateTime))]
+        public System.DateTime? PayDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("PayDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("PayDate", value); }
+        }
+
         /// <summary>
         /// 客户编码
         /// </summary>
@@ -301,7 +355,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BranchId"); }
             set { this.SetPropertyValue<System.String>("BranchId", value); }
         }
-        
+
         /// <summary>
         /// 开票公司名称
         /// </summary>

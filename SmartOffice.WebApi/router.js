@@ -66,6 +66,7 @@
         AuthorityListViewModel: "Views/Authority/AuthorityListViewModel",
         CustomerWithListViewModel: "Views/Customer/CustomerWithListViewModel",
         ReceiptInvoiceRequestListViewModel: "Views/ReceiptInvoiceRequest/ReceiptInvoiceRequestListViewModel",
+        ReceiptInvoiceListViewModel: "Views/ReceiptInvoice/ReceiptInvoiceListViewModel",
     }
 });
 define([
@@ -133,6 +134,7 @@ define([
     'AuthorityListViewModel',
     'CustomerWithListViewModel',
     'ReceiptInvoiceRequestListViewModel',
+    'ReceiptInvoiceListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -198,7 +200,8 @@ define([
     JESettingListViewModel,
     AuthorityListViewModel,
     CustomerWithListViewModel,
-    ReceiptInvoiceRequestListViewModel
+    ReceiptInvoiceRequestListViewModel,
+    ReceiptInvoiceListViewModel
 ) {
     return new function () {
         var self = this;
@@ -984,6 +987,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/ReceiptInvoiceRequest/ReceiptInvoiceRequestList.html",
                         factory: ReceiptInvoiceRequestListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "ReceiptInvoiceList":
+                    //收款开票
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/ReceiptInvoice/ReceiptInvoiceList.html",
+                        factory: ReceiptInvoiceListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

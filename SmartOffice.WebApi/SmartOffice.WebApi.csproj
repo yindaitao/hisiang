@@ -362,6 +362,7 @@
     <Content Include="Views\Models\JESettingModel.js" />
     <Content Include="Views\Models\JESimulationDataModel.js" />
     <Content Include="Views\Models\JournalEntryModel.js" />
+    <Content Include="Views\Models\ReceiptInvoiceModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceRequestModel.js" />
     <Content Include="Views\Notice\MyNotice.css" />
     <Content Include="Views\Notice\MyNotice.html" />
@@ -381,6 +382,11 @@
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestList.html" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestListViewModel.js" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestViewModel.js" />
+    <Content Include="Views\ReceiptInvoice\ReceiptInvoice.css" />
+    <Content Include="Views\ReceiptInvoice\ReceiptInvoice.html" />
+    <Content Include="Views\ReceiptInvoice\ReceiptInvoiceList.html" />
+    <Content Include="Views\ReceiptInvoice\ReceiptInvoiceListViewModel.js" />
+    <Content Include="Views\ReceiptInvoice\ReceiptInvoiceViewModel.js" />
     <Content Include="Views\Source\Source.css" />
     <Content Include="Views\Source\SourceList.html" />
     <Content Include="Views\Source\SourceListViewModel.js" />
@@ -941,6 +947,7 @@
     <Compile Include="Controllers\EventController.cs" />
     <Compile Include="Controllers\AuthorityController.cs" />
     <Compile Include="Controllers\QuestionController.cs" />
+    <Compile Include="Controllers\ReceiptInvoiceController.cs" />
     <Compile Include="Controllers\ReceiptInvoiceRequestController.cs" />
     <Compile Include="Controllers\SourceController.cs" />
     <Compile Include="Controllers\CountryController.cs" />
