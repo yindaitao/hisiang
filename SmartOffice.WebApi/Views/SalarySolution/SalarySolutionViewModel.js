@@ -461,6 +461,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                             Conditions: [
                                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                                 { FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "AND" },
+                                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" }
                                             ]
                                         }
                                     };
@@ -830,6 +831,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;

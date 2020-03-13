@@ -713,6 +713,66 @@ define([], function () {
 				}
 			}, self.CompanyName);
 			
+			//审批次数
+			self.ApprovalCount = ko.observable(entity.ApprovalCount);
+			self.ApprovalCount.subscribe(function (oldValue) {
+				//todo
+			}, self.ApprovalCount, "beforeChange");
+			self.ApprovalCount.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ApprovalCount);
+			
+			//标记审批中
+			self._IsApproving = ko.observable(entity._IsApproving);
+			self._IsApproving.subscribe(function (oldValue) {
+				//todo
+			}, self._IsApproving, "beforeChange");
+			self._IsApproving.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self._IsApproving);
+			
+			//最终状态
+			self.FinalState = ko.observable(entity.FinalState);
+			self.FinalState.subscribe(function (oldValue) {
+				//todo
+			}, self.FinalState, "beforeChange");
+			self.FinalState.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.FinalState);
+			
+			//申请日期
+			self.DocDate = ko.observable(entity.DocDate);
+			self.DocDate.subscribe(function (oldValue) {
+				//todo
+			}, self.DocDate, "beforeChange");
+			self.DocDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DocDate);
+			
 			//开票状态
 			self.InvoiceStatus = ko.observable(entity.InvoiceStatus);
 			self.InvoiceStatus.subscribe(function (oldValue) {
