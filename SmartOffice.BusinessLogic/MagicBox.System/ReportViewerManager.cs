@@ -561,7 +561,7 @@ namespace MagicBox.BusinessLogic
                             if (cols.Count != table.Columns.Count) throw new Exception("模板设置的列表与数据列表不匹配");
                             foreach (DataRow row in table.Rows)
                             {
-                                var newrow = new Row() { RowIndex = (UInt32)rowIndex };
+                                var newrow = new Row() { RowIndex = (UInt32)rowIndex + 1 };
                                 sheetData.AppendChild(newrow);
 
                                 foreach (var col in cols)
