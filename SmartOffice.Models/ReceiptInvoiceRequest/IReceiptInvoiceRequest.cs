@@ -32,6 +32,26 @@ namespace SmartOffice.Models
         System.String  CompanyName { get; set; }
         
         /// <summary>
+        /// 审批次数
+        /// </summary>
+        System.Int32?  ApprovalCount { get; set; }
+        
+        /// <summary>
+        /// 标记审批中
+        /// </summary>
+        Enumerator.emYesOrNo  _IsApproving { get; set; }
+        
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState  FinalState { get; set; }
+        
+        /// <summary>
+        /// 申请日期
+        /// </summary>
+        System.DateTime  DocDate { get; set; }
+        
+        /// <summary>
         /// 开票状态
         /// </summary>
         Enumerator.emInvoiceStatus  InvoiceStatus { get; set; }
@@ -40,7 +60,12 @@ namespace SmartOffice.Models
         /// 开票类型
         /// </summary>
         Enumerator.emInvoiceTP?  isFirstMoney { get; set; }
-        
+
+        /// <summary>
+        /// 完结日期
+        /// </summary>
+        System.DateTime? PayDate { get; set; }
+
         /// <summary>
         /// 客户编码
         /// </summary>

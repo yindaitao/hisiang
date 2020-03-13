@@ -719,7 +719,7 @@ namespace MagicBox.BusinessLogic
                                     break;
                             }
                             break;
-                        case "ReceiptInvoiceRequest"://费用报销
+                        case "ReceiptInvoiceRequest"://收款开票申请
                             #region 费用报销
                             switch ((bo as IApprove).ApproveStatus)
                             {
@@ -736,8 +736,11 @@ namespace MagicBox.BusinessLogic
                                     newObj.Remarks = request.Remarks;
                                     newObj.CompanyId = request.CompanyId;
                                     newObj.ApproveComments = request.ApproveComments;
+                                    newObj.ApprovalCount = request.ApprovalCount;
                                     newObj.BaseType = request.ObjectType;
                                     newObj.BaseEntry = request.DocEntry.ToString();
+                                    newObj.DocDate = request.DocDate;
+                                    newObj._IsApproving = request._IsApproving;
                                     newObj.InvoiceStatus = request.InvoiceStatus;
                                     newObj.isFirstMoney = request.isFirstMoney;
                                     newObj.BPCode = request.BPCode;
