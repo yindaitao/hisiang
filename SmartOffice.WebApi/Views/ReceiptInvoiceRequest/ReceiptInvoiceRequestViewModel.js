@@ -235,6 +235,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.CompanyId(app.user.company());
 
 
             };
@@ -271,21 +272,17 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                 return false;
                             }
                         }
-                        //验证明细内容-报销明细
+                        //验证明细内容-发票明细
                         {
                             var isNull = false;
                             $.each(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines(), function (index, data) {
-                                if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
-                                    app.message("费用明细,第" + (index + 1) + "行，请选择费用名称");
-                                    isNull = true;
-                                    return false;
-                                }
+                               
                                 if (Common.Utilities.isEmpty(data.Amount())) {
                                     app.message("费用明细,第" + (index + 1) + "行，请输入金额");
                                     isNull = true;
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(self.ReceiptInvoiceRequest.IsWaitInvoice()) || self.ReceiptInvoiceRequest.IsWaitInvoice() === 'No') {
+                                if (self.ReceiptInvoiceRequest.isFirstMoney() === 'TTicket') {
                                     if (Common.Utilities.isEmpty(data.VatName())) {
                                         app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
                                         isNull = true;
@@ -310,29 +307,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                             }
                         }
                         
-                      
-                        //分摊总金额是否等于报销总金额
-                        if ((self.ReceiptInvoiceRequest.ReimbursementAmount() - self.ReceiptInvoiceRequest.WriteOffAmount()).Digits2() !== self.ReceiptInvoiceRequest.Amount().Digits2()) {
-                            app.message("报销金额 - 冲销金额 ！= 需支付金额");
-                            return false;
-                        }
-                        //验证明细表格是否有其他（费用名称）
-                        {
-                            var ReimbursementType = "";
-                            ko.utils.arrayForEach(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines(), function (item, index) {
-                                if (index === 0) {
-                                    ReimbursementType = item.ReimbursementTypeCode();
-                                }
-                                if (ReimbursementType !== item.ReimbursementTypeCode()) {
-                                    app.message("费用明细不允许选择多种费用名称");
-                                    isNull = true;
-                                    return false;
-                                }
-                            });
-                            if (isNull) {
-                                return false;
-                            }
-                        }
 
                         self.DoSave();
                     } catch (e) {
@@ -394,7 +368,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                         app.loading(true);
                         self.ReceiptInvoiceRequest.Approve("Yes");
                         self.ReceiptInvoiceRequest.ApproveStatus("Pending");
-                        self.ReceiptInvoiceRequest.ApprovalCount(Common.Convert.ToInt(self.ReceiptInvoiceRequest.ApprovalCount()) + 1);
+                       // self.ReceiptInvoiceRequest.ApprovalCount(Common.Convert.ToInt(self.ReceiptInvoiceRequest.ApprovalCount()) + 1);
                         self.saveEvent();
                     } catch (e) {
                         app.message(e);
@@ -872,13 +846,13 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    obj.InvCompanyId(selectedData.ACCode);
-                                    obj.InvCompanyName(selectedData.ACName);
+                                    obj.BranchId(selectedData.ACCode);
+                                    obj.BranchName(selectedData.ACName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.InvCompanyId(null);
-                                        obj.InvCompanyName(null);
+                                        obj.BranchId(null);
+                                        obj.BranchName(null);
                                     }
                                 }
                             };
@@ -892,8 +866,8 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                     self.changeCompanyEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
-                                obj.InvCompanyId(null);
-                                obj.InvCompanyName(null);
+                                obj.BranchId(null);
+                                obj.BranchName(null);
                                 return;
                             }
                             app.loading(true);
@@ -912,14 +886,14 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                             var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    obj.InvCompanyId(response.data[0].ACCode);
-                                    obj.InvCompanyName(response.data[0].ACName);
+                                    obj.BranchId(response.data[0].ACCode);
+                                    obj.BranchName(response.data[0].ACName);
                                 } else {
                                     self.selectCompanyEvent(obj, conditions);
                                 }
                             } else {
-                                obj.InvCompanyId(null);
-                                obj.InvCompanyName(null);
+                                obj.BranchId(null);
+                                obj.BranchName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -1247,14 +1221,10 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                     Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
                                         if (res.RecordCount >= 1) {
                                             obj.Bank(res.data[0].Bank);
-                                            obj.AccountName(res.data[0].AccountName);
-                                            obj.AccountCode(res.data[0].AccountCode);
-                                            obj.Currency(res.data[0].Currency);
+                                            obj.CardNo(res.data[0].AccountCode);
                                         } else {
                                             obj.Bank(null);
-                                            obj.AccountName(null);
-                                            obj.AccountCode(null);
-                                            obj.Currency(null);
+                                            obj.CardNo(null);
                                         }
                                     }, function (error) {
                                         app.message(error);
@@ -1316,14 +1286,10 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                     Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
                                         if (res.RecordCount >= 1) {
                                             obj.Bank(res.data[0].Bank);
-                                            obj.AccountName(res.data[0].AccountName);
-                                            obj.AccountCode(res.data[0].AccountCode);
-                                            obj.Currency(res.data[0].Currency);
+                                            obj.CardNo(res.data[0].AccountCode);
                                         } else {
                                             obj.Bank(null);
-                                            obj.AccountName(null);
-                                            obj.AccountCode(null);
-                                            obj.Currency(null);
+                                            obj.CardNo(null);
                                         }
                                     }, function (error) {
                                         app.message(error);
@@ -1569,112 +1535,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
 
                 //表格 - 漏斗
                 {
-
-                    /////////////报销类型/////////////////////////////////////////////////////////
-                    {
-                        //获取执行人
-                        self.selectedReimbursementTypeNameEvent = function (line, conditions) {
-                            try {
-                                var conds = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                ];
-                                if (conditions) {
-                                    conds = conditions;
-                                }
-                                var args = {
-                                    url: "api/ReimbursementType/GetRecords",
-                                    isSingle: true,
-                                    title: "报销类型",
-                                    searchField: "名称",
-                                    primaryKey: "ReimbursementTypeName",
-                                    init: {
-                                        fields: [
-                                            { name: "ReimbursementTypeCode", description: "代码", width: 70 },
-                                            { name: "ReimbursementTypeName", description: "名称", width: 140 }
-                                        ]
-                                    },
-                                    model: function (entity) {
-                                        var myself = this;
-                                        myself.Choosed = ko.observable(false);
-                                        myself.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
-                                        myself.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
-                                    },
-                                    searchCriteria: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conds
-                                    },
-                                    selectedCallBack: function (selectedData) {
-                                        line.ReimbursementTypeCode(selectedData.ReimbursementTypeCode);
-                                        line.ReimbursementTypeName(selectedData.ReimbursementTypeName);
-                                        if (self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines().length > 1) {
-                                            self.changeReim(line);
-                                        }
-                                    },
-                                    noSelectedValueCallBack: function () {
-                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                            line.ReimbursementTypeCode(null);
-                                            line.ReimbursementTypeName(null);
-                                        }
-                                    }
-                                };
-                                Common.ChooseFormList.show(app, args);
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-                        //执行人的值改变时触发
-                        self.changeReimbursementTypeNameEvent = function (line, value) {
-                            try {
-                                if (Common.Utilities.isEmpty(value)) {
-                                    line.ReimbursementTypeCode(null);
-                                    line.ReimbursementTypeName(null);
-                                    return;
-                                }
-                                app.loading(true);
-                                var conditions = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "ReimbursementTypeName", Operation: "CONTAIN", ConditionValue: value },
-                                ];
-                                //获取执行人
-                                var criteria = {
-                                    type: "Search",
-                                    Parameter: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conditions,
-                                    },
-                                };
-                                var response = Common.Utilities.ajaxAsync("api/ReimbursementType/GetRecords", criteria);
-                                if (response.RecordCount >= 1) {
-                                    if (response.RecordCount === 1) {
-                                        line.ReimbursementTypeCode(response.data[0].ReimbursementTypeCode);
-                                        line.ReimbursementTypeName(response.data[0].ReimbursementTypeName);
-                                        if (self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines().length > 1) {
-                                            self.changeReim(line);
-                                        }
-                                    }
-                                } else {
-                                    line.ReimbursementTypeCode(null);
-                                    line.ReimbursementTypeName(null);
-                                    app.message("您输入的值不存在，请重新输入");
-                                }
-                            }
-                            catch (e) {
-                                app.message(e);
-                            } finally {
-                                app.loading(false);
-                            }
-                        }
-                        //费用名称改变时统一
-                        self.changeReim = function (line) {
-                            if (self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines().length > 1) {
-                                for (var m in self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines()) {
-                                    self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines()[m].ReimbursementTypeCode(line.ReimbursementTypeCode());
-                                    self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines()[m].ReimbursementTypeName(line.ReimbursementTypeName());
-                                }
-                            }
-                        }
-                    }
 
                     /////////////发票类型/////////////////////////////////////////////////////////
                     {

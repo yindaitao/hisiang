@@ -211,6 +211,26 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        public System.String CompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
+        }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
+        public System.String CompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyName"); }
+            set { this.SetPropertyValue<System.String>("CompanyName", value); }
+        }
+        
+        /// <summary>
         /// 开票状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -241,11 +261,11 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BPCode"); }
             set { this.SetPropertyValue<System.String>("BPCode", value); }
         }
-        
+
         /// <summary>
         /// 客户编码名称
         /// </summary>
-        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "ICustomer", ShowField = "CustomerName", LeftField = "BPCode", RightField = "CustomerId")]
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
         public System.String BPName
         {
             get { return this.GetPropertyValue<System.String>("BPName"); }
@@ -285,7 +305,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 开票公司名称
         /// </summary>
-        [PropertyMapping(FieldName = "BranchName", DbType = typeof(String), IsLink = true, LinkTable = "IBranch", ShowField = "BranchName", LeftField = "BranchId", RightField = "BranchId")]
+        [PropertyMapping(FieldName = "BranchName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompany", ShowField = "ACName", LeftField = "BranchId", RightField = "ACCode")]
         public System.String BranchName
         {
             get { return this.GetPropertyValue<System.String>("BranchName"); }
