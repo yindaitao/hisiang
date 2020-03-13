@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        JESettingModel: "Views/Models/JESettingModel"
+        JESettingModel: "Views/Models/JESettingModel",
+        JESettingCashFlowViewModel: "Views/JESetting/JESettingCashFlowViewModel"
     }
 });
-define(['Enumerator', 'JESettingModel'],
-    function (Enumerator, JESettingModel) {
+define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
+    function (Enumerator, JESettingModel, JESettingCashFlowViewModel) {
         var JESettingViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -238,6 +239,31 @@ define(['Enumerator', 'JESettingModel'],
                         } catch (e) {
                             app.message(e);
                         }
+                    }
+                }
+
+                //打开现金流模块
+                self.showCashFlowEvent = function (line) {
+                    try {
+                        if (self.isSave() === true) {
+                            app.message("请保存凭证配置，再操作现金流");
+                            return;
+                        }
+
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            modelForm: true,
+                            Method: "Search",
+                            BusinessObjectName: "JESettingCashFlow",
+                            BusinessObjectType: JESettingCashFlowViewModel,
+                            html: "Views/JESetting/JESettingCashFlow.html",
+                            Models: null,
+                            baseObject: line
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
                     }
                 }
 
@@ -517,9 +543,8 @@ define(['Enumerator', 'JESettingModel'],
                                 if (response.RecordCount === 1) {
                                     line.ReimbursementTypeCode(response.data[0].ReimbursementTypeCode);
                                     line.ReimbursementTypeName(response.data[0].ReimbursementTypeName);
-                                    if (self.ReimbursementRequest.ReimbursementRequestLines().length > 1) {
-                                        self.changeReim(line);
-                                    }
+                                } else {
+                                    self.selectedReimbursementTypeNameEvent(line, conditions);
                                 }
                             } else {
                                 line.ReimbursementTypeCode(null);

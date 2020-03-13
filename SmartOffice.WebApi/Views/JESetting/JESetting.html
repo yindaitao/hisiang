@@ -266,7 +266,7 @@
                                                         </div>
                                                         <div class="col-sm-6" data-bind="visible:isCashFlow()==='Yes'">
                                                             <div class="col-sm-11 col-sm-offset-1 text-center">
-                                                                <button class="btn btn-xs">现金流明细</button>
+                                                                <button class="btn btn-xs" data-bind="click:$parent.showCashFlowEvent.bind($data,$data)">现金流明细</button>
                                                             </div>
                                                         </div>
                                                     </div>

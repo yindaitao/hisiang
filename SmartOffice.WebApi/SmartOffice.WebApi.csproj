@@ -331,6 +331,8 @@
     <Content Include="Scripts\zoomify\zoomify.min.js" />
     <Content Include="Views\Customer\CustomerWithListViewModel.js" />
     <Content Include="Views\Customer\CustomerWithList.html" />
+    <Content Include="Views\JESetting\JESettingCashFlow.html" />
+    <Content Include="Views\JESetting\JESettingCashFlowViewModel.js" />
     <Content Include="Views\JESetting\JESetting.css" />
     <Content Include="Views\JESetting\JESetting.html" />
     <Content Include="Views\JESetting\JESettingList.html" />
@@ -937,6 +939,7 @@
     <Compile Include="Controllers\AvailableRemainHolidayController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\AreaController.cs" />
+    <Compile Include="Controllers\JESettingCashFlowController.cs" />
     <Compile Include="Controllers\JESettingController.cs" />
     <Compile Include="Controllers\CityController.cs" />
     <Compile Include="Controllers\CountyController.cs" />
