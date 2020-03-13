@@ -511,12 +511,27 @@ namespace MagicBox.BusinessLogic
                     var filePath = urlconvertor(report.TemplateFilePath);
                     var fi = new FileInfo(filePath);
 
-                    var newFile = Environment.SpecialFolder.InternetCache + Guid.NewGuid().ToString("N") + "." + fi.Extension;
+                    var tempPath = AppDomain.CurrentDomain.BaseDirectory + "InternetCache";
+                    if (Directory.Exists(tempPath) == false) Directory.CreateDirectory(tempPath);
+                    var newFile = tempPath + "\\tempFile" + Guid.NewGuid().ToString("N") + fi.Extension;
                     File.Copy(filePath, newFile);
 
                     //按模板格式导出
                     using (var excelDoc = SpreadsheetDocument.Open(newFile, true))
                     {
+                        #region 文本类型
+                        // Get the SharedStringTablePart. If it does not exist, create a new one.
+                        SharedStringTablePart shareStringPart;
+                        if (excelDoc.WorkbookPart.GetPartsOfType<SharedStringTablePart>().Count() > 0)
+                        {
+                            shareStringPart = excelDoc.WorkbookPart.GetPartsOfType<SharedStringTablePart>().First();
+                        }
+                        else
+                        {
+                            shareStringPart = excelDoc.WorkbookPart.AddNewPart<SharedStringTablePart>();
+                        }
+                        #endregion
+
                         var sheets = excelDoc.WorkbookPart.Workbook.Descendants<Sheet>().ToList();
                         UInt32 rowIndex = 1;
                         foreach (var sheet in sheets)
@@ -546,15 +561,25 @@ namespace MagicBox.BusinessLogic
                             if (cols.Count != table.Columns.Count) throw new Exception("模板设置的列表与数据列表不匹配");
                             foreach (DataRow row in table.Rows)
                             {
-                                var newrow = new Row() { RowIndex = (UInt32)rowIndex + 1 };
+                                var newrow = new Row() { RowIndex = (UInt32)rowIndex };
                                 sheetData.AppendChild(newrow);
 
                                 foreach (var col in cols)
                                 {
                                     var cell = new Cell();
-                                    SetCellValue(cell, row[col.Value]);
+                                    var value = row[col.Value];
+                                    if (value != null)
+                                    {
+                                        if (table.Columns[col.Value].DataType == typeof(decimal) || table.Columns[col.Value].DataType == typeof(DateTime))
+                                        {
+                                            SetCellValue(cell, value);
+                                        }
+                                        else
+                                        {
+                                            SetCellValue(cell, value, shareStringPart);
+                                        }
+                                    }
                                     newrow.AppendChild(cell);
-
                                 }
                                 rowIndex++;
                             }
@@ -688,18 +713,58 @@ namespace MagicBox.BusinessLogic
             return value;
         }
 
+
+        // Given text and a SharedStringTablePart, creates a SharedStringItem with the specified text 
+        // and inserts it into the SharedStringTablePart. If the item already exists, returns its index.
+        private static int InsertSharedStringItem(string text, SharedStringTablePart shareStringPart)
+        {
+            // If the part does not contain a SharedStringTable, create one.
+            if (shareStringPart.SharedStringTable == null)
+            {
+                shareStringPart.SharedStringTable = new SharedStringTable();
+            }
+
+            int i = 0;
+
+            // Iterate through all the items in the SharedStringTable. If the text already exists, return its index.
+            foreach (SharedStringItem item in shareStringPart.SharedStringTable.Elements<SharedStringItem>())
+            {
+                if (item.InnerText == text)
+                {
+                    return i;
+                }
+
+                i++;
+            }
+
+            // The text does not exist in the part. Create the SharedStringItem and return its index.
+            shareStringPart.SharedStringTable.AppendChild(new SharedStringItem(new DocumentFormat.OpenXml.Spreadsheet.Text(text)));
+            shareStringPart.SharedStringTable.Save();
+
+            return i;
+        }
+
         /// <summary>
         /// 获取单元格的值
         /// </summary>
         /// <param name="wbPart"></param>
         /// <param name="theCell"></param>
         /// <returns></returns>
-        internal static void SetCellValue(Cell theCell, object value)
+        internal static void SetCellValue(Cell theCell, object value, SharedStringTablePart shareStringPart = null)
         {
-            var cellValue = "";
-            if (value != null) cellValue = value.ToString();
-            theCell.CellValue = new CellValue(cellValue);
+            if (value == null) return;
+            if (shareStringPart != null)
+            {
+                var index = InsertSharedStringItem(value.ToString(), shareStringPart);
+                theCell.CellValue = new CellValue(index.ToString());
+                theCell.DataType = new DocumentFormat.OpenXml.EnumValue<CellValues>(CellValues.SharedString);
+            }
+            else
+            {
+                theCell.CellValue = new CellValue(value.ToString());
+            }
         }
+
         #endregion
 
         /// <summary>
