@@ -22,26 +22,6 @@ namespace SmartOffice.Models
         System.String  Updator { get; set; }
         
         /// <summary>
-        /// 审批次数
-        /// </summary>
-        System.Int32?  ApprovalCount { get; set; }
-        
-        /// <summary>
-        /// 标记审批中
-        /// </summary>
-        Enumerator.emYesOrNo  _IsApproving { get; set; }
-        
-        /// <summary>
-        /// 最终状态
-        /// </summary>
-        Enumerator.emFinalState  FinalState { get; set; }
-        
-        /// <summary>
-        /// 报销日期
-        /// </summary>
-        System.DateTime  DocDate { get; set; }
-        
-        /// <summary>
         /// 审批
         /// </summary>
         Enumerator.emYesOrNo  Approve { get; set; }
@@ -187,7 +167,7 @@ namespace SmartOffice.Models
         System.String  VoucherNo { get; set; }
         
         /// <summary>
-        /// 完结日期
+        /// 付款日期
         /// </summary>
         System.DateTime?  PayDate { get; set; }
         

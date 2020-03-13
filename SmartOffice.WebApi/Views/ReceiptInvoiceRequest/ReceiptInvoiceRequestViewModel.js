@@ -235,7 +235,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.CompanyId(app.user.company());
 
 
@@ -1353,12 +1352,16 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                 },
                                 selectedCallBack: function (selectedData) {
                                     obj.Bank(selectedData.Bank);
-                                    obj.CardNo(selectedData.AccountCode);
+                                    obj.AccountName(selectedData.AccountName);
+                                    obj.AccountCode(selectedData.AccountCode);
+                                    obj.Currency(selectedData.Currency);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.Bank(null);
-                                        obj.CardNo(null);
+                                        obj.AccountName(null);
+                                        obj.AccountCode(null);
+                                        obj.Currency(null);
                                     }
                                 }
                             };
@@ -1373,7 +1376,9 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.Bank(null);
-                                obj.CardNo(null);
+                                obj.AccountName(null);
+                                obj.AccountCode(null);
+                                obj.Currency(null);
                                 return;
                             }
                             app.loading(true);
@@ -1392,14 +1397,18 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                             var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetBusinessPartnerAccounts", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    obj.Bank(res.data[0].Bank);
-                                    obj.CardNo(res.data[0].AccountCode);
+                                    obj.Bank(response.data[0].Bank);
+                                    obj.AccountName(response.data[0].AccountName);
+                                    obj.AccountCode(response.data[0].AccountCode);
+                                    obj.Currency(response.data[0].Currency);
                                 } else {
                                     self.selectAccountEvent(obj, conditions);
                                 }
                             } else {
                                 obj.Bank(null);
-                                obj.CardNo(null);
+                                obj.AccountName(null);
+                                obj.AccountCode(null);
+                                obj.Currency(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

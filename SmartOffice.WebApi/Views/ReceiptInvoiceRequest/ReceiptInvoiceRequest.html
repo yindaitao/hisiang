@@ -31,7 +31,7 @@
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">
-                                <!-- ko if:(ReceiptInvoiceRequest.Canceled()==='Yes'||ReceiptInvoiceRequest.FinalState()==='Delete')-->
+                                <!-- ko if:(ReceiptInvoiceRequest.Canceled()==='Yes')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
                                 <!--ko if:ReceiptInvoiceRequest.Canceled()==='No'-->
@@ -48,13 +48,6 @@
                                 <!-- ko if: ReceiptInvoiceRequest.ApproveStatus()==='Rejected'&&(ReceiptInvoiceRequest.Closed()==='No' && ReceiptInvoiceRequest.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
                                 <span data-bind="text:ReceiptInvoiceRequest.ApproveComments"></span>
-                                <!-- /ko -->
-                                <!-- ko if:ReceiptInvoiceRequest.FinalState()==='Finish' -->
-                                <span class="label label-success label-tag-lg">已结案<span data-bind="text:ReceiptInvoiceRequest.PayDate"></span></span>
-                                <span data-bind="text:ReceiptInvoiceRequest.ApproveComments"></span>
-                                <!-- /ko -->
-                                <!--ko if:ReceiptInvoiceRequest.ApprovalCount()>=2 -->
-                                <span class="label label-warning label-tag-lg">第<span data-bind="text:ReceiptInvoiceRequest.ApprovalCount()"></span>次审批</span>
                                 <!-- /ko -->
                                 <!-- /ko -->
                             </div>
@@ -73,27 +66,19 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="col-sm-3">
-                                            <label class="control-label">开票类型</label>
-                                        </div>
-                                        <div class="col-sm-9">
-                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReceiptInvoiceRequest.isFirstMoney())}">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emInvoiceTP
-                                                        ,optionsText:'Name',optionsValue:'Code'
-                                                        ,value:ReceiptInvoiceRequest.isFirstMoney
-                                                        ,optionsCaption:'请选择'" />
-                                            </div>
-                                        </div>
-                                    </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="col-sm-3">
-                                        <label class="control-label">申请日期</label>
+                                        <label class="control-label">开票类型</label>
                                     </div>
                                     <div class="col-sm-9">
-                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="申请日期" data-bind="value:ReceiptInvoiceRequest.DocDate,valueUpdate:'afterkeydown'" />
+                                        <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReceiptInvoiceRequest.isFirstMoney())}">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emInvoiceTP
+                                                        ,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:ReceiptInvoiceRequest.isFirstMoney
+                                                        ,optionsCaption:'请选择'" />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -155,12 +140,12 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-3">
-                                            <label class="control-label">开票公司</label>
+                                            <label class="control-label">记账公司</label>
                                         </div>
                                         <div class="col-sm-9">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                ,bindField:ReceiptInvoiceRequest.BranchName
-                                                               ,bindTitle:'开票公司'
+                                                               ,bindTitle:'记账公司'
                                                                ,selectEvent:selectCompanyEvent.bind(ReceiptInvoiceRequest,ReceiptInvoiceRequest,null)
                                                                ,changedEvent:changeCompanyEvent.bind(ReceiptInvoiceRequest,ReceiptInvoiceRequest)">
                                             </my-inputselectbox>
@@ -185,12 +170,12 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-3">
-                                            <label class="control-label">客户公司</label>
+                                            <label class="control-label">收款公司</label>
                                         </div>
                                         <div class="col-sm-9">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                ,bindField:ReceiptInvoiceRequest.BPName
-                                                               ,bindTitle:'客户公司'
+                                                               ,bindTitle:'收款公司'
                                                                ,selectEvent:selectBusinessPartnerEvent.bind(ReceiptInvoiceRequest,ReceiptInvoiceRequest,null)
                                                                ,changedEvent:changeBusinessPartnerEvent.bind(ReceiptInvoiceRequest,ReceiptInvoiceRequest)
                                                                ,enable:OrderDisable()===false">
