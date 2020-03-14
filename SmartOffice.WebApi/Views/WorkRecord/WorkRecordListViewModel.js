@@ -243,6 +243,36 @@ define(['Enumerator', 'WorkRecordModel'],
                     return false;
                 }
                 toastr.success("复制成功");
+                self.WorkRecordGridView.addRow({
+                    UserName: line.UserName(),
+                    CheckDatetime: line.CheckDatetime(),
+                    DistanceToAim: line.DistanceToAim(),
+                    RecordIsEffective: line.RecordIsEffective(),
+                    CheckType: "Repair",
+                    RecordAddress: line.RecordAddress(),
+                    RecordRemarks: line.RecordRemarks(),
+                    Year: null,
+                    Name: null,
+                    Date: null,
+                    CreatorId: line.CreatorId(),
+                    Creator: app.user.userName(),
+                    CompanyId: app.user.company(),
+                    Canceled: line.Canceled(),
+                    Closed: line.Closed(),
+                    DocStatus: line.DocStatus(),
+                    DataFrom: line.DataFrom(),
+                    RecordPicPath: line.RecordPicPath(),
+                    AttendanceAccording: line.AttendanceAccording(),
+                    ScheduleLat: line.ScheduleLat(),
+                    ScheduleLng: line.ScheduleLng(),
+                    ScheduleLmt: line.ScheduleLmt(),
+                    CurentLat: line.CurentLat(),
+                    CurentLng: line.CurentLng(),
+                    UserId: line.UserId(),
+                    CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                    Remarks: null,
+                    UIStatus: "New"
+                }, true);
             };
 
             //黏贴

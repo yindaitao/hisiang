@@ -251,6 +251,26 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 保存Entity
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/SaveEntity")]
+        public WebApiResponse SaveEntity(AttendanceRecord Entity)
+        {
+            try
+            {
+                var manager = new AttendanceRecordManager();
+                return manager.SaveEntity(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 批量删除
         /// </summary>
         /// <param name="Entity"></param>

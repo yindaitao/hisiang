@@ -401,7 +401,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                             optionItem.IsConfirm('No');
                             optionItem.IsSendToUser('Yes');
                             optionItem.SendCount(optionItem.SendCount() + 1);
-                            Common.Utilities.ajax("api/AttendanceRecord/Save", ko.toJSON(optionItem), function (response) {
+                            Common.Utilities.ajax("api/AttendanceRecord/SaveEntity", ko.toJSON(optionItem), function (response) {
                                 toastr.success("重新发送成功");
                                 app.loading(false);
                                 //加载数据

@@ -178,6 +178,16 @@ namespace MagicBox.Models
         }
         
         /// <summary>
+        /// 消息内容(显示内容)
+        /// </summary>
+        [PropertyMapping(FieldName = "ShowContent", DbType = typeof(String))]
+        public System.String ShowContent
+        {
+            get { return this.GetPropertyValue<System.String>("ShowContent"); }
+            set { this.SetPropertyValue<System.String>("ShowContent", value); }
+        }
+        
+        /// <summary>
         /// 消息类型
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -207,7 +217,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32?>("From"); }
             set { this.SetPropertyValue<System.Int32?>("From", value); }
         }
-
+        
         /// <summary>
         /// 发件人名称
         /// </summary>
@@ -217,6 +227,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("FromName"); }
             set { this.SetPropertyValue<System.String>("FromName", value); }
         }
+        
         /// <summary>
         /// 收件人
         /// </summary>
@@ -226,9 +237,9 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("To"); }
             set { this.SetPropertyValue<System.Int32>("To", value); }
         }
-
+        
         /// <summary>
-        /// 收件人名称
+        /// 发件人名称
         /// </summary>
         [PropertyMapping(FieldName = "ToName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "To", RightField = "UserId")]
         public System.String ToName
@@ -236,6 +247,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ToName"); }
             set { this.SetPropertyValue<System.String>("ToName", value); }
         }
+        
         /// <summary>
         /// 已读/已推送
         /// </summary>
@@ -278,6 +290,27 @@ namespace MagicBox.Models
         {
             get { return this.GetPropertyValue<MagicBoxEnumerator.emDocStatus>("DocStatus"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emDocStatus>("DocStatus", value); }
+        }
+        
+        /// <summary>
+        /// 是否操作
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsAction", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emYesOrNo IsAction
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsAction"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsAction", value); }
+        }
+        
+        /// <summary>
+        /// 操作对象模块
+        /// </summary>
+        [PropertyMapping(FieldName = "ActionModel", DbType = typeof(String))]
+        public System.String ActionModel
+        {
+            get { return this.GetPropertyValue<System.String>("ActionModel"); }
+            set { this.SetPropertyValue<System.String>("ActionModel", value); }
         }
         
         /// <summary>

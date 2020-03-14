@@ -458,6 +458,48 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="EntityList">实体集合</param>
+        /// <param name="currentUserId">当前用户</param>
+        /// <returns></returns>
+        public WebApiResponse SaveEntity(AttendanceRecord Entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                var result = Save(Entity, currentUserId, parser);
+                if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
+                #region 发送警报消息
+                SendMessageEntity mrEntity = new SendMessageEntity()
+                {
+                    toUser = Entity.UserId,
+                    subject = "【" + Entity.ARDate + "】考勤确认",
+                    content = Entity.Remarks,
+                    WechatCurrentDate = DateTime.Now.ToString(),
+                    targetentry = Entity.DocEntry,
+                    IsAction = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes,
+                    ActionModel = "CommonConfirm"
+                };
+                MessageRecordsManager.SendAlertMessage(mrEntity, currentUserId);
+                #endregion
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = Entity
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+        }
+
+        /// <summary>
         /// 保存列表
         /// </summary>
         /// <param name="EntityList">实体集合</param>
@@ -512,16 +554,30 @@ namespace SmartOffice.BusinessLogic
             {
                 foreach (var item in EntityList)
                 {
-                    if (item.IsSendToUser == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                    if (item.IsSendToUser == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && (item.ApproveStatus == MagicBox.Core.Data.Enumerator.emApproveStatus.Approved || item.ApproveStatus == MagicBox.Core.Data.Enumerator.emApproveStatus.Pending))
                     {
                         continue;
                     }
                     item.UIStatus = Enumerator.emUIStatus.Modify;
                     item.IsSendToUser = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    item.ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
                     item.UpdatorId = CurrentUserId;
                     item.UpdateDate = DateTime.Now;
                     item.SendCount = string.IsNullOrEmpty(item.SendCount.ToString()) ? 1 : item.SendCount + 1;
                     parser.Save<AttendanceRecord>(item);
+                    #region 发送警报消息
+                    SendMessageEntity mrEntity = new SendMessageEntity()
+                    {
+                        toUser = item.UserId,
+                        subject = "【" + item.ARDate + "】考勤确认",
+                        content = item.Remarks,
+                        WechatCurrentDate = DateTime.Now.ToString(),
+                        targetentry = item.DocEntry,
+                        IsAction = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes,
+                        ActionModel = "CommonConfirm"
+                    };
+                    MessageRecordsManager.SendAlertMessage(mrEntity, CurrentUserId);
+                    #endregion
                     index++;
                 }
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);

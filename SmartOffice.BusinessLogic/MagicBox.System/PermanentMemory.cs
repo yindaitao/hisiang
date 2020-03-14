@@ -719,6 +719,81 @@ namespace MagicBox.BusinessLogic
                                     break;
                             }
                             break;
+                        case "ReceiptInvoiceRequest"://收款开票申请
+                            #region 费用报销
+                            switch ((bo as IApprove).ApproveStatus)
+                            {
+                                //审批通过后
+                                case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    var request = (bo as IReceiptInvoiceRequest);
+                                    request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                    request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                    var ret = parser.Save<IReceiptInvoiceRequest>(request);
+                                    if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                    var newObj = new ReceiptInvoice();
+                                    newObj.CreatorId = request.CreatorId;
+                                    newObj.CreateDate = request.CreateDate;
+                                    newObj.Remarks = request.Remarks;
+                                    newObj.CompanyId = request.CompanyId;
+                                    newObj.ApproveComments = request.ApproveComments;
+                                    newObj.ApprovalCount = request.ApprovalCount;
+                                    newObj.BaseType = request.ObjectType;
+                                    newObj.BaseEntry = request.DocEntry.ToString();
+                                    newObj.DocDate = request.DocDate;
+                                    newObj._IsApproving = request._IsApproving;
+                                    newObj.InvoiceStatus = request.InvoiceStatus;
+                                    newObj.isFirstMoney = request.isFirstMoney;
+                                    newObj.BPCode = request.BPCode;
+                                    newObj.Amount = request.Amount;
+                                    newObj.OpenAmount = request.OpenAmount;
+                                    newObj.BranchId = request.BranchId;
+                                    newObj.InvoiceType = request.InvoiceType;
+                                    newObj.InvoiceTitle = request.InvoiceTitle;
+                                    newObj.TaxNo = request.TaxNo;
+                                    newObj.AddressTel = request.AddressTel;
+                                    newObj.Bank = request.Bank;
+                                    newObj.CardNo = request.CardNo;
+                                    newObj.ExpressNo = request.ExpressNo;
+                                    newObj.ExpressAddress = request.ExpressAddress;
+                                    newObj.ExpressContact = request.ExpressContact;
+                                    newObj.ExpressTel = request.ExpressTel;
+                                    newObj.InvoiceRemarks = request.InvoiceRemarks;
+
+
+                                    foreach (var oldLine in request.ReceiptInvoiceRequestLines)
+                                    {
+                                        var newLine = newObj.ReceiptInvoiceLines.New();
+                                        newLine.LineNum = oldLine.LineNum;
+                                        newLine.Remarks = oldLine.Remarks;
+                                        newLine.Amount = oldLine.Amount;
+                                        newLine.Count = oldLine.Count;
+                                        newLine.VatCode = oldLine.VatCode;
+                                        newLine.VatRate = oldLine.VatRate;
+                                        newLine.ImgName = oldLine.ImgName;
+                                        newLine.Imgs = oldLine.Imgs;
+                                        newLine.InvoiceDate = oldLine.InvoiceDate;
+                                        newLine.InvoiceNo = oldLine.InvoiceNo;
+                                        newLine.InvoiceCode = oldLine.InvoiceCode;
+                                        newLine.AmountBeforeVat = oldLine.AmountBeforeVat;
+                                        newLine.AmountVat = oldLine.AmountVat;
+                                    }
+                                    var result = parser.Save<IReceiptInvoice>(newObj);
+                                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                                    break;
+                                case Core.Data.Enumerator.emApproveStatus.Pending:
+                                    break;
+                                //拒绝
+                                case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                    var request1 = (bo as IReceiptInvoiceRequest);
+                                    request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
+                                    var result1 = parser.Save<IReceiptInvoiceRequest>(request1);
+                                    if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
+                                    break;
+                                default:
+                                    break;
+                            }
+                            #endregion
+                            break;
                         case "SalaryStatus":
                             var requestEntity = (bo as SalaryStatus);
                             var criSS = new Criteria();

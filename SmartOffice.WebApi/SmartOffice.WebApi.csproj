@@ -331,6 +331,8 @@
     <Content Include="Scripts\zoomify\zoomify.min.js" />
     <Content Include="Views\Customer\CustomerWithListViewModel.js" />
     <Content Include="Views\Customer\CustomerWithList.html" />
+    <Content Include="Views\JESetting\JESettingCashFlow.html" />
+    <Content Include="Views\JESetting\JESettingCashFlowViewModel.js" />
     <Content Include="Views\JESetting\JESetting.css" />
     <Content Include="Views\JESetting\JESetting.html" />
     <Content Include="Views\JESetting\JESettingList.html" />
@@ -362,6 +364,7 @@
     <Content Include="Views\Models\JESettingModel.js" />
     <Content Include="Views\Models\JESimulationDataModel.js" />
     <Content Include="Views\Models\JournalEntryModel.js" />
+    <Content Include="Views\Models\ReceiptInvoiceModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceRequestModel.js" />
     <Content Include="Views\Notice\MyNotice.css" />
     <Content Include="Views\Notice\MyNotice.html" />
@@ -381,6 +384,11 @@
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestList.html" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestListViewModel.js" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestViewModel.js" />
+    <Content Include="Views\ReceiptInvoice\ReceiptInvoice.css" />
+    <Content Include="Views\ReceiptInvoice\ReceiptInvoice.html" />
+    <Content Include="Views\ReceiptInvoice\ReceiptInvoiceList.html" />
+    <Content Include="Views\ReceiptInvoice\ReceiptInvoiceListViewModel.js" />
+    <Content Include="Views\ReceiptInvoice\ReceiptInvoiceViewModel.js" />
     <Content Include="Views\Source\Source.css" />
     <Content Include="Views\Source\SourceList.html" />
     <Content Include="Views\Source\SourceListViewModel.js" />
@@ -931,6 +939,7 @@
     <Compile Include="Controllers\AvailableRemainHolidayController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\AreaController.cs" />
+    <Compile Include="Controllers\JESettingCashFlowController.cs" />
     <Compile Include="Controllers\JESettingController.cs" />
     <Compile Include="Controllers\CityController.cs" />
     <Compile Include="Controllers\CountyController.cs" />
@@ -941,6 +950,7 @@
     <Compile Include="Controllers\EventController.cs" />
     <Compile Include="Controllers\AuthorityController.cs" />
     <Compile Include="Controllers\QuestionController.cs" />
+    <Compile Include="Controllers\ReceiptInvoiceController.cs" />
     <Compile Include="Controllers\ReceiptInvoiceRequestController.cs" />
     <Compile Include="Controllers\SourceController.cs" />
     <Compile Include="Controllers\CountryController.cs" />

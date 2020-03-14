@@ -63,7 +63,8 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         tableId: self.modelId + "-gridview",
                         isNavigator: false,
                         model: myModel.SalarySolutionLine,
-                        models: self.SalarySolution.SalarySolutionLines
+                        models: self.SalarySolution.SalarySolutionLines,
+                        displayCount: 200
                     });
 
                     //gridView 初始化
@@ -71,7 +72,8 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         objectName: "SalaryItemGridView",
                         tableId: self.modelId + "-item-gridview",
                         model: mySalaryItemModel.SalaryItem,
-                        models: self.SalaryItemList
+                        models: self.SalaryItemList,
+                        displayCount: 200
                     });
 
                     //GridView 权限用户表初始化
@@ -79,12 +81,21 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         objectName: "SalaryAuthorGridView",
                         tableId: self.modelId + "-Author-gridview",
                         model: myModel.SalaryAuthorLine,
-                        models: self.SalarySolution.SalaryAuthorLines
+                        models: self.SalarySolution.SalaryAuthorLines,
+                        displayCount: 200
                     });
 
 
                     //初始化数据
                     {
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                Conditions: [
+                                    { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                                ]
+                            }
+                        };
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -92,16 +103,60 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                     flagData(true);
                                 }
                                 break;
+                            case "SearchAdd"://创建新订单
+                                {
+
+                                    Common.Utilities.ajax("api/SalarySolution/GetRecords", JSON.stringify(criteria), function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.SalarySolution, response.data[0], self.SalarySolution);
+                                            self.SalarySolution.UIStatus("New");
+                                            self.SalarySolution.Canceled("N");
+
+                                            self.SalarySolution.SalarySolutionLines([]);
+                                            //gridView 加载数据
+                                            self.SalaryItemGridView.dataLoading({
+                                                url: "api/SalaryItem/GetRecords",
+                                                model: mySalaryItemModel.SalaryItem,
+                                                models: self.SalaryItemList,
+                                                data: {
+                                                    LoadChildren: "NoLoad",
+                                                    Conditions: [
+                                                        { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalarySolution.DocEntry() }
+                                                    ],
+                                                    Sorts: [
+                                                        { FieldName: "VisOrder", type: "Ascending" }
+                                                    ],
+                                                    dataLoadCompleted: {
+                                                        state: '',
+                                                        callback: function () {
+                                                            var salaryItemMaxDocEntry = Common.Utilities.GetMaxDocEntry("SalaryItem");
+                                                            ko.utils.arrayForEach(self.SalaryItemList(), function (item, index) {
+                                                                item.DocEnty(parseInt(salaryItemMaxDocEntry) + 1);
+                                                                item.UIStatus("New");
+                                                            });
+                                                        }
+                                                    }
+                                                }
+                                            });
+                                            self.SalarySolution.SalaryAuthorLines([]);
+                                            self.SalaryAuthorGridView.addRow({
+                                                DocEntry: self.SalarySolution.DocEntry(),
+                                                LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
+                                                VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
+                                                UIStatus: "New",
+                                                UserId: app.user.userId(),
+                                                UserName: app.user.userName()
+                                            });
+                                            self.isCopySolution(true);
+                                        }
+                                        flagData(true);
+                                    }, function (error) {
+                                        throw error;
+                                    });
+                                }
+                                break;
                             default://根据单据号加载
                                 {
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
-                                            ]
-                                        }
-                                    };
                                     Common.Utilities.ajax("api/SalarySolution/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.SalarySolution, response.data[0], self.SalarySolution);
@@ -282,7 +337,10 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                             function (response) {
                                 if (response.RecordCount >= 1) {
                                     /*保存薪资方案项目-开始*/
+                                    var DocEntryNum = response.data.DocEntry;
                                     ko.utils.arrayForEach(self.SalaryItemList(), function (item, index) {
+                                        item.SolutionId(DocEntryNum);
+                                        item.UIStatus("New");
                                         Common.Utilities.ajax("api/SalaryItem/Save", ko.toJSON(item), function () { }, function () { });
                                     });
                                     /*保存薪资方案项目-结束*/
@@ -326,18 +384,26 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                     self.isCopySolution(true);
                     self.SalarySolution.SolutionName("");
                     self.SalarySolution.UIStatus("New");
-                    self.SalarySolution.SalaryAuthorLines = ko.observableArray([]);
+                    self.SalarySolution.Canceled("N");
+                    self.SalarySolution.SalaryAuthorLines(null);
+                    self.SalarySolution.SalaryAuthorLines([]);
+                    self.SalarySolution.SalarySolutionLines(null);
+                    self.SalarySolution.SalarySolutionLines([]);
                     //获取薪资方案最大编号
                     self.SalarySolution.DocEntry(Common.Utilities.GetMaxDocEntry("SalarySolution"));
-                    ko.utils.arrayForEach(self.SalarySolution.SalarySolutionLines(), function (item, index) {
-                        item.DocEntry(self.SalarySolution.DocEntry());
-                        item.UIStatus("New");
-                    });
-                    let salaryItemMaxDocEntry = Common.Utilities.GetMaxDocEntry("SalaryItem");
+
+                    var salaryItemMaxDocEntry = Common.Utilities.GetMaxDocEntry("SalaryItem");
                     ko.utils.arrayForEach(self.SalaryItemList(), function (item, index) {
                         item.DocEntry(parseInt(salaryItemMaxDocEntry) + index);
                         item.UIStatus("New");
-                        item.SolutionId(self.SalarySolution.DocEntry());
+                    });
+                    self.SalaryAuthorGridView.addRow({
+                        DocEntry: self.SalarySolution.DocEntry(),
+                        LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
+                        VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
+                        UIStatus: "New",
+                        UserId: app.user.userId(),
+                        UserName: app.user.userName()
                     });
                 };
 
@@ -395,6 +461,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                             Conditions: [
                                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                                 { FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "AND" },
+                                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" }
                                             ]
                                         }
                                     };
@@ -764,6 +831,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
