@@ -113,6 +113,7 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                             self.MsgContent.push(item);
 
                         });
+
                         var n = 0;
                         self.messageRecord(self.MsgContent()[n]);
 

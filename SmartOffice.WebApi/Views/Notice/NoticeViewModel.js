@@ -95,7 +95,7 @@ define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
                                             var lines = self.Notice.NoticeLines();
                                             if (self.Notice.Limit() === 'Part') {
                                                 for (var i = 0; i < lines.length; i++) {
-                                                    if (app.user.userId() != lines[i].UserId() && lines[i].Feedback() === 'No') {
+                                                    if (app.user.userId() !== lines[i].UserId() && lines[i].Feedback() === 'No') {
                                                         $("#nonediv").css({ display: "none" });
                                                     }
                                                 }
