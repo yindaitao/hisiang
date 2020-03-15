@@ -62,16 +62,6 @@ namespace SmartOffice.Models
         System.String  InvoiceNo { get; set; }
         
         /// <summary>
-        /// 规格型号
-        /// </summary>
-        System.String  Standard { get; set; }
-        
-        /// <summary>
-        /// 单位
-        /// </summary>
-        System.String  MeasuringUnit { get; set; }
-        
-        /// <summary>
         /// 图片名称
         /// </summary>
         System.String  ImgName { get; set; }

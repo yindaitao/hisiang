@@ -11,7 +11,7 @@ using System.Web;
 namespace MagicBox.InvoiceParserSerivces
 {
 
-    class BaiduInvoiceService
+    public class BaiduInvoiceService
     {
 
         // 调用getAccessToken()获取的 access_token建议根据expires_in 时间 设置缓存
@@ -42,7 +42,10 @@ namespace MagicBox.InvoiceParserSerivces
         public static string ImageParser(string FilePath)
         {
             string token = getAccessToken();// "[调用鉴权接口获取的token]";
-            string host = "https://aip.baidubce.com/rest/2.0/ocr/v1/vat_invoice?access_token=" + token;
+             var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<tokens>(token);
+            string access_token = objs.access_token;
+
+            string host = "https://aip.baidubce.com/rest/2.0/ocr/v1/vat_invoice?access_token=" + access_token;
             Encoding encoding = Encoding.Default;
             HttpWebRequest request = (HttpWebRequest)WebRequest.Create(host);
             request.Method = "post";
@@ -54,10 +57,11 @@ namespace MagicBox.InvoiceParserSerivces
             request.ContentLength = buffer.Length;
             request.GetRequestStream().Write(buffer, 0, buffer.Length);
             HttpWebResponse response = (HttpWebResponse)request.GetResponse();
-            StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.Default);
+            StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8);
             string result = reader.ReadToEnd();
             Console.WriteLine("增值税发票识别:");
             Console.WriteLine(result);
+            BaiduInvoiceService.JSONParser(result);
             return result;
         }
 
@@ -69,6 +73,316 @@ namespace MagicBox.InvoiceParserSerivces
             string baser64 = Convert.ToBase64String(arr);
             filestream.Close();
             return baser64;
+        }
+
+        public static string JSONParser(string jsonString)
+        {
+            var resultObjString = string.Empty;
+
+            var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<JsonResult>(jsonString);
+            var reff = objs.words_result;
+            var CommodityTaxRate = reff.CommodityTaxRate;
+            var CommodityAmount = reff.CommodityAmount;
+            var CommodityTax = reff.CommodityTax;
+            var CommodityNum = reff.CommodityNum;
+            var CommodityUnit = reff.CommodityUnit;
+            var CommodityPrice = reff.CommodityPrice;
+            var inv = new Invoice();
+            #region  给实体赋值 
+            inv.InvoiceCode = reff.InvoiceCode;
+            inv.InvoiceNo = reff.InvoiceNum;
+            inv.InvoiceDate = reff.InvoiceDate;
+            inv.CheckCode = reff.CheckCode;
+            inv.Amount = reff.AmountInFiguers;
+            inv.AmountZH = reff.AmountInWords;
+            inv.AmountVat = reff.TotalTax;
+            inv.Vat = reff.TotalAmount;
+            inv.VendorName = reff.PurchaserName;
+            inv.VendorTaxNo = reff.PurchaserRegisterNum;
+            inv.VendorAdd = reff.PurchaserAddress;
+            inv.VendorBank = reff.PurchaserBank;
+            inv.SaleName = reff.SellerName;
+            inv.SaleTaxNo = reff.SellerRegisterNum;
+            inv.SaleAdd = reff.SellerAddress;
+            inv.SaleBank = reff.SellerBank;
+            //没有联次
+            //inv.PeperNo = reff.InvoiceCode;
+            inv.InvoiceType = reff.InvoiceType;
+            inv.InvoiceCode = reff.InvoiceCode;
+            inv.InvoiceDetail = new List<InvoiceDetail>();
+
+            for (int i = 0; i < CommodityAmount.Count; i++)
+            {
+
+           
+
+                inv.InvoiceDetail.Add(new InvoiceDetail
+                {
+                    Unit = CommodityUnit[i].word,
+                    Qty = CommodityNum[i].word,
+                    Price = CommodityPrice[i].word,
+                    Amount = CommodityAmount[i].word,
+                    VatRate = CommodityTaxRate[i].word,
+                    Vat = CommodityTax[i].word,
+                });
+
+            }
+            #endregion
+
+
+            resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(inv);
+            #region 判断发票类型
+            //if (SecondObj.templateName == "增值税发票")
+            //{
+
+            //    var invJsonString = SecondObj.ret;
+
+            //    var inv = new Invoice();
+            //    inv.InvoiceCode = SecondObj.ret.Where(key => key.word_name == "InvoiceCode").FirstOrDefault().word;
+            //    inv.InvoiceNo = SecondObj.ret.Where(key => key.word_name == "InvoiceNum").FirstOrDefault().word;
+            //    inv.InvoiceDate = SecondObj.ret.Where(key => key.word_name == "InvoiceDate").FirstOrDefault().word;
+            //    inv.CheckCode = SecondObj.ret.Where(key => key.word_name == "CheckCode").FirstOrDefault().word;
+
+            //    inv.Amount = SecondObj.ret.Where(key => key.word_name == "AmountInFiguers").FirstOrDefault().word;
+            //    inv.AmountZH = SecondObj.ret.Where(key => key.word_name == "AmountInWords").FirstOrDefault().word;
+
+            //    inv.AmountVat = SecondObj.ret.Where(key => key.word_name == "TotalTax").FirstOrDefault().word;
+
+            //    inv.Vat = SecondObj.ret.Where(key => key.word_name == "TotalAmount").FirstOrDefault().word;
+
+            //    inv.VendorName = SecondObj.ret.Where(key => key.word_name == "PurchaserName").FirstOrDefault().word;
+
+            //    inv.VendorTaxNo = SecondObj.ret.Where(key => key.word_name == "PurchaserRegisterNum").FirstOrDefault().word;
+
+            //    inv.VendorAdd = SecondObj.ret.Where(key => key.word_name == "PurchaserAddress").FirstOrDefault().word;
+
+            //    inv.VendorBank = SecondObj.ret.Where(key => key.word_name == "PurchaserBank").FirstOrDefault().word;
+
+            //    inv.SaleName = SecondObj.ret.Where(key => key.word_name == "SellerName").FirstOrDefault().word;
+
+            //    inv.SaleTaxNo = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+
+            //    inv.SaleAdd = SecondObj.ret.Where(key => key.word_name == "SellerAddress").FirstOrDefault().word;
+
+            //    inv.SaleBank = SecondObj.ret.Where(key => key.word_name == "SellerBank").FirstOrDefault().word;
+
+            //    inv.InvoiceDetail = new List<InvoiceDetail>();
+
+            //    //没有联次
+            //    //inv.PeperNo = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+
+            //    inv.InvoiceType = SecondObj.ret.Where(key => key.word_name == "InvoiceType").FirstOrDefault().word;
+
+            //    //inv.InvoiceDetail = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+
+            //    inv.InvoiceDetail.Add(new InvoiceDetail
+            //    {
+
+            //        Item = invJsonString.Where(key => key.word_name == "CommodityName#1#1").FirstOrDefault().word,
+            //        //规格型号没有
+            //        //Standend = invJsonString.Where(key => key.word_name == "InvoiceType").FirstOrDefault().word,
+
+            //        Unit = invJsonString.Where(key => key.word_name == "CommodityUnit#1#1").FirstOrDefault().word,
+            //        Qty = invJsonString.Where(key => key.word_name == "CommodityNum#1#1").FirstOrDefault().word,
+            //        Price = invJsonString.Where(key => key.word_name == "CommodityPrice#1#1").FirstOrDefault().word,
+            //        Amount = invJsonString.Where(key => key.word_name == "CommodityAmount#1#1").FirstOrDefault().word,
+            //        VatRate = invJsonString.Where(key => key.word_name == "CommodityTaxRate#1#1").FirstOrDefault().word,
+            //        Vat = invJsonString.Where(key => key.word_name == "CommodityTax#1#1").FirstOrDefault().word,
+            //    });
+            //    //baidu没有发票信息
+            //    //inv.InvoiceInfo = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+            //    //inv.Batch = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+            //    //inv.Year = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+            //    //inv.TaxHome = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+            //    //inv.InvoiceIndustry = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+            //    //inv.Denomination = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+            //    //inv.Area = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+            //    //inv.InvoiceCategory = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+
+            //    resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(inv);
+            //}
+            //if (SecondObj.templateName == "卷票")
+            //{
+
+            //    var rollJsonString = SecondObj.ret;
+            //    var roll = new RollTicket();
+            //    roll.TotalTax = SecondObj.ret.Where(key => key.word_name == "TotalTax").FirstOrDefault().word;
+            //    roll.InvoiceCode = SecondObj.ret.Where(key => key.word_name == "InvoiceCode").FirstOrDefault().word;
+            //    roll.InvoiceDate = SecondObj.ret.Where(key => key.word_name == "InvoiceDate").FirstOrDefault().word;
+            //    roll.CommodityName = SecondObj.ret.Where(key => key.word_name == "CommodityName").FirstOrDefault().word;
+            //    roll.InvoiceNum = SecondObj.ret.Where(key => key.word_name == "InvoiceNum").FirstOrDefault().word;
+            //    roll.InvoiceType = SecondObj.ret.Where(key => key.word_name == "InvoiceType").FirstOrDefault().word;
+
+            //    resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(roll);
+            //}
+            //if (SecondObj.templateName == "火车票") 
+            //{
+            //    var TrainJsonString = SecondObj.ret;
+            //    var tra = new Train();
+            //    tra.StartPlace = SecondObj.ret.Where(key => key.word_name == "starting_station").FirstOrDefault().word;
+            //    tra.EndPlace = SecondObj.ret.Where(key => key.word_name == "destination_station").FirstOrDefault().word;
+            //    tra.TrainNumber = SecondObj.ret.Where(key => key.word_name == "train_num").FirstOrDefault().word;
+
+            //    tra.SeatNo = SecondObj.ret.Where(key => key.word_name == "seat_num").FirstOrDefault().word;
+            //    tra.Amount = SecondObj.ret.Where(key => key.word_name == "ticket_rates").FirstOrDefault().word;
+            //    tra.SeatType = SecondObj.ret.Where(key => key.word_name == "seat_category").FirstOrDefault().word;
+            //    tra.Person = SecondObj.ret.Where(key => key.word_name == "name").FirstOrDefault().word;
+            //    tra.TicketNo = SecondObj.ret.Where(key => key.word_name == "ticket_num").FirstOrDefault().word;
+
+            //    resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(tra);
+            //}
+            //if (SecondObj.templateName == "定额发票") 
+            //{
+            //    var QuoInvoiceJsonString = SecondObj.ret;
+            //    var quo = new QuotaInvoice();
+
+            //    quo.invoice_code = SecondObj.ret.Where(key => key.word_name == "invoice_code").FirstOrDefault().word;
+            //    quo.invoice_rate = SecondObj.ret.Where(key => key.word_name == "invoice_rate").FirstOrDefault().word;
+            //    quo.invoice_number = SecondObj.ret.Where(key => key.word_name == "invoice_number").FirstOrDefault().word;
+            //    quo.avg_score = SecondObj.ret.Where(key => key.word_name == "avg_score").FirstOrDefault().word;
+
+            //    resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(quo);
+            //}
+            //if (SecondObj.templateName == "出租车发票")
+            //{
+            //    var TaxiInvoiceJsonString = SecondObj.ret;
+            //    var tax = new TaxiInvoice();
+
+            //    tax.TotalFare = SecondObj.ret.Where(key => key.word_name == "TotalFare").FirstOrDefault().word;
+            //    tax.TaxiNum = SecondObj.ret.Where(key => key.word_name == "TaxiNum").FirstOrDefault().word;
+            //    tax.InvoiceCode = SecondObj.ret.Where(key => key.word_name == "InvoiceCode").FirstOrDefault().word;
+            //    tax.Time = SecondObj.ret.Where(key => key.word_name == "Time").FirstOrDefault().word;
+            //    tax.FuelOilSurcharge = SecondObj.ret.Where(key => key.word_name == "FuelOilSurcharge").FirstOrDefault().word;
+            //    tax.Date = SecondObj.ret.Where(key => key.word_name == "Date").FirstOrDefault().word;
+            //    tax.Fare = SecondObj.ret.Where(key => key.word_name == "Fare").FirstOrDefault().word;
+            //    tax.InvoiceNum = SecondObj.ret.Where(key => key.word_name == "InvoiceNum").FirstOrDefault().word;
+            //    tax.CallServiceSurcharge = SecondObj.ret.Where(key => key.word_name == "CallServiceSurcharge").FirstOrDefault().word;
+
+            //    resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(tax);
+            //}
+            //if (SecondObj.templateName == "行程单")
+            //{
+            //    var travelInvoiceJsonString = SecondObj.ret;
+            //    var tra = new TravelInvoice();
+
+            //    tra.date = SecondObj.ret.Where(key => key.word_name == "date").FirstOrDefault().word;
+            //    tra.fare = SecondObj.ret.Where(key => key.word_name == "fare").FirstOrDefault().word;
+            //    tra.flight = SecondObj.ret.Where(key => key.word_name == "flight").FirstOrDefault().word;
+            //    tra.starting_station = SecondObj.ret.Where(key => key.word_name == "starting_station").FirstOrDefault().word;
+            //    tra.issued_date = SecondObj.ret.Where(key => key.word_name == "issued_date").FirstOrDefault().word;
+            //    tra.other_tax = SecondObj.ret.Where(key => key.word_name == "other_tax").FirstOrDefault().word;
+            //    tra.ticket_rates = SecondObj.ret.Where(key => key.word_name == "ticket_rates").FirstOrDefault().word;
+            //    tra.name = SecondObj.ret.Where(key => key.word_name == "name").FirstOrDefault().word;
+            //    tra.destination_station = SecondObj.ret.Where(key => key.word_name == "destination_station").FirstOrDefault().word;
+            //    tra.fuel_surcharge = SecondObj.ret.Where(key => key.word_name == "fuel_surcharge").FirstOrDefault().word;
+            //    tra.ticket_number = SecondObj.ret.Where(key => key.word_name == "ticket_number").FirstOrDefault().word;
+            //    tra.dev_fund = SecondObj.ret.Where(key => key.word_name == "dev_fund").FirstOrDefault().word;
+
+            //    resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(tra);
+            //}
+            #endregion
+
+            return resultObjString;
+
+        }
+
+        private class JsonResult
+        {
+            public words_result words_result { get; set; }
+            //public object words_result { get; set; }
+
+        }
+        private class words_result
+        {
+            //public List<LineData> ret { get; set; }
+            public string InvoiceNum { get; set; }
+            public string SellerName { get; set; }
+            public string SellerBank { get; set; }
+            public string Checker { get; set; }
+            public string NoteDrawer { get; set; }
+            public string InvoiceDate { get; set; }
+            public string PurchaserName { get; set; }
+            public string InvoiceTypeOrg { get; set; }
+            public string PurchaserBank { get; set; }
+            public string Remarks { get; set; }
+            public string Password { get; set; }
+            public string SellerAddress { get; set; }
+            public string PurchaserAddress { get; set; }
+            public string InvoiceCode { get; set; }
+            public string Payee { get; set; }
+            public string PurchaserRegisterNum { get; set; }
+            public string TotalAmount { get; set; }
+            public string AmountInWords { get; set; }
+            public string AmountInFiguers { get; set; }
+            public string TotalTax { get; set; }
+            public string InvoiceType { get; set; }
+            public string SellerRegisterNum { get; set; }
+            public string CheckCode { get; set; }
+
+            public List<CommodityTaxRate> CommodityTaxRate { get; set; }
+            public List<CommodityAmount> CommodityAmount { get; set; }
+            public List<CommodityTax> CommodityTax { get; set; }
+            public List<CommodityNum> CommodityNum { get; set; }
+            public List<CommodityUnit> CommodityUnit { get; set; }
+            public List<CommodityPrice> CommodityPrice { get; set; }
+            public List<CommodityName> CommodityName { get; set; }
+
+
+
+        }
+        private class CommodityName
+        {
+            public string word { get; set; }
+            public string row { get; set; }
+        }
+        private class CommodityPrice
+        {
+            public string word { get; set; }
+            public string row { get; set; }
+        }
+        private class CommodityNum
+        {
+            public string word { get; set; }
+            public string row { get; set; }
+        }
+        private class CommodityUnit
+        {
+            public string word { get; set; }
+            public string row { get; set; }
+        }
+        private class CommodityTaxRate
+        {
+            public string word { get; set; }
+            public string row { get; set; }
+        }
+        private class CommodityAmount
+        {
+            public string word { get; set; }
+            public string row { get; set; }
+        }
+        private class CommodityTax
+        {
+            public string word { get; set; }
+            public string row { get; set; }
+        }
+        private class LineData
+        {
+            public List<LinesData> ret { get; set; }
+            public string templateName { get; set; }
+        }
+        private class LinesData
+        {
+            public string word_name { get; set; }
+            public string word { get; set; }
+        }
+        private class tokens
+        {
+            public string refresh_token { get; set; }
+            public string expires_in { get; set; }
+            public string session_key { get; set; }
+            public string access_token { get; set; }
+            public string scope { get; set; }
+            public string session_secret { get; set; }
         }
     }
 }

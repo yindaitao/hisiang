@@ -85,6 +85,7 @@
     <Compile Include="AvailableRemainHolidayManager.cs" />
     <Compile Include="BacklogManager.cs" />
     <Compile Include="AuthorityManager.cs" />
+    <Compile Include="CollectionRequestManager.cs" />
     <Compile Include="JESettingManager.cs" />
     <Compile Include="CountyManager.cs" />
     <Compile Include="CountryManager.cs" />
