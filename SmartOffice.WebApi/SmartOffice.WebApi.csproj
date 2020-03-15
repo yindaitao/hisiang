@@ -329,10 +329,13 @@
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />
     <Content Include="Scripts\zoomify\zoomify.min.js" />
+    <Content Include="Views\CollectionRequest\CollectionRequest.css" />
+    <Content Include="Views\CollectionRequest\CollectionRequest.html" />
+    <Content Include="Views\CollectionRequest\CollectionRequestList.html" />
+    <Content Include="Views\CollectionRequest\CollectionRequestListViewModel.js" />
+    <Content Include="Views\CollectionRequest\CollectionRequestViewModel.js" />
     <Content Include="Views\Customer\CustomerWithListViewModel.js" />
     <Content Include="Views\Customer\CustomerWithList.html" />
-    <Content Include="Views\JESetting\JESettingCashFlow.html" />
-    <Content Include="Views\JESetting\JESettingCashFlowViewModel.js" />
     <Content Include="Views\JESetting\JESetting.css" />
     <Content Include="Views\JESetting\JESetting.html" />
     <Content Include="Views\JESetting\JESettingList.html" />
@@ -360,6 +363,7 @@
     <Content Include="Views\JournalEntry\JournalEntryViewModel.js" />
     <Content Include="Views\JournalEntry\JournalEntry.html" />
     <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
+    <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\JESettingCashFlowModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
     <Content Include="Views\Models\JESimulationDataModel.js" />
@@ -939,7 +943,7 @@
     <Compile Include="Controllers\AvailableRemainHolidayController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\AreaController.cs" />
-    <Compile Include="Controllers\JESettingCashFlowController.cs" />
+    <Compile Include="Controllers\CollectionRequestController.cs" />
     <Compile Include="Controllers\JESettingController.cs" />
     <Compile Include="Controllers\CityController.cs" />
     <Compile Include="Controllers\CountyController.cs" />
