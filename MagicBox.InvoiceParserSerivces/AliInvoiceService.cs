@@ -21,7 +21,7 @@ namespace MagicBox.InvoiceParserSerivces
 
         public static string JSONParser(string jsonString)
         {
-            var resultJSONString = string.Empty;
+            var resultJSONString = string.Empty; 
             object resultObj = null;
             var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<JsonResult>(jsonString);
             #region 重新封装
@@ -44,6 +44,34 @@ namespace MagicBox.InvoiceParserSerivces
                 }
                 resultObj = TrainJSONParser(invoiceJsonString);
             }
+            if (obj.type == "出租车发票") 
+            {
+                foreach (var dic in TaxiFieldMapping())
+                {
+                    invoiceJsonString = invoiceJsonString.Replace(dic.Key, dic.Value);
+                }
+                resultObj = TaxiSONParser(invoiceJsonString);
+            }
+            if (obj.type == "机票行程单")
+            {
+                foreach (var dic in ItiFieldMapping())
+                {
+                    invoiceJsonString = invoiceJsonString.Replace(dic.Key, dic.Value);
+                }
+                resultObj = ItineraryInvoiceiSONParser(invoiceJsonString);
+            }
+            if (obj.type == "定额发票")
+            {
+
+
+                foreach (var dic in QuoFieldMapping())
+                {
+                    invoiceJsonString = invoiceJsonString.Replace(dic.Key, dic.Value);
+                }
+                resultObj = QuotaInvoiceiSONParser(invoiceJsonString);
+
+            }
+
             #endregion
             resultJSONString = Newtonsoft.Json.JsonConvert.SerializeObject(new
             {
@@ -127,29 +155,72 @@ namespace MagicBox.InvoiceParserSerivces
             return Tra;
             #endregion
         }
-        //    #region line detail
-        //    foreach (var detail in de.data.InvoiceDetail)
-        //    {
-        //        inv.InvoiceDetail.Add(new InvoiceDetail
-        //        {
-        //            Item = detail.Item,
-        //            Standend = detail.Standend,
-        //            Unit = detail.Unit,
-        //            Qty = detail.Qty,
-        //            Price = detail.Price,
-        //            Amount = detail.Amount,
-        //            VatRate = detail.VatRate,
-        //            Vat = detail.Vat
-        //        });
-        //    }
-        //    #endregion
 
+        private static TaxiInvoice TaxiSONParser(string jsonString)
+        {
+            var de = Newtonsoft.Json.JsonConvert.DeserializeObject<TaxiDataEntity>(jsonString);
+            #region Taxi
+            var Tax = new TaxiInvoice
+            {
+                TotalFare = de.data.TotalFare,
+                TaxiNum = de.data.TaxiNum,
+                InvoiceCode = de.data.InvoiceCode,
+                Date = de.data.Date,
+                Fare = de.data.Fare,
+                InvoiceNum = de.data.InvoiceNum,
+                Mileage = de.data.Mileage,
+                TimeUp = de.data.TimeUp,
+                TimeDown = de.data.TimeDown,
+            };
+            return Tax;
+            #endregion
+        }
 
+        private static QuotaInvoice QuotaInvoiceiSONParser(string jsonString)
+        {
+            var de = Newtonsoft.Json.JsonConvert.DeserializeObject<QuoDataEntity>(jsonString);
+            #region QuotaInvoice
+            var Quo = new QuotaInvoice
+            {
+                invoice_code = de.data.invoice_code,
+                invoice_number = de.data.invoice_number,
+                Amount = de.data.Amount,
+                AmountCn = de.data.AmountCn,
+
+            };
+            return Quo;
+            #endregion
+        }
+
+        private static ItineraryInvoice ItineraryInvoiceiSONParser(string jsonString)
+        {
+            var de = Newtonsoft.Json.JsonConvert.DeserializeObject<ItiDataEntity>(jsonString);
+            #region ItineraryInvoice
+            var Iti = new ItineraryInvoice
+            {
+                Name = de.data.Name,
+                Date = de.data.Date,
+                Start = de.data.Start,
+                End = de.data.End,
+                Fund = de.data.Fund,
+                TicketNum = de.data.TicketNum,
+                FightNum = de.data.FightNum,
+                FuelAmount = de.data.FuelAmount,
+                IdNum = de.data.IdNum,
+                WorkPlace = de.data.WorkPlace,
+                Premium = de.data.Premium,
+                PrintNum = de.data.PrintNum,
+                SellWorkNum = de.data.SellWorkNum,
+                TicketAmount = de.data.TicketAmount,
+                TotalAmount = de.data.TotalAmount,
+
+            };
+            return Iti;
+            #endregion
+        }
         #region 字段映射
-        /// <summary>
-        /// 发票字段映射
-        /// </summary>
-        /// <returns></returns>
+
+        // 增值税发票字段映射
         private static Dictionary<string, string> InvoiceFieldMapping()
         {
             var dic = new Dictionary<string, string>();
@@ -190,11 +261,7 @@ namespace MagicBox.InvoiceParserSerivces
             dic.Add("发票类别代码", "InvoiceCategory");
             return dic;
         }
-
-        /// <summary>
-        /// 火车票字段映射
-        /// </summary>
-        /// <returns></returns>
+        // 火车票字段映射
         private static Dictionary<string, string> TrainFieldMapping()
         {
             var dic = new Dictionary<string, string>();
@@ -209,6 +276,58 @@ namespace MagicBox.InvoiceParserSerivces
             dic.Add("座位类型", "SeatType");
             dic.Add("旅客信息", "Person");
             dic.Add("票号", "TicketNo");
+            return dic;
+        }
+        //出租车发票
+        private static Dictionary<string, string> TaxiFieldMapping()
+        {
+            var dic = new Dictionary<string, string>();
+            dic.Add("实收金额", "TotalFare");
+            dic.Add("车号", "TaxiNum");
+            dic.Add("日期", "Date");
+            dic.Add("发票代码", "InvoiceCode");
+            dic.Add("发票号码", "InvoiceNum");
+            dic.Add("里程", "Mileage");
+            dic.Add("金额", "Fare");
+            dic.Add("下车", "TimeDown");
+            dic.Add("上车", "TimeUp");
+            
+            return dic;
+        }
+        //行程单发票
+        private static Dictionary<string, string> ItiFieldMapping()
+        {
+            var dic = new Dictionary<string, string>();
+            dic.Add("旅客姓名", "Name");
+            dic.Add("日期", "Date");
+            dic.Add("出发地", "Start");
+            dic.Add("目的地", "End");
+            dic.Add("民航发展基金", "Fund");
+            dic.Add("电子客票号码", "TicketNum");
+            dic.Add("航班号", "FightNum");
+            dic.Add("燃油附加费", "FuelAmount");
+            dic.Add("有效身份证号码", "IdNum");
+            dic.Add("填开单位", "WorkPlace");
+            dic.Add("保险费", "Premium");
+            dic.Add("印刷序号", "PrintNum");
+            dic.Add("销售单位代码", "SellWorkNum");
+            dic.Add("票价", "TicketAmount");
+            dic.Add("合计", "TotalAmount");
+
+            return dic;
+        }
+        //定额发票
+        private static Dictionary<string, string> QuoFieldMapping()
+        {
+            var dic = new Dictionary<string, string>();
+
+            
+            dic.Add("发票代码", "invoice_code");
+            dic.Add("发票号码", "invoice_number");
+            dic.Add("金额", "Amount");
+            dic.Add("日期", "AmountCn");
+
+
             return dic;
         }
         #endregion
@@ -350,8 +469,75 @@ namespace MagicBox.InvoiceParserSerivces
         {
             public TraEntity data { get; set; }
         }
+        /// <summary>
+        /// 出租车票实体中间层
+        /// </summary>
+        private class TaxiDataEntity
+        {
+            public TaxEntity data { get; set; }
+        }
+        private class QuoDataEntity
+        {
+            public QuoEntity data { get; set; }
+        }
+        private class ItiDataEntity
+        {
+            public ItiEntity data { get; set; }
+        }
 
         #region 增值税发票
+        /// <summary>
+        /// 行程单实体
+        /// </summary>
+        private class ItiEntity
+        {
+            public string Name { get; set; }
+            public string Date { get; set; }
+            public string Start { get; set; }
+            public string End { get; set; }
+            public string Fund { get; set; }
+            public string TicketNum { get; set; }
+            public string FightNum { get; set; }
+            public string FuelAmount { get; set; }
+            public string IdNum { get; set; }
+            public string WorkPlace { get; set; }
+            public string Premium { get; set; }
+            public string PrintNum { get; set; }
+            public string SellWorkNum { get; set; }
+            public string TicketAmount { get; set; }
+            public string TotalAmount { get; set; }
+        }
+        /// <summary>
+        /// 出租车票实体
+        /// </summary>
+        private class TaxEntity
+        {
+            public string TotalFare { get; set; }
+            public string TaxiNum { get; set; }
+            public string InvoiceCode { get; set; }
+            public string Time { get; set; }
+            public string FuelOilSurcharge { get; set; }
+            public string Date { get; set; }
+            public string Fare { get; set; }
+            public string InvoiceNum { get; set; }
+            public string CallServiceSurcharge { get; set; }
+            public string Mileage { get; set; }
+            public string TimeUp { get; set; }
+            public string TimeDown { get; set; }
+        }
+
+        /// <summary>
+        /// 定额发票实体
+        /// </summary>
+        private class QuoEntity
+        {
+            public string invoice_code { get; set; }
+            public string invoice_number { get; set; }
+            public string Amount { get; set; }
+            public string AmountCn { get; set; }
+            
+        }
+
         /// <summary>
         /// 火发票实体
         /// </summary>

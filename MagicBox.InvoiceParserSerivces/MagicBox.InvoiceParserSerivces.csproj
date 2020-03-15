@@ -61,7 +61,13 @@
     <Compile Include="Models\Invoice\Invoice.cs" />
     <Compile Include="Models\Invoice\InvoiceDetail.cs" />
     <Compile Include="InvoiceList.cs" />
+    <Compile Include="Models\machineInvoice\machineInvoice.cs" />
+    <Compile Include="Models\QuotaInvoice\QuotaInvoice.cs" />
+    <Compile Include="Models\RollTicket\RollTicker.cs" />
+    <Compile Include="Models\TaxiInvoice\TaxiInvoice.cs" />
     <Compile Include="Models\Train\Train.cs" />
+    <Compile Include="Models\TravelInvoice\ItineraryInvoice.cs" />
+    <Compile Include="Models\TravelInvoice\TravelInvoice.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

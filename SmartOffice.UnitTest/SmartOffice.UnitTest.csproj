@@ -57,6 +57,7 @@
   <ItemGroup>
     <Compile Include="AlertHandlingTests.cs" />
     <Compile Include="AliInvoiceServiceTests.cs" />
+    <Compile Include="BaiduInvoiceServiceTests.cs" />
     <Compile Include="UnitTest1.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

@@ -1,0 +1,76 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">现金流项目</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="JESettingCashFlowList-frame">
+                        <div class="row">
+                            <div class="col-sm-1">
+                                <label class="control-label">科目:</label>
+                            </div>
+                            <div class="col-sm-2">
+                                <label class="control-label text-success" data-bind="text:AcctCode">科目</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <label class="control-label text-success" data-bind="text:AcctName">科目</label>
+                            </div>
+                        </div>
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,newEvent:newEvent
+                                            ,deleteEvent:deleteEvent
+                                            ,isSave:isSave
+                                            ,saveEvent:saveEvent"></my-listfromtoolbar>
+                        <hr>
+
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="JESettingCashFlow-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="40" data-field="CashItem">代码</th>
+                                            <th width="300" data-field="CashConten">描述</th>
+
+                                            <th width="120" data-field="Remarks">备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:JESettingCashFlowList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <td width="40">
+                                                <input type="text" placeholder="代码" class="form-control input-sm"
+                                                       data-bind="value:CashItem,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
+                                            </td>
+                                            <td width="300">
+                                                <input type="text" placeholder="描述" class="form-control input-sm"
+                                                       data-bind="value:CashConten,valueUpdate: 'afterkeydown'">
+                                            </td>
+                                            <td width="120">
+                                                <input type="text" placeholder="备注" class="form-control input-sm"
+                                                       data-bind="value:Remarks,valueUpdate: 'afterkeydown'">
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

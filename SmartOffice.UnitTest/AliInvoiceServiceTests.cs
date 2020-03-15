@@ -26,9 +26,9 @@ namespace MagicBox.InvoiceParserSerivces.Tests
             {
                 using (var sr = new StreamReader(fs))
                 {
-                    jsonstring = sr.ReadToEnd();
+                      jsonstring = sr.ReadToEnd();
                 }
-            }
+             }
 
             AliInvoiceService.JSONParser(jsonstring);
             Assert.Fail();
