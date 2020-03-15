@@ -159,6 +159,9 @@
                                 <li data-bind="visible:ReceiptInvoiceRequest.isFirstMoney() === 'Payment'">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo">来源单据</a>
                                 </li>
+                                <li>
+                                    <a href="#HtmlStringTemplate-ApprovalStage-tabinfo">发票项目</a>
+                                </li>
                             </ul>
                             <div class="tab-content">
                                 <!-- 基本信息 -->
@@ -240,13 +243,13 @@
                                                 <!--第六行-->
                                                 <div class="row">
                                                     <!--<div class="col-sm-6">
-                                                        <div class="col-sm-4">
-                                                            <label class="control-label">快递单号</label>
-                                                        </div>
-                                                        <div class="col-sm-7">
-                                                            <input class="form-control input-text input-xs" type="text" placeholder="快递单号" data-bind="value:ReceiptInvoiceRequest.ExpressNo,valueUpdate:'afterkeydown'" />
-                                                        </div>
-                                                    </div>-->
+                            <div class="col-sm-4">
+                                <label class="control-label">快递单号</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input class="form-control input-text input-xs" type="text" placeholder="快递单号" data-bind="value:ReceiptInvoiceRequest.ExpressNo,valueUpdate:'afterkeydown'" />
+                            </div>
+                        </div>-->
                                                     <!--嘟嘟嘟-->
                                                     <div class="col-sm-6">
                                                         <div class="col-sm-4">
@@ -279,10 +282,10 @@
                                         </div>
                                         <!--备注-->
                                         <!--<div class="col-sm-4">
-                                            <div class="row">
-                                                <textarea class="form-control input-xs" rows="10" data-bind="value:ReceiptInvoiceRequest.InvoiceRemarks,valueUpdate:'afterkeydown'" placeholder="发票备注"></textarea>
-                                            </div>
-                                        </div>-->
+                <div class="row">
+                    <textarea class="form-control input-xs" rows="10" data-bind="value:ReceiptInvoiceRequest.InvoiceRemarks,valueUpdate:'afterkeydown'" placeholder="发票备注"></textarea>
+                </div>
+            </div>-->
                                     </div>
                                 </div>
                                 <!--收款开票-发票明细-->
@@ -426,16 +429,8 @@
                                                 <tbody data-bind="foreach:ReceiptInvoiceRequest.ReceiptInvoiceRequestSources">
                                                     <tr data-bind="visible:UIStatus()!=='Delete'">
                                                         <td width="30" data-bind="text:$index()+1"></td>
-                                                        <td width="100">
-                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-BaseTypeName-'+($index()+1)
-                                                                                   ,bindField:BaseTypeName
-                                                                                   ,bindTitle:'发票类型'
-                                                                                   ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
-                                                                                   ,enable:($parent.OrderDisable()===false)">
-                                                            </my-inputselectbox>
-                                                        </td>
-                                                        <td width="100" data-bind="text:BaseEntry,click:$parent.showDetail" data-edit="false">
+                                                        <td width="100" data-bind="text:BaseType"></td>
+                                                        <td width="100" data-bind="text:BaseEntry,click:$parent.showDetail" data-edit="false"></td>
                                                         <td width="100">
                                                             <input type="text" data-bind="value:Amount,valueUpdate:'afterkeydown'">
                                                         </td>
@@ -443,6 +438,57 @@
                                                     </tr>
                                                 </tbody>
                                             </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--发票项目-->
+                                <div id="HtmlStringTemplate-ApprovalStage-tabinfo" class="tab-pane fade">
+                                    <div class="panel-tab">
+                                        <div class="row">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newInvoiceItemEvent">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteInvoiceItemEvent">删除行</button>
+                                            </div>
+                                            <hr />
+                                            <div id="HtmlStringTemplate-gridview" class="ReceiptInvoiceRequestLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="100">发票项目名称</th>
+                                                            <th width="100">规格型号</th>
+                                                            <th width="80">单位</th>
+                                                            <th width="80">数量</th>
+                                                            <th width="100">备注</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:ReceiptInvoiceRequest.ReceiptInvoiceRequestInvoiceItems">
+                                                        <tr>
+                                                            <td width="30" data-bind="text:$index()+1"></td>
+                                                            <td width="100">
+                                                                <input type="text" data-bind="value:InvoiceItemName,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="100">
+                                                                <input type="text" data-bind="value:Standard,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="80">
+                                                                <input type="text" data-bind="value:MeasuringUnit,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="80">
+                                                                <input type="text" data-bind="value:Num,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="100">
+                                                                <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot>
+                                                        <tr>
+                                                            
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

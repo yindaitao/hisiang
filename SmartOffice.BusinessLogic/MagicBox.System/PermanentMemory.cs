@@ -720,7 +720,7 @@ namespace MagicBox.BusinessLogic
                             }
                             break;
                         case "ReceiptInvoiceRequest"://收款开票申请
-                            #region 费用报销
+                            #region 收款开票
                             switch ((bo as IApprove).ApproveStatus)
                             {
                                 //审批通过后
@@ -776,6 +776,25 @@ namespace MagicBox.BusinessLogic
                                         newLine.InvoiceCode = oldLine.InvoiceCode;
                                         newLine.AmountBeforeVat = oldLine.AmountBeforeVat;
                                         newLine.AmountVat = oldLine.AmountVat;
+                                    }
+                                    foreach (var oldLine in request.ReceiptInvoiceRequestSources)
+                                    {
+                                        var newLine = newObj.ReceiptInvoiceSources.New();
+                                        newLine.LineNum = oldLine.LineNum;
+                                        newLine.Remarks = oldLine.Remarks;
+                                        newLine.BaseType = oldLine.ObjectType;
+                                        newLine.BaseEntry = oldLine.DocEntry.ToString();
+                                        newLine.Amount = oldLine.Amount;
+                                    }
+                                    foreach (var oldLine in request.ReceiptInvoiceRequestInvoiceItems)
+                                    {
+                                        var newLine = newObj.ReceiptInvoiceInvoiceItems.New();
+                                        newLine.LineNum = oldLine.LineNum;
+                                        newLine.Remarks = oldLine.Remarks;
+                                        newLine.InvoiceItemName = oldLine.InvoiceItemName;
+                                        newLine.Standard = oldLine.Standard;
+                                        newLine.MeasuringUnit = oldLine.MeasuringUnit;
+                                        newLine.Num = oldLine.Num;
                                     }
                                     var result = parser.Save<IReceiptInvoice>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);

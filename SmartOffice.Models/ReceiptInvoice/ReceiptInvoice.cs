@@ -201,7 +201,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 报销日期
+        /// 申请日期
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "DocDate", DbType = typeof(DateTime))]
@@ -344,7 +344,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BranchId"); }
             set { this.SetPropertyValue<System.String>("BranchId", value); }
         }
-
+        
         /// <summary>
         /// 开票公司名称
         /// </summary>
@@ -646,6 +646,24 @@ namespace SmartOffice.Models
         /// </summary>
         public IReceiptInvoiceLines ReceiptInvoiceLines { get { return _ReceiptInvoiceLines; } }
         
+        /// <summary>
+        /// 收款开票行 - 来源单据集合
+        /// </summary>
+        private IReceiptInvoiceSources _ReceiptInvoiceSources;
+        /// <summary>
+        /// 收款开票行 - 来源单据集合
+        /// </summary>
+        public IReceiptInvoiceSources ReceiptInvoiceSources { get { return _ReceiptInvoiceSources; } }
+        
+        /// <summary>
+        /// 收款开票行 - 发票项目集合
+        /// </summary>
+        private IReceiptInvoiceInvoiceItems _ReceiptInvoiceInvoiceItems;
+        /// <summary>
+        /// 收款开票行 - 发票项目集合
+        /// </summary>
+        public IReceiptInvoiceInvoiceItems ReceiptInvoiceInvoiceItems { get { return _ReceiptInvoiceInvoiceItems; } }
+        
         #endregion
         /// <summary>
         /// 收款开票构造函数
@@ -655,6 +673,12 @@ namespace SmartOffice.Models
             
             _ReceiptInvoiceLines = new ReceiptInvoiceLines(this);            
             base.SetPropertyValue<IReceiptInvoiceLines>("ReceiptInvoiceLines", _ReceiptInvoiceLines);
+            
+            _ReceiptInvoiceSources = new ReceiptInvoiceSources(this);            
+            base.SetPropertyValue<IReceiptInvoiceSources>("ReceiptInvoiceSources", _ReceiptInvoiceSources);
+            
+            _ReceiptInvoiceInvoiceItems = new ReceiptInvoiceInvoiceItems(this);            
+            base.SetPropertyValue<IReceiptInvoiceInvoiceItems>("ReceiptInvoiceInvoiceItems", _ReceiptInvoiceInvoiceItems);
             
             this.ObjectType = "ReceiptInvoice";
         }
