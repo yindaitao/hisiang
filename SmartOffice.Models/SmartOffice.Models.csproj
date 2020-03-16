@@ -100,6 +100,10 @@
     <Compile Include="CollectionRequest\ICollectionRequest.cs" />
     <Compile Include="CollectionRequest\ICollectionRequestLine.cs" />
     <Compile Include="CollectionRequest\ICollectionRequestLines.cs" />
+    <Compile Include="Collection\CollectionSource.cs" />
+    <Compile Include="Collection\CollectionSources.cs" />
+    <Compile Include="Collection\ICollectionSource.cs" />
+    <Compile Include="Collection\ICollectionSources.cs" />
     <Compile Include="Customer\CustomerUpload.cs" />
     <Compile Include="Customer\CustomerUploads.cs" />
     <Compile Include="Customer\ICustomerUpload.cs" />
