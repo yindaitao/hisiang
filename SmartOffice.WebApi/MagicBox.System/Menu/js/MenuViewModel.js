@@ -343,5 +343,241 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                 InitNewObject(myModel.Menu, obj, self.editor);
             };
 
+            //漏斗事件
+            {
+                //选择组织机构
+                {
+                    //选择组织机构
+                    self.selectOrganizationEvent = function () {
+                        try {
+                            app.loading(true);
+                            var treeId = "#" + self.modelId + "-Organizationtree";
+                            MagicBox.Tree.initializer(treeId);
+                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+                            var parentId = null;
+                            if (app.user.userType() === "Manager" || app.user.userType() === "OPManager" || app.user.userType() === "OPUser") {
+                                parentId = self.User.CompanyId();
+                            } else {
+                                parentId = app.user.company();
+                            }
+                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTreeByParentId", parentId);
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "组织机构",
+                                    data: {
+                                        organizationUser: organizationUser,
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+                                        console.log(line);
+                                        self.User.OrganizationCode(line.code());
+                                        self.User.OrganizationName(line.name());
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //部门变化时
+                    self.changeOrganizationEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.OrganizationCode(null);
+                                obj.OrganizationName(null);
+                                return;
+                            }
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+                //选择公司
+                {
+                    //选择组织机构
+                    self.selectCompanyEvent = function () {
+                        try {
+                            app.loading(true);
+                            var treeId = "#" + self.modelId + "-Organizationtree";
+                            MagicBox.Tree.initializer(treeId);
+                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+                            var cons = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" }
+                            ];
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: cons,
+                                },
+                            };
+
+                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "组织机构",
+                                    data: {
+                                        organizationUser: organizationUser,
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+                                        console.log(line);
+                                        self.User.CompanyId(line.code());
+                                        self.User.CompanyName(line.name());
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //公司变化时
+                    self.changeCompanyEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.CompanyCode(null);
+                                obj.CompanyName(null);
+                                return;
+                            }
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+                /////////////注册公司/////////////////////////////////////////////////////////
+                {
+                    //注册公司
+                    self.selectCompanyForPayEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Company/GetCompanyList",
+                                isSingle: true,
+                                title: "菜单",
+                                searchField: "名称",
+                                primaryKey: "CompanyName",
+                                init: {
+                                    fields: [
+                                        { name: "ShortName", description: "公司简称", width: 120 },
+                                        { name: "CompanyName", description: "公司名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.CompanyId = ko.observable(entity.CompanyId);
+                                    myself.CompanyName = ko.observable(entity.CompanyName);
+                                    myself.ShortName = ko.observable(entity.ShortName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.Parent(selectedData.CompanyId);
+                                    //obj.CompanyName(selectedData.CompanyName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.Parent(null);
+                                        //obj.CompanyName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeCompanyForPayEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.Parent(null);
+                                //obj.CompanyName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CompanyName", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.Parent(response.data[0].CompanyId);
+                                    //obj.CompanyName(response.data[0].CompanyName);
+                                } else {
+                                    self.selectCompanyForPayEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.Parent(null);
+                                //obj.CompanyName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+            }
+
         };
     });

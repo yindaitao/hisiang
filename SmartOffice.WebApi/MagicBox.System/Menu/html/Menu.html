@@ -60,7 +60,13 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="txtName">上级菜单</label>
-                                        <input type="text" class="form-control input-sm" placeholder="上级菜单" data-bind="value:parentName,valueUpdate:'afterkeydown',enable:editor.MenuType()==='User'" />
+                                        <!--<input type="text" class="form-control input-sm" placeholder="上级菜单" data-bind="value:parentName,valueUpdate:'afterkeydown',enable:editor.MenuType()==='User'" />-->
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                                                           bindField:editor.Parent,
+                                                                           bindTitle:'上级菜单',
+                                                                           selectEvent:selectOrganizationEvent.bind(editor,editor,null),
+                                                                           changedEvent:changeOrganizationEvent.bind(editor,editor,null)">
+                                        </my-inputselectbox>
                                     </div>
                                     <div class="form-group">
                                         <label for="txtRemarks">备注</label>

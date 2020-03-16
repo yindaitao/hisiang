@@ -5,11 +5,10 @@
         Enumerator: "Common/Enumerator",
         ReceiptInvoiceModel: "Views/Models/ReceiptInvoiceModel",
         ReceiptInvoiceViewModel: "Views/ReceiptInvoice/ReceiptInvoiceViewModel",
-        batchFinal: "Views/ReceiptInvoice/batchFinal",
     },
 });
-define(['Enumerator', 'ReceiptInvoiceModel', 'ReceiptInvoiceViewModel', 'batchFinal'],
-    function (Enumerator, ReceiptInvoiceModel, ReceiptInvoiceViewModel, batchFinal) {
+define(['Enumerator', 'ReceiptInvoiceModel', 'ReceiptInvoiceViewModel'],
+    function (Enumerator, ReceiptInvoiceModel, ReceiptInvoiceViewModel) {
         var ReceiptInvoiceListViewModel = function (app, options) {
             var self = this;
 
@@ -366,26 +365,6 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'ReceiptInvoiceViewModel', 'batchFi
                             ]
                         };
                         Common.BusinessLogic.print(options);
-                        app.loading(false);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //批量完结
-                self.finalEvent = function () {
-                    try {
-                        app.loading(true);
-                        var args = {
-                            app: app,
-                            BusinessObjectName: "ReceiptInvoice",
-                            BusinessObjectType: batchFinal,
-                            html: "Views/ReceiptInvoice/batchFinal.html",
-                            Method: "New",//New And Search
-                            Models: self.ReceiptInvoiceList,
-                            baseObject: self.selectedList
-                        };
-                        Common.Utilities.show(args);
                         app.loading(false);
                     } catch (e) {
                         app.message(e);

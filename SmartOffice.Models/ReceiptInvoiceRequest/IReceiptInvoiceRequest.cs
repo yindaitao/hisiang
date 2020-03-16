@@ -52,6 +52,11 @@ namespace SmartOffice.Models
         System.DateTime  DocDate { get; set; }
         
         /// <summary>
+        /// 完结日期
+        /// </summary>
+        System.DateTime?  PayDate { get; set; }
+        
+        /// <summary>
         /// 开票状态
         /// </summary>
         Enumerator.emInvoiceStatus  InvoiceStatus { get; set; }
@@ -60,12 +65,7 @@ namespace SmartOffice.Models
         /// 开票类型
         /// </summary>
         Enumerator.emInvoiceTP?  isFirstMoney { get; set; }
-
-        /// <summary>
-        /// 完结日期
-        /// </summary>
-        System.DateTime? PayDate { get; set; }
-
+        
         /// <summary>
         /// 客户编码
         /// </summary>
@@ -158,6 +158,16 @@ namespace SmartOffice.Models
         /// 收款发票 - 发票明细集合
         /// </summary>
         IReceiptInvoiceRequestLines ReceiptInvoiceRequestLines { get; }
+		
+        /// <summary>
+        /// 收款开票申请行 - 来源单据集合
+        /// </summary>
+        IReceiptInvoiceRequestSources ReceiptInvoiceRequestSources { get; }
+		
+        /// <summary>
+        /// 收款开票申请行 - 发票项目集合
+        /// </summary>
+        IReceiptInvoiceRequestInvoiceItems ReceiptInvoiceRequestInvoiceItems { get; }
 		
         #endregion
     }

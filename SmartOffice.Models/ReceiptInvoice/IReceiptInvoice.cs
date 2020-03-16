@@ -37,7 +37,7 @@ namespace SmartOffice.Models
         Enumerator.emFinalState  FinalState { get; set; }
         
         /// <summary>
-        /// 报销日期
+        /// 申请日期
         /// </summary>
         System.DateTime  DocDate { get; set; }
         
@@ -233,6 +233,16 @@ namespace SmartOffice.Models
         /// 发票明细集合
         /// </summary>
         IReceiptInvoiceLines ReceiptInvoiceLines { get; }
+		
+        /// <summary>
+        /// 收款开票行 - 来源单据集合
+        /// </summary>
+        IReceiptInvoiceSources ReceiptInvoiceSources { get; }
+		
+        /// <summary>
+        /// 收款开票行 - 发票项目集合
+        /// </summary>
+        IReceiptInvoiceInvoiceItems ReceiptInvoiceInvoiceItems { get; }
 		
         #endregion
     }

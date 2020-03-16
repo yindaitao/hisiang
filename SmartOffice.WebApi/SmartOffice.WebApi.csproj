@@ -319,9 +319,11 @@
     <Content Include="Platform\QRCode.html" />
     <Content Include="plugins\qrcode\qrcode.js" />
     <Content Include="plugins\qrcode\qrcode.min.js" />
+    <Content Include="plugins\splitter\jquery.splitter.css" />
     <Content Include="publicPage\qrcode.html" />
     <Content Include="publicPage\uploader.html" />
     <Content Include="publicPage\uploader.js" />
+    <Content Include="Scripts\splitter\jquery.splitter-0.14.0.js" />
     <Content Include="Scripts\toastr\toastr.css" />
     <Content Include="Scripts\toastr\toastr.min.css" />
     <Content Include="Scripts\toastr\toastr.min.js" />
@@ -329,6 +331,11 @@
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />
     <Content Include="Scripts\zoomify\zoomify.min.js" />
+    <Content Include="Views\CollectionRequest\CollectionRequest.css" />
+    <Content Include="Views\CollectionRequest\CollectionRequest.html" />
+    <Content Include="Views\CollectionRequest\CollectionRequestList.html" />
+    <Content Include="Views\CollectionRequest\CollectionRequestListViewModel.js" />
+    <Content Include="Views\CollectionRequest\CollectionRequestViewModel.js" />
     <Content Include="Views\Customer\CustomerWithListViewModel.js" />
     <Content Include="Views\Customer\CustomerWithList.html" />
     <Content Include="Views\JournalEntry\JournalEntryCashFlow.html" />
@@ -362,6 +369,7 @@
     <Content Include="Views\JournalEntry\JournalEntryViewModel.js" />
     <Content Include="Views\JournalEntry\JournalEntry.html" />
     <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
+    <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\JESettingCashFlowModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
     <Content Include="Views\Models\JESimulationDataModel.js" />
@@ -941,7 +949,7 @@
     <Compile Include="Controllers\AvailableRemainHolidayController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\AreaController.cs" />
-    <Compile Include="Controllers\JESettingCashFlowController.cs" />
+    <Compile Include="Controllers\CollectionRequestController.cs" />
     <Compile Include="Controllers\JESettingController.cs" />
     <Compile Include="Controllers\CityController.cs" />
     <Compile Include="Controllers\CountyController.cs" />

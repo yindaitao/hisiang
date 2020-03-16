@@ -274,6 +274,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 完结日期
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "PayDate", DbType = typeof(DateTime))]
+        public System.DateTime? PayDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("PayDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("PayDate", value); }
+        }
+        
+        /// <summary>
         /// 开票状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -294,18 +305,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emInvoiceTP?>("isFirstMoney"); }
             set { this.SetPropertyValue<Enumerator.emInvoiceTP?>("isFirstMoney", value); }
         }
-
-        /// <summary>
-        /// 完结日期
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "PayDate", DbType = typeof(DateTime))]
-        public System.DateTime? PayDate
-        {
-            get { return this.GetPropertyValue<System.DateTime?>("PayDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("PayDate", value); }
-        }
-
+        
         /// <summary>
         /// 客户编码
         /// </summary>
@@ -534,6 +534,24 @@ namespace SmartOffice.Models
         /// </summary>
         public IReceiptInvoiceRequestLines ReceiptInvoiceRequestLines { get { return _ReceiptInvoiceRequestLines; } }
         
+        /// <summary>
+        /// 收款开票申请行 - 来源单据集合
+        /// </summary>
+        private IReceiptInvoiceRequestSources _ReceiptInvoiceRequestSources;
+        /// <summary>
+        /// 收款开票申请行 - 来源单据集合
+        /// </summary>
+        public IReceiptInvoiceRequestSources ReceiptInvoiceRequestSources { get { return _ReceiptInvoiceRequestSources; } }
+        
+        /// <summary>
+        /// 收款开票申请行 - 发票项目集合
+        /// </summary>
+        private IReceiptInvoiceRequestInvoiceItems _ReceiptInvoiceRequestInvoiceItems;
+        /// <summary>
+        /// 收款开票申请行 - 发票项目集合
+        /// </summary>
+        public IReceiptInvoiceRequestInvoiceItems ReceiptInvoiceRequestInvoiceItems { get { return _ReceiptInvoiceRequestInvoiceItems; } }
+        
         #endregion
         /// <summary>
         /// 收款开票申请构造函数
@@ -543,6 +561,12 @@ namespace SmartOffice.Models
             
             _ReceiptInvoiceRequestLines = new ReceiptInvoiceRequestLines(this);            
             base.SetPropertyValue<IReceiptInvoiceRequestLines>("ReceiptInvoiceRequestLines", _ReceiptInvoiceRequestLines);
+            
+            _ReceiptInvoiceRequestSources = new ReceiptInvoiceRequestSources(this);            
+            base.SetPropertyValue<IReceiptInvoiceRequestSources>("ReceiptInvoiceRequestSources", _ReceiptInvoiceRequestSources);
+            
+            _ReceiptInvoiceRequestInvoiceItems = new ReceiptInvoiceRequestInvoiceItems(this);            
+            base.SetPropertyValue<IReceiptInvoiceRequestInvoiceItems>("ReceiptInvoiceRequestInvoiceItems", _ReceiptInvoiceRequestInvoiceItems);
             
             this.ObjectType = "ReceiptInvoiceRequest";
         }

@@ -218,26 +218,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 规格型号
-        /// </summary>
-        [PropertyMapping(FieldName = "Standard", DbType = typeof(String))]
-        public System.String Standard
-        {
-            get { return this.GetPropertyValue<System.String>("Standard"); }
-            set { this.SetPropertyValue<System.String>("Standard", value); }
-        }
-        
-        /// <summary>
-        /// 单位
-        /// </summary>
-        [PropertyMapping(FieldName = "MeasuringUnit", DbType = typeof(String))]
-        public System.String MeasuringUnit
-        {
-            get { return this.GetPropertyValue<System.String>("MeasuringUnit"); }
-            set { this.SetPropertyValue<System.String>("MeasuringUnit", value); }
-        }
-        
-        /// <summary>
         /// 图片名称
         /// </summary>
         [PropertyMapping(FieldName = "ImgName", DbType = typeof(String))]
