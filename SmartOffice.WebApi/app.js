@@ -515,13 +515,15 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                                         position = mySelf.initialize();
                                     }
                                 });
-                               
+
                                 var options = {
                                     modelId: modelId,
                                     content: message,
-                                    position: { top: window.innerHeight - 300, left: window.innerWidth -400  }
+                                    position: { top: window.innerHeight - 300, left: window.innerWidth - 400 }
                                 };
                                 self.navigateToApproveMessage(options);
+
+                                self.Platform().firstPage.dataloading();
                             }
 
                         }

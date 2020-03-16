@@ -15,114 +15,83 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
 
         //Model
         var myUserModel = new UserModel();
-        self.messageRecord = ko.observable("");
-        self.MsgContent = ko.observableArray([]);
 
-        //当前用户的待为事项、审批、未读消息
-        {
-            {
-                //未读的警报记录
-                self.unreadRecordAlertCounter = ko.observable(0);
+        //业务Model
+        var myModel = new MessageRecordsModel();
 
-                var conditions = [
-                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                    { FieldName: "To", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                    { FieldName: "isRead", Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" }
-                ];
-                var criteria = {
-                    type: "Search",
-                    Parameter: {
-                        LoadChildren: "NoLoad",
-                        Conditions: conditions
-                    }
-                };
+        self.messageRecord = new myModel.MessageRecords({});
 
-                Common.Utilities.ajax("api/MessageRecords/GetMessageRecords", JSON.stringify(criteria), function (data) {
-                    if (data.RecordCount >= 1) {
-                        self.unreadRecordAlertCounter(data.RecordCount);
-                        {
-                            var args = {
-                                app: app,
-                                BusinessObjectName: "MessageRecordsList",
-                                BusinessObjectType: require('MessageRecordsListModel'),
-                                html: "MagicBox.System/MessageRecords/MessageRecordsList.html",
-                                Method: "New",
-                                Models: null,
-                                baseObject: { ContractType: function () { return ContractType; } }
-                            };
-                            Common.Utilities.show(args);
-                        }
-                    }
-                }, function (error) {
-                    app.message(error);
-                });
-
-                self.AlertCounter = function (ContractType) {
-                    try {
-                        app.loading(true);
-                        var args = {
-                            app: app,
-                            BusinessObjectName: "MessageRecordsList",
-                            BusinessObjectType: require('MessageRecordsListModel'),
-                            html: "MagicBox.System/MessageRecords/MessageRecordsList.html",
-                            Method: "New",
-                            Models: null,
-                            baseObject: { ContractType: function () { return ContractType; } }
-                        };
-                        Common.Utilities.show(args);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-            }
-            //未读的审批记录
-            self.unreadApproveListCounter = ko.observable(0);
-
-            //加载警报消息
-            self.showMessageRecordsEvent = function () { };
-
-            //未读的限时通讯消息数
-            self.unreadRecordChatCounter = ko.observable(0);
-
-        }
 
         //首页提醒处理
         {
-            //消息提示
+            //获取公告数据
             {
-                //消息提示
-                //文本框绑定ko
-                var cons = [
-                    { FieldName: "Subject", Operation: "EQUAL", ConditionValue: "公告", Relationship: "AND" },
-                    { FieldName: "isRead", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                    { FieldName: "To", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
 
-                ];
-                var criteria = {
-                    type: "Search",
-                    Parameter: {
-                        Conditions: cons,
-                    },
+                var MsgContent = ko.observableArray([]);
+
+                //获取公告数据
+                var noticeFunction = function (callback) {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "Subject", Operation: "EQUAL", ConditionValue: "公告", Relationship: "AND" },
+                                { FieldName: "isRead", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "To", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+
+                            ],
+                        },
+                    };
+
+                    Common.Utilities.ajax("api/MessageRecords/GetMessageRecords", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount > 0) {
+                            ko.utils.arrayForEach(response.data, function (item, index) {
+                                item["Choosed"] = "N";
+                                MsgContent.push(item);
+
+                            });
+                            if (callback) {
+                                callback();
+                            }
+                        }
+
+                    }, function (error) {
+                        app.message(error);
+                    });
                 };
 
-                Common.Utilities.ajax("api/MessageRecords/GetMessageRecords", JSON.stringify(criteria), function (response) {
-                    if (response.RecordCount > 0) {
-                        let strContent = "";
-                        ko.utils.arrayForEach(response.data, function (item, index) {
-                            self.MsgContent.push(item);
+                //公告执行
+                var noticeRunEvent = function () {
+                    var n = 0;
+                    Common.Utilities.InitNewObject(myModel.MessageRecords, MsgContent()[n], self.messageRecord);
 
-                        });
+                    var intvalue = -1;
+                    var width = $("#Notice").width();
+                    var widthContent = $("#NoticeContent").width();
+                    $("#NoticeContent").css({ left: width + 'px' });
 
-                        var n = 0;
-                        self.messageRecord(self.MsgContent()[n]);
+                    var left = width;
+                    intvalue = setInterval(function () {
+                        left -= 0.95;
+                        $("#NoticeContent").css({ left: left + 'px' });
+                        var curleft = $("#Notice").css("left");
+                        if (left.Digits0() === -widthContent) {
+                            $("#NoticeContent").css({ left: width + 'px' });
+                            left = width;
+                            if (MsgContent().length > (n + 1)) {
+                                n++;
+                            }
+                            Common.Utilities.InitNewObject(myModel.MessageRecords, MsgContent()[n], self.messageRecord);
+                        }
+                    }, 50);
+                    $("#NoticeContent").mouseenter(function () {
+                        this.style.cursor = "pointer";
+                        clearInterval(intvalue);
+                    });
 
-                        var intvalue = -1;
-                        var width = $("#Notice").width();
-                        var widthContent = $("#NoticeContent").width();
-                        $("#NoticeContent").css({ left: width + 'px' });
+                    $("#NoticeContent").mouseleave(function () {
+                        intvalue = -1;
 
-                        var left = width;
                         intvalue = setInterval(function () {
                             left -= 0.95;
                             $("#NoticeContent").css({ left: left + 'px' });
@@ -130,40 +99,14 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                             if (left.Digits0() === -widthContent) {
                                 $("#NoticeContent").css({ left: width + 'px' });
                                 left = width;
-                                if (self.MsgContent().length > (n + 1)) {
+                                if (MsgContent().length > (n + 1)) {
                                     n++;
                                 }
-                                self.messageRecord(self.MsgContent()[n]);
+                                Common.Utilities.InitNewObject(myModel.MessageRecords, MsgContent()[n], self.messageRecord);
                             }
                         }, 50);
-                        $("#NoticeContent").mouseenter(function () {
-                            this.style.cursor = "pointer";
-                            clearInterval(intvalue);
-                        });
-
-                        $("#NoticeContent").mouseleave(function () {
-                            intvalue = -1;
-
-                            intvalue = setInterval(function () {
-                                left -= 0.95;
-                                $("#NoticeContent").css({ left: left + 'px' });
-                                var curleft = $("#Notice").css("left");
-                                if (left.Digits0() === -widthContent) {
-                                    $("#NoticeContent").css({ left: width + 'px' });
-                                    left = width;
-                                    if (self.MsgContent().length > (n + 1)) {
-                                        n++;
-                                    }
-                                    self.messageRecord(self.MsgContent()[n]);
-                                }
-                            }, 50);
-                        });
-                    }
-
-                }, function (error) {
-                    app.message(error);
-                });
-
+                    });
+                };
 
                 self.openMesEvent = function (line) {
                     try {
@@ -185,23 +128,84 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                 }
             }
 
+            //当前用户的未读消息
+            {
+                //当前用户的未读消息
+                self.unreadRecordAlertCounter = ko.observable(0);
+
+                //当前用户的未读消息
+                var unreadRecordFunction = function () {
+                    var conditions = [
+                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                        { FieldName: "To", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                        { FieldName: "isRead", Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" }
+                    ];
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            LoadChildren: "NoLoad",
+                            Conditions: conditions
+                        }
+                    };
+
+                    Common.Utilities.ajax("api/MessageRecords/GetMessageRecords", JSON.stringify(criteria), function (data) {
+                        if (data.RecordCount >= 1) {
+                            self.unreadRecordAlertCounter(data.RecordCount);
+                        }
+                    }, function (error) {
+                        app.message(error);
+                    });
+                }
+
+                self.AlertCounter = function (ContractType) {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "MessageRecordsList",
+                            BusinessObjectType: require('MessageRecordsListModel'),
+                            html: "MagicBox.System/MessageRecords/MessageRecordsList.html",
+                            Method: "New",
+                            Models: null,
+                            baseObject: { ContractType: function () { return ContractType; } }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+            }
+
+            //未读的限时通讯消息数
+            {
+
+                //加载警报消息
+                self.showMessageRecordsEvent = function () { };
+
+                //未读的限时通讯消息数
+                self.unreadRecordChatCounter = ko.observable(0);
+            }
 
             //待办事项
             {
                 //待办事项
                 self.tasklistCount = ko.observable(0);
-                var cons = [];
-                var criteria = {
-                    type: "Search",
-                    Parameter: {
-                        Conditions: cons,
-                    },
+
+                var taskListFunction = function () {
+                    var cons = [];
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [],
+                        },
+                    };
+                    Common.Utilities.ajax("api/Backlog/GetRecords", JSON.stringify(criteria), function (response) {
+                        self.tasklistCount(response.RecordCount);
+                    }, function (error) {
+                        app.message(error);
+                    });
                 };
-                Common.Utilities.ajax("api/Backlog/GetRecords", JSON.stringify(criteria), function (response) {
-                    self.tasklistCount(response.RecordCount);
-                }, function (error) {
-                    app.message(error);
-                });
 
                 //待办事项
                 self.openTasklistEvent = function () {
@@ -219,22 +223,25 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
             {
                 self.approveCount = ko.observable(0);
 
-                criteria = {
-                    type: "Search",
-                    Parameter: {
-                        Conditions: [
-                            { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                            { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                            { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
-                            { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "P" }
-                        ],
-                    },
-                };
-                Common.Utilities.ajax("api/ApprovalNote/GetRecordCounter", JSON.stringify(criteria), function (response) {
-                    self.approveCount(response.data);
-                }, function (error) {
-                    app.message(error);
-                });
+                //我的审批
+                var approveFunction = function () {
+                    criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "P" }
+                            ],
+                        },
+                    };
+                    Common.Utilities.ajax("api/ApprovalNote/GetRecordCounter", JSON.stringify(criteria), function (response) {
+                        self.approveCount(response.data);
+                    }, function (error) {
+                        app.message(error);
+                    });
+                }
 
                 //我的审批
                 self.openApproveListEvent = function () {
@@ -254,23 +261,26 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                 //报销金额
                 self.requestBalance = ko.observable(0);
 
-                //其他报销
-                Common.Utilities.ajax("api/Reimbursement/GetReimbursementBalance", JSON.stringify(""), function (response) {
-                    self.requestBalance(self.requestBalance() + response.data);
-                }, function (error) {
-                    app.message(error);
-                });
+                //报销金额
+                var balanceFunction = function () {
+                    //其他报销
+                    Common.Utilities.ajax("api/Reimbursement/GetReimbursementBalance", JSON.stringify(""), function (response) {
+                        self.requestBalance(self.requestBalance() + response.data);
+                    }, function (error) {
+                        app.message(error);
+                    });
 
-                //差旅报销
-                Common.Utilities.ajax("api/BusinessTravel/GetBuainessTravelBalance", JSON.stringify(""), function (response) {
-                    self.requestBalance(self.requestBalance() + response.data);
-                }, function (error) {
-                    app.message(error);
-                });
+                    //差旅报销
+                    Common.Utilities.ajax("api/BusinessTravel/GetBuainessTravelBalance", JSON.stringify(""), function (response) {
+                        self.requestBalance(self.requestBalance() + response.data);
+                    }, function (error) {
+                        app.message(error);
+                    });
+                }
 
                 //报销
                 self.openReimbesmentEvent = function () {
-                    if (self.requestBalance <= 0) return;
+                    if (self.requestBalance() <= 0) return;
                     parentPlatform.menuClick({
                         Code: "303",
                         MenuDataCode: "BusinessTravelRequestList",
@@ -292,11 +302,15 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                 //借款余额
                 self.borrowBalance = ko.observable();
 
-                Common.Utilities.ajax("api/Borrow/GetBorrowBalance", JSON.stringify(""), function (response) {
-                    self.borrowBalance(response.data);
-                }, function (error) {
-                    app.message(error);
-                });
+                //借款
+                var borrowFunction = function () {
+                    Common.Utilities.ajax("api/Borrow/GetBorrowBalance", JSON.stringify(""), function (response) {
+                        self.borrowBalance(response.data);
+                    }, function (error) {
+                        app.message(error);
+                    });
+                }
+
 
                 //借款
                 self.openBorrowEvent = function () {
@@ -310,6 +324,39 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                 };
             }
 
+        }
+
+        //自执行
+        (function () {
+            //未读的警报记录
+            unreadRecordFunction();
+            //获取公告数据
+            noticeFunction(noticeRunEvent);
+            //待办事项
+            taskListFunction();
+            //我的审批
+            approveFunction();
+            //报销金额
+            balanceFunction();
+            //借款
+            borrowFunction();
+        })();
+
+
+        self.dataloading = function () {
+
+            //未读的警报记录
+            unreadRecordFunction();
+            //获取公告数据
+            noticeFunction();
+            //待办事项
+            taskListFunction();
+            //我的审批
+            approveFunction();
+            //报销金额
+            balanceFunction();
+            //借款
+            borrowFunction();
         }
 
     }

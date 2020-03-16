@@ -127,33 +127,23 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 现金流量项目
+        /// 现金流量代码
         /// </summary>
-        [PropertyMapping(FieldName = "cash_item", DbType = typeof(String))]
-        public System.String cash_item
+        [PropertyMapping(FieldName = "CashItem", DbType = typeof(String))]
+        public System.String CashItem
         {
-            get { return this.GetPropertyValue<System.String>("cash_item"); }
-            set { this.SetPropertyValue<System.String>("cash_item", value); }
+            get { return this.GetPropertyValue<System.String>("CashItem"); }
+            set { this.SetPropertyValue<System.String>("CashItem", value); }
         }
         
         /// <summary>
-        /// 借方金额
+        /// 现金流量名称
         /// </summary>
-        [PropertyMapping(FieldName = "Debit", DbType = typeof(Decimal))]
-        public System.Decimal Debit
+        [PropertyMapping(FieldName = "CashConten", DbType = typeof(String))]
+        public System.String CashConten
         {
-            get { return this.GetPropertyValue<System.Decimal>("Debit"); }
-            set { this.SetPropertyValue<System.Decimal>("Debit", value); }
-        }
-        
-        /// <summary>
-        /// 贷方金额
-        /// </summary>
-        [PropertyMapping(FieldName = "Credit", DbType = typeof(Decimal))]
-        public System.Decimal Credit
-        {
-            get { return this.GetPropertyValue<System.Decimal>("Credit"); }
-            set { this.SetPropertyValue<System.Decimal>("Credit", value); }
+            get { return this.GetPropertyValue<System.String>("CashConten"); }
+            set { this.SetPropertyValue<System.String>("CashConten", value); }
         }
         
         /// <summary>

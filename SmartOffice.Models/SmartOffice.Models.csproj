@@ -154,6 +154,8 @@
     <Compile Include="JESetting\JESetting.cs" />
     <Compile Include="JESetting\JESettingLine.cs" />
     <Compile Include="JESetting\JESettingLines.cs" />
+    <Compile Include="JESimulationDataCashFlow\IJESimulationDataCashFlow.cs" />
+    <Compile Include="JESimulationDataCashFlow\JESimulationDataCashFlow.cs" />
     <Compile Include="JESimulationData\IJESimulationData.cs" />
     <Compile Include="JESimulationData\JESimulationData.cs" />
     <Compile Include="JournalEntry\IJournalEntry.cs" />

@@ -63,9 +63,7 @@
                                                 <th width="220" data-field="AcctName">科目名称</th>
                                                 <th width="70" data-field="Debit">借</th>
                                                 <th width="70" data-field="Credit">货</th>
-                                                <!--<th width="80" data-field="Settlement">结算方式</th>
-                                                <th width="80" data-field="DocumentNo">票据号</th>
-                                                <th width="80" data-field="DocumentDate">票据日期</th>-->
+                                                <th width="80" data-field="CashFlow">现金流项目</th>
                                             </tr>
                                         </thead>
                                         <tbody data-bind="foreach:JournalEntry.JournalEntryLines">
@@ -82,15 +80,9 @@
                                                 <td width="80">
                                                     <input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown'" />
                                                 </td>
-                                                <!--<td width="80">
-                                                    <input type="text" class="input-xs" data-bind="value:Settlement,valueUpdate:'afterkeydown'" />
-                                                </td>
                                                 <td width="80">
-                                                    <input type="text" class="input-xs" data-bind="value:DocumentNo,valueUpdate:'afterkeydown'" />
+                                                    <a data-bind="text:CashFlow,click:$parent.showCashflowEvent"></a>
                                                 </td>
-                                                <td width="80">
-                                                    <input type="text" class="input-xs" data-bind="value:DocumentDate,valueUpdate:'afterkeydown'" />
-                                                </td>-->
                                             </tr>
                                         </tbody>
                                         <tfoot>
