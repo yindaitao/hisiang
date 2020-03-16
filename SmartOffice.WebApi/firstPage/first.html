@@ -1,14 +1,14 @@
 ﻿<div class="row">
     <div id="Notice" class="col-sm-8 col-sm-offset-2">
-        <div style="position:absolute; top:-40px;">
+        <div style="position:absolute; top:-35px;">
             <h3 id="NoticeContent" style="font-family:Arial, Helvetica, sans-serif;font-weight:900;color:orangered;position:relative;cursor:pointer;"
-                data-bind="text:'【'+firstPage.messageRecord().MessageDate+'】'+firstPage.messageRecord().Content,click:firstPage.openMesEvent.bind(firstPage.messageRecord(),firstPage.messageRecord())"></h3>
+                data-bind="text:Common.Utilities.isEmpty(firstPage.messageRecord().Content)===false?'【'+firstPage.messageRecord().MessageDate+'】'+firstPage.messageRecord().Content:'',click:firstPage.openMesEvent.bind(firstPage.messageRecord(),firstPage.messageRecord())"></h3>
         </div>
     </div>
 </div>
 <div class="row">
     <div class="col-sm-3">
-        <div id="pagetask1" class="Task" style="        background-color: #f36a5a;        border-radius: 8px;" data-bind="click:firstPage.openTasklistEvent">
+        <div id="pagetask1" class="Task" style="background-color: #f36a5a;border-radius: 8px;" data-bind="click:firstPage.openTasklistEvent">
             <i></i>
             <div class="centre">
                 <div class="icon">
@@ -22,7 +22,7 @@
         </div>
     </div>
     <div class="col-sm-3">
-        <div id="pagetask1" class="Task" style="        background-color: #2ab4c0;        border-radius: 8px;" data-bind="click:firstPage.openApproveListEvent">
+        <div id="pagetask1" class="Task" style="background-color: #2ab4c0;border-radius: 8px;" data-bind="click:firstPage.openApproveListEvent">
             <i></i>
             <div class="centre">
                 <div class="icon">
@@ -36,7 +36,7 @@
         </div>
     </div>
     <div class="col-sm-3">
-        <div id="pagetask1" class="Task" style="        background-color: #3295e6;        border-radius: 8px;" data-bind="click:firstPage.openReimbesmentEvent">
+        <div id="pagetask1" class="Task" style="background-color: #3295e6;border-radius: 8px;" data-bind="click:firstPage.openReimbesmentEvent">
             <div class="centre">
                 <div class="icon">
                     <img src="Platform/img/task-1.png" />
@@ -49,7 +49,7 @@
         </div>
     </div>
     <div class="col-sm-3">
-        <div id="pagetask1" class="Task" style="        background-color: #26c281;        border-radius: 8px;" data-bind="click:firstPage.openBorrowEvent">
+        <div id="pagetask1" class="Task" style="background-color: #26c281;border-radius: 8px;" data-bind="click:firstPage.openBorrowEvent">
             <div class="centre">
                 <div class="icon">
                     <img src="Platform/img/task-1.png" />

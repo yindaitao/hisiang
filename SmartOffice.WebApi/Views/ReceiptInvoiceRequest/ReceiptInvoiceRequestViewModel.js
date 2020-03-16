@@ -35,11 +35,11 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
             //收款核销
             self.ReceiptInvoiceRequest = new myModel.ReceiptInvoiceRequest({});
 
-            //列表1【报销明细】
+            //列表1【发票明细】
             self.ReceiptInvoiceRequestLineGridView = new MagicBox.GridView();
             //列表2【来源单据明细】
             self.ReceiptInvoiceRequestLineGridView2 = new MagicBox.GridView();
-            //列表3【分摊明细】
+            //列表3【发票项目明细】
             self.ReceiptInvoiceRequestLineGridView3 = new MagicBox.GridView();
 
             //借款余额
@@ -75,7 +75,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
 
                     //gridView 初始化
                     {
-                        //gridView1 初始化【报销明细】
+                        //gridView1 初始化【发票明细】
                         self.ReceiptInvoiceRequestLineGridView.initializer({
                             objectName: "ReceiptInvoiceRequestLineGridView",
                             tableId: self.modelId + "-gridview",
@@ -95,6 +95,19 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                             isNavigator: false,
                             model: myModel.ReceiptInvoiceRequestSource,
                             models: self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources,
+                        });
+
+                    }
+
+                    //gridView 初始化
+                    {
+                        //gridView1 初始化【发票项目明细】
+                        self.ReceiptInvoiceRequestLineGridView3.initializer({
+                            objectName: "ReceiptInvoiceRequestLineGridView3",
+                            tableId: self.modelId + "-gridview3",
+                            isNavigator: false,
+                            model: myModel.ReceiptInvoiceRequestInvoiceItem,
+                            models: self.ReceiptInvoiceRequest.ReceiptInvoiceRequestInvoiceItems,
                         });
 
                     }
@@ -126,7 +139,8 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                     ko.computed(function () {
                         var State = self.ReceiptInvoiceRequestLineGridView.loading();
                         var State2 = self.ReceiptInvoiceRequestLineGridView2.loading();
-                        if (flagData() === true && State === false && State2 === false) {
+                        var State3 = self.ReceiptInvoiceRequestLineGridView3.loading();
+                        if (flagData() === true && State === false && State2 === false && State3 === false) {
                             if ((self.ReceiptInvoiceRequest.Canceled() === "Yes"//单据已取消
                                 || self.ReceiptInvoiceRequest.DocStatus() === "Close"//单据已关闭
                                 || (self.ReceiptInvoiceRequest.DocStatus() === "Open"
@@ -173,14 +187,26 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                             self.sum.writeOffBorrowTotal(0);
                             self.sum.writeOffAmountTotal(0);
 
-                            //费用明细
+                            //发票明细
                             for (var i in self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines()) {
                                 var line = self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines()[i];
                                 if (line.UIStatus() !== "Delete") {
+                                    if (!Common.Utilities.isEmpty(line.VatName())) {
+                                        line.AmountBeforeVat(line.Amount() - line.VatRate() * line.Amount());
+                                        line.AmountVat(line.VatRate() * line.Amount());
+                                    }
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                     self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
+                                    self.ReceiptInvoiceRequest.Amount(self.sum.costAmountTotal());
+                                    if (self.ReceiptInvoiceRequest.isFirstMoney === 'T') {
+                                        self.ReceiptInvoiceRequest.OpenAmount(self.ReceiptInvoiceRequest.Amount());
+                                    }
+                                    //if (self.ReceiptInvoiceRequest.isFirstMoney === 'Payment') {
+                                    //    self.ReceiptInvoiceRequest.OpenAmount(self.sum.costAmountTotal());
+                                    //}
+
                                 }
                             }
 
@@ -280,8 +306,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                         app.loading(true);
                         //保存前验证
                         {
-                            
-
                             if (self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines().length <= 0) {
                                 app.message("请添加报销明细");
                                 return false;
@@ -297,7 +321,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                     isNull = true;
                                     return false;
                                 }
-                                if (self.ReceiptInvoiceRequest.isFirstMoney() === 'TTicket') {
+                                if (self.ReceiptInvoiceRequest.isFirstMoney() === 'Ticket') {
                                     if (Common.Utilities.isEmpty(data.VatName())) {
                                         app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
                                         isNull = true;
@@ -339,6 +363,10 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                     //子对象删除行处理
                     DeleteDataList2.forEach(function (line) {
                         self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources().push(line);
+                    });
+                    //子对象删除行处理
+                    DeleteDataList3.forEach(function (line) {
+                        self.ReceiptInvoiceRequest.ReceiptInvoiceRequestInvoiceItems().push(line);
                     });
 
                     var saveUrl = "";
@@ -412,25 +440,13 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                     //添加行
                     self.newLineEvent = function () {
                         try {
-                            if (Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines().concat(DeleteDataList)) <= 1) {
-                                self.ReceiptInvoiceRequestLineGridView.addRow({
-                                    DocEntry: self.ReceiptInvoiceRequest.DocEntry(),
-                                    LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines().concat(DeleteDataList)),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines().concat(DeleteDataList)),
-                                    Count: 1,
-                                    UIStatus: "New"
-                                });
-                            } else if (Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines().concat(DeleteDataList)) > 1) {
-                                self.ReceiptInvoiceRequestLineGridView.addRow({
-                                    DocEntry: self.ReceiptInvoiceRequest.DocEntry(),
-                                    LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines().concat(DeleteDataList)),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines().concat(DeleteDataList)),
-                                    ReimbursementTypeCode: self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines()[0].ReimbursementTypeCode(),
-                                    ReimbursementTypeName: self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines()[0].ReimbursementTypeName(),
-                                    Count: 1,
-                                    UIStatus: "New"
-                                });
-                            }
+                            self.ReceiptInvoiceRequestLineGridView.addRow({
+                                DocEntry: self.ReceiptInvoiceRequest.DocEntry(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines().concat(DeleteDataList)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines().concat(DeleteDataList)),
+                                Count: 1,
+                                UIStatus: "New"
+                            });
                         } catch (e) {
                             app.message(e);
                         }
@@ -468,17 +484,17 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
 
                             var conds = [];
                             var args = {
-                                url: "api/CollectionRequest/GetRecords",
+                                url: "api/Collection/GetCollectionList",
                                 isSingle: false,
                                 title: "未开票的收款单",
                                 searchField: "名称",
                                 primaryKey: "DocEntry",
                                 init: {
                                     fields: [
+                                        { name: "ObjectType", description: "单据类型", width: 100 },
                                         { name: "DocEntry", description: "收款单号", width: 100 },
-                                        { name: "CreateDate", description: "收款日期", width: 80 },
                                         { name: "Amount", description: "收款金额", width: 100 },
-                                        { name: "OpenAmount", description: "未清金额", width: 100 },
+                                        { name: "Remarks", description: "备注", width: 100 },
                                     ]
                                 },
                                 model: function (entity) {
@@ -486,9 +502,8 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
-                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                    myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -496,7 +511,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
-                                        var amount = self.ReceiptInvoiceRequest.Amount <= selectedData.OpenAmount ? self.ReceiptInvoiceRequest.Amount : selectedData.OpenAmount;
                                         self.ReceiptInvoiceRequestLineGridView.addRow({
                                             DocEntry: self.ReceiptInvoiceRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources().concat(DeleteDataList2)),
@@ -504,19 +518,9 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
                                             Amount: selectedData.Amount,
-                                            OpenAmount: selectedData.OpenAmount,
+                                            Remarks: selectedData.Remarks,
                                             UIStatus: "New"
-                                        }, false, {
-                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
-                                                if (line.OpenAmount() < newValue) {
-                                                    app.message("本次开票金额不能大于未清的金额");
-                                                    line.Amount(line.AmountOldValue);
-                                                    return false;
-                                                }
-                                                console.log(newValue);
-                                                return true;
-                                            }
-                                        });
+                                        }, false);
                                     });
                                 },
                                 noSelectedValueCallBack: function () {
@@ -549,6 +553,46 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                             }
                             self.isSave(true);
                             self.ReceiptInvoiceRequestLineGridView2.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+                //gridview(发票项目)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList3 = [];
+
+                    //添加行
+                    self.newInvoiceItemEvent = function () {
+                        try {
+                            self.ReceiptInvoiceRequestLineGridView3.addRow({
+                                DocEntry: self.ReceiptInvoiceRequest.DocEntry(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestInvoiceItems().concat(DeleteDataList3)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestInvoiceItems().concat(DeleteDataList3)),
+                                UIStatus: "New"
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteInvoiceItemEvent = function () {
+                        try {
+                            var line = self.ReceiptInvoiceRequestLineGridView3.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList.push(line);
+                                self.ReceiptInvoiceRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.ReceiptInvoiceRequestLineGridView3.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }

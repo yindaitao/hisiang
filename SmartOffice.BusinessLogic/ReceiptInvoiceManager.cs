@@ -60,6 +60,7 @@ namespace SmartOffice.BusinessLogic
                 if (method == emSaveMethod.Canceled)
                 {
                     requestEntity.FinalState = Enumerator.emFinalState.Delete;
+                    requestEntity.InvoiceStatus = Enumerator.emInvoiceStatus.Canceled;
                     requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                 }
                 #endregion
@@ -67,6 +68,7 @@ namespace SmartOffice.BusinessLogic
                 if (method == emSaveMethod.Finish)
                 {
                     requestEntity.FinalState = Enumerator.emFinalState.Finish;
+                    requestEntity.InvoiceStatus = Enumerator.emInvoiceStatus.Finished;
                     requestEntity.PayDate = Entity.PayDate;
                     #region 使用备用金
                     if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
