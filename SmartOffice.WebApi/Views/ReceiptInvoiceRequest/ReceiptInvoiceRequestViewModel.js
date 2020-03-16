@@ -192,8 +192,8 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                 var line = self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines()[i];
                                 if (line.UIStatus() !== "Delete") {
                                     if (!Common.Utilities.isEmpty(line.VatName())) {
+                                        line.AmountBeforeVat(line.Amount() - line.VatRate() * line.Amount());
                                         line.AmountVat(line.VatRate() * line.Amount());
-                                        line.AmountBeforeVat(line.Amount() - line.AmountVat);
                                     }
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                     self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
@@ -491,10 +491,10 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                 primaryKey: "DocEntry",
                                 init: {
                                     fields: [
+                                        { name: "ObjectType", description: "单据类型", width: 100 },
                                         { name: "DocEntry", description: "收款单号", width: 100 },
-                                        { name: "CreateDate", description: "收款日期", width: 80 },
                                         { name: "Amount", description: "收款金额", width: 100 },
-                                        { name: "OpenAmount", description: "未清金额", width: 100 },
+                                        { name: "Remarks", description: "备注", width: 100 },
                                     ]
                                 },
                                 model: function (entity) {
@@ -502,9 +502,8 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
-                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                    myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -512,7 +511,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
-                                        var amount = self.ReceiptInvoiceRequest.Amount <= selectedData.OpenAmount ? self.ReceiptInvoiceRequest.Amount : selectedData.OpenAmount;
                                         self.ReceiptInvoiceRequestLineGridView.addRow({
                                             DocEntry: self.ReceiptInvoiceRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources().concat(DeleteDataList2)),
@@ -520,19 +518,9 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
                                             Amount: selectedData.Amount,
-                                            OpenAmount: selectedData.OpenAmount,
+                                            Remarks: selectedData.Remarks,
                                             UIStatus: "New"
-                                        }, false, {
-                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
-                                                if (line.OpenAmount() < newValue) {
-                                                    app.message("本次开票金额不能大于未清的金额");
-                                                    line.Amount(line.AmountOldValue);
-                                                    return false;
-                                                }
-                                                console.log(newValue);
-                                                return true;
-                                            }
-                                        });
+                                        }, false);
                                     });
                                 },
                                 noSelectedValueCallBack: function () {
