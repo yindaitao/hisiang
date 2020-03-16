@@ -4,10 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         JournalEntryModel: "Views/Models/JournalEntryModel",
+        JournalEntryCashFlowViewModel: "Views/JournalEntry/JournalEntryCashFlowViewModel"
     },
 });
-define(['Enumerator', 'JournalEntryModel'],
-    function (Enumerator, JournalEntryModel) {
+define(['Enumerator', 'JournalEntryModel', 'JournalEntryCashFlowViewModel'],
+    function (Enumerator, JournalEntryModel, JournalEntryCashFlowViewModel) {
         var JournalEntryViewModel = function (app, options) {
             var self = this;
 
@@ -108,6 +109,7 @@ define(['Enumerator', 'JournalEntryModel'],
             /*=================================================================================================*/
 
             var dataloading = function (type, value) {
+                console.log("dddd");
                 flagData(false);
                 var criteria = null;
                 if (type === 'initializer') {
@@ -167,6 +169,7 @@ define(['Enumerator', 'JournalEntryModel'],
                                         AcctName: line.AcctName,
                                         Debit: line.Debit,
                                         Credit: line.Credit,
+                                        CashFlow: line.CashFlow,
                                         UIStatus: 'New'
                                     });
                                     self.JournalEntry.BaseType(options.baseObject.ObjectType());
@@ -273,6 +276,42 @@ define(['Enumerator', 'JournalEntryModel'],
                         app.message(e);
                     }
                 };
+
+                //显示现金流
+                self.showCashflowEvent = function (line) {
+                    try {
+                        if (self.JournalEntry.UIStatus() === "New") {
+                            app.loading(true);
+                            var args = {
+                                app: app,
+                                modelForm: true,
+                                Method: "Search",
+                                BusinessObjectName: "JournalEntryCashFlow",
+                                BusinessObjectType: JournalEntryCashFlowViewModel,
+                                html: "Views/JournalEntry/JournalEntryCashFlow.html",
+                                Models: line.JournalEntryLineCashFlows,
+                                baseObject: line,
+                                baseBO: options.baseObject
+                            };
+                            Common.Utilities.show(args);
+                        } else {
+                            //app.loading(true);
+                            //var args = {
+                            //    app: app,
+                            //    modelForm: true,
+                            //    Method: "Search",
+                            //    BusinessObjectName: "JournalEntryCashFlow",
+                            //    BusinessObjectType: JournalEntryCashFlowViewModel,
+                            //    html: "Views/JournalEntry/JournalEntryCashFlow.html",
+                            //    Models: null,
+                            //    baseObject: line
+                            //};
+                            //Common.Utilities.show(args);
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
 
             }
 

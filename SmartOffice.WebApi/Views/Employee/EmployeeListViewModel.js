@@ -56,7 +56,9 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                         models: self.EmployeeList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.Conditions
+                            Conditions: [
+                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L" }
+                            ]
                         },
                     });
 

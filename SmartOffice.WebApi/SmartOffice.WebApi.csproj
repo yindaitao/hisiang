@@ -343,6 +343,10 @@
     <Content Include="Views\Knowladge\KnowladgeViewModel.js" />
     <Content Include="Views\Customer\CustomerWithListViewModel.js" />
     <Content Include="Views\Customer\CustomerWithList.html" />
+    <Content Include="Views\JournalEntry\JournalEntryCashFlow.html" />
+    <Content Include="Views\JESetting\JESettingCashFlow.html" />
+    <Content Include="Views\JournalEntry\JournalEntryCashFlowViewModel.js" />
+    <Content Include="Views\JESetting\JESettingCashFlowViewModel.js" />
     <Content Include="Views\JESetting\JESetting.css" />
     <Content Include="Views\JESetting\JESetting.html" />
     <Content Include="Views\JESetting\JESettingList.html" />

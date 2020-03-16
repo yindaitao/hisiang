@@ -9,7 +9,7 @@
 });
 define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
     function (Enumerator, ReimbursementModel, JournalEntryViewViewModel) {
-        var ReimbursementViewModel = function (app, options) {
+        var batchFinalViewModel = function (app, options) {
             var self = this;
             //对象名称
             self.myName = "ReimbursementInfo";
@@ -1023,5 +1023,5 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
 
 
         };
-        return ReimbursementViewModel;
+        return batchFinalViewModel;
     });

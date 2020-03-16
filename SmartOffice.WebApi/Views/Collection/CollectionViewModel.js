@@ -21,6 +21,9 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
             //业务Model
             var myModel = new CollectionModel();
 
+            //列表1【收款开票明细】
+            self.CollectionLineGridView = new MagicBox.GridView();
+
             //有需要保存的数据
             self.isSave = myModel.Status;
 
@@ -42,6 +45,18 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
             self.initialize = function() {
                 try {
 
+                    //gridView 初始化
+                    {
+                        //gridView1 初始化【收款开票单据明细】
+                        self.CollectionLineGridView.initializer({
+                            objectName: "CollectionLineGridView",
+                            tableId: self.modelId + "-gridview",
+                            isNavigator: false,
+                            model: myModel.CollectionSource,
+                            models: self.Collection.CollectionSources,
+                        });
+
+                    }
                     /*-------------------------------------------------------------*/
 
                     //初始化数据
@@ -65,8 +80,8 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
 
                     //gridView 加载数据状态
                     ko.computed(function() {
-
-                        if (flagData() === true) {
+                        var State = self.CollectionLineGridView.loading();
+                        if (flagData() === true && State === false) {
                             if (self.Collection.Canceled() === "Yes"//单据已取消
                                 || self.Collection.DocStatus() === "Close"//单据已关闭
                             ) {
@@ -297,7 +312,12 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                 };
 
                 //执行保存
-                self.DoSave = function() {
+                self.DoSave = function () {
+
+                    //子对象删除行处理
+                    DeleteDataList.forEach(function (line) {
+                        self.Collection.CollectionSources().push(line);
+                    });
 
                     Common.Utilities.ajax("api/Collection/Save", ko.toJSON(self.Collection),
                         //执行成功
@@ -350,6 +370,92 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                         app.message(e);
                     }
                 };
+
+                //gridview(收款开票单据)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList = [];
+
+                    //添加行
+                    self.newSourceEvent = function () {
+                        try {
+
+                            var conds = [];
+                            var args = {
+                                url: "api/ReceiptInvoice/GetRecords",
+                                isSingle: false,
+                                title: "收款开票单据",
+                                searchField: "名称",
+                                primaryKey: "DocEntry",
+                                init: {
+                                    fields: [
+                                        { name: "ObjectType", description: "单据类型", width: 100 },
+                                        { name: "DocEntry", description: "开票单号", width: 100 },
+                                        { name: "Amount", description: "开票金额", width: 100 },
+                                        { name: "Remarks", description: "备注", width: 100 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ObjectType = ko.observable(entity.ObjectType);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.Amount = ko.observable(entity.Amount);
+                                    myself.Remarks = ko.observable(entity.Remarks);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedDatas) {
+                                    selectedDatas.forEach(function (selectedData) {
+                                        self.CollectionLineGridView.addRow({
+                                            DocEntry: self.Collection.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.Collection.CollectionSources().concat(DeleteDataList)),
+                                            VisOrder: Common.Utilities.GetNextLineNum(self.Collection.CollectionSources().concat(DeleteDataList)),
+                                            BaseType: selectedData.ObjectType,
+                                            BaseEntry: selectedData.DocEntry,
+                                            Amount: selectedData.Amount,
+                                            Remarks: selectedData.Remarks,
+                                            UIStatus: "New"
+                                        }, false);
+                                    });
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //删除行
+                    self.deleteSourceEvent = function () {
+                        try {
+                            var line = self.CollectionLineGridView.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList.push(line);
+                                self.Collection.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.CollectionLineGridView.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
 
                 //银行水单上传文件
                 self.uploadComplatedEvent = function(fileObject) {

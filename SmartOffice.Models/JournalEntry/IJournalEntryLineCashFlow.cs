@@ -17,19 +17,14 @@ namespace SmartOffice.Models
         System.Int32  ParentLineNum { get; set; }
         
         /// <summary>
-        /// 现金流量项目
+        /// 现金流量代码
         /// </summary>
-        System.String  cash_item { get; set; }
+        System.String  CashItem { get; set; }
         
         /// <summary>
-        /// 借方金额
+        /// 现金流量名称
         /// </summary>
-        System.Decimal  Debit { get; set; }
-        
-        /// <summary>
-        /// 贷方金额
-        /// </summary>
-        System.Decimal  Credit { get; set; }
+        System.String  CashConten { get; set; }
         
         #endregion
         #region Collection

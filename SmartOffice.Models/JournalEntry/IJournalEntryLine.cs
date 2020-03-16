@@ -106,6 +106,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  SaleName { get; set; }
         
+        /// <summary>
+        /// 现金流
+        /// </summary>
+        Enumerator.emYesOrNo  CashFlow { get; set; }
+        
         #endregion
         #region Collection
 		
