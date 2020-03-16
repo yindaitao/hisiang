@@ -128,35 +128,23 @@
 
                                 </div>
                                 <div class="row">
-
-                                    <div class="col-sm-2">
-                                        <label class="control-label">内容</label>
-                                    </div>
-                                    <div class="col-sm-8">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="内容" data-bind="value:Knowladge.Content,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-
-                                </div>
-                                <div class="row">
                                     <!-- ko if:Common.Utilities.isEmpty(Knowladge.Attachments()) -->
-                                    
+
                                     <div class="col-sm-4">
                                         <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Knowladge.Attachments())"
                                                    params="element:'HtmlStringTemplate-upload'
-                                                                                ,title:'合同文件'
+                                                                                ,title:'上传文件'
                                                                                 ,autoClosedUploadForm:true
                                                                                 ,successCallback:uploadComplatedEvent.bind(Knowladge,Knowladge)">
                                         </my-upload>
                                     </div>
                                     <!-- /ko -->
-                                    <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(Knowladge.Attachments())===false">
-                                        <div class="col-sm-2">
+                                    <div class="col-sm-6" data-bind="visible:Common.Utilities.isEmpty(Knowladge.Attachments())===false">
+                                        <div class="col-sm-4">
                                             <label class="control-label">附件</label>
                                         </div>
-                                        <div class="col-sm-10">
-                                            
+                                        <div class="col-sm-8">
+
                                             <div data-bind="visible:Common.Utilities.isEmpty(Knowladge.Attachments())===false">
                                                 <my-fileuri params="element:'HtmlStringTemplate-fileuri',
                                                     bindFileName:Knowladge.Attachments,
@@ -166,18 +154,29 @@
                                         </div>
                                     </div>
                                 </div>
-
+                                <br>
                                 <div class="row">
-
-                                    <div class="col-sm-2">
-                                        <label class="control-label">备注</label>
-                                    </div>
-                                    <div class="col-sm-8">
                                         <div class="input-class">
-                                            <textarea class="form-control input-text input-xs" rows="4" type="text" placeholder="备注" data-bind="value:Knowladge.Remarks,valueUpdate:'afterkeydown'" />
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="内容" data-bind="value:Knowladge.Content,valueUpdate:'afterkeydown'" />-->
+                                            <my-richeditor id="HtmlStringTemplate-richeditor"
+                                                           params="element:'HtmlStringTemplate-richeditor'
+                                                               ,bindText:Knowladge.Content">
+                                            </my-richeditor>
                                         </div>
-                                    </div>
                                 </div>
+
+
+                                <!--<div class="row">
+
+        <div class="col-sm-2">
+            <label class="control-label">备注</label>
+        </div>
+        <div class="col-sm-8">
+            <div class="input-class">
+                <textarea class="form-control input-text input-xs" rows="4" type="text" placeholder="备注" data-bind="value:Knowladge.Remarks,valueUpdate:'afterkeydown'" />
+            </div>
+        </div>
+    </div>-->
 
 
                             </div>
