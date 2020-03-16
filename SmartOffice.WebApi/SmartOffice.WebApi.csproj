@@ -336,6 +336,11 @@
     <Content Include="Views\CollectionRequest\CollectionRequestList.html" />
     <Content Include="Views\CollectionRequest\CollectionRequestListViewModel.js" />
     <Content Include="Views\CollectionRequest\CollectionRequestViewModel.js" />
+    <Content Include="Views\Knowladge\Knowladge.css" />
+    <Content Include="Views\Knowladge\Knowladge.html" />
+    <Content Include="Views\Knowladge\KnowladgeList.html" />
+    <Content Include="Views\Knowladge\KnowladgeListViewModel.js" />
+    <Content Include="Views\Knowladge\KnowladgeViewModel.js" />
     <Content Include="Views\Customer\CustomerWithListViewModel.js" />
     <Content Include="Views\Customer\CustomerWithList.html" />
     <Content Include="Views\JESetting\JESetting.css" />
@@ -951,6 +956,7 @@
     <Compile Include="Controllers\CountyController.cs" />
     <Compile Include="Controllers\ContactController.cs" />
     <Compile Include="Controllers\IndustryController.cs" />
+    <Compile Include="Controllers\KnowladgeController.cs" />
     <Compile Include="Controllers\PropertyController.cs" />
     <Compile Include="Controllers\ProvinceController.cs" />
     <Compile Include="Controllers\EventController.cs" />

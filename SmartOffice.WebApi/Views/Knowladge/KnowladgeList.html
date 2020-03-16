@@ -1,0 +1,78 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">知识库</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="KnowladgeList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,newEvent:newEvent
+                                            ,searchEvent:searchEvent
+                                            ,deleteEvent:deleteEvent
+                                            ,exportEvent:exportEvent
+                                            ,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
+                        <hr>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="KnowladgeList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+
+                                            <th width="80">编码</th>
+                                            <th width="80">权限类型</th>
+                                            <th width="80">负责人</th>
+                                            <th width="140">指派时间</th>
+                                            <th width="120">知识类型</th>
+                                            <th width="60">创建人</th>
+                                            <th width="80">创建时间</th>
+                                            <th width="60">更新人</th>
+                                            <th width="80">更新时间</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:KnowladgeList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+
+                                            <td width="80">
+                                                <a href="#" data-bind="text:DocEntry,click:$parent.openDetail"></a>
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emAuthType,optionsText:'Name',optionsValue:'Code',value:AuthType" />
+                                            </td>
+                                            <td width="80" data-bind="text:Owner"></td>
+                                            <td width="140" data-bind="text:AssignDate"></td>
+                                            <td width="120">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emKnowladgeType,optionsText:'Name',optionsValue:'Code',value:KnowladgeType" />
+                                            </td>
+
+                                            
+                                            <td width="60" data-bind="text:Creator"></td>
+                                            <td width="80" data-bind="text:CreateDate"></td>
+                                            <td width="60" data-bind="text:Updator"></td>
+                                            <td width="80" data-bind="text:UpdateDate"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

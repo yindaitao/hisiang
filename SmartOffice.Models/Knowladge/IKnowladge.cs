@@ -76,6 +76,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  Attachments { get; set; }
         
+        /// <summary>
+        /// 附件路径
+        /// </summary>
+        System.String  FilePath { get; set; }
+        
         #endregion
         #region Collection
 		
