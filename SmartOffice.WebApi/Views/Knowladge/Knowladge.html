@@ -1,0 +1,227 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">知识库</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="Knowladge-frame">
+                        <div class="row">
+                            <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                            <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
+                            <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
+                        </div>
+                        <hr>
+                        <div class="row" data-bind="allDisable:OrderEdit">
+                            <div class="row">
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">权限类型</label>
+                                        </div>
+                                        <div class="col-sm-6">
+
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="编码" data-bind="value:Knowladge.AuthType,enable:Knowladge.UIStatus()==='New',valueUpdate:'afterkeydown'" />-->
+                                            <div class="input-class">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emAuthType,
+                                                                optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Knowladge.AuthType,
+                                                                optionsCaption:'请选择',
+
+                                                " />
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">负责人</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <!--<input class="form-control input-text input-xs" type="text" placeholder="简称" data-bind="value:Knowladge.Owner,valueUpdate:'afterkeydown'" />-->
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-Owner'
+                                                                                   ,bindField:Knowladge.Owner
+                                                                                   ,bindTitle:'负责人'
+                                                                                   ,selectEvent:selectUserEvent.bind(Knowladge,Knowladge,null)
+                                                                                   ,changedEvent:changeUserEvent.bind(Knowladge,Knowladge)">
+                                                </my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">指派时间</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <!--<div class="input-class">
+                    <input class="form-control input-text input-xs" type="text" placeholder="简称" data-bind="value:Knowladge.Owner,valueUpdate:'afterkeydown'" />
+                </div>-->
+                                            <div class="input-class">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:Knowladge.AssignDate,bindTitle:'指派时间',bindSelectType:'Minute'"></my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">知识类型</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <!--<input class="form-control input-text input-xs" type="text" placeholder="知识类型" data-bind="value:Knowladge.KnowladgeType,enable:Knowladge.UIStatus()==='New',valueUpdate:'afterkeydown'" />-->
+                                                <div class="input-class">
+                                                    <select class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emKnowladgeType,
+                                                                optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Knowladge.KnowladgeType,
+                                                                optionsCaption:'请选择'
+
+                                                                " />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">版本</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="number" placeholder="版本" data-bind="value:Knowladge.Ver,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col-sm-2">
+                                        <label class="control-label">标题</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="标题" data-bind="value:Knowladge.Subject,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <!-- ko if:Common.Utilities.isEmpty(Knowladge.Attachments()) -->
+
+                                    <div class="col-sm-4">
+                                        <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Knowladge.Attachments())"
+                                                   params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'上传文件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent.bind(Knowladge,Knowladge)">
+                                        </my-upload>
+                                    </div>
+                                    <!-- /ko -->
+                                    <div class="col-sm-6" data-bind="visible:Common.Utilities.isEmpty(Knowladge.Attachments())===false">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">附件</label>
+                                        </div>
+                                        <div class="col-sm-8">
+
+                                            <div data-bind="visible:Common.Utilities.isEmpty(Knowladge.Attachments())===false">
+                                                <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:Knowladge.Attachments,
+                                                    bindFilePath:Knowladge.FilePath">
+                                                </my-fileuri>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="row">
+                                        <div class="input-class">
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="内容" data-bind="value:Knowladge.Content,valueUpdate:'afterkeydown'" />-->
+                                            <my-richeditor id="HtmlStringTemplate-richeditor"
+                                                           params="element:'HtmlStringTemplate-richeditor'
+                                                               ,bindText:Knowladge.Content">
+                                            </my-richeditor>
+                                        </div>
+                                </div>
+
+
+                                <!--<div class="row">
+
+        <div class="col-sm-2">
+            <label class="control-label">备注</label>
+        </div>
+        <div class="col-sm-8">
+            <div class="input-class">
+                <textarea class="form-control input-text input-xs" rows="4" type="text" placeholder="备注" data-bind="value:Knowladge.Remarks,valueUpdate:'afterkeydown'" />
+            </div>
+        </div>
+    </div>-->
+
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Knowladge.Creator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Knowladge.CreateDate,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Knowladge.Updator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Knowladge.UpdateDate,disable:true">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

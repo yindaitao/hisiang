@@ -68,6 +68,7 @@
         CustomerWithListViewModel: "Views/Customer/CustomerWithListViewModel",
         ReceiptInvoiceRequestListViewModel: "Views/ReceiptInvoiceRequest/ReceiptInvoiceRequestListViewModel",
         ReceiptInvoiceListViewModel: "Views/ReceiptInvoice/ReceiptInvoiceListViewModel",
+        KnowladgeListViewModel: "Views/Knowladge/KnowladgeListViewModel",
     }
 });
 define([
@@ -137,6 +138,7 @@ define([
     'CustomerWithListViewModel',
     'ReceiptInvoiceRequestListViewModel',
     'ReceiptInvoiceListViewModel',
+    'KnowladgeListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -204,7 +206,8 @@ define([
     AuthorityListViewModel,
     CustomerWithListViewModel,
     ReceiptInvoiceRequestListViewModel,
-    ReceiptInvoiceListViewModel
+    ReceiptInvoiceListViewModel,
+    KnowladgeListViewModel
 ) {
     return new function () {
         var self = this;
@@ -1019,6 +1022,19 @@ define([
                         }
                     });
                     break;
+                case "KnowladgeList":
+                    //知识库
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Knowladge/KnowladgeList.html",
+                        factory: KnowladgeListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                    
                 default:
                     app.message("正在建设中……");
                     return;

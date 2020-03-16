@@ -176,12 +176,12 @@ var Enumerator = {
         { Code: "Close", Value: "C", Name: "已清", },
     ]),
 
-    //权限类型
-    emAuthType: ko.observableArray([
-        { Code: "Menu", Value: "M", Name: "菜单", },
-        { Code: "Document", Value: "D", Name: "单据", },
-        { Code: "Report", Value: "R", Name: "报表", },
-    ]),
+    ////权限类型
+    //emAuthType: ko.observableArray([
+    //    { Code: "Menu", Value: "M", Name: "菜单", },
+    //    { Code: "Document", Value: "D", Name: "单据", },
+    //    { Code: "Report", Value: "R", Name: "报表", },
+    //]),
 
     //支付方式
     emPayType: ko.observableArray([
