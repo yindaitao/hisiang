@@ -84,6 +84,50 @@ define(['Enumerator', 'ContractModel'],
                                     flagData(true);
                                 }
                                 break;
+                            case "CustomerSeach":
+                                {
+                                    console.log(options.baseObject);
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry, Relationship: "AND" }
+                                            ]
+                                        }
+                                    };
+                                    Common.Utilities.ajax("api/Contract/GetRecords", JSON.stringify(criteria), function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.Contract, response.data[0], self.Contract);
+                                        }
+                                        flagData(true);
+                                    }, function (error) {
+                                        flagData(false);
+                                        app.message(error);
+                                    });
+                                }
+                                break;
+                            case "BusinessSeach":
+                                {
+                                    console.log(options.baseObject);
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry, Relationship: "AND" }
+                                            ]
+                                        }
+                                    };
+                                    Common.Utilities.ajax("api/Contract/GetRecords", JSON.stringify(criteria), function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.Contract, response.data[0], self.Contract);
+                                        }
+                                        flagData(true);
+                                    }, function (error) {
+                                        flagData(false);
+                                        app.message(error);
+                                    });
+                                }
+                                break;
                             default:// "Search"://根据单据号加载
                                 {
                                     dataloading();
@@ -144,6 +188,7 @@ define(['Enumerator', 'ContractModel'],
 
             var dataloading = function (value) {
                 var docEntry = value ? value : options.baseObject.DocEntry();
+
                 var criteria = {
                     type: "Search",
                     Parameter: {
@@ -161,7 +206,7 @@ define(['Enumerator', 'ContractModel'],
                     flagData(false);
                     app.message(error);
                 });
-            }
+            };
 
             //关闭
             self.closing = function (data, event) {
