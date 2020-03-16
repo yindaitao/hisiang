@@ -187,14 +187,26 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                             self.sum.writeOffBorrowTotal(0);
                             self.sum.writeOffAmountTotal(0);
 
-                            //费用明细
+                            //发票明细
                             for (var i in self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines()) {
                                 var line = self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines()[i];
                                 if (line.UIStatus() !== "Delete") {
+                                    if (!Common.Utilities.isEmpty(line.VatName())) {
+                                        line.AmountVat(line.VatRate() * line.Amount());
+                                        line.AmountBeforeVat(line.Amount() - line.AmountVat);
+                                    }
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                     self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
+                                    self.ReceiptInvoiceRequest.Amount(self.sum.costAmountTotal());
+                                    if (self.ReceiptInvoiceRequest.isFirstMoney === 'T') {
+                                        self.ReceiptInvoiceRequest.OpenAmount(self.ReceiptInvoiceRequest.Amount());
+                                    }
+                                    //if (self.ReceiptInvoiceRequest.isFirstMoney === 'Payment') {
+                                    //    self.ReceiptInvoiceRequest.OpenAmount(self.sum.costAmountTotal());
+                                    //}
+
                                 }
                             }
 

@@ -168,10 +168,21 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                 var line = self.ReceiptInvoice.ReceiptInvoiceLines()[i];
                                 console.log("line computed ReceiptInvoiceLine");
                                 if (line.UIStatus() !== "Delete") {
+                                    if (!Common.Utilities.isEmpty(line.VatName())) {
+                                        line.AmountVat(line.VatRate() * line.Amount());
+                                        //line.AmountBeforeVat(line.Amount() - line.VatRate() * line.Amount());
+                                    }
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                     self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
+                                    self.ReceiptInvoice.Amount(self.sum.costAmountTotal());
+                                    if (self.ReceiptInvoice.isFirstMoney === 'T') {
+                                        self.ReceiptInvoice.OpenAmount(self.ReceiptInvoice.Amount());
+                                    }
+                                    //if (self.ReceiptInvoice.isFirstMoney === 'Payment') {
+                                    //    self.ReceiptInvoice.OpenAmount(self.sum.costAmountTotal());
+                                    //}
                                 }
                             }
 
