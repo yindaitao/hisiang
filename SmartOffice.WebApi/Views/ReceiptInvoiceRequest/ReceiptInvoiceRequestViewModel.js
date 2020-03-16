@@ -327,18 +327,18 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                         isNull = true;
                                         return false;
                                     }
-                                    if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22") {
-                                        if (Common.Utilities.isEmpty(data.InvoiceCode())) {
-                                            app.message("费用明细,第" + (index + 1) + "行，请填写发票代码");
-                                            isNull = true;
-                                            return false;
-                                        }
-                                        if (Common.Utilities.isEmpty(data.InvoiceNo())) {
-                                            app.message("费用明细,第" + (index + 1) + "行，请填写发票号");
-                                            isNull = true;
-                                            return false;
-                                        }
-                                    }
+                                    //if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22") {
+                                    //    if (Common.Utilities.isEmpty(data.InvoiceCode())) {
+                                    //        app.message("费用明细,第" + (index + 1) + "行，请填写发票代码");
+                                    //        isNull = true;
+                                    //        return false;
+                                    //    }
+                                    //    if (Common.Utilities.isEmpty(data.InvoiceNo())) {
+                                    //        app.message("费用明细,第" + (index + 1) + "行，请填写发票号");
+                                    //        isNull = true;
+                                    //        return false;
+                                    //    }
+                                    //}
                                 }
                             });
                             if (isNull) {
@@ -355,9 +355,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                     self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
                                 }
                             });
-                            console.log("847390wty8gh");
-                            console.log(self.ReceiptInvoiceRequest.Amount());
-                            console.log(self.InvoiceAmount());
                             if (self.ReceiptInvoiceRequest.Amount() !== self.InvoiceAmount()) {
                                 app.message("收款金额和开票金额不符，请检查");
                                 return false;

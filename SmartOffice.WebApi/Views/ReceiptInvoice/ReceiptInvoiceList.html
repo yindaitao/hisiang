@@ -38,7 +38,7 @@
                                             <th width="80" data-field="InvoiceStatus" data-emtype="Yes" data-emname="emInvoiceStatus">应收发票状态</th>
                                             <th width="80" data-field="isFirstMoney" data-emtype="Yes" data-emname="emInvoiceTP">开票类型</th>
                                             <th width="80" data-field="Amount">总计</th>
-                                            <!--<th width="80" data-field="OpenAmount">未清金额</th>-->
+                                            <th width="80" data-field="OpenAmount">未清金额</th>
                                             <th width="70" data-field="FinalState" data-emtype="Yes" data-emname="emFinalState">完结状态</th>
                                             <th width="80" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
                                             <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">单据状态</th>
@@ -78,7 +78,7 @@
                                                         data-bind="options:Enumerator.emInvoiceTP,optionsText:'Name',optionsValue:'Code',value:isFirstMoney" />
                                             </td>
                                             <td width="80" data-bind="text:Amount"></td>
-                                            <!--<td width="80" data-bind="text:OpenAmount"></td>-->
+                                            <td width="80" data-bind="text:OpenAmount"></td>
                                             <td width="70">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emFinalState,optionsText:'Name',optionsValue:'Code',value:FinalState" />
