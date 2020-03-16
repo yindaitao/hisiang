@@ -511,7 +511,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
-                                        self.ReceiptInvoiceRequestLineGridView.addRow({
+                                        self.ReceiptInvoiceRequestLineGridView2.addRow({
                                             DocEntry: self.ReceiptInvoiceRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources().concat(DeleteDataList2)),
                                             VisOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources().concat(DeleteDataList2)),
