@@ -498,18 +498,18 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         isNull = true;
                                         return false;
                                     }
-                                    if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22") {
-                                        if (Common.Utilities.isEmpty(data.InvoiceCode())) {
-                                            app.message("费用明细,第" + (index + 1) + "行，请填写发票代码");
-                                            isNull = true;
-                                            return false;
-                                        }
-                                        if (Common.Utilities.isEmpty(data.InvoiceNo())) {
-                                            app.message("费用明细,第" + (index + 1) + "行，请填写发票号");
-                                            isNull = true;
-                                            return false;
-                                        }
-                                    }
+                                    //if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22") {
+                                    //    if (Common.Utilities.isEmpty(data.InvoiceCode())) {
+                                    //        app.message("费用明细,第" + (index + 1) + "行，请填写发票代码");
+                                    //        isNull = true;
+                                    //        return false;
+                                    //    }
+                                    //    if (Common.Utilities.isEmpty(data.InvoiceNo())) {
+                                    //        app.message("费用明细,第" + (index + 1) + "行，请填写发票号");
+                                    //        isNull = true;
+                                    //        return false;
+                                    //    }
+                                    //}
                                 }
                             });
                             if (isNull) {
@@ -1988,7 +1988,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 url: "api/Employee/GetRecords",
                                 isSingle: true,
                                 title: "私人费用",
-                                searchField: "私人费用",
+                                searchField: "姓名",
                                 primaryKey: "EmployeeName",
                                 init: {
                                     fields: [

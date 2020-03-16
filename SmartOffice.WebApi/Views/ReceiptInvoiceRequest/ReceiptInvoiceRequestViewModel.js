@@ -45,6 +45,8 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
             //借款余额
             self.borrowBalance = ko.observable(0);
 
+            self.InvoiceAmount = ko.observable(0);
+
             self.isWaitInvoiceUploadFlag = ko.observable(false);
 
             //合计计算
@@ -200,12 +202,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                     self.ReceiptInvoiceRequest.Amount(self.sum.costAmountTotal());
-                                    if (self.ReceiptInvoiceRequest.isFirstMoney === 'T') {
-                                        self.ReceiptInvoiceRequest.OpenAmount(self.ReceiptInvoiceRequest.Amount());
-                                    }
-                                    //if (self.ReceiptInvoiceRequest.isFirstMoney === 'Payment') {
-                                    //    self.ReceiptInvoiceRequest.OpenAmount(self.sum.costAmountTotal());
-                                    //}
 
                                 }
                             }
@@ -310,6 +306,10 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                 app.message("请添加报销明细");
                                 return false;
                             }
+                            if (self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources().length <= 0 && self.ReceiptInvoiceRequest.isFirstMoney === 'Payment') {
+                                app.message("请选择来源单据");
+                                return false;
+                            }
                         }
                         //验证明细内容-发票明细
                         {
@@ -342,6 +342,24 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                 }
                             });
                             if (isNull) {
+                                return false;
+                            }
+                        }
+
+                        //验证明细内容-来源单据明细
+                        {
+                            self.InvoiceAmount(0);
+                            var isNull1 = false;
+                            $.each(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources(), function (index, data) {
+                                if (data.UIStatus() !== "Delete") {
+                                    self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
+                                }
+                            });
+                            console.log("847390wty8gh");
+                            console.log(self.ReceiptInvoiceRequest.Amount());
+                            console.log(self.InvoiceAmount());
+                            if (self.ReceiptInvoiceRequest.Amount() !== self.InvoiceAmount()) {
+                                app.message("收款金额和开票金额不符，请检查");
                                 return false;
                             }
                         }
