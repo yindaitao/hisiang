@@ -54,7 +54,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 现金流
         /// </summary>
-        System.String CashFlow { get; set; }
+        Enumerator.emYesOrNo CashFlow { get; set; }
 
         #endregion
         #region Collection
