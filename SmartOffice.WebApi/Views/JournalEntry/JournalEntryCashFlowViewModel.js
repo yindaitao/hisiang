@@ -30,9 +30,10 @@ define(['Enumerator', 'JournalEntryModel'],
 
             self.AcctCode = options.baseObject.AcctCode;
             self.AcctName = options.baseObject.AcctName;
+            self.Amount = parseFloat(options.baseObject.Cridit) === 0.0 ? options.baseObject.Credit : options.baseObject.Debit;
 
             ////有需要保存的数据
-            self.isSave = true;
+            self.isSave = ko.observable(false);
 
             var flagData = ko.observable(false);
 
@@ -59,6 +60,7 @@ define(['Enumerator', 'JournalEntryModel'],
 
                     if (options.baseObject.UIStatus() === "New") {
                         flagData(false);
+                        self.JournalEntryCashFlow([]);
                         //加载测算数据
                         var cri = {
                             type: "Search",
@@ -103,108 +105,55 @@ define(['Enumerator', 'JournalEntryModel'],
 
             /*=========================================================*/
 
-            //删除事件
-            self.deleteEvent = function () {
-                try {
-                    if (self.JournalEntryCashFlowGridView.isSelected() === true) {
-                        app.message("是否删除选中的行？", "YesNo", function (result) {
-                            if (result) {
-                                var cacheArr = [];
-                                $.each(self.JournalEntryCashFlow(), function (index, data) {
-                                    if (data.UIStatus() === "Original" || data.UIStatus() === "New") {
-                                        //self.ExpendTypeGridView.deleteRow();
-                                    } else {
-                                        data.UIStatus("Delete");
-                                        data.Activated("No");
-                                        cacheArr.push(data);
-                                    }
-                                });
-                                app.loading(true);
-                                //line.UIStatus("Delete");
-                                Common.Utilities.ajax("api/JournalEntryCashFlow/Save", ko.toJSON(cacheArr), function (response) {
-                                    self.JournalEntryCashFlowGridView.refresh();
-                                    toastr.success('删除成功!');
-                                    app.loading(false);
-                                }, function (error) {
-                                    app.message(error);
-                                });
-                            }
-                        });
-                    } else {
-                        app.message("未选中行");
+            //gridview 添加行删除行处理
+            {
+                //被删除行的集合
+                var DeleteDataList = [];
+
+                //添加行
+                self.newEvent = function () {
+                    try {
+                        if (Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)) <= 1) {
+                            self.JournalEntryCashFlowGridView.addRow({
+                                DocEntry: options.baseObject.DocEntry(),
+                                ParentLineNum: options.baseObject.LineNum(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
+                                UIStatus: "New"
+                            });
+                        } else if (Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)) > 1) {
+                            self.JournalEntryCashFlowGridView.addRow({
+                                DocEntry: options.baseObject.DocEntry(),
+                                ParentLineNum: options.baseObject.LineNum(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
+                                UIStatus: "New"
+                            });
+                        }
+                    } catch (e) {
+                        app.message(e);
                     }
-                } catch (e) {
-                    app.message(e);
-                }
+                };
 
-            }
-
-            //选择行
-            self.isSelected = ko.computed(function () {
-                return self.JournalEntryCashFlowGridView.isSelected();
-            });
-
-            self.isSave = ko.computed(function () {
-                var result = false;
-                for (var i in self.JournalEntryCashFlow()) {
-                    var line = self.JournalEntryCashFlow()[i];
-                    if (line.Status() === true || line.UIStatus() !== "Original")
-                        result = true;
-                }
-                return result;
-            });
-
-            //保存事件
-            self.saveEvent = function (myself, event, callback) {
-                try {
-                    var list = self.JournalEntryCashFlow();
-                    for (var item in list) {
-                        if (Common.Utilities.isEmpty(list[item].Code()) || Common.Utilities.isEmpty(list[item].Name())) {
-                            app.message("编号与名称不能为空！！");
+                //删除行
+                self.deleteEvent = function () {
+                    try {
+                        var line = self.JournalEntryCashFlowGridView.selectedRow;
+                        if (Common.Utilities.isEmpty(line)) {
+                            app.message("未选中任何行");
                             return;
                         }
-                    }
-
-                    app.loading(true);
-                    var handleDataList = [];
-                    for (var i in self.JournalEntryCashFlow()) {
-                        var line = self.JournalEntryCashFlow()[i];
-                        if (line.UIStatus() === "New" || line.UIStatus() === "Modify") {
-
-                            handleDataList.push(line);
+                        //新添加的行可以直接删除，不需要传到后台
+                        if (line.UIStatus() !== "New") {
+                            line.UIStatus("Delete");
+                            DeleteDataList.push(line);
+                            self.ReimbursementRequest.UIStatus("Modify");
                         }
+                        self.isSave(true);
+                        self.JournalEntryCashFlowGridView.deleteRow();
+                    } catch (e) {
+                        app.message(e);
                     }
-
-                    Common.Utilities.ajax("api/JournalEntryCashFlow/Save", ko.toJSON(handleDataList), function (response) {
-
-                        self.JournalEntryCashFlowGridView.refresh();
-
-                        app.loading(false);
-                        toastr.success('保存成功!');
-                    }, function (error) {
-                        app.message(error);
-                    });
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
-            //添加事件
-            self.newEvent = function () {
-                try {
-                    self.JournalEntryCashFlowGridView.addRow({
-                        Activated: "Yes",
-                        BaseType: options.baseObject.ObjectType(),
-                        BaseJECode: options.baseObject.JECode(),
-                        BaseLineNum: options.baseObject.LineNum(),
-                        CreatorId: app.user.userId(),
-                        Creator: app.user.userName(),
-                        CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
-                        CompanyId: app.user.company(),
-                        UIStatus: "New",
-                    });
-                } catch (e) {
-                    app.message(e);
                 }
             }
 
