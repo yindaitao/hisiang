@@ -370,23 +370,7 @@ namespace MagicBox.Controllers
 
                     var fileInfo = new FileInfo(file.LocalFileName);
                     var varPath = urlconvertor(fileInfo.FullName);
-                    string invoiceResultString = string.Empty;
-                    #region image parser
-                    if (ConfigurationManager.AppSettings["isInvoiceImageParser"] != null && Convert.ToBoolean(ConfigurationManager.AppSettings["isInvoiceImageParser"]))
-                    {
-                        var base64String = string.Empty;
-                        if (provider.Extension.Contains("pdf"))
-                        {
-                            var image = MagicBox.InvoiceParserSerivces.ConvertEx.PDFToImage(fileInfo.FullName);
-                            base64String = MagicBox.InvoiceParserSerivces.ConvertEx.ImageToBase64(image);
-                        }
-                        if (provider.Extension.Contains("png") || provider.Extension.Contains("jpg") || provider.Extension.Contains("jpeg") || provider.Extension.Contains("bmp"))
-                        {
-                            base64String = MagicBox.InvoiceParserSerivces.ConvertEx.ImageToBase64(fileInfo.FullName);
-                        }
-                        invoiceResultString = MagicBox.InvoiceParserSerivces.AliInvoiceService.ImageParser(base64String);
-                    }
-                    #endregion
+                    string invoiceResultString = ImageParser(fileInfo.FullName, provider.Extension);
                     resultEntity = new invoiceUploadFile
                     {
                         filePath = varPath,//fileInfo.FullName,
@@ -409,6 +393,25 @@ namespace MagicBox.Controllers
             }
         }
 
+        public static string ImageParser(string filePath, string extension)
+        {
+            var invoiceResultString = string.Empty;
+            if (ConfigurationManager.AppSettings["isInvoiceImageParser"] != null && Convert.ToBoolean(ConfigurationManager.AppSettings["isInvoiceImageParser"]))
+            {
+                var base64String = string.Empty;
+                if (extension.Contains("pdf"))
+                {
+                    var image = MagicBox.InvoiceParserSerivces.ConvertEx.PDFToImage(filePath);
+                    base64String = MagicBox.InvoiceParserSerivces.ConvertEx.getFileBase64(image);
+                }
+                if (extension.Contains("png") || extension.Contains("jpg") || extension.Contains("jpeg") || extension.Contains("bmp"))
+                {
+                    base64String = MagicBox.InvoiceParserSerivces.ConvertEx.getFileBase64(filePath);
+                }
+                invoiceResultString = MagicBox.InvoiceParserSerivces.InvoiceParser.ImageForBase64String(base64String);
+            }
+            return invoiceResultString;
+        }
 
         #endregion
 

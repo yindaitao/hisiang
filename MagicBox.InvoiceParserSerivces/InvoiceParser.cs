@@ -10,12 +10,14 @@ namespace MagicBox.InvoiceParserSerivces
     {
         public static string Image(string filePath)
         {
-            var jsonString = string.Empty;
-            jsonString = BaiduInvoiceService.ImageParser(filePath);
+            var jsonString = BaiduInvoiceService.ImageParser(filePath);
+            return jsonString;
+        }
 
-            jsonString = AliInvoiceService.ImageParser(filePath);
-
-            return null;
+        public static string ImageForBase64String(string base64)
+        {
+            var jsonString = BaiduInvoiceService.ImageParserForBase64String(base64);
+            return jsonString;
         }
     }
 }

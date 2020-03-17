@@ -38,22 +38,37 @@ namespace MagicBox.InvoiceParserSerivces
             return result;
         }
 
-        // 增值税发票识别
+        /// <summary>
+        /// 票据解析
+        /// </summary>
+        /// <param name="FilePath"></param>
+        /// <returns></returns>
         public static string ImageParser(string FilePath)
         {
+            // 图片的base64编码
+            string base64 = getFileBase64(FilePath);
+            return ImageParserForBase64String(FilePath);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="base64"></param>
+        /// <returns></returns>
+        public static string ImageParserForBase64String(string base64)
+        {
             string token = getAccessToken();// "[调用鉴权接口获取的token]";
-             var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<tokens>(token);
+            var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<tokens>(token);
             string access_token = objs.access_token;
 
             //string host = "https://aip.baidubce.com/rest/2.0/ocr/v1/vat_invoice?access_token=" + access_token;
-            string host = "https://aip.baidubce.com/rest/2.0/solution/v1/iocr/recognise/finance?access_token="+ access_token;
+            string host = "https://aip.baidubce.com/rest/2.0/solution/v1/iocr/recognise/finance?access_token=" + access_token;
             Encoding encoding = Encoding.Default;
             HttpWebRequest request = (HttpWebRequest)WebRequest.Create(host);
             request.ContentType = "application/x-www-form-urlencoded";
             request.Method = "post";
             request.KeepAlive = true;
-            // 图片的base64编码
-            string base64 = getFileBase64(FilePath);
+
             //sadasdasd
             int detectorId = 0;
             String detector_bodys = "access_token=" + access_token + "&detectorId=" + detectorId + "&image=" + HttpUtility.UrlEncode(base64);
@@ -66,21 +81,8 @@ namespace MagicBox.InvoiceParserSerivces
             HttpWebResponse response = (HttpWebResponse)request.GetResponse();
             StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8);
             string result = reader.ReadToEnd();
-            Console.WriteLine("增值税发票识别:");
-            Console.WriteLine(result);
-            BaiduInvoiceService.JSONParser(result);
-            return result;
-            //String str = "image=" + HttpUtility.UrlEncode(base64);
-            //byte[] buffer = encoding.GetBytes(str);
-            //request.ContentLength = buffer.Length;
-            //request.GetRequestStream().Write(buffer, 0, buffer.Length);
-            //HttpWebResponse response = (HttpWebResponse)request.GetResponse();
-            //StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8);
-            //string result = reader.ReadToEnd();
-            //Console.WriteLine("增值税发票识别:");
-            //Console.WriteLine(result);
-            //BaiduInvoiceService.JSONParser(result);
-            //return result;
+            var resultObjJSONString = BaiduInvoiceService.JSONParser(result);
+            return resultObjJSONString;
         }
 
         private static String getFileBase64(String fileName)
@@ -101,7 +103,7 @@ namespace MagicBox.InvoiceParserSerivces
             var data = objs.data;
             var lines = data.ret;
             var SecondObj = lines.FirstOrDefault();
-            
+
             #region  给实体赋值 
             //inv.InvoiceCode = reff.InvoiceCode;
             //inv.InvoiceNo = reff.InvoiceNum;
@@ -295,7 +297,7 @@ namespace MagicBox.InvoiceParserSerivces
         }
         private class JsonResult
         {
-            
+
             public string error_code { get; set; }
             public data data { get; set; }
             public string error_msg { get; set; }
@@ -325,7 +327,7 @@ namespace MagicBox.InvoiceParserSerivces
         //    public string word { get; set; }
         //}
 
-        
+
 
         //private class ret
         //{
