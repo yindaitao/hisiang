@@ -43,6 +43,8 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
             //借款余额
             self.borrowBalance = ko.observable(0);
 
+            self.InvoiceAmount = ko.observable(0);
+
             self.isWaitInvoiceUploadFlag = ko.observable(false);
 
             //合计计算
@@ -176,7 +178,6 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                     self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
-                                    self.ReceiptInvoice.Amount(self.sum.costAmountTotal());
                                 }
                             }
 
@@ -272,24 +273,47 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
                                 //完结前验证
-                                if (Common.Utilities.isEmpty(self.ReceiptInvoice.VoucherNo()) && self.ReceiptInvoice.Amount() > 0 && self.ReceiptInvoice.PaymentType() !== 'NoNeedPay') {
-                                    app.message("凭证号不能为空！");
-                                    return false;
-                                }
                                 if (Common.Utilities.isEmpty(self.ReceiptInvoice.PayDate())) {
                                     self.ReceiptInvoice.PayDate((new Date()).format("yyyy-MM-dd"));
                                 }
-                                if (self.ReceiptInvoice.Amount() > 0 && self.ReceiptInvoice.PaymentType() !== 'NoNeedPay') {
-                                    if (Common.Utilities.isEmpty(self.ReceiptInvoice.BankName())) {
-                                        app.message("请选择受理银行！");
+                                if (self.ReceiptInvoice.ReceiptInvoiceLines().length <= 0 && self.ReceiptInvoice.isFirstMoney() === 'Ticket') {
+                                    app.message("请添加发票明细");
+                                    return false;
+                                }
+                                //验证明细内容-发票明细
+                                {
+                                    var isNull2 = false;
+                                    $.each(self.ReceiptInvoice.ReceiptInvoiceLines(), function (index, data) {
+
+                                        if (Common.Utilities.isEmpty(data.Amount())) {
+                                            app.message("费用明细,第" + (index + 1) + "行，请输入金额");
+                                            isNull2 = true;
+                                            return false;
+                                        }
+                                        if (self.ReceiptInvoice.isFirstMoney() === 'Ticket') {
+                                            if (Common.Utilities.isEmpty(data.VatName())) {
+                                                app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
+                                                isNull2 = true;
+                                                return false;
+                                            }
+                                        }
+                                        if (data.UIStatus() !== "Delete") {
+                                            
+                                            self.InvoiceAmount(parseInt(self.InvoiceAmount()) + parseInt(data.Amount()));
+
+                                        }
+                                    });
+                                    if (isNull2) {
                                         return false;
                                     }
+                                    console.log(self.ReceiptInvoice.Amount());
+                                    console.log(self.InvoiceAmount());
+                                    if (self.ReceiptInvoice.Amount() !== self.InvoiceAmount() && self.ReceiptInvoice.isFirstMoney() === 'Ticket') {
+                                        app.message("发票金额总额和总计金额不符，请检查");
+                                        return false;
+                                    }
+
                                 }
-                                //if (self.ReceiptInvoice.Amount() > 0 && self.ReceiptInvoice.PaymentType() === 'NoNeedPay') {
-                                //    app.message("需要支付的金额不为零，不能选择无需支付");
-                                //    self.ReceiptInvoice.PaymentType("");
-                                //    return false;
-                                //}
                                 app.loading(true);
                                 self.ReceiptInvoice.Canceled("No");
                                 self.ReceiptInvoice.Closed("Yes");
@@ -308,54 +332,21 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
+                        console.log("进来进来进来");
                         //保存前验证
                         {
-                            if (self.ReceiptInvoice.ReceiptInvoiceLines().length <= 0) {
-                                app.message("请添加报销明细");
+                            if (self.ReceiptInvoice.ReceiptInvoiceLines().length <= 0 && self.ReceiptInvoice.isFirstMoney() === 'Ticket') {
+                                app.message("请添加发票明细");
                                 return false;
                             }
                            
                         }
-                        //验证明细内容-发票明细
-                        {
-                            var isNull = false;
-                            $.each(self.ReceiptInvoice.ReceiptInvoiceLines(), function (index, data) {
-
-                                if (Common.Utilities.isEmpty(data.Amount())) {
-                                    app.message("费用明细,第" + (index + 1) + "行，请输入金额");
-                                    isNull = true;
-                                    return false;
-                                }
-                                if (self.ReceiptInvoice.isFirstMoney() === 'Ticket') {
-                                    if (Common.Utilities.isEmpty(data.VatName())) {
-                                        app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
-                                        isNull = true;
-                                        return false;
-                                    }
-                                    if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22") {
-                                        if (Common.Utilities.isEmpty(data.InvoiceCode())) {
-                                            app.message("费用明细,第" + (index + 1) + "行，请填写发票代码");
-                                            isNull = true;
-                                            return false;
-                                        }
-                                        if (Common.Utilities.isEmpty(data.InvoiceNo())) {
-                                            app.message("费用明细,第" + (index + 1) + "行，请填写发票号");
-                                            isNull = true;
-                                            return false;
-                                        }
-                                    }
-                                }
-                            });
-                            if (isNull) {
-                                return false;
-                            }
-                        }
                        
                         //分摊总金额是否等于报销总金额
-                        if ((self.ReceiptInvoice.ReceiptInvoiceAmount() - self.ReceiptInvoice.WriteOffAmount()).Digits2() !== self.ReceiptInvoice.Amount().Digits2()) {
-                            app.message("报销金额 - 冲销金额 ！= 需支付金额");
-                            return false;
-                        }
+                        //if ((self.ReceiptInvoice.ReceiptInvoiceAmount() - self.ReceiptInvoice.WriteOffAmount()).Digits2() !== self.ReceiptInvoice.Amount().Digits2()) {
+                        //    app.message("报销金额 - 冲销金额 ！= 需支付金额");
+                        //    return false;
+                        //}
                        
 
                         self.DoSave();
@@ -379,6 +370,7 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                     DeleteDataList3.forEach(function (line) {
                         self.ReceiptInvoice.ReceiptInvoiceInvoiceItems().push(line);
                     });
+                    self.ReceiptInvoice.OpenAmount(self.ReceiptInvoice.Amount());
 
                     Common.Utilities.ajax("api/ReceiptInvoice/Save", ko.toJSON(self.ReceiptInvoice),
                         //执行成功

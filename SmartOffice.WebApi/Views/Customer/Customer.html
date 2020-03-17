@@ -23,7 +23,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="enable:isSave()===false">添加报价</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="enable:isSave()===false">订 单</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:ContactNewContractEvent,enable:isSave()===false">添加合同</button>
-                                
+
                             </div>
                         </div>
                         <hr>
@@ -802,19 +802,30 @@
                                                                 </td>
                                                                 <td width="200">
                                                                     <!--ko if:Common.Utilities.isEmpty(UploadRoute()) -->
-                                                                    <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
-                                                                               params="element:'HtmlStringTemplate-upload-'+$index()
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
+                                                                                       params="element:'HtmlStringTemplate-upload-'+$index()
                                                                            ,title:'上传附件'
                                                                            ,autoClosedUploadForm:true
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
-                                                                    </my-upload>
-                                                                    <!-- /ko -->
-                                                                    <!--ko if:Common.Utilities.isEmpty(UploadRoute())===false -->
-                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                                            </my-upload>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
+                                                                                       params="element:'HtmlStringTemplate-upload-'+$index()
+                                                                           ,title:'手机上传'
+                                                                           ,buttonClickEvent:Common.BusinessLogic.showUploaderQRCodeEvent.bind($data,$data)">
+                                                                            </my-upload>
+                                                                        </div>
+                                                                    </div>
+                                                                        <!-- /ko -->
+                                                                        <!--ko if:Common.Utilities.isEmpty(UploadRoute())===false -->
+                                                                        <my-fileuri params="element:'HtmlStringTemplate-fileuri',
                                                                                                 bindFileName:UploadName,
                                                                                                 bindFilePath:UploadRoute">
-                                                                    </my-fileuri>
-                                                                    <!-- /ko -->
+                                                                        </my-fileuri>
+                                                                        <!-- /ko -->
                                                                 </td>
 
 
@@ -852,7 +863,7 @@
                                                                     <td width="50">
                                                                         <a href="#" data-bind="text:DocEntry,click:$parent.showContractListDetail"></a>
                                                                     </td>
-                                                                    
+
                                                                     <td width="100" data-bind="text:ContractCode"></td>
                                                                     <td width="120" data-bind="text:ContractName"></td>
                                                                     <td width="240" data-bind="text:RegDate"></td>
@@ -884,8 +895,8 @@
                                         </div>
 
                                     </div>
-                                        </div>
-                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="row">
 

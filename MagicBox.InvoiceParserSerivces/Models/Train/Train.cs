@@ -19,5 +19,7 @@ namespace MagicBox.InvoiceParserSerivces
         public string SeatType { get; set; }
         public string Person { get; set; }
         public string TicketNo { get; set; }
+        public string Date { get; set; }
+        public string Invoice_Type { get; set; }
     }
 }

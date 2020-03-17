@@ -135,7 +135,7 @@
                                         <div class="col-sm-3">
                                             <label class="control-label">客户公司</label>
                                         </div>
-                                        <div class="col-sm-9">
+                                        <div class="col-sm-9" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReceiptInvoiceRequest.BPName())}">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                ,bindField:ReceiptInvoiceRequest.BPName
                                                                ,bindTitle:'客户公司'
@@ -172,7 +172,7 @@
                                                         <div class="col-sm-4">
                                                             <label class="control-label">开票公司</label>
                                                         </div>
-                                                        <div class="col-sm-8">
+                                                        <div class="col-sm-8" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReceiptInvoiceRequest.BranchName())}">
                                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                ,bindField:ReceiptInvoiceRequest.BranchName
                                                                ,bindTitle:'开票公司'
@@ -204,7 +204,8 @@
                                                         <label class="control-label">发票抬头</label>
                                                     </div>
                                                     <div class="col-sm-10">
-                                                        <input class="form-control input-xs" type="text" placeholder="发票抬头" data-bind="disable:ReceiptInvoiceRequest.ApproveStatus()==='Pending',value:ReceiptInvoiceRequest.InvoiceTitle,valueUpdate:'afterkeydown'">
+                                                        <input class="form-control input-xs" type="text" placeholder="发票抬头" data-bind="disable:ReceiptInvoiceRequest.ApproveStatus()==='Pending',value:ReceiptInvoiceRequest.InvoiceTitle,valueUpdate:'afterkeydown',
+                                                               css:{requireVerification:Common.Utilities.isEmpty(ReceiptInvoiceRequest.InvoiceTitle())}">
                                                     </div>
                                                 </div>
                                                 <!--第三行-->

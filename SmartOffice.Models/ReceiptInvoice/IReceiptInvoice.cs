@@ -95,12 +95,12 @@ namespace SmartOffice.Models
         /// 总计
         /// </summary>
         System.Decimal  Amount { get; set; }
-
+        
         /// <summary>
         /// 未清金额
         /// </summary>
-        System.Decimal OpenAmount { get; set; }
-
+        System.Decimal  OpenAmount { get; set; }
+        
         /// <summary>
         /// 开票公司
         /// </summary>
@@ -177,44 +177,9 @@ namespace SmartOffice.Models
         System.String  BaseEntry { get; set; }
         
         /// <summary>
-        /// 支付方式
-        /// </summary>
-        Enumerator.emPaymentType?  PaymentType { get; set; }
-        
-        /// <summary>
-        /// 凭证号
-        /// </summary>
-        System.String  VoucherNo { get; set; }
-        
-        /// <summary>
         /// 完结日期
         /// </summary>
         System.DateTime?  PayDate { get; set; }
-        
-        /// <summary>
-        /// 受理银行
-        /// </summary>
-        System.String  BankCode { get; set; }
-        
-        /// <summary>
-        /// 受理银行
-        /// </summary>
-        System.String  BankName { get; set; }
-        
-        /// <summary>
-        /// 银行账户
-        /// </summary>
-        System.String  BankAccount { get; set; }
-        
-        /// <summary>
-        /// 手续费币种
-        /// </summary>
-        System.String  CommiessionCurrency { get; set; }
-        
-        /// <summary>
-        /// 手续费
-        /// </summary>
-        System.Decimal  Commiession { get; set; }
         
         /// <summary>
         /// 是否记账

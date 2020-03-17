@@ -436,6 +436,8 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
             self.navigateToLoggedOff = function () {
                 try {
                     self.loading(true);
+                    clearInterval(self.Platform().firstPage.intvalueNotice);
+
                     //关闭Platform
                     self.PlatformClose();
                     //
@@ -446,6 +448,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     self.navigateToLogin();
                     //删除MessageBox窗体
                     $("[id^='MessageBox']").remove("[id^='MessageBox']");
+
                     self.loading(false);
                 } catch (e) {
                     self.message(e);

@@ -304,11 +304,11 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BPCode"); }
             set { this.SetPropertyValue<System.String>("BPCode", value); }
         }
-
+        
         /// <summary>
         /// 客户编码名称
         /// </summary>
-        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "Customer", ShowField = "CustName", LeftField = "BPCode", RightField = "CustCode")]
         public System.String BPName
         {
             get { return this.GetPropertyValue<System.String>("BPName"); }
@@ -324,7 +324,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
         }
-
+        
         /// <summary>
         /// 未清金额
         /// </summary>
@@ -334,7 +334,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("OpenAmount"); }
             set { this.SetPropertyValue<System.Decimal>("OpenAmount", value); }
         }
-
+        
         /// <summary>
         /// 开票公司
         /// </summary>
@@ -344,7 +344,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BranchId"); }
             set { this.SetPropertyValue<System.String>("BranchId", value); }
         }
-        
+
         /// <summary>
         /// 开票公司名称
         /// </summary>
@@ -487,27 +487,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 支付方式
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "PaymentType", DbType = typeof(String))]
-        public Enumerator.emPaymentType? PaymentType
-        {
-            get { return this.GetPropertyValue<Enumerator.emPaymentType?>("PaymentType"); }
-            set { this.SetPropertyValue<Enumerator.emPaymentType?>("PaymentType", value); }
-        }
-        
-        /// <summary>
-        /// 凭证号
-        /// </summary>
-        [PropertyMapping(FieldName = "VoucherNo", DbType = typeof(String))]
-        public System.String VoucherNo
-        {
-            get { return this.GetPropertyValue<System.String>("VoucherNo"); }
-            set { this.SetPropertyValue<System.String>("VoucherNo", value); }
-        }
-        
-        /// <summary>
         /// 完结日期
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
@@ -516,56 +495,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.DateTime?>("PayDate"); }
             set { this.SetPropertyValue<System.DateTime?>("PayDate", value); }
-        }
-        
-        /// <summary>
-        /// 受理银行
-        /// </summary>
-        [PropertyMapping(FieldName = "BankCode", DbType = typeof(String))]
-        public System.String BankCode
-        {
-            get { return this.GetPropertyValue<System.String>("BankCode"); }
-            set { this.SetPropertyValue<System.String>("BankCode", value); }
-        }
-        
-        /// <summary>
-        /// 受理银行
-        /// </summary>
-        [PropertyMapping(FieldName = "BankName", DbType = typeof(String), IsLink = true, LinkTable = "Bank", ShowField = "BankName", LeftField = "BankCode", RightField = "Code")]
-        public System.String BankName
-        {
-            get { return this.GetPropertyValue<System.String>("BankName"); }
-            set { this.SetPropertyValue<System.String>("BankName", value); }
-        }
-        
-        /// <summary>
-        /// 银行账户
-        /// </summary>
-        [PropertyMapping(FieldName = "BankAccount", DbType = typeof(String))]
-        public System.String BankAccount
-        {
-            get { return this.GetPropertyValue<System.String>("BankAccount"); }
-            set { this.SetPropertyValue<System.String>("BankAccount", value); }
-        }
-        
-        /// <summary>
-        /// 手续费币种
-        /// </summary>
-        [PropertyMapping(FieldName = "CommiessionCurrency", DbType = typeof(String))]
-        public System.String CommiessionCurrency
-        {
-            get { return this.GetPropertyValue<System.String>("CommiessionCurrency"); }
-            set { this.SetPropertyValue<System.String>("CommiessionCurrency", value); }
-        }
-        
-        /// <summary>
-        /// 手续费
-        /// </summary>
-        [PropertyMapping(FieldName = "Commiession", DbType = typeof(Decimal))]
-        public System.Decimal Commiession
-        {
-            get { return this.GetPropertyValue<System.Decimal>("Commiession"); }
-            set { this.SetPropertyValue<System.Decimal>("Commiession", value); }
         }
         
         /// <summary>

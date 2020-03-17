@@ -21,6 +21,7 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
 
         self.messageRecord = new myModel.MessageRecords({});
 
+        self.intvalueNotice = -1;
 
         //首页提醒处理
         {
@@ -65,13 +66,12 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                     var n = 0;
                     Common.Utilities.InitNewObject(myModel.MessageRecords, MsgContent()[n], self.messageRecord);
 
-                    var intvalue = -1;
                     var width = $("#Notice").width();
                     var widthContent = $("#NoticeContent").width();
                     $("#NoticeContent").css({ left: width + 'px' });
 
                     var left = width;
-                    intvalue = setInterval(function () {
+                    self.intvalueNotice = setInterval(function () {
                         left -= 0.95;
                         $("#NoticeContent").css({ left: left + 'px' });
                         var curleft = $("#Notice").css("left");
@@ -86,13 +86,13 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                     }, 50);
                     $("#NoticeContent").mouseenter(function () {
                         this.style.cursor = "pointer";
-                        clearInterval(intvalue);
+                        clearInterval(self.intvalueNotice);
                     });
 
                     $("#NoticeContent").mouseleave(function () {
-                        intvalue = -1;
+                        self.intvalueNotice = -1;
 
-                        intvalue = setInterval(function () {
+                        self.intvalueNotice = setInterval(function () {
                             left -= 0.95;
                             $("#NoticeContent").css({ left: left + 'px' });
                             var curleft = $("#Notice").css("left");
