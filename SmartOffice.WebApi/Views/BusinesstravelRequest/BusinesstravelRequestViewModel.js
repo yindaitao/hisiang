@@ -598,7 +598,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 ReimbursementTypeCode: "JTF",
                                 ReimbursementTypeName: "交通费",
                                 DocDate: (new Date()).format("yyyy-MM-dd"),
-                                UIStatus: "New"
+                                UIStatus: "New",
+                                ObjectType: "BusinessTravelRequest"
                             });
                         } catch (e) {
                             app.message(e);
