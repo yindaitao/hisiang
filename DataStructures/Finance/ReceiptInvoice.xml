@@ -162,9 +162,7 @@
       <Field Description="客户编码名称" Name="BPName" IsNoNull="Yes" IsUniqueIndex="" IsIndex="" IsUnionKey="" IsPrimaryKey="" PropertyName="" DefaultValue="" SSize="" PSize="50" DbType="nvarchar" RightField="CustomerId" LeftField="BPCode" ShowField="CustomerName" LinkTable="ICustomer" IsLink="Yes"/>
 
       <Field Description="总计" Name="Amount" IsNoNull="Yes" IsUniqueIndex="" IsIndex="Yes" IsUnionKey="" IsPrimaryKey="" PropertyName="" DefaultValue="" SSize="6" PSize="19" DbType="numeric"/>
-
-      <Field Description="未清金额" Name="OpenAmount" IsNoNull="Yes" IsUniqueIndex="" IsIndex="Yes" IsUnionKey="" IsPrimaryKey="" PropertyName="" DefaultValue="" SSize="6" PSize="19" DbType="numeric"/>
-
+      <Field Name="OpenAmount" Description="未清金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Description="开票公司" Name="BranchId" IsNoNull="" IsUniqueIndex="" IsIndex="Yes" IsUnionKey="" IsPrimaryKey="" PropertyName="" DefaultValue="" SSize="" PSize="300" DbType="nvarchar"/>
 
       <Field Description="开票公司名称" Name="BranchName" IsNoNull="Yes" IsUniqueIndex="" IsIndex="" IsUnionKey="" IsPrimaryKey="" PropertyName="" DefaultValue="" SSize="" PSize="300" DbType="nvarchar" RightField="BranchId" LeftField="BranchId" ShowField="BranchName" LinkTable="IBranch" IsLink="Yes"/>

@@ -82,11 +82,6 @@ namespace SmartOffice.Models
         System.Decimal  Amount { get; set; }
         
         /// <summary>
-        /// 未清金额
-        /// </summary>
-        System.Decimal  OpenAmount { get; set; }
-        
-        /// <summary>
         /// 开票公司
         /// </summary>
         System.String  BranchId { get; set; }
@@ -153,11 +148,6 @@ namespace SmartOffice.Models
         
         #endregion
         #region Collection
-		
-        /// <summary>
-        /// 收款发票 - 发票明细集合
-        /// </summary>
-        IReceiptInvoiceRequestLines ReceiptInvoiceRequestLines { get; }
 		
         /// <summary>
         /// 收款开票申请行 - 来源单据集合

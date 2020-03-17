@@ -51,6 +51,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.Decimal? Credit { get; set; }
 
+        /// <summary>
+        /// 现金流
+        /// </summary>
+        System.String CashFlow { get; set; }
+
         #endregion
         #region Collection
 

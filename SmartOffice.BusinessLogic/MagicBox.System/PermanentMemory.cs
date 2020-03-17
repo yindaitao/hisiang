@@ -745,7 +745,6 @@ namespace MagicBox.BusinessLogic
                                     newObj.isFirstMoney = request.isFirstMoney;
                                     newObj.BPCode = request.BPCode;
                                     newObj.Amount = request.Amount;
-                                    newObj.OpenAmount = request.OpenAmount;
                                     newObj.BranchId = request.BranchId;
                                     newObj.InvoiceType = request.InvoiceType;
                                     newObj.InvoiceTitle = request.InvoiceTitle;
@@ -760,23 +759,6 @@ namespace MagicBox.BusinessLogic
                                     newObj.InvoiceRemarks = request.InvoiceRemarks;
 
 
-                                    foreach (var oldLine in request.ReceiptInvoiceRequestLines)
-                                    {
-                                        var newLine = newObj.ReceiptInvoiceLines.New();
-                                        newLine.LineNum = oldLine.LineNum;
-                                        newLine.Remarks = oldLine.Remarks;
-                                        newLine.Amount = oldLine.Amount;
-                                        newLine.Count = oldLine.Count;
-                                        newLine.VatCode = oldLine.VatCode;
-                                        newLine.VatRate = oldLine.VatRate;
-                                        newLine.ImgName = oldLine.ImgName;
-                                        newLine.Imgs = oldLine.Imgs;
-                                        newLine.InvoiceDate = oldLine.InvoiceDate;
-                                        newLine.InvoiceNo = oldLine.InvoiceNo;
-                                        newLine.InvoiceCode = oldLine.InvoiceCode;
-                                        newLine.AmountBeforeVat = oldLine.AmountBeforeVat;
-                                        newLine.AmountVat = oldLine.AmountVat;
-                                    }
                                     foreach (var oldLine in request.ReceiptInvoiceRequestSources)
                                     {
                                         var newLine = newObj.ReceiptInvoiceSources.New();

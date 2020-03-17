@@ -18,6 +18,13 @@ namespace SmartOffice.BusinessLogic
     }
 
     /// <summary>
+    /// 凭证模拟数据
+    /// </summary>
+    public class JESimulationDataCashFlowManager : MasterData<IJESimulationDataCashFlow>
+    {
+    }
+
+    /// <summary>
     /// 财务凭证
     /// </summary>
     public class JournalEntryManager : DocumentData<JournalEntry>

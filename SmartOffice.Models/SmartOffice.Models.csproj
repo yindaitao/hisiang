@@ -100,6 +100,10 @@
     <Compile Include="CollectionRequest\ICollectionRequest.cs" />
     <Compile Include="CollectionRequest\ICollectionRequestLine.cs" />
     <Compile Include="CollectionRequest\ICollectionRequestLines.cs" />
+    <Compile Include="Collection\CollectionSource.cs" />
+    <Compile Include="Collection\CollectionSources.cs" />
+    <Compile Include="Collection\ICollectionSource.cs" />
+    <Compile Include="Collection\ICollectionSources.cs" />
     <Compile Include="Customer\CustomerUpload.cs" />
     <Compile Include="Customer\CustomerUploads.cs" />
     <Compile Include="Customer\ICustomerUpload.cs" />
@@ -160,6 +164,8 @@
     <Compile Include="JESetting\JESetting.cs" />
     <Compile Include="JESetting\JESettingLine.cs" />
     <Compile Include="JESetting\JESettingLines.cs" />
+    <Compile Include="JESimulationDataCashFlow\IJESimulationDataCashFlow.cs" />
+    <Compile Include="JESimulationDataCashFlow\JESimulationDataCashFlow.cs" />
     <Compile Include="JESimulationData\IJESimulationData.cs" />
     <Compile Include="JESimulationData\JESimulationData.cs" />
     <Compile Include="JournalEntry\IJournalEntry.cs" />

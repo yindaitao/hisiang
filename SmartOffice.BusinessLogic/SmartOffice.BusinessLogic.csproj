@@ -86,6 +86,8 @@
     <Compile Include="BacklogManager.cs" />
     <Compile Include="AuthorityManager.cs" />
     <Compile Include="CollectionRequestManager.cs" />
+    <Compile Include="JESettingCashFlowManager.cs" />
+    <Compile Include="KnowladgeManager.cs" />
     <Compile Include="JESettingManager.cs" />
     <Compile Include="CountyManager.cs" />
     <Compile Include="CountryManager.cs" />

@@ -17,7 +17,7 @@
                     <div class="Contract-frame">
                         <div class="row">
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                               
                                 <!-- ko if:Contract.Approve()==='No'||Common.Utilities.isEmpty(Contract.Approve())||(Contract.Approve()==='Yes'&&Contract.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>

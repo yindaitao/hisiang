@@ -1,0 +1,26 @@
+﻿
+.KnowladgeList {
+    width: 700px;
+}
+
+.KnowladgeList-gridview {
+    height: 460px;
+}
+
+.Knowladge-frame {
+    width: 700px;
+    height: 530px;
+}
+
+.KnowladgeLines-gridview {
+    height: 150px;
+}
+
+.KnowladgeStatements-gridview {
+    height: 150px;
+}
+
+.KnowladgeImage {
+    height: 92px !important;
+    width: 92px !important;
+}

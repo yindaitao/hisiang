@@ -5,10 +5,11 @@
         Enumerator: "Common/Enumerator",
         BusinessPartnerModel: "Views/Models/BusinessPartnerModel",
         ContractModel: "Views/Contract/ContractViewModel",
+        
     },
 });
-define(['Enumerator', 'BusinessPartnerModel','ContractViewModel'],
-    function (Enumerator, BusinessPartnerModel, ContractViewModel) {
+define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel'],
+    function (Enumerator, BusinessPartnerModel, ContractViewModel, ContractModel) {
         var BusinessPartnerViewModel = function (app, options) {
             var self = this;
 
@@ -32,6 +33,12 @@ define(['Enumerator', 'BusinessPartnerModel','ContractViewModel'],
 
             //列表
             self.BusinessPartnerLineGridView = new MagicBox.GridView();
+
+            //合同列表
+            self.ContractListGridView = new MagicBox.GridView();
+
+            //合同列表绑定ko
+            self.ContractList = ko.observableArray([]);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -62,6 +69,8 @@ define(['Enumerator', 'BusinessPartnerModel','ContractViewModel'],
                                     Common.Utilities.ajax("api/BusinessPartner/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.BusinessPartner, response.data[0], self.BusinessPartner);
+
+                                            self.ContractListDataLoading();
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -85,6 +94,15 @@ define(['Enumerator', 'BusinessPartnerModel','ContractViewModel'],
                             models: self.BusinessPartner.BusinessPartnerLines,
                         });
 
+                        //gridView 初始化 合同列表
+                        self.ContractListGridView.initializer({
+                            objectName: "ContractListGridView",
+                            tableId: self.modelId + "-contractlists-gridview",
+                            //isNavigator: false
+                            //model: myContractModel.Contract,
+                            //models: self.ContactList,
+                        });
+
 
                         //gridView 加载数据状态
                         ko.computed(function () {
@@ -106,6 +124,57 @@ define(['Enumerator', 'BusinessPartnerModel','ContractViewModel'],
                 }
             };
             /*=================================================================================================*/
+
+
+            self.ContractListDataLoading = function () {
+                try {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.BusinessPartner.BPCode(), Relationship: "AND" },
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'BusinessPartner', Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/Contract/GetRecords", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            //
+                            ko.utils.arrayForEach(response.data, function (item, index) {
+                                self.ContractList.push(item);
+
+                            });
+                            /**/
+                        }
+
+                    }, function (error) {
+                        throw error;
+                    });
+
+                } catch (e) {
+                    /**/
+                }
+            };
+
+            //合同详情
+            self.showContractListDetail = function (line) {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "BusinessSeach",
+                        BusinessObjectName: "Contract",
+                        BusinessObjectType: ContractViewModel,
+                        html: "Views/Contract/Contract.html",
+                        Models: self.ContractList,
+                        baseObject: line
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
 
 
             //关闭

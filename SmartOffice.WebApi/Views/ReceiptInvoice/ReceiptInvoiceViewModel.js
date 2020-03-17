@@ -168,10 +168,15 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                 var line = self.ReceiptInvoice.ReceiptInvoiceLines()[i];
                                 console.log("line computed ReceiptInvoiceLine");
                                 if (line.UIStatus() !== "Delete") {
+                                    if (!Common.Utilities.isEmpty(line.VatName())) {
+                                        line.AmountBeforeVat(line.Amount() - line.VatRate() * line.Amount());
+                                        line.AmountVat(line.VatRate() * line.Amount());
+                                    }
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                     self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
+                                    self.ReceiptInvoice.Amount(self.sum.costAmountTotal());
                                 }
                             }
 
@@ -487,10 +492,10 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                 primaryKey: "DocEntry",
                                 init: {
                                     fields: [
+                                        { name: "ObjectType", description: "单据类型", width: 100 },
                                         { name: "DocEntry", description: "收款单号", width: 100 },
-                                        { name: "CreateDate", description: "收款日期", width: 80 },
                                         { name: "Amount", description: "收款金额", width: 100 },
-                                        { name: "OpenAmount", description: "未清金额", width: 100 },
+                                        { name: "Remarks", description: "备注", width: 100 },
                                     ]
                                 },
                                 model: function (entity) {
@@ -498,9 +503,8 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
-                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                    myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -508,7 +512,6 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
-                                        var amount = self.ReceiptInvoice.Amount <= selectedData.OpenAmount ? self.ReceiptInvoice.Amount : selectedData.OpenAmount;
                                         self.ReceiptInvoiceLineGridView.addRow({
                                             DocEntry: self.ReceiptInvoice.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoice.ReceiptInvoiceSources().concat(DeleteDataList2)),
@@ -516,19 +519,9 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
                                             Amount: selectedData.Amount,
-                                            OpenAmount: selectedData.OpenAmount,
+                                            Remarks: selectedData.Remarks,
                                             UIStatus: "New"
-                                        }, false, {
-                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
-                                                if (line.OpenAmount() < newValue) {
-                                                    app.message("本次开票金额不能大于未清的金额");
-                                                    line.Amount(line.AmountOldValue);
-                                                    return false;
-                                                }
-                                                console.log(newValue);
-                                                return true;
-                                            }
-                                        });
+                                        }, false);
                                     });
                                 },
                                 noSelectedValueCallBack: function () {

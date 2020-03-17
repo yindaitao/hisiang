@@ -443,6 +443,21 @@ define([], function () {
 					}
 				}
 			}, self.SaleName);
+			
+			//现金流
+			self.CashFlow = ko.observable(entity.CashFlow);
+			self.CashFlow.subscribe(function (oldValue) {
+				//todo
+			}, self.CashFlow, "beforeChange");
+			self.CashFlow.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CashFlow);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -642,12 +657,12 @@ define([], function () {
 				}
 			}, self.Canceled);
 			
-			//现金流量项目
-			self.cash_item = ko.observable(entity.cash_item);
-			self.cash_item.subscribe(function (oldValue) {
+			//现金流量代码
+			self.CashItem = ko.observable(entity.CashItem);
+			self.CashItem.subscribe(function (oldValue) {
 				//todo
-			}, self.cash_item, "beforeChange");
-			self.cash_item.subscribe(function (newValue) {
+			}, self.CashItem, "beforeChange");
+			self.CashItem.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -655,14 +670,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.cash_item);
+			}, self.CashItem);
 			
-			//借方金额
-			self.Debit = ko.observable(entity.Debit);
-			self.Debit.subscribe(function (oldValue) {
+			//现金流量名称
+			self.CashConten = ko.observable(entity.CashConten);
+			self.CashConten.subscribe(function (oldValue) {
 				//todo
-			}, self.Debit, "beforeChange");
-			self.Debit.subscribe(function (newValue) {
+			}, self.CashConten, "beforeChange");
+			self.CashConten.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -670,22 +685,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Debit);
-			
-			//贷方金额
-			self.Credit = ko.observable(entity.Credit);
-			self.Credit.subscribe(function (oldValue) {
-				//todo
-			}, self.Credit, "beforeChange");
-			self.Credit.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Credit);
+			}, self.CashConten);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

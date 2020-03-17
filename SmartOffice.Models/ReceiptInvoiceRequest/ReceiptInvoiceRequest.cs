@@ -315,11 +315,11 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BPCode"); }
             set { this.SetPropertyValue<System.String>("BPCode", value); }
         }
-
+        
         /// <summary>
         /// 客户编码名称
         /// </summary>
-        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "Customer", ShowField = "CustName", LeftField = "BPCode", RightField = "CustCode")]
         public System.String BPName
         {
             get { return this.GetPropertyValue<System.String>("BPName"); }
@@ -334,16 +334,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
-        }
-        
-        /// <summary>
-        /// 未清金额
-        /// </summary>
-        [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal))]
-        public System.Decimal OpenAmount
-        {
-            get { return this.GetPropertyValue<System.Decimal>("OpenAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("OpenAmount", value); }
         }
         
         /// <summary>
@@ -526,15 +516,6 @@ namespace SmartOffice.Models
         #region Collection
         
         /// <summary>
-        /// 收款发票 - 发票明细集合
-        /// </summary>
-        private IReceiptInvoiceRequestLines _ReceiptInvoiceRequestLines;
-        /// <summary>
-        /// 收款发票 - 发票明细集合
-        /// </summary>
-        public IReceiptInvoiceRequestLines ReceiptInvoiceRequestLines { get { return _ReceiptInvoiceRequestLines; } }
-        
-        /// <summary>
         /// 收款开票申请行 - 来源单据集合
         /// </summary>
         private IReceiptInvoiceRequestSources _ReceiptInvoiceRequestSources;
@@ -558,9 +539,6 @@ namespace SmartOffice.Models
         /// </summary>
         public ReceiptInvoiceRequest()
         {
-            
-            _ReceiptInvoiceRequestLines = new ReceiptInvoiceRequestLines(this);            
-            base.SetPropertyValue<IReceiptInvoiceRequestLines>("ReceiptInvoiceRequestLines", _ReceiptInvoiceRequestLines);
             
             _ReceiptInvoiceRequestSources = new ReceiptInvoiceRequestSources(this);            
             base.SetPropertyValue<IReceiptInvoiceRequestSources>("ReceiptInvoiceRequestSources", _ReceiptInvoiceRequestSources);

@@ -5,14 +5,15 @@
         Enumerator: "Common/Enumerator",
         CustomerModel: "Views/Models/CustomerModel",
         ContactModel: "Views/Models/ContactModel",
+        ContractModel: "Views/Models/ContractModel",
         ContactViewModel: "Views/Contact/ContactViewModel",
         EventViewModel: "Views/Event/EventViewModel",
         ContactListViewModel: "Views/Contact/ContactListViewModel",
-        ContractModel: "Views/Contract/ContractViewModel",
-    },
+        ContractListModel: "Views/Contract/ContractListViewModel"
+    }
 });
-define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel','ContractViewModel'],
-    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel, ContractViewModel) {
+define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel', 'ContractViewModel', 'ContractListViewModel', 'ContractModel'],
+    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel, ContractViewModel, ContractListViewModel, ContractModel) {
         var CustomerViewModel = function (app, options) {
             var self = this;
 
@@ -24,6 +25,9 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
 
             //业务Model
             var myModel = new CustomerModel();
+
+            //Model
+            var myContractModel = new ContractModel();
 
             //联系人Model
             var myContactModel = new ContactModel();
@@ -58,8 +62,14 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             //附件表格
             self.CustomerUploadGridView = new MagicBox.GridView();
 
+            //合同列表
+            self.ContractListGridView = new MagicBox.GridView();
+
             //文本框绑定ko
             self.aaa = ko.observable("");
+
+            //合同列表绑定ko
+            self.ContractList = ko.observableArray([]);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -94,11 +104,13 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                             self.textInit();
                                             //加载联系人数据
                                             self.contactDataLoading();
+                                            //此客户下合同
+                                            self.ContractListDataLoading();
 
                                         }
                                         flagData(true);
                                     }, function (error) {
-                                        throw error;
+                                        app.message(error);
                                     });
                                 }
                                 break;
@@ -115,7 +127,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             tableId: self.modelId + "-contact-gridview",
                             isNavigator: false,
                             model: myContactModel.Contact,
-                            models: self.ContactList,
+                            models: self.ContactList
                         });
 
 
@@ -125,7 +137,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             tableId: self.modelId + "-invoices-gridview",
                             isNavigator: false,
                             model: myModel.CustomerInvoice,
-                            models: self.Customer.CustomerInvoices,
+                            models: self.Customer.CustomerInvoices
                         });
 
                         //gridView 初始化 收货信息
@@ -134,7 +146,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             tableId: self.modelId + "-consignee-gridview",
                             isNavigator: false,
                             model: myModel.CustomerConsignee,
-                            models: self.Customer.CustomerConsignees,
+                            models: self.Customer.CustomerConsignees
                         });
 
                         //gridView 初始化 属性
@@ -143,7 +155,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             tableId: self.modelId + "-property-gridview",
                             isNavigator: false,
                             model: myModel.CustomerProperty,
-                            models: self.Customer.CustomerProperties,
+                            models: self.Customer.CustomerProperties
                         });
 
                         //gridView 初始化 附件
@@ -152,7 +164,16 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             tableId: self.modelId + "-upload-gridview",
                             isNavigator: false,
                             model: myModel.CustomerUpload,
-                            models: self.Customer.CustomerUploads,
+                            models: self.Customer.CustomerUploads
+                        });
+
+                        //gridView 初始化 合同列表
+                        self.ContractListGridView.initializer({
+                            objectName: "ContractListGridView",
+                            tableId: self.modelId + "-contractlists-gridview",
+                            //isNavigator: false
+                            //model: myContractModel.Contract,
+                            //models: self.ContactList,
                         });
 
 
@@ -163,7 +184,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             var State3 = self.CustomerConsigneeGridView.loading();
                             var State4 = self.CustomerPropertyGridView.loading();
                             var State5 = self.CustomerUploadGridView.loading();
-                            
+
                             if (flagData() === true && State1 === false && State2 === false && State3 === false && State4 === false && State5 === false) {
                                 app.loading(false);
                             }
@@ -182,6 +203,38 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             };
             /*=================================================================================================*/
 
+            //查询此客户下的合同
+            self.ContractListDataLoading = function () {
+                try {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.Customer.CustCode(), Relationship: "AND" },
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'Customer', Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/Contract/GetRecords", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            //
+                            ko.utils.arrayForEach(response.data, function (item, index) {
+                                self.ContractList.push(item);
+
+                            });
+                            /**/
+                        }
+
+                    }, function (error) {
+                        throw error;
+                    });
+
+                } catch (e) {
+                    /**/
+                }
+            };
+
             self.contactDataLoading = function () {
                 //gridView 加载数据
                 self.ContactGridView.dataLoading({
@@ -194,10 +247,10 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         Conditions: [
                             { FieldName: "CustCode", Operation: "EQUAL", ConditionValue: options.baseObject.CustCode() }
                         ]
-                    },
+                    }
                 });
 
-            }
+            };
 
             //文本框初始化
             self.textInit = function () {
@@ -229,9 +282,27 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
 
 
                 } catch (e) {
-
+                    /**/
                 }
-            }
+            };
+
+            self.showContractListDetail = function (line) {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "CustomerSeach",
+                        BusinessObjectName: "Contract",
+                        BusinessObjectType: ContractViewModel,
+                        html: "Views/Contract/Contract.html",
+                        Models: self.ContractList,
+                        baseObject: line
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
 
 
             //关闭
@@ -294,27 +365,26 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                     } catch (e) {
                         app.messagee(e);
                     }
-                }
+                },
 
-                //删除事件
-                self.deleteEvent = function () {
-                    try {
-                        app.message("确认要作废此数据？", "YesNo", function (result) {
-                            if (result) {
-                                app.loading(true);
-                                self.Customer.UIStatus("Delete");
-                                self.saveEvent();
-                            }
-                        });
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
+                    //删除事件
+                    self.deleteEvent = function () {
+                        try {
+                            app.message("确认要作废此数据？", "YesNo", function (result) {
+                                if (result) {
+                                    app.loading(true);
+                                    self.Customer.UIStatus("Delete");
+                                    self.saveEvent();
+                                }
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
 
                 //客户添加合同页面
                 self.ContactNewContractEvent = function () {
-                    try
-                    {
+                    try {
                         var bpn = self.Customer.CustName();
                         var bpc = self.Customer.CustCode();
                         var bpsn = self.Customer.ShortName();
@@ -336,7 +406,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         Common.Utilities.show(args);
 
                     } catch (e) {
-
+                        /**/
                     }
 
                 }
@@ -429,7 +499,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         UploadDeleteDataList.forEach(function (line) {
                             self.Customer.CustomerUploads().push(line);
                         });
-                        
+
 
 
                         Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
@@ -910,7 +980,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         }
                     }
 
-                    
+
 
                 }
 

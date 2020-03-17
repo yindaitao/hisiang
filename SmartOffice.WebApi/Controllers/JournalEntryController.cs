@@ -78,6 +78,27 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/JournalEntry/GetSimulationDataCashFlow")]
+        public WebApiResponse GetSimulationDataCashFlow(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new JESimulationDataCashFlowManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>
