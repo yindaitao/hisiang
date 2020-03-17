@@ -177,12 +177,6 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                     self.ReceiptInvoice.Amount(self.sum.costAmountTotal());
-                                    if (self.ReceiptInvoice.isFirstMoney === 'T') {
-                                        self.ReceiptInvoice.OpenAmount(self.ReceiptInvoice.Amount());
-                                    }
-                                    //if (self.ReceiptInvoice.isFirstMoney === 'Payment') {
-                                    //    self.ReceiptInvoice.OpenAmount(self.sum.costAmountTotal());
-                                    //}
                                 }
                             }
 
@@ -527,17 +521,7 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                             Amount: selectedData.Amount,
                                             Remarks: selectedData.Remarks,
                                             UIStatus: "New"
-                                        }, false, {
-                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
-                                                if (line.OpenAmount() < newValue) {
-                                                    app.message("本次开票金额不能大于未清的金额");
-                                                    line.Amount(line.AmountOldValue);
-                                                    return false;
-                                                }
-                                                console.log(newValue);
-                                                return true;
-                                            }
-                                        });
+                                        }, false);
                                     });
                                 },
                                 noSelectedValueCallBack: function () {

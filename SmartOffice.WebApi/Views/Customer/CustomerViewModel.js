@@ -110,7 +110,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                         }
                                         flagData(true);
                                     }, function (error) {
-                                        throw error;
+                                        app.message(error);
                                     });
                                 }
                                 break;
@@ -367,20 +367,20 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                     }
                 },
 
-                //删除事件
-                self.deleteEvent = function () {
-                    try {
-                        app.message("确认要作废此数据？", "YesNo", function (result) {
-                            if (result) {
-                                app.loading(true);
-                                self.Customer.UIStatus("Delete");
-                                self.saveEvent();
-                            }
-                        });
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
+                    //删除事件
+                    self.deleteEvent = function () {
+                        try {
+                            app.message("确认要作废此数据？", "YesNo", function (result) {
+                                if (result) {
+                                    app.loading(true);
+                                    self.Customer.UIStatus("Delete");
+                                    self.saveEvent();
+                                }
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
 
                 //客户添加合同页面
                 self.ContactNewContractEvent = function () {

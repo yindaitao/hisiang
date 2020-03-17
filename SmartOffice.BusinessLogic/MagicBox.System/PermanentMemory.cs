@@ -745,7 +745,6 @@ namespace MagicBox.BusinessLogic
                                     newObj.isFirstMoney = request.isFirstMoney;
                                     newObj.BPCode = request.BPCode;
                                     newObj.Amount = request.Amount;
-                                    newObj.OpenAmount = request.OpenAmount;
                                     newObj.BranchId = request.BranchId;
                                     newObj.InvoiceType = request.InvoiceType;
                                     newObj.InvoiceTitle = request.InvoiceTitle;

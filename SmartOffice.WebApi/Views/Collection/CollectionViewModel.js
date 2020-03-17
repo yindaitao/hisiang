@@ -39,6 +39,8 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
             //借款余额
             self.borrowBalance = ko.observable(0);
 
+            self.InvoiceAmount = ko.observable(0);
+
             var flagData = ko.observable(false);
 
             //ViewModel初始化
@@ -258,6 +260,20 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                     app.message("请选择支付方式");
                                     return false;
                                 }
+                                //验证明细内容-来源单据明细
+                                {
+                                    self.InvoiceAmount(0);
+                                    var isNull1 = false;
+                                    $.each(self.Collection.CollectionSources(), function (index, data) {
+                                        if (data.UIStatus() !== "Delete") {
+                                            self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
+                                        }
+                                    });
+                                    if (self.Collection.Amount() !== self.InvoiceAmount()) {
+                                        app.message("收款金额和开票金额不符，请检查");
+                                        return false;
+                                    }
+                                }
 
                                 //if (self.Collection.Amount() > 0 && self.Collection.CollectionType() === 'NoNeedPay') {
                                 //    app.message("需要支付的金额不为零，不能选择无需支付");
@@ -303,6 +319,20 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                             if (Common.Utilities.isEmpty(self.Collection.InvOrganizationCode())) {
                                 app.message("请选择所属部门");
                                 return false;
+                            }
+                            if (self.Collection.Invoice() === 'Yes') {
+                                //发票明细
+                                var InvoiceAmount = ko.observable(0);
+                                for (var i in self.Collection.CollectionSources()) {
+                                    var line = self.Collection.CollectionSources()[i];
+                                    if (line.UIStatus() !== "Delete") {
+                                        InvoiceAmount += line.Amount;
+                                    }
+                                }
+                                if (self.Collection.Amount !== InvoiceAmount) {
+                                    app.message("收款金额和开票金额不符，请检查");
+                                    return false;
+                                }
                             }
                         }
                         self.DoSave();
