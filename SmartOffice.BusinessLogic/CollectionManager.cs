@@ -89,6 +89,37 @@ namespace SmartOffice.BusinessLogic
                 #region 完结
                 if (method == emSaveMethod.Finish)
                 {
+                    #region 重新计算收款开票剩余未清
+                    foreach (var item in Entity.CollectionSources)
+                    {
+                        #region 收款开票单回写
+                        var cril = new Criteria();
+                        var conl = cril.Conditions.New();
+                        conl.FieldName = "DocEntry";
+                        conl.ConditionType = emConditionType.FieldValue;
+                        conl.Operation = emOperateSymbol.EQUAL;
+                        conl.ConditionValue = item.BaseEntry;
+                        conl.Relationship = Relationship.AND;
+                        var searResultl = parser.Search<IReceiptInvoice>(cril);
+                        if (searResultl.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResultl.ResultMessage);
+                        var receiptInvoiceEntity = searResultl.BusinessObjects.FirstOrDefault();
+                        if (receiptInvoiceEntity == null) throw new Exception("申请单据不存在，请检查");
+
+                        receiptInvoiceEntity.OpenAmount -= item.Amount;
+                        if (receiptInvoiceEntity.OpenAmount < 0)
+                        {
+                            throw new Exception("本次收款金额大于未开票金额，请检查");
+                        }
+                        if (receiptInvoiceEntity.OpenAmount == 0)
+                        {
+                            receiptInvoiceEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                            receiptInvoiceEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        }
+                        var _retSaveBorrow = parser.Save<IReceiptInvoice>(receiptInvoiceEntity);
+                        if (_retSaveBorrow.ResultFlag == false) throw new Exception("错误:" + _retSaveBorrow.ResultMessage);
+                        #endregion
+                    }
+                    #endregion
                     #region 使用备用金
                     if (Entity.CollectionType == null) throw new Exception("请选择哪个账户收款");
                     if (Entity.CollectionType == Enumerator.emCollectionType.OtherCash)
