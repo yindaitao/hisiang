@@ -37,7 +37,21 @@ namespace MagicBox.Controllers
             }
         }
 
-        
+        [HttpPost]
+        [Route("api/Menu/GetRecord")]
+        public WebApiResponse GetRecord(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new MenuManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
         [HttpPost]
         [Route("api/Menu/GetAllMenu")]
         public List<TreeMenu> GetAllMenu()
@@ -46,6 +60,21 @@ namespace MagicBox.Controllers
             {
                 var manager = new MenuManager();
                 return manager.GetTreeMenu().ToList();
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        [HttpPost]
+        [Route("api/Menu/GetAllMenuTree")]
+        public List<TreeModule> GetAllMenuTree()
+        {
+            try
+            {
+                var manager = new MenuManager();
+                return manager.GetAllMenuTree().ToList();
             }
             catch (Exception ex)
             {
@@ -76,10 +105,8 @@ namespace MagicBox.Controllers
         {
             try
             {
-               
                 var manager = new MenuManager();
-
-                return manager.UpdateMenu(menu,CurrentUserId);
+                return manager.Save(menu, CurrentUserId);
             }
             catch (Exception ex)
             {

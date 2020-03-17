@@ -5,6 +5,7 @@
     'components/richEditor/myRichEditor',
     'components/inputDateBox/myinputDateBox',
     'components/inputCheckBox/myinputCheckBox',
+    //'components/zTreeSelect/zTreeSelect',
     'components/inputSelectBox/myinputSelectBox',
     'components/listFromToolbar/mylistFromToolbar',
     'components/simpleFromToolbar/mySimpleFromToolbar',
@@ -170,6 +171,12 @@
             viewModel: myInputCheckBoxViewModel,
             template: Common.Utilities.getHtmlString("components/inputCheckBox/myInputCheckBox.html")
         });
+
+        //注册zTree
+        //ko.components.register('my-ztreeselect', {
+        //    viewModel: myzTreeSelectViewModel,
+        //    template: Common.Utilities.getHtmlString("components/zTreeSelect/zTreeSelect.html")
+        //});
 
         //注册列表工具条 @组件不能使用大写字母，他娘的@
         ko.components.register('my-listfromtoolbar', {

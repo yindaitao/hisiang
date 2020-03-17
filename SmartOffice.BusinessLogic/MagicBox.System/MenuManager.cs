@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MagicBox.Models;
+using System.Data;
 
 namespace MagicBox.BusinessLogic
 {
@@ -198,6 +199,35 @@ namespace MagicBox.BusinessLogic
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <returns></returns>
+        public IList<TreeModule> GetAllMenuTree(string parent = "-1")
+        {
+            string strSql = "exec P_GetMenuTree '" + parent + "'";
+            var parser = new BusinessObjectParser();
+            var tab = parser.ExecuteDataTable(strSql);
+            if (tab == null || tab.Rows.Count <= 0)
+            {
+                return new List<TreeModule>();
+            }
+            var list = new List<TreeModule>();
+            foreach (DataRow item in tab.Rows)
+            {
+                var entity = new TreeModule();
+                entity.id = item["id"].ToString();
+                entity.name = item["name"].ToString();
+                entity.icon = "";// item["Icon"].ToString();
+                entity.pId = item["pId"].ToString();
+                entity.MenuType = item["MenuType"].ToString();
+                entity.MenuDataType = item["MenuDataType"].ToString();
+                list.Add(entity);
+            }
+            return list;
+        }
+
+        /// <summary>
         /// 获取下级菜单
         /// </summary>
         /// <param name="parent"></param>
@@ -267,6 +297,16 @@ namespace MagicBox.BusinessLogic
             public IList<TreeMenu> children { get { return _children; } }
         }
 
+        public class TreeModule
+        {
+            public string id { get; set; }
+            public string name { get; set; }
+            public string icon { get; set; }
+            public string pId { get; set; }
+            public string MenuType { get; set; }
+            public string MenuDataType { get; set; }
+        }
+
         public WebApiResponse UpdateMenu(Menu menu, int CurrentUserId)
         {
             var cri = new Criteria();
@@ -281,6 +321,23 @@ namespace MagicBox.BusinessLogic
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var res = this.Save(entity, CurrentUserId);
             return res;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="menu"></param>
+        /// <param name="CurrentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(Menu menu, int CurrentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            var res = parser.Save<IMenu>(menu);
+            if (!res.ResultFlag)
+            {
+                throw new Exception("异常:" + res.ResultMessage.ToString());
+            }
+            return new WebApiResponse() { RecordCount = 1, data = menu };
         }
     }
 }

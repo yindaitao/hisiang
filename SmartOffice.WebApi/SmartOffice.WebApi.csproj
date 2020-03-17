@@ -198,6 +198,8 @@
     <Content Include="components\simpleFromToolbar\mySimpleFromToolbar.js" />
     <Content Include="components\windows\windows.css" />
     <Content Include="components\windows\windows.js" />
+    <Content Include="components\zTreeSelect\zTreeSelect.html" />
+    <Content Include="components\zTreeSelect\zTreeSelect.js" />
     <Content Include="Content\bootstrap-datetimepicker.css" />
     <Content Include="Content\bootstrap-datetimepicker.min.css" />
     <Content Include="Content\bootstrap-theme.css" />
@@ -320,6 +322,13 @@
     <Content Include="plugins\qrcode\qrcode.js" />
     <Content Include="plugins\qrcode\qrcode.min.js" />
     <Content Include="plugins\splitter\jquery.splitter.css" />
+    <Content Include="plugins\zTree\css\bootstrapStyle\bootstrapStyle.css" />
+    <Content Include="plugins\zTree\css\bootstrapStyle\img\bootstrap.png" />
+    <Content Include="plugins\zTree\css\bootstrapStyle\img\line_conn.png" />
+    <Content Include="plugins\zTree\js\jquery.ztree.core.js" />
+    <Content Include="plugins\zTree\js\jquery.ztree.excheck.js" />
+    <Content Include="plugins\zTree\js\jquery.ztree.exedit.js" />
+    <Content Include="plugins\zTree\ztree.html" />
     <Content Include="publicPage\qrcode.html" />
     <Content Include="publicPage\uploader.html" />
     <Content Include="publicPage\uploader.js" />

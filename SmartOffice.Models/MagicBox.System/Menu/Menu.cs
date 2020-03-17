@@ -224,10 +224,54 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("MenuDataCode"); }
             set { this.SetPropertyValue<System.String>("MenuDataCode", value); }
         }
-        
+        /// <summary>
+        /// UI状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        public MagicBoxEnumerator.emUIStatus UIStatus
+        {
+            get
+            {
+                var uistatus = MagicBoxEnumerator.emUIStatus.Original;
+                switch ((this as IBusinessObjectStatus).Status)
+                {
+                    case emBusinessObjectStatus.Original:
+                        uistatus = MagicBoxEnumerator.emUIStatus.Original;
+                        break;
+                    case emBusinessObjectStatus.New:
+                        uistatus = MagicBoxEnumerator.emUIStatus.New;
+                        break;
+                    case emBusinessObjectStatus.Update:
+                        uistatus = MagicBoxEnumerator.emUIStatus.Modify;
+                        break;
+                    case emBusinessObjectStatus.Delete:
+                        uistatus = MagicBoxEnumerator.emUIStatus.Delete;
+                        break;
+                }
+                return uistatus;
+            }
+            set
+            {
+                switch (value)
+                {
+                    case MagicBoxEnumerator.emUIStatus.New:
+                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.New;
+                        break;
+                    case MagicBoxEnumerator.emUIStatus.Delete:
+                        (this as IBusinessObjectBase).Delete();
+                        break;
+                    case MagicBoxEnumerator.emUIStatus.Modify:
+                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
+                        break;
+                    case MagicBoxEnumerator.emUIStatus.Original:
+                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Original;
+                        break;
+                }
+            }
+        }
         #endregion
         #region Collection
-        
+
         #endregion
         /// <summary>
         /// 菜单构造函数
