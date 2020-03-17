@@ -10,6 +10,7 @@ Common.BusinessLogic = new function () {
         line.ImgName(fileObject.rawFileName);
         if (Common.Utilities.isEmpty(fileObject.invoiceResult) === false) {
             var invoice = JSON.parse(fileObject.invoiceResult);
+            console.log(line.ObjectType());
             if (invoice.Invoice_Type === "增值税发票") {
                 line.AmountBeforeVat(invoice.Vat);
                 line.AmountVat(invoice.AmountVat);
@@ -18,9 +19,16 @@ Common.BusinessLogic = new function () {
                 line.InvoiceDate(invoice.InvoiceDate);
             }
             if (invoice.Invoice_Type === "火车票") {
-                console.log(invoice);
-                line.InvoiceNo(invoice.TicketNo);
-                line.InvoiceDate(invoice.Date);
+                if (line.ObjectType() === "ReimbursementRequest") {
+                    line.InvoiceNo(invoice.TicketNo);
+                    line.InvoiceDate(invoice.Date);
+                }
+                if (line.ObjectType() === "BusinessTravelRequest") {
+                    line.StartPlace(invoice.StartPlace);
+                    line.ArrivePlace(invoice.EndPlace);
+                    line.InvoiceNo(invoice.TicketNo);
+                    line.InvoiceDate(invoice.Date);
+                }
             }
             if (invoice.Invoice_Type === "定额发票") {
                 line.InvoiceCode(invoice.invoice_code);
@@ -38,8 +46,17 @@ Common.BusinessLogic = new function () {
                 line.InvoiceDate(invoice.InvoiceDate);
             }
             if (invoice.Invoice_Type === "行程单") {
-                line.InvoiceNo(invoice.ticket_number);
-                line.InvoiceDate(invoice.date);
+                
+                if (line.ObjectType() === "ReimbursementRequest") {
+                    line.InvoiceNo(invoice.ticket_number);
+                    line.InvoiceDate(invoice.date);
+                }
+                if (line.ObjectType() === "BusinessTravelRequest") {
+                    line.StartPlace(invoice.starting_station);
+                    line.ArrivePlace(invoice.destination_station);
+                    line.InvoiceNo(invoice.ticket_number);
+                    line.InvoiceDate(invoice.date);
+                }
             }
 
         }

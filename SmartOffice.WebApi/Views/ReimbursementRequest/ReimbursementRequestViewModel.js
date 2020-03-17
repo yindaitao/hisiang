@@ -673,7 +673,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                     Currency: "CNY",
                                     Count: 1,
-                                    UIStatus: "New"
+                                    UIStatus: "New",
+                                    ObjectType:"ReimbursementRequest"
                                 });
                             } else if (Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)) > 1) {
                                 self.ReimbursementRequestLineGridView.addRow({
@@ -684,7 +685,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     ReimbursementTypeName: self.ReimbursementRequest.ReimbursementRequestLines()[0].ReimbursementTypeName(),
                                     Currency: "CNY",
                                     Count: 1,
-                                    UIStatus: "New"
+                                    UIStatus: "New",
+                                    ObjectType: "ReimbursementRequest"
                                 });
                             }
                         } catch (e) {
