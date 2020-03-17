@@ -9,13 +9,41 @@ Common.BusinessLogic = new function () {
         line.Imgs(fileObject.filePath);
         line.ImgName(fileObject.rawFileName);
         if (Common.Utilities.isEmpty(fileObject.invoiceResult) === false) {
-            line.AmountBeforeVat(fileObject.invoiceResult[0].Invoices[0].Vat);
-            line.AmountVat(fileObject.invoiceResult[0].Invoices[0].AmountVat);
-            line.InvoiceCode(fileObject.invoiceResult[0].Invoices[0].InvoiceCode);
-            line.InvoiceNo(fileObject.invoiceResult[0].Invoices[0].InvoiceNo);
-            line.InvoiceDate(fileObject.invoiceResult[0].Invoices[0].InvoiceDate);
+            var invoice = JSON.parse(fileObject.invoiceResult);
+            if (invoice.Invoice_Type === "增值税发票") {
+                line.AmountBeforeVat(invoice.Vat);
+                line.AmountVat(invoice.AmountVat);
+                line.InvoiceCode(invoice.InvoiceCode);
+                line.InvoiceNo(invoice.InvoiceNo);
+                line.InvoiceDate(invoice.InvoiceDate);
+            }
+            if (invoice.Invoice_Type === "火车票") {
+                console.log(invoice);
+                line.InvoiceNo(invoice.TicketNo);
+                line.InvoiceDate(invoice.Date);
+            }
+            if (invoice.Invoice_Type === "定额发票") {
+                line.InvoiceCode(invoice.invoice_code);
+                line.InvoiceNo(invoice.invoice_number);
+                line.InvoiceDate(invoice.Date);
+            }
+            if (invoice.Invoice_Type === "出租车发票") {
+                line.InvoiceCode(invoice.InvoiceCode);
+                line.InvoiceNo(invoice.InvoiceNum);
+                line.InvoiceDate(invoice.Date);
+            }
+            if (invoice.Invoice_Type === "卷票") {
+                line.InvoiceCode(invoice.InvoiceCode);
+                line.InvoiceNo(invoice.InvoiceNum);
+                line.InvoiceDate(invoice.InvoiceDate);
+            }
+            if (invoice.Invoice_Type === "行程单") {
+                line.InvoiceNo(invoice.ticket_number);
+                line.InvoiceDate(invoice.date);
+            }
+
         }
-    }
+    };
 
 
     //上传文件

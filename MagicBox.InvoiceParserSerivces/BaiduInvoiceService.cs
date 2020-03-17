@@ -176,6 +176,7 @@ namespace MagicBox.InvoiceParserSerivces
 
                 inv.SaleBank = SecondObj.ret.Where(key => key.word_name == "SellerBank").FirstOrDefault().word;
 
+
                 inv.InvoiceDetail = new List<InvoiceDetail>();
 
                 //没有联次
@@ -209,6 +210,7 @@ namespace MagicBox.InvoiceParserSerivces
                 //inv.Area = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
                 //inv.InvoiceCategory = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
 
+                inv.Invoice_Type = "增值税发票";
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(inv);
             }
             if (SecondObj.templateName == "卷票")
@@ -223,21 +225,26 @@ namespace MagicBox.InvoiceParserSerivces
                 roll.InvoiceNum = SecondObj.ret.Where(key => key.word_name == "InvoiceNum").FirstOrDefault().word;
                 roll.InvoiceType = SecondObj.ret.Where(key => key.word_name == "InvoiceType").FirstOrDefault().word;
 
+                roll.Invoice_Type = "卷票";
+
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(roll);
             }
             if (SecondObj.templateName == "火车票")
             {
                 var TrainJsonString = SecondObj.ret;
                 var tra = new Train();
+
                 tra.StartPlace = SecondObj.ret.Where(key => key.word_name == "starting_station").FirstOrDefault().word;
                 tra.EndPlace = SecondObj.ret.Where(key => key.word_name == "destination_station").FirstOrDefault().word;
                 tra.TrainNumber = SecondObj.ret.Where(key => key.word_name == "train_num").FirstOrDefault().word;
-
+                tra.Date = SecondObj.ret.Where(key => key.word_name == "date").FirstOrDefault().word;
                 tra.SeatNo = SecondObj.ret.Where(key => key.word_name == "seat_num").FirstOrDefault().word;
                 tra.Amount = SecondObj.ret.Where(key => key.word_name == "ticket_rates").FirstOrDefault().word;
                 tra.SeatType = SecondObj.ret.Where(key => key.word_name == "seat_category").FirstOrDefault().word;
                 tra.Person = SecondObj.ret.Where(key => key.word_name == "name").FirstOrDefault().word;
                 tra.TicketNo = SecondObj.ret.Where(key => key.word_name == "ticket_num").FirstOrDefault().word;
+
+                tra.Invoice_Type = "火车票";
 
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(tra);
             }
@@ -250,6 +257,8 @@ namespace MagicBox.InvoiceParserSerivces
                 quo.invoice_rate = SecondObj.ret.Where(key => key.word_name == "invoice_rate").FirstOrDefault().word;
                 quo.invoice_number = SecondObj.ret.Where(key => key.word_name == "invoice_number").FirstOrDefault().word;
                 quo.avg_score = SecondObj.ret.Where(key => key.word_name == "avg_score").FirstOrDefault().word;
+
+                quo.Invoice_Type = "定额发票";
 
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(quo);
             }
@@ -267,6 +276,8 @@ namespace MagicBox.InvoiceParserSerivces
                 tax.Fare = SecondObj.ret.Where(key => key.word_name == "Fare").FirstOrDefault().word;
                 tax.InvoiceNum = SecondObj.ret.Where(key => key.word_name == "InvoiceNum").FirstOrDefault().word;
                 tax.CallServiceSurcharge = SecondObj.ret.Where(key => key.word_name == "CallServiceSurcharge").FirstOrDefault().word;
+
+                tax.Invoice_Type = "出租车发票";
 
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(tax);
             }
@@ -287,6 +298,8 @@ namespace MagicBox.InvoiceParserSerivces
                 tra.fuel_surcharge = SecondObj.ret.Where(key => key.word_name == "fuel_surcharge").FirstOrDefault().word;
                 tra.ticket_number = SecondObj.ret.Where(key => key.word_name == "ticket_number").FirstOrDefault().word;
                 tra.dev_fund = SecondObj.ret.Where(key => key.word_name == "dev_fund").FirstOrDefault().word;
+
+                tra.Invoice_Type = "行程单";
 
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(tra);
             }

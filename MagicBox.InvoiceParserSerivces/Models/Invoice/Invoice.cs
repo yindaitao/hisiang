@@ -35,5 +35,6 @@ namespace MagicBox.InvoiceParserSerivces
         public string Denomination { get; set; }
         public string Area { get; set; }
         public string InvoiceCategory { get; set; }
+        public string Invoice_Type { get; set; }
     }
 }

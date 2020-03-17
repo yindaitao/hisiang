@@ -20,6 +20,8 @@ namespace MagicBox.InvoiceParserSerivces
         public string fuel_surcharge { get; set; }
         public string ticket_number { get; set; }
         public string dev_fund { get; set; }
+        public string Invoice_Type { get; set; }
+        
     }
 }
 

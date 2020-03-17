@@ -20,7 +20,7 @@ namespace MagicBox.InvoiceParserSerivces
         public string Mileage { get; set; }
         public string TimeUp { get; set; }
         public string TimeDown { get; set; }
-
+        public string Invoice_Type { get; set; }
     }
 }
 

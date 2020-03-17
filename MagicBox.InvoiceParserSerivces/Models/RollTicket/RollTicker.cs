@@ -14,6 +14,7 @@ namespace MagicBox.InvoiceParserSerivces
         public string CommodityName { get; set; }
         public string InvoiceNum { get; set; }
         public string InvoiceType { get; set; }
+        public string Invoice_Type { get; set; }
 
     }
 }
