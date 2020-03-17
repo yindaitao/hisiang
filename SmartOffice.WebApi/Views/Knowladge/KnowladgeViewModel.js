@@ -182,7 +182,7 @@ define(['Enumerator', 'KnowladgeModel', 'ChooseFormList'],
                             }
                             else {
                                 options.Models.push(new myModel.Knowladge(response.data));
-                                self.newEvent();
+                                //self.newEvent();
                             }
                             toastr.success('保存成功!'); app.loading(false);
                         }
