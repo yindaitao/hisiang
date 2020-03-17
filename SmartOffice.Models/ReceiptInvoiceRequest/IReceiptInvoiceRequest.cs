@@ -150,11 +150,6 @@ namespace SmartOffice.Models
         #region Collection
 		
         /// <summary>
-        /// 收款发票 - 发票明细集合
-        /// </summary>
-        IReceiptInvoiceRequestLines ReceiptInvoiceRequestLines { get; }
-		
-        /// <summary>
         /// 收款开票申请行 - 来源单据集合
         /// </summary>
         IReceiptInvoiceRequestSources ReceiptInvoiceRequestSources { get; }
