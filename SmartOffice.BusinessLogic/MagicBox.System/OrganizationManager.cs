@@ -15,6 +15,54 @@ namespace MagicBox.BusinessLogic
     /// </summary>
     public class OrganizationManager : MasterData<IOrganization>
     {
+        #region 实体
+        public class TreeModule
+        {
+            public string id { get; set; }
+            public string name { get; set; }
+            public string icon { get; set; }
+            public string pId { get; set; }
+            public bool checked1 { get; set; }
+            public bool open { get; set; }
+        }
+        #endregion
+
+        public static List<TreeModule> GetOrganizationTreeView(int CurrentUserId, string parent = "-1")
+        {
+            var user = UserManager.GetUser(CurrentUserId);
+            string strSql = "exec P_GetOrgTree '" + parent + "','" + user.CompanyId + "'";
+            var parser = new BusinessObjectParser();
+            var tab = parser.ExecuteDataTable(strSql);
+            if (tab == null || tab.Rows.Count <= 0)
+            {
+                return new List<TreeModule>();
+            }
+            var list = new List<TreeModule>();
+            foreach (DataRow item in tab.Rows)
+            {
+                var entity = new TreeModule();
+                entity.id = item["id"].ToString();
+                entity.name = item["name"].ToString();
+                switch (item["orgtype"].ToString())
+                {
+                    case "B":
+                        entity.icon = "/Images/comp.png";// item["Icon"].ToString();
+                        break;
+                    case "D":
+                        entity.icon = "/Images/dep.png";// item["Icon"].ToString();
+                        break;
+                    default:
+                        entity.icon = "/Images/circle.png";// item["Icon"].ToString();
+                        break;
+                }
+
+                entity.pId = item["pId"].ToString();
+                entity.checked1 = item["ischeck"].ToString() == "No" ? false : true;
+                entity.open = true;
+                list.Add(entity);
+            }
+            return list;
+        }
 
         /// <summary>
         /// 获取树形组织机构

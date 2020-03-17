@@ -7,12 +7,12 @@
 .splitter_panel {
   position: relative;
 }
-.splitter_panel .vsplitter {
-    background-color: grey;
-    cursor: col-resize;
-    z-index:900;
-    width: 4px;
-}
+    .splitter_panel .vsplitter {
+        background-color: #eaeaea;
+        cursor: col-resize;
+        z-index: 900;
+        width: 2px;
+    }
 
 .splitter_panel .hsplitter {
     background-color: #5F5F5F;

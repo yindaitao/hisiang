@@ -266,6 +266,12 @@
     <Compile Include="MagicBox.System\Alert\IAlert.cs" />
     <Compile Include="MagicBox.System\Alert\IAlertLine.cs" />
     <Compile Include="MagicBox.System\Alert\IAlertLines.cs" />
+    <Compile Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorization.cs" />
+    <Compile Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorizationMenu.cs" />
+    <Compile Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorizationMenus.cs" />
+    <Compile Include="MagicBox.System\DepBaseAuthorization\IDepBaseAuthorization.cs" />
+    <Compile Include="MagicBox.System\DepBaseAuthorization\IDepBaseAuthorizationMenu.cs" />
+    <Compile Include="MagicBox.System\DepBaseAuthorization\IDepBaseAuthorizationMenus.cs" />
     <Compile Include="MagicBox.System\MessageRecords\MessageRecords.cs" />
     <Compile Include="MagicBox.System\MessageRecords\IMessageRecords.cs" />
     <Compile Include="MagicBox.System\ApprovalNote\ApprovalNote.cs" />

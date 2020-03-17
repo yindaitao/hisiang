@@ -30,7 +30,7 @@ MagicBox.TreeSelect = function () {
             enable: true,                       /*设置 zTree 的节点上是否显示 checkbox / radio*/
             autoCheckTrigger: false,
             chkboxType: { "Y": "p", "N": "s" },
-            chkStyle: "radio"                   /*[radio]或者[checkbox]*/
+            chkStyle: "checkbox"                   /*[radio]或者[checkbox]*/
         },
         data: {
             simpleData: {
@@ -202,7 +202,16 @@ MagicBox.TreeSelect = function () {
     };
 
     /*操作*/
+    //获取腹肌节点
     self.GetParentNodeInfo = function (TreeNode) {
-
+        //获取腹肌节点
+    };
+    //设置指定节点选中
+    self.SetNodeSelected = function (treeNode, addFlag, isSilent) {
+        console.log("进来了");
+        treeNode.checked = !treeNode.checked;
+        console.log(treeNode);
+        self.Obj.selectNode(treeNode, addFlag, isSilent);
+        self.Obj.refresh();
     };
 };

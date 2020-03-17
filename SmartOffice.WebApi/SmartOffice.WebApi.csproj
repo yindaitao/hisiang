@@ -214,6 +214,9 @@
     <Content Include="Global.asax" />
     <Content Include="Images\all.png" />
     <Content Include="Images\avatar.jpg" />
+    <Content Include="Images\circle.png" />
+    <Content Include="Images\comp.png" />
+    <Content Include="Images\dep.png" />
     <Content Include="Images\logo-big-white.png" />
     <Content Include="Images\logo.png" />
     <Content Include="Images\MP\bannera.png" />
@@ -228,6 +231,11 @@
     <Content Include="MagicBox.System\Alert\AlertList.html" />
     <Content Include="MagicBox.System\Alert\AlertListViewModel.js" />
     <Content Include="MagicBox.System\Alert\AlertViewModel.js" />
+    <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorization.css" />
+    <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorization.html" />
+    <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorizationList.html" />
+    <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorizationListViewModel.js" />
+    <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorizationViewModel.js" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecords.css" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecordsList.html" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecordsListModel.js" />
@@ -236,6 +244,7 @@
     <Content Include="MagicBox.System\BusinessObject\BusinessObjectListViewModel.js" />
     <Content Include="MagicBox.System\Models\AlertModel.js" />
     <Content Include="MagicBox.System\Models\BusinessObjectModel.js" />
+    <Content Include="MagicBox.System\Models\DepBaseAuthorizationModel.js" />
     <Content Include="MagicBox.System\Models\RoleModel.js" />
     <Content Include="MagicBox.System\PrintReport\ChoosePrintTemp.html" />
     <Content Include="MagicBox.System\Role\Role.css" />
