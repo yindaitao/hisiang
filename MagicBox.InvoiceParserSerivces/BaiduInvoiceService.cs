@@ -38,22 +38,37 @@ namespace MagicBox.InvoiceParserSerivces
             return result;
         }
 
-        // 增值税发票识别
+        /// <summary>
+        /// 票据解析
+        /// </summary>
+        /// <param name="FilePath"></param>
+        /// <returns></returns>
         public static string ImageParser(string FilePath)
         {
+            // 图片的base64编码
+            string base64 = getFileBase64(FilePath);
+            return ImageParserForBase64String(FilePath);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="base64"></param>
+        /// <returns></returns>
+        public static string ImageParserForBase64String(string base64)
+        {
             string token = getAccessToken();// "[调用鉴权接口获取的token]";
-             var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<tokens>(token);
+            var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<tokens>(token);
             string access_token = objs.access_token;
 
             //string host = "https://aip.baidubce.com/rest/2.0/ocr/v1/vat_invoice?access_token=" + access_token;
-            string host = "https://aip.baidubce.com/rest/2.0/solution/v1/iocr/recognise/finance?access_token="+ access_token;
+            string host = "https://aip.baidubce.com/rest/2.0/solution/v1/iocr/recognise/finance?access_token=" + access_token;
             Encoding encoding = Encoding.Default;
             HttpWebRequest request = (HttpWebRequest)WebRequest.Create(host);
             request.ContentType = "application/x-www-form-urlencoded";
             request.Method = "post";
             request.KeepAlive = true;
-            // 图片的base64编码
-            string base64 = getFileBase64(FilePath);
+
             //sadasdasd
             int detectorId = 0;
             String detector_bodys = "access_token=" + access_token + "&detectorId=" + detectorId + "&image=" + HttpUtility.UrlEncode(base64);
@@ -66,21 +81,8 @@ namespace MagicBox.InvoiceParserSerivces
             HttpWebResponse response = (HttpWebResponse)request.GetResponse();
             StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8);
             string result = reader.ReadToEnd();
-            Console.WriteLine("增值税发票识别:");
-            Console.WriteLine(result);
-            BaiduInvoiceService.JSONParser(result);
-            return result;
-            //String str = "image=" + HttpUtility.UrlEncode(base64);
-            //byte[] buffer = encoding.GetBytes(str);
-            //request.ContentLength = buffer.Length;
-            //request.GetRequestStream().Write(buffer, 0, buffer.Length);
-            //HttpWebResponse response = (HttpWebResponse)request.GetResponse();
-            //StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8);
-            //string result = reader.ReadToEnd();
-            //Console.WriteLine("增值税发票识别:");
-            //Console.WriteLine(result);
-            //BaiduInvoiceService.JSONParser(result);
-            //return result;
+            var resultObjJSONString = BaiduInvoiceService.JSONParser(result);
+            return resultObjJSONString;
         }
 
         private static String getFileBase64(String fileName)
@@ -101,7 +103,7 @@ namespace MagicBox.InvoiceParserSerivces
             var data = objs.data;
             var lines = data.ret;
             var SecondObj = lines.FirstOrDefault();
-            
+
             #region  给实体赋值 
             //inv.InvoiceCode = reff.InvoiceCode;
             //inv.InvoiceNo = reff.InvoiceNum;
@@ -174,6 +176,7 @@ namespace MagicBox.InvoiceParserSerivces
 
                 inv.SaleBank = SecondObj.ret.Where(key => key.word_name == "SellerBank").FirstOrDefault().word;
 
+
                 inv.InvoiceDetail = new List<InvoiceDetail>();
 
                 //没有联次
@@ -207,6 +210,7 @@ namespace MagicBox.InvoiceParserSerivces
                 //inv.Area = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
                 //inv.InvoiceCategory = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
 
+                inv.Invoice_Type = "增值税发票";
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(inv);
             }
             if (SecondObj.templateName == "卷票")
@@ -221,21 +225,26 @@ namespace MagicBox.InvoiceParserSerivces
                 roll.InvoiceNum = SecondObj.ret.Where(key => key.word_name == "InvoiceNum").FirstOrDefault().word;
                 roll.InvoiceType = SecondObj.ret.Where(key => key.word_name == "InvoiceType").FirstOrDefault().word;
 
+                roll.Invoice_Type = "卷票";
+
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(roll);
             }
             if (SecondObj.templateName == "火车票")
             {
                 var TrainJsonString = SecondObj.ret;
                 var tra = new Train();
+
                 tra.StartPlace = SecondObj.ret.Where(key => key.word_name == "starting_station").FirstOrDefault().word;
                 tra.EndPlace = SecondObj.ret.Where(key => key.word_name == "destination_station").FirstOrDefault().word;
                 tra.TrainNumber = SecondObj.ret.Where(key => key.word_name == "train_num").FirstOrDefault().word;
-
+                tra.Date = SecondObj.ret.Where(key => key.word_name == "date").FirstOrDefault().word;
                 tra.SeatNo = SecondObj.ret.Where(key => key.word_name == "seat_num").FirstOrDefault().word;
                 tra.Amount = SecondObj.ret.Where(key => key.word_name == "ticket_rates").FirstOrDefault().word;
                 tra.SeatType = SecondObj.ret.Where(key => key.word_name == "seat_category").FirstOrDefault().word;
                 tra.Person = SecondObj.ret.Where(key => key.word_name == "name").FirstOrDefault().word;
                 tra.TicketNo = SecondObj.ret.Where(key => key.word_name == "ticket_num").FirstOrDefault().word;
+
+                tra.Invoice_Type = "火车票";
 
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(tra);
             }
@@ -248,6 +257,8 @@ namespace MagicBox.InvoiceParserSerivces
                 quo.invoice_rate = SecondObj.ret.Where(key => key.word_name == "invoice_rate").FirstOrDefault().word;
                 quo.invoice_number = SecondObj.ret.Where(key => key.word_name == "invoice_number").FirstOrDefault().word;
                 quo.avg_score = SecondObj.ret.Where(key => key.word_name == "avg_score").FirstOrDefault().word;
+
+                quo.Invoice_Type = "定额发票";
 
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(quo);
             }
@@ -265,6 +276,8 @@ namespace MagicBox.InvoiceParserSerivces
                 tax.Fare = SecondObj.ret.Where(key => key.word_name == "Fare").FirstOrDefault().word;
                 tax.InvoiceNum = SecondObj.ret.Where(key => key.word_name == "InvoiceNum").FirstOrDefault().word;
                 tax.CallServiceSurcharge = SecondObj.ret.Where(key => key.word_name == "CallServiceSurcharge").FirstOrDefault().word;
+
+                tax.Invoice_Type = "出租车发票";
 
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(tax);
             }
@@ -286,6 +299,8 @@ namespace MagicBox.InvoiceParserSerivces
                 tra.ticket_number = SecondObj.ret.Where(key => key.word_name == "ticket_number").FirstOrDefault().word;
                 tra.dev_fund = SecondObj.ret.Where(key => key.word_name == "dev_fund").FirstOrDefault().word;
 
+                tra.Invoice_Type = "行程单";
+
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(tra);
             }
             #endregion
@@ -295,7 +310,7 @@ namespace MagicBox.InvoiceParserSerivces
         }
         private class JsonResult
         {
-            
+
             public string error_code { get; set; }
             public data data { get; set; }
             public string error_msg { get; set; }
@@ -325,7 +340,7 @@ namespace MagicBox.InvoiceParserSerivces
         //    public string word { get; set; }
         //}
 
-        
+
 
         //private class ret
         //{

@@ -8,15 +8,21 @@
                     <h4 class="viewform-title" id="HtmlStringTemplateFormTitle">菜单管理</h4>
                 </div>
                 <div class="viewform-body" style="width:800px;">
-                    <button type="button" class="btn btn-default" data-bind="click:AddNode,enable:isSave()===false">添加</button>
-                    <button type="button" class="btn btn-default" data-bind="click:DeleteNode,enable:isDelete">删除</button>
+                    <button type="button" class="btn btn-default" data-bind="click:AddMenu">添加</button>
+                    <button type="button" class="btn btn-default" data-bind="click:EditNode">编辑</button>
+                    <button type="button" class="btn btn-default" data-bind="click:DeleteNode">删除</button>
                     <button type="button" class="btn btn-default" data-bind="click:SaveNode,enable:isSave">保存</button>
                     <hr />
                     <div class="menu-frame">
                         <div class="row">
                             <div class="col-sm-5">
                                 <div class="menu-left-frame">
-                                    <input type="text" data-bind="text:dataModel.length"/>
+                                    <!--<input type="text" data-bind="text:dataModel.length" />-->
+                                    <!--<my-ztreeselect params="element:'HtmlStringTemplate-ztreeselect'"></my-ztreeselect>-->
+                                    <div class="col-sm-12" style="height:455px;max-height:455px;overflow:auto;">
+                                        <ul class="ztree" data-bind="attr:{id:'HtmlStringTemplate-ztreeselect'}"></ul>
+                                    </div>
+
                                     <div class="tree" id="HtmlStringTemplate-Menutree" data-bind="template: { name: 'ko-template-HtmlStringTemplate', foreach: dataModel }">
                                     </div>
                                     <script type="text/template" id="ko-template-HtmlStringTemplate">
@@ -49,28 +55,56 @@
                                 </div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="menu-right-frame">
-                                    <div class="form-group">
-                                        <label for="txtCode">编码</label>
-                                        <input type="text" class="form-control input-sm" placeholder="编码" disabled data-bind="value:editor.Code" />
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="txtName">名称</label>
-                                        <input type="text" class="form-control input-sm" placeholder="名称" data-bind="value:editor.Name,valueUpdate:'afterkeydown',enable:editor.MenuType()==='User'" />
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="txtName">上级菜单</label>
-                                        <!--<input type="text" class="form-control input-sm" placeholder="上级菜单" data-bind="value:parentName,valueUpdate:'afterkeydown',enable:editor.MenuType()==='User'" />-->
-                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
-                                                                           bindField:editor.Parent,
-                                                                           bindTitle:'上级菜单',
-                                                                           selectEvent:selectOrganizationEvent.bind(editor,editor,null),
-                                                                           changedEvent:changeOrganizationEvent.bind(editor,editor,null)">
-                                        </my-inputselectbox>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="txtRemarks">备注</label>
-                                        <textarea class="form-control input-sm" rows="3" data-bind="value:editor.Remarks,valueUpdate:'afterkeydown',enable:editor.MenuType()==='User'" placeholder="备注"></textarea>
+                                <div style="height:455px;max-height:455px;overflow:auto;">
+                                    <div class="menu-right-frame margin-right-10">
+                                        <div class="form-group">
+                                            <label for="txtCode">编码</label>
+                                            <input type="text" class="form-control input-sm" placeholder="编码" data-bind="value:editor.Code,enable:editor.UIStatus()==='New'" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="txtName">名称</label>
+                                            <input type="text" class="form-control input-sm" placeholder="名称" data-bind="value:editor.Name,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="txtName">图标</label>
+                                            <input type="text" class="form-control input-sm" placeholder="图标" data-bind="value:editor.Icon,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="txtName">上级菜单</label>
+                                            <input type="text" class="form-control input-sm" disabled placeholder="上级菜单" data-bind="value:ParentName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="txtName">菜单数据</label>
+                                            <input type="text" class="form-control input-sm" placeholder="菜单数据" data-bind="value:editor.MenuDataCode,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label>菜单/数据类型</label>
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    <select class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emMenuType,optionsText:'Name',optionsValue:'Code',value:editor.MenuType">
+                                                    </select>
+                                                </div>
+                                                <div class="col-sm-3 text-right">
+                                                    <select class="form-control input-xs text-right"
+                                                            data-bind="options:Enumerator.emMenuDataType,optionsText:'Name',optionsValue:'Code',value:editor.MenuDataType">
+                                                    </select>
+                                                </div>
+                                                <div class="col-sm-3 text-right">
+                                                    <!--<my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                          bindTrueValue:'Yes',
+                                          bindField:editor.Activated,
+                                          bindTitle:'是否可用'">
+                                    </my-inputcheckbox>-->
+                                                </div>
+                                                <div class="col-sm-3"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="txtRemarks">备注</label>
+                                            <textarea class="form-control input-sm" rows="3" data-bind="value:editor.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

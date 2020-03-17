@@ -57,7 +57,7 @@ define(['Enumerator', 'JournalEntryModel'],
                         else
                             app.loading(true);
                     });
-
+                    /*
                     if (options.baseObject.UIStatus() === "New") {
                         flagData(false);
                         self.JournalEntryCashFlow([]);
@@ -94,7 +94,7 @@ define(['Enumerator', 'JournalEntryModel'],
                             app.message(err);
                         });
                     } else { }
-
+                    */
                     /*-------------------------------------------------------------*/
                     //TODO
 

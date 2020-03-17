@@ -4,6 +4,7 @@
     paths: {
         Layout: "/Platform/Layout",
         MagicBoxGridview: "/components/MagicBox/gridView/js/MagicBox.GridView",
+        zTreeSelect: "/components/zTreeSelect/zTreeSelect",
         Menu: "/MagicBox.System/Menu/js/MenuViewModel",
         UserListViewModel: "/MagicBox.System/User/UserListViewModel",
         ChangedPassword: "/MagicBox.System/User/ChangedPassword",
@@ -31,14 +32,14 @@
         router: "router"
     }
 });
-define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassword', 'OrganizationListViewModel', 'Authorization'
+define(['Layout', 'MagicBoxGridview','zTreeSelect', 'Menu', 'UserListViewModel', 'ChangedPassword', 'OrganizationListViewModel', 'Authorization'
     , 'ReportManager', 'ReportEditor', 'ReportViewer', 'InitializeViewModel', 'Debug', 'PersonalProfile',
     /*=====================================================================================*/
     "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
     "ChatViewModel", "firstPageViewModel", "CompanyListViewModel", "MessageRecordsListModel", "RoleListViewModel", "BusinessObjectListViewModel",
     'AlertListViewModel', 'PrintReportListViewModel', 'WMTemplateListViewModel'
 ],
-    function (Layout, MagicBoxGridview, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
+    function (Layout, MagicBoxGridview, zTreeSelect, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
         , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug, PersonalProfile
         /*=====================================================================================*/
         , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, ApprovalNoteListViewModel,

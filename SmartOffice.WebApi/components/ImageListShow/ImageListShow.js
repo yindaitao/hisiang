@@ -13,14 +13,13 @@ define(function () {
         self.myName = "ImageListShowInfo";
 
         //模块Id
-        self.modelId = "";//options.modelId;
+        self.modelId = options.modelId;
 
         //窗体标题
         self.title = "";//ko.observable(options.title ? options.title : "列表");
 
         //图片路径
         self.pathList = ko.observableArray();
-        console.log(options);
 
         //初始化
         self.initialize = function () {

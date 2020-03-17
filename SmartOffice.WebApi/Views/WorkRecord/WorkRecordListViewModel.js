@@ -402,6 +402,17 @@ define(['Enumerator', 'WorkRecordModel'],
                 }
 
             }
+
+            /*查看图片*/
+            self.showImgList = function (data, data2) {
+                if (!Common.Utilities.isEmpty(data.RecordPicPath())) {
+                    var reg = new RegExp(",", "g");
+                    var newString = "|";
+                    var _RecordPicPath = data.RecordPicPath().replace(reg, newString);
+                    var param = { url: _RecordPicPath };
+                    Common.ImageListShow.show(app, param);
+                }
+            };
         };
         return WorkRecordListViewModel;
     });
