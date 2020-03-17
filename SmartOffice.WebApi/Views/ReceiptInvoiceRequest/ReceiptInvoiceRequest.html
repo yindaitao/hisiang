@@ -101,10 +101,16 @@
                                 <div class="col-md-6">
                                     <div class="row">
                                         <div class="col-sm-3">
-                                            <label class="control-label">总计</label>
+                                            <label class="control-label">客户公司</label>
                                         </div>
-                                        <div class="col-sm-9">
-                                            <input class="form-control input-xs" type="text" placeholder="总计" data-bind="value:ReceiptInvoiceRequest.Amount,valueUpdate:'afterkeydown'" disabled="disabled">
+                                        <div class="col-sm-9" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReceiptInvoiceRequest.BPName())}">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:ReceiptInvoiceRequest.BPName
+                                                               ,bindTitle:'客户公司'
+                                                               ,selectEvent:selectBusinessPartnerEvent.bind(ReceiptInvoiceRequest,ReceiptInvoiceRequest,null)
+                                                               ,changedEvent:changeBusinessPartnerEvent.bind(ReceiptInvoiceRequest,ReceiptInvoiceRequest)
+                                                               ,enable:OrderDisable()===false">
+                                            </my-inputselectbox>
                                         </div>
                                     </div>
                                     <!--<div class="row">
@@ -133,16 +139,10 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-3">
-                                            <label class="control-label">客户公司</label>
+                                            <label class="control-label">总计</label>
                                         </div>
-                                        <div class="col-sm-9" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReceiptInvoiceRequest.BPName())}">
-                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                               ,bindField:ReceiptInvoiceRequest.BPName
-                                                               ,bindTitle:'客户公司'
-                                                               ,selectEvent:selectBusinessPartnerEvent.bind(ReceiptInvoiceRequest,ReceiptInvoiceRequest,null)
-                                                               ,changedEvent:changeBusinessPartnerEvent.bind(ReceiptInvoiceRequest,ReceiptInvoiceRequest)
-                                                               ,enable:OrderDisable()===false">
-                                            </my-inputselectbox>
+                                        <div class="col-sm-9">
+                                            <input class="form-control input-xs" type="text" placeholder="总计" data-bind="value:ReceiptInvoiceRequest.Amount,valueUpdate:'afterkeydown'" disabled="disabled">
                                         </div>
                                     </div>
                                 </div>
@@ -241,13 +241,13 @@
                                                 <!--第六行-->
                                                 <div class="row">
                                                     <!--<div class="col-sm-6">
-                            <div class="col-sm-4">
-                                <label class="control-label">快递单号</label>
-                            </div>
-                            <div class="col-sm-7">
-                                <input class="form-control input-text input-xs" type="text" placeholder="快递单号" data-bind="value:ReceiptInvoiceRequest.ExpressNo,valueUpdate:'afterkeydown'" />
-                            </div>
-                        </div>-->
+                                                        <div class="col-sm-4">
+                                                            <label class="control-label">快递单号</label>
+                                                        </div>
+                                                        <div class="col-sm-7">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="快递单号" data-bind="value:ReceiptInvoiceRequest.ExpressNo,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>-->
                                                     <!--嘟嘟嘟-->
                                                     <div class="col-sm-6">
                                                         <div class="col-sm-4">
@@ -280,13 +280,13 @@
                                         </div>
                                         <!--备注-->
                                         <!--<div class="col-sm-4">
-                <div class="row">
-                    <textarea class="form-control input-xs" rows="10" data-bind="value:ReceiptInvoiceRequest.InvoiceRemarks,valueUpdate:'afterkeydown'" placeholder="发票备注"></textarea>
-                </div>
-            </div>-->
+                                            <div class="row">
+                                                <textarea class="form-control input-xs" rows="10" data-bind="value:ReceiptInvoiceRequest.InvoiceRemarks,valueUpdate:'afterkeydown'" placeholder="发票备注"></textarea>
+                                            </div>
+                                        </div>-->
                                     </div>
                                 </div>
-                               
+
                                 <!-- 来源单据-->
                                 <!--【业务订单-先票后款】【收款单--未开票】-->
                                 <div id="HtmlStringTemplate-Stages-tabinfo" class="tab-pane fade">
@@ -369,7 +369,6 @@
                                                     </tbody>
                                                     <tfoot>
                                                         <tr>
-                                                            
                                                         </tr>
                                                     </tfoot>
                                                 </table>

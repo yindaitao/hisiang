@@ -28,9 +28,10 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse Save(ReceiptInvoice Entity, int currentUserId, emSaveMethod method)
         {
             var parser = new BusinessObjectParser();
-            parser.BeginTransaction();
             try
             {
+                var result = parser.Save(Entity);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 #region write back request order
                 var cri = new Criteria();
                 var con = cri.Conditions.New();
@@ -94,12 +95,9 @@ namespace SmartOffice.BusinessLogic
                 #endregion
                 var secResult = parser.Save<IReceiptInvoiceRequest>(requestEntity);
                 if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
-
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
             catch (Exception ex)
             {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
                 throw ex;
             }
             return new WebApiResponse()
