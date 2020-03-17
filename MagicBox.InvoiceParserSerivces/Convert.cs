@@ -75,6 +75,39 @@ namespace MagicBox.InvoiceParserSerivces
             return base64String;
         }
 
+
+        public static String getFileBase64(String fileName)
+        {
+            var baser64 = string.Empty;
+            using (FileStream filestream = new FileStream(fileName, FileMode.Open))
+            {
+                byte[] arr = new byte[filestream.Length];
+                filestream.Read(arr, 0, (int)filestream.Length);
+                baser64 = Convert.ToBase64String(arr);
+                filestream.Close();
+            }
+            return baser64;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="img"></param>
+        /// <returns></returns>
+        public static String getFileBase64(Image img)
+        {
+            var base64String = string.Empty;
+            var bmp = new Bitmap(img);
+            using (MemoryStream ms = new MemoryStream())
+            {
+                byte[] arr = new byte[ms.Length];
+                ms.Position = 0;
+                ms.Read(arr, 0, (int)ms.Length);
+                base64String = Convert.ToBase64String(arr);
+            }
+            return base64String;
+        }
+
         /// <summary>
         /// 
         /// </summary>

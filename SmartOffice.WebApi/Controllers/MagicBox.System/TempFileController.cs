@@ -53,24 +53,7 @@ namespace MagicBox.Controllers
                 var result = manager.GetTempFile(code, CurrentUserId);
                 if (result != null)
                 {
-                    var invoiceResultString = string.Empty;
-                    #region image parser
-                    if (ConfigurationManager.AppSettings["isInvoiceImageParser"] != null && Convert.ToBoolean(ConfigurationManager.AppSettings["isInvoiceImageParser"]))
-                    {
-                        var extension = result.rawFileName.Split('.').LastOrDefault();
-                        var base64String = string.Empty;
-                        if (extension.Contains("pdf"))
-                        {
-                            var image = MagicBox.InvoiceParserSerivces.ConvertEx.PDFToImage(result.filePath);
-                            base64String = MagicBox.InvoiceParserSerivces.ConvertEx.ImageToBase64(image);
-                        }
-                        if (extension.Contains("png") || extension.Contains("jpg") || extension.Contains("jpeg") || extension.Contains("bmp"))
-                        {
-                            base64String = MagicBox.InvoiceParserSerivces.ConvertEx.ImageToBase64(result.filePath);
-                        }
-                        invoiceResultString = MagicBox.InvoiceParserSerivces.AliInvoiceService.ImageParser(base64String);
-                    }
-                    #endregion
+                    var invoiceResultString = UploadController.ImageParser(result.filePath, result.rawFileName.Split('.').LastOrDefault());
                     return new WebApiResponse
                     {
                         RecordCount = 1,
