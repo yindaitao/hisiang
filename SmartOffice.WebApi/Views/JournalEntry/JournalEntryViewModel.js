@@ -141,6 +141,16 @@ define(['Enumerator', 'JournalEntryModel', 'JournalEntryCashFlowViewModel'],
                     } else {
                         //创建新订单
                         CreateNewObject(myModel.JournalEntry, "", self.JournalEntry);
+
+                        self.JournalEntry.BaseType(options.baseObject.ObjectType());
+                        self.JournalEntry.BaseEntry(options.baseObject.DocEntry());
+                        self.JournalEntry.InvCompanyId(options.baseObject.InvCompanyId());
+                        self.JournalEntry.InvCompanyName(options.baseObject.InvCompanyName());
+                        self.JournalEntry.Year((new Date()).format("yyyy"));
+                        self.JournalEntry.Period((new Date()).format("M"));
+                        self.JournalEntry.DocDate((new Date()).format("yyyy-MM-dd"));
+                        self.JournalEntry.Enter(app.user.userName());
+
                         //加载测算数据
                         var cri = {
                             type: "Search",
@@ -172,18 +182,30 @@ define(['Enumerator', 'JournalEntryModel', 'JournalEntryCashFlowViewModel'],
                                         CashFlow: line.CashFlow,
                                         UIStatus: 'New'
                                     });
-                                    self.JournalEntry.BaseType(options.baseObject.ObjectType());
-                                    self.JournalEntry.BaseEntry(options.baseObject.DocEntry());
-                                    self.JournalEntry.InvCompanyId(options.baseObject.InvCompanyId());
-                                    self.JournalEntry.InvCompanyName(options.baseObject.InvCompanyName());
-                                    self.JournalEntry.Year((new Date()).format("yyyy"));
-                                    self.JournalEntry.Period((new Date()).format("M"));
-                                    self.JournalEntry.DocDate((new Date()).format("yyyy-MM-dd"));
+
+                                    //加载现金流数据
+                                    cri.Parameter.Conditions.push({ FieldName: "AcctCode", Operation: "EQUAL", ConditionValue: line.AcctCode, Relationship: "AND" });
+                                    var resCF = Common.Utilities.ajaxAsync("api/JournalEntry/GetSimulationDataCashFlow", cri);
+                                    if (resCF.RecordCount >= 1) {
+                                        //测算数据
+                                        for (var j = 0; j < resCF.data.length; j++) {
+                                            var lineCF = resCF.data[j];
+                                            var newLineCF = new myModel.JournalEntryLineCashFlow({
+                                                DocEntry: newLine.DocEntry(),
+                                                ParentLineNum: newLine.LineNum(),
+                                                LineNum: j + 1,
+                                                CashItem: lineCF.CashItem,
+                                                CashConten: lineCF.CashConten,
+                                                UIStatus: 'New'
+                                            });
+                                            newLine.JournalEntryLineCashFlows.push(newLineCF);
+                                        }
+                                    }
+
                                     self.JournalEntry.JournalEntryLines.push(newLine);
                                 }
-                                self.JournalEntry.Enter(app.user.userName());
+                                flagData(true);
                             }
-                            flagData(true);
                         }, function (e) {
                             flagData(false);
                             app.message(e);
