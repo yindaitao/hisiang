@@ -79,7 +79,7 @@ define(['Enumerator', 'QuestionModel'],
                                         if (response.RecordCount >= 1) {
 
                                             Common.Utilities.InitNewObject(myModel.Question, response.data[0], self.Question);
-                                            
+
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -139,7 +139,7 @@ define(['Enumerator', 'QuestionModel'],
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.DiscoverDatetime((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                
+
             }
 
 
@@ -226,7 +226,7 @@ define(['Enumerator', 'QuestionModel'],
                         app.message("请输入问题标题");
                         return false;
                     }
-                    
+
                     Common.Utilities.ajax("api/Question/Save", ko.toJSON(self.Question),
                         //执行成功
                         function (response) {
@@ -242,7 +242,7 @@ define(['Enumerator', 'QuestionModel'],
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
-                                
+
                                 self.closing();
                                 app.loading(false);
                                 if (options.callback) {
@@ -284,13 +284,13 @@ define(['Enumerator', 'QuestionModel'],
             //已解决
             self.solveEvent = function () {
                 try {
-                        self.Question.SolveDatetime((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                        self.Question.Closed("Yes");
-                        self.saveEvent();
-                    
-                    
+                    self.Question.SolveDatetime((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                    self.Question.Closed("Yes");
+                    self.saveEvent();
 
-                    
+
+
+
                 } catch (e) {
                     app.message(e);
                 }

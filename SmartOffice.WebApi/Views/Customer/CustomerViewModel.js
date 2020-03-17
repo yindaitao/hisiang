@@ -474,7 +474,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        console.log();
                         if (Common.Utilities.isEmpty(self.Customer.CustCode())) {
                             app.message("请输入公司编码");
                             return false;
@@ -517,6 +516,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
+                                    self.closing();
                                     app.loading(false);
                                     if (options.callback) {
                                         options.callback();
