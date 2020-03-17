@@ -102,7 +102,7 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                                 if (MsgContent().length > (n + 1)) {
                                     n++;
                                 }
-                                if (MsgContent().length === (n + 1)) {
+                                if (MsgContent().length === n) {
                                     n = 0;
                                 }
                                 Common.Utilities.InitNewObject(myModel.MessageRecords, MsgContent()[n], self.messageRecord);

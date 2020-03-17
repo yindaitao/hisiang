@@ -243,7 +243,6 @@ define(['Enumerator', 'ReportModel'],
                                                 },
                                                 searchEvent: function () {
                                                     try {
-                                                        console.log("------------------");
                                                         //报表查询参数对象
                                                         var reportParameterSalectObject = this;
                                                         //查询条件
