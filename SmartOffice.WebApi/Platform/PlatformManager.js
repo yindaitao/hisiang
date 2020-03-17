@@ -18,6 +18,7 @@
         PersonalProfile: "/PersonalProfile/PersonalProfile",
         ApprovalStageListViewModel: "/MagicBox.System/ApprovalStage/ApprovalStageListViewModel",
         ApprovalTemplateListViewModel: "/MagicBox.System/ApprovalTemplate/ApprovalTemplateListViewModel",
+        DepBaseAuthorizationViewModel: "/MagicBox.System/DepBaseAuthorization/DepBaseAuthorizationViewModel",
         ApprovalNoteListViewModel: "/MagicBox.System/ApprovalNote/ApprovalNoteListViewModel",
         ChatViewModel: "/Chat/chatViewModel",
         firstPageViewModel: "/firstPage/firstPage",
@@ -32,17 +33,17 @@
         router: "router"
     }
 });
-define(['Layout', 'MagicBoxGridview','zTreeSelect', 'Menu', 'UserListViewModel', 'ChangedPassword', 'OrganizationListViewModel', 'Authorization'
+define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel', 'ChangedPassword', 'OrganizationListViewModel', 'Authorization'
     , 'ReportManager', 'ReportEditor', 'ReportViewer', 'InitializeViewModel', 'Debug', 'PersonalProfile',
     /*=====================================================================================*/
-    "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
+    "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'DepBaseAuthorizationViewModel', 'ApprovalNoteListViewModel',
     "ChatViewModel", "firstPageViewModel", "CompanyListViewModel", "MessageRecordsListModel", "RoleListViewModel", "BusinessObjectListViewModel",
     'AlertListViewModel', 'PrintReportListViewModel', 'WMTemplateListViewModel'
 ],
     function (Layout, MagicBoxGridview, zTreeSelect, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
         , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug, PersonalProfile
         /*=====================================================================================*/
-        , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, ApprovalNoteListViewModel,
+        , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, DepBaseAuthorizationViewModel, ApprovalNoteListViewModel,
         ChatViewModel, firstPageViewModel, CompanyListViewModel, MessageRecordsListModel, RoleListViewModel, BusinessObjectListViewModel,
         AlertListViewModel, PrintReportListViewModel, WMTemplateListViewModel
     ) {
@@ -120,6 +121,8 @@ define(['Layout', 'MagicBoxGridview','zTreeSelect', 'Menu', 'UserListViewModel',
 
                 //注册
                 var BusinessModelRegister = function (ModelCode, ModelName) {
+                    console.log("看下ModelCode");
+                    console.log(ModelCode);
                     var modelId = app.newGuid(ModelCode);
                     switch (ModelCode) {
                         case "Menu":
@@ -153,6 +156,18 @@ define(['Layout', 'MagicBoxGridview','zTreeSelect', 'Menu', 'UserListViewModel',
                                 modelType: ModelCode,
                                 htmlURL: "MagicBox.System/Organization/OrganizationList.html",
                                 factory: OrganizationListViewModel,
+                                initialize: function (mySelf) {
+                                    mySelf.initialize();
+                                }
+                            });
+                            break;
+                        case "DepBaseAuthorization":
+                            //部门基本权限
+                            app.register({
+                                modelId: modelId,
+                                modelType: ModelCode,
+                                htmlURL: "MagicBox.System/DepBaseAuthorization/DepBaseAuthorization.html",
+                                factory: DepBaseAuthorizationViewModel,
                                 initialize: function (mySelf) {
                                     mySelf.initialize();
                                 }
