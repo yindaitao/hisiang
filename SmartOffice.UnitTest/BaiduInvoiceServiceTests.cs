@@ -32,7 +32,7 @@ namespace MagicBox.InvoiceParserSerivces.Tests
         public void ImageParserTest()
         {
             //BaiduInvoiceService.ImageParser("ImagesBox/2020-03/FC2467FBE7824542A2354480CB907FB3-20200313140530568.jpg");
-             BaiduInvoiceService.ImageParser("ImagesBox/2020-03/ticket.jpg");
+             BaiduInvoiceService.ImageParser("ImagesBox/2020-03/invice.jpg");
             Assert.Fail();
         }
     }
