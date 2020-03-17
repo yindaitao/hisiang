@@ -302,34 +302,19 @@ define(['Enumerator', 'JournalEntryModel', 'JournalEntryCashFlowViewModel'],
                 //显示现金流
                 self.showCashflowEvent = function (line) {
                     try {
-                        if (self.JournalEntry.UIStatus() === "New") {
-                            app.loading(true);
-                            var args = {
-                                app: app,
-                                modelForm: true,
-                                Method: "Search",
-                                BusinessObjectName: "JournalEntryCashFlow",
-                                BusinessObjectType: JournalEntryCashFlowViewModel,
-                                html: "Views/JournalEntry/JournalEntryCashFlow.html",
-                                Models: line.JournalEntryLineCashFlows,
-                                baseObject: line,
-                                baseBO: options.baseObject
-                            };
-                            Common.Utilities.show(args);
-                        } else {
-                            //app.loading(true);
-                            //var args = {
-                            //    app: app,
-                            //    modelForm: true,
-                            //    Method: "Search",
-                            //    BusinessObjectName: "JournalEntryCashFlow",
-                            //    BusinessObjectType: JournalEntryCashFlowViewModel,
-                            //    html: "Views/JournalEntry/JournalEntryCashFlow.html",
-                            //    Models: null,
-                            //    baseObject: line
-                            //};
-                            //Common.Utilities.show(args);
-                        }
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            modelForm: true,
+                            Method: "Search",
+                            BusinessObjectName: "JournalEntryCashFlow",
+                            BusinessObjectType: JournalEntryCashFlowViewModel,
+                            html: "Views/JournalEntry/JournalEntryCashFlow.html",
+                            Models: line.JournalEntryLineCashFlows,
+                            baseObject: line,
+                            UIStatus: self.JournalEntry.UIStatus
+                        };
+                        Common.Utilities.show(args);
                     } catch (e) {
                         app.message(e);
                     }
