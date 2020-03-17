@@ -153,9 +153,6 @@
                                 <li class="active">
                                     <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">基本信息</a>
                                 </li>
-                                <li>
-                                    <a href="#HtmlStringTemplate-Terms-tabinfo">发票明细</a>
-                                </li>
                                 <li data-bind="visible:ReceiptInvoiceRequest.isFirstMoney() === 'Payment'">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo">来源单据</a>
                                 </li>
@@ -288,124 +285,7 @@
             </div>-->
                                     </div>
                                 </div>
-                                <!--收款开票-发票明细-->
-                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade">
-                                    <div class="panel-tab">
-                                        <div class="row">
-                                            <div class="row">
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
-                                            </div>
-                                            <hr />
-                                            <div id="HtmlStringTemplate-gridview" class="ReceiptInvoiceRequestLines-gridview">
-                                                <table>
-                                                    <thead>
-                                                        <tr>
-                                                            <th width="30">#</th>
-                                                            <th width="70">金额</th>
-                                                            <th width="106">附件</th>
-                                                            <th width="180">发票类型</th>
-                                                            <th width="90">开票日期</th>
-                                                            <th width="80">不含税金额</th>
-                                                            <th width="60">税额</th>
-                                                            <th width="90">发票代码</th>
-                                                            <th width="90">发票号码</th>
-                                                            <th width="100">备注</th>
-                                                            <th width="40">张数</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody data-bind="foreach:ReceiptInvoiceRequest.ReceiptInvoiceRequestLines">
-                                                        <tr>
-                                                            <th width="30" data-bind="text:$index()+1"></th>
-
-                                                            <td width="70">
-                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                                            </td>
-                                                            <td width="106">
-                                                                <!--ko if:Common.Utilities.isEmpty(Imgs()) -->
-                                                                <div class="row">
-                                                                    <div class="col-sm-6">
-                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
-                                                                                   params="element:'HtmlStringTemplate-upload-'+$index()
-                                                                           ,title:'上传发票'
-                                                                           ,uploadType:'invoice'
-                                                                           ,autoClosedUploadForm:true
-                                                                           ,successCallback:Common.BusinessLogic.uploadComplatedEvent.bind($data,$data)
-                                                                           ,enable:($parent.OrderDisable()===false">
-                                                                        </my-upload>
-                                                                    </div>
-                                                                    <div class="col-sm-6">
-                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
-                                                                                   params="element:'HtmlStringTemplate-upload-'+$index()
-                                                                           ,title:'手机上传'
-                                                                           ,buttonClickEvent:Common.BusinessLogic.showUploaderQRCodeEvent.bind($data,$data)
-                                                                           ,enable:($parent.OrderDisable()===false && $parent.ReceiptInvoiceRequest.isFirstMoney() !== 'Payment') || ($parent.ReceiptInvoiceRequest.isFirstMoney() === 'Payment')">
-                                                                        </my-upload>
-                                                                    </div>
-                                                                </div>
-                                                                <!-- /ko -->
-                                                                <!--ko if:Common.Utilities.isEmpty(Imgs())===false -->
-
-                                                                <my-fileuri params="element:'HtmlStringTemplate-fileuri',
-                                                                                                bindFileName:ImgName,
-                                                                                                bindFilePath:Imgs">
-                                                                </my-fileuri>
-
-                                                                <!-- /ko -->
-                                                            </td>
-                                                            <td width="180">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
-                                                                                   ,bindField:VatName
-                                                                                   ,bindTitle:'发票类型'
-                                                                                   ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
-                                                                                   ,enable:($parent.OrderDisable()===false && $parent.ReceiptInvoiceRequest.isFirstMoney() !== 'Payment') || ($parent.ReceiptInvoiceRequest.isFirstMoney() === 'Payment')">
-                                                                </my-inputselectbox>
-                                                            </td>
-
-                                                            <td width="90">
-                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1)
-                                                                                 ,bindField:InvoiceDate
-                                                                                 ,bindTitle:'发票日期'
-                                                                                 ,enable:($parent.OrderDisable()===false && $parent.ReceiptInvoiceRequest.isFirstMoney() !== 'Payment') || ($parent.ReceiptInvoiceRequest.isFirstMoney() === 'Payment')">
-                                                                </my-inputdatebox>
-                                                            </td>
-                                                            <td width="80">
-                                                                <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.ReceiptInvoiceRequest.isFirstMoney() !== 'Payment') || ($parent.ReceiptInvoiceRequest.isFirstMoney() === 'Payment')" />
-                                                            </td>
-                                                            <td width="60">
-                                                                <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.ReceiptInvoiceRequest.isFirstMoney() !== 'Payment') || ($parent.ReceiptInvoiceRequest.isFirstMoney() === 'Payment')" />
-                                                            </td>
-                                                            <td width="90">
-                                                                <input type="text" class="input-xs" data-bind="value:InvoiceCode,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.ReceiptInvoiceRequest.isFirstMoney() !== 'Payment') || ($parent.ReceiptInvoiceRequest.isFirstMoney() === 'Payment')" />
-                                                            </td>
-                                                            <td width="90">
-                                                                <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.ReceiptInvoiceRequest.isFirstMoney() !== 'Payment') || ($parent.ReceiptInvoiceRequest.isFirstMoney() === 'Payment')" />
-                                                            </td>
-                                                            <td width="100">
-                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.ReceiptInvoiceRequest.isFirstMoney() !== 'Payment') || ($parent.ReceiptInvoiceRequest.isFirstMoney() === 'Payment')" />
-                                                            </td>
-                                                            <td width="40">
-                                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                    <tfoot>
-                                                        <tr>
-                                                            <td colspan="1"></td>
-                                                            <td data-bind="text:sum.costAmountTotal"></td>
-                                                            <td colspan="3"></td>
-                                                            <td data-bind="text:sum.AmountBeforeVatTotal"></td>
-                                                            <td data-bind="text:sum.AmountVatTotal"></td>
-                                                            <td colspan="3"></td>
-                                                            <td data-bind="text:sum.costQtyTotal"></td>
-                                                        </tr>
-                                                    </tfoot>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                               
                                 <!-- 来源单据-->
                                 <!--【业务订单-先票后款】【收款单--未开票】-->
                                 <div id="HtmlStringTemplate-Stages-tabinfo" class="tab-pane fade">
@@ -459,6 +339,7 @@
                                                             <th width="100">规格型号</th>
                                                             <th width="80">单位</th>
                                                             <th width="80">数量</th>
+                                                            <th width="100">金额</th>
                                                             <th width="100">备注</th>
                                                         </tr>
                                                     </thead>
@@ -476,6 +357,9 @@
                                                             </td>
                                                             <td width="80">
                                                                 <input type="text" data-bind="value:Num,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="100">
+                                                                <input type="text" data-bind="value:Amount,valueUpdate:'afterkeydown'">
                                                             </td>
                                                             <td width="100">
                                                                 <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">

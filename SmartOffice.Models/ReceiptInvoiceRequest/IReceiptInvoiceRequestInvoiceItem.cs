@@ -31,6 +31,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.Int32?  Num { get; set; }
         
+        /// <summary>
+        /// 开票金额
+        /// </summary>
+        System.Decimal  Amount { get; set; }
+        
         #endregion
         #region Collection
 		

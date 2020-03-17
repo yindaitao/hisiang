@@ -29,6 +29,21 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
             //菜单
             self.dataModel = ko.observableArray();
 
+            //列表
+            self.TreeView = new MagicBox.TreeSelect();
+
+            //上级名称
+            self.ParentName = ko.observable("");
+
+            //编辑者
+            self.editor = new myModel.Menu({});
+
+            //存放选中节点
+            self.SelectNode = ko.observable({});
+            self.SelectNodeItem = {};
+
+            var flagData = ko.observable(false);
+
             //加载数据
             var dataLoading = function () {
                 app.loading(true);
@@ -76,21 +91,56 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
             //初始化
             self.initialize = function () {
                 try {
-                    MagicBox.Tree.initializer("#" + self.modelId + "-Menutree");
-                    dataLoading();
+                    //MagicBox.Tree.initializer("#" + self.modelId + "-Menutree");
+                    //dataLoading();
                     //给菜单绑定单击事件
-                    $("#" + self.modelId + "-Menutree").delegate(".nodeClick", "click", function () {
-                        var treeNode = ko.contextFor(this);
-                        selectedItem(treeNode.$parent, treeNode.$data);
-                    });
+                    //$("#" + self.modelId + "-Menutree").delegate(".nodeClick", "click", function () {
+                    //    var treeNode = ko.contextFor(this);
+                    //    selectedItem(treeNode.$parent, treeNode.$data);
+                    //});
+
+                    //setTimeout(function () {
+                    //    self.TreeView.init();
+                    //}, 1000);
+                    //$(document).bind('DOMNodeInserted', function (e) {
+                    //    console.log("aaaaaaaaaarrrrrrrrr");
+                    //    console.log(e);
+                    //    self.TreeView.init();
+                    //});
+                    self.RefreshTreeView();
+                    flagData(true);
                 }
                 catch (e) {
                     app.message(e);
                 }
             };
 
-            //编辑者
-            self.editor = new myModel.Menu("");
+            self.RefreshTreeView = function () {
+                Common.Utilities.ajax("api/Menu/GetAllMenuTree", JSON.stringify(""), function (response) {
+                    self.TreeView.initializer({
+                        TreeId: self.modelId + "-ztreeselect",
+                        view: { selectedMulti: false },
+                        check: { enable: false },
+                        data: {
+                            simpleData: { enable: true }
+                        },
+                        edit: { enable: false },
+                        zNodes: response,
+                        callback: {
+                            onClick: function (event, treeId, treeNode, clickFlag) {
+                                self.SelectNode({ Code: treeNode.id, Name: treeNode.name, IsParent: treeNode.isParent });
+                                self.editor.Parent(treeNode.id);
+                                self.ParentName(treeNode.name);
+                                self.SelectNodeItem = treeNode;
+                            }
+                        }
+                    });
+                    self.TreeView.init();
+                    app.loading(false);
+                }, function (error) {
+                    app.message(error);
+                });
+            };
 
             //生成部门编码
             var GetMenuCode = function (parentCode) {
@@ -103,6 +153,13 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
             //保存
             self.SaveNode = function () {
                 try {
+                    if (self.editor.UIStatus() === "New") {
+                        self.editor.Parent(self.SelectNode().Code);
+                    }
+                    if (self.editor.UIStatus() === "Modify" && self.editor.Code() !== self.SelectNode().Code) {
+                        self.editor.Parent(self.SelectNode().Code);
+                    }
+
                     app.loading(true);
                     $.ajax({
                         url: "/api/Menu/Save",
@@ -112,11 +169,13 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                         data: ko.toJSON(self.editor)
                     }).done(function (response) {
                         if (response.RecordCount >= 1) {
-                            currentItem.UIStatus("Original");
-                            self.isDelete(false);
-                            self.isAdd(false);
+                            //currentItem.UIStatus("Original");
+                            //self.isDelete(false);
+                            //self.isAdd(false);
                             myModel.Status(false);
-                            toastr.success('保存成功!');app.loading(false);
+                            toastr.success('保存成功!');
+                            self.RefreshTreeView();
+                            app.loading(false);
                         }
                         else {
                             app.message(response.data);
@@ -150,7 +209,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                                 children.remove(currentItem);
                                 self.isDelete(false);
                                 myModel.Status(false);
-                                toastr.success('保存成功!');app.loading(false);
+                                toastr.success('保存成功!'); app.loading(false);
                             }
                             else {
                                 app.message(response.data);
@@ -162,6 +221,88 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                 } catch (e) {
                     app.message(e);
                 }
+            };
+
+            //添加节点
+            self.AddMenu = function () {
+                if (Common.Utilities.isEmpty(self.SelectNode())) {
+                    toastr.warning("请选择一项父级节点");
+                    return false;
+                }
+                CreateNewObject(myModel.Menu, "", self.editor);
+                self.editor.Activated("Yes");
+                self.editor.MenuType("User");
+                self.editor.MenuDataType("Object");
+                self.isSave(true);
+                flagData(true);
+            };
+
+            //编辑节点
+            self.EditNode = function () {
+                if (Common.Utilities.isEmpty(self.SelectNode())) {
+                    toastr.warning("请选择一项节点进行编辑");
+                    return false;
+                }
+                self.ParentName("");
+                if (!Common.Utilities.isEmpty(self.SelectNodeItem.getParentNode())) {
+                    self.ParentName(self.SelectNodeItem.getParentNode().name);
+                }
+                var criteria = {
+                    type: options.Method,
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "Code", Operation: "EQUAL", ConditionValue: self.SelectNode().Code }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/Menu/GetRecord", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.Menu, response.data[0], self.editor);
+                        self.editor.UIStatus("Modify");
+                        self.isSave(true);
+                    }
+                    flagData(true);
+                }, function (error) {
+                    app.message(error);
+                });
+            };
+
+            //删除节点
+            self.DeleteNode = function () {
+                if (Common.Utilities.isEmpty(self.SelectNode())) {
+                    toastr.warning("请选择一项节点进行删除");
+                    return false;
+                }
+                if (self.SelectNode().IsParent) {
+                    toastr.warning("有子节点，请先删除子节点");
+                    return false;
+                }
+                app.message("确认要删除此节点？", "YesNo", function (result) {
+                    if (result) {
+                        app.loading(true);
+                        var criteria = {
+                            type: options.Method,
+                            Parameter: {
+                                Conditions: [
+                                    { FieldName: "Code", Operation: "EQUAL", ConditionValue: self.SelectNode().Code }
+                                ]
+                            }
+                        };
+                        Common.Utilities.ajax("api/Menu/GetRecord", JSON.stringify(criteria), function (response) {
+                            if (response.RecordCount >= 1) {
+                                Common.Utilities.InitNewObject(myModel.Menu, response.data[0], self.editor);
+                                self.editor.UIStatus("Modify");
+                                self.editor.Activated("No");
+                                self.editor.Parent(self.SelectNode().Code);
+                                self.SaveNode();
+                            }
+                            flagData(true);
+                        }, function (error) {
+                            flagData(false);
+                            app.message(error);
+                        });
+                    }
+                });
             };
 
             //添加节点
@@ -252,9 +393,21 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
             //父节点名称
             self.parentName = ko.observable();
 
-            var parent = null
+            var parent = null;
             var currentItem = null;
             var children = null;
+
+            //新对象
+            //新对象初始化赋值
+            var CreateNewObject = function (jsModel, data, bindUIModel) {
+                Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
+                bindUIModel.UIStatus("New");
+                bindUIModel.CreatorId(app.user.userId());
+                bindUIModel.Creator(app.user.userName());
+                bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.CompanyId(app.user.company());
+                bindUIModel.CompanyName(app.user.companyname());
+            };
 
 
             //选中项目
@@ -380,7 +533,6 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                                         var thisSelf = this;
                                         var element = $(treeId + ".tree .selectedItem");
                                         var line = ko.dataFor(element[0]);
-                                        console.log(line);
                                         self.User.OrganizationCode(line.code());
                                         self.User.OrganizationName(line.name());
                                         thisSelf.closing();
@@ -452,7 +604,6 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                                         var thisSelf = this;
                                         var element = $(treeId + ".tree .selectedItem");
                                         var line = ko.dataFor(element[0]);
-                                        console.log(line);
                                         self.User.CompanyId(line.code());
                                         self.User.CompanyName(line.name());
                                         thisSelf.closing();
