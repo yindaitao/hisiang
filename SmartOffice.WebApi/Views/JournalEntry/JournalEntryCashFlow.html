@@ -13,24 +13,16 @@
                 </div>
                 <div class="viewform-body">
                     <div class="JournalEntryCashFlow-frame">
+
                         <div class="row">
-                            <div class="col-sm-1">
-                                <label class="control-label">科目:</label>
+                            <div class="col-sm-3">
+                                <button class="btn btn-default btn-xs" data-bind="click:newEvent">添加</button>
+                                <button class="btn btn-default btn-xs" data-bind="click:deleteEvent">删除</button>
                             </div>
-                            <div class="col-sm-2">
-                                <label class="control-label text-success" data-bind="text:AcctCode">科目</label>
-                            </div>
-                            <div class="col-sm-8">
-                                <label class="control-label text-success" data-bind="text:AcctName">科目</label>
+                            <div class="col-sm-9">
+                                <label class="control-label text-success" data-bind="text:'金额：'+Amount()+'     科目：'+AcctCode()+' - '+AcctName()"></label>
                             </div>
                         </div>
-                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
-                                            ,newEvent:newEvent
-                                            ,deleteEvent:deleteEvent
-                                            ,isSave:isSave
-                                            ,saveEvent:saveEvent"></my-listfromtoolbar>
-                        <hr>
-
                         <div class="row">
                             <div id="HtmlStringTemplate-gridview" class="JESettingCashFlow-gridview">
                                 <table>
