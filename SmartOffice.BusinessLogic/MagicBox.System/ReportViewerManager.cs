@@ -486,7 +486,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        public MemoryStream DownLoad(WebApiRequest request, int CurrentUserId)
+        public MemoryStream DownLoad(WebApiRequest request, int CurrentUserId, string Organization = null)
         {
             try
             {
@@ -497,9 +497,9 @@ namespace MagicBox.BusinessLogic
                 var report = GetReportObject(reportParameter.ReportId);
                 if (report.ReportContent == null) return null;
                 //分支
-                var branchId = UserManager.GetUser(CurrentUserId).OrganizationCode;
+                var branchId = UserManager.GetUser(CurrentUserId).CompanyId;
                 //数据
-                var table = ReportData(report.ReportContent, reportParameter.ReportParameters, CurrentUserId, branchId);
+                var table = ReportData(report.ReportContent, reportParameter.ReportParameters, CurrentUserId, branchId, Organization);
                 MemoryStream stream = null;
                 if (string.IsNullOrEmpty(report.TemplateFilePath))
                 {

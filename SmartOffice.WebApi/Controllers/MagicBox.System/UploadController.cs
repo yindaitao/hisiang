@@ -24,7 +24,7 @@ namespace MagicBox.Controllers
     /// 上传文件
     /// </summary>
     [Authorize]
-    public class UploadController : ApiController
+    public class UploadController : ApiControllerManager
     {
         #region upload
         /// <summary>
@@ -299,7 +299,7 @@ namespace MagicBox.Controllers
             }
             #endregion
             //文件存放的地址
-            var filePath = AppDomain.CurrentDomain.BaseDirectory + "\\ExternalDlls";
+            var filePath = AppDomain.CurrentDomain.BaseDirectory + "\\ExternalDlls\\" + BranchId;
             var provider = new MyStreamOldFileProvider(filePath);
             try
             {
