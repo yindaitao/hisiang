@@ -58,6 +58,27 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 获取账户信息
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Customer/GetCustomerAccounts")]
+        public WebApiResponse GetCustomerAccounts(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new CustomerManager();
+                return manager.GetCustomerAccounts(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>

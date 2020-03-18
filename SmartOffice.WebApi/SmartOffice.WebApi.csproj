@@ -980,6 +980,7 @@
     <Compile Include="Controllers\ContactController.cs" />
     <Compile Include="Controllers\IndustryController.cs" />
     <Compile Include="Controllers\KnowladgeController.cs" />
+    <Compile Include="Controllers\MagicBox.System\DepBaseAuthorizationController.cs" />
     <Compile Include="Controllers\PropertyController.cs" />
     <Compile Include="Controllers\ProvinceController.cs" />
     <Compile Include="Controllers\EventController.cs" />

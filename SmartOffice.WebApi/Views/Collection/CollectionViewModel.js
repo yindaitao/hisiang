@@ -409,8 +409,11 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                     //添加行
                     self.newSourceEvent = function () {
                         try {
-
-                            var conds = [];
+                            var conds = [
+                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
+                                { FieldName: "OpenAmount", Operation: "GRATER_THAN", ConditionValue: "0", Relationship: "AND" }
+                            ];
                             var args = {
                                 url: "api/ReceiptInvoice/GetRecords",
                                 isSingle: false,
@@ -422,6 +425,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                         { name: "ObjectType", description: "单据类型", width: 100 },
                                         { name: "DocEntry", description: "开票单号", width: 100 },
                                         { name: "Amount", description: "开票金额", width: 100 },
+                                        { name: "OpenAmount", description: "未清金额", width: 100 },
                                         { name: "Remarks", description: "备注", width: 100 },
                                     ]
                                 },
@@ -431,6 +435,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                     myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
                                     myself.Amount = ko.observable(entity.Amount);
+                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
                                     myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
@@ -446,6 +451,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
                                             Amount: selectedData.Amount,
+                                            OpenAmount: selectedData.OpenAmount,
                                             Remarks: selectedData.Remarks,
                                             UIStatus: "New"
                                         }, false);

@@ -70,6 +70,10 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new EmployeeManager();
+                if (Entity.UIStatus == Enumerator.emUIStatus.New)
+                {
+                    manager.AddDefaultAuthorization(Entity, CurrentUserId);
+                }
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)

@@ -96,6 +96,7 @@
     <Compile Include="ContactManager.cs" />
     <Compile Include="IndustryManager.cs" />
     <Compile Include="JournalEntryViewManager.cs" />
+    <Compile Include="MagicBox.System\DepBaseAuthorizationManager.cs" />
     <Compile Include="PropertyManager.cs" />
     <Compile Include="ProvinceManager.cs" />
     <Compile Include="EventManager.cs" />
