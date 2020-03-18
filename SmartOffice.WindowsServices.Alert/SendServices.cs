@@ -31,27 +31,27 @@ namespace SmartOffice.WindowsServices.Alert
                     var dtAttachment = db.ExecuteDataTable(alert.QueryString);
                     if (dtAttachment.Rows.Count > 0)
                     {
+                        var emailContent = string.Empty;
+                        if (string.IsNullOrEmpty(alert.EmailContent) == false)
+                        {
+                            emailContent = db.ExecuteScalar(alert.EmailContent).ToString();
+                        }
                         switch (alert.AlertUserType)
                         {
                             case emAlertUserType.ByMatrix:
                                 #region 按表格内容发送邮件文件内容
-                                sendMessage(alert.Name, dtAttachment, alert.ColNameForUser, alert.ColNameForContent, alert.ColNameForEmail);
+                                sendMessage(alert.Name, emailContent, dtAttachment, alert.ColNameForUser, alert.ColNameForContent, alert.ColNameForEmail);
                                 #endregion
                                 break;
                             case emAlertUserType.BySpecify:
                                 #region 按指定人员发送表格数据
                                 //在站内消息和微信都显示一个合计数据，邮件显示明细数据
                                 var content = $"您有【{dtAttachment.Rows.Count.ToString()}】条数据未处理，请及时登陆进行进行操作处理。";
-                                sendMessage(alert.AlertLines, alert.Name, content, dtAttachment);
+                                sendMessage(alert.AlertLines, alert.Name, emailContent + content, dtAttachment);
                                 #endregion
                                 break;
                             case emAlertUserType.ByEmail:
                                 #region 给指定邮箱发邮件文本或表格
-                                var emailContent = string.Empty;
-                                if (string.IsNullOrEmpty(alert.EmailContent) == false)
-                                {
-                                    emailContent = db.ExecuteScalar(alert.EmailContent).ToString();
-                                }
                                 //显示查询语句详细内容
                                 sendMessage(alert.EmailAddress, alert.Name, emailContent, dtAttachment);
                                 #endregion
@@ -67,19 +67,21 @@ namespace SmartOffice.WindowsServices.Alert
                 else
                 {
                     #region 按文本内容显示
-                    var content = db.ExecuteScalar(alert.QueryString);
+                    var content = string.Empty;
+                    content += db.ExecuteScalar(alert.EmailContent).ToString();
+                    content += db.ExecuteScalar(alert.QueryString).ToString();
                     if (content != null)
                     {
                         switch (alert.AlertUserType)
                         {
                             case emAlertUserType.BySpecify:
                                 #region 按指定人员 
-                                sendMessage(alert.AlertLines, alert.Name, content.ToString());
+                                sendMessage(alert.AlertLines, alert.Name, content);
                                 #endregion
                                 break;
                             case emAlertUserType.ByEmail:
                                 #region 按指定邮箱发送邮件                                      
-                                sendMessage(alert.EmailAddress, alert.Name, content.ToString());
+                                sendMessage(alert.EmailAddress, alert.Name, content);
                                 #endregion
                                 break;
                         }
@@ -144,7 +146,7 @@ namespace SmartOffice.WindowsServices.Alert
         /// <param name="dt"></param>
         /// <param name="colNameForUserId"></param>
         /// <param name="colNameForContent"></param>
-        private static void sendMessage(string subject, DataTable dt, string colNameForUserId, string colNameForContent, string colNameForEmail)
+        private static void sendMessage(string subject, string content, DataTable dt, string colNameForUserId, string colNameForContent, string colNameForEmail)
         {
             var oaURL = ConfigurationManager.AppSettings["SOUrl"];
             var oaUser = ConfigurationManager.AppSettings["SOUser"];
@@ -162,7 +164,7 @@ namespace SmartOffice.WindowsServices.Alert
                         {
                             toUser = Convert.ToInt32(row[colNameForUserId].ToString()),
                             subject = subject,
-                            content = row[colNameForContent].ToString(),
+                            content = content + row[colNameForContent].ToString(),
                             WechatCurrentDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"),
                             toMailAddress = colNameForEmail == null ? null : row[colNameForEmail].ToString()
                         };

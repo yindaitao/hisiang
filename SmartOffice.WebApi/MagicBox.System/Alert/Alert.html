@@ -211,15 +211,30 @@
                                         <div id="HtmlStringTemplate-Query-tabinfo" class="tab-pane fade in active">
                                             <div class="panel-tab Alert-panel-tab">
                                                 <div class="row">
-                                                    <div class="col-sm-4">
-                                                        <textarea class="form-control input-xs" rows="14" placeholder="SQL语句"
-                                                                  data-bind="value:Alert.EmailContent,valueUpdate:'afterkeydown'"></textarea>
-                                                        <label class="bg-success text-danger">此处必需是SQL语句；例如：SELECT N‘此处添加SQL语句’ AS [EmailContent]</label>
+                                                    <div class="row">
+                                                        <div class="col-sm-12">
+                                                            <label class="bg-success text-danger">此处必需是SQL语句；例如：SELECT N‘此处添加SQL语句’ AS [Content]</label>
+                                                        </div>
                                                     </div>
-                                                    <div class="col-sm-8">
-                                                        <label class="bg-success text-danger">此处必需是SQL语句；例如：SELECT N‘此处添加SQL语句’ AS [Content]</label>
-                                                        <textarea class="form-control input-xs" rows="14" placeholder="SQL语句"
-                                                                  data-bind="value:Alert.QueryString,valueUpdate:'afterkeydown'"></textarea>
+                                                    <div class="row">
+                                                        <div class="row">
+                                                            <div class="col-sm-4">
+                                                                <label class="text-danger">邮件内容</label>
+                                                            </div>
+                                                            <div class="col-sm-8">
+                                                                <label class="text-danger">附件表格</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-sm-4">
+                                                                <textarea class="form-control input-xs" rows="14" placeholder="邮件内容"
+                                                                          data-bind="value:Alert.EmailContent,valueUpdate:'afterkeydown'"></textarea>
+                                                            </div>
+                                                            <div class="col-sm-8">
+                                                                <textarea class="form-control input-xs" rows="14" placeholder="附件表格"
+                                                                          data-bind="value:Alert.QueryString,valueUpdate:'afterkeydown'"></textarea>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
