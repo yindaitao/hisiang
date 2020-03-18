@@ -117,6 +117,22 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <!-- ko if:Collection.UIStatus() === "New" -->
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">客户类型</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emCustType
+                                                        ,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:Collection.CustType
+                                                        ,optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
                                             <div class="row">
                                                 <div class="col-sm-2">
                                                     <label class="control-label">付款公司</label>
@@ -439,7 +455,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <textarea class="form-control input-xs" rows="3" data-bind="value:Collection.Remarks,valueUpdate:'afterkeydown'" placeholder="支出凭单备注"></textarea>
+                                                <textarea class="form-control input-xs" rows="3" data-bind="value:Collection.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                             </div>
                                         </div>
                                     </div>

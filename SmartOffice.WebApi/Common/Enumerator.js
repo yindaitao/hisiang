@@ -585,6 +585,11 @@ var Enumerator = {
         { Code: "Special", Value: "S", Name: "专票", },
         { Code: "General", Value: "G", Name: "普票", },
     ]),
+    //客户类型
+    emCustType: ko.observableArray([
+        { Code: "BranchOffice", Value: "B", Name: "内部往来", },
+        { Code: "OtherOffice", Value: "O", Name: "客户", },
+    ]),
 
 };
 

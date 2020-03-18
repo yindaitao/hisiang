@@ -1278,6 +1278,22 @@ namespace SmartOffice
             [Description("普票")]
             General,
         }
+
+        /// <summary>
+        /// 客户类型
+        /// </summary>
+        public enum emCustType
+        {
+
+            [Value("B")]
+            [Description("内部往来")]
+            BranchOffice,
+
+            [Value("O")]
+            [Description("客户")]
+            OtherOffice,
+
+        }
     }
 }
 
