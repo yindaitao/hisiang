@@ -203,9 +203,15 @@
                                                     <div class="col-sm-2">
                                                         <label class="control-label">发票抬头</label>
                                                     </div>
-                                                    <div class="col-sm-10">
-                                                        <input class="form-control input-xs" type="text" placeholder="发票抬头" data-bind="disable:ReceiptInvoiceRequest.ApproveStatus()==='Pending',value:ReceiptInvoiceRequest.InvoiceTitle,valueUpdate:'afterkeydown',
+                                                    <div class="col-sm-10" data-bind="disable:ReceiptInvoiceRequest.ApproveStatus()==='Pending',value:ReceiptInvoiceRequest.InvoiceTitle,valueUpdate:'afterkeydown',
                                                                css:{requireVerification:Common.Utilities.isEmpty(ReceiptInvoiceRequest.InvoiceTitle())}">
+                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:ReceiptInvoiceRequest.InvoiceTitle
+                                                               ,bindTitle:'发票抬头'
+                                                               ,selectEvent:selectAccountEvent.bind(ReceiptInvoiceRequest,ReceiptInvoiceRequest,null)
+                                                               ,changedEvent:changeAccountEvent.bind(ReceiptInvoiceRequest,ReceiptInvoiceRequest)
+                                                               ,enable:OrderDisable()===false">
+                                                        </my-inputselectbox>
                                                     </div>
                                                 </div>
                                                 <!--第三行-->

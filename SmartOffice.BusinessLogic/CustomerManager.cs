@@ -141,6 +141,28 @@ namespace SmartOffice.BusinessLogic
             //throw new NotImplementedException();
         }
 
+        /// <summary>
+        /// 获取账户信息
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetCustomerAccounts(WebApiRequest request)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            if (cri.Conditions.Where(key => key.FieldName == "CustCode").Count() <= 0)
+            {
+                throw new Exception("请选择客户公司");
+            }
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<ICustomerInvoice>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            return new WebApiResponse
+            {
+                RecordCount = result.BusinessObjects.Count,
+                data = result.BusinessObjects
+            };
+        }
+
 
         /// <summary>
         /// 验证是否有请求数据

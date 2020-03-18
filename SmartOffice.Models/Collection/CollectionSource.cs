@@ -117,6 +117,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 基础单据类型
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]
+        public System.String BaseType
+        {
+            get { return this.GetPropertyValue<System.String>("BaseType"); }
+            set { this.SetPropertyValue<System.String>("BaseType", value); }
+        }
+        
+        /// <summary>
         /// 单据号
         /// </summary>
         [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(String))]
@@ -134,6 +144,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
+        }
+        
+        /// <summary>
+        /// 未清金额
+        /// </summary>
+        [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal))]
+        public System.Decimal? OpenAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("OpenAmount"); }
+            set { this.SetPropertyValue<System.Decimal?>("OpenAmount", value); }
         }
         
         /// <summary>

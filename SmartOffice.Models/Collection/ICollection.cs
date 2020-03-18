@@ -124,7 +124,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 未清金额
         /// </summary>
-        System.Decimal  OpenAmount { get; set; }
+        System.Decimal?  OpenAmount { get; set; }
         
         /// <summary>
         /// 金额
@@ -199,7 +199,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 手续费
         /// </summary>
-        System.Decimal  Commiession { get; set; }
+        System.Decimal?  Commiession { get; set; }
         
         /// <summary>
         /// 支付水单
@@ -229,7 +229,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 税率
         /// </summary>
-        System.Decimal  VatRate { get; set; }
+        System.Decimal?  VatRate { get; set; }
         
         /// <summary>
         /// 发票日期
