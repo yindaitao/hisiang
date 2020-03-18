@@ -143,43 +143,43 @@ namespace MagicBox.BusinessLogic
 
                     var body = string.Empty;
                     IList<System.Net.Mail.Attachment> attachments = null;
-                    body = entity.subject + "<br><br>";
+                    //body = entity.subject + "<br><br>";
                     if (entity.dtForEmail != null)
                     {
-                        #region table
-                        //把表格转换成HTML二维表
-                        body += $@"<table style='border-collapse: collapse;text-align: center;'>
+                        if (string.IsNullOrEmpty(entity.content))
+                        {
+                            #region table
+                            //把表格转换成HTML二维表
+                            body += $@"<table style='border-collapse: collapse;text-align: center;'>
                                     <thead>
                                     <tr style='border-collapse: collapse;margin: 0 auto;text-align: center;background-color:chocolate;border:1px solid black;'>";
-                        #region columns
-                        foreach (System.Data.DataColumn col in entity.dtForEmail.Columns)
-                        {
-                            body += $"<th style= 'width:100;border-right:1px solid black;'>{col.ColumnName}</th>";
-                        }
-                        #endregion
-                        body += $@"</tr></thead><tbody>";
-                        #region rows
-                        foreach (System.Data.DataRow row in entity.dtForEmail.Rows)
-                        {
-                            body += "<tr style='border:1px solid black;'>";
+                            #region columns
                             foreach (System.Data.DataColumn col in entity.dtForEmail.Columns)
                             {
-                                body += $"<td style='border-right:1px solid black;'>{row[col].ToString()}</td>";
+                                body += $"<th style= 'width:100;border-right:1px solid black;'>{col.ColumnName}</th>";
                             }
-                            body += "</tr>";
+                            #endregion
+                            body += $@"</tr></thead><tbody>";
+                            #region rows
+                            foreach (System.Data.DataRow row in entity.dtForEmail.Rows)
+                            {
+                                body += "<tr style='border:1px solid black;'>";
+                                foreach (System.Data.DataColumn col in entity.dtForEmail.Columns)
+                                {
+                                    body += $"<td style='border-right:1px solid black;'>{row[col].ToString()}</td>";
+                                }
+                                body += "</tr>";
+                            }
+                            #endregion
+                            body += $@"</tbody></table> <br><br><br>";
+                            #endregion
                         }
-                        #endregion
-                        body += $@"</tbody></table> <br><br><br>";
-                        #endregion
                         var excelStream = MagicBox.Common.Export.Excel.ExportToStream(entity.dtForEmail);
                         var attachment = new System.Net.Mail.Attachment(excelStream, entity.subject + ".xlsx", System.Net.Mime.MediaTypeNames.Application.Octet);
                         attachments = new List<System.Net.Mail.Attachment>();
                         attachments.Add(attachment);
                     }
-                    else
-                    {
-                        body += entity.content + "<br><br><br><br><br><br><br><br>";
-                    }
+                    body += entity.content + "<br><br><br><br><br><br><br><br>";
                     body += "--------------------------------------";
                     body += "<br>";
                     body += "此邮件由系统自动发出请务回复，若有疑问请联系相关人员。";

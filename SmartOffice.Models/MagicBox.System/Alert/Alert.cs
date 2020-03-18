@@ -16,13 +16,13 @@ namespace MagicBox.Models
         /// 警报提醒
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "Alert")]
+        [PropertyMapping(PropertyType = true, TableName = "Alert")]
         public override string TableName
         {
             get { return "Alert"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -32,7 +32,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 可用
         /// </summary>
@@ -43,7 +43,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated", value); }
         }
-        
+
         /// <summary>
         /// 创建人Id
         /// </summary>
@@ -53,7 +53,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-        
+
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -63,7 +63,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-        
+
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -74,7 +74,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-        
+
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -84,7 +84,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-        
+
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -94,7 +94,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-        
+
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -105,7 +105,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
             set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -115,7 +115,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-        
+
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
@@ -125,7 +125,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
             set { this.SetPropertyValue<System.String>("CompanyId", value); }
         }
-        
+
         /// <summary>
         /// 付费的客户公司
         /// </summary>
@@ -135,7 +135,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
             set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
-        
+
         /// <summary>
         /// 备注
         /// </summary>
@@ -145,7 +145,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 编码
         /// </summary>
@@ -155,7 +155,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Code"); }
             set { this.SetPropertyValue<System.String>("Code", value); }
         }
-        
+
         /// <summary>
         /// 名称
         /// </summary>
@@ -165,7 +165,17 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Name"); }
             set { this.SetPropertyValue<System.String>("Name", value); }
         }
-        
+
+        /// <summary>
+        /// 邮件内容
+        /// </summary>
+        [PropertyMapping(FieldName = "EmailContent", DbType = typeof(String))]
+        public System.String EmailContent
+        {
+            get { return this.GetPropertyValue<System.String>("EmailContent"); }
+            set { this.SetPropertyValue<System.String>("EmailContent", value); }
+        }
+
         /// <summary>
         /// 查询语句
         /// </summary>
@@ -175,7 +185,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("QueryString"); }
             set { this.SetPropertyValue<System.String>("QueryString", value); }
         }
-        
+
         /// <summary>
         /// 处理类型
         /// </summary>
@@ -186,7 +196,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emAlertType>("AlertType"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emAlertType>("AlertType", value); }
         }
-        
+
         /// <summary>
         /// 展示方式（处理类型为提醒时有效）
         /// </summary>
@@ -197,7 +207,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emShowType?>("ShowType"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emShowType?>("ShowType", value); }
         }
-        
+
         /// <summary>
         /// 提醒人员方式(展示方式为二维表时有效)
         /// </summary>
@@ -208,7 +218,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emAlertUserType?>("AlertUserType"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emAlertUserType?>("AlertUserType", value); }
         }
-        
+
         /// <summary>
         /// 人员列名
         /// </summary>
@@ -218,7 +228,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ColNameForUser"); }
             set { this.SetPropertyValue<System.String>("ColNameForUser", value); }
         }
-        
+
         /// <summary>
         /// 内容列名
         /// </summary>
@@ -228,7 +238,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ColNameForContent"); }
             set { this.SetPropertyValue<System.String>("ColNameForContent", value); }
         }
-        
+
         /// <summary>
         /// 邮件列名
         /// </summary>
@@ -238,7 +248,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ColNameForEmail"); }
             set { this.SetPropertyValue<System.String>("ColNameForEmail", value); }
         }
-        
+
         /// <summary>
         /// 频率类型
         /// </summary>
@@ -249,7 +259,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emFrequencyType>("FrequencyType"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emFrequencyType>("FrequencyType", value); }
         }
-        
+
         /// <summary>
         /// 间隔时间（当频率类型为间隔时有效）
         /// </summary>
@@ -260,7 +270,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emIntervalType?>("IntervalType"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emIntervalType?>("IntervalType", value); }
         }
-        
+
         /// <summary>
         /// 频率值
         /// </summary>
@@ -270,7 +280,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Frequency"); }
             set { this.SetPropertyValue<System.String>("Frequency", value); }
         }
-        
+
         /// <summary>
         /// 是否正在运行
         /// </summary>
@@ -339,7 +349,7 @@ namespace MagicBox.Models
         }
         #endregion
         #region Collection
-        
+
         /// <summary>
         /// 审批阶段-行集合
         /// </summary>
@@ -348,17 +358,17 @@ namespace MagicBox.Models
         /// 审批阶段-行集合
         /// </summary>
         public IAlertLines AlertLines { get { return _AlertLines; } }
-        
+
         #endregion
         /// <summary>
         /// 警报提醒构造函数
         /// </summary>
         public Alert()
         {
-            
-            _AlertLines = new AlertLines(this);            
+
+            _AlertLines = new AlertLines(this);
             base.SetPropertyValue<IAlertLines>("AlertLines", _AlertLines);
-            
+
             this.ObjectType = "Alert";
         }
     }

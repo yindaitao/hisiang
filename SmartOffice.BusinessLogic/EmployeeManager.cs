@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MagicBox.Log;
+using MagicBox.Models;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -21,7 +22,69 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += EmployeeManager_ApproveObjectEvent;
         }
 
-
+        /// <summary>
+        /// 员工第一次添加，默认权限一并创建
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="currentUserId"></param>
+        public void AddDefaultAuthorization(Employee entity, int currentUserId)
+        {
+            if (entity == null || string.IsNullOrEmpty(entity.UserId.ToString()))
+            {
+                return;
+            }
+            var user = UserManager.GetUser(currentUserId);
+            var parser = new BusinessObjectParser();
+            try
+            {
+                var cri = new Criteria();
+                cri.LoadChildren = emLoadChildren.Load;
+                var con = cri.Conditions.New();
+                con.FieldName = "OrgCode";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.OrganizationCode;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+                var ret = parser.Search<DepBaseAuthorization>(cri);
+                if (ret.ResultFlag)
+                {
+                    var _Entity = ret.BusinessObjects.FirstOrDefault();
+                    if (_Entity != null && !string.IsNullOrEmpty(_Entity.Code.ToString()))
+                    {
+                        parser.BeginTransaction();
+                        foreach (var item in _Entity.DepBaseAuthorizationMenus)
+                        {
+                            Authorization option = new Authorization();
+                            option.UniqueId = -1;
+                            option.UIStatus = MagicBox.MagicBoxEnumerator.emUIStatus.New;
+                            option.Activated = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            option.CreatorId = user.UserId;
+                            option.CreateDate = DateTime.Now;
+                            option.UserId = entity.UserId.Value;
+                            option.AuthorizationType = MagicBox.MagicBoxEnumerator.emAuthType.Menu;
+                            option.AuthorizationCode = item.MenuCode;
+                            option.isVisible = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            option.isNew = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            option.isDelete = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            option.isModify = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            option.isSearch = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            option.isPrint = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            option.isExport = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            option.isImport = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            var retSave = parser.Save<Authorization>(option);
+                        }
+                        parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+            }
+        }
 
         private void EmployeeManager_ApproveObjectEvent(Employee diEntity, FlowEntity approveNote)
         {

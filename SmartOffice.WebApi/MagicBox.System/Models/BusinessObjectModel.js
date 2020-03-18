@@ -123,6 +123,20 @@ define([], function () {
                     }
                 }
             }, self.IsApprove);
+
+            self.IsExternal = ko.observable(entity.IsExternal);
+            self.IsExternal.subscribe(function (oldValue) {
+                //todo
+            }, self.IsExternal, "beforeChange");
+            self.IsExternal.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.IsExternal);
             
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

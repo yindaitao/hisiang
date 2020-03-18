@@ -14,19 +14,40 @@
                 <div class="viewform-body">
                     <div class="ApprovalTemplate-frame">
                         <!--内容区-->
-                        <div data-bind="attr:{id:'HtmlStringTemplate-widget'}" class="abc">
-                            <div id="foo" style="overflow:auto">
-                                <!--左-->
-                                <ul class="ztree" data-bind="attr:{id:'HtmlStringTemplate-ztreeselectOrg'}"></ul>
+                        <div id="HtmlStringTemplatePanel" class="abcPanel">
+
+                            <div id="HtmlStringTemplateTop" class="abc">
+                                <div id="foo" style="overflow:auto">
+                                    <!--左-->
+                                    <ul class="ztree" data-bind="attr:{id:'HtmlStringTemplate-ztreeselectOrg'}"></ul>
+                                </div>
+                                <div id="bar" style="overflow:auto">
+                                    <!--右-->
+                                    <ul class="ztree" data-bind="attr:{id:'HtmlStringTemplate-ztreeselectMenu'}"></ul>
+                                </div>
                             </div>
-                            <div id="bar" style="overflow:auto">
-                                <!--右-->
-                                <ul class="ztree" data-bind="attr:{id:'HtmlStringTemplate-ztreeselectMenu'}"></ul>
+
+                            <div style="overflow-y:auto;">
+                                <div class="row">
+                                    <div class="col-sm-12" style="margin-top:5px;">
+                                        目前编辑部门:<label class="label label-primary" data-bind="text:SelectDepNode.Name"></label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12" style="padding:10px;">
+                                        <div data-bind="foreach:SelectMenuNodes">
+                                            <div style="padding:5px;position:relative;float:left;">
+                                                <span class="label label-warning" data-bind="text:Name"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: saveEvent">保存</button>
                     <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
                 </div>
             </div>

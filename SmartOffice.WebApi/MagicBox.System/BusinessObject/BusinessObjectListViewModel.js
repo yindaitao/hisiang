@@ -74,8 +74,8 @@ define(['Enumerator', 'BusinessObjectModel'],
                         ObjectName: null,
                         AutoKey: 1,
                         CompanyId: app.user.company(),
-                        IsExternal: 'Y',
-                        IsApprove: 'Y',
+                        IsExternal: 'Yes',
+                        IsApprove: 'Yes',
                         UIStatus: "New"
                     });
                 } catch (e) {
