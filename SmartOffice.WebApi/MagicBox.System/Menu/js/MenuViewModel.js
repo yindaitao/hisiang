@@ -225,7 +225,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
 
             //添加节点
             self.AddMenu = function () {
-                if (Common.Utilities.isEmpty(self.SelectNode())) {
+                if (Common.Utilities.isEmpty(self.SelectNode().Code)) {
                     toastr.warning("请选择一项父级节点");
                     return false;
                 }
@@ -239,12 +239,12 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
 
             //编辑节点
             self.EditNode = function () {
-                if (Common.Utilities.isEmpty(self.SelectNode())) {
+                if (Common.Utilities.isEmpty(self.SelectNode().Code)) {
                     toastr.warning("请选择一项节点进行编辑");
                     return false;
                 }
                 self.ParentName("");
-                if (!Common.Utilities.isEmpty(self.SelectNodeItem.getParentNode())) {
+                if (self.SelectNodeItem && !Common.Utilities.isEmpty(self.SelectNodeItem.getParentNode())) {
                     self.ParentName(self.SelectNodeItem.getParentNode().name);
                 }
                 var criteria = {
@@ -269,7 +269,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
 
             //删除节点
             self.DeleteNode = function () {
-                if (Common.Utilities.isEmpty(self.SelectNode())) {
+                if (Common.Utilities.isEmpty(self.SelectNode().Code)) {
                     toastr.warning("请选择一项节点进行删除");
                     return false;
                 }

@@ -29,7 +29,7 @@ MagicBox.TreeSelect = function () {
         check: {
             enable: true,                       /*设置 zTree 的节点上是否显示 checkbox / radio*/
             autoCheckTrigger: false,
-            chkboxType: { "Y": "p", "N": "s" },
+            chkboxType: { "Y": "ps", "N": "ps" },
             chkStyle: "checkbox"                   /*[radio]或者[checkbox]*/
         },
         data: {
@@ -57,15 +57,23 @@ MagicBox.TreeSelect = function () {
 
     self.initializer = function (options) {
         parameters.TreeId = options === undefined || options.TreeId === undefined ? undefined : options.TreeId;
+        /*Vuew*/
         parameters.Setting.view.selectedMulti = options === undefined || options.view.selectedMulti === undefined ? Setting.view.selectedMulti : options.view.selectedMulti;
-        parameters.Setting.check.enable = options === undefined || options.check.enable === undefined ? Setting.check.enable : options.check.enable;
-        parameters.Setting.data.simpleData.enable = options === undefined || options.data.simpleData.enable === undefined ? Setting.data.simpleData.enable : options.data.simpleData.enable;
-        parameters.Setting.edit.enable = options === undefined || options.edit.enable === undefined ? Setting.edit.enable : options.edit.enable;
-        //parameters.Setting.view.addHoverDom = self.addHoverDom;
-        //parameters.Setting.view.removeHoverDom = self.removeHoverDom;
-        parameters.Setting.callback.onCheck = self.onCheck;
-        parameters.Setting.callback.onClick = options === undefined || options.callback.onClick === undefined ? null : options.callback.onClick;
         parameters.Setting.view.ajaxDataFilter = self.ajaxDataFilter;
+        /*check*/
+        parameters.Setting.check.enable = options === undefined || options.check.enable === undefined ? Setting.check.enable : options.check.enable;
+        parameters.Setting.check.autoCheckTrigger = options === undefined || options.check.autoCheckTrigger === undefined ? Setting.check.autoCheckTrigger : options.check.autoCheckTrigger;
+        parameters.Setting.check.chkStyle = options === undefined || options.check.chkStyle === undefined ? Setting.check.chkStyle : options.check.chkStyle;
+        parameters.Setting.check.chkboxType = options === undefined || options.check.chkboxType === undefined ? Setting.check.chkboxType : options.check.chkboxType;
+        /*data*/
+        parameters.Setting.data.simpleData.enable = options === undefined || options.data.simpleData.enable === undefined ? Setting.data.simpleData.enable : options.data.simpleData.enable;
+        /*edit*/
+        parameters.Setting.edit.enable = options === undefined || options.edit.enable === undefined ? Setting.edit.enable : options.edit.enable;
+        /*callback*/
+        parameters.Setting.callback.onCheck = options === undefined || options.callback.onCheck === undefined ? null : options.callback.onCheck;
+        parameters.Setting.callback.onClick = options === undefined || options.callback.onClick === undefined ? null : options.callback.onClick; 
+        parameters.Setting.callback.beforeCheck = options === undefined || options.callback.beforeCheck === undefined ? null : options.callback.beforeCheck;
+        /*zNodes*/
         parameters.zNodes = options === undefined || options.zNodes === undefined ? null : options.zNodes;
     };
 
@@ -177,16 +185,19 @@ MagicBox.TreeSelect = function () {
     };
 
     //获取选中节点
-    self.getSelectedNodes = function (arr) {
-        console.log("获取选中节点");
-        console.log(arr);
+    self.getSelectedNodes = function (status) {
+        console.log("获取选中节点11111111111111");
+        var nodes = self.Obj.getCheckedNodes(status);
+        return nodes;
     };
+
     //双机事件
     self.dbClickNode = function () { };
 
     //刷新节点
     self.refresh = function () {
         console.log("刷新节点");
+
     };
 
     //选中指定节点
@@ -212,6 +223,10 @@ MagicBox.TreeSelect = function () {
         treeNode.checked = !treeNode.checked;
         console.log(treeNode);
         self.Obj.selectNode(treeNode, addFlag, isSilent);
+        self.Obj.refresh();
+    };
+    /*刷新节点*/
+    self.RefreshNodes = function () {
         self.Obj.refresh();
     };
 };

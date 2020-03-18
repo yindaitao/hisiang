@@ -201,11 +201,14 @@ namespace MagicBox.BusinessLogic
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="CurrentUserId"></param>
+        /// <param name="Keyvalue">部门OrgCode</param>
         /// <param name="parent"></param>
         /// <returns></returns>
-        public IList<TreeModule> GetAllMenuTree(string parent = "-1")
+        public IList<TreeModule> GetAllMenuTree(int CurrentUserId, string Keyvalue, string parent = "-1")
         {
-            string strSql = "exec P_GetMenuTree '" + parent + "'";
+            var user = UserManager.GetUser(CurrentUserId);
+            string strSql = "exec P_GetMenuTree '" + parent + "','" + user.CompanyId + "','" + Keyvalue + "'";
             var parser = new BusinessObjectParser();
             var tab = parser.ExecuteDataTable(strSql);
             if (tab == null || tab.Rows.Count <= 0)
@@ -222,6 +225,8 @@ namespace MagicBox.BusinessLogic
                 entity.pId = item["pId"].ToString();
                 entity.MenuType = item["MenuType"].ToString();
                 entity.MenuDataType = item["MenuDataType"].ToString();
+                entity.checked1 = item["ischeck"].ToString() == "Yes" ? true : false;
+                entity.open = true;
                 list.Add(entity);
             }
             return list;
@@ -305,6 +310,8 @@ namespace MagicBox.BusinessLogic
             public string pId { get; set; }
             public string MenuType { get; set; }
             public string MenuDataType { get; set; }
+            public bool checked1 { get; set; }
+            public bool open { get; set; }
         }
 
         public WebApiResponse UpdateMenu(Menu menu, int CurrentUserId)
