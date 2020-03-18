@@ -142,7 +142,6 @@ define(['Enumerator', 'DepBaseAuthorizationModel', '/components/MagicBox/tree/js
                                 });
                             },
                             beforeCheck: function (treeId, treeNode) {
-                                console.log(self.SelectDepNode.Checked());
                                 if (!self.SelectDepNode.Checked()) {
                                     toastr.warning("部门未选中状态表示不分配默认菜单权限");
                                     return false;

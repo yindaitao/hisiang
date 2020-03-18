@@ -71,7 +71,7 @@ MagicBox.TreeSelect = function () {
         parameters.Setting.edit.enable = options === undefined || options.edit.enable === undefined ? Setting.edit.enable : options.edit.enable;
         /*callback*/
         parameters.Setting.callback.onCheck = options === undefined || options.callback.onCheck === undefined ? null : options.callback.onCheck;
-        parameters.Setting.callback.onClick = options === undefined || options.callback.onClick === undefined ? null : options.callback.onClick; 
+        parameters.Setting.callback.onClick = options === undefined || options.callback.onClick === undefined ? null : options.callback.onClick;
         parameters.Setting.callback.beforeCheck = options === undefined || options.callback.beforeCheck === undefined ? null : options.callback.beforeCheck;
         /*zNodes*/
         parameters.zNodes = options === undefined || options.zNodes === undefined ? null : options.zNodes;
@@ -174,19 +174,16 @@ MagicBox.TreeSelect = function () {
 
     //单机事件
     self.onCheck = function (event, treeId, treeNode) {
-        console.log("节点选中");
-        console.log(treeNode);
+        //
     };
 
     //
     self.onClick = function (event, treeId, treeNode, clickFlag) {
-        console.log("节点单选");
-        console.log(treeNode);
+        //
     };
 
     //获取选中节点
     self.getSelectedNodes = function (status) {
-        console.log("获取选中节点11111111111111");
         var nodes = self.Obj.getCheckedNodes(status);
         return nodes;
     };
@@ -196,13 +193,12 @@ MagicBox.TreeSelect = function () {
 
     //刷新节点
     self.refresh = function () {
-        console.log("刷新节点");
-
+        //
     };
 
     //选中指定节点
     self.selectNode = function (treeNode, addFlag, isSilent) {
-        console.log("刷新节点");
+        //
     };
 
     self.Obj = null;
@@ -219,9 +215,7 @@ MagicBox.TreeSelect = function () {
     };
     //设置指定节点选中
     self.SetNodeSelected = function (treeNode, addFlag, isSilent) {
-        console.log("进来了");
         treeNode.checked = !treeNode.checked;
-        console.log(treeNode);
         self.Obj.selectNode(treeNode, addFlag, isSilent);
         self.Obj.refresh();
     };
