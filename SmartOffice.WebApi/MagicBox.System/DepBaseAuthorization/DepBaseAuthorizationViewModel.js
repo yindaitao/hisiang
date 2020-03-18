@@ -35,8 +35,21 @@ define(['Enumerator', 'DepBaseAuthorizationModel', '/components/MagicBox/tree/js
             //ViewModel初始化
             self.initialize = function () {
                 try {
+                    /*上下结构*/
                     $('#' + self.modelId + 'Form .abcPanel').width(700).height(500).split({ orientation: 'horizontal', limit: 50, position: '70%' });
+
+                    /*左右结构*/
                     $('#' + self.modelId + 'Form .abc').width(700).split({ orientation: 'vertical', limit: 100, position: '30%' });
+
+                    /*注册元素变化*/
+                    $('#' + self.modelId + ' .viewform-header').resize(function () {
+                        console.log("执行了");
+                        console.log("宽度：" + $('#' + self.modelId + 'Form .' + self.modelId + '-frame').width());
+                        console.log("高度：" + $('#' + self.modelId + 'Form .' + self.modelId + '-frame').height());
+                        $('#' + self.modelId + 'Form .abcPanel').width($('#' + self.modelId + 'Form').width()).height($('#' + self.modelId + 'Form .viewform-body').height()).split({ orientation: 'horizontal', limit: 50, position: '70%' });
+                        $('#' + self.modelId + 'Form .abc').width($('#' + self.modelId + 'Form .viewform-body').width()).split({ orientation: 'vertical', limit: 100, position: '30%' });
+                    });
+
                     self.RefreshTreeView();
 
                     app.loading(false);
@@ -45,8 +58,9 @@ define(['Enumerator', 'DepBaseAuthorizationModel', '/components/MagicBox/tree/js
                     app.message(e);
                 }
             };
-
+            /*标记选中节点*/
             self.SelectDepNode = { Code: ko.observable(""), Name: ko.observable(""), Checked: ko.observable(null) };
+            /*部门刷新*/
             self.RefreshTreeView = function () {
                 app.loading(true);
                 Common.Utilities.ajax("api/Organization/GetOrganizationTreeView", JSON.stringify(""), function (response) {
@@ -97,8 +111,9 @@ define(['Enumerator', 'DepBaseAuthorizationModel', '/components/MagicBox/tree/js
                 });
             };
 
-            self.Array = [];
-            self.SelectMenuNodes = ko.observableArray([]);
+            self.Array = [];/*菜单数组*/
+            self.SelectMenuNodes = ko.observableArray([]);/*菜单选中标记*/
+            /*加载菜单Tree*/
             self.RefreshTreeViewMenu = function (DepCode) {
                 app.loading(true);
                 Common.Utilities.ajax("api/Menu/GetAllMenuTree", JSON.stringify(DepCode), function (response) {
@@ -156,7 +171,7 @@ define(['Enumerator', 'DepBaseAuthorizationModel', '/components/MagicBox/tree/js
                 });
             };
 
-            /*查看*/
+            /*加载菜单Tree(不可选择)*/
             self.RefreshTreeViewMenuOnlyShow = function (DepCode) {
                 app.loading(true);
                 Common.Utilities.ajax("api/Menu/GetAllMenuTree", JSON.stringify(DepCode), function (response) {
