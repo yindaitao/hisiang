@@ -143,11 +143,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     //记录模块对象的参数
                     self[options.modelId].args = options;
 
-                    /*********************************************************
-                        模块打开
-                            data
-                                modelId     模块Id
-                    *********************************************************/
+                    //*********************************************************模块打开 data modelId 模块Id *********************************************************/
                     self["navigateTo" + options.modelType] = function (data) {
                         try {
                             self.loading(true);
@@ -230,7 +226,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                                 self.OpenWindows.push({
                                     Code: args.modelId,
                                     Name: args.modelName,
-                                    Title: args.modelName + " - " + args.modelId,
+                                    Title: args.modelName + " - " + args.modelId
                                 });
                             }
                         }
@@ -239,12 +235,12 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                         }
                     };
 
-                    /*********************************************************
-                        模块关闭
-                            data
-                                modelId     模块Id
-                                isOutright  完全的，彻底地把窗体关闭
-                    *********************************************************/
+                    //*********************************************************
+                    //*    模块关闭
+                    //*        data
+                    //*            modelId     模块Id
+                    //*            isOutright  完全的，彻底地把窗体关闭
+                    //*********************************************************/
                     self[options.modelType + "Close"] = function (data) {
                         try {
                             /*************************************
@@ -440,6 +436,8 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
             self.navigateToLoggedOff = function () {
                 try {
                     self.loading(true);
+                    clearInterval(self.Platform().firstPage.intvalueNotice);
+
                     //关闭Platform
                     self.PlatformClose();
                     //
@@ -450,6 +448,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     self.navigateToLogin();
                     //删除MessageBox窗体
                     $("[id^='MessageBox']").remove("[id^='MessageBox']");
+
                     self.loading(false);
                 } catch (e) {
                     self.message(e);
@@ -557,5 +556,5 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
 
             }
             /*===============================================================================================*/
-        }
+        };
     });

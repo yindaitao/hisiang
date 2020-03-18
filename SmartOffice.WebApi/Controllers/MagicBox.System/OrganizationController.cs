@@ -74,6 +74,24 @@ namespace MagicBox.Controllers
         }
 
         /// <summary>
+        /// 获取树形组织结构(存储过程)
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Organization/GetOrganizationTreeView")]
+        public List<OrganizationManager.TreeModule> GetOrganizationTreeView()
+        {
+            try
+            {
+                return OrganizationManager.GetOrganizationTreeView(CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取树形组织结构By  ParentId
         /// </summary>
         /// <returns></returns>
@@ -112,6 +130,8 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+
 
     }
     public class GetOrgTreeRequest

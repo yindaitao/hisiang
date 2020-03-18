@@ -44,6 +44,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
             self.borrowBalance = ko.observable(0);
 
             self.InvoiceAmount = ko.observable(0);
+            self.InvoiceAmount1 = ko.observable(0);
 
             self.isWaitInvoiceUploadFlag = ko.observable(false);
 
@@ -251,6 +252,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                 bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.InvoiceStatus("Imperfect");
+                bindUIModel.Amount(0);
             };
 
             //事件处理
@@ -278,52 +280,39 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                         app.loading(true);
                         //保存前验证
                         {
-                            if (self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources().length <= 0 && self.ReceiptInvoiceRequest.isFirstMoney === 'Payment') {
+                            if (Common.Utilities.isEmpty(self.ReceiptInvoiceRequest.isFirstMoney())) {
+                                app.message("请选择开票类型");
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.ReceiptInvoiceRequest.BPName())) {
+                                app.message("请选择客户公司");
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.ReceiptInvoiceRequest.BranchName())) {
+                                app.message("请选择开票公司");
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.ReceiptInvoiceRequest.InvoiceType())) {
+                                app.message("请选择发票类型");
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.ReceiptInvoiceRequest.InvoiceTitle())) {
+                                app.message("请选择发票抬头");
+                                return false;
+                            }
+                            if (self.ReceiptInvoiceRequest.Amount() === 0 && self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources().length <= 0 && self.ReceiptInvoiceRequest.isFirstMoney === 'Payment') {
                                 app.message("请选择来源单据");
                                 return false;
                             }
-                        }
-                        //验证明细内容-发票明细
-                        //{
-                        //    var isNull = false;
-                        //    $.each(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestLines(), function (index, data) {
-
-                        //        if (Common.Utilities.isEmpty(data.Amount())) {
-                        //            app.message("费用明细,第" + (index + 1) + "行，请输入金额");
-                        //            isNull = true;
-                        //            return false;
-                        //        }
-                        //        if (self.ReceiptInvoiceRequest.isFirstMoney() === 'Ticket') {
-                        //            if (Common.Utilities.isEmpty(data.VatName())) {
-                        //                app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
-                        //                isNull = true;
-                        //                return false;
-                        //            }
-                        //        }
-                        //    });
-                        //    if (isNull) {
-                        //        return false;
-                        //    }
-                        //}
-
-                        //验证明细内容-来源单据明细
-                        {
-                            self.InvoiceAmount(0);
-                            console.log(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources());
-                            $.each(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources(), function (index, data) {
-                                console.log(data);
-                                if (data.UIStatus() !== "Delete") {
-                                    self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
-                                }
-                            });
-                            if (self.ReceiptInvoiceRequest.Amount() !== self.InvoiceAmount() && self.ReceiptInvoiceRequest.isFirstMoney === 'Payment') {
-                                app.message("收款单据金额和开票金额不符，请检查");
+                            if (self.ReceiptInvoiceRequest.Amount() === 0 && self.ReceiptInvoiceRequest.ReceiptInvoiceRequestInvoiceItems().length <= 0 && self.ReceiptInvoiceRequest.isFirstMoney === 'Ticket') {
+                                app.message("请添加发票项目");
                                 return false;
                             }
                         }
 
                         //验证明细内容-来源单据明细
                         {
+
                             self.InvoiceAmount(0);
                             $.each(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources(), function (index, data) {
                                 console.log(data);
@@ -336,15 +325,47 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                 return false;
                             }
                         }
-                        //验证明细内容-来源单据明细
+                        //验证明细内容-发票项目明细
                         {
+                            var isNull = false;
                             self.InvoiceAmount(0);
                             $.each(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestInvoiceItems(), function (index, data) {
                                 console.log(data);
                                 if (data.UIStatus() !== "Delete") {
                                     self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
                                 }
+                                if (self.ReceiptInvoiceRequest.isFirstMoney() === 'Ticket') {
+                                    if (Common.Utilities.isEmpty(data.InvoiceItemName())) {
+                                        app.message("发票项目,第" + (index + 1) + "行，请填写发票项目名称");
+                                        isNull = true;
+                                        return false;
+                                    }
+                                    if (Common.Utilities.isEmpty(data.Standard())) {
+                                        app.message("发票项目,第" + (index + 1) + "行，请填写规格型号");
+                                        isNull = true;
+                                        return false;
+                                    }
+                                    if (Common.Utilities.isEmpty(data.MeasuringUnit())) {
+                                        app.message("发票项目,第" + (index + 1) + "行，请填写单位");
+                                        isNull = true;
+                                        return false;
+                                    }
+                                    if (Common.Utilities.isEmpty(data.Num())) {
+                                        app.message("发票项目,第" + (index + 1) + "行，请填写数量");
+                                        isNull = true;
+                                        return false;
+                                    }
+                                    if (Common.Utilities.isEmpty(data.Amount())) {
+                                        app.message("发票项目,第" + (index + 1) + "行，请填写金额");
+                                        isNull = true;
+                                        return false;
+                                    }
+                                }
+
                             });
+                            if (isNull) {
+                                return false;
+                            }
                             if (self.ReceiptInvoiceRequest.Amount() !== self.InvoiceAmount() && self.ReceiptInvoiceRequest.isFirstMoney === 'Ticket') {
                                 app.message("发票项目金额和开票金额不符，请检查");
                                 return false;

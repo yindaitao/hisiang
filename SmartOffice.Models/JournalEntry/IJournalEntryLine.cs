@@ -22,6 +22,11 @@ namespace SmartOffice.Models
         System.String  AcctCode { get; set; }
         
         /// <summary>
+        /// 所属公司Id
+        /// </summary>
+        System.String  InvCompanyId { get; set; }
+        
+        /// <summary>
         /// 科目名称
         /// </summary>
         System.String  AcctName { get; set; }
@@ -29,12 +34,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 借方金额
         /// </summary>
-        System.Decimal  Debit { get; set; }
+        System.Decimal?  Debit { get; set; }
         
         /// <summary>
         /// 贷方金额
         /// </summary>
-        System.Decimal  Credit { get; set; }
+        System.Decimal?  Credit { get; set; }
         
         /// <summary>
         /// 结算方式,在科目是银行或往来时，可以填写此项
@@ -59,17 +64,17 @@ namespace SmartOffice.Models
         /// <summary>
         /// 单价,在科目有数量核算时，填写此项
         /// </summary>
-        System.Decimal  Price { get; set; }
+        System.Decimal?  Price { get; set; }
         
         /// <summary>
         /// 汇率 主辅币核算时使用
         /// </summary>
-        System.Decimal  ExchangeRate { get; set; }
+        System.Decimal?  ExchangeRate { get; set; }
         
         /// <summary>
         /// 借方数量,在科目有数量核算时，填写此项
         /// </summary>
-        System.Decimal  Quantity { get; set; }
+        System.Decimal?  Quantity { get; set; }
         
         /// <summary>
         /// 部门		*科目有部门核算时不能为空

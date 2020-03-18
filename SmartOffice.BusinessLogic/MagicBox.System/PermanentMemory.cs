@@ -777,6 +777,7 @@ namespace MagicBox.BusinessLogic
                                         newLine.Standard = oldLine.Standard;
                                         newLine.MeasuringUnit = oldLine.MeasuringUnit;
                                         newLine.Num = oldLine.Num;
+                                        newLine.Amount = oldLine.Amount;
                                     }
                                     var result = parser.Save<IReceiptInvoice>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);

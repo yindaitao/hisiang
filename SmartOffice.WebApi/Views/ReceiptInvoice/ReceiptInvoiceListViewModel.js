@@ -51,11 +51,7 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'ReceiptInvoiceViewModel'],
                             app.loading(true);
                     });
 
-                    var cons = [
-                        { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                        { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                        { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
-                    ];
+                    var cons = [];
 
                     self.Conditions = cons;
 

@@ -28,26 +28,14 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse Save(ReceiptInvoice Entity, int currentUserId, emSaveMethod method)
         {
             var parser = new BusinessObjectParser();
-            parser.BeginTransaction();
             try
             {
-                #region 重新获取凭证号，并做更新
-                if (method == emSaveMethod.Finish)
-                {
-                    if (Entity.Amount > 0 && Entity.PaymentType != Enumerator.emPaymentType.NoNeedPay)
-                    {
-                        BankVoucherNoOut<IReceiptInvoice>(Entity, parser);
-                    }
-                }
-                #endregion
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-
                 #region write back request order
                 var cri = new Criteria();
                 var con = cri.Conditions.New();
                 con.FieldName = "DocEntry";
-                con.ConditionType = emConditionType.FieldValue;
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = Entity.BaseEntry;
                 con.Relationship = Relationship.AND;
@@ -70,10 +58,34 @@ namespace SmartOffice.BusinessLogic
                     requestEntity.FinalState = Enumerator.emFinalState.Finish;
                     requestEntity.InvoiceStatus = Enumerator.emInvoiceStatus.Finished;
                     requestEntity.PayDate = Entity.PayDate;
-                    #region 使用备用金
-                    if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
+                    #region 重新计算收款剩余未清
+                    foreach (var item in Entity.ReceiptInvoiceSources)
                     {
-                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Commiession, Entity.Remarks);
+                        #region 收款单回写
+                        var cril = new Criteria();
+                        var conl = cril.Conditions.New();
+                        conl.FieldName = "DocEntry";
+                        conl.Operation = emOperateSymbol.EQUAL;
+                        conl.ConditionValue = item.BaseEntry;
+                        conl.Relationship = Relationship.AND;
+                        var searResultl = parser.Search<ICollection>(cril);
+                        if (searResultl.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResultl.ResultMessage);
+                        var collectionEntity = searResultl.BusinessObjects.FirstOrDefault();
+                        if (collectionEntity == null) throw new Exception("申请单据不存在，请检查");
+
+                        collectionEntity.OpenAmount -= item.Amount;
+                        if (collectionEntity.OpenAmount < 0)
+                        {
+                            throw new Exception("本次开票金额大于收款未清金额，请检查");
+                        }
+                        if (collectionEntity.OpenAmount == 0)
+                        {
+                            collectionEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                            collectionEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        }
+                        var _retSaveBorrow = parser.Save<ICollection>(collectionEntity);
+                        if (_retSaveBorrow.ResultFlag == false) throw new Exception("错误:" + _retSaveBorrow.ResultMessage);
+                        #endregion
                     }
                     #endregion
 
@@ -81,12 +93,9 @@ namespace SmartOffice.BusinessLogic
                 #endregion
                 var secResult = parser.Save<IReceiptInvoiceRequest>(requestEntity);
                 if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
-
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
             catch (Exception ex)
             {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
                 throw ex;
             }
             return new WebApiResponse()

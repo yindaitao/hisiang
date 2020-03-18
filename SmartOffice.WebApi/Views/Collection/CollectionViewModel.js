@@ -269,7 +269,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                             self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
                                         }
                                     });
-                                    if (self.Collection.Amount() !== self.InvoiceAmount()) {
+                                    if (parseInt(self.Collection.Amount()) !== parseInt(self.InvoiceAmount())) {
                                         app.message("收款金额和开票金额不符，请检查");
                                         return false;
                                     }
@@ -329,7 +329,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                         InvoiceAmount += line.Amount;
                                     }
                                 }
-                                if (self.Collection.Amount !== InvoiceAmount) {
+                                if (parseInt(self.Collection.Amount()) !== parseInt(self.InvoiceAmount())) {
                                     app.message("收款金额和开票金额不符，请检查");
                                     return false;
                                 }
