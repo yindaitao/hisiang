@@ -28,31 +28,37 @@ namespace SmartOffice.WindowsServices.Alert
                 #region 需要提醒内容
                 if (alert.ShowType == emShowType.Matrix)
                 {
-                    var dt = db.ExecuteDataTable(alert.QueryString); if (dt.Rows.Count > 0)
+                    var dtAttachment = db.ExecuteDataTable(alert.QueryString);
+                    if (dtAttachment.Rows.Count > 0)
                     {
                         switch (alert.AlertUserType)
                         {
                             case emAlertUserType.ByMatrix:
                                 #region 按表格内容发送邮件文件内容
-                                sendMessage(alert.Name, dt, alert.ColNameForUser, alert.ColNameForContent, alert.ColNameForEmail);
+                                sendMessage(alert.Name, dtAttachment, alert.ColNameForUser, alert.ColNameForContent, alert.ColNameForEmail);
                                 #endregion
                                 break;
                             case emAlertUserType.BySpecify:
                                 #region 按指定人员发送表格数据
                                 //在站内消息和微信都显示一个合计数据，邮件显示明细数据
-                                var content = $"您有【{dt.Rows.Count.ToString()}】条数据未处理，请及时登陆进行进行操作处理。";
-                                sendMessage(alert.AlertLines, alert.Name, content, dt);
+                                var content = $"您有【{dtAttachment.Rows.Count.ToString()}】条数据未处理，请及时登陆进行进行操作处理。";
+                                sendMessage(alert.AlertLines, alert.Name, content, dtAttachment);
                                 #endregion
                                 break;
                             case emAlertUserType.ByEmail:
                                 #region 给指定邮箱发邮件文本或表格
+                                var emailContent = string.Empty;
+                                if (string.IsNullOrEmpty(alert.EmailContent) == false)
+                                {
+                                    emailContent = db.ExecuteScalar(alert.EmailContent).ToString();
+                                }
                                 //显示查询语句详细内容
-                                sendMessage(alert.EmailAddress, alert.Name, dt);
+                                sendMessage(alert.EmailAddress, alert.Name, emailContent, dtAttachment);
                                 #endregion
                                 break;
                             case emAlertUserType.ByMatrixSendWeChat:
                                 #region 按表格内容发送微信
-                                sendMessage(alert.Name, dt, alert.ColNameForUser, alert.ColNameForContent);
+                                sendMessage(alert.Name, dtAttachment, alert.ColNameForUser, alert.ColNameForContent);
                                 #endregion
                                 break;
                         }
@@ -239,7 +245,7 @@ namespace SmartOffice.WindowsServices.Alert
         /// <param name="alertLines"></param>
         /// <param name="subject"></param>
         /// <param name="content"></param>
-        private static void sendMessage(string emailAddress, string subject, DataTable dt)
+        private static void sendMessage(string emailAddress, string subject, string content, DataTable dtAttachment)
         {
             var oaURL = ConfigurationManager.AppSettings["SOUrl"];
             var oaUser = ConfigurationManager.AppSettings["SOUser"];
@@ -252,7 +258,8 @@ namespace SmartOffice.WindowsServices.Alert
                 {
                     subject = subject,
                     toMailAddress = emailAddress,
-                    dtForEmail = dt
+                    content = content,
+                    dtForEmail = dtAttachment
                 };
                 SendToSO(oaURL, entity);
             }
