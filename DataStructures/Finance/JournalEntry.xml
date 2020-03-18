@@ -76,9 +76,11 @@
 
       <Field Name="AbstractContent" Description="摘要" DbType="nvarchar(500)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="AcctCode" Description="科目代码" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="AcctName" Description="科目名称" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="AccountCode" ShowField="AcctName" LeftField="AcctCode"  RightField="AcctCode"/>
-      <Field Name="Debit" Description="借方金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="Credit" Description="贷方金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="InvCompanyId" Description="所属公司Id" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="JournalEntry" ShowField="InvCompanyId" LeftField="DocEntry"  RightField="DocEntry"/>
+      <Field Name="AcctName" Description="科目名称" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="AccountCode" ShowField="AcctName" LeftField="AcctCode,InvCompanyId"  RightField="AcctCode,InvCompanyId"/>
+
+      <Field Name="Debit" Description="借方金额" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Credit" Description="贷方金额" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Settlement" Description="结算方式,在科目是银行或往来时，可以填写此项" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="DocumentNo" Description="票据号，在科目是银行或往来时，可以填写此项" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="DocumentDate" Description="票据日期，在科目是银行或往来时，可以填写此项" DbType="datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>

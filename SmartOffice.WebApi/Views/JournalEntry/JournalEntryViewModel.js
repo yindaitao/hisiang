@@ -138,6 +138,7 @@ define(['Enumerator', 'JournalEntryModel', 'JournalEntryCashFlowViewModel'],
                     if (response.RecordCount >= 1) {
                         //加载数据
                         Common.Utilities.InitNewObject(myModel.JournalEntry, response.data[0], self.JournalEntry);
+                        flagData(true);
                     } else {
                         //创建新订单
                         CreateNewObject(myModel.JournalEntry, "", self.JournalEntry);
@@ -207,13 +208,10 @@ define(['Enumerator', 'JournalEntryModel', 'JournalEntryCashFlowViewModel'],
                                 flagData(true);
                             }
                         }, function (e) {
-                            flagData(false);
                             app.message(e);
                         });
                     }
-                    flagData(true);
                 }, function (error) {
-                    flagData(false);
                     app.message(error);
                 });
             }
@@ -302,34 +300,19 @@ define(['Enumerator', 'JournalEntryModel', 'JournalEntryCashFlowViewModel'],
                 //显示现金流
                 self.showCashflowEvent = function (line) {
                     try {
-                        if (self.JournalEntry.UIStatus() === "New") {
-                            app.loading(true);
-                            var args = {
-                                app: app,
-                                modelForm: true,
-                                Method: "Search",
-                                BusinessObjectName: "JournalEntryCashFlow",
-                                BusinessObjectType: JournalEntryCashFlowViewModel,
-                                html: "Views/JournalEntry/JournalEntryCashFlow.html",
-                                Models: line.JournalEntryLineCashFlows,
-                                baseObject: line,
-                                baseBO: options.baseObject
-                            };
-                            Common.Utilities.show(args);
-                        } else {
-                            //app.loading(true);
-                            //var args = {
-                            //    app: app,
-                            //    modelForm: true,
-                            //    Method: "Search",
-                            //    BusinessObjectName: "JournalEntryCashFlow",
-                            //    BusinessObjectType: JournalEntryCashFlowViewModel,
-                            //    html: "Views/JournalEntry/JournalEntryCashFlow.html",
-                            //    Models: null,
-                            //    baseObject: line
-                            //};
-                            //Common.Utilities.show(args);
-                        }
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            modelForm: true,
+                            Method: "Search",
+                            BusinessObjectName: "JournalEntryCashFlow",
+                            BusinessObjectType: JournalEntryCashFlowViewModel,
+                            html: "Views/JournalEntry/JournalEntryCashFlow.html",
+                            Models: line.JournalEntryLineCashFlows,
+                            baseObject: line,
+                            UIStatus: self.JournalEntry.UIStatus
+                        };
+                        Common.Utilities.show(args);
                     } catch (e) {
                         app.message(e);
                     }

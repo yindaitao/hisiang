@@ -106,11 +106,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 现金流
         /// </summary>
-        [PropertyMapping(FieldName = "CashFlow", DbType = typeof(String))]
-        public System.String CashFlow
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "CashFlow", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo CashFlow
         {
-            get { return this.GetPropertyValue<System.String>("CashFlow"); }
-            set { this.SetPropertyValue<System.String>("CashFlow", value); }
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("CashFlow"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("CashFlow", value); }
         }
 
         /// <summary>
