@@ -122,6 +122,11 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo  Invoice { get; set; }
         
         /// <summary>
+        /// 客户类型
+        /// </summary>
+        Enumerator.emCustType?  CustType { get; set; }
+        
+        /// <summary>
         /// 未清金额
         /// </summary>
         System.Decimal?  OpenAmount { get; set; }

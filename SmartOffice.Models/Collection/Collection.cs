@@ -415,6 +415,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 客户类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "CustType", DbType = typeof(String))]
+        public Enumerator.emCustType? CustType
+        {
+            get { return this.GetPropertyValue<Enumerator.emCustType?>("CustType"); }
+            set { this.SetPropertyValue<Enumerator.emCustType?>("CustType", value); }
+        }
+        
+        /// <summary>
         /// 未清金额
         /// </summary>
         [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal))]

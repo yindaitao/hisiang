@@ -833,6 +833,21 @@ define([], function () {
 				}
 			}, self.Invoice);
 			
+			//客户类型
+			self.CustType = ko.observable(entity.CustType);
+			self.CustType.subscribe(function (oldValue) {
+				//todo
+			}, self.CustType, "beforeChange");
+			self.CustType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CustType);
+			
 			//未清金额
 			self.OpenAmount = ko.observable(entity.OpenAmount);
 			self.OpenAmount.subscribe(function (oldValue) {
