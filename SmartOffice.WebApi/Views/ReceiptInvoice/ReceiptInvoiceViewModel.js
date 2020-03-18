@@ -306,8 +306,6 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                     if (isNull2) {
                                         return false;
                                     }
-                                    console.log(self.ReceiptInvoice.Amount());
-                                    console.log(self.InvoiceAmount());
                                     if (self.ReceiptInvoice.Amount() !== self.InvoiceAmount() && self.ReceiptInvoice.isFirstMoney() === 'Ticket') {
                                         app.message("发票金额总额和总计金额不符，请检查");
                                         return false;

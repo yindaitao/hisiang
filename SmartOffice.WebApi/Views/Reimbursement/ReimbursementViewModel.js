@@ -4,11 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ReimbursementModel: "Views/Models/ReimbursementModel",
-        JournalEntryViewViewModel: "Views/JournalEntry/JournalEntryViewViewModel",
+        JournalEntryViewModel: "Views/JournalEntry/JournalEntryViewModel",
     },
 });
-define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
-    function (Enumerator, ReimbursementModel, JournalEntryViewViewModel) {
+define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
+    function (Enumerator, ReimbursementModel, JournalEntryViewModel) {
         var ReimbursementViewModel = function (app, options) {
             var self = this;
 
@@ -895,9 +895,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                             modelForm: true,
                             app: app,
                             Method: "Search",
-                            BusinessObjectName: "JournalEntryView",
-                            BusinessObjectType: JournalEntryViewViewModel,
-                            html: "Views/JournalEntry/JournalEntryView.html",
+                            BusinessObjectName: "JournalEntry",
+                            BusinessObjectType: JournalEntryViewModel,
+                            html: "Views/JournalEntry/JournalEntry.html",
                             Models: null,
                             baseObject: self.Reimbursement,
                             callback: function (value) {

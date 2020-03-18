@@ -122,15 +122,15 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo  Invoice { get; set; }
         
         /// <summary>
+        /// 未清金额
+        /// </summary>
+        System.Decimal?  OpenAmount { get; set; }
+        
+        /// <summary>
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
-
-        /// <summary>
-        /// 未清金额
-        /// </summary>
-        System.Decimal OpenAmount { get; set; }
-
+        
         /// <summary>
         /// 所属公司Id
         /// </summary>
@@ -199,7 +199,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 手续费
         /// </summary>
-        System.Decimal  Commiession { get; set; }
+        System.Decimal?  Commiession { get; set; }
         
         /// <summary>
         /// 支付水单
@@ -229,7 +229,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 税率
         /// </summary>
-        System.Decimal  VatRate { get; set; }
+        System.Decimal?  VatRate { get; set; }
         
         /// <summary>
         /// 发票日期

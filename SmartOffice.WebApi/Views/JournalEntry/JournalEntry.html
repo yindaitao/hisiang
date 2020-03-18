@@ -81,7 +81,7 @@
                                                     <input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown'" />
                                                 </td>
                                                 <td width="80">
-                                                    <a data-bind="text:CashFlow,click:$parent.showCashflowEvent"></a>
+                                                    <a data-bind="text:CashFlow()==='Yes'?'现金流':'',click:$parent.showCashflowEvent"></a>
                                                 </td>
                                             </tr>
                                         </tbody>

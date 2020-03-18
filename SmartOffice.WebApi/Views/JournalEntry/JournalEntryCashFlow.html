@@ -15,7 +15,7 @@
                     <div class="JournalEntryCashFlow-frame">
 
                         <div class="row">
-                            <div class="col-sm-3">
+                            <div class="col-sm-3" data-bind="visible:isSave()==='New'">
                                 <button class="btn btn-default btn-xs" data-bind="click:newEvent">添加</button>
                                 <button class="btn btn-default btn-xs" data-bind="click:deleteEvent">删除</button>
                             </div>
@@ -40,15 +40,15 @@
                                             <td width="30" data-bind="text:$index()+1"></td>
                                             <td width="40">
                                                 <input type="text" placeholder="代码" class="form-control input-sm"
-                                                       data-bind="value:CashItem,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
+                                                       data-bind="value:CashItem,valueUpdate: 'afterkeydown',enable:$parent.isSave()==='New'">
                                             </td>
                                             <td width="300">
                                                 <input type="text" placeholder="描述" class="form-control input-sm"
-                                                       data-bind="value:CashConten,valueUpdate: 'afterkeydown'">
+                                                       data-bind="value:CashConten,valueUpdate: 'afterkeydown',enable:$parent.isSave()==='New'">
                                             </td>
                                             <td width="120">
                                                 <input type="text" placeholder="备注" class="form-control input-sm"
-                                                       data-bind="value:Remarks,valueUpdate: 'afterkeydown'">
+                                                       data-bind="value:Remarks,valueUpdate: 'afterkeydown',enable:$parent.isSave()==='New'">
                                             </td>
 
                                         </tr>

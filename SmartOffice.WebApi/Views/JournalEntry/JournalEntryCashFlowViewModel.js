@@ -20,8 +20,6 @@ define(['Enumerator', 'JournalEntryModel'],
             //Model
             var myJournalEntryModel = new JournalEntryModel();
 
-            var myJournalEntryLineCashFlowModel = new myJournalEntryModel.JournalEntryLineCashFlow({});
-
             //列表
             self.JournalEntryCashFlowGridView = new MagicBox.GridView();
 
@@ -33,9 +31,7 @@ define(['Enumerator', 'JournalEntryModel'],
             self.Amount = parseFloat(options.baseObject.Cridit) === 0.0 ? options.baseObject.Credit : options.baseObject.Debit;
 
             ////有需要保存的数据
-            self.isSave = ko.observable(false);
-
-            var flagData = ko.observable(false);
+            self.isSave = options.UIStatus;
 
             //ViewModel初始化
             self.initialize = function () {
@@ -57,44 +53,6 @@ define(['Enumerator', 'JournalEntryModel'],
                         else
                             app.loading(true);
                     });
-                    /*
-                    if (options.baseObject.UIStatus() === "New") {
-                        flagData(false);
-                        self.JournalEntryCashFlow([]);
-                        //加载测算数据
-                        var cri = {
-                            type: "Search",
-                            Parameter: {
-                                Conditions: [
-                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: options.baseBO.CompanyId(), Relationship: "AND" },
-                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: options.baseBO.InvCompanyId(), Relationship: "AND" },
-                                    { FieldName: "ObjType", Operation: "EQUAL", ConditionValue: options.baseBO.ObjectType(), Relationship: "AND" },
-                                    { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseBO.DocEntry(), Relationship: "AND" }
-                                ]
-                            }
-                        };
-                        Common.Utilities.ajax("api/JournalEntry/GetSimulationDataCashFlow", JSON.stringify(cri), function (res) {
-                            if (res.RecordCount >= 1) {
-                                //测算数据
-                                for (var i = 0; i < res.data.length; i++) {
-                                    var line = res.data[i];
-                                    var newLine = new myJournalEntryModel.JournalEntryLineCashFlow({
-                                        DocEntry: options.baseObject.DocEntry(),
-                                        ParentLineNum: options.baseObject.LineNum(),
-                                        LineNum: i + 1,
-                                        CashItem: line.CashItem,
-                                        CashConten: line.CashConten,
-                                        UIStatus: 'New'
-                                    });
-                                    self.JournalEntryCashFlow.push(newLine);
-                                }
-                            }
-                            flagData(true);
-                        }, function (err) {
-                            app.message(err);
-                        });
-                    } else { }
-                    */
                     /*-------------------------------------------------------------*/
                     //TODO
 
@@ -149,7 +107,6 @@ define(['Enumerator', 'JournalEntryModel'],
                             DeleteDataList.push(line);
                             self.ReimbursementRequest.UIStatus("Modify");
                         }
-                        self.isSave(true);
                         self.JournalEntryCashFlowGridView.deleteRow();
                     } catch (e) {
                         app.message(e);
@@ -162,18 +119,7 @@ define(['Enumerator', 'JournalEntryModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                if (self.isSave()) {
-
-                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
-                        if (result) {
-
-                            app.JournalEntryCashFlowClose(args);
-                        }
-                    });
-                }
-                else {
-                    app.JournalEntryCashFlowClose(args);
-                }
+                app.JournalEntryCashFlowClose(args);
             }
 
         }

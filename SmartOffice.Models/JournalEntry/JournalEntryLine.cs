@@ -137,9 +137,19 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 所属公司Id
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String), IsLink = true, LinkTable = "JournalEntry", ShowField = "InvCompanyId", LeftField = "DocEntry", RightField = "DocEntry")]
+        public System.String InvCompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
+        }
+        
+        /// <summary>
         /// 科目名称
         /// </summary>
-        [PropertyMapping(FieldName = "AcctName", DbType = typeof(String), IsLink = true, LinkTable = "AccountCode", ShowField = "AcctName", LeftField = "AcctCode", RightField = "AcctCode")]
+        [PropertyMapping(FieldName = "AcctName", DbType = typeof(String), IsLink = true, LinkTable = "AccountCode", ShowField = "AcctName", LeftField = "AcctCode,InvCompanyId", RightField = "AcctCode,InvCompanyId")]
         public System.String AcctName
         {
             get { return this.GetPropertyValue<System.String>("AcctName"); }
@@ -150,20 +160,20 @@ namespace SmartOffice.Models
         /// 借方金额
         /// </summary>
         [PropertyMapping(FieldName = "Debit", DbType = typeof(Decimal))]
-        public System.Decimal Debit
+        public System.Decimal? Debit
         {
-            get { return this.GetPropertyValue<System.Decimal>("Debit"); }
-            set { this.SetPropertyValue<System.Decimal>("Debit", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("Debit"); }
+            set { this.SetPropertyValue<System.Decimal?>("Debit", value); }
         }
         
         /// <summary>
         /// 贷方金额
         /// </summary>
         [PropertyMapping(FieldName = "Credit", DbType = typeof(Decimal))]
-        public System.Decimal Credit
+        public System.Decimal? Credit
         {
-            get { return this.GetPropertyValue<System.Decimal>("Credit"); }
-            set { this.SetPropertyValue<System.Decimal>("Credit", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("Credit"); }
+            set { this.SetPropertyValue<System.Decimal?>("Credit", value); }
         }
         
         /// <summary>
@@ -211,30 +221,30 @@ namespace SmartOffice.Models
         /// 单价,在科目有数量核算时，填写此项
         /// </summary>
         [PropertyMapping(FieldName = "Price", DbType = typeof(Decimal))]
-        public System.Decimal Price
+        public System.Decimal? Price
         {
-            get { return this.GetPropertyValue<System.Decimal>("Price"); }
-            set { this.SetPropertyValue<System.Decimal>("Price", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("Price"); }
+            set { this.SetPropertyValue<System.Decimal?>("Price", value); }
         }
         
         /// <summary>
         /// 汇率 主辅币核算时使用
         /// </summary>
         [PropertyMapping(FieldName = "ExchangeRate", DbType = typeof(Decimal))]
-        public System.Decimal ExchangeRate
+        public System.Decimal? ExchangeRate
         {
-            get { return this.GetPropertyValue<System.Decimal>("ExchangeRate"); }
-            set { this.SetPropertyValue<System.Decimal>("ExchangeRate", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("ExchangeRate"); }
+            set { this.SetPropertyValue<System.Decimal?>("ExchangeRate", value); }
         }
         
         /// <summary>
         /// 借方数量,在科目有数量核算时，填写此项
         /// </summary>
         [PropertyMapping(FieldName = "Quantity", DbType = typeof(Decimal))]
-        public System.Decimal Quantity
+        public System.Decimal? Quantity
         {
-            get { return this.GetPropertyValue<System.Decimal>("Quantity"); }
-            set { this.SetPropertyValue<System.Decimal>("Quantity", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("Quantity"); }
+            set { this.SetPropertyValue<System.Decimal?>("Quantity", value); }
         }
         
         /// <summary>

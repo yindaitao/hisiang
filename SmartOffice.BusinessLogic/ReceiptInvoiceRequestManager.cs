@@ -50,7 +50,13 @@ namespace SmartOffice.BusinessLogic
             
             //审核内容
             var content = $@"收款开票申请：{entity.DocEntry.ToString()};
-开票类型：{isFirstMoney}
+开票类型：{isFirstMoney}   开票公司：{entity.BranchName}
+开票金额：{entity.Amount} 
+客户公司：{entity.BPName}
+发票抬头：{entity.InvoiceTitle}    
+纳税人识别号：{entity.TaxNo}
+开户银行：{entity.Bank}    银行账号：{entity.CardNo}
+注册地址：{entity.AddressTel} 
 备注：{entity.Remarks}
 申请人：{creator}
 提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}
