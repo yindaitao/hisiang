@@ -1270,6 +1270,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -1318,6 +1319,8 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                             obj.Bank(res.data[0].CustomerInvoices[0].Bank);
                                             obj.CardNo(res.data[0].CustomerInvoices[0].Account);
                                             obj.TaxNo(res.data[0].CustomerInvoices[0].UniqueCode);
+                                            obj.InvoiceTitle(res.data[0].CustomerInvoices[0].Name);
+                                            obj.AddressTel(res.data[0].RegAddress);
                                         } else {
                                             obj.Bank(null);
                                             obj.CardNo(null);
@@ -1383,6 +1386,8 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                             obj.Bank(res.data[0].CustomerInvoices[0].Bank);
                                             obj.CardNo(res.data[0].CustomerInvoices[0].Account);
                                             obj.TaxNo(res.data[0].CustomerInvoices[0].UniqueCode);
+                                            obj.InvoiceTitle(res.data[0].CustomerInvoices[0].Name);
+                                            obj.AddressTel(res.data[0].RegAddress);
                                         } else {
                                             obj.Bank(null);
                                             obj.CardNo(null);
@@ -1416,32 +1421,32 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                     self.selectAccountEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                                { FieldName: "CustCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/BusinessPartner/GetBusinessPartnerAccounts",
+                                url: "api/Customer/GetCustomerAccounts",
                                 isSingle: true,
-                                title: "业务伙伴账户信息",
-                                searchField: "开户名",
-                                primaryKey: "AccountName",
+                                title: "发票抬头",
+                                searchField: "发票抬头",
+                                primaryKey: "Name",
                                 init: {
                                     fields: [
-                                        { name: "Bank", description: "开户银行", width: 120 },
-                                        { name: "AccountName", description: "开户名", width: 160 },
-                                        { name: "AccountCode", description: "账号", width: 120 },
-                                        { name: "Currency", description: "币种", width: 50 }
+                                        { name: "Name", description: "发票抬头", width: 120 },
+                                        { name: "UniqueCode", description: "纳税人识别号", width: 160 },
+                                        { name: "Bank", description: "开户行", width: 120 },
+                                        { name: "Account", description: "银行账号", width: 180 }
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
+                                    myself.Name = ko.observable(entity.Name);
+                                    myself.UniqueCode = ko.observable(entity.UniqueCode);
                                     myself.Bank = ko.observable(entity.Bank);
-                                    myself.AccountName = ko.observable(entity.AccountName);
-                                    myself.AccountCode = ko.observable(entity.AccountCode);
-                                    myself.Currency = ko.observable(entity.Currency);
+                                    myself.Account = ko.observable(entity.Account);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1449,7 +1454,9 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                 },
                                 selectedCallBack: function (selectedData) {
                                     obj.Bank(selectedData.Bank);
-                                    obj.CardNo(selectedData.AccountCode);
+                                    obj.CardNo(selectedData.Account);
+                                    obj.TaxNo(selectedData.UniqueCode);
+                                    obj.InvoiceTitle(selectedData.Name);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1474,8 +1481,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                             }
                             app.loading(true);
                             var conditions = [
-                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                                { FieldName: "AccountName", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "CustCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
                             ];
                             //获取执行人
                             var criteria = {
@@ -1485,11 +1491,13 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetBusinessPartnerAccounts", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/Customer/GetCustomerAccounts", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     obj.Bank(res.data[0].Bank);
-                                    obj.CardNo(res.data[0].AccountCode);
+                                    obj.CardNo(res.data[0].Account);
+                                    obj.TaxNo(res.data[0].UniqueCode);
+                                    obj.InvoiceTitle(res.data[0].Name);
                                 } else {
                                     self.selectAccountEvent(obj, conditions);
                                 }

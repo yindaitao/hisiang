@@ -96,7 +96,6 @@ namespace SmartOffice.BusinessLogic
                         var cril = new Criteria();
                         var conl = cril.Conditions.New();
                         conl.FieldName = "DocEntry";
-                        conl.ConditionType = emConditionType.FieldValue;
                         conl.Operation = emOperateSymbol.EQUAL;
                         conl.ConditionValue = item.BaseEntry;
                         conl.Relationship = Relationship.AND;

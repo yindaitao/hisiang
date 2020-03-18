@@ -12,6 +12,11 @@ namespace SmartOffice.Models
         #region properties
         
         /// <summary>
+        /// 基础单据类型
+        /// </summary>
+        System.String  BaseType { get; set; }
+        
+        /// <summary>
         /// 单据号
         /// </summary>
         System.String  BaseEntry { get; set; }
@@ -20,6 +25,11 @@ namespace SmartOffice.Models
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
+        
+        /// <summary>
+        /// 未清金额
+        /// </summary>
+        System.Decimal?  OpenAmount { get; set; }
         
         #endregion
         #region Collection

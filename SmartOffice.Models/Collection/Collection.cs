@@ -418,10 +418,10 @@ namespace SmartOffice.Models
         /// 未清金额
         /// </summary>
         [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal))]
-        public System.Decimal OpenAmount
+        public System.Decimal? OpenAmount
         {
-            get { return this.GetPropertyValue<System.Decimal>("OpenAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("OpenAmount", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("OpenAmount"); }
+            set { this.SetPropertyValue<System.Decimal?>("OpenAmount", value); }
         }
         
         /// <summary>
@@ -570,10 +570,10 @@ namespace SmartOffice.Models
         /// 手续费
         /// </summary>
         [PropertyMapping(FieldName = "Commiession", DbType = typeof(Decimal))]
-        public System.Decimal Commiession
+        public System.Decimal? Commiession
         {
-            get { return this.GetPropertyValue<System.Decimal>("Commiession"); }
-            set { this.SetPropertyValue<System.Decimal>("Commiession", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("Commiession"); }
+            set { this.SetPropertyValue<System.Decimal?>("Commiession", value); }
         }
         
         /// <summary>
@@ -631,10 +631,10 @@ namespace SmartOffice.Models
         /// 税率
         /// </summary>
         [PropertyMapping(FieldName = "VatRate", DbType = typeof(Decimal))]
-        public System.Decimal VatRate
+        public System.Decimal? VatRate
         {
-            get { return this.GetPropertyValue<System.Decimal>("VatRate"); }
-            set { this.SetPropertyValue<System.Decimal>("VatRate", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("VatRate"); }
+            set { this.SetPropertyValue<System.Decimal?>("VatRate", value); }
         }
         
         /// <summary>

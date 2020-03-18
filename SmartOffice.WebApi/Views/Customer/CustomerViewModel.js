@@ -516,10 +516,13 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
-                                    self.closing();
+                                    self.initialize();
                                     app.loading(false);
                                     if (options.callback) {
+                                        console.log(options.callback);
+                                        
                                         options.callback();
+                                        
                                     }
                                 }
                                 else {
@@ -535,6 +538,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         app.message(e);
                     }
                 };
+
                 //添加事件
                 self.newEvent = function () {
                     try {
