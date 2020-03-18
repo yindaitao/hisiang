@@ -24,7 +24,7 @@ namespace MagicBox.Controllers
     /// 上传文件
     /// </summary>
     [Authorize]
-    public class UploadController : ApiControllerManager
+    public class UploadController : ApiControllerBase
     {
         #region upload
         /// <summary>
