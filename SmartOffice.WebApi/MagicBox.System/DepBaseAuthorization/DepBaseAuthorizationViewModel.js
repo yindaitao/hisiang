@@ -43,9 +43,6 @@ define(['Enumerator', 'DepBaseAuthorizationModel', '/components/MagicBox/tree/js
 
                     /*注册元素变化*/
                     $('#' + self.modelId + ' .viewform-header').resize(function () {
-                        console.log("执行了");
-                        console.log("宽度：" + $('#' + self.modelId + 'Form .' + self.modelId + '-frame').width());
-                        console.log("高度：" + $('#' + self.modelId + 'Form .' + self.modelId + '-frame').height());
                         $('#' + self.modelId + 'Form .abcPanel').width($('#' + self.modelId + 'Form').width()).height($('#' + self.modelId + 'Form .viewform-body').height()).split({ orientation: 'horizontal', limit: 50, position: '70%' });
                         $('#' + self.modelId + 'Form .abc').width($('#' + self.modelId + 'Form .viewform-body').width()).split({ orientation: 'vertical', limit: 100, position: '30%' });
                     });
