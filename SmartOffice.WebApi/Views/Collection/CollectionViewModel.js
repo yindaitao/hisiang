@@ -262,7 +262,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                             self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
                                         }
                                     });
-                                    if (parseInt(self.Collection.Amount()) !== parseInt(self.InvoiceAmount())) {
+                                    if (parseInt(self.Collection.Amount()) !== parseInt(self.InvoiceAmount()) && self.Collection.Invoice() === 'Yes') {
                                         app.message("收款金额和开票金额不符，请检查");
                                         return false;
                                     }
@@ -341,6 +341,8 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                     DeleteDataList.forEach(function (line) {
                         self.Collection.CollectionSources().push(line);
                     });
+
+                    self.Collection.OpenAmount(self.Collection.Amount());
 
                     Common.Utilities.ajax("api/Collection/Save", ko.toJSON(self.Collection),
                         //执行成功

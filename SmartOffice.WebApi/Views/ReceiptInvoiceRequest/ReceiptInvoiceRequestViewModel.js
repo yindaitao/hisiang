@@ -34,9 +34,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
 
             //收款核销
             self.ReceiptInvoiceRequest = new myModel.ReceiptInvoiceRequest({});
-
-            //列表2【来源单据明细】
-            self.ReceiptInvoiceRequestLineGridView2 = new MagicBox.GridView();
             //列表3【发票项目明细】
             self.ReceiptInvoiceRequestLineGridView3 = new MagicBox.GridView();
 
@@ -73,20 +70,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-
-                    //gridView 初始化
-                    {
-                        //gridView1 初始化【来源单据明细】
-                        self.ReceiptInvoiceRequestLineGridView2.initializer({
-                            objectName: "ReceiptInvoiceRequestLineGridView2",
-                            tableId: self.modelId + "-gridview2",
-                            isNavigator: false,
-                            model: myModel.ReceiptInvoiceRequestSource,
-                            models: self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources,
-                        });
-
-                    }
-
                     //gridView 初始化
                     {
                         //gridView1 初始化【发票项目明细】
@@ -125,9 +108,8 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State2 = self.ReceiptInvoiceRequestLineGridView2.loading();
                         var State3 = self.ReceiptInvoiceRequestLineGridView3.loading();
-                        if (flagData() === true && State2 === false && State3 === false) {
+                        if (flagData() === true && State3 === false) {
                             if ((self.ReceiptInvoiceRequest.Canceled() === "Yes"//单据已取消
                                 || self.ReceiptInvoiceRequest.DocStatus() === "Close"//单据已关闭
                                 || (self.ReceiptInvoiceRequest.DocStatus() === "Open"
@@ -300,28 +282,8 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                 app.message("请选择发票抬头");
                                 return false;
                             }
-                            if (self.ReceiptInvoiceRequest.Amount() === 0 && self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources().length <= 0 && self.ReceiptInvoiceRequest.isFirstMoney === 'Payment') {
-                                app.message("请选择来源单据");
-                                return false;
-                            }
                             if (self.ReceiptInvoiceRequest.Amount() === 0 && self.ReceiptInvoiceRequest.ReceiptInvoiceRequestInvoiceItems().length <= 0 && self.ReceiptInvoiceRequest.isFirstMoney === 'Ticket') {
                                 app.message("请添加发票项目");
-                                return false;
-                            }
-                        }
-
-                        //验证明细内容-来源单据明细
-                        {
-
-                            self.InvoiceAmount(0);
-                            $.each(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources(), function (index, data) {
-                                console.log(data);
-                                if (data.UIStatus() !== "Delete") {
-                                    self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
-                                }
-                            });
-                            if (self.ReceiptInvoiceRequest.Amount() !== self.InvoiceAmount() && self.ReceiptInvoiceRequest.isFirstMoney === 'Payment') {
-                                app.message("收款单据金额和开票金额不符，请检查");
                                 return false;
                             }
                         }
@@ -382,10 +344,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                 //执行保存
                 self.DoSave = function () {
 
-                    //子对象删除行处理
-                    DeleteDataList2.forEach(function (line) {
-                        self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources().push(line);
-                    });
                     //子对象删除行处理
                     DeleteDataList3.forEach(function (line) {
                         self.ReceiptInvoiceRequest.ReceiptInvoiceRequestInvoiceItems().push(line);
@@ -452,93 +410,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                         app.message(e);
                     }
                 };
-
-
-                //gridview(来源单据明细)添加行删除行处理
-                {
-                    //被删除行的集合
-                    var DeleteDataList2 = [];
-
-                    //添加行
-                    self.newSourceEvent = function () {
-                        try {
-
-                            var conds = [];
-                            var args = {
-                                url: "api/Collection/GetCollectionList",
-                                isSingle: false,
-                                title: "未开票的收款单",
-                                searchField: "名称",
-                                primaryKey: "DocEntry",
-                                init: {
-                                    fields: [
-                                        { name: "ObjectType", description: "单据类型", width: 100 },
-                                        { name: "DocEntry", description: "收款单号", width: 100 },
-                                        { name: "Amount", description: "收款金额", width: 100 },
-                                        { name: "Remarks", description: "备注", width: 100 },
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.ObjectType = ko.observable(entity.ObjectType);
-                                    myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.Amount = ko.observable(entity.Amount);
-                                    myself.Remarks = ko.observable(entity.Remarks);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedDatas) {
-                                    selectedDatas.forEach(function (selectedData) {
-                                        self.ReceiptInvoiceRequestLineGridView2.addRow({
-                                            DocEntry: self.ReceiptInvoiceRequest.DocEntry(),
-                                            LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources().concat(DeleteDataList2)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestSources().concat(DeleteDataList2)),
-                                            BaseType: selectedData.ObjectType,
-                                            BaseEntry: selectedData.DocEntry,
-                                            Amount: selectedData.Amount,
-                                            Remarks: selectedData.Remarks,
-                                            UIStatus: "New"
-                                        }, false);
-                                    });
-                                },
-                                noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    }
-
-                    //删除行
-                    self.deleteSourceEvent = function () {
-                        try {
-                            var line = self.ReceiptInvoiceRequestLineGridView2.selectedRow;
-                            if (Common.Utilities.isEmpty(line)) {
-                                app.message("未选中任何行");
-                                return;
-                            }
-                            //新添加的行可以直接删除，不需要传到后台
-                            if (line.UIStatus() !== "New") {
-                                line.UIStatus("Delete");
-                                DeleteDataList2.push(line);
-                                self.ReceiptInvoiceRequest.UIStatus("Modify");
-                            }
-                            self.isSave(true);
-                            self.ReceiptInvoiceRequestLineGridView2.deleteRow();
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    }
-                }
                 //gridview(发票项目)添加行删除行处理
                 {
                     //被删除行的集合

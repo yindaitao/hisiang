@@ -44,6 +44,7 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
             self.borrowBalance = ko.observable(0);
 
             self.InvoiceAmount = ko.observable(0);
+            self.InvoiceAmountl = ko.observable(0);
 
             self.isWaitInvoiceUploadFlag = ko.observable(false);
 
@@ -165,26 +166,20 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                             self.sum.writeOffBorrowTotal(0);
                             self.sum.writeOffAmountTotal(0);
 
-                            //费用明细
-                            for (var i in self.ReceiptInvoice.ReceiptInvoiceLines()) {
-                                var line = self.ReceiptInvoice.ReceiptInvoiceLines()[i];
-                                console.log("line computed ReceiptInvoiceLine");
+                            //来源单据明细
+                            for (var i in self.ReceiptInvoice.ReceiptInvoiceSources()) {
+                                var line = self.ReceiptInvoice.ReceiptInvoiceSources()[i];
                                 if (line.UIStatus() !== "Delete") {
-                                    if (!Common.Utilities.isEmpty(line.VatName())) {
-                                        line.AmountBeforeVat(line.Amount() - line.VatRate() * line.Amount());
-                                        line.AmountVat(line.VatRate() * line.Amount());
-                                    }
-                                    self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
-                                    self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
-                                    self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
-                                    self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
+                                    self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.OpenAmount())).Digits2());
                                 }
                             }
-
-                            //if (self.ReceiptInvoice.Amount() > 0 && self.ReceiptInvoice.PaymentType() === 'NoNeedPay') {
-                            //    app.message("需要支付的金额不为零，不能选择无需支付");
-                            //    self.ReceiptInvoice.PaymentType("");
-                            //}
+                            //发票项目明细
+                            for (var j in self.ReceiptInvoice.ReceiptInvoiceInvoiceItems()) {
+                                var line1 = self.ReceiptInvoice.ReceiptInvoiceInvoiceItems()[j];
+                                if (line1.UIStatus() !== "Delete") {
+                                    self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line1.Amount())).Digits2());
+                                }
+                            }
 
                             //记录状态
                             var uiStatus = self.ReceiptInvoice.UIStatus();
@@ -280,6 +275,21 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                     app.message("请添加发票明细");
                                     return false;
                                 }
+                                //验证明细内容-来源单据明细
+                                {
+
+                                    self.InvoiceAmountl(0);
+                                    $.each(self.ReceiptInvoice.ReceiptInvoiceSources(), function (index, data) {
+                                        console.log(data);
+                                        if (data.UIStatus() !== "Delete") {
+                                            self.InvoiceAmountl(parseInt(self.InvoiceAmountl()) + parseInt(data.Amount()));
+                                        }
+                                    });
+                                    if (parseInt(self.ReceiptInvoice.Amount()) !== parseInt(self.InvoiceAmountl()) && self.ReceiptInvoice.isFirstMoney === 'Payment') {
+                                        app.message("开票金额和收款单据金额不符，请检查");
+                                        return false;
+                                    }
+                                }
                                 //验证明细内容-发票明细
                                 {
                                     var isNull2 = false;
@@ -306,7 +316,7 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                     if (isNull2) {
                                         return false;
                                     }
-                                    if (self.ReceiptInvoice.Amount() !== self.InvoiceAmount() && self.ReceiptInvoice.isFirstMoney() === 'Ticket') {
+                                    if (parseInt(self.ReceiptInvoice.Amount()) !== parseInt(self.InvoiceAmount()) && self.ReceiptInvoice.isFirstMoney() === 'Ticket') {
                                         app.message("发票金额总额和总计金额不符，请检查");
                                         return false;
                                     }
@@ -485,6 +495,7 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                         { name: "ObjectType", description: "单据类型", width: 100 },
                                         { name: "DocEntry", description: "收款单号", width: 100 },
                                         { name: "Amount", description: "收款金额", width: 100 },
+                                        { name: "OpenAmount", description: "未清金额", width: 100 },
                                         { name: "Remarks", description: "备注", width: 100 },
                                     ]
                                 },
@@ -494,6 +505,7 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                     myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
                                     myself.Amount = ko.observable(entity.Amount);
+                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
                                     myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
@@ -502,13 +514,14 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
-                                        self.ReceiptInvoiceLineGridView.addRow({
+                                        self.ReceiptInvoiceLineGridView2.addRow({
                                             DocEntry: self.ReceiptInvoice.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoice.ReceiptInvoiceSources().concat(DeleteDataList2)),
                                             VisOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoice.ReceiptInvoiceSources().concat(DeleteDataList2)),
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
                                             Amount: selectedData.Amount,
+                                            OpenAmount: selectedData.OpenAmount,
                                             Remarks: selectedData.Remarks,
                                             UIStatus: "New"
                                         }, false);
