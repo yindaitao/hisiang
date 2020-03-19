@@ -237,6 +237,15 @@ define(['Enumerator', 'EmployeeModel'],
                                     }
                                     toastr.success('保存成功!');
                                     app.loading(false);
+
+                                    //提示关注公众号二维码
+                                    if (Common.Utilities.isEmpty(response.data.UserId) && self.Employee.UIStatus() === 'New') {
+                                        app.message("是否生成关注公众号的二维码？", "YesNo", function (result) {
+                                            if (result) {
+                                                self.GetQrCodeImg(response.data.UserId);
+                                            }
+                                        });
+                                    }
                                 }
                                 else {
                                     app.message(response.data);
@@ -250,6 +259,40 @@ define(['Enumerator', 'EmployeeModel'],
                     } catch (e) {
                         app.message(e);
                     }
+                };
+
+                //生成关注公众号二维码
+                self.GetQrCodeImg = function (userid) {
+                    Common.Utilities.ajax("api/WeChat/FollowQRCodeByUserId", JSON.stringify(userid), function (response) {
+                        if (response.RecordCount === 1) {
+                            var htmlContent = Common.Utilities.getHtmlString("Platform/QRCode.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+
+                            var args = {
+                                init: {
+                                    title: "二维码信息",
+                                    htmlContent: htmlContent,
+                                    data: {
+                                        QRCodeURL: ko.observable(response.data)
+                                    },
+                                    initialize: function (msgSelf) {
+                                        var _self = msgSelf;
+                                    },
+                                    bindEventHandle: {
+                                        cancel: function () {
+                                            var thisSelf = this;
+                                            // 执行一些动作...
+                                            thisSelf.closing();
+                                        }
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+                        }
+                    }, function (err) { });
                 };
 
                 //添加事件

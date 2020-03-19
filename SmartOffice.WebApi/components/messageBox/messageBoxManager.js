@@ -33,9 +33,9 @@ Common.message = new function () {
             modelForm: true,//模态窗体            
         };
         var cflArgs = Object.assign(args, options);
-        
+
         app.navigateToMessageBox(cflArgs);
-    }
+    };
 
     //简单的消息窗体
     self.ShowSimple = function (app, message) {
@@ -44,22 +44,22 @@ Common.message = new function () {
             init: {
                 data: message,
                 content:
-                "<div class='row'>" +
-                "<div class='col-md-2'><h2><i class='glyphicon glyphicon-info-sign'></i></h2></div>" +
-                "<div class='col-md-10'>" +
-                "<article data-bind=\"html:data\"></article>" +
-                "</div>" +
-                "</div>" +
-                "<div class='row'>" +
-                "<hr/>" +
-                "<button class=\"btn btn-default\" data-bind=\"click:eventHandle.cancel\">确定</button>" +
-                "</div>",
+                    "<div class='row'>" +
+                    "<div class='col-md-2'><h2><i class='glyphicon glyphicon-info-sign'></i></h2></div>" +
+                    "<div class='col-md-10'>" +
+                    "<article data-bind=\"html:data\"></article>" +
+                    "</div>" +
+                    "</div>" +
+                    "<div class='row'>" +
+                    "<hr/>" +
+                    "<button class=\"btn btn-default\" data-bind=\"click:eventHandle.cancel\">确定</button>" +
+                    "</div>"
             },
             bindEventHandle: {
                 cancel: function () {
                     this.closing()
-                },
-            },
+                }
+            }
         };
 
         self.Show(app, args);
@@ -71,17 +71,17 @@ Common.message = new function () {
             init: {
                 data: message,
                 content:
-                "<div class='row'>" +
-                "<div class='col-md-2'><h2><i class='glyphicon glyphicon-question-sign'></i></h2></div>" +
-                "<div class='col-md-10'>" +
-                "<article data-bind=\"html:data\"></article>" +
-                "</div>" +
-                "</div>" +
-                "<div class='row'>" +
-                "<hr/>" +
-                "<button class=\"btn btn-default\" data-bind=\"click:eventHandle.confirm\">是</button>" +
-                "<button class=\"btn btn-default\" data-bind=\"click:eventHandle.cancel\">否</button>" +
-                "</div>",
+                    "<div class='row'>" +
+                    "<div class='col-md-2'><h2><i class='glyphicon glyphicon-question-sign'></i></h2></div>" +
+                    "<div class='col-md-10'>" +
+                    "<article data-bind=\"html:data\"></article>" +
+                    "</div>" +
+                    "</div>" +
+                    "<div class='row'>" +
+                    "<hr/>" +
+                    "<button class=\"btn btn-default\" data-bind=\"click:eventHandle.confirm\">是</button>" +
+                    "<button class=\"btn btn-default\" data-bind=\"click:eventHandle.cancel\">否</button>" +
+                    "</div>"
             },
             bindEventHandle: {
                 confirm: function () {
@@ -95,11 +95,11 @@ Common.message = new function () {
 
                     handlingMethod(false);
                     myself.closing();
-                },
-            },
+                }
+            }
         };
         self.Show(app, args);
-    }
+    };
 
     //自定义消息窗体
     self.ShowCustomer = function (app, options) {
@@ -114,7 +114,7 @@ Common.message = new function () {
             bindEventHandle: options.bindEventHandle
         };
         self.Show(app, args);
-    }
+    };
 
     //显示无标题的对象框
     self.ShowNoTitle = function (app, options) {
@@ -128,5 +128,5 @@ Common.message = new function () {
             bindEventHandle: options.bindEventHandle
         };
         self.Show(app, args);
-    }
-}
+    };
+};

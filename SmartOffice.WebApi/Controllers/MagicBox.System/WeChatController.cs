@@ -64,6 +64,41 @@ namespace MagicBox.Controllers
         }
 
         /// <summary>
+        /// 生成临时二维码
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/WeChat/FollowQRCodeByUserId")]
+        public WebApiResponse FollowQRCodeByUserId([FromBody]int Keyvalue)
+        {
+            try
+            {
+                var userManager = new UserManager();
+                var user = UserManager.GetUser(Keyvalue);
+                var isWeChat = ConfigurationManager.AppSettings["isWeChat"];
+                if (string.IsNullOrEmpty(user.WechatOpenID) && Convert.ToBoolean(isWeChat))
+                {
+                    var value = "follow:" + Keyvalue.ToString();
+                    var url = MagicBox.WeChat.SDK.CreateQRCode(600, value);
+                    return new WebApiResponse
+                    {
+                        RecordCount = 1,
+                        data = url
+                    };
+                }
+                return new WebApiResponse
+                {
+                    RecordCount = -1,
+                    data = null
+                };
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 接收微信发的信息
         /// </summary>
         [Zip]

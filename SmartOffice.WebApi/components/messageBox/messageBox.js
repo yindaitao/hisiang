@@ -52,13 +52,13 @@
             catch (e) {
                 app.message(e);
             }
-        }
+        };
 
         //关闭
         self.closing = function () {
             try {
                 var args = {
-                    modelId: options.modelId,
+                    modelId: options.modelId
                 };
                 if (options !== undefined && options.bindEventHandle !== undefined && options.bindEventHandle.close !== undefined)
                     options.bindEventHandle.close(args);
@@ -68,6 +68,6 @@
             catch (e) {
                 app.message(e);
             }
-        }
-    }
+        };
+    };
 });
