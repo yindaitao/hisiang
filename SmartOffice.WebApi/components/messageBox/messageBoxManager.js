@@ -45,8 +45,8 @@ Common.message = new function () {
                 data: message,
                 content:
                     "<div class='row'>" +
-                    "<div class='col-md-2'><h2><i class='glyphicon glyphicon-info-sign'></i></h2></div>" +
-                    "<div class='col-md-10'>" +
+                    "<div class='col-md-2 modal-body text-center'><i class='glyphicon glyphicon-info-sign' style='font-size:30px;'></i></div>" +
+                    "<div class='col-md-10 modal-body'>" +
                     "<article data-bind=\"html:data\"></article>" +
                     "</div>" +
                     "</div>" +
@@ -57,7 +57,7 @@ Common.message = new function () {
             },
             bindEventHandle: {
                 cancel: function () {
-                    this.closing()
+                    this.closing();
                 }
             }
         };
@@ -72,8 +72,8 @@ Common.message = new function () {
                 data: message,
                 content:
                     "<div class='row'>" +
-                    "<div class='col-md-2'><h2><i class='glyphicon glyphicon-question-sign'></i></h2></div>" +
-                    "<div class='col-md-10'>" +
+                    "<div class='col-md-2 modal-body text-center'><i class='glyphicon glyphicon-question-sign' style='font-size:30px;'></i></div>" +
+                    "<div class='col-md-10 modal-body'>" +
                     "<article data-bind=\"html:data\"></article>" +
                     "</div>" +
                     "</div>" +
