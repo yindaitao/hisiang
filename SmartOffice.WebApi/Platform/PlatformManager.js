@@ -121,8 +121,6 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
 
                 //注册
                 var BusinessModelRegister = function (ModelCode, ModelName) {
-                    console.log("看下ModelCode");
-                    console.log(ModelCode);
                     var modelId = app.newGuid(ModelCode);
                     switch (ModelCode) {
                         case "Menu":

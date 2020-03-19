@@ -678,6 +678,8 @@ MagicBox.GridView = function () {
         }
         //事件
         RegisteringEvent();
+
+
     };
 
     //添加行  是否插入在第一行 默认是
@@ -1011,6 +1013,11 @@ MagicBox.GridView = function () {
     self.displayCountChange = function (data, event) {
         if (parameters.url === "") return;
         navigator(1);
+    };
+
+    //重绘表格大小
+    self.ResetGridViewWH = function () {
+        ResetWidth();
     };
 
     /*

@@ -41,6 +41,11 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
 
             self.InvoiceAmount = ko.observable(0);
 
+            //合计计算
+            self.sum = {
+                 amountTotal: ko.observable(0),
+            }
+
             var flagData = ko.observable(false);
 
             //ViewModel初始化
@@ -107,7 +112,36 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                         }
                     });
 
-                    /*=================================================================================*/
+                /*=================================================================================*/
+                    //TODO
+                    //监控子表集合，判断是否有删除行的行为
+                    {
+                        //总计金额
+                        ko.computed(function () {
+
+                            self.sum.amountTotal(0);
+
+                            //来源单据明细
+                            for (var i in self.Collection.CollectionSources()) {
+                                var line = self.Collection.CollectionSources()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.OpenAmount())).Digits2());
+                                }
+                            }
+
+                            //记录状态
+                            var uiStatus = self.Collection.UIStatus();
+                            var status = self.Collection.Status();
+
+                            //回写状态
+                            self.Collection.UIStatus(uiStatus);
+                            self.Collection.Status(status);
+
+                        });
+                    }
+
+                /*-------------------------------------------------------------*/
+                    //TODO
 
                 }
                 catch (e) {

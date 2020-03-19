@@ -249,6 +249,91 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否发送工资条
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsSendSS", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsSendSS
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsSendSS"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsSendSS", value); }
+        }
+        
+        /// <summary>
+        /// 发送次数
+        /// </summary>
+        [PropertyMapping(FieldName = "SendSSTimes", DbType = typeof(Int32), DefaultValue = "0")]
+        public System.Int32 SendSSTimes
+        {
+            get { return this.GetPropertyValue<System.Int32>("SendSSTimes"); }
+            set { this.SetPropertyValue<System.Int32>("SendSSTimes", value); }
+        }
+        
+        /// <summary>
+        /// 工资条发送方式
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "SendType", DbType = typeof(String), DefaultValue = "UA")]
+        public Enumerator.emSendType SendType
+        {
+            get { return this.GetPropertyValue<Enumerator.emSendType>("SendType"); }
+            set { this.SetPropertyValue<Enumerator.emSendType>("SendType", value); }
+        }
+        
+        /// <summary>
+        /// 时间类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "LimitTimeType", DbType = typeof(String))]
+        public Enumerator.emLimitTimeType? LimitTimeType
+        {
+            get { return this.GetPropertyValue<Enumerator.emLimitTimeType?>("LimitTimeType"); }
+            set { this.SetPropertyValue<Enumerator.emLimitTimeType?>("LimitTimeType", value); }
+        }
+        
+        /// <summary>
+        /// 限制时长
+        /// </summary>
+        [PropertyMapping(FieldName = "LimitTime", DbType = typeof(Int32))]
+        public System.Int32? LimitTime
+        {
+            get { return this.GetPropertyValue<System.Int32?>("LimitTime"); }
+            set { this.SetPropertyValue<System.Int32?>("LimitTime", value); }
+        }
+        
+        /// <summary>
+        /// 发送时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "SendDate", DbType = typeof(DateTime))]
+        public System.DateTime? SendDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("SendDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("SendDate", value); }
+        }
+        
+        /// <summary>
+        /// 第一次查看时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "FirstReadDate", DbType = typeof(DateTime))]
+        public System.DateTime? FirstReadDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("FirstReadDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("FirstReadDate", value); }
+        }
+        
+        /// <summary>
+        /// 阅读次数
+        /// </summary>
+        [PropertyMapping(FieldName = "ReadTimes", DbType = typeof(Int32), DefaultValue = "0")]
+        public System.Int32 ReadTimes
+        {
+            get { return this.GetPropertyValue<System.Int32>("ReadTimes"); }
+            set { this.SetPropertyValue<System.Int32>("ReadTimes", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

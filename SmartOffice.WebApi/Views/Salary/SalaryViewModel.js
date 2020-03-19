@@ -4,12 +4,13 @@
     paths: {
         Enumerator: "Common/Enumerator",
         SalaryStatusModel: "Views/Models/SalaryStatusModel",
+        SalaryModel: "Views/Models/SalaryModel",
         SalaryDetailViewModel: "Views/Salary/SalaryDetailViewModel",
         SalarySolutionModel: "Views/Models/SalarySolutionModel"
     }
 });
-define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolutionModel'],
-    function (Enumerator, SalaryStatusModel, SalaryDetailViewModel, SalarySolutionModel) {
+define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel', 'SalarySolutionModel'],
+    function (Enumerator, SalaryStatusModel, SalaryModel, SalaryDetailViewModel, SalarySolutionModel) {
         var SalaryViewModel = function (app, options) {
             var self = this;
 
@@ -22,11 +23,17 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
             //Model
             var myModel = new SalaryStatusModel();
 
+            //ModelEveryOne
+            var myModelEveryOne = new SalaryModel();
+
             //列表
             self.SalaryGridView = new MagicBox.GridView();
 
             //绑定对象到UI
             self.SalaryStatus = new myModel.SalaryStatus({});
+
+            //绑定对象到UIEveryOne
+            self.Salary = new myModelEveryOne.Salary({});
 
             //回写提交对象
             self.SaveSalaryStatusEntity = new myModel.SalaryStatus({});
@@ -35,10 +42,16 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
             self.currentYearMonth = ko.observable();
 
             //当前月份
+            self.currentYearMonthSS = ko.observable();
+
+            //当前月份
             self.currentYearMonth2 = ko.observable();
 
             //关键字
             self.KeyValue = ko.observable();
+
+            //关键字
+            self.KeyValueSS = ko.observable();
 
             self.fields = ko.observableArray();
 
@@ -53,11 +66,17 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
             //列表
             self.SalaryStatusListGridView = new MagicBox.GridView();
 
+            //没人薪资
+            self.SalaryListGridView = new MagicBox.GridView();
+
             //绑定对象到UI
             self.SalarySolutionList = ko.observableArray();
 
             //SalaryStatusList
             self.SalaryStatusList = ko.observableArray();
+
+            //SalaryList
+            self.SalaryList = ko.observableArray();
 
             //通用查询条件
             self.Conditions = [];
@@ -74,16 +93,30 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
             //方案类型
             self.currentSalaryType = ko.observable("Salary");
 
+            //方案类型
+            self.currentSalaryTypeSS = ko.observable("Salary");
+
             //选择选择的方案
             self.currentSolutionId = ko.observable("");
             self.currentSolutionName = ko.observable("");
+
+            //选择选择的方案
+            self.currentSolutionIdSS = ko.observable("");
+            self.currentSolutionNameSS = ko.observable("");
 
             //记账公司
             self.currentInvCompanyId = ko.observable("");
             self.currentInvCompanyName = ko.observable("");
 
+            //记账公司
+            self.currentInvCompanyIdSS = ko.observable("");
+            self.currentInvCompanyNameSS = ko.observable("");
+
             //选择的薪酬方案的类型
             self.currentSolutionType = ko.observable();
+
+            //选择的薪酬方案的类型
+            self.currentSolutionTypeSS = ko.observable();
 
             var flagData = ko.observable(false);
 
@@ -106,11 +139,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                         tableId: self.modelId + "-gridview1"
                     });
 
-                    //gridView 薪资方案初始化
-                    //self.SalaryStatusListGridView.initializer({
-                    //    objectName: "SalaryStatusListGridView",
-                    //    tableId: self.modelId + "-gridview2"
-                    //});
+
 
                     //gridView 加载数据
                     self.SalarySolutionListGridView.dataLoading({
@@ -155,6 +184,26 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                         }
                     });
 
+                    //每人薪资
+                    self.SalaryListGridView.initializer({
+                        objectName: "SalaryListGridView",
+                        tableId: self.modelId + "-gridview-Salary",
+                        model: myModelEveryOne.Salary,
+                        models: self.SalaryList
+                    });
+
+
+                    //左右结构
+                    $('#' + self.modelId + '-tabinfo-salarySlip .abc').width(1000).height($('#' + self.modelId + '-gridview-Salary').height() + 29 + 29 + 1).split({ orientation: 'vertical', limit: 100, position: '80%' });
+                    /*注册元素变化*/
+                    $('#' + self.modelId + ' .viewform-header').resize(function () {
+                        var editH = $('#' + self.modelId + 'Form .viewform-header').width();
+                        if ($('#' + self.modelId + '-gridview-Salary').width() >= $('#' + self.modelId + 'Form .viewform-header').width()) {
+                            editH = 1000;
+                        }
+                        self.SalaryListGridView.ResetGridViewWH();
+                        $('#' + self.modelId + '-tabinfo-salarySlip .abc').width(editH).height($('#' + self.modelId + '-gridview-Salary').height() + 29 + 29 + 1).split({ orientation: 'vertical', limit: 100, position: '80%' });
+                    });
                     //var criteria = {
                     //    type: "Search",
                     //    Parameter: {
@@ -254,6 +303,31 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                     }
                 };
 
+                //日期变化时
+                self.dataChangedEventSS = function (value) {
+                    try {
+                        var obj = {
+                            InvCompanyId: self.currentInvCompanyIdSS(),
+                            date: value,
+                            SalaryType: self.currentSalaryTypeSS()
+                        };
+
+                        //报表没有参数
+                        var args = {
+                            url: "api/Salary/GetSalaryRecords",
+                            type: "POST",
+                            dataType: "json",
+                            contentType: "application/json",
+                            data: JSON.stringify(obj),
+                            issum: true
+                        };
+                        self.SalaryListGridView.dataLoading(args);
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //日期变化时2
                 self.dataChangedEvent2 = function (value) {
                     try {
@@ -323,6 +397,42 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                             issum: true
                         };
                         self.SalaryGridView.dataLoading(args);
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //查询按钮SS
+                self.btnSearchEventSS = function (value) {
+                    try {
+                        if (Common.Utilities.isEmpty(self.currentSolutionIdSS())) {
+                            toastr.error("请选择薪资方案");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.currentYearMonthSS())) {
+                            toastr.error("请选择月份");
+                            return false;
+                        }
+                        //获取薪资状态表数据
+                        getSalaryStatusData(self.currentYearMonthSS());
+
+                        var obj = {
+                            solution: self.currentSolutionIdSS(),
+                            date: self.currentYearMonthSS(),
+                            keyvalue: self.KeyValueSS(),
+                            SalaryType: self.currentSalaryTypeSS()
+                        };
+
+                        //报表没有参数
+                        var args = {
+                            url: "api/Salary/GetSalaryRecords",
+                            type: "POST",
+                            dataType: "json",
+                            contentType: "application/json",
+                            data: JSON.stringify(obj),
+                        };
+                        self.SalaryListGridView.dataLoading(args);
 
                     } catch (e) {
                         app.message(e);
@@ -673,6 +783,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel', 'SalarySolut
                 //TabClick
                 self.tabClickEvent = function (obj, value) {
                     self.TabActivitedFlag(obj);
+                    if (obj === 3 || obj === '3') {
+                        //
+                    }
                 };
             }
             //选择报销计数字段

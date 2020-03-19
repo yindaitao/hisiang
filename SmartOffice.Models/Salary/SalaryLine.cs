@@ -140,10 +140,10 @@ namespace SmartOffice.Models
         /// 值
         /// </summary>
         [PropertyMapping(FieldName = "Value", DbType = typeof(Decimal))]
-        public System.Decimal Value
+        public System.Decimal? Value
         {
-            get { return this.GetPropertyValue<System.Decimal>("Value"); }
-            set { this.SetPropertyValue<System.Decimal>("Value", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("Value"); }
+            set { this.SetPropertyValue<System.Decimal?>("Value", value); }
         }
         
         /// <summary>
