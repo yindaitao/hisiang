@@ -419,6 +419,7 @@
                                                 <thead>
                                                     <tr>
                                                         <th width="30">#</th>
+                                                        <th width="100">源单据类型</th>
                                                         <th width="100">源单据编码</th>
                                                         <th width="100">金额</th>
                                                         <th width="100">本次收款金额</th>
@@ -428,6 +429,7 @@
                                                 <tbody data-bind="foreach:Collection.CollectionSources">
                                                     <tr data-bind="visible:UIStatus()!=='Delete'">
                                                         <td width="30" data-bind="text:$index()+1"></td>
+                                                        <td width="100" data-bind="text:BaseType"></td>
                                                         <td width="100" data-bind="text:BaseEntry,click:$parent.showDetail" data-edit="false"></td>
                                                         <td width="100" data-bind="text:Amount" data-edit="false"></td>
                                                         <td width="100">
@@ -436,6 +438,13 @@
                                                         <td width="150"><input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'"></td>
                                                     </tr>
                                                 </tbody>
+                                                <tfoot>
+                                                    <tr>
+                                                        <td colspan="4"></td>
+                                                        <td data-bind="text:sum.amountTotal"></td>
+                                                        <td></td>
+                                                    </tr>
+                                                </tfoot>
                                             </table>
                                         </div>
                                     </div>
