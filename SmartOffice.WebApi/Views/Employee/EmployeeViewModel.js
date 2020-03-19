@@ -240,7 +240,7 @@ define(['Enumerator', 'EmployeeModel'],
                                     app.loading(false);
 
                                     //提示关注公众号二维码
-                                    if (Common.Utilities.isEmpty(response.data.UserId) && Suatus === 'New') {
+                                    if (!Common.Utilities.isEmpty(response.data.UserId) && Suatus === 'New') {
                                         app.message("是否生成关注公众号的二维码？", "YesNo", function (result) {
                                             if (result) {
                                                 self.GetQrCodeImg(response.data.UserId);
