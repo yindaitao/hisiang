@@ -1294,6 +1294,62 @@ namespace SmartOffice
             OtherOffice,
 
         }
+
+        /// <summary>
+        /// 工资条发送方式
+        /// </summary>
+        public enum emSendType
+        {
+
+            [Value("UA")]
+            [Description("不可查看")]
+            Unavailable,
+
+            [Value("PA")]
+            [Description("永久可查")]
+            PermanentAvailable,
+
+            [Value("RC")]
+            [Description("阅后即焚")]
+            ReadedClose,
+
+            [Value("RL")]
+            [Description("阅后延时焚毁")]
+            ReadedLimitTimeClose,
+
+            [Value("LA")]
+            [Description("规定时间内有效")]
+            LimitTimeAvailable,
+
+        }
+
+        /// <summary>
+        /// 时间类型
+        /// </summary>
+        public enum emLimitTimeType
+        {
+
+            [Value("Y")]
+            [Description("年")]
+            Year,
+
+            [Value("M")]
+            [Description("月")]
+            Month,
+
+            [Value("D")]
+            [Description("日")]
+            Day,
+
+            [Value("H")]
+            [Description("时")]
+            Hour,
+
+            [Value("S")]
+            [Description("分")]
+            Second,
+
+        }
     }
 }
 

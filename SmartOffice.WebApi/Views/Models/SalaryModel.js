@@ -1,6 +1,6 @@
 /**************************************************************
     MagicBox自动生成
-    "Salary" - 工资表
+    "Salary" - 工资明细表
 ***************************************************************/
 require.config({
     //版本号
@@ -23,20 +23,6 @@ define([], function () {
 			
 			self.Status = ko.observable(false);
 
-			//复选框
-			self.Choosed = ko.observable(entity.Choosed);
-			self.Choosed.subscribe(function (oldValue) {
-				//todo
-			}, self.Choosed, "beforeChange");
-			self.Choosed.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original") {
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Choosed);
 			
 			//单据编号
 			self.DocEntry = ko.observable(entity.DocEntry);
@@ -217,6 +203,21 @@ define([], function () {
 					}
 				}
 			}, self.Value);
+			
+			//是否允许终端显示
+			self.IsShowInClient = ko.observable(entity.IsShowInClient);
+			self.IsShowInClient.subscribe(function (oldValue) {
+				//todo
+			}, self.IsShowInClient, "beforeChange");
+			self.IsShowInClient.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsShowInClient);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -240,7 +241,7 @@ define([], function () {
 		};
 		
 
-		//工资表
+		//工资明细表
 		myModel.Salary = function (entity) {
 			var self = this;		
 			
@@ -487,66 +488,6 @@ define([], function () {
 				}
 			}, self.DocStatus);
 			
-			//审批
-			self.Approve = ko.observable(entity.Approve);
-			self.Approve.subscribe(function (oldValue) {
-				//todo
-			}, self.Approve, "beforeChange");
-			self.Approve.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Approve);
-			
-			//审批状态
-			self.ApproveStatus = ko.observable(entity.ApproveStatus);
-			self.ApproveStatus.subscribe(function (oldValue) {
-				//todo
-			}, self.ApproveStatus, "beforeChange");
-			self.ApproveStatus.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.ApproveStatus);
-			
-			//审批意见
-			self.ApproveComments = ko.observable(entity.ApproveComments);
-			self.ApproveComments.subscribe(function (oldValue) {
-				//todo
-			}, self.ApproveComments, "beforeChange");
-			self.ApproveComments.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.ApproveComments);
-			
-			//审批流水号
-			self.ApproveNoteEntry = ko.observable(entity.ApproveNoteEntry);
-			self.ApproveNoteEntry.subscribe(function (oldValue) {
-				//todo
-			}, self.ApproveNoteEntry, "beforeChange");
-			self.ApproveNoteEntry.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.ApproveNoteEntry);
-			
 			//备注
 			self.Remarks = ko.observable(entity.Remarks);
 			self.Remarks.subscribe(function (oldValue) {
@@ -621,37 +562,157 @@ define([], function () {
 					}
 				}
 			}, self.EmployeeName);
-
-            //方案编码
-            self.SolutionId = ko.observable(entity.SolutionId);
-            self.SolutionId.subscribe(function (oldValue) {
-                //todo
-            }, self.SolutionId, "beforeChange");
-            self.SolutionId.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.SolutionId);
-
-            //方案名称
-            self.SolutionName = ko.observable(entity.SolutionName);
-            self.SolutionName.subscribe(function (oldValue) {
-                //todo
-            }, self.SolutionName, "beforeChange");
-            self.SolutionName.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.SolutionName);
-
+			
+			//方案编码
+			self.SolutionId = ko.observable(entity.SolutionId);
+			self.SolutionId.subscribe(function (oldValue) {
+				//todo
+			}, self.SolutionId, "beforeChange");
+			self.SolutionId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SolutionId);
+			
+			//方案名称
+			self.SolutionName = ko.observable(entity.SolutionName);
+			self.SolutionName.subscribe(function (oldValue) {
+				//todo
+			}, self.SolutionName, "beforeChange");
+			self.SolutionName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SolutionName);
+			
+			//是否发送工资条
+			self.IsSendSS = ko.observable(entity.IsSendSS);
+			self.IsSendSS.subscribe(function (oldValue) {
+				//todo
+			}, self.IsSendSS, "beforeChange");
+			self.IsSendSS.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsSendSS);
+			
+			//发送次数
+			self.SendSSTimes = ko.observable(entity.SendSSTimes);
+			self.SendSSTimes.subscribe(function (oldValue) {
+				//todo
+			}, self.SendSSTimes, "beforeChange");
+			self.SendSSTimes.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SendSSTimes);
+			
+			//工资条发送方式
+			self.SendType = ko.observable(entity.SendType);
+			self.SendType.subscribe(function (oldValue) {
+				//todo
+			}, self.SendType, "beforeChange");
+			self.SendType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SendType);
+			
+			//时间类型
+			self.LimitTimeType = ko.observable(entity.LimitTimeType);
+			self.LimitTimeType.subscribe(function (oldValue) {
+				//todo
+			}, self.LimitTimeType, "beforeChange");
+			self.LimitTimeType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.LimitTimeType);
+			
+			//限制时长
+			self.LimitTime = ko.observable(entity.LimitTime);
+			self.LimitTime.subscribe(function (oldValue) {
+				//todo
+			}, self.LimitTime, "beforeChange");
+			self.LimitTime.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.LimitTime);
+			
+			//发送时间
+			self.SendDate = ko.observable(entity.SendDate);
+			self.SendDate.subscribe(function (oldValue) {
+				//todo
+			}, self.SendDate, "beforeChange");
+			self.SendDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SendDate);
+			
+			//第一次查看时间
+			self.FirstReadDate = ko.observable(entity.FirstReadDate);
+			self.FirstReadDate.subscribe(function (oldValue) {
+				//todo
+			}, self.FirstReadDate, "beforeChange");
+			self.FirstReadDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.FirstReadDate);
+			
+			//阅读次数
+			self.ReadTimes = ko.observable(entity.ReadTimes);
+			self.ReadTimes.subscribe(function (oldValue) {
+				//todo
+			}, self.ReadTimes, "beforeChange");
+			self.ReadTimes.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ReadTimes);
+					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {
