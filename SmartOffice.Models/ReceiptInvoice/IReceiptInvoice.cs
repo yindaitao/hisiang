@@ -99,7 +99,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 未清金额
         /// </summary>
-        System.Decimal  OpenAmount { get; set; }
+        System.Decimal?  OpenAmount { get; set; }
         
         /// <summary>
         /// 开票公司

@@ -304,7 +304,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BPCode"); }
             set { this.SetPropertyValue<System.String>("BPCode", value); }
         }
-        
+
         /// <summary>
         /// 客户编码名称
         /// </summary>
@@ -329,10 +329,10 @@ namespace SmartOffice.Models
         /// 未清金额
         /// </summary>
         [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal))]
-        public System.Decimal OpenAmount
+        public System.Decimal? OpenAmount
         {
-            get { return this.GetPropertyValue<System.Decimal>("OpenAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("OpenAmount", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("OpenAmount"); }
+            set { this.SetPropertyValue<System.Decimal?>("OpenAmount", value); }
         }
         
         /// <summary>

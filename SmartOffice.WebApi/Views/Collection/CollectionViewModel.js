@@ -41,6 +41,11 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
 
             self.InvoiceAmount = ko.observable(0);
 
+            //合计计算
+            self.sum = {
+                 amountTotal: ko.observable(0),
+            }
+
             var flagData = ko.observable(false);
 
             //ViewModel初始化
@@ -107,7 +112,36 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                         }
                     });
 
-                    /*=================================================================================*/
+                /*=================================================================================*/
+                    //TODO
+                    //监控子表集合，判断是否有删除行的行为
+                    {
+                        //总计金额
+                        ko.computed(function () {
+
+                            self.sum.amountTotal(0);
+
+                            //来源单据明细
+                            for (var i in self.Collection.CollectionSources()) {
+                                var line = self.Collection.CollectionSources()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.OpenAmount())).Digits2());
+                                }
+                            }
+
+                            //记录状态
+                            var uiStatus = self.Collection.UIStatus();
+                            var status = self.Collection.Status();
+
+                            //回写状态
+                            self.Collection.UIStatus(uiStatus);
+                            self.Collection.Status(status);
+
+                        });
+                    }
+
+                /*-------------------------------------------------------------*/
+                    //TODO
 
                 }
                 catch (e) {
@@ -262,7 +296,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                             self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
                                         }
                                     });
-                                    if (parseInt(self.Collection.Amount()) !== parseInt(self.InvoiceAmount())) {
+                                    if (parseInt(self.Collection.Amount()) !== parseInt(self.InvoiceAmount()) && self.Collection.Invoice() === 'Yes') {
                                         app.message("收款金额和开票金额不符，请检查");
                                         return false;
                                     }
@@ -341,6 +375,8 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                     DeleteDataList.forEach(function (line) {
                         self.Collection.CollectionSources().push(line);
                     });
+
+                    self.Collection.OpenAmount(self.Collection.Amount());
 
                     Common.Utilities.ajax("api/Collection/Save", ko.toJSON(self.Collection),
                         //执行成功

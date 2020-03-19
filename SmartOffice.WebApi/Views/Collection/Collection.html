@@ -102,7 +102,6 @@
                                                 </div>
                                             </div>
 
-                                            <!-- ko if:Collection.Amount() > 0 -->
                                             <div class="row">
                                                 <div class="col-sm-2">
                                                     <label class="control-label">支付方式</label>
@@ -123,7 +122,7 @@
                                                     <label class="control-label">客户类型</label>
                                                 </div>
                                                 <div class="col-sm-10">
-                                                    <div class="input-class">
+                                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Collection.CustType())}">
                                                         <select class="form-control input-xs"
                                                                 data-bind="options:Enumerator.emCustType
                                                         ,optionsText:'Name',optionsValue:'Code'
@@ -181,7 +180,6 @@
                                                     <input class="form-control input-xs" type="text" placeholder="币种" data-bind="value:Collection.Currency">
                                                 </div>
                                             </div>
-                                            <!-- /ko -->
                                             <!-- /ko -->
 
                                             <div class="row">
@@ -421,6 +419,7 @@
                                                 <thead>
                                                     <tr>
                                                         <th width="30">#</th>
+                                                        <th width="100">源单据类型</th>
                                                         <th width="100">源单据编码</th>
                                                         <th width="100">金额</th>
                                                         <th width="100">本次收款金额</th>
@@ -430,14 +429,22 @@
                                                 <tbody data-bind="foreach:Collection.CollectionSources">
                                                     <tr data-bind="visible:UIStatus()!=='Delete'">
                                                         <td width="30" data-bind="text:$index()+1"></td>
+                                                        <td width="100" data-bind="text:BaseType"></td>
                                                         <td width="100" data-bind="text:BaseEntry,click:$parent.showDetail" data-edit="false"></td>
-                                                        <td width="100" data-bind="text:Amount,click:$parent.showDetail" data-edit="false"></td>
+                                                        <td width="100" data-bind="text:Amount" data-edit="false"></td>
                                                         <td width="100">
                                                             <input type="text" data-bind="value:OpenAmount,valueUpdate:'afterkeydown'">
                                                         </td>
                                                         <td width="150"><input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'"></td>
                                                     </tr>
                                                 </tbody>
+                                                <tfoot>
+                                                    <tr>
+                                                        <td colspan="4"></td>
+                                                        <td data-bind="text:sum.amountTotal"></td>
+                                                        <td></td>
+                                                    </tr>
+                                                </tfoot>
                                             </table>
                                         </div>
                                     </div>
