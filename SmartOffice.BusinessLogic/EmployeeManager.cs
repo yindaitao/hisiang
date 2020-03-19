@@ -37,6 +37,31 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             try
             {
+                #region 删除之前分配的权限
+                var criDel = new Criteria();
+                var conDel = criDel.Conditions.New();
+                conDel.FieldName = "UserId";
+                conDel.Operation = emOperateSymbol.EQUAL;
+                conDel.ConditionValue = entity.UserId;
+                var retSea = parser.Search<Authorization>(criDel);
+                if (retSea.ResultFlag)
+                {
+                    var seaList = retSea.BusinessObjects.ToList();
+                    if (seaList != null && seaList.Count > 0)
+                    {
+                        foreach (var item in seaList)
+                        {
+                            item.UIStatus = MagicBox.MagicBoxEnumerator.emUIStatus.Delete;
+                            var retDel = parser.Save(item);
+                            if (!retDel.ResultFlag)
+                            {
+                                throw new Exception("删除权限错误,请联系管理员");
+                            }
+                        }
+                    }
+                }
+                #endregion
+
                 var cri = new Criteria();
                 cri.LoadChildren = emLoadChildren.Load;
                 var con = cri.Conditions.New();

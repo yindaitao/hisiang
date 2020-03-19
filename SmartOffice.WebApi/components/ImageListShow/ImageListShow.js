@@ -37,6 +37,9 @@ define(function () {
                         }
                     });
                 }
+                if (options.url.lastIndexOf("|") <= 0) {
+                    self.pathList.push(location.href + "/" + options.url);
+                }
             } catch (e) {
                 app.message(e);
             }

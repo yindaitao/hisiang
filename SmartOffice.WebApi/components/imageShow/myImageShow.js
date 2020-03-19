@@ -47,5 +47,5 @@ var myImageShowViewModel = function (params) {
             $(string).appendTo("body");
         };
         imgobj.src = this.src;
-    }
-}
+    };
+};
