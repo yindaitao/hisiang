@@ -175,7 +175,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ReportViewerManager();
-                var stream = manager.DownLoad(request, CurrentUserId);
+                var stream = manager.DownLoad(request, CurrentUserId, Organization);
                 var result = new DownloadResult(stream);
                 return result;
             }
