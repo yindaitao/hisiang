@@ -23,6 +23,21 @@ define([], function () {
 			
 			self.Status = ko.observable(false);
 
+			//复选框
+			self.Choosed = ko.observable(entity.Choosed);
+			self.Choosed.subscribe(function (oldValue) {
+				//todo
+			}, self.Choosed, "beforeChange");
+			self.Choosed.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Choosed);
+
 			
 			//单据编号
 			self.DocEntry = ko.observable(entity.DocEntry);

@@ -6,11 +6,12 @@
         SalaryStatusModel: "Views/Models/SalaryStatusModel",
         SalaryModel: "Views/Models/SalaryModel",
         SalaryDetailViewModel: "Views/Salary/SalaryDetailViewModel",
+        EditSalaryDetailViewModel: "Views/Salary/EditSalaryDetailViewModel",
         SalarySolutionModel: "Views/Models/SalarySolutionModel"
     }
 });
-define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel', 'SalarySolutionModel'],
-    function (Enumerator, SalaryStatusModel, SalaryModel, SalaryDetailViewModel, SalarySolutionModel) {
+define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel', 'EditSalaryDetailViewModel', 'SalarySolutionModel'],
+    function (Enumerator, SalaryStatusModel, SalaryModel, SalaryDetailViewModel, EditSalaryDetailViewModel, SalarySolutionModel) {
         var SalaryViewModel = function (app, options) {
             var self = this;
 
@@ -126,8 +127,16 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
             //薪资方案全选与否
             self.AllSelectedCheckbox = ko.observable("No");
 
+            //薪资方案全选与否
+            self.AllSelectedCheckboxSS = ko.observable("No");
+
             //是否选中解决方案
             self.IsSelectSalarySolutions = ko.observable(false);
+
+            /*发送工资条使用*/
+            self.SendTypeSS = ko.observable("");                    /*查看类型*/
+            self.ByTimeType = ko.observable("");                    /*按时间类型*/
+            self.LimtTime = ko.observable(0);                       /*时间限制*/
 
             //ViewModel初始化
             self.initialize = function () {
@@ -311,7 +320,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             date: value,
                             SalaryType: self.currentSalaryTypeSS()
                         };
-
+                        app.loading(true);
                         //报表没有参数
                         var args = {
                             url: "api/Salary/GetSalaryRecords",
@@ -319,7 +328,12 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             dataType: "json",
                             contentType: "application/json",
                             data: JSON.stringify(obj),
-                            issum: true
+                            dataLoadCompleted: {
+                                state: '',
+                                Callback: function () {
+                                    app.loading(false);
+                                }
+                            }
                         };
                         self.SalaryListGridView.dataLoading(args);
 
@@ -406,16 +420,16 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 //查询按钮SS
                 self.btnSearchEventSS = function (value) {
                     try {
-                        if (Common.Utilities.isEmpty(self.currentSolutionIdSS())) {
-                            toastr.error("请选择薪资方案");
-                            return false;
-                        }
+                        //if (Common.Utilities.isEmpty(self.currentSolutionIdSS())) {
+                        //    toastr.error("请选择薪资方案");
+                        //    return false;
+                        //}
                         if (Common.Utilities.isEmpty(self.currentYearMonthSS())) {
                             toastr.error("请选择月份");
                             return false;
                         }
                         //获取薪资状态表数据
-                        getSalaryStatusData(self.currentYearMonthSS());
+                        //getSalaryStatusData(self.currentYearMonthSS());
 
                         var obj = {
                             solution: self.currentSolutionIdSS(),
@@ -423,7 +437,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             keyvalue: self.KeyValueSS(),
                             SalaryType: self.currentSalaryTypeSS()
                         };
-
+                        app.loading(true);
                         //报表没有参数
                         var args = {
                             url: "api/Salary/GetSalaryRecords",
@@ -431,6 +445,12 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             dataType: "json",
                             contentType: "application/json",
                             data: JSON.stringify(obj),
+                            dataLoadCompleted: {
+                                state: '',
+                                Callback: function () {
+                                    app.loading(false);
+                                }
+                            }
                         };
                         self.SalaryListGridView.dataLoading(args);
 
@@ -787,6 +807,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         //
                     }
                 };
+
+
             }
             //选择报销计数字段
             {
@@ -1936,6 +1958,266 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     } finally {
                         app.loading(false);
                     }
+                };
+            }
+
+            /////////////选择所属记账公司-发送工资条用/////////////////////////////////////////////////////////
+            {
+                //记账公司
+                self.selectCompanyEventSS = function (obj, conditions) {
+                    try {
+                        var conds = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                        ];
+                        if (conditions) {
+                            conds = conditions;
+                        }
+                        var args = {
+                            url: "api/AccountingCompany/GetRecords",
+                            isSingle: true,
+                            title: "所属公司",
+                            searchField: "所属公司名称",
+                            primaryKey: "ACName",
+                            init: {
+                                fields: [
+                                    { name: "ShortName", description: "简称", width: 100 },
+                                    { name: "ACName", description: "所属公司名称", width: 300 }
+                                ]
+                            },
+                            model: function (entity) {
+                                var myself = this;
+                                myself.Choosed = ko.observable(false);
+                                myself.ACCode = ko.observable(entity.ACCode);
+                                myself.ACName = ko.observable(entity.ACName);
+                                myself.ShortName = ko.observable(entity.ShortName);
+                                myself.FSType = ko.observable(entity.FSType);
+                            },
+                            searchCriteria: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds
+                            },
+                            selectedCallBack: function (selectedData) {
+                                self.currentInvCompanyIdSS(selectedData.ACCode);
+                                self.currentInvCompanyNameSS(selectedData.ACName);
+                                if (Common.Utilities.isEmpty(self.currentYearMonthSS()) === false) {
+                                    var obj = {
+                                        InvCompanyId: self.currentInvCompanyIdSS(),
+                                        date: self.currentYearMonthSS(),
+                                        SalaryType: self.currentSalaryTypeSS()
+                                    };
+                                    app.loading(true);
+                                    //报表没有参数
+                                    var args = {
+                                        url: "api/Salary/GetSalaryRecords",
+                                        type: "POST",
+                                        dataType: "json",
+                                        contentType: "application/json",
+                                        data: JSON.stringify(obj),
+                                        dataLoadCompleted: {
+                                            state: '',
+                                            Callback: function () {
+                                                app.loading(false);
+                                            }
+                                        }
+                                    };
+                                    self.SalaryListGridView.dataLoading(args);
+                                    //self.CalcSumNum();
+                                }
+                            },
+                            noSelectedValueCallBack: function () {
+                                if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    self.currentInvCompanyIdSS(null);
+                                    self.currentInvCompanyNameSS(null);
+                                }
+                            }
+                        };
+                        Common.ChooseFormList.show(app, args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //值改变时触发
+                self.changeCompanyEventSS = function (obj, value) {
+                    try {
+                        if (Common.Utilities.isEmpty(value)) {
+                            self.currentInvCompanyIdSS(null);
+                            self.currentInvCompanyNameSS(null);
+                            return;
+                        }
+                        app.loading(true);
+                        var conditions = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            { FieldName: "ACName", Operation: "CONTAIN", ConditionValue: value }
+                        ];
+                        //获取执行人
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conditions
+                            }
+                        };
+                        var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetRecords", criteria);
+                        if (response.RecordCount >= 1) {
+                            if (response.RecordCount === 1) {
+                                self.currentInvCompanyIdSS(response.data[0].ACCode);
+                                self.currentInvCompanyNameSS(response.data[0].ACName);
+                            } else {
+                                self.selectCompanyEventSS(null, conditions);
+                            }
+                        } else {
+                            self.currentInvCompanyIdSS(null);
+                            self.currentInvCompanyNameSS(null);
+                            app.message("您输入的值不存在，请重新输入");
+                        }
+                    }
+                    catch (e) {
+                        app.message(e);
+                    } finally {
+                        app.loading(false);
+                    }
+                };
+            }
+
+            //发送工资条
+            {
+                self.allSelectedEventSS = function (obj, element, context) {
+                    if (self.AllSelectedCheckboxSS() === "Yes") {
+                        ko.utils.arrayForEach(self.SalaryList(), function (item, index) {
+                            item.Choosed("Yes");
+                        });
+                    } else {
+                        ko.utils.arrayForEach(self.SalaryList(), function (item, index) {
+                            item.Choosed("No");
+                        });
+                    }
+                    //var isHaveSelected = false;
+                    //ko.utils.arrayForEach(self.SalaryList(), function (item, index) {
+                    //    if (item.Choosed === 'Yes') {
+                    //        self.IsSelectSalarySolutions(true);
+                    //        isHaveSelected = true;
+                    //    }
+                    //});
+                    //if (!isHaveSelected) {
+                    //    self.IsSelectSalarySolutions(false);
+                    //}
+                };
+                self.selectedEventSS = function (line, element, context) {
+                    //    var isHaveSelected = false;
+                    //    ko.utils.arrayForEach(self.SalaryList(), function (item, index) {
+                    //        if (item.Choosed === 'Yes') {
+                    //            self.IsSelectSalarySolutions(true);
+                    //            isHaveSelected = true;
+                    //        }
+                    //    });
+                    //    if (!isHaveSelected) {
+                    //        self.IsSelectSalarySolutions(false);
+                    //    }
+                };
+
+                self.btnSendSSEvent = function () {
+                    if (Common.Utilities.isEmpty(self.SendTypeSS())) {
+                        toastr.warning("请选择发送类型");
+                        return false;
+                    }
+                    if (self.SendTypeSS() === 'ReadedLimitTimeClose' || self.SendTypeSS() === 'LimitTimeAvailable') {
+                        if (Common.Utilities.isEmpty(self.ByTimeType())) {
+                            toastr.warning("请选择时间限制所按单位");
+                            return false;
+                        }
+                    }
+                    var isHave = false;
+                    ko.utils.arrayForEach(self.SalaryList(), function (item, index) {
+                        if (item.Choosed() === 'Yes') {
+                            isHave = true;
+                        }
+                    });
+
+                    if (!isHave) {
+                        toastr.warning("请先选中需要发送的人员");
+                        return false;
+                    }
+
+                    app.message("确定发送【" + (self.currentSalaryTypeSS() === 'Salary' ? '工资条目' : '社保或公积金条目') + "】给选中员工？", "YesNo", function (result) {
+                        if (result) {
+                            app.loading(true);
+                            var arr = [];
+                            ko.utils.arrayForEach(self.SalaryList(), function (item, index) {
+                                if (item.Choosed() === 'Yes') {
+                                    item.SendType(self.SendTypeSS());
+                                    item.LimitTimeType(self.ByTimeType());
+                                    item.LimitTime(self.LimtTime());
+                                    arr.push(item);
+                                }
+                            });
+                            //执行发送
+                            Common.Utilities.ajax("api/Salary/SendSalarySlipToUser", ko.toJSON(arr),
+                                //执行成功
+                                function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        app.loading(false);
+                                        toastr.success('发送成功!');
+                                        app.loading(true);
+                                        var obj = {
+                                            InvCompanyId: self.currentInvCompanyIdSS(),
+                                            date: self.currentYearMonthSS(),
+                                            SalaryType: self.currentSalaryTypeSS()
+                                        };
+                                        var args = {
+                                            url: "api/Salary/GetSalaryRecords",
+                                            type: "POST",
+                                            dataType: "json",
+                                            contentType: "application/json",
+                                            data: JSON.stringify(obj),
+                                            dataLoadCompleted: {
+                                                state: '',
+                                                Callback: function () {
+                                                    app.loading(false);
+                                                }
+                                            }
+                                        };
+                                        self.SalaryListGridView.dataLoading(args);
+                                    }
+                                    else {
+                                        app.message(response.data);
+                                    }
+                                },
+                                //执行错误
+                                function (e) {
+                                    app.message(e);
+                                }
+                            );
+                        }
+                    });
+                };
+
+                //修改终端显示项目
+                self.EditFieldCodeClientShow = function () {
+                    try {
+                        var line = self.SalaryListGridView.selectedRow;
+                        if (!line || Common.Utilities.isEmpty(line.DocEntry())) {
+                            toastr.error("请先选中一行进行更改");
+                            return false;
+                        }
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            modelForm: true,
+                            BusinessObjectName: "EditSalaryDetail",
+                            BusinessObjectType: EditSalaryDetailViewModel,
+                            html: "Views/Salary/EditSalaryDetail.html",
+                            Method: "Search",
+                            Models: null,
+                            baseObject: { DocEntry: line.DocEntry() },
+                            callback: function () {
+                            }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+
                 };
             }
 

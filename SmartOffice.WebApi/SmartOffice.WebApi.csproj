@@ -422,6 +422,8 @@
     <Content Include="Views\ReceiptInvoice\ReceiptInvoiceList.html" />
     <Content Include="Views\ReceiptInvoice\ReceiptInvoiceListViewModel.js" />
     <Content Include="Views\ReceiptInvoice\ReceiptInvoiceViewModel.js" />
+    <Content Include="Views\Salary\EditSalaryDetail.html" />
+    <Content Include="Views\Salary\EditSalaryDetailViewModel.js" />
     <Content Include="Views\Source\Source.css" />
     <Content Include="Views\Source\SourceList.html" />
     <Content Include="Views\Source\SourceListViewModel.js" />
