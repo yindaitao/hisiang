@@ -75,8 +75,8 @@ namespace SmartOffice.Approve.Hisiang
                     }
 
                     break;
-                case "BusinessPartnerActivation":
-
+                case "FRP-BusinessPartner":
+                    
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
                         var obj = new
@@ -85,8 +85,8 @@ namespace SmartOffice.Approve.Hisiang
                             ApproveStatus = ApproveStatus
                         };
                         var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/BusinessPartner/Approve", json, "application/json", true);
-                        Logger.Writer("请求地址：" + frpUrl + "/api/BusinessPartner/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/BusinessPartner/BusinessPartnerActivate", json, "application/json", true);
+                        Logger.Writer("请求地址：" + frpUrl + "/api/BusinessPartner/BusinessPartnerActivate\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
                         try
                         {
                             var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
