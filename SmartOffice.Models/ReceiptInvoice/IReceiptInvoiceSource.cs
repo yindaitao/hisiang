@@ -26,6 +26,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.Decimal  Amount { get; set; }
         
+        /// <summary>
+        /// 未清金额
+        /// </summary>
+        System.Decimal?  OpenAmount { get; set; }
+        
         #endregion
         #region Collection
 		

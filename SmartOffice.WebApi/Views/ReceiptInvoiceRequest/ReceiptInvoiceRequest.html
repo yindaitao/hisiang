@@ -153,9 +153,6 @@
                                 <li class="active">
                                     <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">基本信息</a>
                                 </li>
-                                <li data-bind="visible:ReceiptInvoiceRequest.isFirstMoney() === 'Payment'">
-                                    <a href="#HtmlStringTemplate-Stages-tabinfo">来源单据</a>
-                                </li>
                                 <li>
                                     <a href="#HtmlStringTemplate-ApprovalStage-tabinfo">发票项目</a>
                                 </li>
@@ -293,41 +290,6 @@
                                     </div>
                                 </div>
 
-                                <!-- 来源单据-->
-                                <!--【业务订单-先票后款】【收款单--未开票】-->
-                                <div id="HtmlStringTemplate-Stages-tabinfo" class="tab-pane fade">
-                                    <div class="panel-tab">
-                                        <div class="row">
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:newSourceEvent, disable:ReceiptInvoiceRequest.ApproveStatus()==='Pending'">添加行</button>
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteSourceEvent, disable:ReceiptInvoiceRequest.ApproveStatus()==='Pending'">删除行</button>
-                                        </div>
-                                        <hr />
-                                        <div id="HtmlStringTemplate-gridview2" class="ReimbursementRequestLines-gridview">
-                                            <table>
-                                                <thead>
-                                                    <tr>
-                                                        <th width="30">#</th>
-                                                        <th width="100">源单据类型</th>
-                                                        <th width="100">源单据编码</th>
-                                                        <th width="100">金额</th>
-                                                        <th width="150">备注</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody data-bind="foreach:ReceiptInvoiceRequest.ReceiptInvoiceRequestSources">
-                                                    <tr data-bind="visible:UIStatus()!=='Delete'">
-                                                        <td width="30" data-bind="text:$index()+1"></td>
-                                                        <td width="100" data-bind="text:BaseType"></td>
-                                                        <td width="100" data-bind="text:BaseEntry,click:$parent.showDetail" data-edit="false"></td>
-                                                        <td width="100">
-                                                            <input type="text" data-bind="value:Amount,valueUpdate:'afterkeydown'">
-                                                        </td>
-                                                        <td width="150"><input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'"></td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
                                 <!--发票项目-->
                                 <div id="HtmlStringTemplate-ApprovalStage-tabinfo" class="tab-pane fade">
                                     <div class="panel-tab">

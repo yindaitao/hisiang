@@ -39,7 +39,20 @@ define([], function () {
                 }
             }, self.Choosed);
 
-            
+            self.CompanyId = ko.observable(entity.CompanyId);
+            self.CompanyId.subscribe(function (oldValue) {
+                //todo
+            }, self.CompanyId, "beforeChange");
+            self.CompanyId.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.CompanyId);
+
             self.ObjectCode = ko.observable(entity.ObjectCode);
             self.ObjectCode.subscribe(function (oldValue) {
                 //todo

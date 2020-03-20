@@ -486,7 +486,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        public MemoryStream DownLoad(WebApiRequest request, int CurrentUserId)
+        public MemoryStream DownLoad(WebApiRequest request, int CurrentUserId, string Organization = null)
         {
             try
             {
@@ -497,9 +497,9 @@ namespace MagicBox.BusinessLogic
                 var report = GetReportObject(reportParameter.ReportId);
                 if (report.ReportContent == null) return null;
                 //分支
-                var branchId = UserManager.GetUser(CurrentUserId).OrganizationCode;
+                var branchId = UserManager.GetUser(CurrentUserId).CompanyId;
                 //数据
-                var table = ReportData(report.ReportContent, reportParameter.ReportParameters, CurrentUserId, branchId);
+                var table = ReportData(report.ReportContent, reportParameter.ReportParameters, CurrentUserId, branchId, Organization);
                 MemoryStream stream = null;
                 if (string.IsNullOrEmpty(report.TemplateFilePath))
                 {
@@ -544,10 +544,10 @@ namespace MagicBox.BusinessLogic
                             #region 判断标题行是第几行
                             foreach (var row in wsheet.Descendants<Row>())
                             {
+                                rowIndex = row.RowIndex;
                                 int colIndex = 1;
                                 foreach (DataColumn col in table.Columns)
                                 {
-                                    rowIndex = row.RowIndex;
                                     var colName = IntToMoreChar(colIndex);
                                     var cell = row.Descendants<Cell>().Where(c => c.CellReference == colName + row.RowIndex).FirstOrDefault();
                                     var cellValue = GetCellValue(excelDoc.WorkbookPart, cell);
@@ -555,10 +555,9 @@ namespace MagicBox.BusinessLogic
                                     cols.Add(colName, cellValue);
                                     colIndex++;
                                 }
-                                if (cols.ContainsValue(null)) continue;
+                                if (cols.ContainsValue(null) == false && cols.Count == table.Columns.Count) break;
                             }
                             #endregion
-                            if (cols.Count != table.Columns.Count) throw new Exception("模板设置的列表与数据列表不匹配");
                             foreach (DataRow row in table.Rows)
                             {
                                 var newrow = new Row() { RowIndex = (UInt32)rowIndex + 1 };

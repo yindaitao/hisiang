@@ -14,14 +14,8 @@
                 <div class="viewform-body">
                     <div class="JESettingCashFlowList-frame">
                         <div class="row">
-                            <div class="col-sm-1">
-                                <label class="control-label">科目:</label>
-                            </div>
-                            <div class="col-sm-2">
-                                <label class="control-label text-success" data-bind="text:AcctCode">科目</label>
-                            </div>
-                            <div class="col-sm-8">
-                                <label class="control-label text-success" data-bind="text:AcctName">科目</label>
+                            <div class="col-sm-12">
+                                <label class="control-label text-success" data-bind="text:'科目:'+AcctCode() + '  -  ' + AcctName()"></label>
                             </div>
                         </div>
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'

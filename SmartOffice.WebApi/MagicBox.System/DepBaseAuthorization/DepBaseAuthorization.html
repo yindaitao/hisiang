@@ -1,6 +1,7 @@
-﻿<div id="HtmlStringTemplate">
+﻿<div id="HtmlStringTemplate" class="MainPanel">
+    <!--HtmlStringTemplate111-->
     <!-- ko with:HtmlStringTemplate -->
-    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel" style="overflow:hidden;">
         <div class="viewform-dialog">
             <div class="viewform-content">
                 <div class="viewform-header">
@@ -30,14 +31,14 @@
                             <div style="overflow-y:auto;">
                                 <div class="row">
                                     <div class="col-sm-12" style="margin-top:5px;">
-                                        目前编辑部门:<label class="label label-primary" data-bind="text:SelectDepNode.Name"></label>
+                                        目前编辑部门:<label class="label label-primary" style="margin-left:10px;" data-bind="text:SelectDepNode.Name"></label>
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-sm-12" style="padding:10px;">
+                                    <div class="col-sm-12">
                                         <div data-bind="foreach:SelectMenuNodes">
                                             <div style="padding:5px;position:relative;float:left;">
-                                                <span class="label label-warning" data-bind="text:Name"></span>
+                                                <span class="badge bg-yellow" data-bind="text:Name"></span>
                                             </div>
                                         </div>
                                     </div>

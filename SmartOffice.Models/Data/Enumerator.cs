@@ -1278,6 +1278,78 @@ namespace SmartOffice
             [Description("普票")]
             General,
         }
+
+        /// <summary>
+        /// 客户类型
+        /// </summary>
+        public enum emCustType
+        {
+
+            [Value("B")]
+            [Description("内部往来")]
+            BranchOffice,
+
+            [Value("O")]
+            [Description("客户")]
+            OtherOffice,
+
+        }
+
+        /// <summary>
+        /// 工资条发送方式
+        /// </summary>
+        public enum emSendType
+        {
+
+            [Value("UA")]
+            [Description("不可查看")]
+            Unavailable,
+
+            [Value("PA")]
+            [Description("永久可查")]
+            PermanentAvailable,
+
+            [Value("RC")]
+            [Description("阅后即焚")]
+            ReadedClose,
+
+            [Value("RL")]
+            [Description("阅后延时焚毁")]
+            ReadedLimitTimeClose,
+
+            [Value("LA")]
+            [Description("规定时间内有效")]
+            LimitTimeAvailable,
+
+        }
+
+        /// <summary>
+        /// 时间类型
+        /// </summary>
+        public enum emLimitTimeType
+        {
+
+            [Value("Y")]
+            [Description("年")]
+            Year,
+
+            [Value("M")]
+            [Description("月")]
+            Month,
+
+            [Value("D")]
+            [Description("日")]
+            Day,
+
+            [Value("H")]
+            [Description("时")]
+            Hour,
+
+            [Value("S")]
+            [Description("分")]
+            Second,
+
+        }
     }
 }
 

@@ -546,6 +546,21 @@ define([], function () {
 					}
 				}
 			}, self.Amount);
+			
+			//未清金额
+			self.OpenAmount = ko.observable(entity.OpenAmount);
+			self.OpenAmount.subscribe(function (oldValue) {
+				//todo
+			}, self.OpenAmount, "beforeChange");
+			self.OpenAmount.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.OpenAmount);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

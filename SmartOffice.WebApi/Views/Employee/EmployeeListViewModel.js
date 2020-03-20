@@ -106,30 +106,35 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    app.loading(true);
-                    //获取选中行的 DocEntry
-                    var Employee = self.EmployeeListGridView.selectedRow;
-                    Employee.UIStatus("Delete");
-                    Common.Utilities.ajax("/api/Employee/Save", ko.toJSON(Employee), function (response) {
-                        if (response.RecordCount >= 1) {
+                    app.message("确定删除该员工信息吗？", "YesNo", function (result) {
+                        if (result) {
+                            app.loading(true);
+                            //获取选中行的 DocEntry
+                            var Employee = self.EmployeeListGridView.selectedRow;
+                            Employee.UIStatus("Delete");
+                            Common.Utilities.ajax("/api/Employee/Save", ko.toJSON(Employee), function (response) {
+                                if (response.RecordCount >= 1) {
 
-                            //gridView 加载数据
-                            self.EmployeeListGridView.dataLoading({
-                                url: "api/Employee/GetRecords",
-                                model: myEmployeeModel.Employee,
-                                models: self.EmployeeList,
-                                data: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: self.Conditions,
-                                },
+                                    //gridView 加载数据
+                                    self.EmployeeListGridView.dataLoading({
+                                        url: "api/Employee/GetRecords",
+                                        model: myEmployeeModel.Employee,
+                                        models: self.EmployeeList,
+                                        data: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: self.Conditions,
+                                        },
+                                    });
+                                }
+                                else {
+                                    throw response.data;
+                                }
+                            }, function (e) {
+                                app.message(e);
                             });
                         }
-                        else {
-                            throw response.data;
-                        }
-                    }, function (e) {
-                        app.message(e);
                     });
+
                 } catch (e) {
                     app.message(e);
                 }

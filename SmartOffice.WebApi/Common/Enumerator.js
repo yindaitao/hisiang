@@ -586,5 +586,28 @@ var Enumerator = {
         { Code: "General", Value: "G", Name: "普票", },
     ]),
 
+    //客户类型
+    emCustType: ko.observableArray([
+        { Code: "BranchOffice", Value: "B", Name: "内部往来", },
+        { Code: "OtherOffice", Value: "O", Name: "客户", },
+    ]),
+
+    //工资条发送方式
+    emSendType: ko.observableArray([
+        { Code: "Unavailable", Value: "UA", Name: "不可查看", },
+        { Code: "PermanentAvailable", Value: "PA", Name: "永久可查", },
+        { Code: "ReadedClose", Value: "RC", Name: "阅后即焚", },
+        { Code: "ReadedLimitTimeClose", Value: "RL", Name: "阅后延时焚毁", },
+        { Code: "LimitTimeAvailable", Value: "LA", Name: "规定时间内有效", },
+    ]),
+
+    //时间类型
+    emLimitTimeType: ko.observableArray([
+        { Code: "Year", Value: "Y", Name: "年", },
+        { Code: "Month", Value: "M", Name: "月", },
+        { Code: "Day", Value: "D", Name: "日", },
+        { Code: "Hour", Value: "H", Name: "时", },
+        { Code: "Second", Value: "S", Name: "分", },
+    ]),
 };
 

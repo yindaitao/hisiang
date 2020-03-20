@@ -147,6 +147,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 未清金额
+        /// </summary>
+        [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal))]
+        public System.Decimal? OpenAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("OpenAmount"); }
+            set { this.SetPropertyValue<System.Decimal?>("OpenAmount", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

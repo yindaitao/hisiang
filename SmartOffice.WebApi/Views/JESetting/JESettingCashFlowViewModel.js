@@ -136,7 +136,7 @@ define(['Enumerator', 'JESettingCashFlowModel'],
                 try {
                     var list = self.JESettingCashFlowList();
                     for (var item in list) {
-                        if (Common.Utilities.isEmpty(list[item].Code()) || Common.Utilities.isEmpty(list[item].Name())) {
+                        if (Common.Utilities.isEmpty(list[item].CashItem()) || Common.Utilities.isEmpty(list[item].CashConten())) {
                             app.message("编号与名称不能为空！！");
                             return;
                         }

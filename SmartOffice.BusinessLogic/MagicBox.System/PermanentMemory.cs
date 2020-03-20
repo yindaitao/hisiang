@@ -758,16 +758,6 @@ namespace MagicBox.BusinessLogic
                                     newObj.ExpressTel = request.ExpressTel;
                                     newObj.InvoiceRemarks = request.InvoiceRemarks;
 
-
-                                    foreach (var oldLine in request.ReceiptInvoiceRequestSources)
-                                    {
-                                        var newLine = newObj.ReceiptInvoiceSources.New();
-                                        newLine.LineNum = oldLine.LineNum;
-                                        newLine.Remarks = oldLine.Remarks;
-                                        newLine.BaseType = oldLine.ObjectType;
-                                        newLine.BaseEntry = oldLine.DocEntry.ToString();
-                                        newLine.Amount = oldLine.Amount;
-                                    }
                                     foreach (var oldLine in request.ReceiptInvoiceRequestInvoiceItems)
                                     {
                                         var newLine = newObj.ReceiptInvoiceInvoiceItems.New();

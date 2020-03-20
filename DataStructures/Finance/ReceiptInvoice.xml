@@ -297,7 +297,7 @@
       <Field Name="BaseEntry" Description="源单据编码-合同" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
 
       <Field Name="Amount" Description="金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
-
+      <Field Name="OpenAmount" Description="未清金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
     </Table>
 
     <Table Name="ReceiptInvoiceInvoiceItem" Description="收款开票行 - 发票项目" Type="DocumentLine"  ClassName="ReceiptInvoiceInvoiceItem" CollectionClassName="ReceiptInvoiceInvoiceItems">

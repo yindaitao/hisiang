@@ -315,7 +315,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BPCode"); }
             set { this.SetPropertyValue<System.String>("BPCode", value); }
         }
-        
+
         /// <summary>
         /// 客户编码名称
         /// </summary>
@@ -516,15 +516,6 @@ namespace SmartOffice.Models
         #region Collection
         
         /// <summary>
-        /// 收款开票申请行 - 来源单据集合
-        /// </summary>
-        private IReceiptInvoiceRequestSources _ReceiptInvoiceRequestSources;
-        /// <summary>
-        /// 收款开票申请行 - 来源单据集合
-        /// </summary>
-        public IReceiptInvoiceRequestSources ReceiptInvoiceRequestSources { get { return _ReceiptInvoiceRequestSources; } }
-        
-        /// <summary>
         /// 收款开票申请行 - 发票项目集合
         /// </summary>
         private IReceiptInvoiceRequestInvoiceItems _ReceiptInvoiceRequestInvoiceItems;
@@ -539,9 +530,6 @@ namespace SmartOffice.Models
         /// </summary>
         public ReceiptInvoiceRequest()
         {
-            
-            _ReceiptInvoiceRequestSources = new ReceiptInvoiceRequestSources(this);            
-            base.SetPropertyValue<IReceiptInvoiceRequestSources>("ReceiptInvoiceRequestSources", _ReceiptInvoiceRequestSources);
             
             _ReceiptInvoiceRequestInvoiceItems = new ReceiptInvoiceRequestInvoiceItems(this);            
             base.SetPropertyValue<IReceiptInvoiceRequestInvoiceItems>("ReceiptInvoiceRequestInvoiceItems", _ReceiptInvoiceRequestInvoiceItems);

@@ -42,6 +42,28 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取工资列表
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/GetSalaryRecords")]
+        public WebApiResponse GetSalaryRecords(WebApiRequest request1)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                var request = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request1.Parameter.ToString());
+                return manager.GetSalaryRecords(request.SalaryType, request.date, request.InvCompanyId, request.keyvalue, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
+        /// <summary>
         /// 员工基本薪资维护
         /// </summary>
         /// <param name="request"></param>

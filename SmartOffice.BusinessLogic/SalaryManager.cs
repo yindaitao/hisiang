@@ -262,6 +262,228 @@ namespace SmartOffice.BusinessLogic
     public class SalaryManager : DocumentData<Salary>
     {
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="SalaryType"></param>
+        /// <param name="YearMonth"></param>
+        /// <param name="CompanyId"></param>
+        /// <param name="KeyValue"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetSalaryRecords(string SalaryType, string YearMonth, string CompanyId, string KeyValue, int currentUserId)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(SalaryType))
+                {
+                    throw new Exception("薪资方案类型为空");
+                }
+                if (string.IsNullOrEmpty(YearMonth))
+                {
+                    throw new Exception("薪资年月为空");
+                }
+                var user = UserManager.GetUser(currentUserId);
+                var parser = new BusinessObjectParser();
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+
+                #region 根据SalaryType查询出薪资方案
+                con.FieldName = "SalaryType";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = SalaryType == "Salary" ? "S" : "I";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+                var retSolu = parser.Search<SalarySolution>(cri);
+                if (!retSolu.ResultFlag)
+                {
+                    throw new Exception("查询薪资方案错误:" + retSolu.ResultMessage.ToString());
+                }
+                var soluList = retSolu.BusinessObjects.ToList();
+                #endregion
+
+                cri = new Criteria();
+                con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+                con.Relationship = Relationship.AND;
+                #region 组合薪资方案查询条件
+                int i = 0;
+                foreach (var item in soluList)
+                {
+                    if (soluList.Count == 1)
+                    {
+                        con = cri.Conditions.New();
+                        con.FieldName = "SolutionId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.DocEntry;
+                        con.Relationship = Relationship.AND;
+                    }
+                    if (soluList.Count == 2)
+                    {
+                        if (i == 0)
+                        {
+                            con = cri.Conditions.New();
+                            con.BracketOpenNum = 1;
+                            con.FieldName = "SolutionId";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = item.DocEntry;
+                            con.Relationship = Relationship.OR;
+                        }
+                        if (i == 1)
+                        {
+                            con = cri.Conditions.New();
+                            con.BracketCloseNum = 1;
+                            con.FieldName = "SolutionId";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = item.DocEntry;
+                            con.Relationship = Relationship.AND;
+                        }
+                    }
+                    if (soluList.Count > 2)
+                    {
+                        if (i == 0)
+                        {
+                            con = cri.Conditions.New();
+                            con.BracketOpenNum = 1;
+                            con.FieldName = "SolutionId";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = item.DocEntry;
+                            con.Relationship = Relationship.OR;
+                        }
+                        else if (i == soluList.Count - 1)
+                        {
+                            con = cri.Conditions.New();
+                            con.FieldName = "SolutionId";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = item.DocEntry;
+                            con.Relationship = Relationship.AND;
+                            con.BracketCloseNum = 1;
+                        }
+                        else
+                        {
+                            con = cri.Conditions.New();
+                            con.FieldName = "SolutionId";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = item.DocEntry;
+                            con.Relationship = Relationship.OR;
+                        }
+                    }
+                    i++;
+                }
+                #endregion
+                con = cri.Conditions.New();
+                con.FieldName = "Year";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = Convert.ToDateTime(YearMonth + "-01").ToString("yyyy");
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Month";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = Convert.ToDateTime(YearMonth + "-01").ToString("MM");
+                con.Relationship = Relationship.AND;
+                if (!string.IsNullOrEmpty(CompanyId))
+                {
+                    var criEmp = new Criteria();
+                    var conEmp = criEmp.Conditions.New();
+                    conEmp.FieldName = "InvCompanyId";
+                    conEmp.Operation = emOperateSymbol.EQUAL;
+                    conEmp.ConditionValue = CompanyId;
+                    conEmp.Relationship = Relationship.AND;
+                    conEmp = criEmp.Conditions.New();
+                    conEmp.FieldName = "CompanyId";
+                    conEmp.Operation = emOperateSymbol.EQUAL;
+                    conEmp.ConditionValue = user.CompanyId;
+                    var retEmp = parser.Search<Employee>(criEmp);
+                    if (retEmp.ResultFlag)
+                    {
+                        var listEmp = retEmp.BusinessObjects.ToList();
+                        #region 组合记账公司条件
+                        int j = 0;
+                        foreach (var item in listEmp)
+                        {
+                            if (listEmp.Count == 1)
+                            {
+                                con = cri.Conditions.New();
+                                con.FieldName = "EmployeeId";
+                                con.Operation = emOperateSymbol.EQUAL;
+                                con.ConditionValue = item.EmployeeId;
+                                con.Relationship = Relationship.AND;
+                            }
+                            if (listEmp.Count == 2)
+                            {
+                                if (j == 0)
+                                {
+                                    con = cri.Conditions.New();
+                                    con.BracketOpenNum = 1;
+                                    con.FieldName = "EmployeeId";
+                                    con.Operation = emOperateSymbol.EQUAL;
+                                    con.ConditionValue = item.EmployeeId;
+                                    con.Relationship = Relationship.OR;
+                                }
+                                if (j == 1)
+                                {
+                                    con = cri.Conditions.New();
+                                    con.BracketOpenNum = 1;
+                                    con.FieldName = "EmployeeId";
+                                    con.Operation = emOperateSymbol.EQUAL;
+                                    con.ConditionValue = item.EmployeeId;
+                                    con.Relationship = Relationship.OR;
+                                }
+                            }
+                            if (listEmp.Count > 2)
+                            {
+                                if (i == 0)
+                                {
+                                    con = cri.Conditions.New();
+                                    con.BracketOpenNum = 1;
+                                    con.FieldName = "EmployeeId";
+                                    con.Operation = emOperateSymbol.EQUAL;
+                                    con.ConditionValue = item.EmployeeId;
+                                    con.Relationship = Relationship.OR;
+                                }
+                                else if (i == soluList.Count - 1)
+                                {
+                                    con = cri.Conditions.New();
+                                    con.FieldName = "EmployeeId";
+                                    con.Operation = emOperateSymbol.EQUAL;
+                                    con.ConditionValue = item.EmployeeId;
+                                    con.Relationship = Relationship.AND;
+                                    con.BracketCloseNum = 1;
+                                }
+                                else
+                                {
+                                    con = cri.Conditions.New();
+                                    con.FieldName = "EmployeeId";
+                                    con.Operation = emOperateSymbol.EQUAL;
+                                    con.ConditionValue = item.EmployeeId;
+                                    con.Relationship = Relationship.OR;
+                                }
+                            }
+                            j++;
+                        }
+                        #endregion
+                    }
+                }
+
+                var ret = parser.Search<Salary>(cri);
+                if (!ret.ResultFlag)
+                {
+                    throw new Exception("查询数据错误:" + ret.ResultMessage.ToString());
+                }
+                var counter = parser.SearchCounter<Salary>(cri);
+                return new WebApiResponse() { RecordCount = counter, data = ret.BusinessObjects.ToList() };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message.ToString());
+            }
+        }
+
+        /// <summary>
         /// 获取薪资数据
         /// 1、判断当前月份是否存在，如果不存在，则提示当前月份未生成薪资数据。
         /// </summary>

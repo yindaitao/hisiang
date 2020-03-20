@@ -61,6 +61,46 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  SolutionName { get; set; }
         
+        /// <summary>
+        /// 是否发送工资条
+        /// </summary>
+        Enumerator.emYesOrNo  IsSendSS { get; set; }
+        
+        /// <summary>
+        /// 发送次数
+        /// </summary>
+        System.Int32  SendSSTimes { get; set; }
+        
+        /// <summary>
+        /// 工资条发送方式
+        /// </summary>
+        Enumerator.emSendType  SendType { get; set; }
+        
+        /// <summary>
+        /// 时间类型
+        /// </summary>
+        Enumerator.emLimitTimeType?  LimitTimeType { get; set; }
+        
+        /// <summary>
+        /// 限制时长
+        /// </summary>
+        System.Int32?  LimitTime { get; set; }
+        
+        /// <summary>
+        /// 发送时间
+        /// </summary>
+        System.DateTime?  SendDate { get; set; }
+        
+        /// <summary>
+        /// 第一次查看时间
+        /// </summary>
+        System.DateTime?  FirstReadDate { get; set; }
+        
+        /// <summary>
+        /// 阅读次数
+        /// </summary>
+        System.Int32  ReadTimes { get; set; }
+        
         #endregion
         #region Collection
 		

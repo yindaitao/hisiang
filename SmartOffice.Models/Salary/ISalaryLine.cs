@@ -24,7 +24,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 值
         /// </summary>
-        System.Decimal  Value { get; set; }
+        System.Decimal?  Value { get; set; }
         
         /// <summary>
         /// 是否允许终端显示
