@@ -30,6 +30,13 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             try
             {
+                if (Entity.isFirstMoney == Enumerator.emInvoiceTP.Payment)
+                {
+                    Entity.OpenAmount -= Entity.Amount;
+                }
+                else if(Entity.isFirstMoney == Enumerator.emInvoiceTP.Ticket) {
+                    Entity.OpenAmount = Entity.Amount;
+                }
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 #region write back request order
