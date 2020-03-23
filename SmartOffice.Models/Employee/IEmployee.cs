@@ -42,6 +42,11 @@ namespace SmartOffice.Models
         System.String UserName { get; set; }
 
         /// <summary>
+        /// 登录账户
+        /// </summary>
+        System.String Account { get; set; }
+
+        /// <summary>
         /// 工号
         /// </summary>
         System.String EmployeeId { get; set; }

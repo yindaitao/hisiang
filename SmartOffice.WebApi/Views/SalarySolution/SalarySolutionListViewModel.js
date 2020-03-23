@@ -100,7 +100,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalarySolutionViewModel'],
                         ]
                     }
                 };
-                Common.Utilities.ajax("api/SalarySolution/GetRecords", JSON.stringify(criteria), function (response) {
+                Common.Utilities.ajax("api/SalarySolution/GetRecordsNoCompanyId", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
                         ko.utils.arrayForEach(response.data, function (item, index) {
                             var args = {
