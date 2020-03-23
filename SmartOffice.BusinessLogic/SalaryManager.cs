@@ -449,7 +449,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="KeyValue"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse GetSalaryRecords(string SalaryType, string YearMonth, string CompanyId, string KeyValue, int currentUserId)
+        public WebApiResponse GetSalaryRecords(string SalaryType, string YearMonth, string CompanyId, string KeyValue, int currentUserId, WebApiRequest request1)
         {
             try
             {
@@ -464,6 +464,8 @@ namespace SmartOffice.BusinessLogic
                 var user = UserManager.GetUser(currentUserId);
                 var parser = new BusinessObjectParser();
                 var cri = new Criteria();
+                cri.PageIndex = request1.pageIndex.Value;
+                cri.RowsPerPage = request1.rowsPerPage.Value;
                 var con = cri.Conditions.New();
 
                 #region 根据SalaryType查询出薪资方案
@@ -482,8 +484,12 @@ namespace SmartOffice.BusinessLogic
                 }
                 var soluList = retSolu.BusinessObjects.ToList();
                 #endregion
-
-                cri = new Criteria();
+                cri = MagicBoxSystemUtilities.AdpaterCriteria(request1);
+                cri.LoadChildren = emLoadChildren.NoLoad;
+                if (cri == null)
+                {
+                    cri = new Criteria();
+                }
                 con = cri.Conditions.New();
                 con.FieldName = "CompanyId";
                 con.Operation = emOperateSymbol.EQUAL;

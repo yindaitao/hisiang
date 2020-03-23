@@ -324,9 +324,18 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         //报表没有参数
                         var args = {
                             url: "api/Salary/GetSalaryRecords",
+                            model: myModelEveryOne.Salary,
+                            models: self.SalaryList,
                             type: "POST",
                             dataType: "json",
                             contentType: "application/json",
+                            //data: {
+                            //    LoadChildren: "NoLoad",
+                            //    Conditions: [],
+                            //    Sorts: [
+                            //        { FieldName: "DocEntry", type: "Descending" }
+                            //    ],
+                            //},
                             data: JSON.stringify(obj),
                             dataLoadCompleted: {
                                 state: '',
