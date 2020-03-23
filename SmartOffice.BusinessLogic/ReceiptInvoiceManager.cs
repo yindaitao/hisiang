@@ -73,7 +73,7 @@ namespace SmartOffice.BusinessLogic
                         var collectionEntity = searResultl.BusinessObjects.FirstOrDefault();
                         if (collectionEntity == null) throw new Exception("申请单据不存在，请检查");
 
-                        collectionEntity.OpenAmount -= item.Amount;
+                        collectionEntity.OpenAmount -= item.OpenAmount;
                         if (collectionEntity.OpenAmount < 0)
                         {
                             throw new Exception("本次开票金额大于收款未清金额，请检查");

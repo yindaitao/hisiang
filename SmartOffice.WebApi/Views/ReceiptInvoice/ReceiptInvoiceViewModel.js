@@ -483,7 +483,12 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                     self.newSourceEvent = function () {
                         try {
 
-                            var conds = [];
+                            var conds = [
+                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
+                                { FieldName: "OpenAmount", Operation: "GRATER_THAN", ConditionValue: "0", Relationship: "AND" },
+                                //{ FieldName: "BPCode", Operation: "EQUAL", ConditionValue: self.Collection.BPCode(), Relationship: "AND" },
+                            ];
                             var args = {
                                 url: "api/Collection/GetCollectionList",
                                 isSingle: false,
