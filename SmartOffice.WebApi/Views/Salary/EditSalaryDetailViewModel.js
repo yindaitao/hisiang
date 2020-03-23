@@ -1,0 +1,184 @@
+﻿require.config({
+    //版本号 => 日期
+    urlArgs: "bust=" + (new Date()).getTime(),
+    paths: {
+        Enumerator: "Common/Enumerator",
+        SalaryModel: "Views/Models/SalaryModel"
+    }
+});
+define(['Enumerator', 'SalaryModel'],
+    function (Enumerator, SalaryModel) {
+        var EditSalaryDetailViewModel = function (app, options) {
+            var self = this;
+            //对象名称
+            self.myName = "SalaryInfo";
+
+            //对象的唯一Id
+            self.modelId = options.modelId;
+
+            //业务Model
+            var myModel = new SalaryModel();
+
+            //收款核销
+            self.Salary = new myModel.Salary({});
+
+            //有需要保存的数据
+            self.isSave = myModel.Status;
+
+            //列表
+            self.SalaryLinesGridView = new MagicBox.GridView();
+
+            //是否可编辑
+            self.Disable = ko.observable(false);
+
+            var flagData = ko.observable(false);
+
+            //ViewModel初始化
+            self.initialize = function () {
+                try {
+                    app.loading(false);
+
+
+                    //gridView 初始化
+                    {
+                        //gridView
+                        self.SalaryLinesGridView.initializer({
+                            objectName: "SalaryLinesGridView",
+                            tableId: self.modelId + "-gridview",
+                            isNavigator: false,
+                            model: myModel.SalaryLine,
+                            models: self.Salary.SalaryLines,
+                        });
+
+                    }
+
+
+                    //gridView 加载数据
+                    dataloading(null);
+
+                    //gridView 加载数据状态
+                    ko.computed(function () {
+                        var State = self.SalaryLinesGridView.loading();
+                        if (flagData() === true && State === false) {
+                            app.loading(false);
+                        }
+                        else {
+                            app.loading(true);
+                        }
+                    });
+                }
+                catch (e) {
+                    app.message(e);
+                }
+            };
+
+            var dataloading = function (value) {
+                var criteria = {
+                    type: options.Method,
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry, Relationship: "AND" },
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/Salary/GetSalaryRecordsBase", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.Salary, response.data[0], self.Salary);
+                    }
+                    flagData(true);
+                }, function (error) {
+                    flagData(false);
+                    app.message(error);
+                });
+            };
+
+            //关闭
+            self.closing = function (data, event) {
+                var args = {
+                    modelId: self.modelId
+                };
+                if (self.isSave()) {
+                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
+                        if (result) {
+                            app.EditSalaryDetailClose(args);
+                        }
+                    });
+                }
+                else {
+                    app.EditSalaryDetailClose(args);
+                }
+            };
+
+            //事件处理
+            {
+
+                //保存事件
+                self.saveEvent = function (myself, event, callback) {
+                    try {
+                        app.loading(true);
+                        var handleDataList = [];
+
+                        for (var i in self.Salary.SalaryLines()) {
+                            var line = self.Salary.SalaryLines()[i];
+                            if (line.UIStatus() === "New" || line.UIStatus() === "Modify") {
+
+                                handleDataList.push(line);
+                            }
+                        }
+                        if (handleDataList.length > 0) {
+                            Common.Utilities.ajax("api/Salary/Save", ko.toJSON(handleDataList),
+                                //执行成功
+                                function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        self.isSave(false);
+                                        //gridView 加载数据
+                                        dataloading(null);
+                                        toastr.success('保存成功!');
+                                        app.loading(false);
+                                        if (options.callback) {
+                                            options.callback();
+                                        }
+                                    }
+                                    else {
+                                        app.message(response.data);
+                                    }
+                                },
+                                //执行错误
+                                function (e) {
+                                    app.message(e);
+                                }
+                            );
+                        }
+                        if (self.Salary.UIStatus() === 'Modify') {
+                            Common.Utilities.ajax("api/Salary/SaveMain", ko.toJSON(self.Salary),
+                                //执行成功
+                                function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        self.isSave(false);
+                                        //gridView 加载数据
+                                        dataloading(null);
+                                        toastr.success('保存成功!');
+                                        app.loading(false);
+                                        if (options.callback) {
+                                            options.callback();
+                                        }
+                                    }
+                                    else {
+                                        app.message(response.data);
+                                    }
+                                },
+                                //执行错误
+                                function (e) {
+                                    app.message(e);
+                                }
+                            );
+                        }
+                        app.loading(false);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+            }
+        };
+        return EditSalaryDetailViewModel;
+    });

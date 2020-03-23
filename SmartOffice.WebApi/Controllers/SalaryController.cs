@@ -62,6 +62,38 @@ namespace SmartOffice.WebApi.Controllers
             }
         }
 
+        /// <summary>
+        /// 发送工资条
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/SendSalarySlipToUser")]
+        public WebApiResponse SendSalarySlipToUser(List<Salary> list)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                return manager.SendSalarySlipToUser(list, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 传统方式获取List
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/GetSalaryRecordsBase")]
+        public WebApiResponse GetSalaryRecordsBase(WebApiRequest request)
+        {
+            var manager = new SalaryManager();
+            return manager.GetRecords(request);
+        }
 
         /// <summary>
         /// 员工基本薪资维护
@@ -350,6 +382,26 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new SalaryManager();
                 return manager.Save(entities, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 用户更新阅读次数
+        /// </summary>
+        /// <param name="entities"></param>
+        /// <returns></returns>
+        [Route("api/Salary/SaveReadInfo")]
+        [HttpPost]
+        public WebApiResponse SaveReadInfo(List<Salary> entities)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                return manager.SaveReadInfo(entities, CurrentUserId);
             }
             catch (Exception ex)
             {

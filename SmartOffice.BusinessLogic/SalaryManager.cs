@@ -245,7 +245,106 @@ namespace SmartOffice.BusinessLogic
                     throw new Exception("数据查询异常:" + ret.ResultMessage.ToString());
                 }
                 var list = ret.BusinessObjects.ToList();
-                return new WebApiResponse() { RecordCount = list.Count, data = list };
+                if (list == null || list.Count <= 0)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = "查无数据" };
+                }
+                #region 分析是否可以展示
+                var _list = new List<Salary>();
+                foreach (var item in list)
+                {
+                    if (item.SendType == Enumerator.emSendType.Unavailable)
+                    {
+                        continue;
+                    }
+                    if (item.SendType == Enumerator.emSendType.ReadedLimitTimeClose)
+                    {
+                        /*没有阅读*/
+                        if (item.ReadTimes <= 0)
+                        {
+                            _list.Add(item);
+                        }
+                        /*已阅读*/
+                        if (item.ReadTimes > 0)
+                        {
+                            if (string.IsNullOrEmpty(Convert.ToDateTime(item.FirstReadDate).ToString()))
+                            {
+                                continue;
+                            }
+                            switch (item.LimitTimeType)
+                            {
+                                case Enumerator.emLimitTimeType.Year:
+                                    if (item.FirstReadDate.Value.AddYears(Convert.ToInt32(item.LimitTime)) > DateTime.Now)
+                                    { _list.Add(item); }
+                                    break;
+                                case Enumerator.emLimitTimeType.Month:
+                                    if (item.FirstReadDate.Value.AddMonths(Convert.ToInt32(item.LimitTime)) > DateTime.Now)
+                                    { _list.Add(item); }
+                                    break;
+                                case Enumerator.emLimitTimeType.Day:
+                                    if (item.FirstReadDate.Value.AddDays(Convert.ToInt32(item.LimitTime)) > DateTime.Now)
+                                    { _list.Add(item); }
+                                    break;
+                                case Enumerator.emLimitTimeType.Hour:
+                                    if (item.FirstReadDate.Value.AddHours(Convert.ToInt32(item.LimitTime)) > DateTime.Now)
+                                    { _list.Add(item); }
+                                    break;
+                                case Enumerator.emLimitTimeType.Second:
+                                    if (item.FirstReadDate.Value.AddMinutes(Convert.ToInt32(item.LimitTime)) > DateTime.Now)
+                                    { _list.Add(item); }
+                                    break;
+                                default:
+                                    break;
+                            }
+                        }
+                    }
+                    if (item.SendType == Enumerator.emSendType.ReadedClose)
+                    {
+                        if (item.ReadTimes <= 0 || item.ReadTimes < item.SendSSTimes)
+                        {
+                            _list.Add(item);
+                        }
+                    }
+                    if (item.SendType == Enumerator.emSendType.PermanentAvailable)
+                    {
+                        _list.Add(item);
+                    }
+                    if (item.SendType == Enumerator.emSendType.LimitTimeAvailable)
+                    {
+                        if (string.IsNullOrEmpty(Convert.ToDateTime(item.SendDate).ToString()))
+                        {
+                            continue;
+                        }
+                        switch (item.LimitTimeType)
+                        {
+                            case Enumerator.emLimitTimeType.Year:
+                                if (item.SendDate.Value.AddYears(Convert.ToInt32(item.LimitTime)) > DateTime.Now)
+                                { _list.Add(item); }
+                                break;
+                            case Enumerator.emLimitTimeType.Month:
+                                if (item.SendDate.Value.AddMonths(Convert.ToInt32(item.LimitTime)) > DateTime.Now)
+                                { _list.Add(item); }
+                                break;
+                            case Enumerator.emLimitTimeType.Day:
+                                if (item.SendDate.Value.AddDays(Convert.ToInt32(item.LimitTime)) > DateTime.Now)
+                                { _list.Add(item); }
+                                break;
+                            case Enumerator.emLimitTimeType.Hour:
+                                if (item.SendDate.Value.AddHours(Convert.ToInt32(item.LimitTime)) > DateTime.Now)
+                                { _list.Add(item); }
+                                break;
+                            case Enumerator.emLimitTimeType.Second:
+                                if (item.SendDate.Value.AddMinutes(Convert.ToInt32(item.LimitTime)) > DateTime.Now)
+                                { _list.Add(item); }
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+                #endregion
+
+                return new WebApiResponse() { RecordCount = _list.Count, data = _list };
             }
             catch (Exception ex)
             {
@@ -261,6 +360,86 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class SalaryManager : DocumentData<Salary>
     {
+        /// <summary>
+        /// 发送工资条
+        /// </summary>
+        /// <param name="list"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse SendSalarySlipToUser(List<Salary> list, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                if (list == null)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = "集合为null" };
+                }
+                var user = UserManager.GetUser(currentUserId);
+                parser.BeginTransaction();
+                foreach (var item in list)
+                {
+                    item.UIStatus = Enumerator.emUIStatus.Modify;
+                    item.IsSendSS = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    item.SendDate = DateTime.Now;
+                    item.SendSSTimes = Convert.ToInt32(string.IsNullOrEmpty(item.SendSSTimes.ToString()) ? 0 : item.SendSSTimes) + 1;
+                    item.ReadTimes = Convert.ToInt32(string.IsNullOrEmpty(item.ReadTimes.ToString()) ? 0 : item.ReadTimes);
+                    item.UpdatorId = user.UserId;
+                    item.UpdateDate = DateTime.Now;
+                    var ret = parser.Save<Salary>(item);
+                    if (!ret.ResultFlag)
+                    {
+                        throw new Exception("保存异常:" + ret.ResultMessage.ToString());
+                    }
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw new Exception(ex.Message.ToString());
+            }
+            return new WebApiResponse() { RecordCount = list.Count, data = "发送成功" };
+        }
+
+        /// <summary>
+        /// 用户更新阅读次数
+        /// </summary>
+        /// <param name="list"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse SaveReadInfo(List<Salary> list, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                if (list == null)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = "集合为null" };
+                }
+                var user = UserManager.GetUser(currentUserId);
+                parser.BeginTransaction();
+                foreach (var item in list)
+                {
+                    item.UIStatus = Enumerator.emUIStatus.Modify;
+                    item.ReadTimes = Convert.ToInt32(string.IsNullOrEmpty(item.ReadTimes.ToString()) ? 0 : item.ReadTimes) + 1;
+                    item.FirstReadDate = (item.FirstReadDate == null ? DateTime.Now : item.FirstReadDate);
+                    var ret = parser.Save<Salary>(item);
+                    if (!ret.ResultFlag)
+                    {
+                        throw new Exception("保存异常:" + ret.ResultMessage.ToString());
+                    }
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw new Exception(ex.Message.ToString());
+            }
+            return new WebApiResponse() { RecordCount = list.Count, data = "修改成功" };
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -427,7 +606,7 @@ namespace SmartOffice.BusinessLogic
                                 if (j == 1)
                                 {
                                     con = cri.Conditions.New();
-                                    con.BracketOpenNum = 1;
+                                    con.BracketCloseNum = 1;
                                     con.FieldName = "EmployeeId";
                                     con.Operation = emOperateSymbol.EQUAL;
                                     con.ConditionValue = item.EmployeeId;
@@ -436,7 +615,7 @@ namespace SmartOffice.BusinessLogic
                             }
                             if (listEmp.Count > 2)
                             {
-                                if (i == 0)
+                                if (j == 0)
                                 {
                                     con = cri.Conditions.New();
                                     con.BracketOpenNum = 1;
@@ -445,7 +624,7 @@ namespace SmartOffice.BusinessLogic
                                     con.ConditionValue = item.EmployeeId;
                                     con.Relationship = Relationship.OR;
                                 }
-                                else if (i == soluList.Count - 1)
+                                else if (j == listEmp.Count - 1)
                                 {
                                     con = cri.Conditions.New();
                                     con.FieldName = "EmployeeId";
