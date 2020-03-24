@@ -277,7 +277,7 @@ define(['Enumerator', 'ProvinceModel'],
                             conds = conditions;
                         }
                         var args = {
-                            url: "api/Area/GetRecords",
+                            url: "api/Country/GetRecords",
                             isSingle: true,
                             title: "选择国家",
                             searchField: "国家名称",
