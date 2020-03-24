@@ -56,7 +56,11 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                         models: self.CustomerList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.Conditions
+                            Conditions: self.Conditions,
+                            Sorts: [
+                                { FieldName: "UpdateDate", type: "Descending" }
+                            ]
+
                         },
                     });
 
