@@ -7,6 +7,8 @@ using System.Collections.Generic;
 using System.Web.Http;
 using MagicBox.Models;
 using MagicBox.BusinessLogic;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace SmartOffice.Controllers
 {
@@ -85,7 +87,7 @@ namespace SmartOffice.Controllers
                     user.IsFinance = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
                     user.IsFinanceManager = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
                     user.OrganizationCode = Entity.OrganizationCode;
-                    user.Password = "1234";
+                    user.Password = GenerateMD5("1234");
                     user.UserCode = Entity.Account;
                     if (curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager && curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.OPManager && curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.OPUser)
                     {
@@ -113,6 +115,25 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
-
+        /// <summary>
+        /// MD5字符串加密
+        /// </summary>
+        /// <param name="txt"></param>
+        /// <returns>加密后字符串</returns>
+        public string GenerateMD5(string txt)
+        {
+            using (MD5 mi = MD5.Create())
+            {
+                byte[] buffer = Encoding.Default.GetBytes(txt);
+                //开始加密
+                byte[] newBuffer = mi.ComputeHash(buffer);
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < newBuffer.Length; i++)
+                {
+                    sb.Append(newBuffer[i].ToString("x2"));
+                }
+                return sb.ToString();
+            }
+        }
     }
 }
