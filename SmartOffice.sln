@@ -197,6 +197,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.ExternalApprove
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MagicBox.InvoiceParserSerivces", "MagicBox.InvoiceParserSerivces\MagicBox.InvoiceParserSerivces.csproj", "{2A95B34C-E43B-42F7-A49B-A1F27F4CDB36}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.Approve.Gushan", "SmartOffice.Approve.Gushan\SmartOffice.Approve.Gushan.csproj", "{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -239,6 +241,10 @@ Global
 		{2A95B34C-E43B-42F7-A49B-A1F27F4CDB36}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2A95B34C-E43B-42F7-A49B-A1F27F4CDB36}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2A95B34C-E43B-42F7-A49B-A1F27F4CDB36}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
