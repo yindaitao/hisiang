@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MagicBox.Models;
+using System.Data;
 
 namespace MagicBox.BusinessLogic
 {
@@ -148,6 +149,33 @@ namespace MagicBox.BusinessLogic
             var treeList = GetUserMenuAuth(treeMenuList, null, UserId);
             return treeList;
         }
+
+        /// <summary>
+        /// 获取移动端菜单权限
+        /// </summary>
+        /// <returns></returns>
+        public WebApiResponse GetMyAuthorization_Mobile(int UserId)
+        {
+            string strsql = "exec P_GetMyAuthorizationTreeMenuList '-2'," + UserId + "";
+            var parser = new BusinessObjectParser();
+            var tab = parser.ExecuteDataTable(strsql);
+            if (tab == null || tab.Rows.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = "" };
+            }
+            List<Menu> list = new List<Menu>();
+            foreach (DataRow item in tab.Rows)
+            {
+                Menu entity = new Menu();
+                entity.Code = item["Code"].ToString();
+                entity.Icon = item["Icon"].ToString();
+                entity.Remarks = item["Remarks"].ToString();
+                entity.Name = item["Name"].ToString();
+                list.Add(entity);
+            }
+            return new WebApiResponse() { RecordCount = list.Count, data = list };
+        }
+
         /// <summary>
         /// 获取用户菜单权限
         /// </summary>

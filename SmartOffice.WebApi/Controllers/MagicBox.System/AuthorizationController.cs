@@ -96,6 +96,24 @@ namespace MagicBox.Controllers
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Authorization/GetMyAuthorization_Mobile")]
+        public WebApiResponse GetMyAuthorization_Mobile()
+        {
+            try
+            {
+                var manager = new AuthorizationManager();
+                return manager.GetMyAuthorization_Mobile(CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
 
         /// <summary>
         /// 保存
