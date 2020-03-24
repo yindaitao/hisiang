@@ -48,13 +48,13 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("api/Salary/GetSalaryRecords")]
-        public WebApiResponse GetSalaryRecords(WebApiRequest request1)
+        public WebApiResponse GetSalaryRecords(WebApiRequest request)
         {
             try
             {
                 var manager = new SalaryManager();
-                var request = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request1.Parameter.ToString());
-                return manager.GetSalaryRecords(request.SalaryType, request.date, request.InvCompanyId, request.keyvalue, CurrentUserId);
+                var _request = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
+                return manager.GetSalaryRecords(_request.SalaryType, _request.date, _request.InvCompanyId, _request.keyvalue, CurrentUserId, request);
             }
             catch (Exception ex)
             {
@@ -278,7 +278,6 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
-
 
         /// <summary>
         /// 重新计算薪资数据

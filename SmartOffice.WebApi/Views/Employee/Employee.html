@@ -32,7 +32,15 @@
                                         <input class="form-control input-text input-xs" type="text" placeholder="工号" data-bind="value:Employee.EmployeeId,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
-                                <div class="col-md-4 col-sm-offset-4">
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">登录账户</label>
+                                    </div>
+                                    <div class="col-sm-7" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Employee.Account())}">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="登录账户" data-bind="value:Employee.Account,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
                                     <div class="col-sm-4">
                                         <label class="control-label">员工状态</label>
                                     </div>
@@ -141,7 +149,7 @@
                                             <div class="col-sm-2">
                                                 <label class="control-label">所属公司</label>
                                             </div>
-                                            <div class="col-sm-8">
+                                            <div class="col-sm-9">
                                                 <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Employee.InvCompanyId())}">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                             ,bindField:Employee.InvCompanyName
@@ -194,12 +202,12 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-4">
+                                        <!--<div class="col-md-4">
                                             <div class="col-sm-4">
                                                 <label class="control-label">用户编码</label>
                                             </div>
                                             <div class="col-sm-7">
-                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Employee.UserId())}">
+                                                <div class="input-class">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                ,bindField:Employee.UserName
                                                                ,bindTitle:'用户编码名称'
@@ -208,12 +216,12 @@
                                                     </my-inputselectbox>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="col-sm-4">
+                                        </div>-->
+                                        <div class="col-md-8 form-group">
+                                            <div class="col-sm-2">
                                                 <label class="control-label">办公地点</label>
                                             </div>
-                                            <div class="col-sm-7">
+                                            <div class="col-sm-9">
                                                 <input class="form-control input-text input-xs" type="text" placeholder="办公地点" data-bind="value:Employee.OfficeLocation,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>

@@ -213,6 +213,10 @@ define(['Enumerator', 'EmployeeModel'],
                             app.message("请输入员工姓名");
                             return false;
                         }
+                        if (Common.Utilities.isEmpty(self.Employee.Account())) {
+                            app.message("请输入登录账户");
+                            return false;
+                        }
                         //子对象删除行处理
                         DeleteDataList1.forEach(function (line) {
                             self.Employee.EmployeeEduLines().push(line);
@@ -281,11 +285,27 @@ define(['Enumerator', 'EmployeeModel'],
                                     },
                                     initialize: function (msgSelf) {
                                         var _self = msgSelf;
+                                        var intvalue = -1;
+                                        intvalue = setInterval(function () {
+                                            try {
+                                                Common.Utilities.ajax("api/User/GetOpenId", JSON.stringify(userid), function (result) {
+                                                    if (Common.Utilities.isEmpty(result) === false) {
+                                                        clearInterval(intvalue);
+                                                        _self.closing();
+                                                    }
+                                                });
+                                            }
+                                            catch (e) {
+                                                clearInterval(intvalue);
+                                                _self.closing();
+                                            }
+                                        }, 1000);
                                     },
                                     bindEventHandle: {
                                         cancel: function () {
                                             var thisSelf = this;
                                             // 执行一些动作...
+                                            clearInterval(intvalue);
                                             thisSelf.closing();
                                         }
                                     }

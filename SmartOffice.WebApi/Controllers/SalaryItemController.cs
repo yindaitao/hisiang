@@ -38,6 +38,26 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/SalaryItem/GetRecordsNoCompanyId")]
+        public WebApiResponse GetRecordsNoCompanyId(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalaryItemManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 给工资项目排序
         /// </summary>
         /// <param name="SolutionId"></param>

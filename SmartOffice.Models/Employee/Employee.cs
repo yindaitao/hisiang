@@ -165,7 +165,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("UserName"); }
             set { this.SetPropertyValue<System.String>("UserName", value); }
         }
-        
+
+        /// <summary>
+        /// 登录账户
+        /// </summary>
+        [PropertyMapping(FieldName = "Account", DbType = typeof(String))]
+        public System.String Account
+        {
+            get { return this.GetPropertyValue<System.String>("Account"); }
+            set { this.SetPropertyValue<System.String>("Account", value); }
+        }
+
         /// <summary>
         /// 工号
         /// </summary>

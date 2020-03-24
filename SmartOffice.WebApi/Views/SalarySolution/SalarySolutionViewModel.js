@@ -106,7 +106,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                             case "SearchAdd"://创建新订单
                                 {
 
-                                    Common.Utilities.ajax("api/SalarySolution/GetRecords", JSON.stringify(criteria), function (response) {
+                                    Common.Utilities.ajax("api/SalarySolution/GetRecordsNoCompanyId", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.SalarySolution, response.data[0], self.SalarySolution);
                                             self.SalarySolution.UIStatus("New");
@@ -115,7 +115,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                             self.SalarySolution.SalarySolutionLines([]);
                                             //gridView 加载数据
                                             self.SalaryItemGridView.dataLoading({
-                                                url: "api/SalaryItem/GetRecords",
+                                                url: "api/SalaryItem/GetRecordsNoCompanyId",
                                                 model: mySalaryItemModel.SalaryItem,
                                                 models: self.SalaryItemList,
                                                 data: {

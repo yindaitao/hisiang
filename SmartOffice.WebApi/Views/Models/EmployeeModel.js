@@ -1081,7 +1081,22 @@ define([], function () {
 					}
 				}
 			}, self.UserName);
-			
+
+			//登录账户
+			self.Account = ko.observable(entity.Account);
+			self.Account.subscribe(function (oldValue) {
+				//todo
+			}, self.Account, "beforeChange");
+			self.Account.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Account);
+
 			//工号
 			self.EmployeeId = ko.observable(entity.EmployeeId);
 			self.EmployeeId.subscribe(function (oldValue) {

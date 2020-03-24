@@ -5,6 +5,8 @@ using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
 using System.Web.Http;
+using MagicBox.Models;
+using MagicBox.BusinessLogic;
 
 namespace SmartOffice.Controllers
 {
@@ -72,6 +74,36 @@ namespace SmartOffice.Controllers
                 var manager = new EmployeeManager();
                 if (Entity.UIStatus == Enumerator.emUIStatus.New)
                 {
+                    #region 添加员工前先创建员工账号
+                    var curUser = UserManager.GetUser(CurrentUserId);
+                    User user = new User();
+                    user.UIStatus = MagicBox.MagicBoxEnumerator.emUIStatus.New;
+
+                    user.Activated = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    user.CreateDate = DateTime.Now;
+                    user.IsCFO = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    user.IsFinance = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    user.IsFinanceManager = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    user.OrganizationCode = Entity.OrganizationCode;
+                    user.Password = "1234";
+                    user.UserCode = Entity.Account;
+                    if (curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager && curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.OPManager && curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.OPUser)
+                    {
+                        user.CompanyId = curUser.CompanyId;
+                    }
+                    if (curUser.UserType == MagicBox.MagicBoxEnumerator.emUserType.UserManager)
+                    {
+                        user.UserType = MagicBox.MagicBoxEnumerator.emUserType.User;
+                    }
+                    user.UserName = Entity.EmployeeName;
+                    var uManager = new UserManager();
+                    WebApiResponse rep = uManager.Save(user, CurrentUserId);
+                    if (rep.RecordCount <= 0)
+                    {
+                        throw new Exception("添加用户出现异常");
+                    }
+                    Entity.UserId = user.UserId;
+                    #endregion
                     manager.AddDefaultAuthorization(Entity, CurrentUserId);
                 }
                 return manager.Save(Entity, CurrentUserId);
