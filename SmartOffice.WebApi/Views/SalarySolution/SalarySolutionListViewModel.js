@@ -201,7 +201,10 @@ define(['Enumerator', 'SalarySolutionModel', 'SalarySolutionViewModel'],
                         BusinessObjectType: SalarySolutionViewModel,
                         html: "Views/SalarySolution/SalarySolution.html",
                         Models: self.SalarySolutionList,
-                        baseObject: line
+                        baseObject: line,
+                        callback: function () {
+                            self.SalarySolutionListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

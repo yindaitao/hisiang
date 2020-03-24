@@ -95,7 +95,25 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
-
+        /// <summary>
+        /// 保存集合
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [Route("api/SalaryItem/SaveList")]
+        [HttpPost]
+        public WebApiResponse SaveList(List<SalaryItem> param)
+        {
+            try
+            {
+                var manager = new SalaryItemManager();
+                return manager.SaveList(param, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
         /// <summary>
         /// 获取单据下一个编号
         /// </summary>
@@ -115,5 +133,10 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
+    }
+    public class SalaryItemListAndSolutionId
+    {
+        public List<SalaryItem> EntityList { get; set; }
+        public string SolutionId { get; set; }
     }
 }
