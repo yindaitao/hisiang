@@ -252,6 +252,10 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                             Common.Utilities.InitNewObject(myModel.SalarySolution, response.data, self.SalarySolution);
                                             toastr.success('作废成功!');
                                             self.closing();
+                                            app.loading(false);
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
                                         }
                                         else {
                                             app.message(response.data);
@@ -341,8 +345,21 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                     ko.utils.arrayForEach(self.SalaryItemList(), function (item, index) {
                                         item.SolutionId(DocEntryNum);
                                         item.UIStatus("New");
-                                        Common.Utilities.ajax("api/SalaryItem/Save", ko.toJSON(item), function () { }, function () { });
                                     });
+                                    try {
+                                        Common.Utilities.ajax("api/SalaryItem/SaveList", ko.toJSON(self.SalaryItemList()), function (res) {
+                                            if (res.RecordCount <= 0) {
+                                                app.message(res.data);
+                                            }
+                                            toastr.success('保存成功!');
+                                            app.loading(false);
+                                        }, function (err) {
+                                            app.message(res.data);
+                                        });
+                                    } catch (e) {
+                                        app.message(e);
+                                    }
+
                                     /*保存薪资方案项目-结束*/
                                     Common.Utilities.InitNewObject(myModel.SalarySolution, response.data, self.SalarySolution);
                                     options.Models.splice(0, 0, new myModel.SalarySolution(response.data));
@@ -350,8 +367,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                     if (options.callback) {
                                         options.callback();
                                     }
-                                    toastr.success('保存成功!');
-                                    app.loading(false);
+
                                 }
                                 else {
                                     app.message(response.data);
