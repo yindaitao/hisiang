@@ -465,7 +465,7 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                                     line.UserId(selectedData.UserId);
                                     line.UserName(selectedData.UserName);
                                     if (self.checkUserUse() === true) {
-                                        self.checkUser(line);
+                                        //self.checkUser(line);
                                     }
                                 },
                                 noSelectedValueCallBack: function () {
