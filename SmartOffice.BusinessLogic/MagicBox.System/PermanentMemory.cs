@@ -874,7 +874,18 @@ namespace MagicBox.BusinessLogic
                         if (type.BaseType != typeof(SmartOffice.ExternalApproveServices.ApproveService)) continue;
 
                         var instance = assembly.CreateInstance(type.FullName) as SmartOffice.ExternalApproveServices.IApproveService;
-                        instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString());
+                        if (string.IsNullOrEmpty(entity.AttachmentName))
+                        {
+                            instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), entity.ApprovalComments);
+                        }
+                        else
+                        {
+                            var fileName = entity.AttachmentPath;
+                            using (var fs = new FileStream(fileName, FileMode.Open))
+                            {
+                                instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), entity.ApprovalComments, fs);
+                            }
+                        }
                         break;
                     }
                 }

@@ -15,15 +15,6 @@
                     <div class="ApprovalNote-frame">
                         <div class="row">
                             <div class="row">
-                                <pre class="form-control requestContent" data-bind="html:ApprovalNote.RequestContent"></pre>
-                            </div>
-                            <!-- ko if:ApprovalNote.ApproveType()==="Internal" -->
-                            <div class="row">
-                                <button type="button" class="btn btn-block btn-info" data-bind="click:openSourceOrderEvent">查看原始单据</button>
-                            </div>
-                            <!-- /ko -->
-                            <hr />
-                            <div class="row">
                                 <div class="mt-element-step">
                                     <div class="row step-line">
                                         <!-- ko foreach:approvalStage -->
@@ -40,7 +31,7 @@
                                         <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col done col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
                                             <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
-                                            <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveConmments"></div>
+                                            <div class="mt-step-content font-grey-cascade" data-bind="html:ApproveConmments"></div>
                                             <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveDatetime"></div>
                                         </div>
                                         <!-- /ko -->
@@ -48,7 +39,7 @@
                                         <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col active col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
                                             <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
-                                            <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveConmments"></div>
+                                            <div class="mt-step-content font-grey-cascade" data-bind="html:ApproveConmments"></div>
                                             <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveDatetime"></div>
                                         </div>
                                         <!-- /ko -->
@@ -56,7 +47,7 @@
                                         <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col error col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
                                             <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
-                                            <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveConmments"></div>
+                                            <div class="mt-step-content font-grey-cascade" data-bind="html:ApproveConmments"></div>
                                             <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveDatetime"></div>
                                         </div>
                                         <!-- /ko -->
@@ -64,7 +55,7 @@
                                         <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
                                             <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
-                                            <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveConmments"></div>
+                                            <div class="mt-step-content font-grey-cascade" data-bind="html:ApproveConmments"></div>
                                             <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveDatetime"></div>
                                         </div>
                                         <!-- /ko -->
@@ -89,22 +80,66 @@
                             </div>
                             <hr />
                             <div class="row">
-                                <div class="input-class">
-                                    <my-richeditor id="HtmlStringTemplate-richeditor"
-                                                   params="element:'HtmlStringTemplate-richeditor'
-                                                           ,height:100
+                                <div class="col-sm-5">
+                                    <div class="row">
+                                        <pre class="form-control requestContent" data-bind="html:ApprovalNote.RequestContent"></pre>
+                                    </div>
+                                </div>
+                                <div class="col-sm-7">
+                                    <div class="row">
+                                        <!-- ko if:ApprovalNote.ApproveType()==="Internal" -->
+                                        <div class="col-sm-2 text-right">
+                                            <button type="button" class="btn btn-sm btn-success" data-bind="click:openSourceOrderEvent">查看原始单据</button>
+                                        </div>
+                                        <!-- /ko -->
+                                        <!-- ko if:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false -->
+                                        <div class="col-sm-4 text-right">
+                                            <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())"
+                                                       params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'上传合同文件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ">
+                                            </my-upload>
+                                        </div>
+                                        <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">上传附件</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
+                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:ApprovalNote.AttachmentName,
+                                                    bindFilePath:ApprovalNote.AttachmentPath">
+                                                    </my-fileuri>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- /ko -->
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-class">
+                                            <my-richeditor id="HtmlStringTemplate-richeditor"
+                                                           params="element:'HtmlStringTemplate-richeditor'
+                                                           ,height:260
                                                            ,bindText:ApprovalNote.ApprovalComments">
-                                    </my-richeditor>
+                                            </my-richeditor>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-8 col-sm-offset-2">
+                                            <!-- ko if:ApprovalNote.ApproveStatus()==="Pending" -->
+                                            <div class="col-sm-4">
+                                                <button type="button" class="btn btn-block btn-success" data-bind="click:approvedEvent,enable:isSave()">同意</button>
+                                            </div>
+                                            <div class="col-sm-4 col-sm-offset-4">
+                                                <button type="button" class="btn btn-block btn-danger" data-bind="click:rejectedEvent,enable:isSave()">拒绝</button>
+                                            </div>
+                                            <!-- /ko -->
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <!-- ko if:ApprovalNote.ApproveStatus()==="Pending" -->
-                                    <button type="button" class="btn btn-success" data-bind="click:approvedEvent,enable:isSave()">同意</button>
-                                    <button type="button" class="btn btn-danger" data-bind="click:rejectedEvent,enable:isSave()">拒绝</button>
-                                    <!-- /ko -->
-                                </div>
-                            </div>
+                            <hr />
                         </div>
                         <div class="row">
                             <div class="col-sm-2">

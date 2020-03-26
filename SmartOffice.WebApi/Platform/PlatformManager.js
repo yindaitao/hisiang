@@ -464,9 +464,13 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
 
             }
 
+
+            var intvalue = -1;
+
             //初始化
             self.initialize = function () {
                 try {
+                    clearInterval(intvalue);
                     MenuDataLoading("-1");//初始化菜单                    
                     Layout();//home页的布局   
 
@@ -555,6 +559,7 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
             self.fallowQRCode = function () {
                 try {
                     $.ajax("api/WeChat/followQRCode", {
+                        async: false,
                         type: "GET"
                     }).done(function (result) {
                         if (result.RecordCount === 1) {
@@ -573,7 +578,6 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
                                     },
                                     initialize: function (msgSelf) {
                                         var _self = msgSelf;
-                                        var intvalue = -1;
                                         intvalue = setInterval(function () {
                                             try {
                                                 Common.Utilities.ajax("api/User/GetOpenId", app.user.userId(), function (result) {

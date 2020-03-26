@@ -602,7 +602,7 @@ define([
                         }
                     });
                     break;
-                case "ContractList":
+                case "VonderContractList":
                     //合同
                     app.register({
                         modelId: modelId,
@@ -611,7 +611,21 @@ define([
                         factory: ContractListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
-                        }
+                        },
+                        baseObject: { BaseType: function () { return "Vonder"; } }
+                    });
+                    break;
+                case "CustomerContractList":
+                    //客户合同
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Contract/ContractList.html",
+                        factory: ContractListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        },
+                        baseObject: { BaseType: function () { return "Customer"; } }
                     });
                     break;
                 case "NoticeList":
@@ -1034,7 +1048,7 @@ define([
                         }
                     });
                     break;
-                    
+
                 default:
                     app.message("正在建设中……");
                     return;

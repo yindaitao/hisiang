@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Threading.Tasks;
 using System.Web.Http;
 
 
@@ -100,6 +101,64 @@ namespace MagicBox.Controllers
             {
                 var manager = new ApprovalNoteManager();
                 return manager.NewApproveNote(entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 上传发票
+        /// 使用Form-data上传对象，key值比较是flowEntry
+        /// </summary>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/ApprovalNote/AddApproveFlowForAttentment")]
+        public async Task<WebApiResponse> NewApproveNote()
+        {
+            #region check
+            // Check if the request contains multipart/form-data.
+            if (Request.Content.IsMimeMultipartContent() == false)
+            {
+                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+            }
+            #endregion
+
+            //文件存放的地址
+            var myfp = UploadController.GetFilePath();
+            var provider = new MyStreamProvider(myfp.filePath);
+            try
+            {
+                // Read the form data and return an async task.
+                await Request.Content.ReadAsMultipartAsync(provider);
+
+                FlowEntity flowEntity = null;
+                var flowEntityJSONString = string.Empty;
+
+                // Show all the key-value pairs.
+                // 显示所有“键-值”对
+                foreach (var key in provider.FormData.AllKeys)
+                {
+                    if (key == "flowEntity")
+                    {
+                        flowEntityJSONString = provider.FormData.GetValues(key).FirstOrDefault();
+                    }
+                }
+                if (string.IsNullOrEmpty(flowEntityJSONString) == false)
+                {
+                    flowEntity = Newtonsoft.Json.JsonConvert.DeserializeObject<FlowEntity>(flowEntityJSONString);
+                }
+
+                var file = new MyMultipartFileData(provider.FileData[0].Headers, provider.FileData[0].LocalFileName);
+
+                string fileName = UploadController.urlconvertor(file.LocalFileName);
+
+                flowEntity.AttachmentName = file.OldFileName;
+                flowEntity.AttachmentPath = fileName;
+                var manager = new ApprovalNoteManager();
+                return manager.NewApproveNote(flowEntity, CurrentUserId);
             }
             catch (Exception ex)
             {

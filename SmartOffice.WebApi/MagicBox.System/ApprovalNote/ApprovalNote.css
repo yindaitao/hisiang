@@ -21,6 +21,5 @@
 }
 
 .requestContent {
-    height: auto;
-    max-height: 260px;
+    height: 350px;
 }

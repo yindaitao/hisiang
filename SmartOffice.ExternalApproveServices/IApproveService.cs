@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,6 +9,6 @@ namespace SmartOffice.ExternalApproveServices
 {
     public interface IApproveService
     {
-        void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus);
+        void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string ApprovalComments = null, Stream fileStream = null);
     }
 }

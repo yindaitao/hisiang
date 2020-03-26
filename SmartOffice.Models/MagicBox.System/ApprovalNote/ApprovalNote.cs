@@ -401,7 +401,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("RequestContent"); }
             set { this.SetPropertyValue<System.String>("RequestContent", value); }
         }
-        
+
         /// <summary>
         /// 参数1
         /// </summary>
@@ -450,6 +450,26 @@ namespace MagicBox.Models
         {
             get { return this.GetPropertyValue<System.String>("ref5"); }
             set { this.SetPropertyValue<System.String>("ref5", value); }
+        }
+
+        /// <summary>
+        /// 附件名称
+        /// </summary>
+        [PropertyMapping(FieldName = "AttachmentName", DbType = typeof(String))]
+        public System.String AttachmentName
+        {
+            get { return this.GetPropertyValue<System.String>("AttachmentName"); }
+            set { this.SetPropertyValue<System.String>("AttachmentName", value); }
+        }
+
+        /// <summary>
+        /// 附件路径
+        /// </summary>
+        [PropertyMapping(FieldName = "AttachmentPath", DbType = typeof(String))]
+        public System.String AttachmentPath
+        {
+            get { return this.GetPropertyValue<System.String>("AttachmentPath"); }
+            set { this.SetPropertyValue<System.String>("AttachmentPath", value); }
         }
 
         /// <summary>

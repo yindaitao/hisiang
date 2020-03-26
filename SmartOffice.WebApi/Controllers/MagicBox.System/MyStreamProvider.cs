@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Threading.Tasks;
 using System.Web;
 
 namespace MagicBox.Controllers
@@ -157,4 +158,5 @@ namespace MagicBox.Controllers
         }
 
     }
+
 }

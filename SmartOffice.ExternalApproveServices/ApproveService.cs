@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,7 +9,7 @@ namespace SmartOffice.ExternalApproveServices
 {
     public abstract class ApproveService : IApproveService
     {
-        public abstract void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus);
+        public abstract void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string ApprovalComments = null, Stream fileStream = null);
 
         /// <summary>
         /// 获取本地配置文件的值

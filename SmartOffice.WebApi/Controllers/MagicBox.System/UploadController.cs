@@ -393,6 +393,7 @@ namespace MagicBox.Controllers
             }
         }
 
+
         public static string ImageParser(string filePath, string extension)
         {
             var invoiceResultString = string.Empty;
@@ -462,7 +463,7 @@ namespace MagicBox.Controllers
 
         #region methods
 
-        private myFilePath GetFilePath()
+        public static myFilePath GetFilePath()
         {
             string folder = DateTime.Now.ToString("yyyy-MM");
             string filePath = ConfigurationManager.AppSettings["files"].ToString();
@@ -473,13 +474,13 @@ namespace MagicBox.Controllers
                 filePath = filePath
             };
         }
-        class myFilePath
+        public class myFilePath
         {
             public string folder { get; set; }
             public string filePath { get; set; }
         }
         //本地路径转换成URL相对路径
-        private string urlconvertor(string imagesurl1)
+        public static string urlconvertor(string imagesurl1)
         {
             string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
             string imagesurl2 = imagesurl1.Replace(tmpRootDir, ""); //转换成相对路径

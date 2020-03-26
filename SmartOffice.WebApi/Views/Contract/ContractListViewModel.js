@@ -28,7 +28,7 @@ define(['Enumerator', 'ContractModel', 'ContractViewModel'],
             self.ContractList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [];
+            self.Conditions = [{ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: options.baseObject.BaseType(), Relationship: "AND" }];
 
             //ViewModel初始化
             self.initialize = function () {
@@ -129,7 +129,7 @@ define(['Enumerator', 'ContractModel', 'ContractViewModel'],
                 app.ContractListClose(args);
             };
 
-            
+
 
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
@@ -192,7 +192,7 @@ define(['Enumerator', 'ContractModel', 'ContractViewModel'],
                     app.message(e);
                 }
             };
-            
+
             //打开订单详情模块
             self.showDetail = function (line) {
                 try {

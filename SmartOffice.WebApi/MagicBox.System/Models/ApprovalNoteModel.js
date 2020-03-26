@@ -684,6 +684,36 @@ define([], function () {
                 }
             }, self.ref5);
 
+            //附件名称
+            self.AttachmentName = ko.observable(entity.AttachmentName);
+            self.AttachmentName.subscribe(function (oldValue) {
+                //todo
+            }, self.AttachmentName, "beforeChange");
+            self.AttachmentName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.AttachmentName);
+
+            //附件路径
+            self.AttachmentPath = ko.observable(entity.AttachmentPath);
+            self.AttachmentPath.subscribe(function (oldValue) {
+                //todo
+            }, self.AttachmentPath, "beforeChange");
+            self.AttachmentPath.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.AttachmentPath);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

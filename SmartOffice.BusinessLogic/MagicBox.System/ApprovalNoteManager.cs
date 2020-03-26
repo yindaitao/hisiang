@@ -251,133 +251,91 @@ namespace MagicBox.BusinessLogic
                 case Core.Data.Enumerator.emApproveStatus.Approved:
                     #region 审批同意
                     var currentStage = approvalTemplate.ApprovalTemplateStages.Where(key => key.StageCode == sourceAppNoteEntity.ApprovalStage).FirstOrDefault();
-                    #region 查询出所有步骤
+
                     var cri = new Criteria();
-                    var seaStageCons = cri.Conditions.New();
-                    seaStageCons.FieldName = "Activated";
-                    seaStageCons.Operation = emOperateSymbol.EQUAL;
-                    seaStageCons.ConditionValue = "Y";
-                    var _seaResultStages = parser.Search<IApprovalStage>(cri);
-                    if (!_seaResultStages.ResultFlag)
-                    {
-                        throw new Exception("查询步骤错误:" + _seaResultStages.ResultMessage);
-                    }
-                    #endregion
+                    var stageEntity = GetApproveStage(parser, currentStage.StageCode);
                     parser.BeginTransaction();
                     try
                     {
-                        bool isNextStage = false;
-                        #region 判断是否有下一步审批
-                        foreach (var itemNextStage in approvalTemplate.ApprovalTemplateStages.Where(c => c.StageCode != sourceAppNoteEntity.ApprovalStage && c.LineNum > currentStage.LineNum).OrderBy(c => c.LineNum).ToList())
+                        #region 获取当前阶段审批通过的人数
+                        cri = new Criteria();
+                        var con = cri.Conditions.New();
+                        con.FieldName = "ApproveStatus";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = "P";
+                        con.Relationship = Relationship.AND;
+                        con = cri.Conditions.New();
+                        con.FieldName = "BusinessType";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = sourceAppNoteEntity.BusinessType;
+                        con.Relationship = Relationship.AND;
+                        con = cri.Conditions.New();
+                        con.FieldName = "BusinessOrderNo";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = sourceAppNoteEntity.BusinessOrderNo;
+                        con.Relationship = Relationship.AND;
+                        con = cri.Conditions.New();
+                        con.FieldName = "Template";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = sourceAppNoteEntity.Template;
+                        con.Relationship = Relationship.AND;
+                        var cric = cri.ChildCriterias.New();
+                        cric.BusinessObjectSearchType = emChildBusinessObjectSearchType.Search;
+                        cric.BusinessObjectTypeName = "ApprovalOrderLine";
+                        var conapl = cric.Conditions.New();
+                        conapl.FieldName = "ApprovalStage";
+                        conapl.Operation = emOperateSymbol.EQUAL;
+                        conapl.ConditionValue = stageEntity.Code;
+                        conapl.Relationship = Relationship.AND;
+                        foreach (var stageline in stageEntity.ApprovalStageLines)
                         {
-                            var _NextStageEntity = _seaResultStages.BusinessObjects.Where(c => c.Code == itemNextStage.StageCode).FirstOrDefault();
-                            if (_NextStageEntity != null)
+                            conapl = cric.Conditions.New();
+                            if (stageEntity.ApprovalStageLines.FirstOrDefault() == stageline)
                             {
-                                if (string.IsNullOrEmpty(_NextStageEntity.QueryString))
-                                {
-                                    isNextStage = NextStage(parser, sourceAppNoteEntity, itemNextStage.StageCode, _NextStageEntity);
-                                    break;
-                                }
-                                else
-                                {
-                                    var sql = _NextStageEntity.QueryString
-                                        .Replace("{ref1}", sourceAppNoteEntity.ref1)
-                                        .Replace("{ref2}", sourceAppNoteEntity.ref2)
-                                        .Replace("{ref3}", sourceAppNoteEntity.ref3)
-                                        .Replace("{ref4}", sourceAppNoteEntity.ref4)
-                                        .Replace("{ref5}", sourceAppNoteEntity.ref5)
-                                        .Replace("{key}", sourceAppNoteEntity.BusinessOrderNo)
-                                        ;
-                                    if (Convert.ToInt32(parser.ExecuteScalar(sql)) > 0)
-                                    {
-                                        isNextStage = NextStage(parser, sourceAppNoteEntity, itemNextStage.StageCode, _NextStageEntity);
-                                        break;
-                                    }
-                                }
+                                conapl.BracketOpenNum = 1;
+                            }
+                            conapl.FieldName = "Approver";
+                            conapl.Operation = emOperateSymbol.EQUAL;
+                            conapl.ConditionValue = stageline.UserId;
+                            if (stageline != stageEntity.ApprovalStageLines.LastOrDefault())
+                            {
+                                conapl.Relationship = Relationship.OR;
+                            }
+                            else
+                            {
+                                conapl.BracketCloseNum = 1;
                             }
                         }
+                        var aoresult = parser.Search<IApprovalOrder>(cri);
+                        if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
+                        var approvedQty = aoresult.BusinessObjects.Where(key => key.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved).Count();
                         #endregion
-                        #region 中间步骤
-                        if (isNextStage)//中间步骤
+                        if (stageEntity.ApprovalQty > approvedQty + 1)
                         {
+                            //会签没有完成，等待其他人审批
                             #region 更新审批记录
-                            CloseApproveNoteStatus(parser, sourceAppNoteEntity);
-                            #endregion
-
-                            #region 推送发起人结果
-                            #region 给发起人推送消息(后台)
-                            var status = string.Empty;
-                            var content = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + "【" + sourceAppNoteEntity.Creator + "】";
-                            switch (sourceAppNoteEntity.ApproveStatus)
+                            #region 处理同一审批阶段的其他审批记录单据
+                            sourceAppNoteEntity.ApprovalTime = DateTime.Now;
+                            sourceAppNoteEntity.Approver = sourceAppNoteEntity.Approver;
+                            sourceAppNoteEntity.ApproveStatus = sourceAppNoteEntity.ApproveStatus;
+                            sourceAppNoteEntity.ApprovalComments = sourceAppNoteEntity.ApprovalComments;
+                            if (sourceAppNoteEntity.ApproveStatus != MagicBox.Core.Data.Enumerator.emApproveStatus.Pending)
                             {
-                                case Core.Data.Enumerator.emApproveStatus.Approved:
-                                    status = "审批通过";
-                                    content += "已同意您的请求！";
-                                    break;
-                                case Core.Data.Enumerator.emApproveStatus.Rejected:
-                                    status = "被拒绝";
-                                    content += "拒绝了您的申请！";
-                                    break;
+                                sourceAppNoteEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                sourceAppNoteEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                             }
-                            MessageRecordsManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, sourceAppNoteEntity.Originator, "审批提醒", content);
+                            sourceAppNoteEntity.UpdatorId = sourceAppNoteEntity.UpdatorId;
+                            sourceAppNoteEntity.UpdateDate = DateTime.Now;
+                            var noteSaveResult = parser.Save<IApprovalNote>(sourceAppNoteEntity);
+                            if (noteSaveResult.ResultFlag == false) throw new Exception(noteSaveResult.ResultMessage);
                             #endregion
-
-                            #region 给发起人推送微信消息
-                            var subject = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + ",【" + sourceAppNoteEntity.Creator + "】已同意您的请求！";
-                            SendMessageToWechat(sourceAppNoteEntity, subject, status);
-                            #endregion
-                            #endregion
-                        }
-                        #endregion
-                        #region 最后一个步骤
-                        if (isNextStage == false)//末端步骤
-                        {
-                            #region 审批流程结束，回写源单据信息
-                            #region 系统内单据流程
-                            if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.Internal)
-                            {
-                                var ass = typeof(ApprovalNote).Assembly;
-                                var newObj = ass.CreateInstance(sourceAppNoteEntity.AssemblyName);
-                                cri = new Criteria();
-                                var coni = cri.Conditions.New();
-                                coni.PropertyName = sourceAppNoteEntity.BusinessOrderKey;
-                                coni.Operation = emOperateSymbol.EQUAL;
-                                coni.ConditionValue = sourceAppNoteEntity.BusinessOrderNo;
-
-                                var boSearchResult = parser.Search(newObj.GetType(), cri);
-                                if (boSearchResult.ResultFlag == false) throw new Exception(boSearchResult.ResultMessage);
-                                var bo = boSearchResult.BusinessObjects.FirstOrDefault();
-                                (bo as IApprove).ApproveStatus = sourceAppNoteEntity.ApproveStatus;
-                                (bo as IApprove).ApproveComments = sourceAppNoteEntity.ApprovalComments;
-                                (bo as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
-
-                                ApproveNoticeInteralEvent?.Invoke(parser, bo);
-
-                                var boSaveResult = parser.Save(newObj.GetType(), bo);
-                                if (boSaveResult.ResultFlag == false) throw new Exception(boSaveResult.ResultMessage);
-
-                                var BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", (bo as IField).ObjectType).ObjectName;
-                                message = "【" + BusinessObject + "】【" + sourceAppNoteEntity.BusinessOrderNo.ToString() + "】已审批完成";
-                            }
-                            #endregion
-                            #region 系统外单据流程
-                            if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External)
-                            {
-                                //调用一个回写方法
-                                ApproveNoticeExternalEvent.Invoke(MagicBoxEnumerator.emApproveStatus.Approved, sourceAppNoteEntity);
-                            }
                             #endregion
                             #region 更新审批单据状态
-                            HandleApproveOrder(parser, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Approved);
-                            #endregion
-                            #endregion
 
-                            #region 关闭审批记录
-                            CloseApproveNoteStatus(parser, sourceAppNoteEntity);
+                            HandleApproveOrder(parser, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Approved);
                             #endregion
 
                             #region 推送审批结果的消息
-
                             //推送自己一条消息，表示数据已处理
                             MessageRecordsManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, sourceAppNoteEntity.Originator, "审批完成消息", message);
 
@@ -387,7 +345,129 @@ namespace MagicBox.BusinessLogic
                             #endregion
                             #endregion
                         }
-                        #endregion
+                        else
+                        {
+                            //会签通过
+                            bool isNextStage = false;
+                            #region 判断是否有下一步审批
+                            foreach (var itemNextStage in approvalTemplate.ApprovalTemplateStages.Where(c => c.StageCode != sourceAppNoteEntity.ApprovalStage && c.LineNum > currentStage.LineNum).OrderBy(c => c.LineNum).ToList())
+                            {
+                                if (string.IsNullOrEmpty(stageEntity.QueryString))
+                                {
+                                    isNextStage = NextStage(parser, sourceAppNoteEntity, itemNextStage.StageCode, -1);
+                                    break;
+                                }
+                                else
+                                {
+                                    var sql = stageEntity.QueryString
+                                        .Replace("{ref1}", sourceAppNoteEntity.ref1)
+                                        .Replace("{ref2}", sourceAppNoteEntity.ref2)
+                                        .Replace("{ref3}", sourceAppNoteEntity.ref3)
+                                        .Replace("{ref4}", sourceAppNoteEntity.ref4)
+                                        .Replace("{ref5}", sourceAppNoteEntity.ref5)
+                                        .Replace("{key}", sourceAppNoteEntity.BusinessOrderNo)
+                                        ;
+                                    if (Convert.ToInt32(parser.ExecuteScalar(sql)) > 0)
+                                    {
+                                        isNextStage = NextStage(parser, sourceAppNoteEntity, itemNextStage.StageCode, -1);
+                                        break;
+                                    }
+                                }
+                            }
+                            #endregion
+                            #region 中间步骤
+                            if (isNextStage)//中间步骤
+                            {
+                                #region 更新审批记录
+                                CloseApproveNoteStatus(parser, sourceAppNoteEntity);
+                                #endregion
+
+                                #region 推送发起人结果
+                                #region 给发起人推送消息(后台)
+                                var status = string.Empty;
+                                var content = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + "【" + sourceAppNoteEntity.Creator + "】";
+                                switch (sourceAppNoteEntity.ApproveStatus)
+                                {
+                                    case Core.Data.Enumerator.emApproveStatus.Approved:
+                                        status = "审批通过";
+                                        content += "已同意您的请求！";
+                                        break;
+                                    case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                        status = "被拒绝";
+                                        content += "拒绝了您的申请！";
+                                        break;
+                                }
+                                MessageRecordsManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, sourceAppNoteEntity.Originator, "审批提醒", content);
+                                #endregion
+
+                                #region 给发起人推送微信消息
+                                var subject = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + ",【" + sourceAppNoteEntity.Creator + "】已同意您的请求！";
+                                SendMessageToWechat(sourceAppNoteEntity, subject, status);
+                                #endregion
+                                #endregion
+                            }
+                            #endregion
+                            #region 最后一个步骤
+                            if (isNextStage == false)//末端步骤
+                            {
+                                #region 更新审批单据状态
+                                HandleApproveOrder(parser, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Approved);
+                                #endregion
+
+                                #region 审批流程结束，回写源单据信息
+                                #region 系统内单据流程
+                                if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.Internal)
+                                {
+                                    var ass = typeof(ApprovalNote).Assembly;
+                                    var newObj = ass.CreateInstance(sourceAppNoteEntity.AssemblyName);
+                                    cri = new Criteria();
+                                    var coni = cri.Conditions.New();
+                                    coni.PropertyName = sourceAppNoteEntity.BusinessOrderKey;
+                                    coni.Operation = emOperateSymbol.EQUAL;
+                                    coni.ConditionValue = sourceAppNoteEntity.BusinessOrderNo;
+
+                                    var boSearchResult = parser.Search(newObj.GetType(), cri);
+                                    if (boSearchResult.ResultFlag == false) throw new Exception(boSearchResult.ResultMessage);
+                                    var bo = boSearchResult.BusinessObjects.FirstOrDefault();
+                                    (bo as IApprove).ApproveStatus = sourceAppNoteEntity.ApproveStatus;
+                                    (bo as IApprove).ApproveComments = sourceAppNoteEntity.ApprovalComments;
+                                    (bo as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
+
+                                    ApproveNoticeInteralEvent?.Invoke(parser, bo);
+
+                                    var boSaveResult = parser.Save(newObj.GetType(), bo);
+                                    if (boSaveResult.ResultFlag == false) throw new Exception(boSaveResult.ResultMessage);
+
+                                    var BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", (bo as IField).ObjectType).ObjectName;
+                                    message = "【" + BusinessObject + "】【" + sourceAppNoteEntity.BusinessOrderNo.ToString() + "】已审批完成";
+                                }
+                                #endregion
+                                #region 系统外单据流程
+                                if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External)
+                                {
+                                    //调用一个回写方法
+                                    ApproveNoticeExternalEvent.Invoke(MagicBoxEnumerator.emApproveStatus.Approved, sourceAppNoteEntity);
+                                }
+                                #endregion
+                                #endregion
+
+                                #region 关闭审批记录
+                                CloseApproveNoteStatus(parser, sourceAppNoteEntity);
+                                #endregion
+
+                                #region 推送审批结果的消息
+                                //推送自己一条消息，表示数据已处理
+                                MessageRecordsManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, sourceAppNoteEntity.Originator, "审批完成消息", message);
+
+                                #region 给发起人推送微信消息
+                                var subject = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + "已审批完成！";
+                                SendMessageToWechat(sourceAppNoteEntity, subject, "审批通过");
+                                #endregion
+                                #endregion
+
+                            }
+                            #endregion
+                        }
                         parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                     }
                     catch (Exception ex)
@@ -564,7 +644,19 @@ namespace MagicBox.BusinessLogic
             var aoresult = parser.Search<IApprovalOrder>(cri);
             if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
             var ao = aoresult.BusinessObjects.FirstOrDefault();
-            ao.ApproveStatus = approveStatus;
+            var stageline = ao.ApprovalOrderLines.Where(key => key.Approver == sourceAppNoteEntity.Approver).FirstOrDefault();
+            if (stageline != null)
+            {
+                stageline.ApproveStatus = approveStatus;
+                stageline.LineStatus = Core.Data.Enumerator.emLineStatus.Close;
+                stageline.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+            }
+            if (ao.ApprovalOrderLines.Count(key => key.ApproveStatus == approveStatus) == ao.ApprovalOrderLines.Count())
+            {
+                ao.ApproveStatus = approveStatus;
+                ao.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                ao.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+            }
             var aosaveresult = parser.Save<IApprovalOrder>(ao);
             if (aosaveresult.ResultFlag == false) throw new Exception(aosaveresult.ResultMessage);
         }
@@ -577,115 +669,139 @@ namespace MagicBox.BusinessLogic
         /// <param name="StageCode"></param>
         /// <param name="_NextStageEntity"></param>
         /// <returns></returns>
-        private bool NextStage(BusinessObjectParser parser, ApprovalNote Entity, string StageCode, IApprovalStage _NextStageEntity)
+        private bool NextStage(BusinessObjectParser parser, ApprovalNote Entity, string StageCode, int stageUserId)
         {
             #region 保存下一步Note
-            foreach (var stage in _NextStageEntity.ApprovalStageLines)
+
+            //写入审核记录
+            #region  Save Next ApproveNote
+            var approveNote = new ApprovalNote();
+            approveNote.CompanyId = Entity.CompanyId;
+            approveNote.CompanyName = Entity.CompanyName;
+            approveNote.ApproveType = Entity.ApproveType;
+            approveNote.Approver = stageUserId;
+            approveNote.CreatorId = approveNote.Approver;
+            approveNote.CreateDate = DateTime.Now;
+            approveNote.Template = Entity.Template;//审批模板
+            approveNote.BusinessType = Entity.BusinessType;
+            approveNote.BusinessOrderNo = Entity.BusinessOrderNo;
+            #region 内部单据专用
+            approveNote.AssemblyName = Entity.AssemblyName;
+            approveNote.BusinessOrderKey = Entity.BusinessOrderKey;
+            approveNote.BusinessObjectName = Entity.BusinessObjectName;
+            approveNote.BusinessObjectType = Entity.BusinessObjectType;
+            approveNote.BusienssObjectHtml = Entity.BusienssObjectHtml;
+            #endregion
+            approveNote.ApprovalStage = StageCode;// itemNextStage.StageCode;//审批阶段
+            approveNote.ApproveStatus = MagicBoxEnumerator.emApproveStatus.Pending;
+            approveNote.Originator = Entity.Originator;
+            approveNote.ContentType = Entity.ContentType;
+            approveNote.RequestContent = Entity.RequestContent;
+            //补充
+            approveNote.BusinessObjectName = Entity.BusinessObjectName;
+            approveNote.BusinessObjectType = Entity.BusinessObjectType;
+            approveNote.BusienssObjectHtml = Entity.BusienssObjectHtml;
+
+            approveNote.ref1 = Entity.ref1;
+            approveNote.ref2 = Entity.ref2;
+            approveNote.ref3 = Entity.ref3;
+            approveNote.ref4 = Entity.ref4;
+            approveNote.ref5 = Entity.ref5;
+            approveNote.AttachmentName = Entity.AttachmentName;
+            approveNote.AttachmentPath = Entity.AttachmentPath;
+
+            var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
+            if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
+            var acri = new Criteria();
+            var con = acri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = approveNote.DocEntry;
+            var searchResult = parser.Search<ApprovalNote>(acri);
+            approveNote = searchResult.BusinessObjects.FirstOrDefault();
+            #endregion
+
+            #region 添加单据审批状态记录
+            var cri = new Criteria();
+            var cric = cri.ChildCriterias.New();
+            cric.BusinessObjectSearchType = emChildBusinessObjectSearchType.Search;
+            cric.BusinessObjectTypeName = "ApprovalOrderLine";
+            var conapl = cric.Conditions.New();
+            conapl.FieldName = "ApprovalNoteEntry";
+            conapl.Operation = emOperateSymbol.EQUAL;
+            conapl.ConditionValue = Entity.DocEntry;
+            var aoresult = parser.Search<IApprovalOrder>(cri);
+            if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
+            var ao = aoresult.BusinessObjects.FirstOrDefault();
+            var aol = ao.ApprovalOrderLines.New();
+            aol.DocEntry = ao.DocEntry;
+            aol.LineNum = ao.ApprovalOrderLines.Count();
+            aol.VisibleOrder = aol.LineNum;
+            aol.ApprovalNoteEntry = approveNote.DocEntry;
+            aol.Originator = ao.Originator;
+            aol.Approver = ao.Approver;
+            aol.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Pending;
+            aol.ApprovalStage = StageCode;
+
+            var aosaveresult = parser.Save<IApprovalOrder>(ao);
+            if (aosaveresult.ResultFlag == false) throw new Exception(aosaveresult.ResultMessage);
+            #endregion
+
+
+            #region 消息推送（后台）（微信）
+            #region 给下一个需要审批的用户发消息(后台)
+            try
             {
-                //写入审核记录
-                #region  Save Next ApproveNote
-                var approveNote = new ApprovalNote();
-                approveNote.CompanyId = Entity.CompanyId;
-                approveNote.CompanyName = Entity.CompanyName;
-                approveNote.ApproveType = Entity.ApproveType;
-                approveNote.Approver = stage.UserId;
-                approveNote.CreatorId = approveNote.Approver;
-                approveNote.CreateDate = DateTime.Now;
-                approveNote.Template = Entity.Template;//审批模板
-                approveNote.BusinessType = Entity.BusinessType;
-                approveNote.BusinessOrderNo = Entity.BusinessOrderNo;
-                #region 内部单据专用
-                approveNote.AssemblyName = Entity.AssemblyName;
-                approveNote.BusinessOrderKey = Entity.BusinessOrderKey;
-                approveNote.BusinessObjectName = Entity.BusinessObjectName;
-                approveNote.BusinessObjectType = Entity.BusinessObjectType;
-                approveNote.BusienssObjectHtml = Entity.BusienssObjectHtml;
-                #endregion
-                approveNote.ApprovalStage = StageCode;// itemNextStage.StageCode;//审批阶段
-                approveNote.ApproveStatus = MagicBoxEnumerator.emApproveStatus.Pending;
-                approveNote.Originator = Entity.Originator;
-                approveNote.ContentType = Entity.ContentType;
-                approveNote.RequestContent = Entity.RequestContent;
-                //补充
-                approveNote.BusinessObjectName = Entity.BusinessObjectName;
-                approveNote.BusinessObjectType = Entity.BusinessObjectType;
-                approveNote.BusienssObjectHtml = Entity.BusienssObjectHtml;
-
-                approveNote.ref1 = Entity.ref1;
-                approveNote.ref2 = Entity.ref2;
-                approveNote.ref3 = Entity.ref3;
-                approveNote.ref4 = Entity.ref4;
-                approveNote.ref5 = Entity.ref5;
-
-                var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
-                if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
-                var acri = new Criteria();
-                var con = acri.Conditions.New();
-                con.FieldName = "DocEntry";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = approveNote.DocEntry;
-                var searchResult = parser.Search<ApprovalNote>(acri);
-                approveNote = searchResult.BusinessObjects.FirstOrDefault();
-                #endregion
-
-                #region 添加单据审批状态记录
-                var cri = new Criteria();
-                var cric = cri.ChildCriterias.New();
-                cric.BusinessObjectSearchType = emChildBusinessObjectSearchType.Search;
-                cric.BusinessObjectTypeName = "ApprovalOrderLine";
-                var conapl = cric.Conditions.New();
-                conapl.FieldName = "ApprovalNoteEntry";
-                conapl.Operation = emOperateSymbol.EQUAL;
-                conapl.ConditionValue = Entity.DocEntry;
-                var aoresult = parser.Search<IApprovalOrder>(cri);
-                if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
-                var ao = aoresult.BusinessObjects.FirstOrDefault();
-                var aol = ao.ApprovalOrderLines.New();
-                aol.DocEntry = ao.DocEntry;
-                aol.LineNum = ao.ApprovalOrderLines.Count();
-                aol.VisibleOrder = aol.LineNum;
-                aol.ApprovalNoteEntry = approveNote.DocEntry;
-                aol.Originator = ao.Originator;
-                aol.Approver = ao.Approver;
-                aol.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Pending;
-                aol.ApprovalStage = StageCode;
-
-                var aosaveresult = parser.Save<IApprovalOrder>(ao);
-                if (aosaveresult.ResultFlag == false) throw new Exception(aosaveresult.ResultMessage);
-                #endregion
-
-
-                #region 消息推送（后台）（微信）
-                #region 给下一个需要审批的用户发消息(后台)
-                try
-                {
-                    string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", Entity.Originator).UserName;
-                    string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", Entity.BusinessType).ObjectName;
-                    string approveContent = "【" + Originator
-                        + "】新建一条【"
-                        + BusinessObject + "】；审批单据编码：<a class=\"businessObjectEvent\" data-bo=\""
-                        + "ApprovalNote:DocEntry:"
-                        + approveNote.DocEntry.ToString() + "\" href=\"#\">"
-                        + approveNote.DocEntry.ToString() + "</a>";
-                    string message = "<h4>您有一条审批需要处理；<span class=\"label label-danger\" data-bind=\"click:onMessage\">New</span></h4><h5>详细信息："
-                        + approveContent + "</h5>";
-                    MessageRecordsManager.SendMessage(parser, null, Entity.Approver, approveNote.CreatorId, "审批", message);
-                }
-                catch (Exception exx)
-                {
-                    Logger.Writer(exx);
-                }
-                #endregion
-
-                #region 微信消息提醒-下一审批人
-
-                SendMessageToWechat(approveNote);
-
-                #endregion
-                #endregion
+                string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", Entity.Originator).UserName;
+                string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", Entity.BusinessType).ObjectName;
+                string approveContent = "【" + Originator
+                    + "】新建一条【"
+                    + BusinessObject + "】；审批单据编码：<a class=\"businessObjectEvent\" data-bo=\""
+                    + "ApprovalNote:DocEntry:"
+                    + approveNote.DocEntry.ToString() + "\" href=\"#\">"
+                    + approveNote.DocEntry.ToString() + "</a>";
+                string message = "<h4>您有一条审批需要处理；<span class=\"label label-danger\" data-bind=\"click:onMessage\">New</span></h4><h5>详细信息："
+                    + approveContent + "</h5>";
+                MessageRecordsManager.SendMessage(parser, null, Entity.Approver, approveNote.CreatorId, "审批", message);
+            }
+            catch (Exception exx)
+            {
+                Logger.Writer(exx);
             }
             #endregion
+
+            #region 微信消息提醒-下一审批人
+
+            SendMessageToWechat(approveNote);
+
+            #endregion
+            #endregion
+
+            #endregion
             return true;
+        }
+
+        /// <summary>
+        /// 获取审核步骤
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="stageCode"></param>
+        /// <returns></returns>
+        private IApprovalStage GetApproveStage(BusinessObjectParser parser, string stageCode)
+        {
+            var cri = new Criteria();
+            var constage = cri.Conditions.New();
+            constage.FieldName = "Activated";
+            constage.Operation = emOperateSymbol.EQUAL;
+            constage.ConditionValue = "Y";
+            constage.Relationship = Relationship.AND;
+            constage = cri.Conditions.New();
+            constage.FieldName = "Code";
+            constage.Operation = emOperateSymbol.EQUAL;
+            constage.ConditionValue = stageCode;
+            var ResultStages = parser.Search<IApprovalStage>(cri);
+            if (ResultStages.ResultFlag == false) throw new Exception("查询步骤错误:" + ResultStages.ResultMessage);
+            return ResultStages.BusinessObjects.FirstOrDefault();
         }
 
         /// <summary>
@@ -839,6 +955,16 @@ namespace MagicBox.BusinessLogic
                             try
                             {
                                 parser.BeginTransaction();
+                                #region 审批单据状态表
+                                var appOrder = new ApprovalOrder();
+                                appOrder.Originator = Entity.Creator;
+                                //appOrder.Approver = approveNote.Approver;
+                                appOrder.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Pending;
+                                appOrder.BusinessType = Entity.BusinessType;
+                                appOrder.BusinessOrderNo = Entity.BusinessOrderNo;
+                                appOrder.ApprovalNoteEntry = -9999999;
+                                appOrder.Template = approvalTemp.Code;//审批模板
+                                #endregion
                                 foreach (var handlePerson in approveStage.ApprovalStageLines)
                                 {
                                     #region approve note
@@ -871,6 +997,8 @@ namespace MagicBox.BusinessLogic
                                     approveNote.ref3 = Entity.ref3;
                                     approveNote.ref4 = Entity.ref4;
                                     approveNote.ref5 = Entity.ref5;
+                                    approveNote.AttachmentName = Entity.AttachmentName;
+                                    approveNote.AttachmentPath = Entity.AttachmentPath;
 
                                     var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
                                     if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
@@ -885,26 +1013,6 @@ namespace MagicBox.BusinessLogic
 
                                     #endregion
 
-                                    #region 审批单据状态表
-                                    var appOrder = new ApprovalOrder();
-                                    appOrder.Originator = approveNote.Originator;
-                                    appOrder.Approver = approveNote.Approver;
-                                    appOrder.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Pending;
-                                    appOrder.BusinessType = approveNote.BusinessType;
-                                    appOrder.BusinessOrderNo = approveNote.BusinessOrderNo;
-                                    appOrder.ApprovalNoteEntry = approveNote.DocEntry;
-                                    appOrder.Template = approveNote.Template;
-                                    var appOrderLine = appOrder.ApprovalOrderLines.New();
-                                    appOrderLine.LineNum = appOrder.ApprovalOrderLines.Count();
-                                    appOrderLine.ApprovalNoteEntry = approveNote.DocEntry;
-                                    appOrderLine.Originator = appOrder.Originator;
-                                    appOrderLine.Approver = appOrder.Approver;
-                                    appOrderLine.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Pending;
-                                    appOrderLine.ApprovalStage = approveStageCode;
-                                    var appOrderResult = parser.Save<IApprovalOrder>(appOrder);
-                                    if (appOrderResult.ResultFlag == false) throw new Exception(appOrderResult.ResultMessage);
-                                    #endregion
-
                                     #region write alert message quanue
                                     MessageRecordsManager.SendApproveMessage(parser, sendUserId, approveNote.DocEntry, approveNote.CreatorId, approveNote.BusinessType);
                                     #endregion
@@ -916,7 +1024,20 @@ namespace MagicBox.BusinessLogic
                                     #region 微信推送消息-发起人
 
                                     #endregion
+
+                                    #region 审批单据状态表
+                                    var appOrderLine = appOrder.ApprovalOrderLines.New();
+                                    appOrderLine.LineNum = appOrder.ApprovalOrderLines.Count();
+                                    appOrderLine.ApprovalNoteEntry = approveNote.DocEntry;
+                                    appOrderLine.Originator = appOrder.Originator;
+                                    appOrderLine.Approver = approveNote.Approver;
+                                    appOrderLine.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Pending;
+                                    appOrderLine.ApprovalStage = approveStageCode;
+                                    #endregion
                                 }
+
+                                var appOrderResult = parser.Save<IApprovalOrder>(appOrder);
+                                if (appOrderResult.ResultFlag == false) throw new Exception(appOrderResult.ResultMessage);
                                 parser.EndTransaction(Database.TransactionOptions.Commit);
                             }
                             catch (Exception ex)
@@ -1154,6 +1275,18 @@ namespace MagicBox.BusinessLogic
         public string ref3 { get; set; }
         public string ref4 { get; set; }
         public string ref5 { get; set; }
+
+
+        /// <summary>
+        /// 附件名称
+        /// </summary>
+        public string AttachmentName { get; set; }
+
+        /// <summary>
+        /// 附件路径
+        /// </summary>
+        public string AttachmentPath { get; set; }
+
     }
 
     public class ApproveContent
