@@ -1276,9 +1276,11 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         self.ReimbursementRequest.Canceled("No");
                         self.ReimbursementRequest.DocStatus("Open");
                         self.ReimbursementRequest.FinalState("Waitting");
+                        self.ReimbursementRequest.Closed("No");
                         self.ReimbursementRequest.Approve(null);
                         self.ReimbursementRequest.ApproveStatus(null);
                         self.ReimbursementRequest.ApprovalCount(null);
+                        self.ReimbursementRequest.ApproveNoteEntry(null);
 
                         for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestLines().length; i++) {
                             var line = self.ReimbursementRequest.ReimbursementRequestLines()[i];
