@@ -53,9 +53,11 @@ define(['Enumerator', 'LeaveModel'],
                 if (data === "No" || data === false) {
                     self.Leave.HolidayType("");
                     self.Leave.HolidayTypeName("");
+                    self.isSalary("No");
                     return false;
                 }
                 if (data === true || data === "Yes") {
+                    self.isSalary("No");
                     self.Leave.HolidayType("IsChangeShifts");
                     self.Leave.HolidayTypeName("加班倒休");
                     var criteria = {
