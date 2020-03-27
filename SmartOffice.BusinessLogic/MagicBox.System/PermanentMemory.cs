@@ -876,7 +876,7 @@ namespace MagicBox.BusinessLogic
 
                         var instance = assembly.CreateInstance(type.FullName) as SmartOffice.ExternalApproveServices.IApproveService;
                         instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString());
-                        Logger.Writer("选择审批类型");
+                        Logger.Writer("选择审批类型"+ instance);
                         break;
                     }
                 }
