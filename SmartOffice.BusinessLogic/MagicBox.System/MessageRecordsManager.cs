@@ -26,6 +26,11 @@ namespace MagicBox.BusinessLogic
         public static void SendApproveMessage(BusinessObjectParser parser, int OriginatorId, int? TargetEntry, int ToUser, string ObjectType)
         {
             var Subject = "审批";
+            var user = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId);
+            if (user == null)
+            {
+                throw new Exception("当前用户不存在！");
+            }
             string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId).UserName;
             string BusinessObject = "审批请求";
             if (string.IsNullOrEmpty(ObjectType) == false)
