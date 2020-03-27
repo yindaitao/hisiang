@@ -158,26 +158,31 @@ namespace MagicBox.BusinessLogic
                 var ret = parser.Search<User>(cri);
                 if (!ret.ResultFlag)
                 {
-                    throw new Exception("验证失败:" + ret.ResultMessage.ToString());
+                    return new WebApiResponse() { RecordCount = 0, data = ret.ResultMessage.ToString() };
+                    //throw new Exception("验证失败:" + ret.ResultMessage.ToString());
                 }
                 var user = ret.BusinessObjects.FirstOrDefault();
                 if (user == null)
                 {
-                    throw new Exception("用户名或密码错误");
+                    return new WebApiResponse() { RecordCount = 0, data = "用户名或密码错误" };
+                    //throw new Exception("用户名或密码错误");
                 }
                 if (string.IsNullOrEmpty(user.UserCode))
                 {
-                    throw new Exception("用户验证失败,请联系管理员");
+                    return new WebApiResponse() { RecordCount = 0, data = "用户验证失败,请联系管理员" };
+                    //throw new Exception("用户验证失败,请联系管理员");
                 }
                 if (!string.IsNullOrEmpty(user.WechatOpenID_MP) && user.WechatOpenID_MP != Openid)
                 {
-                    throw new Exception("已绑定其他微信，请联系管理员");
+                    return new WebApiResponse() { RecordCount = 0, data = "已绑定其他微信，请联系管理员" };
+                    //throw new Exception("已绑定其他微信，请联系管理员");
                 }
                 return new WebApiResponse() { RecordCount = 1, data = "验证通过" };
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.Message.ToString());
+                return new WebApiResponse() { RecordCount = 0, data = ex.Message.ToString() };
+                //throw new Exception(ex.Message.ToString());
             }
 
         }
