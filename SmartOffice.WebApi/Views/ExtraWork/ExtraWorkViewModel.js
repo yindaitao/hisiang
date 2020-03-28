@@ -180,21 +180,21 @@ define(['Enumerator', 'ExtraWorkModel'],
                                             self.ExtraWork.BeginDate("");
                                             self.ExtraWork.EndDate("");
                                             self.ExtraWork.Hours(0);
-                                            app.message("只能申请一天");
+                                            app.message("一张单据最长只能申请一天");
                                             return;
                                         }
                                     } else {
                                         self.ExtraWork.BeginDate("");
                                         self.ExtraWork.EndDate("");
                                         self.ExtraWork.Hours(0);
-                                        app.message("只能申请一天");
+                                        app.message("一张单据最长只能申请一天");
                                         return;
                                     }
                                 } else {
                                     self.ExtraWork.BeginDate("");
                                     self.ExtraWork.EndDate("");
                                     self.ExtraWork.Hours(0);
-                                    app.message("只能申请一天");
+                                    app.message("一张单据最长只能申请一天");
                                     return;
                                 }
                             }

@@ -48,32 +48,23 @@ define(['Enumerator', 'LeaveModel'],
 
             //剩余加班存休总量
             self.RemainHoliday = ko.observable(0);
-            //是否加班存休选项值改变事件
-            self.Leave.IsChangeShifts.subscribe(function (data) {
-                if (data === "No" || data === false) {
-                    self.Leave.HolidayType("");
-                    self.Leave.HolidayTypeName("");
-                    self.isSalary("No");
-                    return false;
-                }
-                if (data === true || data === "Yes") {
-                    self.isSalary("No");
-                    self.Leave.HolidayType("IsChangeShifts");
-                    self.Leave.HolidayTypeName("加班倒休");
-                    var criteria = {
-                        type: "Search",
-                        Parameter: {
-                            LoadChildren: "Load",
-                            Conditions: [{ FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" }, { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }]
-                        }
-                    };
-                    var response = Common.Utilities.ajaxAsync("api/AvailableRemainHoliday/GetRecords", criteria);
-                    if (response.RecordCount >= 1) {
-                        self.RemainHoliday(parseFloat(response.data[0].RemainValue).toFixed(1));
-                    }
-                }
-            });
 
+            //系统初始化表定义带薪假期编码
+            /*var criteria = {
+                type: "Search",
+                Parameter: {
+                    Conditions: [
+                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" }
+                    ]
+                }
+            };
+            var searchRequest = Common.Utilities.ajaxAsync("api/Initialize/GetInitialize", criteria);
+            if (searchRequest.RecordCount > 0) {
+                self.OpenRequestForm(obj, Arr, RequestRemark + detailRemark, CTCode, CTName, RTCode, RTName, Type, item.ACCode, item.ACName, IsRemarkDetail, "Common", null);
+            } else {
+                toastr.error("获取出师表数据异常,请联系管理员");
+                self.closing();
+            }*/
 
             //ViewModel初始化
             self.initialize = function () {
@@ -105,6 +96,7 @@ define(['Enumerator', 'LeaveModel'],
                                     Common.Utilities.ajax("api/Leave/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Leave, response.data[0], self.Leave);
+                                            self.ValidateIsSalary(self.Leave.HolidayType());
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -557,14 +549,6 @@ define(['Enumerator', 'LeaveModel'],
                         app.message("请输入请假事由");
                         return false;
                     }
-                    if (Common.Utilities.isEmpty(self.Leave.CompanyName())) {
-                        app.message("请选择所属公司");
-                        return false;
-                    }
-                    if (Common.Utilities.isEmpty(self.Leave.OrganizationName())) {
-                        app.message("请选择所属部门");
-                        return false;
-                    }
                     if (self.Leave.LeaveHours() <= 0) {
                         app.message("请假时长不得小于等于0");
                         return false;
@@ -680,6 +664,58 @@ define(['Enumerator', 'LeaveModel'],
                     } catch (e) {
                         app.message(e);
                     }
+                };
+
+                //绑定事件IsChangeShiftsChecked
+                self.IsChangeShiftsChecked = function (param1, param2) {
+                    if (self.Leave.IsChangeShifts() === 'Yes') {
+                        self.isSalary("No");
+                        self.Leave.HolidayType("IsChangeShifts");
+                        self.Leave.HolidayTypeName("加班倒休");
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "Load",
+                                Conditions: [{ FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" }, { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }]
+                            }
+                        };
+                        var response = Common.Utilities.ajaxAsync("api/AvailableRemainHoliday/GetRecords", criteria);
+                        if (response.RecordCount >= 1) {
+                            self.RemainHoliday(parseFloat(response.data[0].RemainValue).toFixed(1));
+                        }
+                    }
+                    if (self.Leave.IsChangeShifts() === 'No') {
+                        self.Leave.HolidayType("");
+                        self.Leave.HolidayTypeName("");
+                        self.isSalary("No");
+                    }
+                };
+
+                self.ValidateIsSalary = function (Code) {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "Code", Operation: "EQUAL", ConditionValue: Code, Relationship: "AND" }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/HolidayType/GetRecords", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            if (response.data[0].isSalary === 'Yes') {
+                                self.isSalary('Yes');
+                                Common.Utilities.ajax("api/HolidayType/GetRestDays", self.Leave.HolidayType(), function (res) {
+                                    if (res.RecordCount > 0) {
+                                        self.salaryDays(res.data.restDays);
+                                    }
+                                }, function (error) {
+                                    app.message(error);
+                                });
+                            }
+                        }
+                    }, function (error) {
+                        throw error;
+                    });
                 };
             }
 

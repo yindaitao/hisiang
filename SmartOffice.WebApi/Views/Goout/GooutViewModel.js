@@ -144,7 +144,7 @@ define(['Enumerator', 'GooutModel'],
                                     self.Goout.Hours(0);
                                     self.Goout.EndDate("");
                                 }
-                                self.computeHours(endTime, startTime);
+                                //self.computeHours(endTime, startTime);不校验
                             }
                         });
                     }
