@@ -28,9 +28,6 @@ define(['Enumerator', 'ApprovalNoteModel'],
 
             self.approvalStage = ko.observableArray();
 
-            //标记是否已经审批过，传给原始单据Form,每个单据只要审批或者拒绝就不允许再修改
-            self.IsAfterApprove = ko.observable(false);
-
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -80,48 +77,31 @@ define(['Enumerator', 'ApprovalNoteModel'],
             //关闭
             self.closing = function (data, event) {
                 var args = {
-                    modelId: self.modelId,
+                    modelId: self.modelId
                 };
-                //if (self.isSave()) {
-                //    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
-                //        if (result) {
-                //            app.ApprovalNoteClose(args);
-                //        }
-                //    });
-                //}
-                //else {
                 app.ApprovalNoteClose(args);
-                //}
             };
             /*==============================================================================*/
 
             //保存
-            var saveEvent = function () {
+            var saveEvent = function (approveStatus) {
                 try {
-                    //debugger;
                     app.loading(true);
+                    self.ApprovalNote.ApproveStatus(approveStatus);
                     Common.Utilities.ajax("/api/ApprovalNote/Save", ko.toJSON(self.ApprovalNote), function (response) {
                         if (response.RecordCount >= 1) {
-                            //Common.Utilities.InitNewObject(myModel.ApprovalNote, response.data, self.ApprovalNote);
-                            //if (options.Method === "Search") {
-                            //    //Common.Utilities.InitNewObject(myModel.ApprovalNote, response.data, options.baseObject);
-                            //    for (var item in options.Models()) {
-                            //        if (!!!options.Models()[item].BusinessOrderNo()) {
-                            //            //options.Models.remove(options[item]);     
-                            //            options.Models.splice(item,1)
-                            //        }
-                            //    }
-                            //}
-                            if (options.Models !== null && options.Models !== undefined && options.Models != "") {
+                            if (options.Models !== null && options.Models !== undefined && options.Models !== "") {
                                 options.Models.remove(options.baseObject);
                             }
-                            //debugger;
-                            toastr.success('保存成功!'); app.loading(false);
+                            toastr.success('保存成功!');
+                            app.loading(false);
                         }
                         else {
-                            throw response.data;
+                            self.ApprovalNote.ApproveStatus("Pending");
+                            app.message(response.data);
                         }
                     }, function (e) {
+                        self.ApprovalNote.ApproveStatus("Pending");
                         app.message(e);
                     });
                 } catch (e) {
@@ -148,8 +128,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
                                 toastr.warning("该审批已经处理完成");
                             }
                             else {
-                                self.ApprovalNote.ApproveStatus("Approved");
-                                saveEvent();
+                                saveEvent("Approved");
                             }
                         } else {
                             toastr.error("单据验证异常");
@@ -157,8 +136,6 @@ define(['Enumerator', 'ApprovalNoteModel'],
                     }, function () {
                         toastr.warning("单据验证异常");
                     });
-                    //self.closing();
-
                 } catch (e) {
                     app.message(e);
                 }
@@ -183,8 +160,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
                                 toastr.warning("该审批已经处理完成");
                             }
                             else {
-                                self.ApprovalNote.ApproveStatus("Rejected");
-                                saveEvent();
+                                saveEvent("Rejected");
                             }
                         } else {
                             toastr.error("单据验证异常");
@@ -192,7 +168,6 @@ define(['Enumerator', 'ApprovalNoteModel'],
                     }, function () {
                         toastr.warning("单据验证异常");
                     });
-                    //self.closing();
                 } catch (e) {
                     app.message(e);
                 }
@@ -234,7 +209,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
         };
         return ApprovalNoteViewModel;
     });

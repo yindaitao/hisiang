@@ -98,7 +98,7 @@
                                             <div class="col-sm-4 text-right">
                                                 <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())"
                                                            params="element:'HtmlStringTemplate-upload'
-                                                                                ,title:'上传合同文件'
+                                                                                ,title:'上传文件'
                                                                                 ,autoClosedUploadForm:true
                                                                                 ,successCallback:uploadComplatedEvent.bind(ApprovalNote,ApprovalNote)
                                                                                 ">
@@ -128,6 +128,7 @@
                                 </div>
                                 <div class="row">
                                     <!-- ko if:ApprovalNote.isCarbonCopy() !== 'Yes' -->
+                                    <!-- ko if:ApprovalNote.ApproveStatus()==="Pending" -->
                                     <div class="row">
                                         <div class="input-class">
                                             <my-richeditor id="HtmlStringTemplate-richeditor"
@@ -140,16 +141,15 @@
                                     <hr />
                                     <div class="row">
                                         <div class="col-sm-8 col-sm-offset-2">
-                                            <!-- ko if:ApprovalNote.ApproveStatus()==="Pending" -->
                                             <div class="col-sm-4">
                                                 <button type="button" class="btn btn-block btn-success" data-bind="click:approvedEvent,enable:isSave()">同意</button>
                                             </div>
                                             <div class="col-sm-4 col-sm-offset-4">
                                                 <button type="button" class="btn btn-block btn-danger" data-bind="click:rejectedEvent,enable:isSave()">拒绝</button>
                                             </div>
-                                            <!-- /ko -->
                                         </div>
                                     </div>
+                                    <!-- /ko -->
                                     <!-- /ko -->
                                 </div>
                             </div>
