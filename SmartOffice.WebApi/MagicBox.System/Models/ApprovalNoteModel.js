@@ -714,6 +714,21 @@ define([], function () {
                 }
             }, self.AttachmentPath);
 
+            //抄送
+            self.isCarbonCopy = ko.observable(entity.isCarbonCopy);
+            self.isCarbonCopy.subscribe(function (oldValue) {
+                //todo
+            }, self.isCarbonCopy, "beforeChange");
+            self.isCarbonCopy.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.isCarbonCopy);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

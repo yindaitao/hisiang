@@ -473,6 +473,17 @@ namespace MagicBox.Models
         }
 
         /// <summary>
+        /// 抄送
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isCarbonCopy", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emYesOrNo isCarbonCopy
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("isCarbonCopy"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("isCarbonCopy", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

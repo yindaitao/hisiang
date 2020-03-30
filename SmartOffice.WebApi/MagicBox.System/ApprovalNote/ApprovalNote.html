@@ -80,51 +80,61 @@
                             </div>
                             <hr />
                             <div class="row">
-                                <div class="col-sm-5">
-                                    <div class="row">
+                                <div class="row">
+                                    <div class="col-sm-8">
                                         <pre class="form-control requestContent" data-bind="html:ApprovalNote.RequestContent"></pre>
                                     </div>
-                                </div>
-                                <div class="col-sm-7">
-                                    <div class="row">
-                                        <!-- ko if:ApprovalNote.ApproveType()==="Internal" -->
-                                        <div class="col-sm-2 text-right">
-                                            <button type="button" class="btn btn-sm btn-success" data-bind="click:openSourceOrderEvent">查看原始单据</button>
-                                        </div>
-                                        <!-- /ko -->
-                                        <!-- ko if:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false -->
-                                        <div class="col-sm-4 text-right">
-                                            <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())"
-                                                       params="element:'HtmlStringTemplate-upload'
+                                    <div class="col-sm-4">
+                                        <div class="row">
+                                            <div class="row">
+                                                <!-- ko if:ApprovalNote.ApproveType()==="Internal" -->
+                                                <div class="col-sm-2 col-sm-offset-3 text-right">
+                                                    <button type="button" class="btn btn-sm btn-success" data-bind="click:openSourceOrderEvent">查看原始单据</button>
+                                                </div>
+                                                <!-- /ko -->
+                                            </div>
+                                            <hr />
+                                            <!-- ko if:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false -->
+                                            <div class="col-sm-4 text-right">
+                                                <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())"
+                                                           params="element:'HtmlStringTemplate-upload'
                                                                                 ,title:'上传合同文件'
                                                                                 ,autoClosedUploadForm:true
                                                                                 ">
-                                            </my-upload>
-                                        </div>
-                                        <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">上传附件</label>
+                                                </my-upload>
                                             </div>
-                                            <div class="col-sm-10">
-                                                <div data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
-                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                            <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">上传附件</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <div data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
+                                                        <my-fileuri params="element:'HtmlStringTemplate-fileuri',
                                                     bindFileName:ApprovalNote.AttachmentName,
                                                     bindFilePath:ApprovalNote.AttachmentPath">
-                                                    </my-fileuri>
+                                                        </my-fileuri>
+                                                    </div>
                                                 </div>
                                             </div>
+                                            <!-- /ko -->
                                         </div>
-                                        <!-- /ko -->
                                     </div>
+                                </div>
+                                <div class="row">
+                                    <hr />
+                                </div>
+                                <div class="row">
+                                    <!-- ko if:ApprovalNote.isCarbonCopy() !== 'Yes' -->
                                     <div class="row">
                                         <div class="input-class">
                                             <my-richeditor id="HtmlStringTemplate-richeditor"
                                                            params="element:'HtmlStringTemplate-richeditor'
-                                                           ,height:260
+                                                           ,height:230
                                                            ,bindText:ApprovalNote.ApprovalComments">
                                             </my-richeditor>
                                         </div>
                                     </div>
+                                    <hr />
                                     <div class="row">
                                         <div class="col-sm-8 col-sm-offset-2">
                                             <!-- ko if:ApprovalNote.ApproveStatus()==="Pending" -->
@@ -137,40 +147,42 @@
                                             <!-- /ko -->
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                            <hr />
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <div class="col-sm-5">
-                                    <label class="control-label">审批人</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-xs" type="text" placeholder="审批人" disabled="disabled" data-bind="value:ApprovalNote.Creator" />
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">创建时间</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:ApprovalNote.CreateDate" />
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">审批时间</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="审批时间" disabled="disabled" data-bind="value:ApprovalNote.UpdateDate" />
+                                    <!-- /ko -->
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                    <div class="col-sm-10">
+                        <div class="col-sm-2">
+                            <div class="col-sm-5">
+                                <label class="control-label">审批人</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input class="form-control input-xs" type="text" placeholder="审批人" disabled="disabled" data-bind="value:ApprovalNote.Creator" />
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-4">
+                                <label class="control-label">创建时间</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:ApprovalNote.CreateDate" />
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="col-sm-4">
+                                <label class="control-label">审批时间</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input class="form-control input-xs" type="text" placeholder="审批时间" disabled="disabled" data-bind="value:ApprovalNote.UpdateDate" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                    </div>
                 </div>
             </div>
         </div>

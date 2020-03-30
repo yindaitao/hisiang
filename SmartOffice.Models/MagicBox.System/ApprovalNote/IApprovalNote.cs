@@ -166,6 +166,11 @@ namespace MagicBox.Models
         /// </summary>
         System.String AttachmentPath { get; set; }
 
+        /// <summary>
+        /// 抄送
+        /// </summary>
+        MagicBoxEnumerator.emYesOrNo isCarbonCopy { get; set; }
+
         #endregion
         #region Collection
 
