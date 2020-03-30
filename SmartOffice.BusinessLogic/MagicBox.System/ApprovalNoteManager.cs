@@ -555,7 +555,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="parser"></param>
         /// <param name="sourceAppNoteEntity"></param>
-        private void CloseApproveNoteStatus(BusinessObjectParser parser, IApprovalNote sourceAppNoteEntity)
+        private void CloseApproveNoteStatus(BusinessObjectParser parser, IApprovalNote sourceAppNoteEntity, Enumerator.emApproveStatus approveStatus)
         {
             var cri = new Criteria();
             var con = cri.Conditions.New();//业务类型
@@ -594,7 +594,7 @@ namespace MagicBox.BusinessLogic
                 #region 处理同一审批阶段的其他审批记录单据
                 note.ApprovalTime = DateTime.Now;
                 note.Approver = sourceAppNoteEntity.Approver;
-                note.ApproveStatus = sourceAppNoteEntity.ApproveStatus;
+                note.ApproveStatus = approveStatus;
                 note.ApprovalComments = sourceAppNoteEntity.ApprovalComments;
                 if (note.ApproveStatus != MagicBox.Core.Data.Enumerator.emApproveStatus.Pending)
                 {
@@ -634,14 +634,25 @@ namespace MagicBox.BusinessLogic
             con.Relationship = Relationship.AND;
             var aolresult = parser.Search<IApprovalOrderLine>(cri);
             if (aolresult.ResultFlag == false) throw new Exception(aolresult.ResultMessage);
+            var aol = aolresult.BusinessObjects.FirstOrDefault();
+            if (aol == null) throw new Exception($"{DocEntry.ToString()} - approve order 对象不存在");
             cri = new Criteria();
             con = cri.Conditions.New();
             con.FieldName = "DocEntry";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = aolresult.BusinessObjects.FirstOrDefault();
+            con.ConditionValue = aol.DocEntry;
+            var cric = cri.ChildCriterias.New();
+            cric.BusinessObjectSearchType = emChildBusinessObjectSearchType.Filter;
+            cric.BusinessObjectTypeName = "ApprovalOrderLine";
+            var conapl = cric.Conditions.New();
+            conapl.FieldName = "ApprovalStage";
+            conapl.Operation = emOperateSymbol.EQUAL;
+            conapl.ConditionValue = StageCode;
             var aoresult = parser.Search<IApprovalOrder>(cri);
             if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
-            foreach (var line in aoresult.BusinessObjects)
+            var ao = aoresult.BusinessObjects.FirstOrDefault();
+            if (ao == null) throw new Exception($"{aol.DocEntry} - approve order 对象不存在");
+            foreach (var line in ao.ApprovalOrderLines)
             {
                 var criap = new Criteria();
                 var conap = criap.Conditions.New();
@@ -650,7 +661,9 @@ namespace MagicBox.BusinessLogic
                 conap.ConditionValue = line.ApprovalNoteEntry;
                 var anresult = parser.Search<IApprovalNote>(criap);
                 if (anresult.ResultFlag == false) throw new Exception(anresult.ResultMessage);
-                HandleApproveOrder(parser, anresult.BusinessObjects.FirstOrDefault(), approveStatus);
+                var an = anresult.BusinessObjects.FirstOrDefault();
+                if (an == null) throw new Exception($"{line.ApprovalNoteEntry.ToString()} - 审批记录不存在");
+                HandleApproveOrder(parser, an, approveStatus);
             }
         }
         /// <summary>
@@ -688,7 +701,7 @@ namespace MagicBox.BusinessLogic
             var aosaveresult = parser.Save<IApprovalOrder>(ao);
             if (aosaveresult.ResultFlag == false) throw new Exception(aosaveresult.ResultMessage);
 
-            CloseApproveNoteStatus(parser, sourceAppNoteEntity);
+            CloseApproveNoteStatus(parser, sourceAppNoteEntity, approveStatus);
         }
 
         /// <summary>
