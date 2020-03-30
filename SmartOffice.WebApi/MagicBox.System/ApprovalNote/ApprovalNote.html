@@ -88,35 +88,38 @@
                                         <div class="row">
                                             <div class="row">
                                                 <!-- ko if:ApprovalNote.ApproveType()==="Internal" -->
-                                                <div class="col-sm-2 col-sm-offset-3 text-right">
+                                                <div class="col-sm-4 col-sm-offset-4 text-right">
                                                     <button type="button" class="btn btn-sm btn-success" data-bind="click:openSourceOrderEvent">查看原始单据</button>
                                                 </div>
                                                 <!-- /ko -->
                                             </div>
                                             <hr />
-                                            <!-- ko if:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false -->
+                                            <!-- ko if:Common.Utilities.isEmpty(ApprovalNote.AttachmentName()) -->
                                             <div class="col-sm-4 text-right">
                                                 <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())"
                                                            params="element:'HtmlStringTemplate-upload'
                                                                                 ,title:'上传合同文件'
                                                                                 ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent.bind(ApprovalNote,ApprovalNote)
                                                                                 ">
                                                 </my-upload>
                                             </div>
+                                            <!-- /ko -->
                                             <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">上传附件</label>
-                                                </div>
-                                                <div class="col-sm-10">
-                                                    <div data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
-                                                        <my-fileuri params="element:'HtmlStringTemplate-fileuri',
-                                                    bindFileName:ApprovalNote.AttachmentName,
-                                                    bindFilePath:ApprovalNote.AttachmentPath">
-                                                        </my-fileuri>
+                                                <div class="col-sm-11 col-sm-offset-1">
+                                                    <div class="row">
+                                                        <label class="control-label">上传附件</label>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
+                                                            <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                                            bindFileName:ApprovalNote.AttachmentName,
+                                                                            bindFilePath:ApprovalNote.AttachmentPath">
+                                                            </my-fileuri>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!-- /ko -->
                                         </div>
                                     </div>
                                 </div>

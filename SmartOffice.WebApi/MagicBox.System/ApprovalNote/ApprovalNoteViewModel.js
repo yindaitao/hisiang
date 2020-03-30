@@ -218,13 +218,23 @@ define(['Enumerator', 'ApprovalNoteModel'],
                         html: busienssObjectHtml,// "MagicBox.System/ApprovalNote/ApprovalNote.html",
                         Models: null,
                         baseObject: bo,
-                        baseFrom:"approveNote"
+                        baseFrom: "approveNote"
                     };
                     Common.Utilities.show(args);
                 } catch (e) {
                     app.message(e);
                 }
             };
+
+            //上传附件
+            self.uploadComplatedEvent = function (obj, files) {
+                try {
+                    obj.AttachmentPath(files[0].filePath);
+                    obj.AttachmentName(files[0].rawFileName);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
         };
         return ApprovalNoteViewModel;
     });
