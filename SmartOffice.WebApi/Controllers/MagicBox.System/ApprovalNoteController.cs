@@ -100,7 +100,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ApprovalNoteManager();
-                return manager.NewApproveNote(entity, CurrentUserId);
+                return manager.CreateApproveFlow(entity, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -158,7 +158,7 @@ namespace MagicBox.Controllers
                 flowEntity.AttachmentName = file.OldFileName;
                 flowEntity.AttachmentPath = fileName;
                 var manager = new ApprovalNoteManager();
-                return manager.NewApproveNote(flowEntity, CurrentUserId);
+                return manager.CreateApproveFlow(flowEntity, CurrentUserId);
             }
             catch (Exception ex)
             {
