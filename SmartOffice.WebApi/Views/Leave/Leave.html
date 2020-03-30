@@ -36,13 +36,13 @@
                                     <span class="glyphicon glyphicon-paperclip"></span>
                                 </button>
                                 <!-- /ko -->
-                                <!-- ko if: Leave.ApproveStatus()==='Rejected' && (Leave.Closed()==='No' && Leave.DocStatus()==='Open' && Leave.Canceled()==="No") -->
+                                <!-- ko if: Leave.ApproveStatus()==='Rejected' && Leave.Canceled()==="No" -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
-                                <span data-bind="text:Leave.ApproveComments"></span>
+                                <span data-bind="html:Leave.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!-- ko if:Leave.ApproveStatus()==='Approved'&& Leave.Canceled()==='No'-->
                                 <span class="label label-success label-tag-lg">已批准<span data-bind="text:Leave.PayDate"></span></span>
-                                <span data-bind="text:Leave.ApproveComments"></span>
+                                <span data-bind="html:Leave.ApproveComments"></span>
                                 <!-- /ko -->
                             </div>
                         </div>
