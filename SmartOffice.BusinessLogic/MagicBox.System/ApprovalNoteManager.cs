@@ -165,7 +165,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="sendUserId"></param>
         public static int CreateApproveFlow(BusinessObjectParser parser, FlowEntity Entity, int sendUserId)
         {
-            int approveNoteEntry = -1;//审批记录单据号
+            int approveOrderEntry = -1;//审批记录单据号
             #region 根据单据类型获取审批模板
             var cri = new Criteria();
             var con = cri.Conditions.New();
@@ -192,6 +192,7 @@ namespace MagicBox.BusinessLogic
                 foreach (var approvalTemp in approveTempResult.BusinessObjects)
                 {
                     var sql = string.Empty;
+                    #region sql 替换占位符
                     if (string.IsNullOrEmpty(approvalTemp.QueryString) == false)
                     {
                         //替换SQL占位符
@@ -204,9 +205,10 @@ namespace MagicBox.BusinessLogic
                             .Replace("{key}", Entity.BusinessOrderNo)//业务单据号
                             ;
                     }
+                    #endregion
                     if (string.IsNullOrEmpty(approvalTemp.QueryString) || (string.IsNullOrEmpty(approvalTemp.QueryString) == false && Convert.ToInt32(parser.ExecuteScalar(sql)) > 0))
                     {
-                        if (approvalTemp.Activated == Core.Data.Enumerator.emYesOrNo.No) { throw new Exception("模板处于关闭状态，请稍后再试!或联系管理员..."); }
+                        if (approvalTemp.Activated == Core.Data.Enumerator.emYesOrNo.No) throw new Exception("模板处于关闭状态，请稍后再试!或联系管理员...");
                         foreach (var stage in approvalTemp.ApprovalTemplateStages.OrderBy(key => key.LineNum))
                         {
                             //进入审核流程
@@ -295,23 +297,15 @@ namespace MagicBox.BusinessLogic
 
                                     var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
                                     if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
-                                    cri = new Criteria();
-                                    con = cri.Conditions.New();
-                                    con.FieldName = "DocEntry";
-                                    con.Operation = emOperateSymbol.EQUAL;
-                                    con.ConditionValue = approveNote.DocEntry;
-                                    var searchResult = parser.Search<IApprovalNote>(cri);
-                                    approveNote = searchResult.BusinessObjects.FirstOrDefault() as ApprovalNote;
-                                    approveNoteEntry = approveNote.DocEntry;
+                                    //cri = new Criteria();
+                                    //con = cri.Conditions.New();
+                                    //con.FieldName = "DocEntry";
+                                    //con.Operation = emOperateSymbol.EQUAL;
+                                    //con.ConditionValue = approveNote.DocEntry;
+                                    //var searchResult = parser.Search<IApprovalNote>(cri);
+                                    //approveNote = searchResult.BusinessObjects.FirstOrDefault() as ApprovalNote;
+                                    //approveNoteEntry = approveNote.DocEntry;
 
-                                    #endregion
-
-                                    #region write alert message quanue
-                                    MessageRecordsManager.SendApproveMessage(parser, sendUserId, approveNote.DocEntry, approveNote.CreatorId, approveNote.BusinessType);
-                                    #endregion
-
-                                    #region 微信消息提醒-审批人
-                                    SendMessageToWechat(approveNote);
                                     #endregion
 
                                     #region 审批单据状态表
@@ -323,9 +317,19 @@ namespace MagicBox.BusinessLogic
                                     appOrderLine.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Pending;
                                     appOrderLine.ApprovalStage = approveStageCode;
                                     #endregion
+
+                                    #region write alert message quanue
+                                    MessageRecordsManager.SendApproveMessage(parser, sendUserId, approveNote.DocEntry, approveNote.CreatorId, approveNote.BusinessType);
+                                    #endregion
+
+                                    #region 微信消息提醒-审批人
+                                    SendMessageToWechat(approveNote);
+                                    #endregion
+
                                 }
 
                                 var appOrderResult = parser.Save<IApprovalOrder>(appOrder);
+                                approveOrderEntry = appOrder.DocEntry;
                                 if (appOrderResult.ResultFlag == false) throw new Exception(appOrderResult.ResultMessage);
                                 parser.EndTransaction(Database.TransactionOptions.Commit);
                             }
@@ -355,7 +359,7 @@ namespace MagicBox.BusinessLogic
                 throw new Exception("错误:无可用模板，请联系管理员");
             }
             #endregion
-            return approveNoteEntry;
+            return approveOrderEntry;
         }
 
         /// <summary>
