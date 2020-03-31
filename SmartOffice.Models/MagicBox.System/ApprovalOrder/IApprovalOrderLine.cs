@@ -7,7 +7,7 @@ namespace MagicBox.Models
     /// <summary>
     /// 审批单据状态-审批步骤记录表
     /// </summary>
-    public interface IApprovalOrderLine : IBusinessObjectBase , IDocumentLine
+    public interface IApprovalOrderLine : IBusinessObjectBase, IDocumentLine
     {
         #region properties
 
@@ -19,7 +19,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 发起人
         /// </summary>
-        System.Int32?  Originator { get; set; }
+        System.Int32? Originator { get; set; }
 
         /// <summary>
         /// 发起人
@@ -29,12 +29,12 @@ namespace MagicBox.Models
         /// <summary>
         /// 单据编号
         /// </summary>
-        System.Int32  ApprovalNoteEntry { get; set; }
+        System.Int32? ApprovalNoteEntry { get; set; }
 
         /// <summary>
         /// 审批人
         /// </summary>
-        System.Int32?  Approver { get; set; }
+        System.Int32? Approver { get; set; }
 
         /// <summary>
         /// 审批人
@@ -44,11 +44,11 @@ namespace MagicBox.Models
         /// <summary>
         /// 审批状态
         /// </summary>
-        MagicBoxEnumerator.emApproveStatus  ApproveStatus { get; set; }
-        
+        MagicBoxEnumerator.emApproveStatus ApproveStatus { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

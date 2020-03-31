@@ -126,7 +126,13 @@ define(['Enumerator', 'ContractModel', 'ContractViewModel'],
                 var args = {
                     modelId: options.modelId
                 };
-                app.ContractListClose(args);
+                if (options.modelType === "CustomerContractList") {
+                    app.CustomerContractListClose(args);
+                }
+                if (options.modelType === "VonderContractList") {
+                    app.VonderContractListClose(args);
+                }
+
             };
 
 

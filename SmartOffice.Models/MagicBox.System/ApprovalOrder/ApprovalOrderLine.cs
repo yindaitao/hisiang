@@ -16,13 +16,13 @@ namespace MagicBox.Models
         /// 审批单据状态-审批步骤记录表
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "ApprovalOrderLine")]
+        [PropertyMapping(PropertyType = true, TableName = "ApprovalOrderLine")]
         public override string TableName
         {
             get { return "ApprovalOrderLine"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 单据编号
         /// </summary>
@@ -32,7 +32,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
         }
-        
+
         /// <summary>
         /// 行号
         /// </summary>
@@ -42,7 +42,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("LineNum"); }
             set { this.SetPropertyValue<System.Int32>("LineNum", value); }
         }
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -52,7 +52,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 顺序号
         /// </summary>
@@ -62,7 +62,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("VisibleOrder"); }
             set { this.SetPropertyValue<System.Int32>("VisibleOrder", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -72,7 +72,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-        
+
         /// <summary>
         /// 备注
         /// </summary>
@@ -82,7 +82,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 行状态
         /// </summary>
@@ -93,7 +93,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emLineStatus>("LineStatus"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emLineStatus>("LineStatus", value); }
         }
-        
+
         /// <summary>
         /// 关闭
         /// </summary>
@@ -104,7 +104,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Closed"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Closed", value); }
         }
-        
+
         /// <summary>
         /// 取消
         /// </summary>
@@ -150,12 +150,12 @@ namespace MagicBox.Models
         /// 单据编号
         /// </summary>
         [PropertyMapping(FieldName = "ApprovalNoteEntry", DbType = typeof(Int32))]
-        public System.Int32 ApprovalNoteEntry
+        public System.Int32? ApprovalNoteEntry
         {
-            get { return this.GetPropertyValue<System.Int32>("ApprovalNoteEntry"); }
-            set { this.SetPropertyValue<System.Int32>("ApprovalNoteEntry", value); }
+            get { return this.GetPropertyValue<System.Int32?>("ApprovalNoteEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("ApprovalNoteEntry", value); }
         }
-        
+
         /// <summary>
         /// 最后审批人
         /// </summary>
@@ -186,17 +186,17 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emApproveStatus>("ApproveStatus"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emApproveStatus>("ApproveStatus", value); }
         }
-        
+
         #endregion
         #region Collection
-        
+
         #endregion
         /// <summary>
         /// 审批单据状态-审批步骤记录表构造函数
         /// </summary>
         public ApprovalOrderLine()
         {
-            
+
             this.ObjectType = "ApprovalOrder";
         }
     }

@@ -21,18 +21,6 @@ namespace MagicBox.BusinessLogic
             var stageList = new List<Stage>();
 
             var parser = new BusinessObjectParser();
-            #region 审批记录
-            var crii = new Criteria();
-            var coni = crii.Conditions.New();
-            coni.FieldName = "DocEntry";
-            coni.Operation = emOperateSymbol.EQUAL;
-            coni.ConditionValue = ApproveNoteEntry ?? throw new Exception("审批流程不存在！");
-
-            var resulti = parser.Search<IApprovalNote>(crii);
-            if (resulti.ResultFlag == false) throw new Exception(resulti.ResultMessage);
-            var appNote = resulti.BusinessObjects.FirstOrDefault();
-            if (appNote == null) throw new Exception("无法找到对应的审批流程！");
-            #endregion
             #region 获取单据状态 
             var cria = new Criteria();
             var conapl = cria.Conditions.New();
@@ -43,6 +31,7 @@ namespace MagicBox.BusinessLogic
             if (aolresult.ResultFlag == false) throw new Exception(aolresult.ResultMessage);
             var aol = aolresult.BusinessObjects.FirstOrDefault();
             if (aol == null) throw new Exception("审批单据不存在 ，请联系管理员");
+
             cria = new Criteria();
             conapl = cria.Conditions.New();
             conapl.FieldName = "DocEntry";
@@ -53,9 +42,9 @@ namespace MagicBox.BusinessLogic
             var ao = aoresult.BusinessObjects.FirstOrDefault();
             #endregion
 
-            var templateId = appNote.Template;
-            var bussinessType = appNote.BusinessType;
-            var businessOrderNo = appNote.BusinessOrderNo;
+            var templateId = ao.Template;
+            var bussinessType = ao.BusinessType;
+            var businessOrderNo = ao.BusinessOrderNo;
 
             //第一个步骤
             stageList.Add(new Stage
