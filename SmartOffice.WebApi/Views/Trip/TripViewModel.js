@@ -15,6 +15,9 @@ define(['Enumerator', 'TripModel'],
             //对象的唯一Id
             self.modelId = options.modelId;
 
+            //单据来源
+            self.baseFrom = ko.observable(options.baseFrom);
+
             //业务Model
             var myModel = new TripModel();
             //收款核销
@@ -45,7 +48,7 @@ define(['Enumerator', 'TripModel'],
                             default://根据单据号加载
                                 {
                                     var criteria = {
-                                        type: "Search",
+                                        type: !Common.Utilities.isEmpty(options.Method) ? options.Method : "Search",
                                         Parameter: {
                                             Conditions: [
                                                 { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
@@ -67,14 +70,24 @@ define(['Enumerator', 'TripModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         if (flagData() === true) {
-                            if (self.Trip.UIStatus() === "New" ||
+                            if
+                                /*(self.Trip.UIStatus() === "New" ||
                                 (self.Trip.Approve() === "Yes" && self.Trip.ApproveStatus() === "Rejected") ||
                                 (self.Trip.Canceled() === "No" && self.Trip.Closed() === "No" && self.Trip.Approve() === "No") ||
                                 (self.Trip.Canceled() === "Yes" && self.Trip.Closed() === "No" && self.Trip.Approve() === "No")
+                            )*/
+                                ((self.Trip.Canceled() === "Yes"//单据已取消
+                                    || self.Trip.DocStatus() === "Close"//单据已关闭
+                                    || (self.Trip.DocStatus() === "Open"
+                                        && self.Trip.Approve() === "Yes"
+                                        && self.Trip.ApproveStatus() !== 'Rejected')
+                                    || (self.Trip.UIStatus() !== "New"
+                                        && self.Trip.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                                ) && self.baseFrom() !== "approveNote"
                             ) {
-                                self.OrderDisable(false);
-                            } else {
                                 self.OrderDisable(true);
+                            } else {
+                                self.OrderDisable(false);
 
                             }
                             app.loading(false);
@@ -83,10 +96,20 @@ define(['Enumerator', 'TripModel'],
                             app.loading(true);
                         }
                     });
+
+                    //计算时间差
+                    {
+                        self.CalcTimeLength = function () {
+                            let TimeLength = new Date(self.Trip.EndDate()).valueOf() - new Date(self.Trip.BeginDate()).valueOf();
+                            TimeLength = TimeLength + 1 * 24 * 60 * 60 * 1000;
+                            self.Trip.TripHours(parseFloat(TimeLength / (24 * 3600 * 1000)).toFixed(1));
+                        };
+                    }
                     {
                         //计算时长
                         ko.computed(function () {
                             if (!Common.Utilities.isEmpty(self.Trip.EndDate()) && !Common.Utilities.isEmpty(self.Trip.BeginDate())) {
+                                self.CalcTimeLength();
                                 var endTime = self.Trip.EndDate();
                                 var startTime = self.Trip.BeginDate();
                                 endTime = endTime + ' 00:00:00';
@@ -101,9 +124,9 @@ define(['Enumerator', 'TripModel'],
                                     self.Trip.EndDate("");
                                     self.Trip.TripHours(0);
                                 }
-                                var endTimeD = parseInt(endTime.slice(8, 10));
-                                var BeginTimeD = parseInt(startTime.slice(8, 10));
-                                self.Trip.TripHours(endTimeD - BeginTimeD);
+                                //var endTimeD = parseInt(endTime.slice(8, 10));
+                                //var BeginTimeD = parseInt(startTime.slice(8, 10));
+                                //self.Trip.TripHours(endTimeD - BeginTimeD);
                             }
                         });
                     }
@@ -249,7 +272,7 @@ define(['Enumerator', 'TripModel'],
                         Common.Utilities.ajax("api/Trip/Save", ko.toJSON(self.Trip),
                             //执行成功
                             function (response) {
-          
+
                                 if (response.RecordCount >= 1) {
 
                                     Common.Utilities.InitNewObject(myModel.Trip, response.data, self.Trip);
