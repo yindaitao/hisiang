@@ -17,7 +17,6 @@ namespace SmartOffice.Approve.Hisiang
             var frpUrl = AppSettings("frpUrl");
             var frpUser = AppSettings("frpUser");
             var frpPwd = AppSettings("frpPwd");
-            Logger.Writer("输出内容：" + BusinessType + "==FRP-BusinessPartner&&&&&&&&&frp路径：" + frpUrl + "用户名：" + frpUser + "密码：" + frpPwd);
             switch (BusinessType)
             {
                 case "FRP-Payment":
@@ -76,7 +75,6 @@ namespace SmartOffice.Approve.Hisiang
 
                     break;
                 case "FRP-BusinessPartner":
-                    Logger.Writer("进入caseFRP-BusinessPartner");
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
                         var obj = new
@@ -103,7 +101,6 @@ namespace SmartOffice.Approve.Hisiang
 
                     break;
                     default:
-                    Logger.Writer("switch走了default");
                     break;
 
 
