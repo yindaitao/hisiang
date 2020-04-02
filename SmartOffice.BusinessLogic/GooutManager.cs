@@ -32,15 +32,14 @@ namespace SmartOffice.BusinessLogic
                 var GooutType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emGooutType), entity.GooutType);
                 var GooutHoursText = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emLeaveDate), entity.GooutHoursText);
                 var content = $@"{GooutType}申请
-单据编号：{entity.DocEntry}
-单据类型：{GooutType}
-开始时间：{entity.BeginDate.ToString("yyyy-MM-dd HH:mm:ss")} 
-结束时间：{entity.EndDate.ToString("yyyy-MM-dd HH:mm:ss")}
-{GooutType}时长：{entity.Hours}{GooutHoursText}
-{GooutType}事由：{entity.Cause}
-备注：{entity.Remarks}
-";
-                
+                                            单据编号：{entity.DocEntry}
+                                            单据类型：{GooutType}
+                                            开始时间：{entity.BeginDate.ToString("yyyy-MM-dd HH:mm:ss")} 
+                                            结束时间：{entity.EndDate.ToString("yyyy-MM-dd HH:mm:ss")}
+                                            {GooutType}时长：{entity.Hours}{GooutHoursText}
+                                            {GooutType}事由：{entity.Cause}
+                                            备注：{entity.Remarks}
+                                            ";
                 flowEntity.RequestContent = content;
             }
             catch (Exception ex)
@@ -63,6 +62,30 @@ namespace SmartOffice.BusinessLogic
             {
                 throw new Exception("开始时间不能大于结束时间，请检查");
             }
+            #region 验证(作废不去验证)
+            if ((entity.UIStatus == Enumerator.emUIStatus.Modify || entity.UIStatus == Enumerator.emUIStatus.New) && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No)
+            {
+                try
+                {
+                    var user = UserManager.GetUser(currentUserId);
+                    string strSql = "exec P_ValidateGooutBeforeSave '" + entity.BeginDate + "','" + entity.EndDate + "','" + MagicBox.Common.ConvertEx.GetEnumValue<Enumerator.emGooutType>(entity.GooutType) + "'," + entity.Hours + "," + currentUserId + ",'" + user.CompanyId + "'";
+                    var tab = parser.ExecuteDataTable(strSql);
+                    if (tab == null || tab.Rows.Count <= 0)
+                    {
+                        throw new Exception("验证失败,请联系管理员");
+                    }
+                    if (tab.Rows[0]["Status"].ToString() == "N")
+                    {
+                        throw new Exception(tab.Rows[0]["ErrMsg"].ToString());
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception(ex.Message.ToString());
+                }
+
+            }
+            #endregion
             SaveInApprove(parser, entity, currentUserId);
             return new WebApiResponse()
             {
