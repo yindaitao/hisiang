@@ -72,8 +72,6 @@ define(['Enumerator', 'PerformanceModel'],
                         }
                         return result;
                     });
-
-
                 } catch (e) {
                     app.message(e);
                 }
@@ -214,20 +212,32 @@ define(['Enumerator', 'PerformanceModel'],
                     }
                 }
 
+                var DeleteDataList3 = [];
                 //删除选择的人员
                 self.deleteEvent = function () {
                     try {
-
+                        var line = self.PerformanceGridView.selectedRow;
+                        if (Common.Utilities.isEmpty(line)) {
+                            app.message("未选中任何行");
+                            return;
+                        }
+                        //新添加的行可以直接删除，不需要传到后台
+                        if (line.UIStatus() !== "New") {
+                            line.UIStatus("Delete");
+                            DeleteDataList3.push(line);
+                        }
                         for (var i in self.selectedList()) {
                             var performance = self.selectedList()[i];
                             //新添加的行可以直接删除，不需要传到后台
-                            if (performance.UIStatus() !== "New") {
-                                performance.UIStatus("Delete");
-                                DeleteDataList3.push(performance);
-                            }
-                            self.PerformanceList.remove(performance);
-                        }
+                            //if (performance.UIStatus() !== "New") {
+                            //    performance.UIStatus("Delete");
+                            //    DeleteDataList3.push(performance);
 
+                            //}
+                            //self.PerformanceList.remove(performance);
+                        }
+                        self.PerformanceGridView.deleteRow();
+                        self.isSave(true);
                     } catch (e) {
                         app.message(e);
                     }
@@ -260,6 +270,10 @@ define(['Enumerator', 'PerformanceModel'],
                             }
 
                         }
+
+                        DeleteDataList3.forEach(function (line) {
+                            handleDataList.push(line);
+                        });
 
                         Common.Utilities.ajax("api/Performance/Save", ko.toJSON(handleDataList), function (response) {
 

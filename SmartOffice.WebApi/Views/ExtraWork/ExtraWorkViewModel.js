@@ -129,19 +129,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                     {
                         self.CalcTimeLength = function () {
                             let TimeLength = new Date(self.ExtraWork.EndDate()).valueOf() - new Date(self.ExtraWork.BeginDate()).valueOf();
-                            if (self.ExtraWork.ExtraWorkHoursText() === 'Hour') {
-                                self.ExtraWork.Hours(parseFloat(TimeLength / (60 * 60 * 1000)).toFixed(1));
-                            }
-                            if (self.ExtraWork.ExtraWorkHoursText() === 'Day') {
-                                TimeLength = TimeLength + 1 * 24 * 60 * 60 * 1000;
-                                self.ExtraWork.Hours(parseFloat(TimeLength / (24 * 3600 * 1000)).toFixed(1));
-                            }
-                            if (self.ExtraWork.ExtraWorkHoursText() === 'Week') {
-                                self.ExtraWork.Hours(parseFloat(TimeLength / (24 * 3600 * 1000)).toFixed(1));
-                            }
-                            if (self.ExtraWork.ExtraWorkHoursText() === 'Month') {
-                                self.ExtraWork.Hours(parseFloat(TimeLength / (24 * 3600 * 1000)).toFixed(1));
-                            }
+                            self.ExtraWork.Hours(parseFloat(TimeLength / (60 * 60 * 1000)).toFixed(1));
                         };
                     }
 
@@ -150,7 +138,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                         ko.computed(function () {
                             if (!Common.Utilities.isEmpty(self.ExtraWork.EndDate()) && !Common.Utilities.isEmpty(self.ExtraWork.BeginDate()) && flagData() === true) {
                                 self.CalcTimeLength();
-                                var endTime = self.ExtraWork.EndDate();
+                                /*var endTime = self.ExtraWork.EndDate();
                                 var startTime = self.ExtraWork.BeginDate();
                                 endTime = endTime.replace(/-/g, '/');
                                 var time2 = new Date(endTime);
@@ -230,7 +218,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                                     self.ExtraWork.Hours(0);
                                     app.message("一张单据最长只能申请一天");
                                     return;
-                                }
+                                }*/
                             }
                         });
                     }
