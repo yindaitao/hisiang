@@ -863,11 +863,9 @@ namespace MagicBox.BusinessLogic
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 var at = result.BusinessObjects.FirstOrDefault();
                 if (at == null) throw new Exception($"【{entity.Template}】审核模板不存在，请联系管理员");
-                Logger.Writer("有审批模板");
                 if (at.DocType == MagicBoxEnumerator.emDocType.External)
                 {
                     var assemblyFile = urlConvertorlocal(at.ExternalDll);
-                    Logger.Writer("输出内容：ExternalDll路径" + assemblyFile);
                     if (File.Exists(assemblyFile) == false) throw new Exception($"【{at.ExternalDll}】程序集文件不存在，请联系管理员");
                     var assembly = System.Reflection.Assembly.LoadFrom(assemblyFile);
                     foreach (var type in assembly.GetTypes())
@@ -876,7 +874,6 @@ namespace MagicBox.BusinessLogic
 
                         var instance = assembly.CreateInstance(type.FullName) as SmartOffice.ExternalApproveServices.IApproveService;
                         instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString());
-                        Logger.Writer("选择审批类型"+ instance);
                         break;
                     }
                 }
