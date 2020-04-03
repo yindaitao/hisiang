@@ -136,7 +136,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                     {
                         //计算时长
                         ko.computed(function () {
-                            if (!Common.Utilities.isEmpty(self.ExtraWork.EndDate()) && !Common.Utilities.isEmpty(self.ExtraWork.BeginDate()) && flagData() === true) {
+                            if (!Common.Utilities.isEmpty(self.ExtraWork.EndDate()) && !Common.Utilities.isEmpty(self.ExtraWork.BeginDate()) && flagData() === true && (self.ExtraWork.UIStatus() === 'New' || self.ExtraWork.UIStatus() === 'Modify')) {
                                 self.CalcTimeLength();
                                 /*var endTime = self.ExtraWork.EndDate();
                                 var startTime = self.ExtraWork.BeginDate();

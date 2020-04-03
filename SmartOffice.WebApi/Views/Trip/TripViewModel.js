@@ -108,7 +108,7 @@ define(['Enumerator', 'TripModel'],
                     {
                         //计算时长
                         ko.computed(function () {
-                            if (!Common.Utilities.isEmpty(self.Trip.EndDate()) && !Common.Utilities.isEmpty(self.Trip.BeginDate())) {
+                            if (!Common.Utilities.isEmpty(self.Trip.EndDate()) && !Common.Utilities.isEmpty(self.Trip.BeginDate()) && (self.Trip.UIStatus() === 'New' || self.Trip.UIStatus() === 'Modify')) {
                                 self.CalcTimeLength();
                                 var endTime = self.Trip.EndDate();
                                 var startTime = self.Trip.BeginDate();

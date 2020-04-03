@@ -161,7 +161,7 @@ define(['Enumerator', 'LeaveModel'],
                     {
                         //计算请假时长
                         ko.computed(function () {
-                            if (!Common.Utilities.isEmpty(self.Leave.EndDate()) && !Common.Utilities.isEmpty(self.Leave.BeginDate())) {
+                            if (!Common.Utilities.isEmpty(self.Leave.EndDate()) && !Common.Utilities.isEmpty(self.Leave.BeginDate()) && (self.Leave.UIStatus() === 'New' || self.Leave.UIStatus() === 'Modify')) {
                                 self.CalcTimeLength();
                                 var endTime = self.Leave.EndDate();
                                 var startTime = self.Leave.BeginDate();
