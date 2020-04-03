@@ -753,7 +753,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            approveNoteEntry: self.SalaryStatus.ApproveNoteEntry()
+                            approveOrderEntry: self.SalaryStatus.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

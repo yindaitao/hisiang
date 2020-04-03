@@ -583,7 +583,7 @@ define(['Enumerator', 'GooutModel'],
             self.approveProcessEvent = function () {
                 try {
                     var criteria = {
-                        approveNoteEntry: self.Goout.ApproveNoteEntry()
+                        approveOrderEntry: self.Goout.ApproveNoteEntry()
                     };
                     Common.BusinessLogic.approveFlow(criteria);
                 } catch (e) {

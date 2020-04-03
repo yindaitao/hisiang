@@ -456,7 +456,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            approveNoteEntry: self.ReceiptInvoiceRequest.ApproveNoteEntry()
+                            approveOrderEntry: self.ReceiptInvoiceRequest.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

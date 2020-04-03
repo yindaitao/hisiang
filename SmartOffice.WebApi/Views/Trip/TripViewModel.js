@@ -435,7 +435,7 @@ define(['Enumerator', 'TripModel'],
             self.approveProcessEvent = function () {
                 try {
                     var criteria = {
-                        approveNoteEntry: self.Trip.ApproveNoteEntry()
+                        approveOrderEntry: self.Trip.ApproveNoteEntry()
                     };
                     Common.BusinessLogic.approveFlow(criteria);
                 } catch (e) {

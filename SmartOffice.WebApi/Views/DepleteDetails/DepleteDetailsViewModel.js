@@ -245,7 +245,7 @@ define(['Enumerator', 'DepleteDetailsModel'],
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            approveNoteEntry: self.DepleteDetails.ApproveNoteEntry()
+                            approveOrderEntry: self.DepleteDetails.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

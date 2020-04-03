@@ -655,7 +655,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            approveNoteEntry: self.PaymentRequest.ApproveNoteEntry()
+                            approveOrderEntry: self.PaymentRequest.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

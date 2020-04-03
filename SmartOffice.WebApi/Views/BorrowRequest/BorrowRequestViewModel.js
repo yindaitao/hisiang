@@ -323,7 +323,7 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            approveNoteEntry: self.BorrowRequest.ApproveNoteEntry()
+                            approveOrderEntry: self.BorrowRequest.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

@@ -20,6 +20,27 @@ namespace MagicBox.Controllers
     [Authorize]
     public class ApprovalNoteController : ApiControllerManager
     {
+
+        /// <summary>
+        /// 获取审核步骤
+        /// </summary>
+        /// <param name="requst"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/ApprovalNote/GetApproveStageFlow")]
+        public object GetApprovalStage([FromBody]int approveNoteEntry)
+        {
+            try
+            {
+                var manager = new ApprovalNoteManager();
+                return manager.GetApproveStageFlow(approveNoteEntry);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
         /// <summary>
         /// 获取数据
         /// </summary>

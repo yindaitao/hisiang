@@ -693,7 +693,7 @@ define(['Enumerator', 'PunishModel'],
             self.approveProcessEvent = function () {
                 try {
                     var criteria = {
-                        approveNoteEntry: self.Punish.ApproveNoteEntry()
+                        approveOrderEntry: self.Punish.ApproveNoteEntry()
                     };
                     Common.BusinessLogic.approveFlow(criteria);
                 } catch (e) {

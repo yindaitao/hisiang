@@ -823,7 +823,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            approveNoteEntry: self.BusinessTravel.ApproveNoteEntry()
+                            approveOrderEntry: self.BusinessTravel.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

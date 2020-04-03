@@ -154,6 +154,30 @@ namespace MagicBox.BusinessLogic
                 throw ex;
             }
         }
+
+        /// <summary>
+        /// 获取审批阶段
+        /// </summary>
+        /// <param name="ApproveNoteEntry">第一条审批记录</param>
+        /// <returns></returns>
+        public IList<Stage> GetApproveStageFlow(int ApproveNoteEntry)
+        {
+            var parser = new BusinessObjectParser();
+
+            var cria = new Criteria();
+            var conapl = cria.Conditions.New();
+            conapl.FieldName = "ApprovalNoteEntry";
+            conapl.Operation = emOperateSymbol.EQUAL;
+            conapl.ConditionValue = ApproveNoteEntry;
+            var aolresult = parser.Search<IApprovalOrderLine>(cria);
+            if (aolresult.ResultFlag == false) throw new Exception(aolresult.ResultMessage);
+            var aol = aolresult.BusinessObjects.FirstOrDefault();
+            if (aol == null) throw new Exception("审批单据不存在 ，请联系管理员");
+
+            var asManager = new ApprovalStageManager();
+            return asManager.GetApprovalStage(aol.DocEntry);
+        }
+
         #endregion
 
         #region 创建或进入审批流程

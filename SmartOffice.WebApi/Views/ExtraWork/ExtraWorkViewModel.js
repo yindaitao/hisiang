@@ -445,7 +445,7 @@ define(['Enumerator', 'ExtraWorkModel'],
             self.approveProcessEvent = function () {
                 try {
                     var criteria = {
-                        approveNoteEntry: self.ExtraWork.ApproveNoteEntry()
+                        approveOrderEntry: self.ExtraWork.ApproveNoteEntry()
                     };
                     Common.BusinessLogic.approveFlow(criteria);
                 } catch (e) {

@@ -53,10 +53,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
                             self.ApprovalNote.Approver(app.user.userId());
                             self.ApprovalNote.ApproverName(app.user.userName());
 
-                            var request = {
-                                approveNoteEntry: self.ApprovalNote.DocEntry()
-                            };
-                            var result = Common.Utilities.ajaxAsync("api/ApprovalTemplate/GetApprovalStage", request);
+                            var result = Common.Utilities.ajaxAsync("api/ApprovalNote/GetApproveStageFlow", self.ApprovalNote.DocEntry());
 
                             ko.mapping.fromJS(result, {}, self.approvalStage);
 

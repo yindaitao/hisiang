@@ -391,7 +391,7 @@ define(['Enumerator', 'SalaryAdjustModel'],
             self.approveProcessEvent = function () {
                 try {
                     var criteria = {
-                        approveNoteEntry: self.SalaryAdjust.ApproveNoteEntry()
+                        approveOrderEntry: self.SalaryAdjust.ApproveNoteEntry()
                     };
                     Common.BusinessLogic.approveFlow(criteria);
                 } catch (e) {
