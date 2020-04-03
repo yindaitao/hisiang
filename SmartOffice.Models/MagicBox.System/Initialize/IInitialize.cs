@@ -82,6 +82,11 @@ namespace SmartOffice.Models
         System.String  Annualeave { get; set; }
         
         /// <summary>
+        /// 亲情假代码
+        /// </summary>
+        System.String  Familyleave { get; set; }
+        
+        /// <summary>
         /// 关于我们链接
         /// </summary>
         System.String  AboutUs { get; set; }

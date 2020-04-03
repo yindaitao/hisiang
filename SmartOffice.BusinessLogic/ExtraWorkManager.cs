@@ -14,7 +14,7 @@ namespace SmartOffice.BusinessLogic
     /// <summary>
     /// 加班
     /// </summary>
-    public class ExtraWorkManager:DocumentData<ExtraWork>
+    public class ExtraWorkManager : DocumentData<ExtraWork>
     {
         public ExtraWorkManager()
         {
@@ -38,7 +38,7 @@ namespace SmartOffice.BusinessLogic
 加班时长：{entity.Hours} {ExtraWorkHoursText}
 加班事由：{entity.Cause}
 ";
-                
+
                 flowEntity.RequestContent = content;
             }
             catch (Exception ex)
@@ -46,7 +46,7 @@ namespace SmartOffice.BusinessLogic
                 Logger.Writer(ex);
             }
         }
-        
+
         /// <summary>
         /// 添加单据
         /// 进审批流程
@@ -61,6 +61,30 @@ namespace SmartOffice.BusinessLogic
             {
                 throw new Exception("开始时间不能大于结束时间，请检查");
             }
+            #region 验证(作废不去验证)
+            if ((entity.UIStatus == Enumerator.emUIStatus.Modify || entity.UIStatus == Enumerator.emUIStatus.New) && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No)
+            {
+                try
+                {
+                    var user = UserManager.GetUser(currentUserId);
+                    string strSql = "exec P_ValidateExtraWorkBeforeSave '" + entity.BeginDate + "','" + entity.EndDate + "','" + MagicBox.Common.ConvertEx.GetEnumValue<Enumerator.emExtraWorkDate>(entity.ExtraWorkHoursText) + "'," + entity.Hours + "," + currentUserId + ",'" + MagicBox.Common.ConvertEx.GetEnumValue<Enumerator.emCompensate>(entity.Compensate) + "','" + user.CompanyId + "'";
+                    var tab = parser.ExecuteDataTable(strSql);
+                    if (tab == null || tab.Rows.Count <= 0)
+                    {
+                        throw new Exception("验证失败,请联系管理员");
+                    }
+                    if (tab.Rows[0]["Status"].ToString() == "N")
+                    {
+                        throw new Exception(tab.Rows[0]["ErrMsg"].ToString());
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception(ex.Message.ToString());
+                }
+
+            }
+            #endregion
             SaveInApprove(parser, entity, currentUserId);
             return new WebApiResponse()
             {

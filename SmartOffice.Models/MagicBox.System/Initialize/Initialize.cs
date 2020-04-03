@@ -249,6 +249,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 亲情假代码
+        /// </summary>
+        [PropertyMapping(FieldName = "Familyleave", DbType = typeof(String))]
+        public System.String Familyleave
+        {
+            get { return this.GetPropertyValue<System.String>("Familyleave"); }
+            set { this.SetPropertyValue<System.String>("Familyleave", value); }
+        }
+        
+        /// <summary>
         /// 关于我们链接
         /// </summary>
         [PropertyMapping(FieldName = "AboutUs", DbType = typeof(String))]
