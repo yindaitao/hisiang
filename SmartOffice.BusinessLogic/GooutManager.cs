@@ -32,6 +32,7 @@ namespace SmartOffice.BusinessLogic
                 var GooutType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emGooutType), entity.GooutType);
                 var GooutHoursText = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emLeaveDate), entity.GooutHoursText);
                 var content = $@"{GooutType}申请
+                                            申请人员：{entity.Creator}
                                             单据编号：{entity.DocEntry}
                                             单据类型：{GooutType}
                                             开始时间：{entity.BeginDate.ToString("yyyy-MM-dd HH:mm:ss")} 
