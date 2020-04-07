@@ -370,6 +370,21 @@ define([], function () {
 				}
 			}, self.Annualeave);
 			
+			//亲情假代码
+			self.Familyleave = ko.observable(entity.Familyleave);
+			self.Familyleave.subscribe(function (oldValue) {
+				//todo
+			}, self.Familyleave, "beforeChange");
+			self.Familyleave.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Familyleave);
+			
 			//关于我们链接
 			self.AboutUs = ko.observable(entity.AboutUs);
 			self.AboutUs.subscribe(function (oldValue) {
