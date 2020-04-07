@@ -609,5 +609,25 @@ var Enumerator = {
         { Code: "Hour", Value: "H", Name: "时", },
         { Code: "Second", Value: "S", Name: "分", },
     ]),
+
+    //周期
+    emPeriod: ko.observableArray([
+        { Code: "Week", Value: "W", Name: "每周", },
+        { Code: "Month", Value: "M", Name: "每月", },
+        { Code: "Quarter", Value: "Q", Name: "每季", },
+        { Code: "Year", Value: "Y", Name: "每年", },
+    ]),
+
+    //单位筛选
+    emUnitYM: ko.observableArray([
+        { Code: "Month", Value: "M", Name: "月", },
+        { Code: "Year", Value: "Y", Name: "年", },
+    ]),
+
+    //单位筛选
+    emUnitHD: ko.observableArray([
+        { Code: "Hour", Value: "H", Name: "时", },
+        { Code: "Day", Value: "D", Name: "天", },
+    ]),
 };
 

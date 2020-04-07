@@ -126,6 +126,16 @@ define(['Enumerator', 'HolidayTypeModel'],
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.Activated("Yes");
+                bindUIModel.IsPeriodEndClear("Yes");
+                bindUIModel.IsLimitMinCompanyAge("No");
+                bindUIModel.MinCompanyAgeUnit("Month");
+                bindUIModel.IsEnableMinLimit("No");
+                bindUIModel.MinQtyUnit("Month");
+                bindUIModel.IsEnableMaxLimit("No");
+                bindUIModel.MaxQtyUnit("Month");
+                bindUIModel.isSalary("No");
+                bindUIModel.IsUploadFiles("No");
+                bindUIModel.IsConversion("No");
             };
 
             //事件处理
@@ -227,12 +237,39 @@ define(['Enumerator', 'HolidayTypeModel'],
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
-                        app.loading(true);
-                        if (Common.Utilities.isEmpty(self.HolidayType.Name())) {
-                            app.message("请输入请假类型名称");
+                        if (Common.Utilities.isEmpty(self.HolidayType.Code())) {
+                            toastr.warning("请输入单据号");
                             return false;
                         }
-
+                        if (Common.Utilities.isEmpty(self.HolidayType.Name())) {
+                            toastr.warning("请输入请假类型名称");
+                            return false;
+                        }
+                        if (self.HolidayType.IsLimitMinCompanyAge() === 'Yes' && Common.Utilities.isEmpty(self.HolidayType.MinCompanyAge())) {
+                            toastr.warning("请输入最低司龄");
+                            return false;
+                        }
+                        if (self.HolidayType.IsEnableMinLimit() === 'Yes' && Common.Utilities.isEmpty(self.HolidayType.MinQty())) {
+                            toastr.warning("请输入最小请假时长");
+                            return false;
+                        }
+                        if (self.HolidayType.IsEnableMaxLimit() === 'Yes' && Common.Utilities.isEmpty(self.HolidayType.MaxQty())) {
+                            toastr.warning("请输入最大请假时长");
+                            return false;
+                        }
+                        if (self.HolidayType.isSalary() === 'Yes' && Common.Utilities.isEmpty(self.HolidayType.Qty())) {
+                            toastr.warning("请输入带薪天数");
+                            return false;
+                        }
+                        if (self.HolidayType.IsPeriodEndClear() === 'No' && Common.Utilities.isEmpty(self.HolidayType.ExtendsTo())) {
+                            toastr.warning("请输入延期至日期,格式:03-31(代表次年3月31号之前)");
+                            return false;
+                        }
+                        if (self.HolidayType.IsPeriodEndClear() === 'No' && Common.Utilities.isEmpty(self.HolidayType.LastDoDate())) {
+                            toastr.warning("请输入延期申请结束日期,格式:12-31(代表本年度12月31号之前操作有效)");
+                            return false;
+                        }
+                        app.loading(true);
                         //子对象删除行处理
                         DeleteDataList.forEach(function (line) {
                             self.HolidayType.HolidayTypeLines().push(line);

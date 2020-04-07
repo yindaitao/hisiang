@@ -1350,6 +1350,28 @@ namespace SmartOffice
             Second,
 
         }
+
+        /// <summary>
+        /// 周期
+        /// </summary>
+        public enum emPeriod
+        {
+            [Value("W")]
+            [Description("每周")]
+            Week,
+
+            [Value("M")]
+            [Description("每月")]
+            Month,
+
+            [Value("Q")]
+            [Description("每季")]
+            Quarter,
+
+            [Value("Y")]
+            [Description("每年")]
+            Year,
+        }
     }
 }
 

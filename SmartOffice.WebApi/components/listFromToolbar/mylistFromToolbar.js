@@ -129,7 +129,6 @@ var myListFromToolbarViewModel = function (params) {
         self.emSelectedValue = ko.observable();
         //枚举选项改变时触发
         self.emSelectChange = function (arg1, arg2, arg3, arg4) {
-            console.log("mylistFromToolbar");
             if (Common.Utilities.isEmpty(self.emSelectedValue())) {
                 return params.searchEvent(self.currentSearchField(), self.emSelectedValue());
             }
@@ -349,6 +348,10 @@ var myListFromToolbarViewModel = function (params) {
                             condition.BracketCloseNum(null);
                             condition.Relationship(null);
                         }
+                    },
+                    CloseFormEvent: function () {
+                        var thisSelf = this;
+                        thisSelf.closing();
                     },
                     SelectChangeEvent: function () {
 
