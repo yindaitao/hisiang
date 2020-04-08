@@ -58,12 +58,13 @@
         self.closing = function () {
             try {
                 var args = {
-                    modelId: options.modelId
+                    modelId: options.modelId,
+                    self: self
                 };
-                if (options !== undefined && options.bindEventHandle !== undefined && options.bindEventHandle.close !== undefined)
+                if (options !== undefined && options.bindEventHandle !== undefined && options.bindEventHandle.close !== undefined) {
                     options.bindEventHandle.close(args);
-                else
-                    app.MessageBoxClose(args);
+                }
+                app.MessageBoxClose(args);
             }
             catch (e) {
                 app.message(e);

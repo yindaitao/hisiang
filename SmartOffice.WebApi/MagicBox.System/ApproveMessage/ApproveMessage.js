@@ -46,11 +46,6 @@ define([],
                             Method: "Approve",//New , Search , Base
                             Models: null,
                             baseObject: { DocEntry: function () { return businessOrderNo } },
-                            //callback: function (docEntry) {
-                            //    options.Method = "Search";
-                            //    options.baseObject.DocEntry = docEntry;
-                            //    self.initialize();
-                            //}
                         };
                         Common.Utilities.show(args);
 

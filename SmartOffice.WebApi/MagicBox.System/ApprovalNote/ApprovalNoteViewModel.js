@@ -31,13 +31,6 @@ define(['Enumerator', 'ApprovalNoteModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    //var $this = $("#" + self.modelId + "Form");
-                    //var centerLeft = ($(document.body).width() - $this.width()) / 2;
-                    //var centerTop = ($(window).height() - $this.height()) / 2;
-
-                    //$("#" + self.modelId + "Form").css("top", centerTop + "px");
-                    //$("#" + self.modelId + "Form").css("left", centerLeft + "px");
-
                     var criteria = {
                         type: "Search",
                         Parameter: {
@@ -53,16 +46,10 @@ define(['Enumerator', 'ApprovalNoteModel'],
                             self.ApprovalNote.Approver(app.user.userId());
                             self.ApprovalNote.ApproverName(app.user.userName());
 
-                            var request = {
-                                approveNoteEntry: self.ApprovalNote.DocEntry()
-                            };
-                            var result = Common.Utilities.ajaxAsync("api/ApprovalTemplate/GetApprovalStage", request);
+                            var result = Common.Utilities.ajaxAsync("api/ApprovalNote/GetApproveStageFlow", self.ApprovalNote.DocEntry());
 
                             ko.mapping.fromJS(result, {}, self.approvalStage);
 
-                            if (self.ApprovalNote.ApproveStatus() !== 'Pending') {
-                                self.IsAfterApprove(true);
-                            }
                         }
                         app.loading(false);
                     }, function (error) { throw error; });

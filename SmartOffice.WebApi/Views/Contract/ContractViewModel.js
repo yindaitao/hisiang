@@ -402,7 +402,7 @@ define(['Enumerator', 'ContractModel'],
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            approveNoteEntry: self.Contract.ApproveNoteEntry()
+                            approveOrderEntry: self.Contract.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

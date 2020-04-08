@@ -410,7 +410,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            approveNoteEntry: self.RepaymentRequest.ApproveNoteEntry()
+                            approveOrderEntry: self.RepaymentRequest.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

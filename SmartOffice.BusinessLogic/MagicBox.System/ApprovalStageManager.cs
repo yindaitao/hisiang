@@ -14,9 +14,9 @@ namespace MagicBox.BusinessLogic
         /// <summary>
         /// 获取审批阶段
         /// </summary>
-        /// <param name="ApproveNoteEntry">第一条审批记录</param>
+        /// <param name="ApproveOrderEntry">第一条审批记录</param>
         /// <returns></returns>
-        public IList<Stage> GetApprovalStage(int? ApproveNoteEntry)
+        public IList<Stage> GetApprovalStage(int? ApproveOrderEntry)
         {
             var stageList = new List<Stage>();
 
@@ -24,19 +24,9 @@ namespace MagicBox.BusinessLogic
             #region 获取单据状态 
             var cria = new Criteria();
             var conapl = cria.Conditions.New();
-            conapl.FieldName = "ApprovalNoteEntry";
-            conapl.Operation = emOperateSymbol.EQUAL;
-            conapl.ConditionValue = ApproveNoteEntry;
-            var aolresult = parser.Search<IApprovalOrderLine>(cria);
-            if (aolresult.ResultFlag == false) throw new Exception(aolresult.ResultMessage);
-            var aol = aolresult.BusinessObjects.FirstOrDefault();
-            if (aol == null) throw new Exception("审批单据不存在 ，请联系管理员");
-
-            cria = new Criteria();
-            conapl = cria.Conditions.New();
             conapl.FieldName = "DocEntry";
             conapl.Operation = emOperateSymbol.EQUAL;
-            conapl.ConditionValue = aol.DocEntry;
+            conapl.ConditionValue = ApproveOrderEntry;
             var aoresult = parser.Search<IApprovalOrder>(cria);
             if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
             var ao = aoresult.BusinessObjects.FirstOrDefault();
@@ -168,36 +158,36 @@ namespace MagicBox.BusinessLogic
             return stageList;
         }
 
-        public class Stage
+    }
+    public class Stage
+    {
+        private IList<StageUser> _stageUserList;
+        public Stage()
         {
-            private IList<StageUser> _stageUserList;
-            public Stage()
-            {
-                _stageUserList = new List<StageUser>();
-            }
-
-            public string Code { get; set; }
-            public string Name { get; set; }
-
-            public IList<StageUser> stageUserList { get { return _stageUserList; } }
-            public DateTime? ApproveDatetime { get; set; }
-
-            [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-            public MagicBoxEnumerator.emApproveStatus? ApproveStatus { get; set; }
-
-            public string ApproveConmments { get; set; }
+            _stageUserList = new List<StageUser>();
         }
 
-        public class StageUser
-        {
-            public int UserId { get; set; }
-            public string UserName { get; set; }
+        public string Code { get; set; }
+        public string Name { get; set; }
 
-            [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-            public MagicBoxEnumerator.emApproveStatus? ApproveStatus { get; set; }
+        public IList<StageUser> stageUserList { get { return _stageUserList; } }
+        public DateTime? ApproveDatetime { get; set; }
 
-            public string ApproveComments { get; set; }
-            public DateTime? ApproveDatetime { get; set; }
-        }
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        public MagicBoxEnumerator.emApproveStatus? ApproveStatus { get; set; }
+
+        public string ApproveConmments { get; set; }
+    }
+
+    public class StageUser
+    {
+        public int UserId { get; set; }
+        public string UserName { get; set; }
+
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        public MagicBoxEnumerator.emApproveStatus? ApproveStatus { get; set; }
+
+        public string ApproveComments { get; set; }
+        public DateTime? ApproveDatetime { get; set; }
     }
 }

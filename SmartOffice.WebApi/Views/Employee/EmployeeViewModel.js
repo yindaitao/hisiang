@@ -281,33 +281,30 @@ define(['Enumerator', 'EmployeeModel'],
                                     title: "二维码信息",
                                     htmlContent: htmlContent,
                                     data: {
+                                        intvalue: -1,
                                         QRCodeURL: ko.observable(response.data)
                                     },
                                     initialize: function (msgSelf) {
                                         var _self = msgSelf;
-                                        var intvalue = -1;
-                                        intvalue = setInterval(function () {
+                                        _self.intvalue = setInterval(function () {
                                             try {
                                                 Common.Utilities.ajax("api/User/GetOpenId", JSON.stringify(userid), function (result) {
                                                     if (Common.Utilities.isEmpty(result) === false) {
-                                                        clearInterval(intvalue);
+                                                        clearInterval(_self.intvalue);
                                                         _self.closing();
                                                     }
                                                 });
                                             }
                                             catch (e) {
-                                                clearInterval(intvalue);
+                                                clearInterval(_self.intvalue);
                                                 _self.closing();
                                             }
                                         }, 1000);
-                                    },
-                                    bindEventHandle: {
-                                        cancel: function () {
-                                            var thisSelf = this;
-                                            // 执行一些动作...
-                                            clearInterval(intvalue);
-                                            thisSelf.closing();
-                                        }
+                                    }
+                                },
+                                bindEventHandle: {
+                                    close: function (theself) {
+                                        clearInterval(theself.self.intvalue);
                                     }
                                 }
                             };

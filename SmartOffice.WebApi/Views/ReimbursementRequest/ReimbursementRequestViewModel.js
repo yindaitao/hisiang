@@ -975,7 +975,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            approveNoteEntry: self.ReimbursementRequest.ApproveNoteEntry()
+                            approveOrderEntry: self.ReimbursementRequest.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {
