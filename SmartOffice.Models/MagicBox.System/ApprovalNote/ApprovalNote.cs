@@ -484,6 +484,16 @@ namespace MagicBox.Models
         }
 
         /// <summary>
+        /// 临时审批人
+        /// </summary>
+        public System.String TempApproverList { get; set; }
+
+        /// <summary>
+        /// 临时抄送人
+        /// </summary>
+        public System.String TempCarbonCopyList { get; set; }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

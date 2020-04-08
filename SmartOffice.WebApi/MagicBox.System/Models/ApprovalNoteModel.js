@@ -729,6 +729,36 @@ define([], function () {
                 }
             }, self.isCarbonCopy);
 
+            //临时审批人
+            self.TempApproverList = ko.observable(entity.TempApproverList);
+            self.TempApproverList.subscribe(function (oldValue) {
+                //todo
+            }, self.TempApproverList, "beforeChange");
+            self.TempApproverList.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.TempApproverList);
+
+            //临时抄送人
+            self.TempCarbonCopyList = ko.observable(entity.TempCarbonCopyList);
+            self.TempCarbonCopyList.subscribe(function (oldValue) {
+                //todo
+            }, self.TempCarbonCopyList, "beforeChange");
+            self.TempCarbonCopyList.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.TempCarbonCopyList);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

@@ -90,7 +90,7 @@ namespace MagicBox.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/ApprovalNote/Save")]
-        public WebApiResponse Save(ApprovalNote Entity)
+        public WebApiResponse ApproveProcessHandle(ApprovalNote Entity)
         {
             try
             {
@@ -99,7 +99,7 @@ namespace MagicBox.Controllers
                 //驻留内存
                 PermanentMemory.Instance(manager);
 
-                return manager.Save(Entity);
+                return manager.ApproveProcessHandle(Entity);
             }
             catch (Exception ex)
             {

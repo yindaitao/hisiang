@@ -94,31 +94,71 @@
                                                 <!-- /ko -->
                                             </div>
                                             <hr />
-                                            <!-- ko if:Common.Utilities.isEmpty(ApprovalNote.AttachmentName()) -->
-                                            <div class="col-sm-4 text-right">
-                                                <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())"
-                                                           params="element:'HtmlStringTemplate-upload'
+                                            <div class="row">
+                                                <!-- ko if:Common.Utilities.isEmpty(ApprovalNote.AttachmentName()) -->
+                                                <div class="col-sm-4 text-right">
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())"
+                                                               params="element:'HtmlStringTemplate-upload'
                                                                                 ,title:'上传文件'
                                                                                 ,autoClosedUploadForm:true
                                                                                 ,successCallback:uploadComplatedEvent.bind(ApprovalNote,ApprovalNote)
                                                                                 ">
-                                                </my-upload>
-                                            </div>
-                                            <!-- /ko -->
-                                            <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
-                                                <div class="col-sm-11 col-sm-offset-1">
-                                                    <div class="row">
-                                                        <label class="control-label">上传附件</label>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
-                                                            <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    </my-upload>
+                                                </div>
+                                                <!-- /ko -->
+                                                <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
+                                                    <div class="col-sm-11 col-sm-offset-1">
+                                                        <div class="row">
+                                                            <label class="control-label">上传附件</label>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())===false">
+                                                                <my-fileuri params="element:'HtmlStringTemplate-fileuri',
                                                                             bindFileName:ApprovalNote.AttachmentName,
                                                                             bindFilePath:ApprovalNote.AttachmentPath">
-                                                            </my-fileuri>
+                                                                </my-fileuri>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-sm-4 col-sm-offset-1">
+                                                    <button type="button" class="btn btn-block btn-info btn-xs" data-bind="click:selectApproverEvent">临时审批人</button>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <!-- ko foreach:TempApproverList -->
+                                                <div class="col-sm-3 col-sm-offset-1">
+                                                    <hr />
+                                                    <div class="input-group">
+                                                        <input type="text" class="form-control input-xs" data-bind="value:UserName" disabled="disabled">
+                                                        <span class="input-group-btn">
+                                                            <button class="btn btn-default btn-xs" type="button" data-bind="click:$parent.deleteApproverEvent.bind($data,$data)">X</button>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <!-- /ko -->
+                                            </div>
+                                            <hr />
+                                            <div class="row">
+                                                <div class="col-sm-4 col-sm-offset-1">
+                                                    <button type="button" class="btn btn-block btn-info btn-xs" data-bind="click:selectCarbonCopyEvent">抄送</button>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <!-- ko foreach:TempCarbonCopyList -->
+                                                <div class="col-sm-3 col-sm-offset-1">
+                                                    <hr />
+                                                    <div class="input-group">
+                                                        <input type="text" class="form-control input-xs" data-bind="value:UserName" disabled="disabled">
+                                                        <span class="input-group-btn">
+                                                            <button class="btn btn-default btn-xs" type="button" data-bind="click:$parent.deleteCarboncopyEvent.bind($data,$data)">X</button>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <!-- /ko -->
                                             </div>
                                         </div>
                                     </div>

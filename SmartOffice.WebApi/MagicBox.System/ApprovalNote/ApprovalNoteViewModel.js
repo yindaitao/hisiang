@@ -28,6 +28,12 @@ define(['Enumerator', 'ApprovalNoteModel'],
 
             self.approvalStage = ko.observableArray();
 
+            //临时审批人
+            self.TempApproverList = ko.observableArray();
+
+            //抄送人
+            self.TempCarbonCopyList = ko.observableArray();
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -75,6 +81,20 @@ define(['Enumerator', 'ApprovalNoteModel'],
                 try {
                     app.loading(true);
                     self.ApprovalNote.ApproveStatus(approveStatus);
+                    if (approveStatus === "Approved") {
+                        if (self.TempApproverList().length > 0) {
+                            for (var i in self.TempApproverList()) {
+                                var approver = self.TempApproverList()[i];
+                                self.ApprovalNote.TempApproverList(self.ApprovalNote.TempApproverList() + approver.UserId + ",");
+                            }
+                        }
+                        if (self.TempCarbonCopyList().length > 0) {
+                            for (var i in self.TempCarbonCopyList()) {
+                                var approver = self.TempCarbonCopyList()[i];
+                                self.ApprovalNote.TempCarbonCopyList(self.ApprovalNote.TempCarbonCopyList() + approver.UserId + ",");
+                            }
+                        }
+                    }
                     Common.Utilities.ajax("/api/ApprovalNote/Save", ko.toJSON(self.ApprovalNote), function (response) {
                         if (response.RecordCount >= 1) {
                             if (options.Models !== null && options.Models !== undefined && options.Models !== "") {
@@ -197,6 +217,75 @@ define(['Enumerator', 'ApprovalNoteModel'],
                     app.message(e);
                 }
             };
+
+
+            var selectUser = function (list) {
+                var conds = [
+                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                ];
+                var args = {
+                    url: "api/User/GetUsers",
+                    isSingle: true,
+                    title: "用户",
+                    searchField: "用户名称",
+                    primaryKey: "UserName",
+                    init: {
+                        fields: [
+                            { name: "UserName", description: "用户名称", width: 250 }
+                        ]
+                    },
+                    model: function (entity) {
+                        var myself = this;
+                        myself.Choosed = ko.observable(false);
+                        myself.UserId = ko.observable(entity.UserId);
+                        myself.UserCode = ko.observable(entity.UserCode);
+                        myself.UserName = ko.observable(entity.UserName);
+                    },
+                    searchCriteria: {
+                        LoadChildren: "NoLoad",
+                        Conditions: conds
+                    },
+                    selectedCallBack: function (selectedData) {
+                        list.push({ UserId: selectedData.UserId, UserName: selectedData.UserName });
+                    }
+                };
+                Common.ChooseFormList.show(app, args);
+            }
+
+            //选择审批人事件
+            self.selectApproverEvent = function () {
+                try {
+                    selectUser(self.TempApproverList);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            self.deleteApproverEvent = function (obj) {
+                try {
+                    self.TempApproverList.remove(obj);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            //选择抄送人事件
+            self.selectCarbonCopyEvent = function () {
+                try {
+                    selectUser(self.TempCarbonCopyList);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            self.deleteCarboncopyEvent = function (obj) {
+                try {
+                    self.TempCarbonCopyList.remove(obj);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
         };
         return ApprovalNoteViewModel;
     });
