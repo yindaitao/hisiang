@@ -743,6 +743,7 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel'],
                         self.Leave.HolidayTypeName("");
                         self.isSalary("No");
                     }
+                    self.Leave.LeaveHoursText("Day");
                 };
 
                 self.ValidateIsSalary = function (Code) {
@@ -757,6 +758,7 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel'],
                     Common.Utilities.ajax("api/HolidayType/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
                             if (response.data[0].isSalary === 'Yes') {
+                                self.Leave.LeaveHoursText("Day");
                                 self.isSalary('Yes');
                                 Common.Utilities.ajax("api/HolidayType/GetRestDays", self.Leave.HolidayType(), function (res) {
                                     if (res.RecordCount > 0) {
@@ -823,8 +825,8 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel'],
                                         }, function (error) {
                                             app.message(error);
                                         });
+                                        self.Leave.LeaveHoursText("Day");
                                     }
-
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据

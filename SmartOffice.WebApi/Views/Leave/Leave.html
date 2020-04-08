@@ -93,7 +93,7 @@
                                     <label class="control-label">剩余<span class="badge badge-danger" data-bind="text:salaryDays">2</span>天【<span data-bind="text:Leave.HolidayTypeName"></span>】</label>
                                     <!-- /ko -->
                                     <!-- ko if:Leave.IsChangeShifts()==='Yes' -->
-                                    <label class="control-label">剩余<span class="badge badge-danger" data-bind="text:RemainHoliday">2</span>小时【可调休假】</label>
+                                    <label class="control-label">剩余<span class="badge badge-danger" data-bind="text:RemainHoliday">2</span>天【可调休假】</label>
                                     <!-- /ko -->
                                 </div>
                             </div>
@@ -103,7 +103,7 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="input-class">
-                                        <select class="form-control input-xs" data-bind="options:Enumerator.emLeaveDate,optionsText:'Name',optionsValue:'Code', value:Leave.LeaveHoursText,click:changeHoursText"></select>
+                                        <select class="form-control input-xs" data-bind="options:Enumerator.emExtraWorkDate,optionsText:'Name',optionsValue:'Code', value:Leave.LeaveHoursText,click:changeHoursText,enable:isSalary()==='No'"></select>
                                     </div>
                                 </div>
                             </div>
