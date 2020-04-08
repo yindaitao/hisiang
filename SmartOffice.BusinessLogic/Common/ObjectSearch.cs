@@ -1,5 +1,8 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.Core;
+using MagicBox.Models;
+using SmartOffice.BusinessLogic;
+using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -103,5 +106,256 @@ namespace MagicBox.BusinessLogic
             return GetRecordsForCurrentUser(cri, currentUserId, request.type);
         }
 
+        /// <summary>
+        /// 获取部门内所有数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForDepartmentLeader(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            return GetRecordsForDepartmentLeader(cri, currentUserId, request.type);
+        }
+
+        /// <summary>
+        /// 获取部门内所有数据
+        /// </summary>
+        /// <param name="cri"></param>
+        /// <param name="currentUserId"></param>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForDepartmentLeader(Criteria cri, int currentUserId, RequestType? type = null)
+        {
+            var parser = new BusinessObjectParser();
+            var user = UserManager.GetUser(currentUserId);
+            List<Employee> list = new List<Employee>();
+            GetOrganizationAllUsers("D", user.OrganizationCode, parser, user.CompanyId, ref list);
+            if (type != RequestType.SearchApproved)
+            {
+                GetCriteria(ref cri, list);
+            }
+            var response = Search(cri);
+            return response;
+        }
+
+        /// <summary>
+        /// 获取分支机构(记账公司)内所有数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForBranchLeader(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            return GetRecordsForBranchLeader(cri, currentUserId, request.type);
+        }
+
+        /// <summary>
+        /// 获取分支机构(记账公司)内所有数据
+        /// </summary>
+        /// <param name="cri"></param>
+        /// <param name="currentUserId"></param>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForBranchLeader(Criteria cri, int currentUserId, RequestType? type = null)
+        {
+            var parser = new BusinessObjectParser();
+            var user = EmployeeManager.GetEmployee(currentUserId);
+            List<Employee> list = new List<Employee>();
+            GetOrganizationAllUsers("B", user.OrganizationCode, parser, user.InvCompanyId, ref list);
+            if (type != RequestType.SearchApproved)
+            {
+                GetCriteria(ref cri, list);
+            }
+            var response = Search(cri);
+            return response;
+        }
+
+        /// <summary>
+        /// 组合查询条件
+        /// </summary>
+        /// <param name="cri"></param>
+        /// <param name="list"></param>
+        public void GetCriteria(ref Criteria cri, List<Employee> list)
+        {
+            var lastCon = cri.Conditions.LastOrDefault();
+            if (lastCon != null) lastCon.Relationship = Relationship.AND;
+            var index = 0;
+            foreach (var item in list)
+            {
+                if (string.IsNullOrEmpty(item.UserId.ToString()))
+                {
+                    continue;
+                }
+                if (list.Count == 1)
+                {
+                    var con = cri.Conditions.New();
+                    con.FieldName = "CreatorId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = item.UserId;
+                    con.Relationship = Relationship.AND;
+                }
+                if (list.Count == 2)
+                {
+                    #region index==0
+                    if (index == 0)
+                    {
+                        var con = cri.Conditions.New();
+                        con.BracketOpenNum = 1;
+                        con.FieldName = "CreatorId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.UserId;
+                        con.Relationship = Relationship.OR;
+                    }
+                    #endregion
+
+                    #region index==1
+                    if (index == 1)
+                    {
+                        var con = cri.Conditions.New();
+                        con.BracketCloseNum = 1;
+                        con.FieldName = "CreatorId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.UserId;
+                        con.Relationship = Relationship.AND;
+                    }
+                    #endregion
+                }
+                if (list.Count > 2)
+                {
+                    #region index==0
+                    if (index == 0)
+                    {
+                        var con = cri.Conditions.New();
+                        con.BracketOpenNum = 1;
+                        con.FieldName = "CreatorId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.UserId;
+                        con.Relationship = Relationship.OR;
+                    }
+                    #endregion
+
+                    #region index=list.Count-1
+                    else if (index == list.Count - 1)
+                    {
+                        var con = cri.Conditions.New();
+                        con.BracketCloseNum = 1;
+                        con.FieldName = "CreatorId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.UserId;
+                        con.Relationship = Relationship.AND;
+                    }
+                    #endregion
+
+                    #region index>0 and index<list.Count-1
+                    else
+                    {
+                        var con = cri.Conditions.New();
+                        con.FieldName = "CreatorId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.UserId;
+                        con.Relationship = Relationship.OR;
+                    }
+                    #endregion
+                }
+                index++;
+            }
+        }
+
+
+        /// <summary>
+        /// 获取部门下所有的用户
+        /// </summary>
+        /// <param name="OrgCode"></param>
+        /// <param name="list"></param>
+        public void GetOrganizationAllUsers(string Type /*D:部门，B：记账公司*/, string OrgCode, BusinessObjectParser parser, string CompanyId, ref List<Employee> list)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = Type == "D" ? "OrganizationCode" : "InvCompanyId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = OrgCode;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "CompanyId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = CompanyId;
+            var ret = parser.Search<Employee>(cri);
+            if (!ret.ResultFlag)
+            {
+                list = ret.BusinessObjects.ToList();
+            }
+        }
+
+        /// <summary>
+        /// 接口控制层
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <param name="ModuleType"></param>
+        /// <returns></returns>
+        public WebApiResponse APIController(WebApiRequest request, int CurrentUserId, string ModuleType)
+        {
+            try
+            {
+                #region 数据权限验证，决定走哪个接口
+                var user = UserManager.GetUser(CurrentUserId);
+                var parser = new BusinessObjectParser();
+                var cri = new Criteria();
+                cri.LoadChildren = emLoadChildren.NoLoad;
+                var con = cri.Conditions.New();
+                con.FieldName = "UserId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = CurrentUserId;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "ModulCode";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = ModuleType;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Activated";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "Y";
+                var ret = parser.Search<DataAuthorization>(cri);
+                if (!ret.ResultFlag)
+                {
+                    return GetRecordsForCurrentUser(request, CurrentUserId);
+                }
+                var Entity = ret.BusinessObjects.FirstOrDefault();
+                if (Entity == null || string.IsNullOrEmpty(Entity.UniqueId.ToString()))
+                {
+                    return GetRecordsForCurrentUser(request, CurrentUserId);
+                }
+                else
+                {
+                    switch (Entity.DataPermissionRange)
+                    {
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.ALL:
+                            return GetRecords(request);
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.Company:
+                            return GetRecordsForCompany(request, CurrentUserId);
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.InvCompany:
+                            return GetRecordsForBranchLeader(request, CurrentUserId);
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.Department:
+                            return GetRecordsForDepartmentLeader(request, CurrentUserId);
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.Self:
+                            return GetRecordsForCurrentUser(request, CurrentUserId);
+                        default:
+                            return GetRecordsForCurrentUser(request, CurrentUserId);
+                    }
+                }
+                #endregion
+                return new WebApiResponse() { RecordCount = 0, data = null };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message.ToString());
+            }
+        }
     }
 }

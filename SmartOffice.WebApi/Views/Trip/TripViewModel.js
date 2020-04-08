@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        TripModel: "Views/Models/TripModel"
+        TripModel: "Views/Models/TripModel",
+        DataAuthorizationModel: "MagicBox.System/Models/DataAuthorizationModel"
     }
 });
-define(['Enumerator', 'TripModel'],
-    function (Enumerator, TripModel) {
+define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
+    function (Enumerator, TripModel, DataAuthorizationModel) {
         var TripViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -22,6 +23,12 @@ define(['Enumerator', 'TripModel'],
             var myModel = new TripModel();
             //收款核销
             self.Trip = new myModel.Trip({});
+
+            //数据权限
+            var myDataAuthor = new DataAuthorizationModel();
+
+            //数据权限对象
+            self.DataAuthorization = new myDataAuthor.DataAuthorization({});
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -63,6 +70,7 @@ define(['Enumerator', 'TripModel'],
                                     }, function (error) {
                                         throw error;
                                     });
+                                    self.ValidateDataAuthorization();
                                 }
                                 break;
                         }
@@ -174,6 +182,35 @@ define(['Enumerator', 'TripModel'],
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
             };
+
+            /*HR作废*/
+            {
+                self.ValidateDataAuthorization = function () {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "Trip", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            Common.Utilities.InitNewObject(myDataAuthor.DataAuthorization, response.data[0], self.DataAuthorization);
+                        }
+                    }, function (error) {
+                        throw error;
+                    });
+                };
+                self.APIController = function (obj) {
+                    self[obj()]();
+                };
+                self.HRCancel = function () {
+                    self.cancelEvent();
+                };
+            }
 
             //事件处理
             {
@@ -360,19 +397,20 @@ define(['Enumerator', 'TripModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/User/GetUsers",
+                                url: "api/Employee/GetRecords",//"api/User/GetUsers",
                                 isSingle: true,
                                 title: "选择同行人",
                                 searchField: "名称",
-                                primaryKey: "UserName",
+                                primaryKey: "EmployeeName",
                                 init: {
                                     fields: [
-                                        { name: "UserName", description: "人员名称", width: 100 },
+                                        { name: "EmployeeName", description: "人员名称", width: 100 },
                                         { name: "UserId", description: "人员编码", width: 80 },
                                     ]
                                 },
@@ -380,7 +418,7 @@ define(['Enumerator', 'TripModel'],
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.UserId = ko.observable(entity.UserId);
-                                    myself.UserName = ko.observable(entity.UserName);
+                                    myself.EmployeeName = ko.observable(entity.EmployeeName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -388,7 +426,7 @@ define(['Enumerator', 'TripModel'],
                                 },
                                 selectedCallBack: function (selectedData) {
                                     line.UserId(selectedData.UserId);
-                                    line.UserName(selectedData.UserName);
+                                    line.UserName(selectedData.EmployeeName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -416,7 +454,7 @@ define(['Enumerator', 'TripModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value },
                             ];
                             //获取同行人
                             var criteria = {
@@ -426,11 +464,11 @@ define(['Enumerator', 'TripModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);//"api/User/GetUsers",
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     line.UserId(response.data[0].UserId);
-                                    line.UserName(response.data[0].UserName);
+                                    line.UserName(response.data[0].EmployeeName);
                                     line.InvOrganizationCode(response.data[0].OrganizationCode);
                                     line.InvOrganizationName(response.data[0].OrganizationName);
                                 } else {

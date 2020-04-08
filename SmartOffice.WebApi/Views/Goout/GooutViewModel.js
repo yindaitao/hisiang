@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        GooutModel: "Views/Models/GooutModel"
+        GooutModel: "Views/Models/GooutModel",
+        DataAuthorizationModel: "MagicBox.System/Models/DataAuthorizationModel"
     }
 });
-define(['Enumerator', 'GooutModel'],
-    function (Enumerator, GooutModel) {
+define(['Enumerator', 'GooutModel','DataAuthorizationModel'],
+    function (Enumerator, GooutModel, DataAuthorizationModel) {
         var GooutViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -25,6 +26,12 @@ define(['Enumerator', 'GooutModel'],
 
             //有需要保存的数据
             self.isSave = myModel.Status;
+
+            //数据权限
+            var myDataAuthor = new DataAuthorizationModel();
+
+            //数据权限对象
+            self.DataAuthorization = new myDataAuthor.DataAuthorization({});
 
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
@@ -72,6 +79,7 @@ define(['Enumerator', 'GooutModel'],
                                     }, function (error) {
                                         throw error;
                                     });
+                                    self.ValidateDataAuthorization();
                                 }
                                 break;
                         }
@@ -222,6 +230,35 @@ define(['Enumerator', 'GooutModel'],
                 bindUIModel.CompanyName(app.user.companyname());
             };
 
+
+            /*HR作废*/
+            {
+                self.ValidateDataAuthorization = function () {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "Goout", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            Common.Utilities.InitNewObject(myDataAuthor.DataAuthorization, response.data[0], self.DataAuthorization);
+                        }
+                    }, function (error) {
+                        throw error;
+                    });
+                };
+                self.APIController = function (obj) {
+                    self[obj()]();
+                };
+                self.HRCancel = function () {
+                    self.cancelEvent();
+                };
+            }
 
             //事件处理
             {

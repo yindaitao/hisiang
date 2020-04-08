@@ -1,4 +1,7 @@
-﻿using MagicBox.Common.WebApi;
+﻿using MagicBox.BusinessLogic;
+using MagicBox.Common.WebApi;
+using MagicBox.Core;
+using MagicBox.Models;
 using MagicBox.WebApi;
 using SmartOffice.BusinessLogic;
 using SmartOffice.Models;
@@ -28,7 +31,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new LeaveManager();
-                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
+                return manager.APIController(request, CurrentUserId, "Leave");
             }
             catch (Exception ex)
             {

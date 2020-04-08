@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ExtraWorkModel: "Views/Models/ExtraWorkModel"
+        ExtraWorkModel: "Views/Models/ExtraWorkModel",
+        DataAuthorizationModel: "MagicBox.System/Models/DataAuthorizationModel"
     }
 });
-define(['Enumerator', 'ExtraWorkModel'],
-    function (Enumerator, ExtraWorkModel) {
+define(['Enumerator', 'ExtraWorkModel','DataAuthorizationModel'],
+    function (Enumerator, ExtraWorkModel, DataAuthorizationModel) {
         var ExtraWorkViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -26,6 +27,12 @@ define(['Enumerator', 'ExtraWorkModel'],
 
             //有需要保存的数据
             self.isSave = myModel.Status;
+
+            //数据权限
+            var myDataAuthor = new DataAuthorizationModel();
+
+            //数据权限对象
+            self.DataAuthorization = new myDataAuthor.DataAuthorization({});
 
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
@@ -93,6 +100,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                                     }, function (error) {
                                         throw error;
                                     });
+                                    self.ValidateDataAuthorization();
                                 }
                                 break;
                         }
@@ -324,6 +332,35 @@ define(['Enumerator', 'ExtraWorkModel'],
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
             };
+
+            /*HR作废*/
+            {
+                self.ValidateDataAuthorization = function () {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "ExtraWork", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            Common.Utilities.InitNewObject(myDataAuthor.DataAuthorization, response.data[0], self.DataAuthorization);
+                        }
+                    }, function (error) {
+                        throw error;
+                    });
+                };
+                self.APIController = function (obj) {
+                    self[obj()]();
+                };
+                self.HRCancel = function () {
+                    self.cancelEvent();
+                };
+            }
 
             //事件处理
             {
