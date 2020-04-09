@@ -88,15 +88,17 @@
                                         <div class="row">
                                             <div class="row">
                                                 <!-- ko if:ApprovalNote.ApproveType()==="Internal" -->
-                                                <div class="col-sm-4 col-sm-offset-4 text-right">
-                                                    <button type="button" class="btn btn-sm btn-success" data-bind="click:openSourceOrderEvent">查看原始单据</button>
+                                                <div class="col-sm-3 col-sm-offset-1">
+                                                    <button type="button" class="btn btn-xs btn-success" data-bind="click:openSourceOrderEvent">查看原始单据</button>
                                                 </div>
                                                 <!-- /ko -->
                                             </div>
+
+                                            <!-- ko if:ApprovalNote.ApproveStatus()==="Pending" -->
                                             <hr />
                                             <div class="row">
                                                 <!-- ko if:Common.Utilities.isEmpty(ApprovalNote.AttachmentName()) -->
-                                                <div class="col-sm-4 text-right">
+                                                <div class="col-sm-3 col-sm-offset-1">
                                                     <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(ApprovalNote.AttachmentName())"
                                                                params="element:'HtmlStringTemplate-upload'
                                                                                 ,title:'上传文件'
@@ -124,7 +126,7 @@
                                             </div>
                                             <hr />
                                             <div class="row">
-                                                <div class="col-sm-4 col-sm-offset-1">
+                                                <div class="col-sm-3 col-sm-offset-1">
                                                     <button type="button" class="btn btn-block btn-info btn-xs" data-bind="click:selectApproverEvent">临时审批人</button>
                                                 </div>
                                             </div>
@@ -141,25 +143,7 @@
                                                 </div>
                                                 <!-- /ko -->
                                             </div>
-                                            <hr />
-                                            <div class="row">
-                                                <div class="col-sm-4 col-sm-offset-1">
-                                                    <button type="button" class="btn btn-block btn-info btn-xs" data-bind="click:selectCarbonCopyEvent">抄送</button>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <!-- ko foreach:TempCarbonCopyList -->
-                                                <div class="col-sm-3 col-sm-offset-1">
-                                                    <hr />
-                                                    <div class="input-group">
-                                                        <input type="text" class="form-control input-xs" data-bind="value:UserName" disabled="disabled">
-                                                        <span class="input-group-btn">
-                                                            <button class="btn btn-default btn-xs" type="button" data-bind="click:$parent.deleteCarboncopyEvent.bind($data,$data)">X</button>
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                                <!-- /ko -->
-                                            </div>
+                                            <!-- /ko -->
                                         </div>
                                     </div>
                                 </div>
