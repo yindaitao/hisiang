@@ -684,10 +684,6 @@ namespace MagicBox.BusinessLogic
                             {
                                 #region 最后一个步骤
 
-                                #region 更新审批单据状态
-                                HandleApproveStatus(parser, currentAppOrderLine, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Approved);
-                                #endregion
-
                                 #region 审批流程结束，回写源单据信息
                                 #region 系统内单据流程
                                 if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.Internal)
@@ -733,6 +729,10 @@ namespace MagicBox.BusinessLogic
                                 var subject = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + "已审批完成！";
                                 SendMessageToWechat(sourceAppNoteEntity, subject, "审批通过");
                                 #endregion
+                                #endregion
+
+                                #region 更新审批单据状态
+                                CloseApproveOrder(parser, currentAppOrderLine, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Approved);
                                 #endregion
 
                                 #endregion
@@ -820,12 +820,12 @@ namespace MagicBox.BusinessLogic
                             #endregion
 
                             #region 更新审批记录
-                            HandleApproveStatus(parser, currentAppOrderLine, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Rejected);
+                            CloseApproveOrder(parser, currentAppOrderLine, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Rejected);
                             #endregion
                         }
                         else
                         {
-                            #region 更新审批单据状态
+                            #region 会签流程，更新其中一个审批单据状态
                             CloseApproveOrderUserLine(parser, currentAppOrderLine.DocEntry, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Rejected);
                             #endregion
                         }
@@ -887,9 +887,20 @@ namespace MagicBox.BusinessLogic
             var aolresult = parser.Save<IApprovalOrderLine>(approveOrderLine);
             if (aolresult.ResultFlag == false) throw new Exception(aolresult.ResultMessage);
             #endregion
+        }
 
-            cri = new Criteria();
-            con = cri.Conditions.New();
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="DocEntry"></param>
+        /// <param name="StageCode"></param>
+        /// <param name="approveStatus"></param>
+        private void CloseApproveOrder(BusinessObjectParser parser, IApprovalOrderLine approveOrderLine, IApprovalNote sourceAppNoteEntity, Enumerator.emApproveStatus approveStatus)
+        {
+            HandleApproveStatus(parser, approveOrderLine, sourceAppNoteEntity, approveStatus);
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
             con.FieldName = "DocEntry";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = approveOrderLine.DocEntry;
