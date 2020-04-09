@@ -45,14 +45,14 @@ namespace MagicBox.BusinessLogic
             foreach (var line in query)
             {
                 Stage stageObj = null;
-                if (string.IsNullOrEmpty(line.ApprovalStage))
+                if (line.isTemp == Core.Data.Enumerator.emYesOrNo.Yes)
                 {
                     #region stage 临时审批人  
                     stageObj = new Stage
                     {
                         Code = "T" + line.LineNum.ToString(),
-                        Name = line.ApproverName,
-                        ApproveStatus = line.ApproveStatus
+                        Name = line.ApprovalOrderUserLines.FirstOrDefault().ApproverName,
+                        //ApproveStatus = line.ApproveStatus
                     };
                     stageList.Add(stageObj);
                     #endregion
@@ -74,6 +74,7 @@ namespace MagicBox.BusinessLogic
                         {
                             Code = stage.Code,
                             Name = stage.Name,
+                            //ApproveStatus= line.ApproveStatus
                         };
                         stageList.Add(stageObj);
                     }
@@ -82,35 +83,31 @@ namespace MagicBox.BusinessLogic
                         stageObj = stageList.Where(key => key.Code == line.ApprovalStage).FirstOrDefault();
                     }
                 }
-
-                #region 审批记录
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "DocEntry";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = line.ApprovalNoteEntry;
-
-                var approvalNoteSearchResult = parser.Search<IApprovalNote>(cri);
-                if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
-                #endregion
-                //获取最后一个审批记录
-                var approvalNote = approvalNoteSearchResult.BusinessObjects.LastOrDefault();
-                if (approvalNote == null) break;
-
-                foreach (var item in stageList)
+                foreach (var userline in line.ApprovalOrderUserLines)
                 {
-                    item.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Approved;
+                    #region 审批记录
+                    var cri = new Criteria();
+                    var con = cri.Conditions.New();
+                    con.FieldName = "DocEntry";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = userline.ApprovalNoteEntry;
+
+                    var approvalNoteSearchResult = parser.Search<IApprovalNote>(cri);
+                    if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
+                    #endregion
+                    //获取最后一个审批记录
+                    var approvalNote = approvalNoteSearchResult.BusinessObjects.LastOrDefault();
+                    if (approvalNote == null) break;
+                    stageObj.ApproveStatus = approvalNote.ApproveStatus;
+                    stageObj.stageUserList.Add(new StageUser
+                    {
+                        UserId = approvalNote.Approver,
+                        UserName = approvalNote.ApproverName,
+                        ApproveStatus = approvalNote.ApproveStatus,
+                        ApproveComments = approvalNote.ApprovalComments,
+                        ApproveDatetime = approvalNote.ApprovalTime
+                    });
                 }
-            
-                stageObj.stageUserList.Add(new StageUser
-                {
-                    UserId = approvalNote.Approver,
-                    UserName = approvalNote.ApproverName,
-                    ApproveStatus = approvalNote.ApproveStatus,
-                    ApproveComments = approvalNote.ApprovalComments,
-                    ApproveDatetime = approvalNote.ApprovalTime
-                });
-
             }
             #endregion
             if (ao.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved)
@@ -127,7 +124,7 @@ namespace MagicBox.BusinessLogic
                     stage.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Rejected;
                 }
             }
-            var allApprove = stageList.Where(key => key.Code != "First" && key.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Pending).Count();
+            var allApprove = stageList.Where(key => key.Code != "First" && (key.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Pending || key.ApproveStatus == null)).Count();
 
             Core.Data.Enumerator.emApproveStatus? status = null;
             if (allApprove == 0)

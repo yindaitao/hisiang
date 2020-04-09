@@ -187,9 +187,9 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("BusinessOrderNo"); }
             set { this.SetPropertyValue<System.String>("BusinessOrderNo", value); }
         }
-
+        
         /// <summary>
-        /// 审批模板
+        /// 模板
         /// </summary>
         [PropertyMapping(FieldName = "Template", DbType = typeof(String))]
         public System.String Template
@@ -197,7 +197,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Template"); }
             set { this.SetPropertyValue<System.String>("Template", value); }
         }
-
+        
         /// <summary>
         /// 发起人
         /// </summary>
@@ -207,7 +207,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32?>("Originator"); }
             set { this.SetPropertyValue<System.Int32?>("Originator", value); }
         }
-
+        
         /// <summary>
         /// 发起人
         /// </summary>
@@ -217,37 +217,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("OriginatorName"); }
             set { this.SetPropertyValue<System.String>("OriginatorName", value); }
         }
-
-        /// <summary>
-        /// 单据编号
-        /// </summary>
-        [PropertyMapping(FieldName = "ApprovalNoteEntry", DbType = typeof(Int32))]
-        public System.Int32 ApprovalNoteEntry
-        {
-            get { return this.GetPropertyValue<System.Int32>("ApprovalNoteEntry"); }
-            set { this.SetPropertyValue<System.Int32>("ApprovalNoteEntry", value); }
-        }
         
-        /// <summary>
-        /// 最后审批人
-        /// </summary>
-        [PropertyMapping(FieldName = "Approver", DbType = typeof(Int32))]
-        public System.Int32? Approver
-        {
-            get { return this.GetPropertyValue<System.Int32?>("Approver"); }
-            set { this.SetPropertyValue<System.Int32?>("Approver", value); }
-        }
-
-        /// <summary>
-        /// 更新人名称
-        /// </summary>
-        [PropertyMapping(FieldName = "ApproverName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "Approver", RightField = "UserId")]
-        public System.String ApproverName
-        {
-            get { return this.GetPropertyValue<System.String>("ApproverName"); }
-            set { this.SetPropertyValue<System.String>("ApproverName", value); }
-        }
-
         /// <summary>
         /// 审批状态
         /// </summary>
@@ -259,6 +229,51 @@ namespace MagicBox.Models
             set { this.SetPropertyValue<MagicBoxEnumerator.emApproveStatus>("ApproveStatus", value); }
         }
         
+        /// <summary>
+        /// UI状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        public MagicBoxEnumerator.emUIStatus UIStatus
+        {
+            get
+            {
+                var uistatus = MagicBoxEnumerator.emUIStatus.Original;
+                switch ((this as IBusinessObjectStatus).Status)
+                {
+                    case emBusinessObjectStatus.Original:
+                        uistatus = MagicBoxEnumerator.emUIStatus.Original;
+                        break;
+                    case emBusinessObjectStatus.New:
+                        uistatus = MagicBoxEnumerator.emUIStatus.New;
+                        break;
+                    case emBusinessObjectStatus.Update:
+                        uistatus = MagicBoxEnumerator.emUIStatus.Modify;
+                        break;
+                    case emBusinessObjectStatus.Delete:
+                        uistatus = MagicBoxEnumerator.emUIStatus.Delete;
+                        break;
+                }
+                return uistatus;
+            }
+            set
+            {
+                switch (value)
+                {
+                    case MagicBoxEnumerator.emUIStatus.New:
+                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.New;
+                        break;
+                    case MagicBoxEnumerator.emUIStatus.Delete:
+                        (this as IBusinessObjectBase).Delete();
+                        break;
+                    case MagicBoxEnumerator.emUIStatus.Modify:
+                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
+                        break;
+                    case MagicBoxEnumerator.emUIStatus.Original:
+                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Original;
+                        break;
+                }
+            }
+        }
         #endregion
         #region Collection
         

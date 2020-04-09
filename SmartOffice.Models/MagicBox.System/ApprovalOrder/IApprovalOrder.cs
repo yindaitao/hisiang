@@ -30,37 +30,22 @@ namespace MagicBox.Models
         /// 单据编号
         /// </summary>
         System.String  BusinessOrderNo { get; set; }
-
+        
         /// <summary>
-        /// 审批模板
+        /// 模板
         /// </summary>
-        System.String Template { get; set; }
-
+        System.String  Template { get; set; }
+        
         /// <summary>
         /// 发起人
         /// </summary>
         System.Int32?  Originator { get; set; }
-
+        
         /// <summary>
         /// 发起人
         /// </summary>
-        System.String OriginatorName { get; set; }
-
-        /// <summary>
-        /// 单据编号
-        /// </summary>
-        System.Int32  ApprovalNoteEntry { get; set; }
+        System.String  OriginatorName { get; set; }
         
-        /// <summary>
-        /// 最后审批人
-        /// </summary>
-        System.Int32?  Approver { get; set; }
-
-        /// <summary>
-        /// 最后审批人
-        /// </summary>
-        System.String ApproverName { get; set; }
-
         /// <summary>
         /// 审批状态
         /// </summary>
