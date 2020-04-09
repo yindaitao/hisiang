@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        LeaveModel: "Views/Models/LeaveModel"
+        LeaveModel: "Views/Models/LeaveModel",
+        DataAuthorizationModel: "MagicBox.System/Models/DataAuthorizationModel"
     }
 });
-define(['Enumerator', 'LeaveModel'],
-    function (Enumerator, LeaveModel) {
+define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel'],
+    function (Enumerator, LeaveModel, DataAuthorizationModel) {
         var LeaveViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -22,6 +23,12 @@ define(['Enumerator', 'LeaveModel'],
             var myModel = new LeaveModel();
             //收款核销
             self.Leave = new myModel.Leave({});
+
+            //数据权限
+            var myDataAuthor = new DataAuthorizationModel();
+
+            //数据权限对象
+            self.DataAuthorization = new myDataAuthor.DataAuthorization({});
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -105,6 +112,7 @@ define(['Enumerator', 'LeaveModel'],
                                     }, function (error) {
                                         throw error;
                                     });
+                                    self.ValidateDataAuthorization();
                                 }
                                 break;
                         }
@@ -161,7 +169,7 @@ define(['Enumerator', 'LeaveModel'],
                     {
                         //计算请假时长
                         ko.computed(function () {
-                            if (!Common.Utilities.isEmpty(self.Leave.EndDate()) && !Common.Utilities.isEmpty(self.Leave.BeginDate())) {
+                            if (!Common.Utilities.isEmpty(self.Leave.EndDate()) && !Common.Utilities.isEmpty(self.Leave.BeginDate()) && (self.Leave.UIStatus() === 'New' || self.Leave.UIStatus() === 'Modify')) {
                                 self.CalcTimeLength();
                                 var endTime = self.Leave.EndDate();
                                 var startTime = self.Leave.BeginDate();
@@ -218,6 +226,37 @@ define(['Enumerator', 'LeaveModel'],
                     app.message(e);
                 }
             };
+
+            /*HR作废*/
+            {
+                self.ValidateDataAuthorization = function () {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "Leave", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            Common.Utilities.InitNewObject(myDataAuthor.DataAuthorization, response.data[0], self.DataAuthorization);
+                        }
+                    }, function (error) {
+                        throw error;
+                    });
+                };
+                self.APIController = function (obj) {
+                    self[obj()]();
+                };
+                self.HRCancel = function () {
+                    self.cancelEvent();
+                };
+            }
+
+
 
             //关闭
             self.closing = function (data, event) {
@@ -704,6 +743,7 @@ define(['Enumerator', 'LeaveModel'],
                         self.Leave.HolidayTypeName("");
                         self.isSalary("No");
                     }
+                    self.Leave.LeaveHoursText("Day");
                 };
 
                 self.ValidateIsSalary = function (Code) {
@@ -718,6 +758,7 @@ define(['Enumerator', 'LeaveModel'],
                     Common.Utilities.ajax("api/HolidayType/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
                             if (response.data[0].isSalary === 'Yes') {
+                                self.Leave.LeaveHoursText("Day");
                                 self.isSalary('Yes');
                                 Common.Utilities.ajax("api/HolidayType/GetRestDays", self.Leave.HolidayType(), function (res) {
                                     if (res.RecordCount > 0) {
@@ -784,8 +825,8 @@ define(['Enumerator', 'LeaveModel'],
                                         }, function (error) {
                                             app.message(error);
                                         });
+                                        self.Leave.LeaveHoursText("Day");
                                     }
-
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据

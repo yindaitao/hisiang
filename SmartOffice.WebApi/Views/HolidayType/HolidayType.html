@@ -23,70 +23,250 @@
                         </div>
                         <hr>
                         <div class="row">
-
                             <div class="row">
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
                                         <div class="col-sm-2">
                                             <label class="control-label">单据号</label>
                                         </div>
-                                        <div class="col-sm-6">
+                                        <div class="col-md-10">
                                             <div class="input-class">
                                                 <input class="form-control input-text input-xs" type="text" placeholder="单据号"
                                                        data-bind="value:HolidayType.Code,valueUpdate:'afterkeydown',enable:HolidayType.UIStatus()==='New'" />
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-sm-2">
-                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                          bindTrueValue:'Yes',
-                                                          bindField:HolidayType.Activated,
-                                                          bindTitle:'可用'">
-                                        </my-inputcheckbox>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="col-sm-2">
+                                    <div class="col-md-8">
+                                        <div class="col-sm-2 text-right">
                                             <label class="control-label">类型名称</label>
                                         </div>
-                                        <div class="col-sm-6">
+                                        <div class="col-md-10">
                                             <div class="input-class">
                                                 <input class="form-control input-text input-xs" type="text"
                                                        placeholder="类型名称" data-bind="value:HolidayType.Name,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-sm-2">
+                                </div>
+                                <!--是否限制最低司龄-->
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-4',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:HolidayType.IsLimitMinCompanyAge,
+                                                          bindTitle:'是否限制最低司龄'">
+                                        </my-inputcheckbox>
+                                    </div>
+                                    <div class="col-sm-8 text-right">
+                                        <!-- ko if: HolidayType.IsLimitMinCompanyAge()==='Yes' -->
+                                        <div class="row">
+                                            <div class="col-sm-4"></div>
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-6">
+                                                    <label class="control-label">最低司龄</label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="input-class">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="最低司龄"
+                                                               data-bind="value:HolidayType.MinCompanyAge,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-6">
+                                                    <label class="control-label">单位</label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emUnitYM,optionsText:'Name',optionsValue:'Code',value:HolidayType.MinCompanyAgeUnit"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--/ko-->
+                                    </div>
+                                </div>
+                                <!--启用最小时长限制-->
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-5',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:HolidayType.IsEnableMinLimit,
+                                                          bindTitle:'启用最小时长限制'">
+                                        </my-inputcheckbox>
+                                    </div>
+                                    <div class="col-sm-8 text-right">
+                                        <!-- ko if: HolidayType.IsEnableMinLimit()==='Yes' -->
+                                        <div class="row">
+                                            <div class="col-sm-4"></div>
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-6">
+                                                    <label class="control-label">最小时长</label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="input-class">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="最小时长"
+                                                               data-bind="value:HolidayType.MinQty,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-6">
+                                                    <label class="control-label">单位</label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emUnitHD,optionsText:'Name',optionsValue:'Code',value:HolidayType.MinQtyUnit"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--/ko-->
+                                    </div>
+                                </div>
+                                <!--启用最大时长限制-->
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-6',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:HolidayType.IsEnableMaxLimit,
+                                                          bindTitle:'启用最大时长限制'">
+                                        </my-inputcheckbox>
+                                    </div>
+                                    <div class="col-sm-8 text-right">
+                                        <!-- ko if: HolidayType.IsEnableMaxLimit()==='Yes' -->
+                                        <div class="row">
+                                            <div class="col-sm-4"></div>
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-6">
+                                                    <label class="control-label">最大时长</label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="input-class">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="最大时长"
+                                                               data-bind="value:HolidayType.MaxQty,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-6">
+                                                    <label class="control-label">单位</label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emUnitHD,optionsText:'Name',optionsValue:'Code',value:HolidayType.MaxQtyUnit"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--/ko-->
+                                    </div>
+                                </div>
+
+                                <!--是否带薪-->
+                                <div class="row">
+                                    <div class="col-sm-4">
                                         <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:HolidayType.isSalary,
-                                                          bindTitle:'带薪'">
+                                                          bindTitle:'是否带薪'">
                                         </my-inputcheckbox>
                                     </div>
-                                    <div class="col-sm-2">
-                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                          bindTrueValue:'Yes',
-                                                          bindField:HolidayType.isLevel,
-                                                          bindTitle:'按等级'">
-                                        </my-inputcheckbox>
-                                    </div>
-                                </div>
-                                <!-- ko if:HolidayType.isLevel()!=='Yes' && HolidayType.isSalary()==='Yes' -->
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">带薪天数</label>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text"
-                                                       placeholder="带薪天数" data-bind="value:HolidayType.Qty,valueUpdate:'afterkeydown'" />
+                                    <div class="col-sm-8 text-right">
+                                        <div class="row">
+                                            <div class="col-sm-4"></div>
+                                            <div class="col-sm-4"></div>
+                                            <div class="col-sm-4">
+                                                <!-- ko if:HolidayType.isLevel()!=='Yes' && HolidayType.isSalary()==='Yes' -->
+                                                <div class="col-sm-6">
+                                                    <label class="control-label">带薪天数</label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="input-class">
+                                                        <input class="form-control input-text input-xs" type="text"
+                                                               placeholder="带薪天数" data-bind="value:HolidayType.Qty,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <!-- /ko -->
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <!-- /ko -->
+
+                                <!--年末是否清零-->
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-1',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:HolidayType.IsPeriodEndClear,
+                                                          bindTitle:'年末清零'">
+                                        </my-inputcheckbox>
+                                    </div>
+                                    <div class="col-sm-8 text-right">
+                                        <!-- ko if: HolidayType.IsPeriodEndClear()==='No' -->
+                                        <div class="row">
+                                            <div class="col-sm-4"></div>
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-6">
+                                                    <label class="control-label">延期至(次年)</label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="input-class">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="eg:03-31"
+                                                               data-bind="value:HolidayType.ExtendsTo,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-6">
+                                                    <label class="control-label">延期申请</label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="input-class">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="eg:12-31"
+                                                               data-bind="value:HolidayType.LastDoDate,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--/ko-->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--按等级-->
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:HolidayType.isLevel,
+                                                          bindTitle:'按角色等级'">
+                                    </my-inputcheckbox>
+                                </div>
+                                <div class="col-sm-2">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-2',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:HolidayType.IsUploadFiles,
+                                                          bindTitle:'是否必传附件'">
+                                    </my-inputcheckbox>
+                                </div>
+                                <div class="col-sm-2">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-3',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:HolidayType.IsConversion,
+                                                          bindTitle:'是否折算'">
+                                    </my-inputcheckbox>
+                                </div>
+                                <div class="col-sm-2">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:HolidayType.Activated,
+                                                          bindTitle:'是否可用'">
+                                    </my-inputcheckbox>
+                                </div>
                             </div>
                             <!-- ko if:HolidayType.isLevel()==='Yes' -->
                             <div class="row">

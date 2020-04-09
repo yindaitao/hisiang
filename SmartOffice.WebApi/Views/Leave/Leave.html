@@ -90,10 +90,10 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <!-- ko if:isSalary()==='Yes' -->
-                                    <label class="control-label">还有<span class="badge badge-danger" data-bind="text:salaryDays">2</span>天数带薪假</label>
+                                    <label class="control-label">剩余<span class="badge badge-danger" data-bind="text:salaryDays">2</span>天【<span data-bind="text:Leave.HolidayTypeName"></span>】</label>
                                     <!-- /ko -->
                                     <!-- ko if:Leave.IsChangeShifts()==='Yes' -->
-                                    <label class="control-label">还有<span class="badge badge-danger" data-bind="text:RemainHoliday">2</span>小时可调休假</label>
+                                    <label class="control-label">剩余<span class="badge badge-danger" data-bind="text:RemainHoliday">2</span>天【可调休假】</label>
                                     <!-- /ko -->
                                 </div>
                             </div>
@@ -103,7 +103,7 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="input-class">
-                                        <select class="form-control input-xs" data-bind="options:Enumerator.emLeaveDate,optionsText:'Name',optionsValue:'Code', value:Leave.LeaveHoursText,click:changeHoursText"></select>
+                                        <select class="form-control input-xs" data-bind="options:Enumerator.emExtraWorkDate,optionsText:'Name',optionsValue:'Code', value:Leave.LeaveHoursText,click:changeHoursText,enable:isSalary()==='No'"></select>
                                     </div>
                                 </div>
                             </div>
@@ -219,10 +219,19 @@
                 </div>
 
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    <div class="row">
+                        <div class="col-sm-10">
+                            <div class="row">
+                                <div class="col-sm-1" data-bind="foreach:DataAuthorization.DataButtonAuthorizations">
+                                    <button type="button" data-bind="click:$parent.APIController.bind($data.BtnFunction,$data.BtnFunction),text:$data.BtnName,attr:{'class':$data.BtnClass()}">关 闭</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-2 text-right">
+                            <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                        </div>
+                    </div>
                 </div>
-
-
             </div>
         </div>
     </div>

@@ -59,9 +59,15 @@ define(['Enumerator', 'WorkRecordModel'],
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
                             Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
+                                { FieldName: "CheckDatetime", type: "Descending" }
                             ]
-                        }
+                        },
+                        //dataLoadCompleted: {
+                        //    state: "",
+                        //    Callback: function (state, module) {
+                        //        self.isSave(false);
+                        //    }
+                        //}
                     });
 
                 } catch (e) {
@@ -136,8 +142,17 @@ define(['Enumerator', 'WorkRecordModel'],
                         models: self.WorkRecordList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: Conditions
-                        }
+                            Conditions: Conditions,
+                            Sorts: [
+                                { FieldName: "CheckDatetime", type: "Descending" }
+                            ]
+                        },
+                        //dataLoadCompleted: {
+                        //    state: "",
+                        //    Callback: function (state, module) {
+                        //        self.isSave(false);
+                        //    }
+                        //}
                     });
                 } catch (e) {
                     app.message(e);
@@ -195,7 +210,10 @@ define(['Enumerator', 'WorkRecordModel'],
                         models: self.WorkRecordList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: Conditions
+                            Conditions: cons,
+                            Sorts: [
+                                { FieldName: "CheckDatetime", type: "Descending" }
+                            ]
                         }
                     });
                 } catch (e) {

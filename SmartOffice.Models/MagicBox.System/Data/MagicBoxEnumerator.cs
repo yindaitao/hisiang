@@ -406,5 +406,33 @@ namespace MagicBox
             Link,
 
         }
+
+        /// <summary>
+        /// 数据权限范围
+        /// </summary>
+        public enum emDataPermissionRange
+        {
+
+            [Value("A")]
+            [Description("所有数据")]
+            ALL,
+
+            [Value("C")]
+            [Description("付费公司内数据")]
+            Company,
+
+            [Value("I")]
+            [Description("记账公司内数据")]
+            InvCompany,
+
+            [Value("D")]
+            [Description("部门内数据")]
+            Department,
+
+            [Value("S")]
+            [Description("本人数据")]
+            Self,
+
+        }
     }
 }
