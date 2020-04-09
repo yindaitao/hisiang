@@ -569,7 +569,6 @@ namespace MagicBox.BusinessLogic
                     parser.BeginTransaction();
                     try
                     {
-
                         #region 获取当前阶段审批通过的人数
                         //获取审批流对象
                         var ao = GetApproveOrder(parser, sourceAppNoteEntity);
@@ -756,7 +755,7 @@ namespace MagicBox.BusinessLogic
                         #region 获取当前阶段审批通过的人数
                         var ao = GetApproveOrder(parser, sourceAppNoteEntity);
                         var currentAppOrderLine = GetCurrentApproveOrderLine(parser, ao.DocEntry, sourceAppNoteEntity);
-                        var RejectionQty = currentAppOrderLine.RejectionQty == null ? 0 : currentAppOrderLine.RejectionQty.Value; ;
+                        var RejectionQty = currentAppOrderLine.RejectionQty == null ? 0 : currentAppOrderLine.RejectionQty.Value;
                         var rejectedQty = currentAppOrderLine.ApprovalOrderUserLines.Where(key => key.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Rejected).Count();
                         #endregion
                         if (RejectionQty <= rejectedQty + 1)
@@ -897,7 +896,7 @@ namespace MagicBox.BusinessLogic
             var aoresult = parser.Search<IApprovalOrder>(cri);
             if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
             var ao = aoresult.BusinessObjects.FirstOrDefault();
-            if (ao.ApprovalOrderLines.Where(key => key.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Pending).Count() <= 0)
+            if (ao.ApprovalOrderLines.Where(key => key.VisibleOrder <= approveOrderLine.VisibleOrder && key.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Pending).Count() <= 0)
             {
                 ao.ApproveStatus = approveStatus;
                 ao.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
