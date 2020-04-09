@@ -32,10 +32,6 @@ namespace MagicBox.BusinessLogic
             var ao = aoresult.BusinessObjects.FirstOrDefault();
             #endregion
 
-            var templateId = ao.Template;
-            var bussinessType = ao.BusinessType;
-            var businessOrderNo = ao.BusinessOrderNo;
-
             //第一个步骤
             stageList.Add(new Stage
             {
@@ -48,83 +44,73 @@ namespace MagicBox.BusinessLogic
             var query = ao.ApprovalOrderLines.OrderBy<ApprovalOrderLine, int>(key => key.DocEntry).ThenBy(key => key.VisibleOrder).ThenBy(key => key.LineNum);
             foreach (var line in query)
             {
+                Stage stageObj = null;
                 if (string.IsNullOrEmpty(line.ApprovalStage))
                 {
-                    #region stage   
-                    var stageObj = new Stage
+                    #region stage 临时审批人  
+                    stageObj = new Stage
                     {
                         Code = "T" + line.LineNum.ToString(),
                         Name = line.ApproverName,
                         ApproveStatus = line.ApproveStatus
                     };
                     stageList.Add(stageObj);
-
                     #endregion
                 }
                 else
                 {
-                    var criStage = new Criteria();
-                    var conStage = criStage.Conditions.New();
-                    conStage.FieldName = "Code";
-                    conStage.Operation = emOperateSymbol.EQUAL;
-                    conStage.ConditionValue = line.ApprovalStage;
-                    var stageResult = parser.Search<IApprovalStage>(criStage);
-                    if (stageResult.ResultFlag == false) throw new Exception(stageResult.ResultMessage);
-                    //审批阶段
-                    var stage = stageResult.BusinessObjects.FirstOrDefault();
-                    #region stage   
-                    var stageObj = new Stage
+                    if (stageList.Where(key => key.Code == line.ApprovalStage).Count() <= 0)
                     {
-                        Code = stage.Code,
-                        Name = stage.Name,
-                    };
-                    //判断审批阶段是否已处理或正在处理
-                    foreach (var stageLine in stage.ApprovalStageLines)
-                    {
-                        var aoline = ao.ApprovalOrderLines.Where(key => key.ApprovalStage == stageLine.Code).FirstOrDefault();
-                        if (aoline == null) break;
-
-                        #region 审批记录
-                        var cri = new Criteria();
-                        var con = cri.Conditions.New();
-                        con.FieldName = "DocEntry";
-                        con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = aoline.ApprovalNoteEntry;
-
-                        var approvalNoteSearchResult = parser.Search<IApprovalNote>(cri);
-                        if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
-                        #endregion
-                        //获取最后一个审批记录
-                        var approvalNote = approvalNoteSearchResult.BusinessObjects.LastOrDefault();
-                        if (approvalNote == null) break;
-
-                        var approveStatus = approvalNote.ApproveStatus;
-                        var approveComments = approvalNote.ApprovalComments;
-                        var approveDatetime = approvalNote.ApprovalTime;
-                        foreach (var item in stageList)
+                        var criStage = new Criteria();
+                        var conStage = criStage.Conditions.New();
+                        conStage.FieldName = "Code";
+                        conStage.Operation = emOperateSymbol.EQUAL;
+                        conStage.ConditionValue = line.ApprovalStage;
+                        var stageResult = parser.Search<IApprovalStage>(criStage);
+                        if (stageResult.ResultFlag == false) throw new Exception(stageResult.ResultMessage);
+                        //审批阶段
+                        var stage = stageResult.BusinessObjects.FirstOrDefault();
+                        stageObj = new Stage
                         {
-                            item.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Approved;
-                        }
-                        stageObj.ApproveStatus = approveStatus;
-                        stageObj.ApproveConmments = approveComments;
-                        stageObj.ApproveDatetime = approveDatetime;
-
-                        var userId = stageLine.UserId;
-                        var userName = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", userId).UserName;
-                        stageObj.stageUserList.Add(new StageUser
-                        {
-                            UserId = userId,
-                            UserName = userName,
-                            ApproveStatus = approveStatus,
-                            ApproveComments = approveComments,
-                            ApproveDatetime = approveDatetime
-                        });
+                            Code = stage.Code,
+                            Name = stage.Name,
+                        };
+                        stageList.Add(stageObj);
                     }
-
-                    stageList.Add(stageObj);
-
-                    #endregion
+                    else
+                    {
+                        stageObj = stageList.Where(key => key.Code == line.ApprovalStage).FirstOrDefault();
+                    }
                 }
+
+                #region 审批记录
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = line.ApprovalNoteEntry;
+
+                var approvalNoteSearchResult = parser.Search<IApprovalNote>(cri);
+                if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
+                #endregion
+                //获取最后一个审批记录
+                var approvalNote = approvalNoteSearchResult.BusinessObjects.LastOrDefault();
+                if (approvalNote == null) break;
+
+                foreach (var item in stageList)
+                {
+                    item.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Approved;
+                }
+            
+                stageObj.stageUserList.Add(new StageUser
+                {
+                    UserId = approvalNote.Approver,
+                    UserName = approvalNote.ApproverName,
+                    ApproveStatus = approvalNote.ApproveStatus,
+                    ApproveComments = approvalNote.ApprovalComments,
+                    ApproveDatetime = approvalNote.ApprovalTime
+                });
+
             }
             #endregion
             if (ao.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved)
@@ -159,6 +145,10 @@ namespace MagicBox.BusinessLogic
         }
 
     }
+
+    /// <summary>
+    /// 步骤
+    /// </summary>
     public class Stage
     {
         private IList<StageUser> _stageUserList;
@@ -166,28 +156,64 @@ namespace MagicBox.BusinessLogic
         {
             _stageUserList = new List<StageUser>();
         }
-
+        /// <summary>
+        /// 步骤代码
+        /// </summary>
         public string Code { get; set; }
+
+        /// <summary>
+        /// 步骤名称
+        /// </summary>
         public string Name { get; set; }
 
+        /// <summary>
+        /// 审核列表
+        /// </summary>
         public IList<StageUser> stageUserList { get { return _stageUserList; } }
+
+        /// <summary>
+        /// 审核时间
+        /// </summary>
         public DateTime? ApproveDatetime { get; set; }
 
+        /// <summary>
+        /// 审批状态
+        /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         public MagicBoxEnumerator.emApproveStatus? ApproveStatus { get; set; }
 
+        /// <summary>
+        /// 审核意见
+        /// </summary>
         public string ApproveConmments { get; set; }
     }
 
     public class StageUser
     {
+        /// <summary>
+        /// 审核人
+        /// </summary>
         public int UserId { get; set; }
+
+        /// <summary>
+        /// 审核人
+        /// </summary>
         public string UserName { get; set; }
 
+        /// <summary>
+        /// 
+        /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         public MagicBoxEnumerator.emApproveStatus? ApproveStatus { get; set; }
 
+        /// <summary>
+        /// 
+        /// </summary>
         public string ApproveComments { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
         public DateTime? ApproveDatetime { get; set; }
     }
 }
