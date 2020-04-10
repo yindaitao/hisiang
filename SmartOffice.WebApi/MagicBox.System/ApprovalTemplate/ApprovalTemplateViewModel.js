@@ -378,6 +378,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                                 fields: [
                                     { name: "Code", description: "审批阶段编码", width: 80 },
                                     { name: "Name", description: "审批阶段名称", width: 250 },
+                                    { name: "Remarks", description: "备注", width: 300 }
                                 ]
                             },
                             model: function (ApprovalStage) {
@@ -385,6 +386,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                                 myself.Choosed = ko.observable(false);
                                 myself.Code = ko.observable(ApprovalStage.Code);
                                 myself.Name = ko.observable(ApprovalStage.Name);
+                                myself.Remarks = ko.observable(ApprovalStage.Remarks);
                             },
                             searchCriteria: {
                                 LoadChildren: "NoLoad",
@@ -393,11 +395,13 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                             selectedCallBack: function (selectedData) {
                                 line.StageCode(selectedData.Code);
                                 line.StageName(selectedData.Name);
+                                line.Remarks(selectedData.Remarks);
                             },
                             noSelectedValueCallBack: function () {
                                 if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                     line.StageCode(null);
                                     line.StageName(null);
+                                    line.Remarks(null);
                                 }
                             }
                         }
@@ -427,12 +431,14 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                             if (response.RecordCount === 1) {
                                 line.StageCode(response.data[0].Code);
                                 line.StageName(response.data[0].Name);
+                                line.Remarks(response.data[0].Name);
                             } else {
                                 self.selectedApprovalStageEvent(line, conditions)
                             }
                         } else {
                             line.StageCode(null);
                             line.StageName(null);
+                            line.Remarks(null);
                             app.message("您输入的值不存在，请重新输入");
                         }
                     }

@@ -133,6 +133,61 @@ namespace MagicBox.BusinessLogic
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="Username"></param>
+        /// <param name="Pswd"></param>
+        /// <param name="Openid"></param>
+        /// <returns></returns>
+        public static WebApiResponse ValidateUserInfo(string Username, string Pswd, string Openid)
+        {
+            try
+            {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "UserCode";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = Username;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Password";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = Pswd;
+                con.Relationship = Relationship.AND;
+                var parser = new BusinessObjectParser();
+                var ret = parser.Search<User>(cri);
+                if (!ret.ResultFlag)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = ret.ResultMessage.ToString() };
+                    //throw new Exception("验证失败:" + ret.ResultMessage.ToString());
+                }
+                var user = ret.BusinessObjects.FirstOrDefault();
+                if (user == null)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = "用户名或密码错误" };
+                    //throw new Exception("用户名或密码错误");
+                }
+                if (string.IsNullOrEmpty(user.UserCode))
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = "用户验证失败,请联系管理员" };
+                    //throw new Exception("用户验证失败,请联系管理员");
+                }
+                if (!string.IsNullOrEmpty(user.WechatOpenID_MP) && user.WechatOpenID_MP != Openid)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = "已绑定其他微信，请联系管理员" };
+                    //throw new Exception("已绑定其他微信，请联系管理员");
+                }
+                return new WebApiResponse() { RecordCount = 1, data = "验证通过" };
+            }
+            catch (Exception ex)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = ex.Message.ToString() };
+                //throw new Exception(ex.Message.ToString());
+            }
+
+        }
+
+        /// <summary>
         /// 绑定微信号
         /// </summary>
         /// <param name="userId"></param>

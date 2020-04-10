@@ -28,7 +28,8 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new GooutManager();
-                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
+                return manager.APIController(request, CurrentUserId, "Goout");
+                //return manager.GetRecordsForCurrentUser(request, CurrentUserId);
             }
             catch (Exception ex)
             {

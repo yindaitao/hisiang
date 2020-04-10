@@ -99,5 +99,23 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 验证之前账户有没有绑定小程序ID
+        /// </summary>
+        /// <param name="menuId"></param>
+        [AcceptVerbs("GET", "POST")]
+        [AllowAnonymous]
+        [Route("api/User/ValidateUserInfo")]
+        public WebApiResponse ValidateUserInfo(ValidateUserInfoEntity entity)
+        {
+            return UserManager.ValidateUserInfo(entity.UserId, entity.Pswd, entity.OpenId);
+        }
+    }
+    public class ValidateUserInfoEntity
+    {
+        public string UserId { get; set; }
+        public string Pswd { get; set; }
+        public string OpenId { get; set; }
     }
 }

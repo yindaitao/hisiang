@@ -16,12 +16,16 @@
                     <div class="Goout-frame">
                         <div class="row">
                             <div class="col-sm-6">
+                                <!--ko if:Goout.Canceled()!=='Yes'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <!-- ko if:Goout.Approve()==='No'||Common.Utilities.isEmpty(Goout.Approve())||(Goout.Approve()==='Yes'&&Goout.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <!-- /ko -->
+                                <!-- ko if:Goout.Approve()==='No'||Common.Utilities.isEmpty(Goout.Approve())||(Goout.Approve()==='Yes'&&Goout.ApproveStatus()==='Rejected')|| baseFrom()==='approveNote' -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
+                                <!-- /ko-->
                             </div>
                             <div class="col-sm-6 text-right">
                                 <!-- ko if:Goout.Canceled()==='Yes'-->
@@ -62,7 +66,7 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="input-class">
-                                            <select class="form-control input-xs" data-bind="options:Enumerator.emGooutDate,optionsText:'Name',optionsValue:'Code', value:Goout.GooutHoursText,click:changeHoursText"></select>
+                                            <select class="form-control input-xs" data-bind="options:Enumerator.emExtraWorkDate,optionsText:'Name',optionsValue:'Code', value:Goout.GooutHoursText,click:changeHoursText"></select>
                                         </div>
                                     </div>
                                 </div>
@@ -138,7 +142,7 @@
                                 </div>
                                 <div class="col-sm-3">
                                     <div class="input-class">
-                                        <input class="form-control input-text input-xs" disabled type="text" placeholder="外出时长" data-bind="value:Goout.Hours,valueUpdate:'afterkeydown'" />
+                                        <input class="form-control input-text input-xs" type="text" placeholder="外出时长" data-bind="value:Goout.Hours,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                             </div>
@@ -180,7 +184,18 @@
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    <div class="row">
+                        <div class="col-sm-10">
+                            <div class="row">
+                                <div class="col-sm-1" data-bind="foreach:DataAuthorization.DataButtonAuthorizations">
+                                    <button type="button" data-bind="click:$parent.APIController.bind($data.BtnFunction,$data.BtnFunction),text:$data.BtnName,attr:{'class':$data.BtnClass()}">关 闭</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-2 text-right">
+                            <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                        </div>
+                    </div>
                 </div>
 
 

@@ -3,17 +3,21 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        GooutModel: "Views/Models/GooutModel"
+        GooutModel: "Views/Models/GooutModel",
+        DataAuthorizationModel: "MagicBox.System/Models/DataAuthorizationModel"
     }
 });
-define(['Enumerator', 'GooutModel'],
-    function (Enumerator, GooutModel) {
+define(['Enumerator', 'GooutModel','DataAuthorizationModel'],
+    function (Enumerator, GooutModel, DataAuthorizationModel) {
         var GooutViewModel = function (app, options) {
             var self = this;
             //对象名称
             self.myName = "GooutInfo";
             //对象的唯一Id
             self.modelId = options.modelId;
+
+            //单据来源
+            self.baseFrom = ko.observable(options.baseFrom);
 
             //业务Model
             var myModel = new GooutModel();
@@ -22,6 +26,12 @@ define(['Enumerator', 'GooutModel'],
 
             //有需要保存的数据
             self.isSave = myModel.Status;
+
+            //数据权限
+            var myDataAuthor = new DataAuthorizationModel();
+
+            //数据权限对象
+            self.DataAuthorization = new myDataAuthor.DataAuthorization({});
 
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
@@ -54,7 +64,7 @@ define(['Enumerator', 'GooutModel'],
                             default://根据单据号加载
                                 {
                                     var criteria = {
-                                        type: "Search",
+                                        type: !Common.Utilities.isEmpty(options.Method) ? options.Method : "Search",
                                         Parameter: {
                                             Conditions: [
                                                 { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
@@ -69,20 +79,53 @@ define(['Enumerator', 'GooutModel'],
                                     }, function (error) {
                                         throw error;
                                     });
+                                    self.ValidateDataAuthorization();
                                 }
                                 break;
                         }
                     }
+
+                    //计算时间差
+                    {
+                        self.CalcTimeLength = function () {
+                            let TimeLength = new Date(self.Goout.EndDate()).valueOf() - new Date(self.Goout.BeginDate()).valueOf();
+                            if (self.Goout.GooutHoursText() === 'Hour') {
+                                self.Goout.Hours(parseFloat(TimeLength / (60 * 60 * 1000)).toFixed(1));
+                            }
+                            if (self.Goout.GooutHoursText() === 'Day') {
+                                TimeLength = TimeLength + 1 * 24 * 60 * 60 * 1000;
+                                self.Goout.Hours(parseFloat(TimeLength / (24 * 3600 * 1000)).toFixed(1));
+                            }
+                            if (self.Goout.GooutHoursText() === 'Week') {
+                                self.Goout.Hours(parseFloat(TimeLength / (24 * 3600 * 1000)).toFixed(1));
+                            }
+                            if (self.Goout.GooutHoursText() === 'Month') {
+                                self.Goout.Hours(parseFloat(TimeLength / (24 * 3600 * 1000)).toFixed(1));
+                            }
+                            console.log(self.Goout.Hours());
+                        };
+                    }
+
                     //gridView 加载数据状态
                     ko.computed(function () {
                         if (flagData() === true) {
-                            if (self.Goout.UIStatus() === "New" ||
+                            if
+                                /*(self.Goout.UIStatus() === "New" ||
                                 (self.Goout.Canceled() === "No" && self.Goout.Approve() === "No" && self.Goout.Closed() === "No")||
                                 (self.Goout.Canceled() === "Yes" && self.Goout.Closed() === "No" && self.Goout.Approve() === "No")
+                            )*/
+                                ((self.Goout.Canceled() === "Yes"//单据已取消
+                                    || self.Goout.DocStatus() === "Close"//单据已关闭
+                                    || (self.Goout.DocStatus() === "Open"
+                                        && self.Goout.Approve() === "Yes"
+                                        && self.Goout.ApproveStatus() !== 'Rejected')
+                                    || (self.Goout.UIStatus() !== "New"
+                                        && self.Goout.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                                ) && self.baseFrom() !== "approveNote"
                             ) {
-                                self.OrderDisable(false);
-                            } else {
                                 self.OrderDisable(true);
+                            } else {
+                                self.OrderDisable(false);
                             }
                             app.loading(false);
                         }
@@ -94,7 +137,8 @@ define(['Enumerator', 'GooutModel'],
                     {
                         //计算外出时长
                         ko.computed(function () {
-                            if (!Common.Utilities.isEmpty(self.Goout.EndDate()) && !Common.Utilities.isEmpty(self.Goout.BeginDate())) {
+                            if (!Common.Utilities.isEmpty(self.Goout.EndDate()) && !Common.Utilities.isEmpty(self.Goout.BeginDate()) && (self.Goout.UIStatus() === 'New' || self.Goout.UIStatus() === 'Modify')) {
+                                self.CalcTimeLength();
                                 var endTime = self.Goout.EndDate();
                                 var startTime = self.Goout.BeginDate();
                                 if (self.Goout.GooutHoursText() === 'Hour' && self.Goout.UIStatus() === 'New') {
@@ -144,7 +188,7 @@ define(['Enumerator', 'GooutModel'],
                                     self.Goout.Hours(0);
                                     self.Goout.EndDate("");
                                 }
-                                self.computeHours(endTime, startTime);
+                                //self.computeHours(endTime, startTime);不校验
                             }
                         });
                     }
@@ -186,6 +230,35 @@ define(['Enumerator', 'GooutModel'],
                 bindUIModel.CompanyName(app.user.companyname());
             };
 
+
+            /*HR作废*/
+            {
+                self.ValidateDataAuthorization = function () {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "Goout", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            Common.Utilities.InitNewObject(myDataAuthor.DataAuthorization, response.data[0], self.DataAuthorization);
+                        }
+                    }, function (error) {
+                        throw error;
+                    });
+                };
+                self.APIController = function (obj) {
+                    self[obj()]();
+                };
+                self.HRCancel = function () {
+                    self.cancelEvent();
+                };
+            }
 
             //事件处理
             {

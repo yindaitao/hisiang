@@ -29,17 +29,15 @@ namespace SmartOffice.BusinessLogic
                     name = name+line.UserName+' ';
                 }
                 var content = $@"出差申请
-单据编号：{entity.DocEntry}
-行程及交通工具：{entity.BeginDateAndStartPlace}
-出发时间：{entity.BeginDate.ToString("yyyy-MM-dd")} 
-到达时间：{entity.EndDate.ToString("yyyy-MM-dd")}
-出差事由：{entity.Cause}
-申请人：{entity.Creator}
-同行人：{name}
-所属公司：{entity.CompanyName}；所属部门：{entity.OrganizationName}
-";
-
-
+                                 单据编号：{entity.DocEntry}
+                                 行程及交通工具：{entity.BeginDateAndStartPlace}
+                                 出发时间：{entity.BeginDate.ToString("yyyy-MM-dd")} 
+                                 到达时间：{entity.EndDate.ToString("yyyy-MM-dd")}
+                                 出差事由：{entity.Cause}
+                                 申请人：{entity.Creator}
+                                 同行人：{name}
+                                 所属公司：{entity.CompanyName}；所属部门：{entity.OrganizationName}
+                                 ";
                 flowEntity.RequestContent = content;
             }
             catch (Exception ex)
@@ -58,6 +56,30 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse Save(Trip entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
+            #region 验证(作废不去验证)
+            if ((entity.UIStatus == Enumerator.emUIStatus.Modify || entity.UIStatus == Enumerator.emUIStatus.New) && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No)
+            {
+                try
+                {
+                    var user = UserManager.GetUser(currentUserId);
+                    string strSql = "exec P_ValidateTripBeforeSave '" + entity.BeginDate + "','" + entity.EndDate + "',''," + entity.TripHours + "," + currentUserId + ",'" + user.CompanyId + "'";
+                    var tab = parser.ExecuteDataTable(strSql);
+                    if (tab == null || tab.Rows.Count <= 0)
+                    {
+                        throw new Exception("验证失败,请联系管理员");
+                    }
+                    if (tab.Rows[0]["Status"].ToString() == "N")
+                    {
+                        throw new Exception(tab.Rows[0]["ErrMsg"].ToString());
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception(ex.Message.ToString());
+                }
+
+            }
+            #endregion
             SaveInApprove(parser, entity, currentUserId);
             return new WebApiResponse()
             {

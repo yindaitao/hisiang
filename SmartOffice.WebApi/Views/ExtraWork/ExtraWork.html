@@ -16,12 +16,16 @@
                     <div class="ExtraWork-frame">
                         <div class="row">
                             <div class="col-sm-6">
+                                <!--ko if:ExtraWork.Canceled()!=='Yes'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <!-- ko if:ExtraWork.Approve()==='No'||Common.Utilities.isEmpty(ExtraWork.Approve())||(ExtraWork.Approve()==='Yes'&&ExtraWork.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <!-- /ko -->
+                                <!-- ko if:ExtraWork.Approve()==='No'||Common.Utilities.isEmpty(ExtraWork.Approve())||(ExtraWork.Approve()==='Yes'&&ExtraWork.ApproveStatus()==='Rejected')|| baseFrom()==='approveNote' -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
+                                <!-- /ko-->
                             </div>
                             <div class="col-sm-6 text-right">
                                 <!-- ko if:ExtraWork.Canceled()==='Yes'-->
@@ -96,7 +100,7 @@
                                     <div class="input-class">
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
                                                        bindField:ExtraWork.BeginDate,bindTitle:'开始日期',
-                                                         bindSelectType:'Minute'">
+                                                         bindSelectType:'Minute',enable:OrderDisable()===false">
                                         </my-inputdatebox>
                                     </div>
                                 </div>
@@ -107,7 +111,7 @@
                                     <div class="input-class">
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
                                                        bindField:ExtraWork.EndDate,bindTitle:'结束日期',
-                                                         bindSelectType:'Minute'">
+                                                         bindSelectType:'Minute',enable:OrderDisable()===false">
                                         </my-inputdatebox>
                                     </div>
                                 </div>
@@ -169,10 +173,19 @@
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    <div class="row">
+                        <div class="col-sm-10">
+                            <div class="row">
+                                <div class="col-sm-1" data-bind="foreach:DataAuthorization.DataButtonAuthorizations">
+                                    <button type="button" data-bind="click:$parent.APIController.bind($data.BtnFunction,$data.BtnFunction),text:$data.BtnName,attr:{'class':$data.BtnClass()}">关 闭</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-2 text-right">
+                            <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                        </div>
+                    </div>
                 </div>
-
-
             </div>
         </div>
     </div>

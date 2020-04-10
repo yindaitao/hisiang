@@ -37,6 +37,82 @@
         </ValidDataType>
       </Field>
       <Field Name="Qty" Description="天数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Period" Description="周期" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="Period" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emPeriod" Description="周期">
+          <ValidValue Name="Week" Value="W" Description="每周"/>
+          <ValidValue Name="Month" Value="M" Description="每月"/>
+          <ValidValue Name="Quarter" Value="Q" Description="每季"/>
+          <ValidValue Name="Year" Value="Y" Description="每年"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="IsPeriodEndClear" Description="周期期是否末清零" DbType="char" PSize="1" SSize="" DefaultValue="Y" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="ExtendsTo" Description="延期至" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="LastDoDate" Description="最后延期期限" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="IsUploadFiles" Description="是否上传附件" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="IsConversion" Description="是否折算" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="IsLimitMinCompanyAge" Description="是否限制最低司龄" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="MinCompanyAge" Description="最小司龄" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="MinCompanyAgeUnit" Description="最小司龄单位" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="MinCompanyAgeUnit" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emLimitTimeType" Description="时间类型">
+          <ValidValue Name="Year" Value="Y" Description="年"/>
+          <ValidValue Name="Month" Value="M" Description="月"/>
+          <ValidValue Name="Day" Value="D" Description="日"/>
+          <ValidValue Name="Hour" Value="H" Description="时"/>
+          <ValidValue Name="Second" Value="S" Description="分"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="IsEnableMinLimit" Description="是否启用最小请假时长限制" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="MinQty" Description="最小请假时长" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="MinQtyUnit" Description="最小请假时长单位" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="MinQtyUnit" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emLimitTimeType" Description="时间类型">
+          <ValidValue Name="Year" Value="Y" Description="年"/>
+          <ValidValue Name="Month" Value="M" Description="月"/>
+          <ValidValue Name="Day" Value="D" Description="日"/>
+          <ValidValue Name="Hour" Value="H" Description="时"/>
+          <ValidValue Name="Second" Value="S" Description="分"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="IsEnableMaxLimit" Description="是否启用最大请假时长限制" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="MaxQty" Description="最大请假时长" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="MaxQtyUnit" Description="最大请假时长单位" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="MaxQtyUnit" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emLimitTimeType" Description="时间类型">
+          <ValidValue Name="Year" Value="Y" Description="年"/>
+          <ValidValue Name="Month" Value="M" Description="月"/>
+          <ValidValue Name="Day" Value="D" Description="日"/>
+          <ValidValue Name="Hour" Value="H" Description="时"/>
+          <ValidValue Name="Second" Value="S" Description="分"/>
+        </ValidDataType>
+      </Field>
     </Table>
     <Table Name="HolidayTypeLine" Description="职位福利待遇" Type="MasterDataLine"  ClassName="HolidayTypeLine" CollectionClassName="HolidayTypeLines">
       <Field Name="Code" Description="编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>

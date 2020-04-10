@@ -13,11 +13,10 @@ namespace SmartOffice.Approve.Hisiang
     {
 
         public override void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus)
-        {
+         {
             var frpUrl = AppSettings("frpUrl");
             var frpUser = AppSettings("frpUser");
             var frpPwd = AppSettings("frpPwd");
-
             switch (BusinessType)
             {
                 case "FRP-Payment":
@@ -76,7 +75,6 @@ namespace SmartOffice.Approve.Hisiang
 
                     break;
                 case "FRP-BusinessPartner":
-                    
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
                         var obj = new
@@ -102,6 +100,10 @@ namespace SmartOffice.Approve.Hisiang
                     }
 
                     break;
+                    default:
+                    break;
+
+
 
             }
         }

@@ -863,7 +863,6 @@ namespace MagicBox.BusinessLogic
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 var at = result.BusinessObjects.FirstOrDefault();
                 if (at == null) throw new Exception($"【{entity.Template}】审核模板不存在，请联系管理员");
-
                 if (at.DocType == MagicBoxEnumerator.emDocType.External)
                 {
                     var assemblyFile = urlConvertorlocal(at.ExternalDll);

@@ -17,15 +17,15 @@ namespace SmartOffice.Models
         System.String  Code { get; set; }
         
         /// <summary>
+        /// 司龄最小
+        /// </summary>
+        System.Int32?  Min { get; set; }
+        
+        /// <summary>
         /// 司龄最大
         /// </summary>
         System.Int32?  Max { get; set; }
-
-        /// <summary>
-        /// 司龄最小
-        /// </summary>
-        System.Int32? Min { get; set; }
-
+        
         /// <summary>
         /// 角色编码
         /// </summary>

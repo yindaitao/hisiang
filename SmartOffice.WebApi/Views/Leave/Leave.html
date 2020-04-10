@@ -22,6 +22,8 @@
                                 <!-- ko if:Leave.Approve()==='No'||Common.Utilities.isEmpty(Leave.Approve())||(Leave.Approve()==='Yes'&&Leave.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <!-- /ko -->
+                                <!-- ko if:Leave.Approve()==='No'||Common.Utilities.isEmpty(Leave.Approve())||(Leave.Approve()==='Yes'&&Leave.ApproveStatus()==='Rejected')|| baseFrom()==='approveNote' -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:ValidateBeforeSave ,enable:isSave">保 存</button>
                                 <!-- /ko -->
                                 <!-- /ko-->
@@ -61,7 +63,8 @@
                                     <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsChangeShifts'
                                                       ,bindTrueValue:'Yes'
                                                       ,bindField:Leave.IsChangeShifts
-                                                      ,bindTitle:'是否加班倒休'">
+                                                      ,bindTitle:'是否加班倒休'
+                                                      ,bindClick:IsChangeShiftsChecked.bind($element,$context)">
                                     </my-inputcheckbox>
                                 </div>
                             </div>
@@ -76,7 +79,8 @@
                                                                                        bindField:Leave.HolidayTypeName,
                                                                                        bindTitle:'请假类型',
                                                                                        selectEvent:selectHolidayType.bind(null,null),
-                                                                                       changedEvent:changeHolidayType.bind($data)">
+                                                                                       changedEvent:changeHolidayType.bind($data),
+                                                                                       enable:OrderDisable()===false">
                                         </my-inputselectbox>
                                         <!--/ko-->
                                         <!-- ko if:Leave.IsChangeShifts()==='Yes' -->
@@ -86,10 +90,10 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <!-- ko if:isSalary()==='Yes' -->
-                                    <label class="control-label">还有<span class="badge badge-danger" data-bind="text:salaryDays">2</span>天数带薪假</label>
+                                    <label class="control-label">剩余<span class="badge badge-danger" data-bind="text:salaryDays">2</span>天【<span data-bind="text:Leave.HolidayTypeName"></span>】</label>
                                     <!-- /ko -->
                                     <!-- ko if:Leave.IsChangeShifts()==='Yes' -->
-                                    <label class="control-label">还有<span class="badge badge-danger" data-bind="text:RemainHoliday">2</span>小时可调休假</label>
+                                    <label class="control-label">剩余<span class="badge badge-danger" data-bind="text:RemainHoliday">2</span>天【可调休假】</label>
                                     <!-- /ko -->
                                 </div>
                             </div>
@@ -99,7 +103,7 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="input-class">
-                                        <select class="form-control input-xs" data-bind="options:Enumerator.emLeaveDate,optionsText:'Name',optionsValue:'Code', value:Leave.LeaveHoursText,click:changeHoursText"></select>
+                                        <select class="form-control input-xs" data-bind="options:Enumerator.emExtraWorkDate,optionsText:'Name',optionsValue:'Code', value:Leave.LeaveHoursText,click:changeHoursText,enable:isSalary()==='No'"></select>
                                     </div>
                                 </div>
                             </div>
@@ -112,18 +116,18 @@
                                         <!-- ko if:Leave.LeaveHoursText() === 'Month' -->
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
                                                        bindField:Leave.BeginDate,bindTitle:'开始日期',
-                                                         bindSelectType:'Month'">
+                                                         bindSelectType:'Month',enable:OrderDisable()===false">
                                         </my-inputdatebox>
                                         <!-- /ko -->
                                         <!-- ko if:Leave.LeaveHoursText() === 'Day' || Leave.LeaveHoursText() === 'Week'-->
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
-                                                       bindField:Leave.BeginDate,bindTitle:'开始日期'">
+                                                       bindField:Leave.BeginDate,bindTitle:'开始日期',enable:OrderDisable()===false">
                                         </my-inputdatebox>
                                         <!-- /ko -->
                                         <!-- ko if:Leave.LeaveHoursText() === 'Hour' -->
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
                                                        bindField:Leave.BeginDate,bindTitle:'开始日期',
-                                                          bindSelectType:'Minute'">
+                                                          bindSelectType:'Minute',enable:OrderDisable()===false">
                                         </my-inputdatebox>
                                         <!-- /ko -->
                                     </div>
@@ -136,18 +140,18 @@
                                         <!-- ko if:Leave.LeaveHoursText() === 'Month' -->
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
                                                        bindField:Leave.EndDate,bindTitle:'结束日期',
-                                                         bindSelectType:'Month'">
+                                                         bindSelectType:'Month',enable:OrderDisable()===false">
                                         </my-inputdatebox>
                                         <!-- /ko -->
                                         <!-- ko if:Leave.LeaveHoursText() === 'Day' || Leave.LeaveHoursText() === 'Week' -->
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
-                                                       bindField:Leave.EndDate,bindTitle:'结束日期',bindSelectType:'Day'">
+                                                       bindField:Leave.EndDate,bindTitle:'结束日期',bindSelectType:'Day',enable:OrderDisable()===false">
                                         </my-inputdatebox>
                                         <!-- /ko -->
                                         <!-- ko if:Leave.LeaveHoursText() === 'Hour' -->
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
                                                        bindField:Leave.EndDate,bindTitle:'结束日期',
-                                                         bindSelectType:'Minute'">
+                                                         bindSelectType:'Minute',enable:OrderDisable()===false">
                                         </my-inputdatebox>
                                         <!-- /ko -->
                                     </div>
@@ -159,7 +163,7 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="input-class">
-                                        <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="请假时长" disabled data-bind="value:Leave.LeaveHours,valueUpdate:'afterkeydown'" />
+                                        <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="请假时长" data-bind="value:Leave.LeaveHours,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                             </div>
@@ -215,10 +219,19 @@
                 </div>
 
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    <div class="row">
+                        <div class="col-sm-10">
+                            <div class="row">
+                                <div class="col-sm-1" data-bind="foreach:DataAuthorization.DataButtonAuthorizations">
+                                    <button type="button" data-bind="click:$parent.APIController.bind($data.BtnFunction,$data.BtnFunction),text:$data.BtnName,attr:{'class':$data.BtnClass()}">关 闭</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-2 text-right">
+                            <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                        </div>
+                    </div>
                 </div>
-
-
             </div>
         </div>
     </div>

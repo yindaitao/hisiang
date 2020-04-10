@@ -33,6 +33,7 @@ namespace MagicBox.BusinessLogic
                 org.CompanyName = entity.CompanyName;
                 org.Code = entity.CompanyId;
                 org.Name = entity.CompanyName;
+                org.OrganizationType = MagicBoxEnumerator.emOrganizationType.Branch;
                 org.CreatorId = -1;
                 org.CreateDate = DateTime.Now;
                 var resultSave = parser.Save<IOrganization>(org);

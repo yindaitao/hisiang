@@ -92,7 +92,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("Min"); }
             set { this.SetPropertyValue<System.Int32?>("Min", value); }
         }
-
+        
         /// <summary>
         /// 司龄最大
         /// </summary>
@@ -102,7 +102,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("Max"); }
             set { this.SetPropertyValue<System.Int32?>("Max", value); }
         }
-
+        
         /// <summary>
         /// 角色编码
         /// </summary>

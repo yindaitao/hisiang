@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ExtraWorkModel: "Views/Models/ExtraWorkModel"
+        ExtraWorkModel: "Views/Models/ExtraWorkModel",
+        DataAuthorizationModel: "MagicBox.System/Models/DataAuthorizationModel"
     }
 });
-define(['Enumerator', 'ExtraWorkModel'],
-    function (Enumerator, ExtraWorkModel) {
+define(['Enumerator', 'ExtraWorkModel','DataAuthorizationModel'],
+    function (Enumerator, ExtraWorkModel, DataAuthorizationModel) {
         var ExtraWorkViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -17,11 +18,21 @@ define(['Enumerator', 'ExtraWorkModel'],
 
             //业务Model
             var myModel = new ExtraWorkModel();
+
+            //单据来源
+            self.baseFrom = ko.observable(options.baseFrom);
+
             //收款核销
             self.ExtraWork = new myModel.ExtraWork({});
 
             //有需要保存的数据
             self.isSave = myModel.Status;
+
+            //数据权限
+            var myDataAuthor = new DataAuthorizationModel();
+
+            //数据权限对象
+            self.DataAuthorization = new myDataAuthor.DataAuthorization({});
 
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
@@ -89,6 +100,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                                     }, function (error) {
                                         throw error;
                                     });
+                                    self.ValidateDataAuthorization();
                                 }
                                 break;
                         }
@@ -96,13 +108,23 @@ define(['Enumerator', 'ExtraWorkModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         if (flagData() === true) {
-                            if (self.ExtraWork.UIStatus() === "New" ||
+                            if
+                                /*(self.ExtraWork.UIStatus() === "New" ||
                                 (self.ExtraWork.Canceled() === "No" && self.ExtraWork.Approve() === "No" && self.ExtraWork.Closed() === "No") ||
                                 (self.ExtraWork.Canceled() === "Yes" && self.ExtraWork.Closed() === "No" && self.ExtraWork.Approve() === "No")
+                            )*/
+                                ((self.ExtraWork.Canceled() === "Yes"//单据已取消
+                                    || self.ExtraWork.DocStatus() === "Close"//单据已关闭
+                                    || (self.ExtraWork.DocStatus() === "Open"
+                                        && self.ExtraWork.Approve() === "Yes"
+                                        && self.ExtraWork.ApproveStatus() !== 'Rejected')
+                                    || (self.ExtraWork.UIStatus() !== "New"
+                                        && self.ExtraWork.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                                ) && self.baseFrom() !== "approveNote"
                             ) {
-                                self.OrderDisable(false);
-                            } else {
                                 self.OrderDisable(true);
+                            } else {
+                                self.OrderDisable(false);
                             }
                             app.loading(false);
                         }
@@ -111,12 +133,20 @@ define(['Enumerator', 'ExtraWorkModel'],
                         }
                     });
 
+                    //计算时间差
+                    {
+                        self.CalcTimeLength = function () {
+                            let TimeLength = new Date(self.ExtraWork.EndDate()).valueOf() - new Date(self.ExtraWork.BeginDate()).valueOf();
+                            self.ExtraWork.Hours(parseFloat(TimeLength / (60 * 60 * 1000)).toFixed(1));
+                        };
+                    }
+
                     {
                         //计算时长
                         ko.computed(function () {
-
-                            if (!Common.Utilities.isEmpty(self.ExtraWork.EndDate()) && !Common.Utilities.isEmpty(self.ExtraWork.BeginDate())) {
-                                var endTime = self.ExtraWork.EndDate();
+                            if (!Common.Utilities.isEmpty(self.ExtraWork.EndDate()) && !Common.Utilities.isEmpty(self.ExtraWork.BeginDate()) && flagData() === true && (self.ExtraWork.UIStatus() === 'New' || self.ExtraWork.UIStatus() === 'Modify')) {
+                                self.CalcTimeLength();
+                                /*var endTime = self.ExtraWork.EndDate();
                                 var startTime = self.ExtraWork.BeginDate();
                                 endTime = endTime.replace(/-/g, '/');
                                 var time2 = new Date(endTime);
@@ -169,10 +199,10 @@ define(['Enumerator', 'ExtraWorkModel'],
                                                             app.message("当前时间为上班时间，不算加班");
                                                             return;
                                                         } else if (endTime.slice(11, 13) >= SecondOffTime) {
-                                                            self.ExtraWork.Hours((endTime.slice(11, 13) - SecondOffTime + endTimeM / 60).toFixed(2));
+                                                            //self.ExtraWork.Hours((endTime.slice(11, 13) - SecondOffTime + endTimeM / 60).toFixed(2));
                                                         }
                                                     } else if (startTime.slice(11, 13) >= SecondOffTime) {
-                                                        self.ExtraWork.Hours((endTime.slice(11, 13) - startTime.slice(11, 13) + (endTimeM - BeginTimeM) / 60).toFixed(2));
+                                                        //self.ExtraWork.Hours((endTime.slice(11, 13) - startTime.slice(11, 13) + (endTimeM - BeginTimeM) / 60).toFixed(2));
                                                     }
                                                 }
                                             }
@@ -180,23 +210,23 @@ define(['Enumerator', 'ExtraWorkModel'],
                                             self.ExtraWork.BeginDate("");
                                             self.ExtraWork.EndDate("");
                                             self.ExtraWork.Hours(0);
-                                            app.message("只能申请一天");
+                                            app.message("一张单据最长只能申请一天");
                                             return;
                                         }
                                     } else {
                                         self.ExtraWork.BeginDate("");
                                         self.ExtraWork.EndDate("");
                                         self.ExtraWork.Hours(0);
-                                        app.message("只能申请一天");
+                                        app.message("一张单据最长只能申请一天");
                                         return;
                                     }
                                 } else {
                                     self.ExtraWork.BeginDate("");
                                     self.ExtraWork.EndDate("");
                                     self.ExtraWork.Hours(0);
-                                    app.message("只能申请一天");
+                                    app.message("一张单据最长只能申请一天");
                                     return;
-                                }
+                                }*/
                             }
                         });
                     }
@@ -303,6 +333,35 @@ define(['Enumerator', 'ExtraWorkModel'],
                 bindUIModel.CompanyName(app.user.companyname());
             };
 
+            /*HR作废*/
+            {
+                self.ValidateDataAuthorization = function () {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "ExtraWork", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            Common.Utilities.InitNewObject(myDataAuthor.DataAuthorization, response.data[0], self.DataAuthorization);
+                        }
+                    }, function (error) {
+                        throw error;
+                    });
+                };
+                self.APIController = function (obj) {
+                    self[obj()]();
+                };
+                self.HRCancel = function () {
+                    self.cancelEvent();
+                };
+            }
+
             //事件处理
             {
                 //作废事件
@@ -341,7 +400,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        
+
 
                         if (Common.Utilities.isEmpty(self.ExtraWork.Hours())) {
                             app.message("输入加班时长");

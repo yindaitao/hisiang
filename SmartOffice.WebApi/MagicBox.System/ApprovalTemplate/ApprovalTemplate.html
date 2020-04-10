@@ -170,6 +170,7 @@
                                                         <tr>
                                                             <th width="20">#</th>
                                                             <th width="220">审批阶段</th>
+                                                            <th width="350">备注</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody data-bind="foreach:ApprovalTemplateStages">
@@ -183,6 +184,7 @@
                                                                                    changedEvent:$parent.changeApprovalStageEvent.bind($data,$data)">
                                                                 </my-inputselectbox>
                                                             </td>
+                                                            <th width="350" data-bind="text:Remarks"></th>
                                                         </tr>
                                                     </tbody>
                                                 </table>

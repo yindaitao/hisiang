@@ -17,12 +17,16 @@
                     <div class="Trip-frame">
                         <div class="row">
                             <div class="col-sm-6">
+                                <!--ko if:Trip.Canceled()!=='Yes'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <!-- ko if:Trip.Approve()==='No'||Common.Utilities.isEmpty(Trip.Approve())||(Trip.Approve()==='Yes'&&Trip.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <!-- /ko -->
+                                <!-- ko if:Trip.Approve()==='No'||Common.Utilities.isEmpty(Trip.Approve())||(Trip.Approve()==='Yes'&&Trip.ApproveStatus()==='Rejected')|| baseFrom()==='approveNote' -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
+                                <!-- /ko-->
                             </div>
                             <div class="col-sm-6 text-right">
                                 <!-- ko if:Trip.Canceled()==='Yes'-->
@@ -63,7 +67,7 @@
                                 <div class="col-sm-3">
                                     <div class="input-class">
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
-                                                       bindField:Trip.BeginDate,bindTitle:'出发日期'">
+                                                       bindField:Trip.BeginDate,bindTitle:'出发日期',enable:OrderDisable()===false">
                                         </my-inputdatebox>
                                     </div>
                                 </div>
@@ -73,7 +77,7 @@
                                 <div class="col-sm-3">
                                     <div class="input-class">
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
-                                                       bindField:Trip.EndDate,bindTitle:'到达日期'">
+                                                       bindField:Trip.EndDate,bindTitle:'到达日期',enable:OrderDisable()===false">
                                         </my-inputdatebox>
                                     </div>
                                 </div>
@@ -84,7 +88,7 @@
                                 </div>
                                 <div class="col-sm-3">
                                     <div class="input-class">
-                                        <input class="form-control input-text input-xs" disabled type="text" placeholder="出差时长" data-bind="value:Trip.TripHours,valueUpdate:'afterkeydown'" />
+                                        <input class="form-control input-text input-xs" type="text" placeholder="出差时长" data-bind="value:Trip.TripHours,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                                 <div class="col-sm-1">
@@ -143,7 +147,8 @@
                                                                        bindField:UserName,
                                                                        bindTitle:'同行人',
                                                                        selectEvent:$parent.selectUserEvent.bind($data,$data,null),
-                                                                       changedEvent:$parent.changeUserEvent.bind($data,$data)">
+                                                                       changedEvent:$parent.changeUserEvent.bind($data,$data),
+                                                                       enable:$parent.OrderDisable()===false">
                                                             </my-inputselectbox>
                                                         </td>
                                                     </tr>
@@ -189,11 +194,22 @@
                                 </div>
                             </div>
                         </div>
-                        </div>
+                    </div>
                 </div>
 
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    <div class="row">
+                        <div class="col-sm-10">
+                            <div class="row">
+                                <div class="col-sm-1" data-bind="foreach:DataAuthorization.DataButtonAuthorizations">
+                                    <button type="button" data-bind="click:$parent.APIController.bind($data.BtnFunction,$data.BtnFunction),text:$data.BtnName,attr:{'class':$data.BtnClass()}">关 闭</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-2 text-right">
+                            <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                        </div>
+                    </div>
                 </div>
 
 
