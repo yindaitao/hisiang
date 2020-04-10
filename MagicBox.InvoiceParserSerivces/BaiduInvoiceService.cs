@@ -189,26 +189,14 @@ namespace MagicBox.InvoiceParserSerivces
                 inv.InvoiceDetail.Add(new InvoiceDetail
                 {
 
-                    Item = invJsonString.Where(key => key.word_name == "CommodityName#1#1").FirstOrDefault().word,
-                    //规格型号没有
-                    //Standend = invJsonString.Where(key => key.word_name == "InvoiceType").FirstOrDefault().word,
-
-                    Unit = invJsonString.Where(key => key.word_name == "CommodityUnit#1#1").FirstOrDefault().word,
-                    Qty = invJsonString.Where(key => key.word_name == "CommodityNum#1#1").FirstOrDefault().word,
-                    Price = invJsonString.Where(key => key.word_name == "CommodityPrice#1#1").FirstOrDefault().word,
-                    Amount = invJsonString.Where(key => key.word_name == "CommodityAmount#1#1").FirstOrDefault().word,
-                    VatRate = invJsonString.Where(key => key.word_name == "CommodityTaxRate#1#1").FirstOrDefault().word,
-                    Vat = invJsonString.Where(key => key.word_name == "CommodityTax#1#1").FirstOrDefault().word,
+                    Item = getValue(invJsonString, "CommodityName#1#1"),
+                    Unit = getValue(invJsonString, "CommodityUnit#1#1"),
+                    Qty = getValue(invJsonString, "CommodityNum#1#1"),
+                    Price = getValue(invJsonString, "CommodityPrice#1#1"),
+                    Amount = getValue(invJsonString, "CommodityAmount#1#1"),
+                    VatRate = getValue(invJsonString, "CommodityTaxRate#1#1"),
+                    Vat = getValue(invJsonString, "CommodityTax#1#1"),
                 });
-                //baidu没有发票信息
-                //inv.InvoiceInfo = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
-                //inv.Batch = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
-                //inv.Year = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
-                //inv.TaxHome = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
-                //inv.InvoiceIndustry = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
-                //inv.Denomination = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
-                //inv.Area = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
-                //inv.InvoiceCategory = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
 
                 inv.Invoice_Type = "增值税发票";
                 resultObjString = Newtonsoft.Json.JsonConvert.SerializeObject(inv);
@@ -306,8 +294,17 @@ namespace MagicBox.InvoiceParserSerivces
             #endregion
 
             return resultObjString;
-
         }
+
+        private static string getValue(List<SecondObj> invJsonString, string name)
+        {
+            var obj = invJsonString.Where(key => key.word_name == "CommodityTaxRate#1#1").FirstOrDefault();
+            if (obj == null)
+                return "";
+            else
+                return obj.word;
+        }
+
         private class JsonResult
         {
 

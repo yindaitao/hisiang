@@ -399,6 +399,7 @@ namespace MagicBox.Controllers
             var invoiceResultString = string.Empty;
             if (ConfigurationManager.AppSettings["isInvoiceImageParser"] != null && Convert.ToBoolean(ConfigurationManager.AppSettings["isInvoiceImageParser"]))
             {
+                filePath = UploadController.urlconvertorlocal(filePath);
                 var base64String = string.Empty;
                 if (extension.Contains("pdf"))
                 {
@@ -479,7 +480,12 @@ namespace MagicBox.Controllers
             public string folder { get; set; }
             public string filePath { get; set; }
         }
-        //本地路径转换成URL相对路径
+
+        /// <summary>
+        /// 本地路径转换成URL相对路径
+        /// </summary>
+        /// <param name="imagesurl1"></param>
+        /// <returns></returns>
         public static string urlconvertor(string imagesurl1)
         {
             string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
@@ -487,8 +493,13 @@ namespace MagicBox.Controllers
             imagesurl2 = imagesurl2.Replace(@"\", @"/");
             return imagesurl2;
         }
-        //相对路径转换成服务器本地物理路径
-        private string urlconvertorlocal(string imagesurl1)
+
+        /// <summary>
+        /// 相对路径转换成服务器本地物理路径
+        /// </summary>
+        /// <param name="imagesurl1"></param>
+        /// <returns></returns>
+        public static string urlconvertorlocal(string imagesurl1)
         {
             string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
             string imagesurl2 = tmpRootDir + imagesurl1.Replace(@"/", @"\"); //转换成绝对路径

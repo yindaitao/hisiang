@@ -46,7 +46,7 @@ Common.BusinessLogic = new function () {
                 line.InvoiceDate(invoice.InvoiceDate);
             }
             if (invoice.Invoice_Type === "行程单") {
-                
+
                 if (line.ObjectType() === "ReimbursementRequest") {
                     line.InvoiceNo(invoice.ticket_number);
                     line.InvoiceDate(invoice.date);
@@ -105,15 +105,14 @@ Common.BusinessLogic = new function () {
                                     clearInterval(intvalue);
                                     _self.closing();
                                 }
-                                Common.Utilities.ajax("api/TempFile/GetTempFile", JSON.stringify(newString.toString()), function (response) {
-                                    if (response.RecordCount >= 1) {
-                                        clearInterval(intvalue);
+                                var response = Common.Utilities.ajaxAsync("api/TempFile/GetTempFile", newString.toString());
+                                if (response.RecordCount >= 1) {
+                                    clearInterval(intvalue);
 
-                                        invoiceInfoSetValue(line, response.data);
+                                    invoiceInfoSetValue(line, response.data);
 
-                                        _self.closing();
-                                    }
-                                });
+                                    _self.closing();
+                                }
                             }
                             catch (e) {
                                 clearInterval(intvalue);
