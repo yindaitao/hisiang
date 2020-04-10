@@ -20,7 +20,7 @@
             return fileSize;
         }
 
-        $("body").delegate("#selectFiles", "click", function (event) {
+        $("body").delegate("#selectFiles-1,#selectFiles-2", "click", function (event) {
             try {
                 //获取当前网页的时间戳
                 var difftime = (new Date()).getTime() - (new Date(parseInt(location.search.split('&')[1].split('=')[1]))).getTime();

@@ -148,43 +148,43 @@ namespace MagicBox.InvoiceParserSerivces
                 var invJsonString = SecondObj.ret;
 
                 var inv = new Invoice();
-                inv.InvoiceCode = SecondObj.ret.Where(key => key.word_name == "InvoiceCode").FirstOrDefault().word;
-                inv.InvoiceNo = SecondObj.ret.Where(key => key.word_name == "InvoiceNum").FirstOrDefault().word;
-                inv.InvoiceDate = SecondObj.ret.Where(key => key.word_name == "InvoiceDate").FirstOrDefault().word;
-                inv.CheckCode = SecondObj.ret.Where(key => key.word_name == "CheckCode").FirstOrDefault().word;
+                inv.InvoiceCode = getValue(SecondObj, "InvoiceCode");
+                inv.InvoiceNo = getValue(SecondObj, "InvoiceNum");
+                inv.InvoiceDate = getValue(SecondObj, "InvoiceDate");
+                inv.CheckCode = getValue(SecondObj, "CheckCode");
 
-                inv.Amount = SecondObj.ret.Where(key => key.word_name == "AmountInFiguers").FirstOrDefault().word;
-                inv.AmountZH = SecondObj.ret.Where(key => key.word_name == "AmountInWords").FirstOrDefault().word;
+                inv.Amount = getValue(SecondObj, "AmountInFiguers");
+                inv.AmountZH = getValue(SecondObj, "AmountInWords");
 
-                inv.AmountVat = SecondObj.ret.Where(key => key.word_name == "TotalTax").FirstOrDefault().word;
+                inv.AmountVat = getValue(SecondObj, "TotalTax");
 
-                inv.Vat = SecondObj.ret.Where(key => key.word_name == "TotalAmount").FirstOrDefault().word;
+                inv.Vat = getValue(SecondObj, "TotalAmount");
 
-                inv.VendorName = SecondObj.ret.Where(key => key.word_name == "PurchaserName").FirstOrDefault().word;
+                inv.VendorName = getValue(SecondObj, "PurchaserName");
 
-                inv.VendorTaxNo = SecondObj.ret.Where(key => key.word_name == "PurchaserRegisterNum").FirstOrDefault().word;
+                inv.VendorTaxNo = getValue(SecondObj, "PurchaserRegisterNum");
 
-                inv.VendorAdd = SecondObj.ret.Where(key => key.word_name == "PurchaserAddress").FirstOrDefault().word;
+                inv.VendorAdd = getValue(SecondObj, "PurchaserAddress");
 
-                inv.VendorBank = SecondObj.ret.Where(key => key.word_name == "PurchaserBank").FirstOrDefault().word;
+                inv.VendorBank = getValue(SecondObj, "PurchaserBank");
 
-                inv.SaleName = SecondObj.ret.Where(key => key.word_name == "SellerName").FirstOrDefault().word;
+                inv.SaleName = getValue(SecondObj, "SellerName");
 
-                inv.SaleTaxNo = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+                inv.SaleTaxNo = getValue(SecondObj, "SellerRegisterNum");
 
-                inv.SaleAdd = SecondObj.ret.Where(key => key.word_name == "SellerAddress").FirstOrDefault().word;
+                inv.SaleAdd = getValue(SecondObj, "SellerAddress");
 
-                inv.SaleBank = SecondObj.ret.Where(key => key.word_name == "SellerBank").FirstOrDefault().word;
+                inv.SaleBank = getValue(SecondObj, "SellerBank");
 
 
                 inv.InvoiceDetail = new List<InvoiceDetail>();
 
                 //没有联次
-                //inv.PeperNo = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+                //inv.PeperNo = getValue( SecondObj,"SellerRegisterNum");
 
-                inv.InvoiceType = SecondObj.ret.Where(key => key.word_name == "InvoiceType").FirstOrDefault().word;
+                inv.InvoiceType = getValue(SecondObj, "InvoiceType");
 
-                //inv.InvoiceDetail = SecondObj.ret.Where(key => key.word_name == "SellerRegisterNum").FirstOrDefault().word;
+                //inv.InvoiceDetail = getValue( SecondObj,"SellerRegisterNum");
 
                 inv.InvoiceDetail.Add(new InvoiceDetail
                 {
@@ -206,12 +206,12 @@ namespace MagicBox.InvoiceParserSerivces
 
                 var rollJsonString = SecondObj.ret;
                 var roll = new RollTicket();
-                roll.TotalTax = SecondObj.ret.Where(key => key.word_name == "TotalTax").FirstOrDefault().word;
-                roll.InvoiceCode = SecondObj.ret.Where(key => key.word_name == "InvoiceCode").FirstOrDefault().word;
-                roll.InvoiceDate = SecondObj.ret.Where(key => key.word_name == "InvoiceDate").FirstOrDefault().word;
-                roll.CommodityName = SecondObj.ret.Where(key => key.word_name == "CommodityName").FirstOrDefault().word;
-                roll.InvoiceNum = SecondObj.ret.Where(key => key.word_name == "InvoiceNum").FirstOrDefault().word;
-                roll.InvoiceType = SecondObj.ret.Where(key => key.word_name == "InvoiceType").FirstOrDefault().word;
+                roll.TotalTax = getValue(SecondObj, "TotalTax");
+                roll.InvoiceCode = getValue(SecondObj, "InvoiceCode");
+                roll.InvoiceDate = getValue(SecondObj, "InvoiceDate");
+                roll.CommodityName = getValue(SecondObj, "CommodityName");
+                roll.InvoiceNum = getValue(SecondObj, "InvoiceNum");
+                roll.InvoiceType = getValue(SecondObj, "InvoiceType");
 
                 roll.Invoice_Type = "卷票";
 
@@ -222,15 +222,15 @@ namespace MagicBox.InvoiceParserSerivces
                 var TrainJsonString = SecondObj.ret;
                 var tra = new Train();
 
-                tra.StartPlace = SecondObj.ret.Where(key => key.word_name == "starting_station").FirstOrDefault().word;
-                tra.EndPlace = SecondObj.ret.Where(key => key.word_name == "destination_station").FirstOrDefault().word;
-                tra.TrainNumber = SecondObj.ret.Where(key => key.word_name == "train_num").FirstOrDefault().word;
-                tra.Date = SecondObj.ret.Where(key => key.word_name == "date").FirstOrDefault().word;
-                tra.SeatNo = SecondObj.ret.Where(key => key.word_name == "seat_num").FirstOrDefault().word;
-                tra.Amount = SecondObj.ret.Where(key => key.word_name == "ticket_rates").FirstOrDefault().word;
-                tra.SeatType = SecondObj.ret.Where(key => key.word_name == "seat_category").FirstOrDefault().word;
-                tra.Person = SecondObj.ret.Where(key => key.word_name == "name").FirstOrDefault().word;
-                tra.TicketNo = SecondObj.ret.Where(key => key.word_name == "ticket_num").FirstOrDefault().word;
+                tra.StartPlace = getValue(SecondObj, "starting_station");
+                tra.EndPlace = getValue(SecondObj, "destination_station");
+                tra.TrainNumber = getValue(SecondObj, "train_num");
+                tra.Date = getValue(SecondObj, "date");
+                tra.SeatNo = getValue(SecondObj, "seat_num");
+                tra.Amount = getValue(SecondObj, "ticket_rates");
+                tra.SeatType = getValue(SecondObj, "seat_category");
+                tra.Person = getValue(SecondObj, "name");
+                tra.TicketNo = getValue(SecondObj, "ticket_num");
 
                 tra.Invoice_Type = "火车票";
 
@@ -241,10 +241,10 @@ namespace MagicBox.InvoiceParserSerivces
                 var QuoInvoiceJsonString = SecondObj.ret;
                 var quo = new QuotaInvoice();
 
-                quo.invoice_code = SecondObj.ret.Where(key => key.word_name == "invoice_code").FirstOrDefault().word;
-                quo.invoice_rate = SecondObj.ret.Where(key => key.word_name == "invoice_rate").FirstOrDefault().word;
-                quo.invoice_number = SecondObj.ret.Where(key => key.word_name == "invoice_number").FirstOrDefault().word;
-                quo.avg_score = SecondObj.ret.Where(key => key.word_name == "avg_score").FirstOrDefault().word;
+                quo.invoice_code = getValue(SecondObj, "invoice_code");
+                quo.invoice_rate = getValue(SecondObj, "invoice_rate");
+                quo.invoice_number = getValue(SecondObj, "invoice_number");
+                quo.avg_score = getValue(SecondObj, "avg_score");
 
                 quo.Invoice_Type = "定额发票";
 
@@ -255,15 +255,15 @@ namespace MagicBox.InvoiceParserSerivces
                 var TaxiInvoiceJsonString = SecondObj.ret;
                 var tax = new TaxiInvoice();
 
-                tax.TotalFare = SecondObj.ret.Where(key => key.word_name == "TotalFare").FirstOrDefault().word;
-                tax.TaxiNum = SecondObj.ret.Where(key => key.word_name == "TaxiNum").FirstOrDefault().word;
-                tax.InvoiceCode = SecondObj.ret.Where(key => key.word_name == "InvoiceCode").FirstOrDefault().word;
-                tax.Time = SecondObj.ret.Where(key => key.word_name == "Time").FirstOrDefault().word;
-                tax.FuelOilSurcharge = SecondObj.ret.Where(key => key.word_name == "FuelOilSurcharge").FirstOrDefault().word;
-                tax.Date = SecondObj.ret.Where(key => key.word_name == "Date").FirstOrDefault().word;
-                tax.Fare = SecondObj.ret.Where(key => key.word_name == "Fare").FirstOrDefault().word;
-                tax.InvoiceNum = SecondObj.ret.Where(key => key.word_name == "InvoiceNum").FirstOrDefault().word;
-                tax.CallServiceSurcharge = SecondObj.ret.Where(key => key.word_name == "CallServiceSurcharge").FirstOrDefault().word;
+                tax.TotalFare = getValue(SecondObj, "TotalFare");
+                tax.TaxiNum = getValue(SecondObj, "TaxiNum");
+                tax.InvoiceCode = getValue(SecondObj, "InvoiceCode");
+                tax.Time = getValue(SecondObj, "Time");
+                tax.FuelOilSurcharge = getValue(SecondObj, "FuelOilSurcharge");
+                tax.Date = getValue(SecondObj, "Date");
+                tax.Fare = getValue(SecondObj, "Fare");
+                tax.InvoiceNum = getValue(SecondObj, "InvoiceNum");
+                tax.CallServiceSurcharge = getValue(SecondObj, "CallServiceSurcharge");
 
                 tax.Invoice_Type = "出租车发票";
 
@@ -274,18 +274,18 @@ namespace MagicBox.InvoiceParserSerivces
                 var travelInvoiceJsonString = SecondObj.ret;
                 var tra = new TravelInvoice();
 
-                tra.date = SecondObj.ret.Where(key => key.word_name == "date").FirstOrDefault().word;
-                tra.fare = SecondObj.ret.Where(key => key.word_name == "fare").FirstOrDefault().word;
-                tra.flight = SecondObj.ret.Where(key => key.word_name == "flight").FirstOrDefault().word;
-                tra.starting_station = SecondObj.ret.Where(key => key.word_name == "starting_station").FirstOrDefault().word;
-                tra.issued_date = SecondObj.ret.Where(key => key.word_name == "issued_date").FirstOrDefault().word;
-                tra.other_tax = SecondObj.ret.Where(key => key.word_name == "other_tax").FirstOrDefault().word;
-                tra.ticket_rates = SecondObj.ret.Where(key => key.word_name == "ticket_rates").FirstOrDefault().word;
-                tra.name = SecondObj.ret.Where(key => key.word_name == "name").FirstOrDefault().word;
-                tra.destination_station = SecondObj.ret.Where(key => key.word_name == "destination_station").FirstOrDefault().word;
-                tra.fuel_surcharge = SecondObj.ret.Where(key => key.word_name == "fuel_surcharge").FirstOrDefault().word;
-                tra.ticket_number = SecondObj.ret.Where(key => key.word_name == "ticket_number").FirstOrDefault().word;
-                tra.dev_fund = SecondObj.ret.Where(key => key.word_name == "dev_fund").FirstOrDefault().word;
+                tra.date = getValue(SecondObj, "date");
+                tra.fare = getValue(SecondObj, "fare");
+                tra.flight = getValue(SecondObj, "flight");
+                tra.starting_station = getValue(SecondObj, "starting_station");
+                tra.issued_date = getValue(SecondObj, "issued_date");
+                tra.other_tax = getValue(SecondObj, "other_tax");
+                tra.ticket_rates = getValue(SecondObj, "ticket_rates");
+                tra.name = getValue(SecondObj, "name");
+                tra.destination_station = getValue(SecondObj, "destination_station");
+                tra.fuel_surcharge = getValue(SecondObj, "fuel_surcharge");
+                tra.ticket_number = getValue(SecondObj, "ticket_number");
+                tra.dev_fund = getValue(SecondObj, "dev_fund");
 
                 tra.Invoice_Type = "行程单";
 
@@ -298,12 +298,23 @@ namespace MagicBox.InvoiceParserSerivces
 
         private static string getValue(List<SecondObj> invJsonString, string name)
         {
-            var obj = invJsonString.Where(key => key.word_name == "CommodityTaxRate#1#1").FirstOrDefault();
+            var obj = invJsonString.Where(key => key.word_name == name).FirstOrDefault();
             if (obj == null)
                 return "";
             else
                 return obj.word;
         }
+
+        private static string getValue(reta secondObj, string name)
+        {
+            if (secondObj.ret == null) return "";
+            var obj = secondObj.ret.Where(key => key.word_name == name).FirstOrDefault();
+            if (obj == null)
+                return "";
+            else
+                return obj.word;
+        }
+
 
         private class JsonResult
         {

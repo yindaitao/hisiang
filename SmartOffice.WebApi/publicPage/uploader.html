@@ -4,16 +4,30 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>请选择发票文件</title>
+    <title>文件上传处理程序</title>
     <link href="../Content/bootstrap.min.css" rel="stylesheet" />
 </head>
 <body>
+
     <div class="container">
+        <div class="center-block  text-center" style="margin-top: 2%;">
+            <img class="logo" src="/Images/logo.png" />
+            <h3>山东麦哲克数据科技有限公司</h3>
+        </div>
         <div class="center-block text-center" data-bind="if:fileList().length<=0">
-            <button class="btn btn-info btn-lg active" id="selectFiles" style="margin-top: 50%;">
-                请选择要上传的文件
-            </button>
-            <input type="file" accept="image/jpeg,image/jpg,image/png,image/svg,image/tif" multiple style="display:none" />
+
+            <div>
+                <button class="btn btn-success btn-lg active" id="selectFiles-2" style="margin-top: 20%;">
+                    拍照上传
+                </button>
+                <input type="file" capture="camera" accept="image/*" style="display:none" />
+            </div>
+            <div>
+                <button class="btn btn-info btn-lg active" id="selectFiles-1" style="margin-top: 2%;">
+                    选择文件上传
+                </button>
+                <input type="file" accept="image/*" style="display:none" />
+            </div>
         </div>
         <div class="center-block" data-bind="if:fileList().length>0" style="margin-top:40%;">
             <div class="panel-group" data-bind="foreach:fileList">
