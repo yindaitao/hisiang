@@ -7,6 +7,7 @@ using System.Data;
 using MagicBox.Models;
 using MagicBox.Log;
 using System.Reflection;
+using SmartOffice.Models;
 
 namespace MagicBox.BusinessLogic
 {
@@ -910,7 +911,45 @@ namespace MagicBox.BusinessLogic
                                     #endregion
 
                                     #region 微信消息提醒-审批人
-                                    SendMessageToWechat(approveNote);
+                                    try
+                                    {
+                                        var userSS = UserManager.GetUser(handlePerson.UserId);
+                                        var criSS = new Criteria();
+                                        var conSS = criSS.Conditions.New();
+                                        conSS.FieldName = "CompanyId";
+                                        conSS.Operation = emOperateSymbol.EQUAL;
+                                        conSS.ConditionValue = userSS.CompanyId;
+                                        conSS = criSS.Conditions.New();
+                                        conSS.FieldName = "UserId";
+                                        conSS.Operation = emOperateSymbol.EQUAL;
+                                        conSS.ConditionValue = handlePerson.UserId;
+                                        conSS = criSS.Conditions.New();
+                                        conSS.FieldName = "Code";
+                                        conSS.Operation = emOperateSymbol.EQUAL;
+                                        conSS.ConditionValue = "ApproverAlert";
+                                        var retSS = parser.Search<UsersSystemSettings>(criSS);
+                                        if (retSS.ResultFlag)
+                                        {
+                                            var USSEntity = retSS.BusinessObjects.FirstOrDefault();
+                                            if (USSEntity != null && USSEntity.Status == Core.Data.Enumerator.emYesOrNo.Yes)
+                                            {
+                                                /*不为空，且状态是Yes接收*/
+                                                SendMessageToWechat(approveNote);
+                                            }
+                                            if (USSEntity == null)
+                                            {
+                                                /*空-默认接收*/
+                                                SendMessageToWechat(approveNote);
+                                            }
+                                        }
+                                    }
+                                    catch (Exception)
+                                    {
+                                        /*出现异常，默认接收，以不影响之前正常流程*/
+                                        SendMessageToWechat(approveNote);
+                                    }
+
+
                                     #endregion
 
                                     #region 微信推送消息-发起人
