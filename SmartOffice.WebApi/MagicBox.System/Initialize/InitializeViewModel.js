@@ -17,13 +17,24 @@ define(['Enumerator', 'initializeModel'],
             //模块Id
             self.modelId = options.modelId;
 
+            //业务Model
+            var myModel = new initializeModel();
+
+            //
+            self.initModel = new myModel.Initialize({});
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
+                    Common.Utilities.ajax("api/Initialize/GetInitialize", JSON.stringify(""), function (response) {
+                        if (response.RecordCount >= 1) {
+                            Common.Utilities.InitNewObject(myModel.Initialize, response.data[0], self.initModel);
+                        }
+                        app.loading(false);
+                    }, function (error) {
+                        throw error;
+                    });
 
-                    //TODO
-
-                    app.loading(false);
                 } catch (e) {
                     app.message(e);
                 }
