@@ -50,18 +50,9 @@ namespace SmartOffice.BusinessLogic
                 /*之前没有数据*/
                 if (_Entity == null || string.IsNullOrEmpty(_Entity.Code))
                 {
-                    /*添加一条数据*/
-                    if (Entity.Status == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
-                    {
-                        Entity.CompanyId = user.CompanyId;
-                        Entity.UIStatus = Enumerator.emUIStatus.New;
-                        parser.Save<UsersSystemSettings>(Entity);
-                    }
-                    /*不做任何处理*/
-                    if (Entity.Status == MagicBox.Core.Data.Enumerator.emYesOrNo.No)
-                    {
-
-                    }
+                    Entity.CompanyId = user.CompanyId;
+                    Entity.UIStatus = Enumerator.emUIStatus.New;
+                    parser.Save<UsersSystemSettings>(Entity);
                 }
                 /*之前有数据*/
                 else
@@ -69,12 +60,15 @@ namespace SmartOffice.BusinessLogic
                     /*不做任何处理*/
                     if (Entity.Status == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                     {
-
+                        _Entity.UIStatus = Enumerator.emUIStatus.Modify;
+                        _Entity.Status = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        parser.Save<UsersSystemSettings>(_Entity);
                     }
                     /*删除之前的数据*/
                     if (Entity.Status == MagicBox.Core.Data.Enumerator.emYesOrNo.No)
                     {
-                        _Entity.UIStatus = Enumerator.emUIStatus.Delete;
+                        _Entity.UIStatus = Enumerator.emUIStatus.Modify;
+                        _Entity.Status = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
                         parser.Save<UsersSystemSettings>(_Entity);
                     }
                 }
