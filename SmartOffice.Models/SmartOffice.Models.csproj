@@ -490,6 +490,8 @@
     <Compile Include="Trip\Trip.cs" />
     <Compile Include="Trip\TripCompanion.cs" />
     <Compile Include="Trip\TripCompanions.cs" />
+    <Compile Include="UsersSystemSettings\IUsersSystemSettings.cs" />
+    <Compile Include="UsersSystemSettings\UsersSystemSettings.cs" />
     <Compile Include="Vat\IVat.cs" />
     <Compile Include="Vat\Vat.cs" />
     <Compile Include="VehicleManagement\IVehicleManagement.cs" />

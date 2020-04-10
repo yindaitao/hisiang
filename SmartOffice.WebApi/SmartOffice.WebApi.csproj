@@ -400,6 +400,7 @@
     <Content Include="Views\Models\JournalEntryModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceRequestModel.js" />
+    <Content Include="Views\Models\UsersSystemSettingsModel.js" />
     <Content Include="Views\Notice\MyNotice.css" />
     <Content Include="Views\Notice\MyNotice.html" />
     <Content Include="Views\Notice\MyNoticeList.html" />
@@ -1002,6 +1003,7 @@
     <Compile Include="Controllers\CollectionController.cs" />
     <Compile Include="Controllers\PaymentController.cs" />
     <Compile Include="Controllers\PerformanceController.cs" />
+    <Compile Include="Controllers\UsersSystemSettingsController.cs" />
     <Compile Include="Controllers\WorkReportController.cs" />
     <Compile Include="Controllers\SalaryBaseItemController.cs" />
     <Compile Include="Controllers\SalaryItemController.cs" />
