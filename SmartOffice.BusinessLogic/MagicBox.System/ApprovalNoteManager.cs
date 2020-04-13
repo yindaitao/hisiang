@@ -7,6 +7,7 @@ using System.Data;
 using MagicBox.Models;
 using MagicBox.Log;
 using System.Reflection;
+using SmartOffice.Models;
 
 namespace MagicBox.BusinessLogic
 {
@@ -1180,6 +1181,57 @@ namespace MagicBox.BusinessLogic
             return aolresult.BusinessObjects;
         }
 
+
+        /// <summary>
+        /// 验证是否设置拒绝接收微信模板消息（不设置默认接收）
+        /// </summary>
+        /// <param name="Receiver"></param>
+        /// <returns></returns>
+        public static bool IsRejectReceiveWeChatMessages(int Receiver)
+        {
+            #region 微信消息提醒-审批人
+            try
+            {
+                var parser = new BusinessObjectParser();
+                var userSS = UserManager.GetUser(Receiver);
+                var criSS = new Criteria();
+                var conSS = criSS.Conditions.New();
+                conSS.FieldName = "CompanyId";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = userSS.CompanyId;
+                conSS = criSS.Conditions.New();
+                conSS.FieldName = "UserId";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = Receiver;
+                conSS = criSS.Conditions.New();
+                conSS.FieldName = "Code";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = "ApproverAlert";
+                var retSS = parser.Search<UsersSystemSettings>(criSS);
+                if (retSS.ResultFlag)
+                {
+                    var USSEntity = retSS.BusinessObjects.FirstOrDefault();
+                    if (USSEntity != null && USSEntity.Status == Core.Data.Enumerator.emYesOrNo.Yes)
+                    {
+                        /*不为空，且状态是Yes接收*/
+                        return true;
+                    }
+                    if (USSEntity == null)
+                    {
+                        /*空-默认接收*/
+                        return true;
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                /*出现异常，默认接收，以不影响之前正常流程*/
+                return true;
+            }
+            return false;
+            #endregion
+        }
+
         /// <summary>
         /// 根据审批记录号
         /// 测试使用
@@ -1208,6 +1260,7 @@ namespace MagicBox.BusinessLogic
         {
             try
             {
+                if (IsRejectReceiveWeChatMessages(approveNote.Approver) == false) return;
                 var businessType = BusinessObjectManager.GetBusinessObject(approveNote.BusinessType).ObjectName;
                 var template_Id = "OPENTM414066315";
                 PushWechatManager.SendApproveMessageToWx(approveNote.OriginatorName,
@@ -1229,6 +1282,7 @@ namespace MagicBox.BusinessLogic
         {
             try
             {
+                if (IsRejectReceiveWeChatMessages(approveNote.Approver) == false) return;
                 var businessType = BusinessObjectManager.GetBusinessObject(approveNote.BusinessType).ObjectName;
                 var template_Id = "OPENTM407139553";
                 PushWechatManager.SendApproveResultMessageToWx(approveNote.DocEntry, approveNote.BusinessOrderNo

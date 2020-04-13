@@ -38,6 +38,27 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取数据ByUserId
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Performance/GetRecordsByUserId")]
+        public WebApiResponse GetRecordsByUserId(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new PerformanceManager();
+                var result = manager.GetRecordsForCurrentUser(request, CurrentUserId);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>
