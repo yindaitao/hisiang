@@ -33,7 +33,7 @@ namespace SmartOffice
             con.Relationship = Relationship.AND;
             con = cri.Conditions.New();
             con.FieldName = "DocEntry";
-            con.Operation = emOperateSymbol.EQUAL;
+            con.Operation = emOperateSymbol.NOT_EQUAL;
             con.ConditionValue = DocEntry;
             con.BracketCloseNum = 1;
             con.Relationship = Relationship.AND;
