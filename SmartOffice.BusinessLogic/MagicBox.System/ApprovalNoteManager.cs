@@ -7,6 +7,7 @@ using System.Data;
 using MagicBox.Models;
 using MagicBox.Log;
 using System.Reflection;
+using SmartOffice.Models;
 
 namespace MagicBox.BusinessLogic
 {
@@ -324,7 +325,11 @@ namespace MagicBox.BusinessLogic
 
                             #region 给发起人推送微信消息
                             var subject = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + ",【" + sourceAppNoteEntity.Creator + "】已同意您的请求！";
-                            SendMessageToWechat(sourceAppNoteEntity, subject, status);
+
+                            if (IsRejectReceiveWeChatMessages(sourceAppNoteEntity.Approver))
+                            {
+                                SendMessageToWechat(sourceAppNoteEntity, subject, status);
+                            }
                             #endregion
                             #endregion
                         }
@@ -383,7 +388,11 @@ namespace MagicBox.BusinessLogic
 
                             #region 给发起人推送微信消息
                             var subject = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + "已审批完成！";
-                            SendMessageToWechat(sourceAppNoteEntity, subject, "审批通过");
+                            
+                            if (IsRejectReceiveWeChatMessages(sourceAppNoteEntity.Approver))
+                            {
+                                SendMessageToWechat(sourceAppNoteEntity, subject, "审批通过");
+                            }
                             #endregion
                             #endregion
                         }
@@ -471,7 +480,11 @@ namespace MagicBox.BusinessLogic
 
                         #region 给发起人推送微信消息
                         var subject = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + "【" + sourceAppNoteEntity.Creator + "】已拒绝您的请求！";
-                        SendMessageToWechat(sourceAppNoteEntity, subject, status);
+
+                        if (IsRejectReceiveWeChatMessages(sourceAppNoteEntity.Approver))
+                        {
+                            SendMessageToWechat(sourceAppNoteEntity, subject, status);
+                        }
                         #endregion
                         #endregion
                         parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
@@ -669,17 +682,19 @@ namespace MagicBox.BusinessLogic
                         + approveNote.DocEntry.ToString() + "</a>";
                     string message = "<h4>您有一条审批需要处理；<span class=\"label label-danger\" data-bind=\"click:onMessage\">New</span></h4><h5>详细信息："
                         + approveContent + "</h5>";
+
                     MessageRecordsManager.SendMessage(parser, null, Entity.Approver, approveNote.CreatorId, "审批", message);
+                    #region 微信消息提醒-下一审批人
+                    if (IsRejectReceiveWeChatMessages(Entity.Approver))
+                    {
+                        SendMessageToWechat(approveNote);
+                    }
                 }
                 catch (Exception exx)
                 {
                     Logger.Writer(exx);
                 }
                 #endregion
-
-                #region 微信消息提醒-下一审批人
-
-                SendMessageToWechat(approveNote);
 
                 #endregion
                 #endregion
@@ -909,10 +924,10 @@ namespace MagicBox.BusinessLogic
                                     MessageRecordsManager.SendApproveMessage(parser, sendUserId, approveNote.DocEntry, approveNote.CreatorId, approveNote.BusinessType);
                                     #endregion
 
-                                    #region 微信消息提醒-审批人
-                                    SendMessageToWechat(approveNote);
-                                    #endregion
-
+                                    if (IsRejectReceiveWeChatMessages(handlePerson.UserId))
+                                    {
+                                        SendMessageToWechat(approveNote);
+                                    }
                                     #region 微信推送消息-发起人
 
                                     #endregion
@@ -1082,6 +1097,56 @@ namespace MagicBox.BusinessLogic
                 RecordCount = 1,
                 data = -1111
             };
+        }
+
+        /// <summary>
+        /// 验证是否设置拒绝接收微信模板消息（不设置默认接收）
+        /// </summary>
+        /// <param name="Receiver"></param>
+        /// <returns></returns>
+        public static bool IsRejectReceiveWeChatMessages(int Receiver)
+        {
+            #region 微信消息提醒-审批人
+            try
+            {
+                var parser = new BusinessObjectParser();
+                var userSS = UserManager.GetUser(Receiver);
+                var criSS = new Criteria();
+                var conSS = criSS.Conditions.New();
+                conSS.FieldName = "CompanyId";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = userSS.CompanyId;
+                conSS = criSS.Conditions.New();
+                conSS.FieldName = "UserId";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = Receiver;
+                conSS = criSS.Conditions.New();
+                conSS.FieldName = "Code";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = "ApproverAlert";
+                var retSS = parser.Search<UsersSystemSettings>(criSS);
+                if (retSS.ResultFlag)
+                {
+                    var USSEntity = retSS.BusinessObjects.FirstOrDefault();
+                    if (USSEntity != null && USSEntity.Status == Core.Data.Enumerator.emYesOrNo.Yes)
+                    {
+                        /*不为空，且状态是Yes接收*/
+                        return true;
+                    }
+                    if (USSEntity == null)
+                    {
+                        /*空-默认接收*/
+                        return true;
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                /*出现异常，默认接收，以不影响之前正常流程*/
+                return true;
+            }
+            return false;
+            #endregion
         }
     }
 
