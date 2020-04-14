@@ -698,6 +698,7 @@ namespace MagicBox.BusinessLogic
 
                                 #region 审批流程结束，回写源单据信息
                                 #region 系统内单据流程
+                                Logger.Writer("进入最后一个步骤，审批流程结束，回写源单据信息");
                                 if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.Internal)
                                 {
                                     var ass = typeof(ApprovalNote).Assembly;
@@ -728,6 +729,7 @@ namespace MagicBox.BusinessLogic
                                 if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External)
                                 {
                                     //调用一个回写方法
+                                    Logger.Writer("进入系统外单据流程的回调函数");
                                     ApproveNoticeExternalEvent.Invoke(MagicBoxEnumerator.emApproveStatus.Approved, sourceAppNoteEntity);
                                 }
                                 #endregion
