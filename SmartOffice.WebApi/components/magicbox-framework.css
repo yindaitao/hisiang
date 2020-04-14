@@ -81,3 +81,7 @@ input.icontree {
 .text-right .control-label {
     padding-right: 5px;
 }
+
+my-inputcheckbox label {
+    margin-bottom: 0px;
+}
