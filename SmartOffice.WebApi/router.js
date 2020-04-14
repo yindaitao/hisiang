@@ -1046,6 +1046,18 @@ define([
                         }
                     });
                     break;
+                case "RecruitList":
+                    //人事调动
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/RecruitRequest/RecruitRequestList.html",
+                        factory: RecruitRequestListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
                 default:
                     app.message("正在建设中……");
                     return;

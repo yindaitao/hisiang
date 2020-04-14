@@ -168,8 +168,8 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-4">
-                                <div class="col-sm-7">
+                            <div class="col-md-12">
+                                <div class="col-sm-12">
                                     <div class="input-class">
                                         <!--<input class="form-control input-text input-xs" type="text" placeholder="合同文件" data-bind="value:StaffTransfer.FilePath,valueUpdate:'afterkeydown'" />-->
                                         <!--<my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(StaffTransfer.Attachment())"
@@ -187,10 +187,10 @@
                                         </my-upload>
                                         <!-- /ko -->
                                         <!-- ko if:Common.Utilities.isEmpty(StaffTransfer.Attachment())===false -->
-                                        <div class="col-sm-4">
+                                        <div class="col-sm-1">
                                             <label class="control-label">附件</label>
                                         </div>
-                                        <div class="col-sm-8">
+                                        <div class="col-sm-11">
                                             <div data-bind="visible:Common.Utilities.isEmpty(StaffTransfer.Attachment())===false">
                                                 <my-fileuri params="element:'HtmlStringTemplate-fileuri',
                                                     bindFileName:StaffTransfer.Attachment,
