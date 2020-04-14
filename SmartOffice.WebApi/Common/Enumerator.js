@@ -638,5 +638,12 @@ var Enumerator = {
         { Code: "Department", Value: "D", Name: "部门内数据", },
         { Code: "Self", Value: "S", Name: "本人数据", },
     ]),
+
+    //奖励方式
+    emRewardType: ko.observableArray([
+        { Code: "Praise", Value: "1", Name: "表扬", },
+        { Code: "Cash", Value: "2", Name: "现金", },
+        { Code: "Holiday", Value: "3", Name: "带薪假期", },
+    ]),
 };
 

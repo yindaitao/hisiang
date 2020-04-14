@@ -68,7 +68,8 @@
         CustomerWithListViewModel: "Views/Customer/CustomerWithListViewModel",
         ReceiptInvoiceRequestListViewModel: "Views/ReceiptInvoiceRequest/ReceiptInvoiceRequestListViewModel",
         ReceiptInvoiceListViewModel: "Views/ReceiptInvoice/ReceiptInvoiceListViewModel",
-        KnowladgeListViewModel: "Views/Knowladge/KnowladgeListViewModel"
+        KnowladgeListViewModel: "Views/Knowladge/KnowladgeListViewModel",
+        RewardListViewModel: "Views/Reward/RewardListViewModel",
     }
 });
 define([
@@ -139,6 +140,7 @@ define([
     'ReceiptInvoiceRequestListViewModel',
     'ReceiptInvoiceListViewModel',
     'KnowladgeListViewModel',
+    'RewardListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -207,7 +209,8 @@ define([
     CustomerWithListViewModel,
     ReceiptInvoiceRequestListViewModel,
     ReceiptInvoiceListViewModel,
-    KnowladgeListViewModel
+    KnowladgeListViewModel,
+    RewardListViewModel
 ) {
     return new function () {
         var self = this;
@@ -1047,12 +1050,24 @@ define([
                     });
                     break;
                 case "RecruitList":
-                    //人事调动
+                    //转正申请
                     app.register({
                         modelId: modelId,
                         modelType: ModelCode,
                         htmlURL: "Views/RecruitRequest/RecruitRequestList.html",
                         factory: RecruitRequestListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "RewardList":
+                    //奖励
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Reward/RewardList.html",
+                        factory: RewardListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

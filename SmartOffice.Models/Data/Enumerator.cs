@@ -1372,6 +1372,26 @@ namespace SmartOffice
             [Description("每年")]
             Year,
         }
+
+        /// <summary>
+        /// 奖励方式
+        /// </summary>
+        public enum emRewardType
+        {
+
+            [Value("1")]
+            [Description("表扬")]
+            Praise,
+
+            [Value("2")]
+            [Description("现金")]
+            Cash,
+
+            [Value("3")]
+            [Description("带薪假期")]
+            Holiday,
+
+        }
     }
 }
 

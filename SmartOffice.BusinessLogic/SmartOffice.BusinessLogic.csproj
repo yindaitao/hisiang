@@ -104,6 +104,7 @@
     <Compile Include="QuestionManager.cs" />
     <Compile Include="ReceiptInvoiceManager.cs" />
     <Compile Include="ReceiptInvoiceRequestManager.cs" />
+    <Compile Include="RewardManager.cs" />
     <Compile Include="SourceManager.cs" />
     <Compile Include="CustomerManager.cs" />
     <Compile Include="Common\OpenXMl\OpenXmlUtilities.cs" />

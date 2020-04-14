@@ -444,6 +444,8 @@
     <Compile Include="Repayment\RepaymentLines.cs" />
     <Compile Include="MagicBox.System\Role\IRole.cs" />
     <Compile Include="MagicBox.System\Role\Role.cs" />
+    <Compile Include="Reward\IReward.cs" />
+    <Compile Include="Reward\Reward.cs" />
     <Compile Include="SalaryAdjust\ISalaryAdjust.cs" />
     <Compile Include="SalaryAdjust\SalaryAdjust.cs" />
     <Compile Include="SalaryBaseItem\ISalaryBaseItem.cs" />
