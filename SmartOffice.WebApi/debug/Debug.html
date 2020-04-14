@@ -11,68 +11,104 @@
                     <div class="">
                         <div class="row">
                             <div class="col-md-10 text-md-center">
-                                <h1>高度工具</h1>
+                                <h1></h1>
                             </div>
                         </div>
-                        <div class="row">
-                            <hr />
-                        </div>
-                        <div class="row">
-                            <div class="col-md-2 text-md-right">
-                                <label class="form-control-label">地址：</label>
-                            </div>
-                            <div class="col-md-8">
-                                <input type="text" class="form-control" placeholder="请输入调试地址" data-bind="value:URL " />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-2 text-md-right">
-                                <label class="form-control-label">调用方法：</label>
-                            </div>
-                            <div class="col-md-8">
-                                <select class="form-control" data-bind="value:Method">
-                                    <option value="GET">GET</option>
-                                    <option value="POST">POST</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-2 text-md-right">
-                                <label class="form-control-label">内容类型：</label>
-                            </div>
-                            <div class="col-md-8">
-                                <select class="form-control" data-bind="value:contentType">
-                                    <option value="application/json">application/json</option>
-                                    <option value="text/xml">text/xml</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-2 text-md-right">
-                                <label class="col-form-label">JSON Data:</label>
-                            </div>
-                            <div class="col-md-8">
-                                <textarea rows="10" class="form-control" placeholder="请输入JSON字符串" data-bind="value:JSONDATA "></textarea>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <hr />
-                        </div>
-                        <div class="row">
-                            <div class="col-md-10">
-                                <div class="col-md-6 text-md-center">
-                                    <button type="button" class="btn btn-warning" data-bind="click:Save">提交</button>
+                        <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                            <li class="active">
+                                <a href="#HtmlStringTemplate-tabinfo-1">调试工具</a>
+                            </li>
+                            <li>
+                                <a href="#HtmlStringTemplate-tabinfo-2">解决方案</a>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content">
+                            <div id="HtmlStringTemplate-tabinfo-1" class="tab-pane fade in active">
+                                <div class="panel-tab">
+                                    <div class="row">
+                                        <div class="col-md-2 text-md-right">
+                                            <label class="form-control-label">地址：</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <input type="text" class="form-control" placeholder="请输入调试地址" data-bind="value:URL " />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-2 text-md-right">
+                                            <label class="form-control-label">调用方法：</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <select class="form-control" data-bind="value:Method">
+                                                <option value="GET">GET</option>
+                                                <option value="POST">POST</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-2 text-md-right">
+                                            <label class="form-control-label">内容类型：</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <select class="form-control" data-bind="value:contentType">
+                                                <option value="application/json">application/json</option>
+                                                <option value="text/xml">text/xml</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-2 text-md-right">
+                                            <label class="col-form-label">JSON Data:</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <textarea rows="10" class="form-control" placeholder="请输入JSON字符串" data-bind="value:JSONDATA "></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <hr />
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-10">
+                                            <div class="col-md-6 text-md-center">
+                                                <button type="button" class="btn btn-warning" data-bind="click:Save">提交</button>
+                                            </div>
+                                            <div class="col-md-6 text-md-center">
+                                                <button type="button" class="btn btn-primary" data-bind="click:reset">重置</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-10">
+                                            <article style="height:200px;overflow:auto;width:700px" data-bind="text:response"></article>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="col-md-6 text-md-center">
-                                    <button type="button" class="btn btn-primary" data-bind="click:reset">重置</button>
+                            </div>
+
+                            <div id="HtmlStringTemplate-tabinfo-2" class="tab-pane fade">
+                                <div class="panel-tab">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
+                                                       params="element:'HtmlStringTemplate-upload-'+$index()
+                                                                           ,title:'上传发票'
+                                                                           ,uploadType:'invoice'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,successCallback:uploadComplatedEvent.bind($data,$data)">
+                                            </my-upload>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()}"
+                                                       params="element:'HtmlStringTemplate-upload-'+$index()
+                                                                           ,title:'手机上传'
+                                                                           ,buttonClickEvent:Common.BusinessLogic.showUploaderQRCodeEvent.bind($data,$data)">
+                                            </my-upload>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-10">
-                                <article style="height:200px;overflow:auto;width:700px" data-bind="text:response"></article>
-                            </div>
-                        </div>
+
                     </div>
                 </div>
                 <div class="viewform-footer">

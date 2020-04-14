@@ -57,24 +57,20 @@ namespace MagicBox.InvoiceParserSerivces
         /// <returns></returns>
         public static string ImageParserForBase64String(string base64)
         {
-            string token = getAccessToken();// "[调用鉴权接口获取的token]";
+            var token = getAccessToken();// "[调用鉴权接口获取的token]";
             var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<tokens>(token);
-            string access_token = objs.access_token;
+            var access_token = objs.access_token;
 
-            //string host = "https://aip.baidubce.com/rest/2.0/ocr/v1/vat_invoice?access_token=" + access_token;
-            string host = "https://aip.baidubce.com/rest/2.0/solution/v1/iocr/recognise/finance?access_token=" + access_token;
-            Encoding encoding = Encoding.Default;
-            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(host);
+            var host = "https://aip.baidubce.com/rest/2.0/solution/v1/iocr/recognise/finance?access_token=" + access_token;
+            var request = (HttpWebRequest)WebRequest.Create(host);
             request.ContentType = "application/x-www-form-urlencoded";
             request.Method = "post";
             request.KeepAlive = true;
 
             //sadasdasd
             int detectorId = 0;
-            String detector_bodys = "access_token=" + access_token + "&detectorId=" + detectorId + "&image=" + HttpUtility.UrlEncode(base64);
+            var detector_bodys = "access_token=" + access_token + "&detectorId=" + detectorId + "&image=" + HttpUtility.UrlEncode(base64);
 
-
-            String str = "image=" + HttpUtility.UrlEncode(base64);
             byte[] btBodys = Encoding.UTF8.GetBytes(detector_bodys);
             request.ContentLength = btBodys.Length;
             request.GetRequestStream().Write(btBodys, 0, btBodys.Length);
@@ -103,43 +99,6 @@ namespace MagicBox.InvoiceParserSerivces
             var data = objs.data;
             var lines = data.ret;
             var SecondObj = lines.FirstOrDefault();
-
-            #region  给实体赋值 
-            //inv.InvoiceCode = reff.InvoiceCode;
-            //inv.InvoiceNo = reff.InvoiceNum;
-            //inv.InvoiceDate = reff.InvoiceDate;
-            //inv.CheckCode = reff.CheckCode;
-            //inv.Amount = reff.AmountInFiguers;
-            //inv.AmountZH = reff.AmountInWords;
-            //inv.AmountVat = reff.TotalTax;
-            //inv.Vat = reff.TotalAmount;
-            //inv.VendorName = reff.PurchaserName;
-            //inv.VendorTaxNo = reff.PurchaserRegisterNum;
-            //inv.VendorAdd = reff.PurchaserAddress;
-            //inv.VendorBank = reff.PurchaserBank;
-            //inv.SaleName = reff.SellerName;
-            //inv.SaleTaxNo = reff.SellerRegisterNum;
-            //inv.SaleAdd = reff.SellerAddress;
-            //inv.SaleBank = reff.SellerBank;
-            ////没有联次
-            ////inv.PeperNo = reff.InvoiceCode;
-            //inv.InvoiceType = reff.InvoiceType;
-            //inv.InvoiceCode = reff.InvoiceCode;
-            //inv.InvoiceDetail = new List<InvoiceDetail>();
-
-            //for (int i = 0; i < CommodityAmount.Count; i++)
-            //{
-            //    inv.InvoiceDetail.Add(new InvoiceDetail
-            //    {
-            //        Unit = CommodityUnit[i].word,
-            //        Qty = CommodityNum[i].word,
-            //        Price = CommodityPrice[i].word,
-            //        Amount = CommodityAmount[i].word,
-            //        VatRate = CommodityTaxRate[i].word,
-            //        Vat = CommodityTax[i].word,
-            //    });
-            //}
-            #endregion
 
             #region 判断发票类型
             if (SecondObj.templateName == "增值税发票")
@@ -342,29 +301,8 @@ namespace MagicBox.InvoiceParserSerivces
             public string word { get; set; }
         }
 
-        //private class LinesData
-        //{
-        //    public string word_name { get; set; }
-        //    public string word { get; set; }
-        //}
-
-
-
-        //private class ret
-        //{
-        //    public string word_name { get; set; }
-        //    public string word { get; set; }
-        //}
-
-        //private class JsonResult
-        //{
-        //    public words_result words_result { get; set; }
-        //    //public object words_result { get; set; }
-
-        //}
         private class words_result
         {
-            //public List<LineData> ret { get; set; }
             public string InvoiceNum { get; set; }
             public string SellerName { get; set; }
             public string SellerBank { get; set; }
@@ -435,11 +373,6 @@ namespace MagicBox.InvoiceParserSerivces
             public string word { get; set; }
             public string row { get; set; }
         }
-        //private class LineData
-        //{
-        //    public List<LinesData> ret { get; set; }
-        //    public string templateName { get; set; }
-        //}
 
         private class tokens
         {
