@@ -879,6 +879,7 @@ namespace MagicBox.BusinessLogic
                         }
                         else
                         {
+                            Logger.Writer("文件路径："+ entity.AttachmentPath);
                             var fileName = entity.AttachmentPath;
                             using (var fs = new FileStream(fileName, FileMode.Open))
                             {
