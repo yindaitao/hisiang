@@ -865,9 +865,13 @@ namespace MagicBox.BusinessLogic
                 if (at == null) throw new Exception($"【{entity.Template}】审核模板不存在，请联系管理员");
                 if (at.DocType == MagicBoxEnumerator.emDocType.External)
                 {
+                    Logger.Writer("进入系统外单据单据使用");
                     var assemblyFile = urlConvertorlocal(at.ExternalDll);
+                    Logger.Writer("程序集位置"+ assemblyFile);
                     if (File.Exists(assemblyFile) == false) throw new Exception($"【{at.ExternalDll}】程序集文件不存在，请联系管理员");
+                    Logger.Writer("11111111111");
                     var assembly = System.Reflection.Assembly.LoadFrom(assemblyFile);
+                    Logger.Writer("2222222222222");
                     foreach (var type in assembly.GetTypes())
                     {
                         if (type.BaseType != typeof(SmartOffice.ExternalApproveServices.ApproveService)) continue;
@@ -879,6 +883,7 @@ namespace MagicBox.BusinessLogic
                         }
                         else
                         {
+                            Logger.Writer("文件路径："+ entity.AttachmentPath);
                             var fileName = entity.AttachmentPath;
                             using (var fs = new FileStream(fileName, FileMode.Open))
                             {

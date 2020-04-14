@@ -134,7 +134,6 @@ namespace MagicBox.Controllers
         /// 使用Form-data上传对象，key值比较是flowEntry
         /// </summary>
         /// <returns></returns>
-        [Zip]
         [HttpPost]
         [Route("api/ApprovalNote/AddApproveFlowForAttentment")]
         public async Task<WebApiResponse> NewApproveNote()

@@ -426,11 +426,13 @@ namespace MagicBox.BusinessLogic
             Entity.CompanyId = UserManager.GetUser(currentUserId).CompanyId;
             Entity.SourceType = MagicBoxEnumerator.emApproveType.External;
             var approveOrderEntry = CreateApproveFlow(parser, Entity, Entity.Creator);
-            return new WebApiResponse
+            var sss= new WebApiResponse()
             {
-                data = approveOrderEntry,
-                RecordCount = 1
+                RecordCount = 1,
+                data = approveOrderEntry
+
             };
+            return sss;
         }
 
         /// <summary>
@@ -574,7 +576,11 @@ namespace MagicBox.BusinessLogic
                         //获取审批流对象
                         var ao = GetApproveOrder(parser, sourceAppNoteEntity);
                         var currentAppOrderLine = GetCurrentApproveOrderLine(parser, ao.DocEntry, sourceAppNoteEntity);
-                        var ApprovalQty = currentAppOrderLine.ApprovalQty == null ? 0 : currentAppOrderLine.ApprovalQty.Value;
+                        var ApprovalQty = 0;
+                        if (currentAppOrderLine!=null) {
+                            ApprovalQty = currentAppOrderLine.ApprovalQty.Value; 
+                        }
+                        //var ApprovalQty = currentAppOrderLine.ApprovalQty == null ? 0 : currentAppOrderLine.ApprovalQty.Value;
 
                         #region 添加临时审批人
                         if (string.IsNullOrEmpty(sourceAppNoteEntity.TempApproverList) == false)
@@ -601,7 +607,12 @@ namespace MagicBox.BusinessLogic
                             if (resultAO.ResultFlag == false) throw new Exception(resultAO.ResultMessage);
                         }
                         #endregion
-                        var approvedQty = currentAppOrderLine.ApprovalOrderUserLines.Where(key => key.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved).Count();
+                        var approvedQty = 0;
+                        if (currentAppOrderLine != null)
+                        {
+                            approvedQty = currentAppOrderLine.ApprovalOrderUserLines.Where(key => key.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved).Count();
+                        }
+                        
                         #endregion
                         if (ApprovalQty > approvedQty + 1)
                         {
@@ -687,6 +698,7 @@ namespace MagicBox.BusinessLogic
 
                                 #region 审批流程结束，回写源单据信息
                                 #region 系统内单据流程
+                                Logger.Writer("进入最后一个步骤，审批流程结束，回写源单据信息");
                                 if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.Internal)
                                 {
                                     var ass = typeof(ApprovalNote).Assembly;
@@ -717,6 +729,7 @@ namespace MagicBox.BusinessLogic
                                 if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External)
                                 {
                                     //调用一个回写方法
+                                    Logger.Writer("进入系统外单据流程的回调函数");
                                     ApproveNoticeExternalEvent.Invoke(MagicBoxEnumerator.emApproveStatus.Approved, sourceAppNoteEntity);
                                 }
                                 #endregion
