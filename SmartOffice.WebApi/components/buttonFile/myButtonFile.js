@@ -11,6 +11,12 @@ var myButtonFileViewModel = function (params) {
 
     self.gridViewId = ko.observable(params.gridViewId);
 
+    //是否自定义样式
+    self.IsSelfClass = Common.Utilities.isEmpty(params.IsSelfClass) ? false : params.IsSelfClass;
+
+    //自定义的样式
+    self.SelfClass = params.SelfClass === undefined ? '' : params.SelfClass;
+
     //上传按钮的选择事件
     self.selectedFilesEvent = function (element) {
         try {

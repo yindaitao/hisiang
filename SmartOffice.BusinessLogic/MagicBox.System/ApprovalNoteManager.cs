@@ -1212,10 +1212,12 @@ namespace MagicBox.BusinessLogic
                 conSS.FieldName = "CompanyId";
                 conSS.Operation = emOperateSymbol.EQUAL;
                 conSS.ConditionValue = userSS.CompanyId;
+                conSS.Relationship = Relationship.AND;
                 conSS = criSS.Conditions.New();
                 conSS.FieldName = "UserId";
                 conSS.Operation = emOperateSymbol.EQUAL;
                 conSS.ConditionValue = Receiver;
+                conSS.Relationship = Relationship.AND;
                 conSS = criSS.Conditions.New();
                 conSS.FieldName = "Code";
                 conSS.Operation = emOperateSymbol.EQUAL;

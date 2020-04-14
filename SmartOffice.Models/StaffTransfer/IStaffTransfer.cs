@@ -7,7 +7,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 人事调动
     /// </summary>
-    public interface IStaffTransfer : IBusinessObjectBase , IDocument, IApprove
+    public interface IStaffTransfer : IBusinessObjectBase , IDocument
     {
         #region properties
         
@@ -30,6 +30,21 @@ namespace SmartOffice.Models
         /// 付费的客户公司
         /// </summary>
         System.String  CompanyName { get; set; }
+        
+        /// <summary>
+        /// 审批
+        /// </summary>
+        Enumerator.emYesOrNo  Approve { get; set; }
+        
+        /// <summary>
+        /// 审批状态
+        /// </summary>
+        Enumerator.emApproveStatus?  ApproveStatus { get; set; }
+        
+        /// <summary>
+        /// 审批意见
+        /// </summary>
+        System.String  ApproveComments { get; set; }
         
         /// <summary>
         /// 审批流水号
@@ -77,7 +92,12 @@ namespace SmartOffice.Models
         System.String  JobTitle { get; set; }
         
         /// <summary>
-        /// 事由
+        /// 岗位(手填)
+        /// </summary>
+        System.String  WriteJobTitle { get; set; }
+        
+        /// <summary>
+        /// 人事调动事由
         /// </summary>
         System.String  Content { get; set; }
         
@@ -92,18 +112,33 @@ namespace SmartOffice.Models
         System.String  NewJobTitle { get; set; }
         
         /// <summary>
+        /// 新岗位(手填)
+        /// </summary>
+        System.String  NewWriteJobTitle { get; set; }
+        
+        /// <summary>
         /// 附件
         /// </summary>
         System.String  Attachment { get; set; }
-
+        
+        /// <summary>
+        /// 附件名称
+        /// </summary>
+        System.String  AttachmentName { get; set; }
+        
         /// <summary>
         /// 合同文件
         /// </summary>
-        System.String FilePath { get; set; }
-
+        System.String  FilePath { get; set; }
+        
+        /// <summary>
+        /// 合同文件名称
+        /// </summary>
+        System.String  FileName { get; set; }
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }

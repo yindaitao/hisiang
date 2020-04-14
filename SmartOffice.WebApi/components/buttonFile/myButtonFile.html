@@ -1,4 +1,4 @@
-﻿<button class="btn btn-info btn-xs active" data-bind="click:selectedFilesEvent.bind($element,$element),text:myTitle(),enable:myEnable">
+﻿<button data-bind="click:selectedFilesEvent.bind($element,$element),text:myTitle(),enable:myEnable,attr:{'class':IsSelfClass?SelfClass:'btn btn-info btn-xs active'}">
     请选择要上传的文件1
 </button>
 <input type="file" style="display:none" />

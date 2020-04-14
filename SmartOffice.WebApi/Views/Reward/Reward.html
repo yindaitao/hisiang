@@ -1,0 +1,200 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">奖励</h4>
+                </div>
+
+                <div class="viewform-body small">
+                    <div class="Reward-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <!-- ko if:Reward.Approve()==='No'||Common.Utilities.isEmpty(Reward.Approve())||(Reward.Approve()==='Yes'&&Reward.ApproveStatus()==='Rejected')-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <!-- /ko -->
+                            </div>
+                            <div class="col-sm-6 text-right">
+                                <!-- ko if:Reward.Approve()==='Yes'&&Reward.ApproveStatus()==='Pending'-->
+                                <span class="label label-info label-tag-lg">审批中</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if: Reward.ApproveStatus()==='Rejected'&&(Reward.Closed()==='No' && Reward.DocStatus()==='Open') -->
+                                <span class="label label-warning label-tag-lg">已拒绝</span>
+                                <span data-bind="text:Reward.ApproveComments"></span>
+                                <!-- /ko -->
+                                <!-- ko if:Reward.ApproveStatus()==='Approved' -->
+                                <span class="label label-success label-tag-lg">已批准<span data-bind="text:Reward.PayDate"></span></span>
+                                <span data-bind="text:Reward.ApproveComments"></span>
+                                <!-- /ko -->
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">被奖励人名称</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="被奖励人名称" data-bind="value:Reward.RewardName,valueUpdate:'afterkeydown'" />-->
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                                ,bindField:Reward.RewardName
+                                                                                ,bindTitle:'用户编码名称'
+                                                                                ,selectEvent:selectUserEvent.bind(Reward,Reward,null)
+                                                                                ,changedEvent:changeUserEvent.bind(Reward,Reward)">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">奖励方式</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emRewardType,
+                                                                optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Reward.RewardType,
+                                                                optionsCaption:'请选择'" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">金额/数量</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" type="number" placeholder="金额/数量" data-bind="value:Reward.AmountAndQuantity,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">标题</label>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="标题" data-bind="value:Reward.Subject,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="col-sm-12">
+                                        <div class="input-class">
+                                            <!-- ko if:Common.Utilities.isEmpty(Reward.Attachment()) -->
+                                            <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Reward.Attachment())"
+                                                       params="element:'HtmlStringTemplate-upload'
+                                                        ,title:'附件'
+                                                        ,autoClosedUploadForm:true
+                                                        ,successCallback:uploadComplatedEvent.bind(Reward,Reward)">
+                                            </my-upload>
+                                            <!-- /ko -->
+                                            <!--ko if:Common.Utilities.isEmpty(Reward.FilePath())===false -->
+                                            <div class="col-sm-1">
+                                                <label class="control-label">附件</label>
+                                            </div>
+                                            <div class="col-sm-11">
+                                                <!--<a data-bind="text:StaffContract.Attachment,attr:{href:StaffContract.FilePath()},visible:Common.Utilities.isEmpty(StaffContract.Attachment())===false" target="view_window"></a>-->
+                                                <div data-bind="visible:Common.Utilities.isEmpty(Reward.Attachment())===false">
+                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:Reward.Attachment,
+                                                    bindFilePath:Reward.FilePath">
+                                                    </my-fileuri>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">内容</label>
+                                    </div>
+                                    <div class="col-sm-11">
+                                        <div class="input-class">
+                                            <textarea class="form-control input-xs" rows="4" data-bind="value:Reward.Content,valueUpdate:'afterkeydown'" placeholder="内容"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">备注</label>
+                                    </div>
+                                    <div class="col-sm-11">
+                                        <div class="input-class">
+                                            <textarea class="form-control input-xs" rows="4" data-bind="value:Reward.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-2">
+                                        <div class="col-sm-5">
+                                            <label class="control-label">创建人</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Reward.Creator,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">创建时间</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Reward.CreateDate,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <div class="col-sm-5">
+                                            <label class="control-label">修改人</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Reward.Updator,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">修改时间</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Reward.UpdateDate,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="viewform-footer">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

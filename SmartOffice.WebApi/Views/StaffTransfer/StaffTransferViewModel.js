@@ -159,22 +159,23 @@ define(['Enumerator', 'StaffTransferModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        //if (Common.Utilities.isEmpty(self.StaffTransfer.Hours())) {
-                        //    app.message("输入加班时长");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.StaffTransfer.BeginDate())) {
-                        //    app.message("请选择开始日期");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.StaffTransfer.EndDate())) {
-                        //    app.message("请输选择结束日期");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.StaffTransfer.Cause())) {
-                        //    app.message("请输入加班事由");
-                        //    return false;
-                        //}
+                        if (Common.Utilities.isEmpty(self.StaffTransfer.TransferDate())) {
+                            toastr.warning("请选择调动时间");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.StaffTransfer.EmployeeId())) {
+                            toastr.warning("请选择工号");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.StaffTransfer.NewJobTitle())) {
+                            toastr.warning("请选择新角色/岗位");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.StaffTransfer.WriteJobTitle())) {
+                            toastr.warning("请输入新岗位(手填)");
+                            return false;
+                        }
+
                         self.StaffTransfer.Canceled("No");
                         Common.Utilities.ajax("api/StaffTransfer/Save", ko.toJSON(self.StaffTransfer),
                             //执行成功
@@ -257,7 +258,7 @@ define(['Enumerator', 'StaffTransferModel'],
                     }
                 };
             }
-        //漏斗
+            //漏斗
             {
                 {
                     //汇报对象
@@ -292,7 +293,7 @@ define(['Enumerator', 'StaffTransferModel'],
                                     myself.Mobile2 = ko.observable(entity.Mobile2);
                                     myself.RoleId = ko.observable(entity.RoleId);
                                     myself.JobTitle = ko.observable(entity.JobTitle);
-                                    //myself.Type = ko.observable(entity.Type);
+                                    myself.WriteJobTitle = ko.observable(entity.WriteJobTitle);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -306,6 +307,7 @@ define(['Enumerator', 'StaffTransferModel'],
                                     obj.Mobile2(selectedData.Mobile2);
                                     obj.RoleId(selectedData.RoleId);
                                     obj.JobTitle(selectedData.JobTitle);
+                                    obj.WriteJobTitle(selectedData.WriteJobTitle);
                                     //if (selectedData.Type === "BackupCash") {
                                     //    obj.IsPettyCash("Yes");
                                     //} else {

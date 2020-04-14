@@ -460,7 +460,22 @@ define([], function () {
 				}
 			}, self.JobTitle);
 			
-			//事由
+			//岗位(手填)
+			self.WriteJobTitle = ko.observable(entity.WriteJobTitle);
+			self.WriteJobTitle.subscribe(function (oldValue) {
+				//todo
+			}, self.WriteJobTitle, "beforeChange");
+			self.WriteJobTitle.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.WriteJobTitle);
+			
+			//人事调动事由
 			self.Content = ko.observable(entity.Content);
 			self.Content.subscribe(function (oldValue) {
 				//todo
@@ -505,6 +520,21 @@ define([], function () {
 				}
 			}, self.NewJobTitle);
 			
+			//新岗位(手填)
+			self.NewWriteJobTitle = ko.observable(entity.NewWriteJobTitle);
+			self.NewWriteJobTitle.subscribe(function (oldValue) {
+				//todo
+			}, self.NewWriteJobTitle, "beforeChange");
+			self.NewWriteJobTitle.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.NewWriteJobTitle);
+			
 			//附件
 			self.Attachment = ko.observable(entity.Attachment);
 			self.Attachment.subscribe(function (oldValue) {
@@ -518,22 +548,52 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-            }, self.Attachment);
-
-            //合同文件
-            self.FilePath = ko.observable(entity.FilePath);
-            self.FilePath.subscribe(function (oldValue) {
-                //todo
-            }, self.FilePath, "beforeChange");
-            self.FilePath.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.FilePath);
+			}, self.Attachment);
+			
+			//附件名称
+			self.AttachmentName = ko.observable(entity.AttachmentName);
+			self.AttachmentName.subscribe(function (oldValue) {
+				//todo
+			}, self.AttachmentName, "beforeChange");
+			self.AttachmentName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AttachmentName);
+			
+			//合同文件
+			self.FilePath = ko.observable(entity.FilePath);
+			self.FilePath.subscribe(function (oldValue) {
+				//todo
+			}, self.FilePath, "beforeChange");
+			self.FilePath.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.FilePath);
+			
+			//合同文件名称
+			self.FileName = ko.observable(entity.FileName);
+			self.FileName.subscribe(function (oldValue) {
+				//todo
+			}, self.FileName, "beforeChange");
+			self.FileName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.FileName);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

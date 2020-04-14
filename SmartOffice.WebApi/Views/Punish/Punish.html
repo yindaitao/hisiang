@@ -20,7 +20,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <!-- ko if:Punish.Approve()==='No'||Common.Utilities.isEmpty(Punish.Approve())||(Punish.Approve()==='Yes'&&Punish.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
                             </div>
@@ -52,10 +52,10 @@
                                         <div class="input-class">
                                             <!--<input class="form-control input-text input-xs" type="text" placeholder="被处罚人名称" data-bind="value:Punish.PunishName,valueUpdate:'afterkeydown'" />-->
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                               ,bindField:Punish.PunishName
-                               ,bindTitle:'用户编码名称'
-                               ,selectEvent:selectUserEvent.bind(Punish,Punish,null)
-                               ,changedEvent:changeUserEvent.bind(Punish,Punish)">
+                                                                                ,bindField:Punish.PunishName
+                                                                                ,bindTitle:'用户编码名称'
+                                                                                ,selectEvent:selectUserEvent.bind(Punish,Punish,null)
+                                                                                ,changedEvent:changeUserEvent.bind(Punish,Punish)">
                                             </my-inputselectbox>
                                         </div>
                                     </div>
@@ -188,16 +188,16 @@
 
 
                             <div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-7">
+                                <div class="col-md-12">
+                                    <div class="col-sm-12">
                                         <div class="input-class">
                                             <!--<input class="form-control input-text input-xs" type="text" placeholder="合同文件" data-bind="value:Punish.FilePath,valueUpdate:'afterkeydown'" />-->
                                             <!--<my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Punish.Attachment())"
-               params="element:'HtmlStringTemplate-upload'
-                                    ,title:'附件'
-                                    ,autoClosedUploadForm:true
-                                    ,successCallback:uploadComplatedEvent">
-    </my-upload>-->
+                                                       params="element:'HtmlStringTemplate-upload'
+                                                                            ,title:'附件'
+                                                                            ,autoClosedUploadForm:true
+                                                                            ,successCallback:uploadComplatedEvent">
+                                            </my-upload>-->
                                             <!-- ko if:Common.Utilities.isEmpty(Punish.Attachment()) -->
                                             <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Punish.Attachment())"
                                                        params="element:'HtmlStringTemplate-upload'
@@ -207,10 +207,10 @@
                                             </my-upload>
                                             <!-- /ko -->
                                             <!--ko if:Common.Utilities.isEmpty(Punish.FilePath())===false -->
-                                            <div class="col-sm-4">
+                                            <div class="col-sm-1">
                                                 <label class="control-label">附件</label>
                                             </div>
-                                            <div class="col-sm-8">
+                                            <div class="col-sm-11">
                                                 <!--<a data-bind="text:StaffContract.Attachment,attr:{href:StaffContract.FilePath()},visible:Common.Utilities.isEmpty(StaffContract.Attachment())===false" target="view_window"></a>-->
                                                 <div data-bind="visible:Common.Utilities.isEmpty(Punish.Attachment())===false">
                                                     <my-fileuri params="element:'HtmlStringTemplate-fileuri',

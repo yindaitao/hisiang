@@ -126,7 +126,7 @@ define(['Enumerator', 'RecruitRequestModel', 'RecruitRequestViewModel'],
                 var args = {
                     modelId: options.modelId
                 };
-                app.RecruitRequestListClose(args);
+                app.RecruitListClose(args);
             };
 
             

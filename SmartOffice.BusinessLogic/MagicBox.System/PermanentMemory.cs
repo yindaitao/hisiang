@@ -787,6 +787,7 @@ namespace MagicBox.BusinessLogic
                             #endregion
                             break;
                         case "SalaryStatus":
+                            #region 薪资审批
                             var requestEntity = (bo as SalaryStatus);
                             var criSS = new Criteria();
                             var conSS = criSS.Conditions.New();
@@ -823,6 +824,23 @@ namespace MagicBox.BusinessLogic
                                     parser.Save<SalaryStatus>(item);
                                 }
                             }
+                            #endregion
+                            break;
+                        case "RecruitRequest":
+                            #region 转正申请
+                            switch ((bo as IApprove).ApproveStatus)
+                            {
+                                case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    var request = (bo as IRecruitRequest);
+                                    request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                    request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                    var ret = parser.Save<IRecruitRequest>(request);
+                                    if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                    break;
+                                default:
+                                    break;
+                            }
+                            #endregion
                             break;
                         default:
                             break;

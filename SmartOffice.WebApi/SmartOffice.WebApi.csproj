@@ -400,6 +400,7 @@
     <Content Include="Views\Models\JournalEntryModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceRequestModel.js" />
+    <Content Include="Views\Models\RewardModel.js" />
     <Content Include="Views\Models\UsersSystemSettingsModel.js" />
     <Content Include="Views\Notice\MyNotice.css" />
     <Content Include="Views\Notice\MyNotice.html" />
@@ -424,6 +425,11 @@
     <Content Include="Views\ReceiptInvoice\ReceiptInvoiceList.html" />
     <Content Include="Views\ReceiptInvoice\ReceiptInvoiceListViewModel.js" />
     <Content Include="Views\ReceiptInvoice\ReceiptInvoiceViewModel.js" />
+    <Content Include="Views\Reward\Reward.css" />
+    <Content Include="Views\Reward\Reward.html" />
+    <Content Include="Views\Reward\RewardList.html" />
+    <Content Include="Views\Reward\RewardListViewModel.js" />
+    <Content Include="Views\Reward\RewardViewModel.js" />
     <Content Include="Views\Salary\EditSalaryDetail.html" />
     <Content Include="Views\Salary\EditSalaryDetailViewModel.js" />
     <Content Include="Views\Source\Source.css" />
@@ -994,6 +1000,7 @@
     <Compile Include="Controllers\QuestionController.cs" />
     <Compile Include="Controllers\ReceiptInvoiceController.cs" />
     <Compile Include="Controllers\ReceiptInvoiceRequestController.cs" />
+    <Compile Include="Controllers\RewardController.cs" />
     <Compile Include="Controllers\SourceController.cs" />
     <Compile Include="Controllers\CountryController.cs" />
     <Compile Include="Controllers\CustomerController.cs" />
