@@ -51,7 +51,7 @@ define(['Enumerator', 'PerformanceModel'],
                         tableId: self.modelId + "-gridview",
 
                         model: myModel.Performance,
-                        models: self.PerformanceList,
+                        models: self.PerformanceList
                     });
 
                     //gridView 加载数据状态
@@ -64,13 +64,12 @@ define(['Enumerator', 'PerformanceModel'],
                     });
 
                     self.isSave = ko.computed(function () {
-                        var result = false;
-                        for (var i in self.PerformanceList()) {
-                            var line = self.PerformanceList()[i];
+                        var result = ko.observable(false);
+                        ko.utils.arrayForEach(self.PerformanceList(), function (line, index) {
                             if (line.Status() === true || line.UIStatus() !== "Original")
-                                result = true;
-                        }
-                        return result;
+                                result(true);
+                        });
+                        return result();
                     });
                 } catch (e) {
                     app.message(e);
@@ -82,14 +81,7 @@ define(['Enumerator', 'PerformanceModel'],
 
                 self.AllSelectedCheckbox = ko.observable("No");
                 self.selectedList = ko.observableArray();
-                self.enablePrint = ko.observable(false);
-                ko.computed(function () {
-                    if (self.selectedList().length > 0) {
-                        self.enablePrint(true);
-                    } else {
-                        self.enablePrint(false);
-                    }
-                });
+
                 //全选操作
                 self.allSelectedEvent = function (obj, element, context) {
                     try {
@@ -108,7 +100,6 @@ define(['Enumerator', 'PerformanceModel'],
                             }
                             self.selectedList([]);
                         }
-                        console.log("选择了" + self.selectedList().length);
                     } catch (e) {
                         app.message(e);
                     }
@@ -212,39 +203,123 @@ define(['Enumerator', 'PerformanceModel'],
                     }
                 }
 
+                self.IsDelete = ko.observable(false);
                 var DeleteDataList3 = [];
                 //删除选择的人员
                 self.deleteEvent = function () {
                     try {
-                        var line = self.PerformanceGridView.selectedRow;
-                        if (Common.Utilities.isEmpty(line)) {
-                            app.message("未选中任何行");
+                        if (self.selectedList().length <= 0) {
+                            toastr.warning("未选中任何行");
                             return;
                         }
                         //新添加的行可以直接删除，不需要传到后台
-                        if (line.UIStatus() !== "New") {
-                            line.UIStatus("Delete");
-                            DeleteDataList3.push(line);
-                        }
-                        for (var i in self.selectedList()) {
-                            var performance = self.selectedList()[i];
-                            //新添加的行可以直接删除，不需要传到后台
-                            //if (performance.UIStatus() !== "New") {
-                            //    performance.UIStatus("Delete");
-                            //    DeleteDataList3.push(performance);
+                        ko.utils.arrayForEach(self.selectedList(), function (item, index) {
+                            if (item.UIStatus() !== "New") {
+                                item.UIStatus("Delete");
+                                DeleteDataList3.push(item);
+                            }
+                        });
 
-                            //}
-                            //self.PerformanceList.remove(performance);
+                        if (DeleteDataList3.length > 0) {
+                            self.IsDelete(true);
+                            self.saveEvent();
                         }
-                        self.PerformanceGridView.deleteRow();
-                        self.isSave(true);
+                        else {
+                            self.PerformanceGridView.refresh();
+                            self.selectedList([]);
+                        }
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //导入数据
-                self.importEvent = function () { }
+                self.importEvent = function (files, gridViewId) {
+                    
+                    try {
+                        var file = files[0];
+                        var reader = new FileReader();
+                        app.loading(true);
+
+                        reader.onload = function (e) {
+                            try {
+                                var data = e.target.result;
+
+                                var wb = XLSX.read(btoa(Common.Utilities.fixdata(data)), {//手动转化
+                                    type: 'base64'
+                                });
+                                //wb.SheetNames[0]是获取Sheets中第一个Sheet的名字
+                                //wb.Sheets[Sheet名]获取第一个Sheet的数据
+                                self.cn = 0;
+                                var dataList = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+                                var recordCount = dataList.length;
+                                for (var i = 0; i < recordCount; i++) {
+                                    var line = dataList[i];
+                                    if (Common.Utilities.isEmpty(line["姓名"])) {
+                                        app.message("EXCEL表中不存在【姓名】数据列，请检查");
+                                        return;
+                                    }
+
+                                    var newLine = self.PerformanceGridView.addRow({
+                                        CreatorId: app.user.userId(),
+                                        Creator: app.user.userName(),
+                                        CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                                        UIStatus: "New",
+                                        EmployeeId: '',
+                                        EmployeeName: line['姓名'],
+                                        Quantity: parseFloat(line["数量"]),
+                                        Amount: parseFloat(line["金额"].replace(',', '')),
+                                        Year: self.currentYearMonth().substr(0, 4),
+                                        Month: self.currentYearMonth().substr(self.currentYearMonth().length - 2, 2),
+                                        Remarks: line['备注']
+                                    }, false);
+
+                                    var EmployeeName = line["姓名"];
+
+                                    var conditions = [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    ];
+                                    if (Common.Utilities.isEmpty(EmployeeName) === false) {
+                                        conditions.push({ FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: EmployeeName, Relationship: "AND" });
+                                    }
+                                    //获取分支机构
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: conditions
+                                        }
+                                    };
+                                    var requestData = {
+                                        newLine: newLine,
+                                        RecordCount: recordCount
+                                    };
+                                    Common.Utilities.ajaxWithData("api/Employee/GetRecords", criteria, requestData, function (response, requestData) {
+                                        if (response.RecordCount >= 1) {
+                                            requestData.newLine.EmployeeId(response.data[0].EmployeeId);
+                                            requestData.newLine.EmployeeName(response.data[0].EmployeeName);
+                                        }
+                                    }, function (e) {
+                                        app.message(e);
+                                    });
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        reader.onloadend = function (arg1) {
+                            console.log(arg1);
+                            app.loading(false);
+                        };
+
+                        reader.readAsArrayBuffer(file);
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
 
                 //保存
                 self.saveEvent = function () {
@@ -255,20 +330,22 @@ define(['Enumerator', 'PerformanceModel'],
                         for (var i in self.PerformanceList()) {
                             var line = self.PerformanceList()[i];
                             if (line.UIStatus() === "New" || line.UIStatus() === "Modify") {
-
                                 handleDataList.push(line);
                             }
                         }
 
-
-                        for (var item in handleDataList) {
-                            console.log("ddddddddddd");
-                            var line = handleDataList[item];
-                            if (Common.Utilities.isEmpty(line.Quantity()) && Common.Utilities.isEmpty(line.Amount())) {
-                                app.message("数量与金额不能为空！！");
-                                return;
+                        if (self.IsDelete() === false) {
+                            var isReturn = false;
+                            ko.utils.arrayForEach(handleDataList, function (item, index) {
+                                if (Common.Utilities.isEmpty(item.Quantity()) || Common.Utilities.isEmpty(item.Amount())) {
+                                    toastr.warning("数量或金额不能为空！！");
+                                    isReturn = true;
+                                }
+                            });
+                            if (isReturn) {
+                                app.loading(false);
+                                return false;
                             }
-
                         }
 
                         DeleteDataList3.forEach(function (line) {
@@ -276,18 +353,19 @@ define(['Enumerator', 'PerformanceModel'],
                         });
 
                         Common.Utilities.ajax("api/Performance/Save", ko.toJSON(handleDataList), function (response) {
-
                             self.PerformanceGridView.refresh();
-
                             app.loading(false);
-                            toastr.success('保存成功!'); app.loading(false);
+                            toastr.success('保存成功!');
+                            self.selectedList([]);
+                            DeleteDataList3 = [];
+                            self.IsDelete(false);
                         }, function (error) {
                             app.message(error);
                         });
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //查找事件
                 self.searchEvent = function (columnName, fieldValue) {
