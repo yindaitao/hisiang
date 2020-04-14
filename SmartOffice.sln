@@ -160,6 +160,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Staff", "Staff", "{69AA744B
 		DataStructures\Staff\SalaryAdjust.xml = DataStructures\Staff\SalaryAdjust.xml
 		DataStructures\Staff\StaffContract.xml = DataStructures\Staff\StaffContract.xml
 		DataStructures\Staff\Transfer.xml = DataStructures\Staff\Transfer.xml
+		DataStructures\Staff\UsersSystemSettings.xml = DataStructures\Staff\UsersSystemSettings.xml
 		WorkReport.xml = WorkReport.xml
 	EndProjectSection
 EndProject

@@ -74,7 +74,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        
+
                                                         <div class="col-sm-4">
                                                             <div class="col-sm-4">
                                                                 <label class="control-label">问题类型</label>
@@ -130,84 +130,118 @@
 
 
                                                     </div>
-                                                        <div class="row">
+                                                    <div class="row">
 
 
-                                                            <div class="col-sm-16">
-                                                                
+                                                        <div class="col-sm-16">
 
-                                                                
-                                                                    <div class="col-sm-1">
-                                                                        <label class="control-label">标题</label>
-                                                                    </div>
-                                                                
-                                                                <div class="col-sm-11">
-                                                                    <div class="input-class">
-                                                                        <input class="form-control input-text input-xs" type="text" placeholder="问题标题" data-bind="value:Question.Caption,valueUpdate:'afterkeydown'" />
-                                                                    </div>
-                                                                </div>
 
+
+                                                            <div class="col-sm-1">
+                                                                <label class="control-label">标题</label>
                                                             </div>
-                                                        </div>
-                                                        <div class="row">
 
-                                                            <div class="col-sm-4">
-                                                                <div class="col-sm-4">
-                                                                    <label class="control-label">指定解决人</label>
+                                                            <div class="col-sm-11">
+                                                                <div class="input-class">
+                                                                    <input class="form-control input-text input-xs" type="text" placeholder="问题标题" data-bind="value:Question.Caption,valueUpdate:'afterkeydown'" />
                                                                 </div>
-                                                                <div class="col-sm-7">
-                                                                    <div class="input-class">
+                                                            </div>
 
-                                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox_SolverName'
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+
+                                                        <div class="col-sm-4">
+                                                            <div class="col-sm-4">
+                                                                <label class="control-label">指定解决人</label>
+                                                            </div>
+                                                            <div class="col-sm-7">
+                                                                <div class="input-class">
+
+                                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox_SolverName'
                                ,bindField:Question.SolverName
                                ,bindTitle:'提出人'
                                ,selectEvent:selectUserEvent1.bind(Question,Question,null)
                                ,changedEvent:changeUserEvent1.bind(Question,Question)">
-                                                                        </my-inputselectbox>
-                                                                    </div>
+                                                                    </my-inputselectbox>
                                                                 </div>
                                                             </div>
-
-
-                                                            <div class="col-sm-4">
-                                                                <div class="col-sm-4">
-                                                                    <label class="control-label">开始解决时间</label>
-                                                                </div>
-                                                                <div class="col-sm-7">
-                                                                    <div class="input-class">
-
-                                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox_StartWorkDatetime',
-                                                       bindField:Question.StartWorkDatetime,bindTitle:'开始解决时间',bindSelectType:'Minute'">
-                                                                        </my-inputdatebox>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-
-
-                                                            <div class="col-sm-4">
-                                                                <div class="col-sm-4">
-                                                                    <label class="control-label">预计解决时间</label>
-                                                                </div>
-                                                                <div class="col-sm-7">
-                                                                    <div class="input-class">
-
-                                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox_EstimateDatetime',
-                                                       bindField:Question.EstimateDatetime,bindTitle:'预计解决时间',bindSelectType:'Minute'">
-                                                                        </my-inputdatebox>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-
-
-
-
                                                         </div>
-                                                        
+
+
+                                                        <div class="col-sm-4">
+                                                            <div class="col-sm-4">
+                                                                <label class="control-label">开始解决时间</label>
+                                                            </div>
+                                                            <div class="col-sm-7">
+                                                                <div class="input-class">
+
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox_StartWorkDatetime',
+                                                       bindField:Question.StartWorkDatetime,bindTitle:'开始解决时间',bindSelectType:'Minute'">
+                                                                    </my-inputdatebox>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+
+
+                                                        <div class="col-sm-4">
+                                                            <div class="col-sm-4">
+                                                                <label class="control-label">预计解决时间</label>
+                                                            </div>
+                                                            <div class="col-sm-7">
+                                                                <div class="input-class">
+
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox_EstimateDatetime',
+                                                       bindField:Question.EstimateDatetime,bindTitle:'预计解决时间',bindSelectType:'Minute'">
+                                                                    </my-inputdatebox>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+
+
 
 
                                                     </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-4">
+                                                            <div class="col-sm-4">
+                                                                <label class="control-label">实际解决人</label>
+                                                            </div>
+                                                            <div class="col-sm-7">
+                                                                <div class="input-class">
+
+                                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox_SolverSureName'
+                               ,bindField:Question.SolverSureName
+                               ,bindTitle:'实际解决人'
+                               ,selectEvent:selectUserEvent2.bind(Question,Question,null)
+                               ,changedEvent:changeUserEvent2.bind(Question,Question)">
+                                                                    </my-inputselectbox>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-sm-4">
+                                                            <div class="col-sm-4">
+                                                                <label class="control-label">解决时间</label>
+                                                            </div>
+                                                            <div class="col-sm-7">
+                                                                <div class="input-class">
+
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox_SolveDatetime',
+                                                       bindField:Question.SolveDatetime,bindTitle:'解决时间',bindSelectType:'Minute'">
+                                                                    </my-inputdatebox>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+
+                                                    </div>
+
+
+
+                                                </div>
                                                     <!--<div class="col-sm-2">
         <label class="control-label">问题描述</label>
     </div>
@@ -242,46 +276,13 @@
 
 
 
-                                        <div class="row">
-                                            <div class="col-sm-6">
-                                                <div class="col-sm-4">
-                                                    <label class="control-label">实际解决人</label>
-                                                </div>
-                                                <div class="col-sm-6">
-                                                    <div class="input-class">
-
-                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox_SolverSureName'
-                               ,bindField:Question.SolverSureName
-                               ,bindTitle:'实际解决人'
-                               ,selectEvent:selectUserEvent2.bind(Question,Question,null)
-                               ,changedEvent:changeUserEvent2.bind(Question,Question)">
-                                                        </my-inputselectbox>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-sm-6">
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">解决时间</label>
-                                                </div>
-                                                <div class="col-sm-6">
-                                                    <div class="input-class">
-
-                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox_SolveDatetime',
-                                                       bindField:Question.SolveDatetime,bindTitle:'解决时间',bindSelectType:'Minute'">
-                                                        </my-inputdatebox>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-
-                                        </div>
+                                        
 
                                         
 
 
                                             <div class="row">
-                                                <div class="input-class">
+                                                <div class="input-class-999">
                                                     <my-richeditor id="HtmlStringTemplate-richeditor_1"
                                                                    params="element:'HtmlStringTemplate-richeditor'
                                                                ,bindText:Question.Solution">
