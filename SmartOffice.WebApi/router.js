@@ -68,7 +68,7 @@
         CustomerWithListViewModel: "Views/Customer/CustomerWithListViewModel",
         ReceiptInvoiceRequestListViewModel: "Views/ReceiptInvoiceRequest/ReceiptInvoiceRequestListViewModel",
         ReceiptInvoiceListViewModel: "Views/ReceiptInvoice/ReceiptInvoiceListViewModel",
-        KnowladgeListViewModel: "Views/Knowladge/KnowladgeListViewModel",
+        KnowladgeListViewModel: "Views/Knowladge/KnowladgeListViewModel"
     }
 });
 define([
@@ -1034,7 +1034,18 @@ define([
                         }
                     });
                     break;
-                    
+                case "TransferList":
+                    //人事调动
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/StaffTransfer/StaffTransferList.html",
+                        factory: StaffTransferListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
                 default:
                     app.message("正在建设中……");
                     return;

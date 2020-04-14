@@ -294,7 +294,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 角色/岗位
         /// </summary>
-        [PropertyMapping(FieldName = "RoleId", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "RoleId", LeftField = "EmployeeId", RightField = "EmployeeId")]
+        [PropertyMapping(FieldName = "RoleId", DbType = typeof(String))]
         public System.String RoleId
         {
             get { return this.GetPropertyValue<System.String>("RoleId"); }
@@ -312,7 +312,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 事由
+        /// 岗位(手填)
+        /// </summary>
+        [PropertyMapping(FieldName = "WriteJobTitle", DbType = typeof(String))]
+        public System.String WriteJobTitle
+        {
+            get { return this.GetPropertyValue<System.String>("WriteJobTitle"); }
+            set { this.SetPropertyValue<System.String>("WriteJobTitle", value); }
+        }
+        
+        /// <summary>
+        /// 人事调动事由
         /// </summary>
         [PropertyMapping(FieldName = "Content", DbType = typeof(String))]
         public System.String Content
@@ -342,6 +352,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 新岗位(手填)
+        /// </summary>
+        [PropertyMapping(FieldName = "NewWriteJobTitle", DbType = typeof(String))]
+        public System.String NewWriteJobTitle
+        {
+            get { return this.GetPropertyValue<System.String>("NewWriteJobTitle"); }
+            set { this.SetPropertyValue<System.String>("NewWriteJobTitle", value); }
+        }
+        
+        /// <summary>
         /// 附件
         /// </summary>
         [PropertyMapping(FieldName = "Attachment", DbType = typeof(String))]
@@ -350,7 +370,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Attachment"); }
             set { this.SetPropertyValue<System.String>("Attachment", value); }
         }
-
+        
+        /// <summary>
+        /// 附件名称
+        /// </summary>
+        [PropertyMapping(FieldName = "AttachmentName", DbType = typeof(String))]
+        public System.String AttachmentName
+        {
+            get { return this.GetPropertyValue<System.String>("AttachmentName"); }
+            set { this.SetPropertyValue<System.String>("AttachmentName", value); }
+        }
+        
         /// <summary>
         /// 合同文件
         /// </summary>
@@ -360,7 +390,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("FilePath"); }
             set { this.SetPropertyValue<System.String>("FilePath", value); }
         }
-
+        
+        /// <summary>
+        /// 合同文件名称
+        /// </summary>
+        [PropertyMapping(FieldName = "FileName", DbType = typeof(String))]
+        public System.String FileName
+        {
+            get { return this.GetPropertyValue<System.String>("FileName"); }
+            set { this.SetPropertyValue<System.String>("FileName", value); }
+        }
+        
         /// <summary>
         /// UI状态
         /// </summary>

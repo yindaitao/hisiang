@@ -119,17 +119,15 @@ define(['Enumerator', 'StaffTransferModel', 'StaffTransferViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //关闭
             self.closing = function (data, event) {
                 var args = {
                     modelId: options.modelId
                 };
-                app.StaffTransferListClose(args);
+                app.TransferListClose(args);
             };
-
-            
 
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
