@@ -282,8 +282,9 @@ define(['Enumerator', 'QuestionModel'],
             //已解决
             self.solveEvent = function () {
                 try {
-                    self.Question.SolveDatetime((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                    self.Question.Closed("Yes");
+                    if (Common.Utilities.isEmpty(self.Question.SolveDatetime())) {
+                        self.Question.SolveDatetime((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                    }
                     self.saveEvent();
 
 
