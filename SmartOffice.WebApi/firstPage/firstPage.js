@@ -23,13 +23,13 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
 
         self.intvalueNotice = -1;
 
+        self.MsgContent = ko.observableArray([]);
+
+
         //首页提醒处理
         {
             //获取公告数据
             {
-
-                var MsgContent = ko.observableArray([]);
-
                 //获取公告数据
                 var noticeFunction = function (callback) {
                     var criteria = {
@@ -48,7 +48,7 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                         if (response.RecordCount > 0) {
                             ko.utils.arrayForEach(response.data, function (item, index) {
                                 item["Choosed"] = "N";
-                                MsgContent.push(item);
+                                self.MsgContent.push(item);
 
                             });
                             if (callback) {
@@ -63,52 +63,7 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
 
                 //公告执行
                 var noticeRunEvent = function () {
-                    var n = 0;
-                    Common.Utilities.InitNewObject(myModel.MessageRecords, MsgContent()[n], self.messageRecord);
-
-                    var width = $("#Notice").width();
-                    var widthContent = $("#NoticeContent").width();
-                    $("#NoticeContent").css({ left: width + 'px' });
-
-                    var left = width;
-                    self.intvalueNotice = setInterval(function () {
-                        left -= 0.95;
-                        $("#NoticeContent").css({ left: left + 'px' });
-                        var curleft = $("#Notice").css("left");
-                        if (left.Digits0() === -widthContent) {
-                            $("#NoticeContent").css({ left: width + 'px' });
-                            left = width;
-                            if (MsgContent().length > (n + 1)) {
-                                n++;
-                            }
-                            Common.Utilities.InitNewObject(myModel.MessageRecords, MsgContent()[n], self.messageRecord);
-                        }
-                    }, 50);
-                    $("#NoticeContent").mouseenter(function () {
-                        this.style.cursor = "pointer";
-                        clearInterval(self.intvalueNotice);
-                    });
-
-                    $("#NoticeContent").mouseleave(function () {
-                        self.intvalueNotice = -1;
-
-                        self.intvalueNotice = setInterval(function () {
-                            left -= 0.95;
-                            $("#NoticeContent").css({ left: left + 'px' });
-                            var curleft = $("#Notice").css("left");
-                            if (left.Digits0() === -widthContent) {
-                                $("#NoticeContent").css({ left: width + 'px' });
-                                left = width;
-                                if (MsgContent().length > (n + 1)) {
-                                    n++;
-                                }
-                                if (MsgContent().length === n) {
-                                    n = 0;
-                                }
-                                Common.Utilities.InitNewObject(myModel.MessageRecords, MsgContent()[n], self.messageRecord);
-                            }
-                        }, 50);
-                    });
+                    $('.str1').liMarquee();
                 };
 
                 self.openMesEvent = function (line) {
@@ -327,6 +282,7 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                 };
             }
 
+
         }
 
         //自执行
@@ -343,8 +299,8 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
             balanceFunction();
             //借款
             borrowFunction();
-        })();
 
+        })();
 
         self.dataloading = function () {
 
@@ -360,8 +316,8 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
             balanceFunction();
             //借款
             borrowFunction();
-        }
+        };
 
-    }
+    };
     return selfPageViewModel;
 });

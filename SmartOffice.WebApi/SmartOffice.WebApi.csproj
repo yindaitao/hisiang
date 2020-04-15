@@ -329,6 +329,7 @@
     <Content Include="Platform\MPQRCode.html" />
     <Content Include="Platform\VideoMeetting.html" />
     <Content Include="Platform\QRCode.html" />
+    <Content Include="plugins\NewsTicker\liMarquee.css" />
     <Content Include="plugins\qrcode\qrcode.js" />
     <Content Include="plugins\qrcode\qrcode.min.js" />
     <Content Include="plugins\splitter\jquery.splitter.css" />
@@ -342,6 +343,7 @@
     <Content Include="publicPage\qrcode.html" />
     <Content Include="publicPage\uploader.html" />
     <Content Include="publicPage\uploader.js" />
+    <Content Include="Scripts\NewsTicker\jquery.liMarquee.js" />
     <Content Include="Scripts\splitter\jquery.splitter-0.14.0.js" />
     <Content Include="Scripts\toastr\toastr.css" />
     <Content Include="Scripts\toastr\toastr.min.css" />
