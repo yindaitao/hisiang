@@ -12,7 +12,7 @@ namespace SmartOffice.Approve.Gushan
     public class Approve : ApproveService
     {
 
-        public override void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string ApprovalComments = null, Stream fileStream = null)
+        public override void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string ApprovalComments, Stream fileStream)
         {
             var gsUrl = AppSettings("gsUrl");
             var gsUser = AppSettings("gsUser");
@@ -28,7 +28,8 @@ namespace SmartOffice.Approve.Gushan
                         {
                             DocSerialNo = BusinessOrderNo,
                             ApproveStatus = ApproveStatus,
-                            ApprovalComments= ApprovalComments
+                            ApprovalComments= ApprovalComments,
+                            filename= fileStream
                         };
                         var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
                         var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(gsUrl + "/api/Contract/Approve", json, "application/json", true);
