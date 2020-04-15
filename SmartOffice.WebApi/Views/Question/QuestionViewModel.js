@@ -285,6 +285,7 @@ define(['Enumerator', 'QuestionModel'],
                     if (Common.Utilities.isEmpty(self.Question.SolveDatetime())) {
                         self.Question.SolveDatetime((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                     }
+                    self.Question.Closed("Yes");
                     self.saveEvent();
 
 
