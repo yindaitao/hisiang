@@ -32,6 +32,7 @@ namespace SmartOffice.Approve.Gushan
                             filename= fileStream
                         };
                         var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                        Logger.Writer("传出的内容"+ json);
                         var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(gsUrl + "/api/Contract/Approve", json, "application/json", true);
                         
                         Logger.Writer("请求地址：" + gsUrl + "/api/Contract/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
