@@ -544,7 +544,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                     //水单上传文件
                     self.uploadComplatedEvent = function (obj, fileObject) {
                         try {
-                            obj.Attachments(fileObject[0].filePath);
+                            console.log(fileObject);
+                            obj.Attachments(fileObject.filePath);
                         } catch (e) {
                             app.message(e);
                         }
