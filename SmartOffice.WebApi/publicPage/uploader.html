@@ -61,7 +61,7 @@
             </div>
             <div class="panel-body text-center">
                 <div data-bind="if:isComplated()===false">
-                    <button class="btn btn-primary" data-bind="click:upload">开始上传</button>
+                    <button class="btn btn-primary" data-bind="click:upload,enable:isUploading()===false">开始上传</button>
                     <button class="btn btn-default" data-bind="click:cancel">取消</button>
                 </div>
                 <div data-bind="if:isComplated()===true">

@@ -8,6 +8,8 @@
         //上传文件集合
         self.fileList = ko.observableArray([]);
 
+        self.isUploading = ko.observable(false);
+
         //计算文件大小
         var getSize = function (size) {
             var fileSize = "0KB";
@@ -67,6 +69,7 @@
         //上传
         self.upload = function () {
             try {
+                self.isUploading(true);
                 self.fileList().forEach(function (obj) {
                     var fd = new FormData();
                     fd.append("data", obj.file, obj.fileName);
@@ -119,7 +122,7 @@
                     }).fail(function (error) {
                         console.log(error.status);
                     });
-                })
+                });
             }
             catch (e) {
                 throw e;
