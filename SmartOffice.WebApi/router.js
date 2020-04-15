@@ -70,6 +70,7 @@
         ReceiptInvoiceListViewModel: "Views/ReceiptInvoice/ReceiptInvoiceListViewModel",
         KnowladgeListViewModel: "Views/Knowladge/KnowladgeListViewModel",
         RewardListViewModel: "Views/Reward/RewardListViewModel",
+        LeaveJobRequestListViewModel: "Views/LeaveJobRequest/LeaveJobRequestListViewModel"
     }
 });
 define([
@@ -141,6 +142,7 @@ define([
     'ReceiptInvoiceListViewModel',
     'KnowladgeListViewModel',
     'RewardListViewModel',
+    'LeaveJobRequestListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -210,7 +212,8 @@ define([
     ReceiptInvoiceRequestListViewModel,
     ReceiptInvoiceListViewModel,
     KnowladgeListViewModel,
-    RewardListViewModel
+    RewardListViewModel,
+    LeaveJobRequestListViewModel
 ) {
     return new function () {
         var self = this;
@@ -1068,6 +1071,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Reward/RewardList.html",
                         factory: RewardListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "LeaveJobRequestList":
+                    //奖励
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/LeaveJobRequest/LeaveJobRequestList.html",
+                        factory: LeaveJobRequestListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

@@ -178,6 +178,8 @@
     <Compile Include="JournalEntry\JournalEntryLineCashFlow.cs" />
     <Compile Include="JournalEntry\JournalEntryLineCashFlows.cs" />
     <Compile Include="JournalEntry\JournalEntryLines.cs" />
+    <Compile Include="LeaveJobRequest\ILeaveJobRequest.cs" />
+    <Compile Include="LeaveJobRequest\LeaveJobRequest.cs" />
     <Compile Include="MagicBox.System\Company\Company.cs" />
     <Compile Include="MagicBox.System\Company\ICompany.cs" />
     <Compile Include="Contact\Contact.cs" />

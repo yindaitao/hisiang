@@ -842,6 +842,22 @@ namespace MagicBox.BusinessLogic
                             }
                             #endregion
                             break;
+                        case "LeaveJobRequest":
+                            #region 转正申请
+                            switch ((bo as IApprove).ApproveStatus)
+                            {
+                                case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    var request = (bo as ILeaveJobRequest);
+                                    request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                    request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                    var ret = parser.Save<ILeaveJobRequest>(request);
+                                    if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                    break;
+                                default:
+                                    break;
+                            }
+                            #endregion
+                            break;
                         default:
                             break;
                     }

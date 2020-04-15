@@ -153,6 +153,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Staff", "Staff", "{69AA744B-543F-4777-9408-BB4F1C9294E1}"
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\Staff\Employee.xml = DataStructures\Staff\Employee.xml
+		DataStructures\Staff\LeaveJobRequest.xml = DataStructures\Staff\LeaveJobRequest.xml
 		DataStructures\Staff\Punish.xml = DataStructures\Staff\Punish.xml
 		Question.xml = Question.xml
 		DataStructures\Staff\RecruitRequest.xml = DataStructures\Staff\RecruitRequest.xml

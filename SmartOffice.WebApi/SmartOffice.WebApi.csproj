@@ -392,12 +392,18 @@
     <Content Include="Views\Event\EventViewModel.js" />
     <Content Include="Views\JournalEntry\JournalEntryViewModel.js" />
     <Content Include="Views\JournalEntry\JournalEntry.html" />
+    <Content Include="Views\LeaveJobRequest\LeaveJobRequest.css" />
+    <Content Include="Views\LeaveJobRequest\LeaveJobRequest.html" />
+    <Content Include="Views\LeaveJobRequest\LeaveJobRequestList.html" />
+    <Content Include="Views\LeaveJobRequest\LeaveJobRequestListViewModel.js" />
+    <Content Include="Views\LeaveJobRequest\LeaveJobRequestViewModel.js" />
     <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
     <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\JESettingCashFlowModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
     <Content Include="Views\Models\JESimulationDataModel.js" />
     <Content Include="Views\Models\JournalEntryModel.js" />
+    <Content Include="Views\Models\LeaveJobRequestModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceRequestModel.js" />
     <Content Include="Views\Models\RewardModel.js" />
@@ -991,6 +997,7 @@
     <Compile Include="Controllers\ContactController.cs" />
     <Compile Include="Controllers\IndustryController.cs" />
     <Compile Include="Controllers\KnowladgeController.cs" />
+    <Compile Include="Controllers\LeaveJobRequestController.cs" />
     <Compile Include="Controllers\MagicBox.System\DataAuthorizationController.cs" />
     <Compile Include="Controllers\MagicBox.System\DepBaseAuthorizationController.cs" />
     <Compile Include="Controllers\PropertyController.cs" />
