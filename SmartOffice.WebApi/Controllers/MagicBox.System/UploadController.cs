@@ -389,7 +389,7 @@ namespace MagicBox.Controllers
             catch (Exception e)
             {
                 Logger.Writer(e);
-                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, e);
+                return Request.CreateErrorResponse(HttpStatusCode.BadRequest, e);
             }
         }
 
