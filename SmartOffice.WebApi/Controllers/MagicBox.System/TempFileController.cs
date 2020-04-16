@@ -53,7 +53,8 @@ namespace MagicBox.Controllers
                 var result = manager.GetTempFile(code, CurrentUserId);
                 if (result != null)
                 {
-                    var invoiceResultString = UploadController.ImageParser(result.filePath, result.rawFileName.Split('.').LastOrDefault());
+                    var filePath = UploadController.urlconvertorlocal(result.filePath);
+                    var invoiceResultString = UploadController.ImageParser(filePath, result.rawFileName.Split('.').LastOrDefault());
                     return new WebApiResponse
                     {
                         RecordCount = 1,

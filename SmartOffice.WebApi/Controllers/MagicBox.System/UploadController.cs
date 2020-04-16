@@ -406,7 +406,7 @@ namespace MagicBox.Controllers
             var invoiceResultString = string.Empty;
             if (ConfigurationManager.AppSettings["isInvoiceImageParser"] != null && Convert.ToBoolean(ConfigurationManager.AppSettings["isInvoiceImageParser"]))
             {
-                filePath = UploadController.urlconvertorlocal(filePath);
+                Logger.Writer(filePath);
                 var base64String = string.Empty;
                 if (extension.Contains("pdf"))
                 {

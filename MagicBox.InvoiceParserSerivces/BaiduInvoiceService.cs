@@ -57,28 +57,35 @@ namespace MagicBox.InvoiceParserSerivces
         /// <returns></returns>
         public static string ImageParserForBase64String(string base64)
         {
-            var token = getAccessToken();// "[调用鉴权接口获取的token]";
-            var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<tokens>(token);
-            var access_token = objs.access_token;
+            try
+            {
+                var token = getAccessToken();// "[调用鉴权接口获取的token]";
+                var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<tokens>(token);
+                var access_token = objs.access_token;
 
-            var host = "https://aip.baidubce.com/rest/2.0/solution/v1/iocr/recognise/finance?access_token=" + access_token;
-            var request = (HttpWebRequest)WebRequest.Create(host);
-            request.ContentType = "application/x-www-form-urlencoded";
-            request.Method = "post";
-            request.KeepAlive = true;
+                var host = "https://aip.baidubce.com/rest/2.0/solution/v1/iocr/recognise/finance?access_token=" + access_token;
+                var request = (HttpWebRequest)WebRequest.Create(host);
+                request.ContentType = "application/x-www-form-urlencoded";
+                request.Method = "post";
+                request.KeepAlive = true;
 
-            //sadasdasd
-            int detectorId = 0;
-            var detector_bodys = "access_token=" + access_token + "&detectorId=" + detectorId + "&image=" + HttpUtility.UrlEncode(base64);
+                //sadasdasd
+                int detectorId = 0;
+                var detector_bodys = "access_token=" + access_token + "&detectorId=" + detectorId + "&image=" + HttpUtility.UrlEncode(base64);
 
-            byte[] btBodys = Encoding.UTF8.GetBytes(detector_bodys);
-            request.ContentLength = btBodys.Length;
-            request.GetRequestStream().Write(btBodys, 0, btBodys.Length);
-            HttpWebResponse response = (HttpWebResponse)request.GetResponse();
-            StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8);
-            string result = reader.ReadToEnd();
-            var resultObjJSONString = BaiduInvoiceService.JSONParser(result);
-            return resultObjJSONString;
+                byte[] btBodys = Encoding.UTF8.GetBytes(detector_bodys);
+                request.ContentLength = btBodys.Length;
+                request.GetRequestStream().Write(btBodys, 0, btBodys.Length);
+                HttpWebResponse response = (HttpWebResponse)request.GetResponse();
+                StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8);
+                string result = reader.ReadToEnd();
+                var resultObjJSONString = BaiduInvoiceService.JSONParser(result);
+                return resultObjJSONString;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
 
         private static String getFileBase64(String fileName)
