@@ -903,10 +903,17 @@ namespace MagicBox.BusinessLogic
                         {
                             Logger.Writer("文件路径："+ entity.AttachmentPath);
                             var fileName =AppDomain.CurrentDomain.BaseDirectory + entity.AttachmentPath.Replace("/","\\");
-                            Logger.Writer("文件路径：" + fileName);
-                            using (var fs = new FileStream(fileName, FileMode.Open))
+                            Logger.Writer("文件路径2222：" + fileName);
+                            using (var fs = new FileStream(fileName, FileMode.Open, System.IO.FileAccess.Read, FileShare.ReadWrite))
                             {
-                                instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), entity.ApprovalComments, fs);
+                                //var length = Convert.ToInt32(fs.Length);
+                                //var btyes = new byte[length];
+                                //string path = ((System.IO.FileStream)fs).Name;
+
+                                //fs.Read(btyes, 0,length);
+                                //var ms = new MemoryStream();
+                                //ms.Write(btyes, 0, length);
+                                instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), entity.ApprovalComments, fileName);
                             }
                         }
                         break;
