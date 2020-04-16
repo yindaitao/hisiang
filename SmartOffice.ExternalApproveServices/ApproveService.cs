@@ -9,7 +9,7 @@ namespace SmartOffice.ExternalApproveServices
 {
     public abstract class ApproveService : IApproveService
     {
-        public abstract void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string ApprovalComments = null, Stream fileStream = null);
+        public abstract void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string ApprovalComments = null, string path = null);
 
         /// <summary>
         /// 获取本地配置文件的值
@@ -25,5 +25,6 @@ namespace SmartOffice.ExternalApproveServices
             string value = System.Configuration.ConfigurationManager.OpenMappedExeConfiguration(map, 0).AppSettings.Settings[name].Value;
             return value;
         }
+
     }
 }
