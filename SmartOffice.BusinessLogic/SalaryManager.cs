@@ -486,7 +486,7 @@ namespace SmartOffice.BusinessLogic
                 var soluList = new List<SalarySolution>();
                 foreach (var item in retSolu.BusinessObjects.ToList())
                 {
-                    if (item.SalaryAuthorLines.Select(c => c.UserId == currentUserId.ToString()).ToList().Count > 0)
+                    if (item.SalaryAuthorLines.Where(c => c.UserId == currentUserId.ToString()).ToList().Count > 0)
                     {
                         soluList.Add(item);
                     }
