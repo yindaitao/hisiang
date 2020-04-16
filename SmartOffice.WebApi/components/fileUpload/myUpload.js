@@ -72,6 +72,7 @@ var myFileUploadViewModel = function (params) {
             }
 
             var input = $(element).next();
+            input.val("");
             $(input).unbind("change");
             if (self.myUploadType() === '.pdf') {
                 $(input).attr({ 'accept': '.pdf' });
