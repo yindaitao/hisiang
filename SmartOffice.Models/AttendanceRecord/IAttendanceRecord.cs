@@ -42,6 +42,21 @@ namespace SmartOffice.Models
         System.String  UserName { get; set; }
         
         /// <summary>
+        /// 工号
+        /// </summary>
+        System.String  EmployeeId { get; set; }
+        
+        /// <summary>
+        /// 记账公司编号
+        /// </summary>
+        System.String  InvCompanyId { get; set; }
+        
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
         /// 部门编码
         /// </summary>
         System.String  InvOrganizationCode { get; set; }
@@ -94,82 +109,82 @@ namespace SmartOffice.Models
         /// <summary>
         /// 请假
         /// </summary>
-        System.Decimal  Leave { get; set; }
+        System.Decimal?  Leave { get; set; }
         
         /// <summary>
         /// 病假
         /// </summary>
-        System.Decimal  SickLeave { get; set; }
+        System.Decimal?  SickLeave { get; set; }
         
         /// <summary>
         /// 事假
         /// </summary>
-        System.Decimal  PersonalLeave { get; set; }
+        System.Decimal?  PersonalLeave { get; set; }
         
         /// <summary>
         /// 旷工
         /// </summary>
-        System.Decimal  Absence { get; set; }
+        System.Decimal?  Absence { get; set; }
         
         /// <summary>
         /// 迟到
         /// </summary>
-        System.Decimal  Late { get; set; }
+        System.Decimal?  Late { get; set; }
         
         /// <summary>
         /// 早退
         /// </summary>
-        System.Decimal  Early { get; set; }
+        System.Decimal?  Early { get; set; }
         
         /// <summary>
         /// 出差天数
         /// </summary>
-        System.Decimal  GooutDays { get; set; }
+        System.Decimal?  GooutDays { get; set; }
         
         /// <summary>
         /// 应出勤天数
         /// </summary>
-        System.Decimal  StandardAttendanceCount { get; set; }
+        System.Decimal?  StandardAttendanceCount { get; set; }
         
         /// <summary>
         /// 实际勤天数
         /// </summary>
-        System.Decimal  ActualAttendanceCount { get; set; }
+        System.Decimal?  ActualAttendanceCount { get; set; }
         
         /// <summary>
         /// 正常班延时(小时)
         /// </summary>
-        System.Decimal  GExtraWorkHours { get; set; }
+        System.Decimal?  GExtraWorkHours { get; set; }
         
         /// <summary>
         /// 正常班延时餐补(次数)
         /// </summary>
-        System.Decimal  GExtraWorkMeal { get; set; }
+        System.Decimal?  GExtraWorkMeal { get; set; }
         
         /// <summary>
         /// 周末加班(小时)
         /// </summary>
-        System.Decimal  RExtraWorkHours { get; set; }
+        System.Decimal?  RExtraWorkHours { get; set; }
         
         /// <summary>
         /// 周末加班餐补(次数)
         /// </summary>
-        System.Decimal  RExtraWorkMeal { get; set; }
+        System.Decimal?  RExtraWorkMeal { get; set; }
         
         /// <summary>
         /// 节假日加班(小时)
         /// </summary>
-        System.Decimal  HExtraWorkHours { get; set; }
+        System.Decimal?  HExtraWorkHours { get; set; }
         
         /// <summary>
         /// 节假日加班餐补(次数)
         /// </summary>
-        System.Decimal  HExtraWorkMeal { get; set; }
+        System.Decimal?  HExtraWorkMeal { get; set; }
         
         /// <summary>
         /// 餐补（次数）
         /// </summary>
-        System.Decimal  Meals { get; set; }
+        System.Decimal?  Meals { get; set; }
         
         /// <summary>
         /// 数据来源
@@ -179,7 +194,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 加班费用合计
         /// </summary>
-        System.Decimal  ExtraWorkTotalMeal { get; set; }
+        System.Decimal?  ExtraWorkTotalMeal { get; set; }
         /// <summary>
         /// 选择查询类型[1:汇总,2:明细]
         /// </summary>

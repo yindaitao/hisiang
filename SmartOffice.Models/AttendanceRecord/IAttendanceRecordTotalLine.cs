@@ -49,77 +49,77 @@ namespace SmartOffice.Models
         /// <summary>
         /// 请假
         /// </summary>
-        System.Decimal  Leave { get; set; }
+        System.Decimal?  Leave { get; set; }
         
         /// <summary>
         /// 病假
         /// </summary>
-        System.Decimal  SickLeave { get; set; }
+        System.Decimal?  SickLeave { get; set; }
         
         /// <summary>
         /// 事假
         /// </summary>
-        System.Decimal  PersonalLeave { get; set; }
+        System.Decimal?  PersonalLeave { get; set; }
         
         /// <summary>
         /// 旷工
         /// </summary>
-        System.Decimal  Absence { get; set; }
+        System.Decimal?  Absence { get; set; }
         
         /// <summary>
         /// 迟到
         /// </summary>
-        System.Decimal  Late { get; set; }
+        System.Decimal?  Late { get; set; }
         
         /// <summary>
         /// 早退
         /// </summary>
-        System.Decimal  Early { get; set; }
+        System.Decimal?  Early { get; set; }
         
         /// <summary>
         /// 应出勤天数
         /// </summary>
-        System.Decimal  StandardAttendanceCount { get; set; }
+        System.Decimal?  StandardAttendanceCount { get; set; }
         
         /// <summary>
         /// 实际勤天数
         /// </summary>
-        System.Decimal  ActualAttendanceCount { get; set; }
+        System.Decimal?  ActualAttendanceCount { get; set; }
         
         /// <summary>
         /// 正常班延时(小时)
         /// </summary>
-        System.Decimal  GExtraWorkHours { get; set; }
+        System.Decimal?  GExtraWorkHours { get; set; }
         
         /// <summary>
         /// 正常班延时(费用-元)
         /// </summary>
-        System.Decimal  GExtraWorkMeal { get; set; }
+        System.Decimal?  GExtraWorkMeal { get; set; }
         
         /// <summary>
         /// 周末加班(小时)
         /// </summary>
-        System.Decimal  RExtraWorkHours { get; set; }
+        System.Decimal?  RExtraWorkHours { get; set; }
         
         /// <summary>
         /// 周末加班(费用-元)
         /// </summary>
-        System.Decimal  RExtraWorkMeal { get; set; }
+        System.Decimal?  RExtraWorkMeal { get; set; }
         
         /// <summary>
         /// 节假日加班(小时)
         /// </summary>
-        System.Decimal  HExtraWorkHours { get; set; }
+        System.Decimal?  HExtraWorkHours { get; set; }
         
         /// <summary>
         /// 节假日加班(费用-元)
         /// </summary>
-        System.Decimal  HExtraWorkMeal { get; set; }
+        System.Decimal?  HExtraWorkMeal { get; set; }
         
         /// <summary>
         /// 加班费用合计
         /// </summary>
-        System.Decimal  ExtraWorkTotalMeal { get; set; }
+        System.Decimal?  ExtraWorkTotalMeal { get; set; }
         
         #endregion
         #region Collection

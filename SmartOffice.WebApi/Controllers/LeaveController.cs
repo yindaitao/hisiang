@@ -31,7 +31,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new LeaveManager();
-                return manager.APIController(request, CurrentUserId, "Leave");
+                return manager.APIController(request, CurrentUserId, "Leave", "CreatorId");
             }
             catch (Exception ex)
             {

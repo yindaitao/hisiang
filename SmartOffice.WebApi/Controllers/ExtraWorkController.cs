@@ -28,7 +28,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new ExtraWorkManager();
-                return manager.APIController(request, CurrentUserId, "ExtraWork");
+                return manager.APIController(request, CurrentUserId, "ExtraWork", "CreatorId");
                 //return manager.GetRecordsForCurrentUser(request, CurrentUserId);
             }
             catch (Exception ex)

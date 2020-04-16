@@ -111,10 +111,10 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        public WebApiResponse GetRecordsForDepartmentLeader(WebApiRequest request, int currentUserId)
+        public WebApiResponse GetRecordsForDepartmentLeader(WebApiRequest request, int currentUserId, string FieldName)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            return GetRecordsForDepartmentLeader(cri, currentUserId, request.type);
+            return GetRecordsForDepartmentLeader(cri, currentUserId, FieldName, request.type);
         }
 
         /// <summary>
@@ -124,7 +124,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="currentUserId"></param>
         /// <param name="type"></param>
         /// <returns></returns>
-        public WebApiResponse GetRecordsForDepartmentLeader(Criteria cri, int currentUserId, RequestType? type = null)
+        public WebApiResponse GetRecordsForDepartmentLeader(Criteria cri, int currentUserId, string FieldName, RequestType? type = null)
         {
             var parser = new BusinessObjectParser();
             var user = UserManager.GetUser(currentUserId);
@@ -136,7 +136,7 @@ namespace MagicBox.BusinessLogic
             }
             if (type != RequestType.SearchApproved)
             {
-                GetCriteria(ref cri, list);
+                GetCriteria(ref cri, list, FieldName);
             }
             var response = Search(cri);
             return response;
@@ -147,10 +147,10 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        public WebApiResponse GetRecordsForBranchLeader(WebApiRequest request, int currentUserId)
+        public WebApiResponse GetRecordsForBranchLeader(WebApiRequest request, int currentUserId, string FieldName)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            return GetRecordsForBranchLeader(cri, currentUserId, request.type);
+            return GetRecordsForBranchLeader(cri, currentUserId, FieldName, request.type);
         }
 
         /// <summary>
@@ -160,7 +160,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="currentUserId"></param>
         /// <param name="type"></param>
         /// <returns></returns>
-        public WebApiResponse GetRecordsForBranchLeader(Criteria cri, int currentUserId, RequestType? type = null)
+        public WebApiResponse GetRecordsForBranchLeader(Criteria cri, int currentUserId, string FieldName, RequestType? type = null)
         {
             var parser = new BusinessObjectParser();
             var user = EmployeeManager.GetEmployee(currentUserId);
@@ -172,7 +172,7 @@ namespace MagicBox.BusinessLogic
             }
             if (type != RequestType.SearchApproved)
             {
-                GetCriteria(ref cri, list);
+                GetCriteria(ref cri, list, FieldName);
             }
             var response = Search(cri);
             return response;
@@ -183,7 +183,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="cri"></param>
         /// <param name="list"></param>
-        public void GetCriteria(ref Criteria cri, List<Employee> list)
+        public void GetCriteria(ref Criteria cri, List<Employee> list, string FieldName)
         {
             var lastCon = cri.Conditions.LastOrDefault();
             if (lastCon != null) lastCon.Relationship = Relationship.AND;
@@ -197,9 +197,9 @@ namespace MagicBox.BusinessLogic
                 if (list.Count == 1)
                 {
                     var con = cri.Conditions.New();
-                    con.FieldName = "CreatorId";
+                    con.FieldName = FieldName;
                     con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = item.UserId;
+                    con.ConditionValue = item.GetType().GetProperty(FieldName).GetValue(item, null);
                     con.Relationship = Relationship.AND;
                 }
                 if (list.Count == 2)
@@ -209,9 +209,9 @@ namespace MagicBox.BusinessLogic
                     {
                         var con = cri.Conditions.New();
                         con.BracketOpenNum = 1;
-                        con.FieldName = "CreatorId";
+                        con.FieldName = FieldName;
                         con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = item.UserId;
+                        con.ConditionValue = item.GetType().GetProperty(FieldName).GetValue(item, null);
                         con.Relationship = Relationship.OR;
                     }
                     #endregion
@@ -221,9 +221,9 @@ namespace MagicBox.BusinessLogic
                     {
                         var con = cri.Conditions.New();
                         con.BracketCloseNum = 1;
-                        con.FieldName = "CreatorId";
+                        con.FieldName = FieldName;
                         con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = item.UserId;
+                        con.ConditionValue = item.GetType().GetProperty(FieldName).GetValue(item, null);
                         con.Relationship = Relationship.AND;
                     }
                     #endregion
@@ -235,9 +235,9 @@ namespace MagicBox.BusinessLogic
                     {
                         var con = cri.Conditions.New();
                         con.BracketOpenNum = 1;
-                        con.FieldName = "CreatorId";
+                        con.FieldName = FieldName;
                         con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = item.UserId;
+                        con.ConditionValue = item.GetType().GetProperty(FieldName).GetValue(item, null);
                         con.Relationship = Relationship.OR;
                     }
                     #endregion
@@ -247,9 +247,9 @@ namespace MagicBox.BusinessLogic
                     {
                         var con = cri.Conditions.New();
                         con.BracketCloseNum = 1;
-                        con.FieldName = "CreatorId";
+                        con.FieldName = FieldName;
                         con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = item.UserId;
+                        con.ConditionValue = item.GetType().GetProperty(FieldName).GetValue(item, null);
                         con.Relationship = Relationship.AND;
                     }
                     #endregion
@@ -258,9 +258,9 @@ namespace MagicBox.BusinessLogic
                     else
                     {
                         var con = cri.Conditions.New();
-                        con.FieldName = "CreatorId";
+                        con.FieldName = FieldName;
                         con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = item.UserId;
+                        con.ConditionValue = item.GetType().GetProperty(FieldName).GetValue(item, null);
                         con.Relationship = Relationship.OR;
                     }
                     #endregion
@@ -288,7 +288,7 @@ namespace MagicBox.BusinessLogic
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = CompanyId;
             var ret = parser.Search<Employee>(cri);
-            if (!ret.ResultFlag)
+            if (ret.ResultFlag)
             {
                 list = ret.BusinessObjects.ToList();
             }
@@ -301,7 +301,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="currentUserId"></param>
         /// <param name="ModuleType"></param>
         /// <returns></returns>
-        public WebApiResponse APIController(WebApiRequest request, int CurrentUserId, string ModuleType)
+        public WebApiResponse APIController(WebApiRequest request, int CurrentUserId, string ModuleType, string FieldName)
         {
             try
             {
@@ -348,9 +348,9 @@ namespace MagicBox.BusinessLogic
                         case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.Company:
                             return GetRecordsForCompany(request, CurrentUserId);
                         case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.InvCompany:
-                            return GetRecordsForBranchLeader(request, CurrentUserId);
+                            return GetRecordsForBranchLeader(request, CurrentUserId, FieldName);
                         case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.Department:
-                            return GetRecordsForDepartmentLeader(request, CurrentUserId);
+                            return GetRecordsForDepartmentLeader(request, CurrentUserId, FieldName);
                         case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.Self:
                             return GetRecordsForCurrentUser(request, CurrentUserId);
                         default:

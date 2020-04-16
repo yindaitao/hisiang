@@ -28,7 +28,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new PerformanceManager();
-                var result= manager.APIController(request,CurrentUserId, "Performance");
+                var result = manager.APIController(request, CurrentUserId, "Performance", "EmployeeId");
                 return result;
             }
             catch (Exception ex)
@@ -78,6 +78,6 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
-        
+
     }
 }

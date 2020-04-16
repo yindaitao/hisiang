@@ -171,150 +171,150 @@ namespace SmartOffice.Models
         /// 请假
         /// </summary>
         [PropertyMapping(FieldName = "Leave", DbType = typeof(Decimal))]
-        public System.Decimal Leave
+        public System.Decimal? Leave
         {
-            get { return this.GetPropertyValue<System.Decimal>("Leave"); }
-            set { this.SetPropertyValue<System.Decimal>("Leave", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("Leave"); }
+            set { this.SetPropertyValue<System.Decimal?>("Leave", value); }
         }
         
         /// <summary>
         /// 病假
         /// </summary>
         [PropertyMapping(FieldName = "SickLeave", DbType = typeof(Decimal))]
-        public System.Decimal SickLeave
+        public System.Decimal? SickLeave
         {
-            get { return this.GetPropertyValue<System.Decimal>("SickLeave"); }
-            set { this.SetPropertyValue<System.Decimal>("SickLeave", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("SickLeave"); }
+            set { this.SetPropertyValue<System.Decimal?>("SickLeave", value); }
         }
         
         /// <summary>
         /// 事假
         /// </summary>
         [PropertyMapping(FieldName = "PersonalLeave", DbType = typeof(Decimal))]
-        public System.Decimal PersonalLeave
+        public System.Decimal? PersonalLeave
         {
-            get { return this.GetPropertyValue<System.Decimal>("PersonalLeave"); }
-            set { this.SetPropertyValue<System.Decimal>("PersonalLeave", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("PersonalLeave"); }
+            set { this.SetPropertyValue<System.Decimal?>("PersonalLeave", value); }
         }
         
         /// <summary>
         /// 旷工
         /// </summary>
         [PropertyMapping(FieldName = "Absence", DbType = typeof(Decimal))]
-        public System.Decimal Absence
+        public System.Decimal? Absence
         {
-            get { return this.GetPropertyValue<System.Decimal>("Absence"); }
-            set { this.SetPropertyValue<System.Decimal>("Absence", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("Absence"); }
+            set { this.SetPropertyValue<System.Decimal?>("Absence", value); }
         }
         
         /// <summary>
         /// 迟到
         /// </summary>
         [PropertyMapping(FieldName = "Late", DbType = typeof(Decimal))]
-        public System.Decimal Late
+        public System.Decimal? Late
         {
-            get { return this.GetPropertyValue<System.Decimal>("Late"); }
-            set { this.SetPropertyValue<System.Decimal>("Late", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("Late"); }
+            set { this.SetPropertyValue<System.Decimal?>("Late", value); }
         }
         
         /// <summary>
         /// 早退
         /// </summary>
         [PropertyMapping(FieldName = "Early", DbType = typeof(Decimal))]
-        public System.Decimal Early
+        public System.Decimal? Early
         {
-            get { return this.GetPropertyValue<System.Decimal>("Early"); }
-            set { this.SetPropertyValue<System.Decimal>("Early", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("Early"); }
+            set { this.SetPropertyValue<System.Decimal?>("Early", value); }
         }
         
         /// <summary>
         /// 应出勤天数
         /// </summary>
         [PropertyMapping(FieldName = "StandardAttendanceCount", DbType = typeof(Decimal))]
-        public System.Decimal StandardAttendanceCount
+        public System.Decimal? StandardAttendanceCount
         {
-            get { return this.GetPropertyValue<System.Decimal>("StandardAttendanceCount"); }
-            set { this.SetPropertyValue<System.Decimal>("StandardAttendanceCount", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("StandardAttendanceCount"); }
+            set { this.SetPropertyValue<System.Decimal?>("StandardAttendanceCount", value); }
         }
         
         /// <summary>
         /// 实际勤天数
         /// </summary>
         [PropertyMapping(FieldName = "ActualAttendanceCount", DbType = typeof(Decimal))]
-        public System.Decimal ActualAttendanceCount
+        public System.Decimal? ActualAttendanceCount
         {
-            get { return this.GetPropertyValue<System.Decimal>("ActualAttendanceCount"); }
-            set { this.SetPropertyValue<System.Decimal>("ActualAttendanceCount", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("ActualAttendanceCount"); }
+            set { this.SetPropertyValue<System.Decimal?>("ActualAttendanceCount", value); }
         }
         
         /// <summary>
         /// 正常班延时(小时)
         /// </summary>
         [PropertyMapping(FieldName = "GExtraWorkHours", DbType = typeof(Decimal))]
-        public System.Decimal GExtraWorkHours
+        public System.Decimal? GExtraWorkHours
         {
-            get { return this.GetPropertyValue<System.Decimal>("GExtraWorkHours"); }
-            set { this.SetPropertyValue<System.Decimal>("GExtraWorkHours", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("GExtraWorkHours"); }
+            set { this.SetPropertyValue<System.Decimal?>("GExtraWorkHours", value); }
         }
         
         /// <summary>
         /// 正常班延时(费用-元)
         /// </summary>
         [PropertyMapping(FieldName = "GExtraWorkMeal", DbType = typeof(Decimal))]
-        public System.Decimal GExtraWorkMeal
+        public System.Decimal? GExtraWorkMeal
         {
-            get { return this.GetPropertyValue<System.Decimal>("GExtraWorkMeal"); }
-            set { this.SetPropertyValue<System.Decimal>("GExtraWorkMeal", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("GExtraWorkMeal"); }
+            set { this.SetPropertyValue<System.Decimal?>("GExtraWorkMeal", value); }
         }
         
         /// <summary>
         /// 周末加班(小时)
         /// </summary>
         [PropertyMapping(FieldName = "RExtraWorkHours", DbType = typeof(Decimal))]
-        public System.Decimal RExtraWorkHours
+        public System.Decimal? RExtraWorkHours
         {
-            get { return this.GetPropertyValue<System.Decimal>("RExtraWorkHours"); }
-            set { this.SetPropertyValue<System.Decimal>("RExtraWorkHours", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("RExtraWorkHours"); }
+            set { this.SetPropertyValue<System.Decimal?>("RExtraWorkHours", value); }
         }
         
         /// <summary>
         /// 周末加班(费用-元)
         /// </summary>
         [PropertyMapping(FieldName = "RExtraWorkMeal", DbType = typeof(Decimal))]
-        public System.Decimal RExtraWorkMeal
+        public System.Decimal? RExtraWorkMeal
         {
-            get { return this.GetPropertyValue<System.Decimal>("RExtraWorkMeal"); }
-            set { this.SetPropertyValue<System.Decimal>("RExtraWorkMeal", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("RExtraWorkMeal"); }
+            set { this.SetPropertyValue<System.Decimal?>("RExtraWorkMeal", value); }
         }
         
         /// <summary>
         /// 节假日加班(小时)
         /// </summary>
         [PropertyMapping(FieldName = "HExtraWorkHours", DbType = typeof(Decimal))]
-        public System.Decimal HExtraWorkHours
+        public System.Decimal? HExtraWorkHours
         {
-            get { return this.GetPropertyValue<System.Decimal>("HExtraWorkHours"); }
-            set { this.SetPropertyValue<System.Decimal>("HExtraWorkHours", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("HExtraWorkHours"); }
+            set { this.SetPropertyValue<System.Decimal?>("HExtraWorkHours", value); }
         }
         
         /// <summary>
         /// 节假日加班(费用-元)
         /// </summary>
         [PropertyMapping(FieldName = "HExtraWorkMeal", DbType = typeof(Decimal))]
-        public System.Decimal HExtraWorkMeal
+        public System.Decimal? HExtraWorkMeal
         {
-            get { return this.GetPropertyValue<System.Decimal>("HExtraWorkMeal"); }
-            set { this.SetPropertyValue<System.Decimal>("HExtraWorkMeal", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("HExtraWorkMeal"); }
+            set { this.SetPropertyValue<System.Decimal?>("HExtraWorkMeal", value); }
         }
         
         /// <summary>
         /// 加班费用合计
         /// </summary>
         [PropertyMapping(FieldName = "ExtraWorkTotalMeal", DbType = typeof(Decimal))]
-        public System.Decimal ExtraWorkTotalMeal
+        public System.Decimal? ExtraWorkTotalMeal
         {
-            get { return this.GetPropertyValue<System.Decimal>("ExtraWorkTotalMeal"); }
-            set { this.SetPropertyValue<System.Decimal>("ExtraWorkTotalMeal", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("ExtraWorkTotalMeal"); }
+            set { this.SetPropertyValue<System.Decimal?>("ExtraWorkTotalMeal", value); }
         }
         
         /// <summary>
