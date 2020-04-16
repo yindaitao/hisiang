@@ -130,6 +130,10 @@ namespace MagicBox.BusinessLogic
             var user = UserManager.GetUser(currentUserId);
             List<Employee> list = new List<Employee>();
             GetOrganizationAllUsers("D", user.OrganizationCode, parser, user.CompanyId, ref list);
+            if (list.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = null };
+            }
             if (type != RequestType.SearchApproved)
             {
                 GetCriteria(ref cri, list);
@@ -161,7 +165,11 @@ namespace MagicBox.BusinessLogic
             var parser = new BusinessObjectParser();
             var user = EmployeeManager.GetEmployee(currentUserId);
             List<Employee> list = new List<Employee>();
-            GetOrganizationAllUsers("B", user.OrganizationCode, parser, user.InvCompanyId, ref list);
+            GetOrganizationAllUsers("B", user.InvCompanyId, parser, user.CompanyId, ref list);
+            if (list.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = null };
+            }
             if (type != RequestType.SearchApproved)
             {
                 GetCriteria(ref cri, list);

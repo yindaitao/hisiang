@@ -779,7 +779,7 @@ namespace SmartOffice.BusinessLogic
         {
             var parser = new BusinessObjectParser();
             var user = UserManager.GetUser(CurrentUserId);
-            var dt = parser.ExecuteDataTable($"EXEC P_GetEveryEmployeeBaseSalaryItem  '{user.CompanyId}','{UserName}','{Organization}','{SalaryType}'");
+            var dt = parser.ExecuteDataTable($"EXEC P_GetEveryEmployeeBaseSalaryItem  '{user.CompanyId}','{UserName}','{Organization}','{SalaryType}','{CurrentUserId}'");
             return ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
         }
 
