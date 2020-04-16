@@ -464,6 +464,7 @@ namespace SmartOffice.BusinessLogic
                 var user = UserManager.GetUser(currentUserId);
                 var parser = new BusinessObjectParser();
                 var cri = new Criteria();
+                cri.LoadChildren = emLoadChildren.Load;
                 cri.PageIndex = request1.pageIndex.Value;
                 cri.RowsPerPage = request1.rowsPerPage.Value;
                 var con = cri.Conditions.New();
@@ -482,7 +483,18 @@ namespace SmartOffice.BusinessLogic
                 {
                     throw new Exception("查询薪资方案错误:" + retSolu.ResultMessage.ToString());
                 }
-                var soluList = retSolu.BusinessObjects.ToList();
+                var soluList = new List<SalarySolution>();
+                foreach (var item in retSolu.BusinessObjects.ToList())
+                {
+                    if (item.SalaryAuthorLines.Select(c => c.UserId == currentUserId.ToString()).ToList().Count > 0)
+                    {
+                        soluList.Add(item);
+                    }
+                }
+                if (soluList.Count <= 0)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = null };
+                }
                 #endregion
                 cri = MagicBoxSystemUtilities.AdpaterCriteria(request1);
                 cri.LoadChildren = emLoadChildren.NoLoad;
@@ -559,6 +571,8 @@ namespace SmartOffice.BusinessLogic
                     }
                     i++;
                 }
+
+
                 #endregion
                 con = cri.Conditions.New();
                 con.FieldName = "Year";
