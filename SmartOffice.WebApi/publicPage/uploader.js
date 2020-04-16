@@ -17,7 +17,7 @@
                 fileSize = (Math.round(size * 100 / (1024 * 1024 * 1024)) / 100).toString() + 'GB';
             if (size > 1024 * 1024 && size <= 1024 * 1024 * 1024)
                 fileSize = (Math.round(size * 100 / (1024 * 1024)) / 100).toString() + 'MB';
-            if (size <= 1024)
+            if (size <= 1024 * 1024)
                 fileSize = (Math.round(size * 100 / 1024) / 100).toString() + 'KB';
             return fileSize;
         }

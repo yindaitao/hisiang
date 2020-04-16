@@ -57,7 +57,7 @@ var myFileUploadViewModel = function (params) {
             fileSize = (Math.round(size * 100 / (1024 * 1024)) / 100).toString() + 'MB';
         if (size >= 1024 && size < 1024 * 1024)
             fileSize = (Math.round(size * 100 / 1024) / 100).toString() + 'KB';
-        if (size < 1024)
+        if (size < 1024 * 1024)
             fileSize = (Math.round(size * 100) / 100).toString() + 'B';
         return fileSize;
     }
