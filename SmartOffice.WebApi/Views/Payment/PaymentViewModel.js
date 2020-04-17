@@ -553,7 +553,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel'],
                                         var _self = msgSelf;
 
                                         //创建临时文件
-                                        Common.Utilities.ajaxAsync("api/TempFile/CreateTempFile", newString.toString());
+                                        Common.Utilities.ajaxAsync("api/Invoice/CreateTempFile", newString.toString());
                                         var delary = 0;
                                         //检查用户在手机端有没有上传
                                         intvalue = setInterval(function () {
@@ -563,7 +563,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel'],
                                                     clearInterval(intvalue);
                                                     _self.closing();
                                                 }
-                                                Common.Utilities.ajax("api/TempFile/GetTempFile", JSON.stringify(newString.toString()), function (response) {
+                                                Common.Utilities.ajax("api/Invoice/GetTempFile", JSON.stringify(newString.toString()), function (response) {
                                                     if (response.RecordCount >= 1) {
                                                         clearInterval(intvalue);
 

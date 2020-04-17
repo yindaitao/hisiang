@@ -85,7 +85,7 @@ define(
                                 var _self = msgSelf;
 
                                 //创建临时文件
-                                Common.Utilities.ajaxAsync("api/TempFile/CreateTempFile", newString.toString());
+                                Common.Utilities.ajaxAsync("api/Invoice/CreateTempFile", newString.toString());
                                 var delary = 0;
                                 //检查用户在手机端有没有上传
                                 intvalue = setInterval(function () {
@@ -95,7 +95,7 @@ define(
                                             clearInterval(intvalue);
                                             _self.closing();
                                         }
-                                        var response = Common.Utilities.ajaxAsync("api/TempFile/GetTempFile", newString.toString());
+                                        var response = Common.Utilities.ajaxAsync("api/Invoice/GetTempFile", newString.toString());
                                         if (response.RecordCount >= 1) {
                                             clearInterval(intvalue);
 
