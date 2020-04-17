@@ -29,6 +29,7 @@
         AlertListViewModel: "/MagicBox.System/Alert/AlertListViewModel",
         PrintReportListViewModel: "MagicBox.System/PrintReport/PrintReportListViewModel",
         WMTemplateListViewModel: "MagicBox.System/WMTemplate/WMTemplateListViewModel",
+        WeChatViewModel: "MagicBox.System/WeChat/WeChatViewModel",
         /*=====================================================================================*/
         router: "router"
     }
@@ -38,14 +39,14 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
     /*=====================================================================================*/
     "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'DepBaseAuthorizationViewModel', 'ApprovalNoteListViewModel',
     "ChatViewModel", "firstPageViewModel", "CompanyListViewModel", "MessageRecordsListModel", "RoleListViewModel", "BusinessObjectListViewModel",
-    'AlertListViewModel', 'PrintReportListViewModel', 'WMTemplateListViewModel'
+    'AlertListViewModel', 'PrintReportListViewModel', 'WMTemplateListViewModel', 'WeChatViewModel'
 ],
     function (Layout, MagicBoxGridview, zTreeSelect, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
         , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug, PersonalProfile
         /*=====================================================================================*/
         , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, DepBaseAuthorizationViewModel, ApprovalNoteListViewModel,
         ChatViewModel, firstPageViewModel, CompanyListViewModel, MessageRecordsListModel, RoleListViewModel, BusinessObjectListViewModel,
-        AlertListViewModel, PrintReportListViewModel, WMTemplateListViewModel
+        AlertListViewModel, PrintReportListViewModel, WMTemplateListViewModel, WeChatViewModel
     ) {
         return function Platform(app) {
             var self = this;
@@ -345,6 +346,18 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
                                 modelType: ModelCode,
                                 htmlURL: "MagicBox.System/WMTemplate/WMTemplateList.html",
                                 factory: WMTemplateListViewModel,
+                                initialize: function (mySelf) {
+                                    mySelf.initialize();
+                                }
+                            });
+                            break;
+                        case "WeChatMenu":
+                            //微信菜单管理
+                            app.register({
+                                modelId: modelId,
+                                modelType: ModelCode,
+                                htmlURL: "MagicBox.System/WeChat/WeChatMenu.html",
+                                factory: WeChatMenuViewModel,
                                 initialize: function (mySelf) {
                                     mySelf.initialize();
                                 }

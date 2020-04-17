@@ -251,6 +251,9 @@
     <Content Include="MagicBox.System\Role\Role.css" />
     <Content Include="MagicBox.System\Role\RoleList.html" />
     <Content Include="MagicBox.System\Role\RoleListViewModel.js" />
+    <Content Include="MagicBox.System\WeChat\WeChat.css" />
+    <Content Include="MagicBox.System\WeChat\WeChatMenu.html" />
+    <Content Include="MagicBox.System\WeChat\WeChatMenuViewModel.js" />
     <Content Include="PersonalProfile\PersonalProfile.css" />
     <Content Include="PersonalProfile\PersonalProfile.html" />
     <Content Include="PersonalProfile\PersonalProfile.js" />
@@ -1015,7 +1018,7 @@
     <Compile Include="Controllers\CustomerController.cs" />
     <Compile Include="Controllers\JournalEntryController.cs" />
     <Compile Include="Controllers\MagicBox.System\AlertController.cs" />
-    <Compile Include="Controllers\MagicBox.System\TempFileController.cs" />
+    <Compile Include="Controllers\MagicBox.System\InvoiceController.cs" />
     <Compile Include="Controllers\CollectionController.cs" />
     <Compile Include="Controllers\PaymentController.cs" />
     <Compile Include="Controllers\PerformanceController.cs" />

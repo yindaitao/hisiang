@@ -161,55 +161,34 @@ namespace MagicBox.Controllers
         [Obsolete]
         public IHttpActionResult MenuClick(string menuId)
         {
-            var url = System.Configuration.ConfigurationManager.AppSettings["url"];
+            var url = "http://www.sdmzk.com";
             try
             {
                 string code = System.Web.HttpContext.Current.Request.QueryString["code"];
                 Logger.Writer("code:" + code);
                 if (string.IsNullOrEmpty(code) == false)
                 {
-                    var acessToken = SDK.GetWeChatAccessToken(code);
-                    var openId = acessToken.openid;
-                    var user = UserManager.GetUserForWeChatOpenId(openId);
 
-                    if (user != null)
+                    string state = System.Web.HttpContext.Current.Request.QueryString["state"];
+                    switch (state)
                     {
-                        var MyCode = new Dictionary<string, string>()
-                        {
-                            //{"", userId}//键名必须为空
-                            { "UserID",user.UserId.ToString()},
-                            { "NowDate",DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")},
-                        };
-                        //CryptoHelper helper = new CryptoHelper();
-                        //string EncryptedCode = helper.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
-                        DESEncrypt encrypt = new DESEncrypt();
-                        string EncryptedCode = encrypt.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
-                        EncryptedCode = HttpUtility.UrlEncode(EncryptedCode);
-                        var userId = user.UserId;
-                        string state = System.Web.HttpContext.Current.Request.QueryString["state"];
-                        switch (state)
-                        {
-                            case "first":
-                                url = url + "/WeChat/#/pages/index/menu1/menu1?code=" + EncryptedCode;
-                                break;
-                            case "second":
-                                url = url + "/WeChat/#/pages/index/menu1/menu1?code=" + EncryptedCode;
-                                break;
-                            case "third":
-                                break;
-                        }
-                    }
-                    else//无此用户
-                    {
-                        url = url + "/WeChat/#/pages/index/menu1/menu1?code=" + code;
+                        case "first":
+                            url += "";
+                            break;
+                        case "second":
+                            url += "";
+                            break;
+                        case "third":
+                            url += "";
+                            break;
                     }
                 }
+                Logger.Writer("重定向地址：" + url);
             }
             catch (Exception ex)
             {
                 Logger.Writer(ex);
             }
-            Logger.Writer("重定向地址：" + url);
             return Redirect(url);
         }
 
@@ -249,7 +228,7 @@ namespace MagicBox.Controllers
             return null;
         }
 
-        
+
 
 
 
