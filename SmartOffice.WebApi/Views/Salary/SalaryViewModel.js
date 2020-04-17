@@ -7,11 +7,12 @@
         SalaryModel: "Views/Models/SalaryModel",
         SalaryDetailViewModel: "Views/Salary/SalaryDetailViewModel",
         EditSalaryDetailViewModel: "Views/Salary/EditSalaryDetailViewModel",
-        SalarySolutionModel: "Views/Models/SalarySolutionModel"
+        SalarySolutionModel: "Views/Models/SalarySolutionModel",
+        SalaryComputeViewModel: "Views/Models/SalaryComputeViewModel",
     }
 });
-define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel', 'EditSalaryDetailViewModel', 'SalarySolutionModel'],
-    function (Enumerator, SalaryStatusModel, SalaryModel, SalaryDetailViewModel, EditSalaryDetailViewModel, SalarySolutionModel) {
+define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel', 'EditSalaryDetailViewModel', 'SalarySolutionModel', 'SalaryComputeViewModel'],
+    function (Enumerator, SalaryStatusModel, SalaryModel, SalaryDetailViewModel, EditSalaryDetailViewModel, SalarySolutionModel, SalaryComputeViewModel) {
         var SalaryViewModel = function (app, options) {
             var self = this;
 
@@ -24,6 +25,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
             //Model
             var myModel = new SalaryStatusModel();
 
+            //
+            var mySalaryComputeViewModel = new SalaryComputeViewModel();
+
             //ModelEveryOne
             var myModelEveryOne = new SalaryModel();
 
@@ -32,6 +36,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
 
             //绑定对象到UI
             self.SalaryStatus = new myModel.SalaryStatus({});
+
+            //
+            self.SalaryComputeViewModel = new mySalaryComputeViewModel.SalaryComputeView({});
 
             //绑定对象到UIEveryOne
             self.Salary = new myModelEveryOne.Salary({});
@@ -72,6 +79,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
 
             //绑定对象到UI
             self.SalarySolutionList = ko.observableArray();
+
+            //绑定对象到UI
+            self.SalarySolutionViewList = ko.observableArray();
 
             //SalaryStatusList
             self.SalaryStatusList = ko.observableArray();
@@ -148,33 +158,6 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         tableId: self.modelId + "-gridview1"
                     });
 
-
-
-                    //gridView 加载数据
-                    self.SalarySolutionListGridView.dataLoading({
-                        url: "api/SalarySolution/GetRecordsByAuthor",
-                        model: mySalarySolutionModel.SalarySolution,
-                        models: self.SalarySolutionList,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" }
-                            ],
-                            Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
-                            ]
-                        },
-                        dataLoadCompleted: {
-                            state: "",
-                            Callback: function (state, module) {
-                                self.currentSolutionId(module()[module().length - 1].DocEntry());
-                                flagData(true);
-                            }
-                        }
-                    });
-
                     //gridView 初始化
                     self.SalaryGridView.initializer({
                         objectName: "SalaryGridView",
@@ -249,7 +232,37 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     app.message(e);
                 }
             };
+            {
 
+                /*薪资方案列表加载*/
+                self.LoadSalarySolutionList = function (value) {
+                    //gridView 加载数据
+                    app.loading(true);
+                    self.SalarySolutionListGridView.dataLoading({
+                        url: "api/SalaryComputeView/GetRecords",
+                        model: mySalaryComputeViewModel.SalaryComputeView,
+                        models: self.SalarySolutionViewList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: [
+                                { FieldName: "Year", Operation: "EQUAL", ConditionValue: value.substr(0, 4) },
+                                { FieldName: "Month", Operation: "EQUAL", ConditionValue: value.substr(5, 2) }
+                            ],
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        },
+                        dataLoadCompleted: {
+                            state: "",
+                            Callback: function (state, module) {
+                                //self.currentSolutionId(module()[module().length - 1].DocEntry());
+                                app.loading(false);
+                                flagData(true);
+                            }
+                        }
+                    });
+                };
+            }
             //按钮事件
             {
                 //获取薪资状态表数据
@@ -363,6 +376,25 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         //    date: value,
                         //    SalaryType: self.currentSalaryType()
                         //};
+                        self.LoadSalarySolutionList(value);
+                        /*var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                Conditions: [
+                                    { FieldName: "Year", Operation: "EQUAL", ConditionValue: value.substr(0, 4) },
+                                    { FieldName: "Month", Operation: "EQUAL", ConditionValue: value.substr(5, 2) }
+                                ]
+                            }
+                        };
+                        Common.Utilities.ajax("api/SalaryComputeView/GetRecords", JSON.stringify(criteria), function (response) {
+                            if (response.RecordCount >= 1) {
+                                console.log("返回的数据内容");
+                                console.log(response);
+                            }
+                        }, function (error) {
+                            app.message(error);
+                        });*/
+
 
                         //获取薪资明细
                         //self.fields([]);
