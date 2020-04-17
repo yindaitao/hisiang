@@ -100,6 +100,7 @@ namespace MagicBox.InvoiceParserSerivces
             var bmp = new Bitmap(img);
             using (MemoryStream ms = new MemoryStream())
             {
+                bmp.Save(ms, ImageFormat.Png);
                 byte[] arr = new byte[ms.Length];
                 ms.Position = 0;
                 ms.Read(arr, 0, (int)ms.Length);
@@ -155,13 +156,43 @@ namespace MagicBox.InvoiceParserSerivces
         /// <returns></returns>
         public static Image PDFToImage(string pdfPath)
         {
+
             //初始化一个PdfDocument类实例,并加载PDF文档
             var doc = new PdfDocument();
             doc.LoadFromFile(pdfPath);
 
             //将PDF页转换成Bitmap图形
-            var bmp = doc.SaveAsImage(doc.Pages.Count - 1);
+            var bmp = doc.SaveAsImage(0);
+
             return bmp;
+        }
+
+        /// <summary>
+        /// PDF转图片
+        /// </summary>
+        /// <param name="pdfPath"></param>
+        /// <param name="dpi"></param>
+        /// <returns></returns>
+        public static void PDFToImage(string pdfPath, string imagePath)
+        {
+            //初始化一个PdfDocument类实例,并加载PDF文档
+            var doc = new PdfDocument();
+            doc.LoadFromFile(pdfPath);
+
+            ////将PDF页转换成Bitmap图形
+            //doc.SaveToFile(imagePath);
+
+            // 遍历PDF每一页
+            for (int i = 0; i < doc.Pages.Count; i++)
+            {
+                //将PDF页转换成Bitmap图形
+                System.Drawing.Image bmp = doc.SaveAsImage(i);
+
+                //将Bitmap图形保存为Png格式的图片
+                string fileName = imagePath + string.Format("\\Page-{0}.png", i + 1);
+                bmp.Save(fileName, System.Drawing.Imaging.ImageFormat.Png);
+            }
+
         }
 
         #endregion

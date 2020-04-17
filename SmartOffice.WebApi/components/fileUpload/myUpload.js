@@ -145,7 +145,7 @@ var myFileUploadViewModel = function (params) {
                 }
                 var postURL = null;
                 if (self.myUploadType() === "invoice") {
-                    postURL = "api/Upload/invoice";
+                    postURL = "api/Invoice/invoice";
                 } else if (self.myUploadType() === "image") {
                     postURL = "api/Upload/PostImage";
                 } else if (self.myUploadType() === "dll") {

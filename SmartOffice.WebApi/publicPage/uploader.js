@@ -76,7 +76,7 @@
                     fd.append("name", obj.name);
                     fd.append("size", obj.fileSize);
 
-                    var url = location.origin + "/api/Upload/File" + location.search;
+                    var url = location.origin + "/api/Invoice/File" + location.search;
                     $.ajax({
                         url: url,
                         type: "POST",
