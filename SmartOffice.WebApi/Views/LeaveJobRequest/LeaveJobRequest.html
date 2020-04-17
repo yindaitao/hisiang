@@ -1,0 +1,182 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">离职申请</h4>
+                </div>
+
+                <div class="viewform-body small">
+                    <div class="LeaveJobRequest-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <!-- ko if:LeaveJobRequest.Approve()==='No'||Common.Utilities.isEmpty(LeaveJobRequest.Approve())||(LeaveJobRequest.Approve()==='Yes'&&LeaveJobRequest.ApproveStatus()==='Rejected')-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <!-- /ko -->
+                            </div>
+                            <div class="col-sm-6 text-right">
+                                <!-- ko if:LeaveJobRequest.Approve()==='Yes'&&LeaveJobRequest.ApproveStatus()==='Pending'-->
+                                <span class="label label-info label-tag-lg">审批中</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if: LeaveJobRequest.ApproveStatus()==='Rejected'&&(LeaveJobRequest.Closed()==='No' && LeaveJobRequest.DocStatus()==='Open') -->
+                                <span class="label label-warning label-tag-lg">已拒绝</span>
+                                <span data-bind="text:LeaveJobRequest.ApproveComments"></span>
+                                <!-- /ko -->
+                                <!-- ko if:LeaveJobRequest.ApproveStatus()==='Approved' -->
+                                <span class="label label-success label-tag-lg">已批准<span data-bind="text:LeaveJobRequest.PayDate"></span></span>
+                                <span data-bind="text:LeaveJobRequest.ApproveComments"></span>
+                                <!-- /ko -->
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">入取时间</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="入取时间" data-bind="value:LeaveJobRequest.InDate,valueUpdate:'afterkeydown'" />-->
+                                            <div class="input-class">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1',
+                                                       bindField:LeaveJobRequest.InDate,bindTitle:'入取时间'"></my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">离职时间</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="离职时间" data-bind="value:LeaveJobRequest.TransferDate,valueUpdate:'afterkeydown'" />-->
+                                            <div class="input-class">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2',
+                                                       bindField:LeaveJobRequest.TransferDate,bindTitle:'离职时间'"></my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="col-sm-12">
+                                        <div class="input-class">
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="合同文件" data-bind="value:LeaveJobRequest.FilePath,valueUpdate:'afterkeydown'" />-->
+                                            <!--<my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(LeaveJobRequest.Attachment())"
+                                                       params="element:'HtmlStringTemplate-upload'
+                                                                            ,title:'附件'
+                                                                            ,autoClosedUploadForm:true
+                                                                            ,successCallback:uploadComplatedEvent">
+                                            </my-upload>-->
+                                            <!-- ko if:Common.Utilities.isEmpty(LeaveJobRequest.Attachment()) -->
+                                            <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(LeaveJobRequest.Attachment())"
+                                                       params="element:'HtmlStringTemplate-upload'
+                                                        ,title:'附件'
+                                                        ,autoClosedUploadForm:true
+                                                        ,successCallback:uploadComplatedEvent.bind(LeaveJobRequest,LeaveJobRequest)">
+                                            </my-upload>
+                                            <!-- /ko -->
+                                            <!-- ko if:Common.Utilities.isEmpty(LeaveJobRequest.Attachment())===false -->
+                                            <div class="col-sm-1">
+                                                <label class="control-label">附件</label>
+                                            </div>
+                                            <div class="col-sm-11">
+                                                <div data-bind="visible:Common.Utilities.isEmpty(LeaveJobRequest.Attachment())===false">
+                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:LeaveJobRequest.Attachment,
+                                                    bindFilePath:LeaveJobRequest.FilePath">
+                                                    </my-fileuri>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">申请内容</label>
+                                </div>
+                                <div class="col-sm-11">
+                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="申请内容" data-bind="value:LeaveJobRequest.Content,valueUpdate:'afterkeydown'" />-->
+                                    <textarea class="form-control input-xs" rows="4" data-bind="value:LeaveJobRequest.Content,valueUpdate:'afterkeydown'" placeholder="申请内容"></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">备注</label>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="input-class">
+                                        <textarea class="form-control input-xs" rows="4" data-bind="value:LeaveJobRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-sm-2">
+                                        <div class="col-sm-5">
+                                            <label class="control-label">创建人</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:LeaveJobRequest.Creator,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">创建时间</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:LeaveJobRequest.CreateDate,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <div class="col-sm-5">
+                                            <label class="control-label">修改人</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:LeaveJobRequest.Updator,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">修改时间</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:LeaveJobRequest.UpdateDate,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="viewform-footer">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

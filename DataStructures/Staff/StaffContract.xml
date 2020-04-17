@@ -72,6 +72,8 @@
           <ValidValue Name="Draft" Value="D" Description="草稿"/>
           <ValidValue Name="Run" Value="R" Description="履约中"/>
           <ValidValue Name="Stop" Value="S" Description="已到期"/>
+          <ValidValue Name="CancelContract" Value="C" Description="已解除"/>
+          <ValidValue Name="TerminationOfcontract" Value="T" Description="已终止"/>
           <ValidValue Name="Invaild" Value="I" Description="作废"/>
         </ValidDataType>
       </Field>

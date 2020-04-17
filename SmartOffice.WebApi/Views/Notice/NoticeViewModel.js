@@ -80,7 +80,7 @@ define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry, Relationship: "AND" }
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.TargetEntry, Relationship: "AND" }
                                             ]
                                         }
                                     };

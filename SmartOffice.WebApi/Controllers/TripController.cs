@@ -28,7 +28,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new TripManager();
-                return manager.APIController(request, CurrentUserId, "Trip");
+                return manager.APIController(request, CurrentUserId, "Trip", "CreatorId");
                 //return manager.GetRecordsForCurrentUser(request, CurrentUserId);
             }
             catch (Exception ex)

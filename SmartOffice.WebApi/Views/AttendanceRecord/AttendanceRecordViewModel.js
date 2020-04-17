@@ -195,9 +195,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                                     data: {
                                         LoadChildren: "Load",
                                         Conditions: [
-                                            { FieldName: "SelectOrgCode", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgCode(), Relationship: "AND" },
-                                            { FieldName: "SelectOrgType", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgType(), Relationship: "AND" },
-                                            { FieldName: "SelectDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
+                                            { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
                                         ]
                                     }
                                 });
@@ -231,9 +229,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                                     data: {
                                         LoadChildren: "Load",
                                         Conditions: [
-                                            { FieldName: "SelectOrgCode", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgCode(), Relationship: "AND" },
-                                            { FieldName: "SelectOrgType", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgType(), Relationship: "AND" },
-                                            { FieldName: "SelectDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
+                                            { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
                                         ]
                                     }
                                 });
@@ -259,9 +255,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                     }
                     var conds = [];
                     self.Conditions = [
-                        { FieldName: "SelectOrgCode", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgCode(), Relationship: "AND" },
-                        { FieldName: "SelectOrgType", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgType(), Relationship: "AND" },
-                        { FieldName: "SelectDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
+                        { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
                     ];
                     if (!Common.Utilities.isEmpty(fieldValue)) {
                         if (Common.Utilities.isEmpty(columnName.Code)) {
@@ -351,7 +345,41 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                 self.searchEvent = function () { };
 
                 //高级查询按钮事件
-                self.advancedSearchEvent = function () { };
+                self.advancedSearchEvent = function (cons) {
+                    try {
+                        console.log(cons);
+                        var arr = [];
+                        ko.utils.arrayForEach(cons, function (item, index) {
+                            if (item.FieldName === 'DocStatusClosed') {
+                                if (item.ConditionValue === '未归档') {
+                                    arr.push({ FieldName: 'DocStatus', Operation: "EQUAL", ConditionValue: 'O', Relationship: "AND" });
+                                    arr.push({ FieldName: 'Closed', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
+                                }
+                                if (item.ConditionValue === '已归档') {
+                                    arr.push({ FieldName: 'DocStatus', Operation: "EQUAL", ConditionValue: 'C', Relationship: "AND" });
+                                    arr.push({ FieldName: 'Closed', Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
+                                }
+                            }
+                            else {
+                                arr.push({ FieldName: item.FieldName, Operation: item.Operation, ConditionValue: item.ConditionValue, Relationship: item.Relationship });
+                            }
+                        });
+
+                        cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(arr));
+                        //gridView 加载数据
+                        self.AttendanceRecordGridView.dataLoading({
+                            url: "api/AttendanceRecord/GetRecords",
+                            model: myModel.AttendanceRecord,
+                            models: self.AttendanceRecordList,
+                            data: {
+                                LoadChildren: "Load",
+                                Conditions: cons
+                            }
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
 
                 //发送用户确认
                 self.SendToUserConfirm = function () {

@@ -182,6 +182,8 @@
     <Compile Include="MagicBox.System\ApprovalOrder\ApprovalOrderUserLines.cs" />
     <Compile Include="MagicBox.System\ApprovalOrder\IApprovalOrderUserLine.cs" />
     <Compile Include="MagicBox.System\ApprovalOrder\IApprovalOrderUserLines.cs" />
+    <Compile Include="LeaveJobRequest\ILeaveJobRequest.cs" />
+    <Compile Include="LeaveJobRequest\LeaveJobRequest.cs" />
     <Compile Include="MagicBox.System\Company\Company.cs" />
     <Compile Include="MagicBox.System\Company\ICompany.cs" />
     <Compile Include="Contact\Contact.cs" />
