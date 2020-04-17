@@ -426,13 +426,13 @@ namespace MagicBox.BusinessLogic
             Entity.CompanyId = UserManager.GetUser(currentUserId).CompanyId;
             Entity.SourceType = MagicBoxEnumerator.emApproveType.External;
             var approveOrderEntry = CreateApproveFlow(parser, Entity, Entity.Creator);
-            var sss= new WebApiResponse()
+            var res= new WebApiResponse()
             {
                 RecordCount = 1,
                 data = approveOrderEntry
 
             };
-            return sss;
+            return res;
         }
 
         /// <summary>
