@@ -196,23 +196,56 @@
                                         <div class="col-md-4">
                                             <!-- ko if:SalaryStatus.Approve()==='No'-->
                                             <div class="row" style="margin-left:5px;margin-right:5px;">
-                                                <div class="col-sm-12">
-                                                    <button type="button" class="btn btn-primary btn-sm btn-block" data-bind="click:salaryCalculateEventNew">清除重算</button>
+                                                <div class="row">
+                                                    <div class="col-sm-12 text-success">
+                                                        <small>第一次计算薪资</small>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <button type="button" class="btn btn-success btn-sm btn-block light" data-bind="click:salaryCalculateEventNew">薪资计算</button>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="row margin-top-10" style="margin-left:5px;margin-right:5px;margin-top:2px;">
-                                                <div class="col-sm-12">
-                                                    <button type="button" class="btn btn-warning btn-sm btn-block" data-bind="click:salaryRecalculateEventNew">重新计算</button>
+                                                <div class="row">
+                                                    <div class="col-sm-12 text-primary">
+                                                        <small>清除计算记录重新计算薪资</small>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <button type="button" class="btn btn-primary btn-sm btn-block light" data-bind="click:salaryCalculateEventNew">清除重算</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row margin-top-10" style="margin-left:5px;margin-right:5px;margin-top:2px;">
+                                                <div class="row">
+                                                    <div class="col-sm-12 text-warning">
+                                                        <small>不清除计算记录重新计算薪资数值</small>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <button type="button" class="btn btn-warning btn-sm btn-block" data-bind="click:salaryRecalculateEventNew">重新计算</button>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <!-- /ko -->
+                                            <!-- ko if:(SalaryStatus.Approve()==='No' || (SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open')))&&TabActivitedFlag()==='1'-->
                                             <div class="row margin-top-10" style="margin-left:5px;margin-right:5px;margin-top:2px;">
-                                                <div class="col-sm-12">
-                                                    <!-- ko if:(SalaryStatus.Approve()==='No' || (SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open')))&&TabActivitedFlag()==='1'-->
-                                                    <button type="button" class="btn btn-danger btn-sm btn-block" data-bind="click:sbumitApproveEvent">提交审核</button>
-                                                    <!-- /ko -->
+                                                <div class="row">
+                                                    <div class="col-sm-12 text-danger">
+                                                        <small>提交审批</small>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <button type="button" class="btn btn-danger btn-sm btn-block" data-bind="click:sbumitApproveEvent">提交审核</button>
+                                                    </div>
                                                 </div>
                                             </div>
+                                            <!-- /ko -->
                                         </div>
                                     </div>
                                 </div>

@@ -15,17 +15,19 @@
                     <div class="AttendanceRecord">
                         <div class="row">
                             <div class="col-sm-9">
-                                <div class="col-sm-1 text-right">
+                                <!--<div class="col-sm-1 text-right">
                                     <div class="row">
                                         <div class="col-sm-12">
                                             <label class="control-label">选年/月</label>
                                         </div>
                                     </div>
-                                    <!--原来位置-->
-                                </div>
-                                <div class="col-sm-2">
+                                </div>-->
+                                <div class="col-sm-3">
                                     <div class="row">
-                                        <div class="col-sm-12">
+                                        <div class="col-sm-5">
+                                            <label class="control-label">选年月</label>
+                                        </div>
+                                        <div class="col-sm-7">
                                             <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
                                                                                  ,bindField:AttendanceRecord.SelectDate
                                                                                  ,bindSelectType:'Month'
@@ -35,32 +37,13 @@
                                             </my-inputdatebox>
                                         </div>
                                     </div>
-                                    <!--原来位置-->
                                 </div>
-                                <div class="col-sm-1 text-right">
-                                    <label class="control-label">请选择</label>
-                                </div>
-                                <div class="col-sm-2">
+                                <div class="col-sm-9">
                                     <div class="row">
                                         <div class="col-sm-12">
-                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                               ,bindField:AttendanceRecord.SelectOrgName
-                                                               ,bindTitle:'请选择公司/部门/职员'
-                                                               ,resetWidth:true
-                                                               ,selectEvent:selectDepartmentEvent.bind(AttendanceRecord,AttendanceRecord,null)
-                                                               ,changedEvent:changeDepartmentEvent.bind(AttendanceRecord,AttendanceRecord)">
-                                            </my-inputselectbox>
+                                            <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar',searchEvent:SearchBtnClick,resetWidth:true,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
                                         </div>
                                     </div>
-                                    <!--原来位置-->
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="row">
-                                        <div class="col-sm-12">
-                                            <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar',searchEvent:SearchBtnClick,resetWidth:true"></my-listfromtoolbar>
-                                        </div>
-                                    </div>
-                                    <!--原来位置-->
                                 </div>
                             </div>
                             <div class="col-sm-3 text-right">
@@ -71,7 +54,6 @@
                                         <button type="button" class="btn btn-default btn-sm" data-bind="click:SaveBtnClick,enable:isSave">保存</button>
                                     </div>
                                 </div>
-                                <!--原来位置-->
                             </div>
                         </div>
                         <hr />
@@ -87,6 +69,8 @@
                                             <th width="80" data-field="IsConfirm" data-emtype="Yes" data-emname="emYesOrNo">是否确认</th>
                                             <th width="100" data-field="UserName">姓名</th>
                                             <th width="100" data-field="ARDate">年月</th>
+                                            <th width="100" data-field="InvOrganizationName">部门</th>
+                                            <th width="100" data-field="InvCompanyName">记账公司</th>
                                             <td width="70" data-field="SickLeave">病假(小时)</td>
                                             <th width="70" data-field="PersonalLeave">事假(小时)</th>
                                             <th width="70" data-field="Absence">旷工</th>
@@ -131,6 +115,12 @@
                                             </td>
                                             <td width="100" data-bind="text:ARDate">
                                                 <span type="text" class="input-xs" data-bind="text:ARDate" />
+                                            </td>
+                                            <td width="100" data-bind="text:InvOrganizationName">
+                                                <span type="text" class="input-xs" data-bind="text:InvOrganizationName" />
+                                            </td>
+                                            <td width="100" data-bind="text:InvCompanyName">
+                                                <span type="text" class="input-xs" data-bind="text:InvCompanyName" />
                                             </td>
                                             <td width="70" data-bind="text:SickLeave">
                                                 <input class="form-control input-xs" type="text" placeholder="病假" data-bind="value:SickLeave,valueUpdate:'afterkeydown'">

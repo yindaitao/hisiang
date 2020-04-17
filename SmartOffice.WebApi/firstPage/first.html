@@ -1,11 +1,20 @@
-﻿<div class="row">
+﻿<!-- ko if:firstPage.MsgContent().length>0 -->
+<div class="row" style="margin-top:-26px !important;margin-left:-20px;margin-right:-20px;margin-bottom:10px;position:relative;">
+    <div class="str1 str_wrap" style="min-height:39px;">
+        <h4 id="NoticeContent" style="cursor:pointer;margin-left:30px;font-weight:600;" data-bind="foreach:firstPage.MsgContent">
+            <span data-bind="text:'['+MessageDate+','+Content+']',click:$parent.firstPage.openMesEvent.bind($data,$data)"></span>
+        </h4>
+    </div>
+</div>
+<!--/ko-->
+<!--<div class="row">
     <div id="Notice" class="col-sm-8 col-sm-offset-2">
         <div style="position:absolute; top:-35px;">
             <h3 id="NoticeContent" style="font-family:Arial, Helvetica, sans-serif;font-weight:900;color:orangered;position:relative;cursor:pointer;"
                 data-bind="text:Common.Utilities.isEmpty(firstPage.messageRecord.Content())===false?'【'+firstPage.messageRecord.MessageDate()+'】'+firstPage.messageRecord.Content():'',click:firstPage.openMesEvent.bind(firstPage.messageRecord,firstPage.messageRecord)"></h3>
         </div>
     </div>
-</div>
+</div>-->
 <div class="row">
     <div class="col-sm-3">
         <div id="pagetask1" class="Task" style="background-color: #f36a5a;border-radius: 8px;" data-bind="click:firstPage.openTasklistEvent">

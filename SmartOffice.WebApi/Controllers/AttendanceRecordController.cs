@@ -159,7 +159,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new AttendanceRecordManager();
-                return manager.GetAttendanceRecordList(request, CurrentUserId);
+                return manager.APIController(request, CurrentUserId, "AttendanceRecord", "UserId");// GetAttendanceRecordList(request, CurrentUserId);
             }
             catch (Exception ex)
             {

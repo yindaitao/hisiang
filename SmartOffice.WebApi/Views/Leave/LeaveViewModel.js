@@ -760,7 +760,8 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel'],
                             if (response.data[0].isSalary === 'Yes') {
                                 self.Leave.LeaveHoursText("Day");
                                 self.isSalary('Yes');
-                                Common.Utilities.ajax("api/HolidayType/GetRestDays", self.Leave.HolidayType(), function (res) {
+                                var str = { HolidayType: self.Leave.HolidayType(), UserId: self.Leave.CreatorId() };// self.Leave.HolidayType() + '*' + self.Leave.CreatorId();
+                                Common.Utilities.ajax("api/HolidayType/GetRestDays4Sys", JSON.stringify(str), function (res) {
                                     if (res.RecordCount > 0) {
                                         self.salaryDays(res.data.restDays);
                                     }
@@ -818,7 +819,8 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel'],
                                     self.isSalary(selectedData.isSalary);
                                     //如果是带还薪假，则获取当前用户可休的天数
                                     if (self.isSalary() === "Yes") {
-                                        Common.Utilities.ajax("api/HolidayType/GetRestDays", self.Leave.HolidayType(), function (res) {
+                                        var str = { HolidayType: self.Leave.HolidayType(), UserId: self.Leave.CreatorId() };//self.Leave.HolidayType() + '*' + self.Leave.CreatorId();
+                                        Common.Utilities.ajax("api/HolidayType/GetRestDays4Sys", JSON.stringify(str), function (res) {
                                             if (res.RecordCount > 0) {
                                                 self.salaryDays(res.data.restDays);
                                             }

@@ -308,6 +308,14 @@ namespace SmartOffice
             [Description("已到期")]
             Stop,
 
+            [Value("C")]
+            [Description("已解除")]
+            CancelContract,
+
+            [Value("T")]
+            [Description("已终止")]
+            TerminationOfcontract,
+
             [Value("I")]
             [Description("作废")]
             Invaild,
