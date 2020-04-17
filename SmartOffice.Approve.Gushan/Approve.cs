@@ -38,9 +38,19 @@ namespace SmartOffice.Approve.Gushan
                         var nvlist = new System.Collections.Specialized.NameValueCollection();
                         var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
                         nvlist.Add("flowEntity", json);
+                        var resultJson = string.Empty;
                         //var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(gsUrl + "/api/Contract/Approve", json, "application/json", true);
-                        var resultJson = UploadFiles(gsUrl + "/api/Contract/Approve", filename, nvlist, MagicBox.Common.WebApi.WebApiMethod.Config.Cookie);
-                        Logger.Writer("请求地址：" + gsUrl + "/api/Contract/Approve\r\n请求内容：" + nvlist+ json + "\r\n返回结果：" + resultJson);
+                        if (filename != null)
+                        {
+                            resultJson = UploadFiles(gsUrl + "/api/Contract/Approve", filename, nvlist, MagicBox.Common.WebApi.WebApiMethod.Config.Cookie);
+                            Logger.Writer("请求地址：" + gsUrl + "/api/Contract/Approve\r\n请求内容：" + nvlist + json + "\r\n返回结果：" + resultJson);
+                        }
+                        else 
+                        {
+                            resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(gsUrl + "/api/Contract/ApproveWithOutAtt", json, "application/json", true);
+                            Logger.Writer("请求地址：" + gsUrl + "/api/Contract/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
+                        }
+                        
                         try
                         {
                             var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
