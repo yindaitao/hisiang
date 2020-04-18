@@ -11,6 +11,15 @@ using MagicBox.BusinessLogic;
 
 namespace SmartOffice
 {
+    /// <summary>
+    /// 存储临时发票使用
+    /// </summary>
+    public class invList
+    {
+        public string InvoiceCode { get; set; }
+        public string InvoiceNo { get; set; }
+    }
+
     public class Common
     {
         /// <summary>
@@ -20,9 +29,9 @@ namespace SmartOffice
         /// <param name="objType"></param>
         /// <param name="DocEntry"></param>
         /// <param name="invDic"></param>
-        public static void CheckInvoiceCodeExists(BusinessObjectParser parser, string objType, int DocEntry, Dictionary<string, string> invDic)
+        public static void CheckInvoiceCodeExists(BusinessObjectParser parser, string objType, int DocEntry, List<invList> invDic)
         {
-
+            if (invDic.Count <= 0) return;
             #region 检查发票号码是否重复           
             var cri = new Criteria();
             var con = cri.Conditions.New();
@@ -43,12 +52,12 @@ namespace SmartOffice
                 con.BracketOpenNum = 1;
                 con.FieldName = "InvoiceCode";
                 con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = inv.Key;
+                con.ConditionValue = inv.InvoiceCode;
                 con.Relationship = Relationship.AND;
                 con = cri.Conditions.New();
                 con.FieldName = "InvoiceNo";
                 con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = inv.Value;
+                con.ConditionValue = inv.InvoiceNo;
                 con.BracketCloseNum = 1;
                 con.Relationship = Relationship.OR;
             }
