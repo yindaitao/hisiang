@@ -272,7 +272,7 @@ define(['Enumerator', 'RecruitRequestModel'],
             self.approveProcessEvent = function () {
                 try {
                     var criteria = {
-                        approveOrderEntry: self.RecruitRequest.ApproveNoteEntry()
+                        approveNoteEntry: self.RecruitRequest.ApproveNoteEntry()
                     };
                     Common.BusinessLogic.approveFlow(criteria);
                 } catch (e) {

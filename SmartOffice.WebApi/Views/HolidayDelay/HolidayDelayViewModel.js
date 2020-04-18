@@ -369,7 +369,7 @@ define(['Enumerator', 'HolidayDelayModel'],
             self.approveProcessEvent = function () {
                 try {
                     var criteria = {
-                        approveOrderEntry: self.HolidayDelay.ApproveNoteEntry()
+                        approveNoteEntry: self.HolidayDelay.ApproveNoteEntry()
                     };
                     Common.BusinessLogic.approveFlow(criteria);
                 } catch (e) {

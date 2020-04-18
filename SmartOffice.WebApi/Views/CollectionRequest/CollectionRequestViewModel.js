@@ -455,7 +455,7 @@ define(['Enumerator', 'CollectionRequestModel'],
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            approveOrderEntry: self.CollectionRequest.ApproveNoteEntry()
+                            approveNoteEntry: self.CollectionRequest.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

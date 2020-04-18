@@ -888,7 +888,7 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel'],
             self.approveProcessEvent = function () {
                 try {
                     var criteria = {
-                        approveOrderEntry: self.Leave.ApproveNoteEntry()
+                        approveNoteEntry: self.Leave.ApproveNoteEntry()
                     };
                     Common.BusinessLogic.approveFlow(criteria);
                 } catch (e) {

@@ -499,7 +499,7 @@ define(['Enumerator', 'StaffTransferModel'],
             self.approveProcessEvent = function () {
                 try {
                     var criteria = {
-                        approveOrderEntry: self.StaffTransfer.ApproveNoteEntry()
+                        approveNoteEntry: self.StaffTransfer.ApproveNoteEntry()
                     };
                     Common.BusinessLogic.approveFlow(criteria);
                 } catch (e) {

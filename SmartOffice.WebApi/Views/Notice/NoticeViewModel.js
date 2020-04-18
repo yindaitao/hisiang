@@ -929,7 +929,7 @@ define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
             self.approveProcessEvent = function () {
                 try {
                     var criteria = {
-                        approveOrderEntry: self.Notice.ApproveNoteEntry()
+                        approveNoteEntry: self.Notice.ApproveNoteEntry()
                     };
                     Common.BusinessLogic.approveFlow(criteria);
                 } catch (e) {
