@@ -50,8 +50,8 @@
                                 <!-- /ko -->
                                 <!-- ko if: ReimbursementRequest.ApproveStatus()==='Rejected'&&(ReimbursementRequest.Closed()==='No' && ReimbursementRequest.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
-                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveComments">
-                                    <span class="glyphicon"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
                                 </button>
                                 <!-- /ko -->
                                 <!-- ko if:ReimbursementRequest.FinalState()==='Finish' -->

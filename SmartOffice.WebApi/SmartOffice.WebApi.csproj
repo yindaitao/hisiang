@@ -231,9 +231,7 @@
     <Content Include="MagicBox.System\Alert\AlertList.html" />
     <Content Include="MagicBox.System\Alert\AlertListViewModel.js" />
     <Content Include="MagicBox.System\Alert\AlertViewModel.js" />
-    <Content Include="MagicBox.System\ApproveComments\ApproveComments.css" />
     <Content Include="MagicBox.System\ApprovalProcess\ApproveComments.html" />
-    <Content Include="MagicBox.System\ApproveComments\ApproveCommentsViewModel.js" />
     <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorization.css" />
     <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorization.html" />
     <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorizationList.html" />
