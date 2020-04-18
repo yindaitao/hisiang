@@ -700,6 +700,18 @@ define(['Enumerator', 'PunishModel'],
                     app.message(e);
                 }
             };
+
+            //审批意见
+            self.approveComments = function () {
+                try {
+                    var criteria = {
+                        DocEntry: self.Punish.DocEntry()
+                    };
+                    Common.BusinessLogic.ApproveComments("api/Punish/GetRecords", criteria);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
         };
         return PunishViewModel;
     });

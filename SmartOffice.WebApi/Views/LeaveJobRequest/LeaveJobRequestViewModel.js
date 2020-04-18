@@ -280,6 +280,18 @@ define(['Enumerator', 'LeaveJobRequestModel'],
                 }
             };
 
+            //审批意见
+            self.approveComments = function () {
+                try {
+                    var criteria = {
+                        DocEntry: self.LeaveJobRequest.DocEntry()
+                    };
+                    Common.BusinessLogic.ApproveComments("api/LeaveJobRequest/GetRecords", criteria);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
         };
         return LeaveJobRequestViewModel;
     });

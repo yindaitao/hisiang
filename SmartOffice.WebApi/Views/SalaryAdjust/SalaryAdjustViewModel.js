@@ -399,6 +399,18 @@ define(['Enumerator', 'SalaryAdjustModel'],
                 }
             };
 
+            //审批意见
+            self.approveComments = function () {
+                try {
+                    var criteria = {
+                        DocEntry: self.SalaryAdjust.DocEntry()
+                    };
+                    Common.BusinessLogic.ApproveComments("api/SalaryAdjust/GetRecords", criteria);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
         };
         return SalaryAdjustViewModel;
     });

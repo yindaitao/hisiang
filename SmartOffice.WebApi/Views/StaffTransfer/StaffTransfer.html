@@ -33,11 +33,15 @@
                                 <!-- /ko -->
                                 <!-- ko if: StaffTransfer.ApproveStatus()==='Rejected'&&(StaffTransfer.Closed()==='No' && StaffTransfer.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
-                                <span data-bind="text:StaffTransfer.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!-- ko if:StaffTransfer.ApproveStatus()==='Approved' -->
                                 <span class="label label-success label-tag-lg">已批准<span data-bind="text:StaffTransfer.PayDate"></span></span>
-                                <span data-bind="text:StaffTransfer.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                             </div>
                         </div>

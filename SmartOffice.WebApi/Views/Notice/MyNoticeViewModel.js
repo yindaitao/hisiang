@@ -750,6 +750,18 @@ define(['Enumerator', 'NoticeModel'],
                     app.message(e);
                 }
             };
+
+            //审批意见
+            self.approveComments = function () {
+                try {
+                    var criteria = {
+                        DocEntry: self.Notice.DocEntry()
+                    };
+                    Common.BusinessLogic.ApproveComments("api/Notice/GetRecords", criteria);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
         };
         return NoticeViewModel;
     });

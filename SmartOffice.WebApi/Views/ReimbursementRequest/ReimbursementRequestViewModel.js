@@ -989,7 +989,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         var criteria = {
                             DocEntry: self.ReimbursementRequest.DocEntry()
                         };
-                        Common.BusinessLogic.ApproveComments(criteria);
+                        Common.BusinessLogic.ApproveComments("api/ReimbursementRequest/GetRecords",criteria);
                     } catch (e) {
                         app.message(e);
                     }

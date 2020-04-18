@@ -793,6 +793,18 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     }
                 };
 
+                //审批意见
+                self.approveComments = function () {
+                    try {
+                        var criteria = {
+                            DocEntry: self.SalaryStatus.DocEntry()
+                        };
+                        Common.BusinessLogic.ApproveComments("api/SalaryStatus/GetRecords", criteria);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
             }
             {
                 //薪资方案列表列选中事件

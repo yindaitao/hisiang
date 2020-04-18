@@ -40,11 +40,15 @@
                                 <!-- /ko -->
                                 <!-- ko if: Trip.ApproveStatus()==='Rejected' && (Trip.Closed()==='No' && Trip.DocStatus()==='Open' && Trip.Canceled()==="No") -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
-                                <span data-bind="text:Trip.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!-- ko if:Trip.ApproveStatus()==='Approved'&& Trip.Canceled()==='No'-->
                                 <span class="label label-success label-tag-lg">已批准<span data-bind="text:Trip.PayDate"></span></span>
-                                <span data-bind="text:Trip.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                             </div>
                         </div>

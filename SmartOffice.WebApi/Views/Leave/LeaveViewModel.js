@@ -895,6 +895,18 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel'],
                     app.message(e);
                 }
             };
+
+            //审批意见
+            self.approveComments = function () {
+                try {
+                    var criteria = {
+                        DocEntry: self.Leave.DocEntry()
+                    };
+                    Common.BusinessLogic.ApproveComments("api/Leave/GetRecords", criteria);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
         };
         return LeaveViewModel;
     });

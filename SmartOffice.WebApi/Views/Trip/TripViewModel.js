@@ -503,6 +503,18 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
                     app.message(e);
                 }
             };
+
+            //审批意见
+            self.approveComments = function () {
+                try {
+                    var criteria = {
+                        DocEntry: self.Trip.DocEntry()
+                    };
+                    Common.BusinessLogic.ApproveComments("api/Trip/GetRecords", criteria);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
         };
         return TripViewModel;
     });

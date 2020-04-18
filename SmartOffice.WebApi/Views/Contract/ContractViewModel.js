@@ -409,6 +409,18 @@ define(['Enumerator', 'ContractModel'],
                         app.message(e);
                     }
                 };
+
+                //审批意见
+                self.approveComments = function () {
+                    try {
+                        var criteria = {
+                            DocEntry: self.Contract.DocEntry()
+                        };
+                        Common.BusinessLogic.ApproveComments("api/Contract/GetRecords", criteria);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
             }
 
             //漏斗

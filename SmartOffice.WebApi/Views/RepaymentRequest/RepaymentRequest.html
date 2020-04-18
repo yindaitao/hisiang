@@ -41,16 +41,22 @@
                                 </button>
                                 <!-- /ko -->
                                 <!-- ko if:RepaymentRequest.Approve()==='Yes'&&RepaymentRequest.ApproveStatus()==='Approved'&&RepaymentRequest.Closed()==='Yes'&&RepaymentRequest.DocStatus()==='Close'&&RepaymentRequest.FinalState()!=='Finish'-->
-                                <span data-bind="text:RepaymentRequest.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <span class="label label-success label-tag-lg">审批通过，等待财务付款</span>
                                 <!-- /ko -->
                                 <!-- ko if: RepaymentRequest.ApproveStatus()==='Rejected'&&(RepaymentRequest.Closed()==='No' && RepaymentRequest.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
-                                <span data-bind="text:RepaymentRequest.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!-- ko if:RepaymentRequest.FinalState()==='Finish' -->
                                 <span class="label label-success label-tag-lg">已结案<span data-bind="text:RepaymentRequest.PayDate"></span></span>
-                                <span data-bind="text:RepaymentRequest.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!--ko if:RepaymentRequest.ApprovalCount()>=2 -->
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:RepaymentRequest.ApprovalCount()"></span>次审批</span>

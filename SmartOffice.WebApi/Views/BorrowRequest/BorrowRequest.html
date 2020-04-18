@@ -41,16 +41,22 @@
                                 </button>
                                 <!-- /ko -->
                                 <!-- ko if:BorrowRequest.Approve()==='Yes'&&BorrowRequest.ApproveStatus()==='Approved'&&BorrowRequest.Closed()==='Yes'&&BorrowRequest.DocStatus()==='Close'&&BorrowRequest.FinalState()!=='Finish'-->
-                                <span data-bind="text:BorrowRequest.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <span class="label label-success label-tag-lg">审批通过，等待财务付款</span>
                                 <!-- /ko -->
                                 <!-- ko if: BorrowRequest.ApproveStatus()==='Rejected'&&(BorrowRequest.Closed()==='No' && BorrowRequest.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
-                                <span data-bind="text:BorrowRequest.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!-- ko if:BorrowRequest.FinalState()==='Finish' -->
                                 <span class="label label-success label-tag-lg">已结案<span data-bind="text:BorrowRequest.PayDate"></span></span>
-                                <span data-bind="text:BorrowRequest.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!--ko if:BorrowRequest.ApprovalCount()>=2 -->
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:BorrowRequest.ApprovalCount()"></span>次审批</span>

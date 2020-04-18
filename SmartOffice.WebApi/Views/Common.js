@@ -228,12 +228,16 @@ Common.BusinessLogic = new function () {
     }
 
     //审批意见按钮
-    self.ApproveComments = function (criteria) {
+    self.ApproveComments = function (url, criteria) {
         app.loading(true);
         var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/ApprovalProcess/ApproveComments.html");
-        Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(criteria), function (response) {
-            console.log(response.data[0].ApproveComments);
+        console.log(url);
+        Common.Utilities.ajax(url, JSON.stringify(criteria), function (response) {
             var ApproveComments = response.data[0].ApproveComments;
+            if (ApproveComments === null || ApproveComments === undefined || ApproveComments === "") {
+                app.message("暂无审批意见");
+                return false;
+            }
             var args = {
                 init: {
                     title: "审批意见",

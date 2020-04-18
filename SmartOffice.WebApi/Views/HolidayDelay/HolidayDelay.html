@@ -33,11 +33,15 @@
                                 <!-- /ko -->
                                 <!-- ko if: HolidayDelay.ApproveStatus()==='Rejected'&&(HolidayDelay.Closed()==='No' && HolidayDelay.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
-                                <span data-bind="text:HolidayDelay.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!-- ko if:HolidayDelay.ApproveStatus()==='Approved' -->
                                 <span class="label label-success label-tag-lg">已批准<span data-bind="text:HolidayDelay.PayDate"></span></span>
-                                <span data-bind="text:HolidayDelay.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                             </div>
                         </div>

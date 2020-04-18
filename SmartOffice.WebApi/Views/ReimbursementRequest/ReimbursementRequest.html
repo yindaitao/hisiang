@@ -45,7 +45,9 @@
                                 </button>
                                 <!-- /ko -->
                                 <!-- ko if:ReimbursementRequest.Approve()==='Yes'&&ReimbursementRequest.ApproveStatus()==='Approved'&&ReimbursementRequest.Closed()==='Yes'&&ReimbursementRequest.DocStatus()==='Close'&&ReimbursementRequest.FinalState()!=='Finish'-->
-                                <span data-bind="text:ReimbursementRequest.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <span class="label label-success label-tag-lg">审批通过，等待财务付款</span>
                                 <!-- /ko -->
                                 <!-- ko if: ReimbursementRequest.ApproveStatus()==='Rejected'&&(ReimbursementRequest.Closed()==='No' && ReimbursementRequest.DocStatus()==='Open') -->
@@ -56,7 +58,9 @@
                                 <!-- /ko -->
                                 <!-- ko if:ReimbursementRequest.FinalState()==='Finish' -->
                                 <span class="label label-success label-tag-lg">已结案<span data-bind="text:ReimbursementRequest.PayDate"></span></span>
-                                <span data-bind="text:ReimbursementRequest.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!--ko if:ReimbursementRequest.ApprovalCount()>=2 -->
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:ReimbursementRequest.ApprovalCount()"></span>次审批</span>

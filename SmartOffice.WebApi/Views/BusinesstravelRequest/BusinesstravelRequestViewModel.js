@@ -861,6 +861,18 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     }
                 }
 
+                //审批意见
+                self.approveComments = function () {
+                    try {
+                        var criteria = {
+                            DocEntry: self.BusinessTravelRequest.DocEntry()
+                        };
+                        Common.BusinessLogic.ApproveComments("api/BusinessTravelRequest/GetRecords", criteria);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //分摊报销功能按钮
                 {
                     self.EditText = ko.observable(0);

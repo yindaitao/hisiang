@@ -280,6 +280,18 @@ define(['Enumerator', 'RecruitRequestModel'],
                 }
             };
 
+            //审批意见
+            self.approveComments = function () {
+                try {
+                    var criteria = {
+                        DocEntry: self.RecruitRequest.DocEntry()
+                    };
+                    Common.BusinessLogic.ApproveComments("api/RecruitRequest/GetRecords", criteria);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
         };
         return RecruitRequestViewModel;
     });

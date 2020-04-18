@@ -42,16 +42,22 @@
                                 </button>
                                 <!-- /ko -->
                                 <!-- ko if:ReceiptInvoiceRequest.Approve()==='Yes'&&ReceiptInvoiceRequest.ApproveStatus()==='Approved'&&ReceiptInvoiceRequest.Closed()==='Yes'&&ReceiptInvoiceRequest.DocStatus()==='Close'&&ReceiptInvoiceRequest.FinalState()!=='Finish'-->
-                                <span data-bind="text:ReceiptInvoiceRequest.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <span class="label label-success label-tag-lg">审批通过，等待财务付款</span>
                                 <!-- /ko -->
                                 <!-- ko if: ReceiptInvoiceRequest.ApproveStatus()==='Rejected'&&(ReceiptInvoiceRequest.Closed()==='No' && ReceiptInvoiceRequest.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
-                                <span data-bind="text:ReceiptInvoiceRequest.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!-- ko if:ReceiptInvoiceRequest.FinalState()==='Finish' -->
                                 <span class="label label-success label-tag-lg">已结案<span data-bind="text:ReceiptInvoiceRequest.PayDate"></span></span>
-                                <span data-bind="text:ReceiptInvoiceRequest.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!--ko if:ReceiptInvoiceRequest.ApprovalCount()>=2 -->
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:ReceiptInvoiceRequest.ApprovalCount()"></span>次审批</span>

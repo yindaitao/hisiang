@@ -227,6 +227,18 @@ define(['Enumerator', 'StaffContractModel'],
                     }
                 };
 
+                //审批意见
+                self.approveComments = function () {
+                    try {
+                        var criteria = {
+                            DocEntry: self.StaffContract.DocEntry()
+                        };
+                        Common.BusinessLogic.ApproveComments("api/StaffContract/GetRecords", criteria);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //打印事件
                 self.printEvent = function () {
                     try {

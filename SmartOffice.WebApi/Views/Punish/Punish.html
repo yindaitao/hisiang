@@ -33,11 +33,15 @@
                                 <!-- /ko -->
                                 <!-- ko if: Punish.ApproveStatus()==='Rejected'&&(Punish.Closed()==='No' && Punish.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
-                                <span data-bind="text:Punish.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!-- ko if:Punish.ApproveStatus()==='Approved' -->
                                 <span class="label label-success label-tag-lg">已批准<span data-bind="text:Punish.PayDate"></span></span>
-                                <span data-bind="text:Punish.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                             </div>
                         </div>

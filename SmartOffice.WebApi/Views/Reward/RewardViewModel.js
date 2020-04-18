@@ -623,6 +623,18 @@ define(['Enumerator', 'RewardModel'],
                     app.message(e);
                 }
             };
+
+            //审批意见
+            self.approveComments = function () {
+                try {
+                    var criteria = {
+                        DocEntry: self.Reward.DocEntry()
+                    };
+                    Common.BusinessLogic.ApproveComments("api/Reward/GetRecords", criteria);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
         };
         return RewardViewModel;
     });

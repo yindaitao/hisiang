@@ -38,15 +38,21 @@
                                 <!-- /ko -->
                                 <!-- ko if:DepleteDetails.ApproveStatus()==='Approved' && DepleteDetails.Closed()==='Yes' && DepleteDetails.DocStatus()==='Open'-->
                                 <span class="label label-success label-tag-lg">审批完成</span>
-                                <span data-bind="text:DepleteDetails.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!-- ko if:DepleteDetails.ApproveStatus()==='Rejected' -->
                                 <span class="label label-danger label-tag-lg">已拒绝</span>
-                                <span data-bind="text:DepleteDetails.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!-- ko if:DepleteDetails.ApproveStatus()==='Approved' && DepleteDetails.Closed()==='Yes' && DepleteDetails.DocStatus()==='Close' -->
                                 <span class="label label-success label-tag-lg">已结案</span>
-                                <span data-bind="text:DepleteDetails.ApproveComments"></span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!-- /ko -->
                             </div>

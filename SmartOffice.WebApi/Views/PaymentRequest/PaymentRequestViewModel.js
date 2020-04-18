@@ -664,6 +664,18 @@ define(['Enumerator', 'PaymentRequestModel'],
                     }
                 };
 
+                //审批意见
+                self.approveComments = function () {
+                    try {
+                        var criteria = {
+                            DocEntry: self.PaymentRequest.DocEntry()
+                        };
+                        Common.BusinessLogic.ApproveComments("api/PaymentRequest/GetRecords", criteria);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //分摊报销功能按钮
                 {
                     self.EditText = ko.observable(0);

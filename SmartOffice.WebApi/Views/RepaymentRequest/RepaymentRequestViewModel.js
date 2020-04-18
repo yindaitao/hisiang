@@ -418,6 +418,18 @@ define(['Enumerator', 'RepaymentRequestModel'],
                     }
                 };
 
+                //审批意见
+                self.approveComments = function () {
+                    try {
+                        var criteria = {
+                            DocEntry: self.RepaymentRequest.DocEntry()
+                        };
+                        Common.BusinessLogic.ApproveComments("api/RepaymentRequest/GetRecords", criteria);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //上传文件
                 self.uploadComplatedEvent = function (fileObject) {
                     try {

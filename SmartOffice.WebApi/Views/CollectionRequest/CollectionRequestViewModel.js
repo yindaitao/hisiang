@@ -463,6 +463,18 @@ define(['Enumerator', 'CollectionRequestModel'],
                     }
                 };
 
+                //审批意见
+                self.approveComments = function () {
+                    try {
+                        var criteria = {
+                            DocEntry: self.CollectionRequest.DocEntry()
+                        };
+                        Common.BusinessLogic.ApproveComments("api/CollectionRequest/GetRecords", criteria);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
 
                 //复制
                 self.copyEvent = function () {

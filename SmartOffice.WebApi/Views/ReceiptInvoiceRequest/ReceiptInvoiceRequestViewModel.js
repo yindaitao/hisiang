@@ -464,6 +464,18 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                     }
                 }
 
+                //审批意见
+                self.approveComments = function () {
+                    try {
+                        var criteria = {
+                            DocEntry: self.ReceiptInvoiceRequest.DocEntry()
+                        };
+                        Common.BusinessLogic.ApproveComments("api/ReceiptInvoiceRequest/GetRecords", criteria);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //分摊报销功能按钮
                 {
                     self.EditText = ko.observable(0);

@@ -512,6 +512,18 @@ define(['Enumerator', 'ExtraWorkModel','DataAuthorizationModel'],
                 }
             };
 
+            //审批意见
+            self.approveComments = function () {
+                try {
+                    var criteria = {
+                        DocEntry: self.ExtraWork.DocEntry()
+                    };
+                    Common.BusinessLogic.ApproveComments("api/ExtraWork/GetRecords", criteria);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
         };
         return ExtraWorkViewModel;
     });
