@@ -256,10 +256,7 @@ define(['Enumerator', 'DepleteDetailsModel'],
                 //审批意见
                 self.approveComments = function () {
                     try {
-                        var criteria = {
-                            DocEntry: self.DepleteDetails.DocEntry()
-                        };
-                        Common.BusinessLogic.ApproveComments("api/DepleteDetails/GetRecords", criteria);
+                        Common.BusinessLogic.ApproveComments("api/DepleteDetails/GetRecords", self.DepleteDetails.DocEntry());
                     } catch (e) {
                         app.message(e);
                     }

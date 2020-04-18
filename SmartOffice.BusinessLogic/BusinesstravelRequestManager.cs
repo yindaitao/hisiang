@@ -101,6 +101,7 @@ namespace SmartOffice.BusinessLogic
                 SaveInApprove(parser, entity, currentUserId);
                 //检查发票是否存在
                 SmartOffice.Common.CheckInvoiceCodeExists(parser, entity.ObjectType, entity.DocEntry, invDic);
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
             catch (Exception ex)
             {

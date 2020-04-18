@@ -466,10 +466,7 @@ define(['Enumerator', 'CollectionRequestModel'],
                 //审批意见
                 self.approveComments = function () {
                     try {
-                        var criteria = {
-                            DocEntry: self.CollectionRequest.DocEntry()
-                        };
-                        Common.BusinessLogic.ApproveComments("api/CollectionRequest/GetRecords", criteria);
+                        Common.BusinessLogic.ApproveComments("api/CollectionRequest/GetRecords", self.CollectionRequest.DocEntry());
                     } catch (e) {
                         app.message(e);
                     }

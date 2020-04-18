@@ -899,10 +899,7 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel'],
             //审批意见
             self.approveComments = function () {
                 try {
-                    var criteria = {
-                        DocEntry: self.Leave.DocEntry()
-                    };
-                    Common.BusinessLogic.ApproveComments("api/Leave/GetRecords", criteria);
+                    Common.BusinessLogic.ApproveComments("api/Leave/GetRecords", self.Leave.DocEntry());
                 } catch (e) {
                     app.message(e);
                 }

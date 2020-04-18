@@ -467,10 +467,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                 //审批意见
                 self.approveComments = function () {
                     try {
-                        var criteria = {
-                            DocEntry: self.ReceiptInvoiceRequest.DocEntry()
-                        };
-                        Common.BusinessLogic.ApproveComments("api/ReceiptInvoiceRequest/GetRecords", criteria);
+                        Common.BusinessLogic.ApproveComments("api/ReceiptInvoiceRequest/GetRecords", self.ReceiptInvoiceRequest.DocEntry());
                     } catch (e) {
                         app.message(e);
                     }

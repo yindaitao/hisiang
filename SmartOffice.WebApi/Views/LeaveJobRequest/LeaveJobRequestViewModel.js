@@ -283,10 +283,7 @@ define(['Enumerator', 'LeaveJobRequestModel'],
             //审批意见
             self.approveComments = function () {
                 try {
-                    var criteria = {
-                        DocEntry: self.LeaveJobRequest.DocEntry()
-                    };
-                    Common.BusinessLogic.ApproveComments("api/LeaveJobRequest/GetRecords", criteria);
+                    Common.BusinessLogic.ApproveComments("api/LeaveJobRequest/GetRecords", self.LeaveJobRequest.DocEntry());
                 } catch (e) {
                     app.message(e);
                 }

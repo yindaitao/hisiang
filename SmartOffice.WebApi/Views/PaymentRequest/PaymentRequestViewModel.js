@@ -667,10 +667,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 //审批意见
                 self.approveComments = function () {
                     try {
-                        var criteria = {
-                            DocEntry: self.PaymentRequest.DocEntry()
-                        };
-                        Common.BusinessLogic.ApproveComments("api/PaymentRequest/GetRecords", criteria);
+                        Common.BusinessLogic.ApproveComments("api/PaymentRequest/GetRecords", self.PaymentRequest.DocEntry());
                     } catch (e) {
                         app.message(e);
                     }

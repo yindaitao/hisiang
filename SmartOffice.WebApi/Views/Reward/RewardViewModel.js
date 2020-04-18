@@ -627,10 +627,7 @@ define(['Enumerator', 'RewardModel'],
             //审批意见
             self.approveComments = function () {
                 try {
-                    var criteria = {
-                        DocEntry: self.Reward.DocEntry()
-                    };
-                    Common.BusinessLogic.ApproveComments("api/Reward/GetRecords", criteria);
+                    Common.BusinessLogic.ApproveComments("api/Reward/GetRecords", self.Reward.DocEntry());
                 } catch (e) {
                     app.message(e);
                 }

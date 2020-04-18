@@ -515,10 +515,7 @@ define(['Enumerator', 'ExtraWorkModel','DataAuthorizationModel'],
             //审批意见
             self.approveComments = function () {
                 try {
-                    var criteria = {
-                        DocEntry: self.ExtraWork.DocEntry()
-                    };
-                    Common.BusinessLogic.ApproveComments("api/ExtraWork/GetRecords", criteria);
+                    Common.BusinessLogic.ApproveComments("api/ExtraWork/GetRecords", self.ExtraWork.DocEntry());
                 } catch (e) {
                     app.message(e);
                 }

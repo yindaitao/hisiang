@@ -704,10 +704,7 @@ define(['Enumerator', 'PunishModel'],
             //审批意见
             self.approveComments = function () {
                 try {
-                    var criteria = {
-                        DocEntry: self.Punish.DocEntry()
-                    };
-                    Common.BusinessLogic.ApproveComments("api/Punish/GetRecords", criteria);
+                    Common.BusinessLogic.ApproveComments("api/Punish/GetRecords", self.Punish.DocEntry());
                 } catch (e) {
                     app.message(e);
                 }

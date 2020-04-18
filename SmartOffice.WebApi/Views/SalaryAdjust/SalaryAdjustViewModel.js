@@ -402,10 +402,7 @@ define(['Enumerator', 'SalaryAdjustModel'],
             //审批意见
             self.approveComments = function () {
                 try {
-                    var criteria = {
-                        DocEntry: self.SalaryAdjust.DocEntry()
-                    };
-                    Common.BusinessLogic.ApproveComments("api/SalaryAdjust/GetRecords", criteria);
+                    Common.BusinessLogic.ApproveComments("api/SalaryAdjust/GetRecords", self.SalaryAdjust.DocEntry());
                 } catch (e) {
                     app.message(e);
                 }

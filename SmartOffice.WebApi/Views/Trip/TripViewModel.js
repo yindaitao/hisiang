@@ -507,10 +507,7 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
             //审批意见
             self.approveComments = function () {
                 try {
-                    var criteria = {
-                        DocEntry: self.Trip.DocEntry()
-                    };
-                    Common.BusinessLogic.ApproveComments("api/Trip/GetRecords", criteria);
+                    Common.BusinessLogic.ApproveComments("api/Trip/GetRecords", self.Trip.DocEntry());
                 } catch (e) {
                     app.message(e);
                 }

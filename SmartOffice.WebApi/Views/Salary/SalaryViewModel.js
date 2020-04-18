@@ -796,10 +796,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 //审批意见
                 self.approveComments = function () {
                     try {
-                        var criteria = {
-                            DocEntry: self.SalaryStatus.DocEntry()
-                        };
-                        Common.BusinessLogic.ApproveComments("api/SalaryStatus/GetRecords", criteria);
+                        Common.BusinessLogic.ApproveComments("api/SalaryStatus/GetRecords", self.SalaryStatus.DocEntry());
                     } catch (e) {
                         app.message(e);
                     }

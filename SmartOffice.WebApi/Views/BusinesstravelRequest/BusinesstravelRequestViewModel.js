@@ -864,10 +864,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 //审批意见
                 self.approveComments = function () {
                     try {
-                        var criteria = {
-                            DocEntry: self.BusinessTravelRequest.DocEntry()
-                        };
-                        Common.BusinessLogic.ApproveComments("api/BusinessTravelRequest/GetRecords", criteria);
+                        Common.BusinessLogic.ApproveComments("api/BusinessTravelRequest/GetRecords", self.BusinessTravelRequest.DocEntry());
                     } catch (e) {
                         app.message(e);
                     }

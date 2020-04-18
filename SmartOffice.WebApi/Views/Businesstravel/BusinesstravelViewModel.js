@@ -834,10 +834,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                 //审批意见
                 self.approveComments = function () {
                     try {
-                        var criteria = {
-                            approveNoteEntry: self.BusinessTravel.ApproveNoteEntry()
-                        };
-                        Common.BusinessLogic.ApproveComments("api/BusinessTravel/GetRecords", criteria);
+                        Common.BusinessLogic.ApproveComments("api/BusinessTravel/GetRecords", self.BusinessTravel.DocEntry());
                     } catch (e) {
                         app.message(e);
                     }

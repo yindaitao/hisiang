@@ -510,10 +510,7 @@ define(['Enumerator', 'StaffTransferModel'],
             //审批意见
             self.approveComments = function () {
                 try {
-                    var criteria = {
-                        DocEntry: self.StaffTransfer.DocEntry()
-                    };
-                    Common.BusinessLogic.ApproveComments("api/StaffTransfer/GetRecords", criteria);
+                    Common.BusinessLogic.ApproveComments("api/StaffTransfer/GetRecords", self.StaffTransfer.DocEntry());
                 } catch (e) {
                     app.message(e);
                 }

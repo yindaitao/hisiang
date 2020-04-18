@@ -666,10 +666,7 @@ define(['Enumerator', 'WorkReportModel'],
             //审批意见
             self.approveComments = function () {
                 try {
-                    var criteria = {
-                        DocEntry: self.WorkReport.DocEntry()
-                    };
-                    Common.BusinessLogic.ApproveComments("api/WorkReport/GetRecords", criteria);
+                    Common.BusinessLogic.ApproveComments("api/WorkReport/GetRecords", self.WorkReport.DocEntry());
                 } catch (e) {
                     app.message(e);
                 }

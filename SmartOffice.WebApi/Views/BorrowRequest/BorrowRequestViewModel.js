@@ -334,10 +334,7 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                 //审批意见
                 self.approveComments = function () {
                     try {
-                        var criteria = {
-                            DocEntry: self.BorrowRequest.DocEntry()
-                        };
-                        Common.BusinessLogic.ApproveComments("api/BorrowRequest/GetRecords", criteria);
+                        Common.BusinessLogic.ApproveComments("api/BorrowRequest/GetRecords", self.BorrowRequest.DocEntry());
                     } catch (e) {
                         app.message(e);
                     }

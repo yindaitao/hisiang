@@ -380,10 +380,7 @@ define(['Enumerator', 'HolidayDelayModel'],
             //审批意见
             self.approveComments = function () {
                 try {
-                    var criteria = {
-                        DocEntry: self.HolidayDelay.DocEntry()
-                    };
-                    Common.BusinessLogic.ApproveComments("api/HolidayDelay/GetRecords", criteria);
+                    Common.BusinessLogic.ApproveComments("api/HolidayDelay/GetRecords", self.HolidayDelay.DocEntry());
                 } catch (e) {
                     app.message(e);
                 }

@@ -230,10 +230,7 @@ define(['Enumerator', 'StaffContractModel'],
                 //审批意见
                 self.approveComments = function () {
                     try {
-                        var criteria = {
-                            DocEntry: self.StaffContract.DocEntry()
-                        };
-                        Common.BusinessLogic.ApproveComments("api/StaffContract/GetRecords", criteria);
+                        Common.BusinessLogic.ApproveComments("api/StaffContract/GetRecords", self.StaffContract.DocEntry());
                     } catch (e) {
                         app.message(e);
                     }

@@ -986,10 +986,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 //审批意见
                 self.approveComments = function () {
                     try {
-                        var criteria = {
-                            DocEntry: self.ReimbursementRequest.DocEntry()
-                        };
-                        Common.BusinessLogic.ApproveComments("api/ReimbursementRequest/GetRecords",criteria);
+                        Common.BusinessLogic.ApproveComments("api/ReimbursementRequest/GetRecords", self.ReimbursementRequest.DocEntry());
                     } catch (e) {
                         app.message(e);
                     }
