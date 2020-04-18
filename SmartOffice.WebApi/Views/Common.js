@@ -5,7 +5,12 @@ Common.BusinessLogic = new function () {
 
     //获取发票税率
     var getVatRate = function (line, vatname, vatrate, type) {
-        if (vatrate === "") vatrate = 0;
+        if (vatrate === "") {
+            vatrate = 0;
+        } else {
+
+            vatrate = parseFloat(vatrate.substr(0, vatrate.length - 1)) / 100;
+        }
         var conditions = [
             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
             { FieldName: "InvoiceType", Operation: "EQUAL", ConditionValue: type, Relationship: "AND" },
