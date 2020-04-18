@@ -3,6 +3,33 @@ var Common = Common || {};
 Common.BusinessLogic = new function () {
     var self = this;
 
+    //获取发票税率
+    var getVatRate = function (line, vatname, vatrate, type) {
+        var conditions = [
+            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+            { FieldName: "InvoiceType", Operation: "EQUAL", ConditionValue: type, Relationship: "AND" },
+            { FieldName: "Rate", Operation: "EQUAL", ConditionValue: vatrate, Relationship: "AND" },
+            { FieldName: "Name", Operation: "CONTAIN", ConditionValue: vatname },
+        ];
+        //获取执行人
+        var criteria = {
+            type: "Search",
+            Parameter: {
+                LoadChildren: "NoLoad",
+                Conditions: conditions,
+            },
+        };
+        var response = Common.Utilities.ajaxAsync("api/Vat/GetRecords", criteria);
+        if (response.RecordCount >= 1) {
+            if (response.RecordCount === 1) {
+                line.VatCode(response.data[0].Code);
+                line.VatName(response.data[0].Name);
+                line.VatRate(response.data[0].Rate);
+            } else {
+                self.selectedVatEvent(line, conditions);
+            }
+        }
+    }
 
     //设置发票行的数据
     var invoiceInfoSetValue = function (line, fileObject) {
@@ -12,6 +39,12 @@ Common.BusinessLogic = new function () {
             var invoice = JSON.parse(fileObject.invoiceResult);
             console.log(line.ObjectType());
             if (invoice.Invoice_Type === "增值税发票") {
+                if (invoice.InvoiceType === "电子普通发票" || invoice.InvoiceType === "普通发票") {
+                    getVatRate("普通发票", invoice.VatRate, "C");
+                } else {
+                    getVatRate("专用发票", invoice.VatRate, "C");
+                }
+                line.Amount(invoice.Amount);
                 line.AmountBeforeVat(invoice.Vat);
                 line.AmountVat(invoice.AmountVat);
                 line.InvoiceCode(invoice.InvoiceCode);
@@ -19,6 +52,9 @@ Common.BusinessLogic = new function () {
                 line.InvoiceDate(invoice.InvoiceDate);
             }
             if (invoice.Invoice_Type === "火车票") {
+                line.VatCode("28");
+                line.VatName("增值税专用发票（9%)");
+                line.VatRate(0.09);
                 if (line.ObjectType() === "ReimbursementRequest") {
                     line.InvoiceNo(invoice.TicketNo);
                     line.InvoiceDate(invoice.Date);
@@ -31,22 +67,30 @@ Common.BusinessLogic = new function () {
                 }
             }
             if (invoice.Invoice_Type === "定额发票") {
+                line.VatCode("1");
+                line.VatName("定额发票");
+                line.VatRate(0);
                 line.InvoiceCode(invoice.invoice_code);
                 line.InvoiceNo(invoice.invoice_number);
                 line.InvoiceDate(invoice.Date);
             }
             if (invoice.Invoice_Type === "出租车发票") {
+                line.VatCode("1");
+                line.VatName("定额发票");
+                line.VatRate(0);
                 line.InvoiceCode(invoice.InvoiceCode);
                 line.InvoiceNo(invoice.InvoiceNum);
                 line.InvoiceDate(invoice.Date);
             }
             if (invoice.Invoice_Type === "卷票") {
+                line.VatCode("1");
+                line.VatName("定额发票");
+                line.VatRate(0);
                 line.InvoiceCode(invoice.InvoiceCode);
                 line.InvoiceNo(invoice.InvoiceNum);
                 line.InvoiceDate(invoice.InvoiceDate);
             }
             if (invoice.Invoice_Type === "行程单") {
-
                 if (line.ObjectType() === "ReimbursementRequest") {
                     line.InvoiceNo(invoice.ticket_number);
                     line.InvoiceDate(invoice.date);
