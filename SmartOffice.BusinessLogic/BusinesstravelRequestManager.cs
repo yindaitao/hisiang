@@ -94,12 +94,46 @@ namespace SmartOffice.BusinessLogic
         {
             var parser = new BusinessObjectParser();
             checkEntityInfo(parser, entity);
-            SaveInApprove(parser, entity, currentUserId);
+            var invDic = checkInvoice(entity.BusinessTravelRequestLines);
+            try
+            {
+                parser.BeginTransaction();
+                SaveInApprove(parser, entity, currentUserId);
+                //检查发票是否存在
+                SmartOffice.Common.CheckInvoiceCodeExists(parser, entity.ObjectType, entity.DocEntry, invDic);
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
             return new WebApiResponse()
             {
                 RecordCount = 1,
                 data = entity
             };
+        }
+
+        /// <summary>
+        /// 检查发票是否重复
+        /// </summary>
+        /// <param name="list"></param>
+        /// <returns></returns>
+        private List<invList> checkInvoice(IBusinessTravelRequestLines list)
+        {
+            var invDic = new List<invList>();
+            foreach (var inv in list)
+            {
+                if (invDic.Where(key => key.InvoiceCode == inv.InvoiceCode && key.InvoiceNo == inv.InvoiceNo).Count() <= 0)
+                {
+                    invDic.Add(new invList { InvoiceCode = inv.InvoiceCode, InvoiceNo = inv.InvoiceNo });
+                }
+                else
+                {
+                    throw new Exception($"此发票号码在当前单据中重复，发票不允许重复使用，请检查单据。\r\n 发票代码为【{inv.InvoiceCode}】发票号码为【{inv.InvoiceNo}】");
+                }
+            }
+            return invDic;
         }
 
         /// <summary>

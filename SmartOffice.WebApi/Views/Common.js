@@ -5,6 +5,12 @@ Common.BusinessLogic = new function () {
 
     //获取发票税率
     var getVatRate = function (line, vatname, vatrate, type) {
+        if (vatrate === "") {
+            vatrate = 0;
+        } else {
+
+            vatrate = parseFloat(vatrate.substr(0, vatrate.length - 1)) / 100;
+        }
         var conditions = [
             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
             { FieldName: "InvoiceType", Operation: "EQUAL", ConditionValue: type, Relationship: "AND" },
@@ -21,13 +27,9 @@ Common.BusinessLogic = new function () {
         };
         var response = Common.Utilities.ajaxAsync("api/Vat/GetRecords", criteria);
         if (response.RecordCount >= 1) {
-            if (response.RecordCount === 1) {
-                line.VatCode(response.data[0].Code);
-                line.VatName(response.data[0].Name);
-                line.VatRate(response.data[0].Rate);
-            } else {
-                self.selectedVatEvent(line, conditions);
-            }
+            line.VatCode(response.data[0].Code);
+            line.VatName(response.data[0].Name);
+            line.VatRate(response.data[0].Rate);
         }
     }
 
@@ -40,9 +42,9 @@ Common.BusinessLogic = new function () {
             console.log(line.ObjectType());
             if (invoice.Invoice_Type === "增值税发票") {
                 if (invoice.InvoiceType === "电子普通发票" || invoice.InvoiceType === "普通发票") {
-                    getVatRate("普通发票", invoice.VatRate, "C");
+                    getVatRate(line, "增值税普通发票", invoice.InvoiceDetail[0].VatRate, "C");
                 } else {
-                    getVatRate("专用发票", invoice.VatRate, "C");
+                    getVatRate(line, "增值税专用发票", invoice.InvoiceDetail[0].VatRate, "D");
                 }
                 line.Amount(invoice.Amount);
                 line.AmountBeforeVat(invoice.Vat);
