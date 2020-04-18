@@ -29,7 +29,7 @@
         AlertListViewModel: "/MagicBox.System/Alert/AlertListViewModel",
         PrintReportListViewModel: "MagicBox.System/PrintReport/PrintReportListViewModel",
         WMTemplateListViewModel: "MagicBox.System/WMTemplate/WMTemplateListViewModel",
-        WeChatViewModel: "MagicBox.System/WeChat/WeChatViewModel",
+        WeChatMenuViewModel: "MagicBox.System/WeChat/WeChatMenuViewModel",
         /*=====================================================================================*/
         router: "router"
     }
@@ -39,14 +39,14 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
     /*=====================================================================================*/
     "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'DepBaseAuthorizationViewModel', 'ApprovalNoteListViewModel',
     "ChatViewModel", "firstPageViewModel", "CompanyListViewModel", "MessageRecordsListModel", "RoleListViewModel", "BusinessObjectListViewModel",
-    'AlertListViewModel', 'PrintReportListViewModel', 'WMTemplateListViewModel', 'WeChatViewModel'
+    'AlertListViewModel', 'PrintReportListViewModel', 'WMTemplateListViewModel', 'WeChatMenuViewModel'
 ],
     function (Layout, MagicBoxGridview, zTreeSelect, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
         , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug, PersonalProfile
         /*=====================================================================================*/
         , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, DepBaseAuthorizationViewModel, ApprovalNoteListViewModel,
         ChatViewModel, firstPageViewModel, CompanyListViewModel, MessageRecordsListModel, RoleListViewModel, BusinessObjectListViewModel,
-        AlertListViewModel, PrintReportListViewModel, WMTemplateListViewModel, WeChatViewModel
+        AlertListViewModel, PrintReportListViewModel, WMTemplateListViewModel, WeChatMenuViewModel
     ) {
         return function Platform(app) {
             var self = this;
@@ -699,7 +699,7 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
                     var zindex = style.getPropertyValue("z-index");
                     var ElementDisplay = style.getPropertyValue("display");
 
-                    if ((zindex != 'auto') && (+zindex > highest) && (ElementDisplay == 'block')) {
+                    if ((zindex !== 'auto') && (+zindex > highest) && (ElementDisplay === 'block')) {
                         highest = zindex;
                         highestElement = elems[i];
                     }
