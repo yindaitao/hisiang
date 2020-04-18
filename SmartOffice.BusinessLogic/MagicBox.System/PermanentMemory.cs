@@ -788,41 +788,50 @@ namespace MagicBox.BusinessLogic
                             break;
                         case "SalaryStatus":
                             #region 薪资审批
-                            var requestEntity = (bo as SalaryStatus);
-                            var criSS = new Criteria();
-                            var conSS = criSS.Conditions.New();
-                            conSS.FieldName = "Year";
-                            conSS.Operation = emOperateSymbol.EQUAL;
-                            conSS.ConditionValue = requestEntity.Year;
-                            conSS.Relationship = Relationship.AND;
-                            conSS = criSS.Conditions.New();
-                            conSS.FieldName = "Month";
-                            conSS.Operation = emOperateSymbol.EQUAL;
-                            conSS.ConditionValue = requestEntity.Month;
-                            conSS.Relationship = Relationship.AND;
-                            conSS = criSS.Conditions.New();
-                            conSS.FieldName = "CompanyId";
-                            conSS.Operation = emOperateSymbol.EQUAL;
-                            conSS.ConditionValue = requestEntity.CompanyId;
-                            var retSS = parser.Search<SalaryStatus>(criSS);
-                            if (!retSS.ResultFlag)
+                            /*绑定算法*/
+                            if (false)
                             {
-                                throw new Exception("查询数据异常:" + retSS.ResultMessage.ToString());
-                            }
-                            foreach (var item in retSS.BusinessObjects.ToList())
-                            {
-                                if (item.DocEntry != requestEntity.DocEntry)
+                                var requestEntity = (bo as SalaryStatus);
+                                var criSS = new Criteria();
+                                var conSS = criSS.Conditions.New();
+                                conSS.FieldName = "Year";
+                                conSS.Operation = emOperateSymbol.EQUAL;
+                                conSS.ConditionValue = requestEntity.Year;
+                                conSS.Relationship = Relationship.AND;
+                                conSS = criSS.Conditions.New();
+                                conSS.FieldName = "Month";
+                                conSS.Operation = emOperateSymbol.EQUAL;
+                                conSS.ConditionValue = requestEntity.Month;
+                                conSS.Relationship = Relationship.AND;
+                                conSS = criSS.Conditions.New();
+                                conSS.FieldName = "CompanyId";
+                                conSS.Operation = emOperateSymbol.EQUAL;
+                                conSS.ConditionValue = requestEntity.CompanyId;
+                                var retSS = parser.Search<SalaryStatus>(criSS);
+                                if (!retSS.ResultFlag)
                                 {
-                                    item.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
-                                    item.Approve = requestEntity.Approve;
-                                    item.ApproveComments = requestEntity.ApproveComments;
-                                    item.ApproveStatus = requestEntity.ApproveStatus;
-                                    item.ApproveNoteEntry = requestEntity.ApproveNoteEntry;
-                                    item.Canceled = requestEntity.Canceled;
-                                    item.Closed = requestEntity.Closed;
-                                    item.DocStatus = requestEntity.DocStatus;
-                                    parser.Save<SalaryStatus>(item);
+                                    throw new Exception("查询数据异常:" + retSS.ResultMessage.ToString());
                                 }
+                                foreach (var item in retSS.BusinessObjects.ToList())
+                                {
+                                    if (item.DocEntry != requestEntity.DocEntry)
+                                    {
+                                        item.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                                        item.Approve = requestEntity.Approve;
+                                        item.ApproveComments = requestEntity.ApproveComments;
+                                        item.ApproveStatus = requestEntity.ApproveStatus;
+                                        item.ApproveNoteEntry = requestEntity.ApproveNoteEntry;
+                                        item.Canceled = requestEntity.Canceled;
+                                        item.Closed = requestEntity.Closed;
+                                        item.DocStatus = requestEntity.DocStatus;
+                                        parser.Save<SalaryStatus>(item);
+                                    }
+                                }
+                            }
+                            /*非绑定算法*/
+                            if (true)
+                            {
+                                //上游已经处理,此处不做处理
                             }
                             #endregion
                             break;

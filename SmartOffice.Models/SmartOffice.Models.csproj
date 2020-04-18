@@ -456,6 +456,8 @@
     <Compile Include="SalaryAdjust\SalaryAdjust.cs" />
     <Compile Include="SalaryBaseItem\ISalaryBaseItem.cs" />
     <Compile Include="SalaryBaseItem\SalaryBaseItem.cs" />
+    <Compile Include="SalaryComputeView\ISalaryComputeView.cs" />
+    <Compile Include="SalaryComputeView\SalaryComputeView.cs" />
     <Compile Include="SalaryItem\ISalaryItem.cs" />
     <Compile Include="SalaryItem\SalaryItem.cs" />
     <Compile Include="SalarySolution\ISalaryAuthorLine.cs" />
