@@ -103,9 +103,9 @@ namespace MagicBox.BusinessLogic
                     {
                         UserId = approvalNote.Approver,
                         UserName = approvalNote.ApproverName,
-                        ApproveStatus = approvalNote.ApproveStatus,
-                        ApproveComments = approvalNote.ApprovalComments,
-                        ApproveDatetime = approvalNote.ApprovalTime
+                        AppStatus = approvalNote.ApproveStatus,
+                        AppComments = approvalNote.ApprovalComments,
+                        AppDatetime = approvalNote.ApprovalTime
                     });
                 }
             }
@@ -201,16 +201,16 @@ namespace MagicBox.BusinessLogic
         /// 
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        public MagicBoxEnumerator.emApproveStatus? ApproveStatus { get; set; }
+        public MagicBoxEnumerator.emApproveStatus? AppStatus { get; set; }
 
         /// <summary>
         /// 
         /// </summary>
-        public string ApproveComments { get; set; }
+        public string AppComments { get; set; }
 
         /// <summary>
         /// 
         /// </summary>
-        public DateTime? ApproveDatetime { get; set; }
+        public DateTime? AppDatetime { get; set; }
     }
 }

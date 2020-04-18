@@ -31,32 +31,52 @@
                                         <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col done col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
                                             <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
-                                            <div class="mt-step-content font-grey-cascade" data-bind="html:ApproveConmments"></div>
-                                            <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveDatetime"></div>
+                                            <!-- ko foreach:$data.stageUserList -->
+                                            <div>
+                                                <label class="control-label" data-bind="text:$data.UserName"></label>
+                                                <label class="control-label" data-bind="text:$data.AppDatetime"></label>
+                                                <div data-bind="html:$data.AppComments"></div>
+                                            </div>
+                                            <!-- /ko -->
                                         </div>
                                         <!-- /ko -->
                                         <!-- ko if:$index() > 0 && $data.stageUserList().length > 0 && $data.ApproveStatus() === "Pending" -->
                                         <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col active col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
                                             <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
-                                            <div class="mt-step-content font-grey-cascade" data-bind="html:ApproveConmments"></div>
-                                            <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveDatetime"></div>
+                                            <!-- ko foreach:$data.stageUserList -->
+                                            <div>
+                                                <label class="control-label" data-bind="text:$data.UserName"></label>
+                                                <label class="control-label" data-bind="text:$data.AppDatetime"></label>
+                                                <div data-bind="html:$data.AppComments"></div>
+                                            </div>
+                                            <!-- /ko -->
                                         </div>
                                         <!-- /ko -->
                                         <!-- ko if:$index() > 0 && $index() !== $parent.approvalStage().length-1 && $data.ApproveStatus() === "Rejected" -->
                                         <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col error col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
                                             <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
-                                            <div class="mt-step-content font-grey-cascade" data-bind="html:ApproveConmments"></div>
-                                            <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveDatetime"></div>
+                                            <!-- ko foreach:$data.stageUserList -->
+                                            <div>
+                                                <label class="control-label" data-bind="text:$data.UserName"></label>
+                                                <label class="control-label" data-bind="text:$data.AppDatetime"></label>
+                                                <div data-bind="html:$data.AppComments"></div>
+                                            </div>
+                                            <!-- /ko -->
                                         </div>
                                         <!-- /ko -->
                                         <!-- ko if:$index() > 0 && $index() !== $parent.approvalStage().length-1 && Common.Utilities.isEmpty($data.ApproveStatus()) -->
                                         <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
                                             <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
-                                            <div class="mt-step-content font-grey-cascade" data-bind="html:ApproveConmments"></div>
-                                            <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveDatetime"></div>
+                                            <!-- ko foreach:$data.stageUserList -->
+                                            <div>
+                                                <label class="control-label" data-bind="text:$data.UserName"></label>
+                                                <label class="control-label" data-bind="text:$data.AppDatetime"></label>
+                                                <div data-bind="html:$data.AppComments"></div>
+                                            </div>
+                                            <!-- /ko -->
                                         </div>
                                         <!-- /ko -->
                                         <!-- --------------------------------finish------------------------------------------------------- -->
