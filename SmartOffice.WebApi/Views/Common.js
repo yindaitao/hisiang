@@ -225,6 +225,32 @@ Common.BusinessLogic = new function () {
         });
     }
 
+    //审批意见按钮
+    self.ApproveComments = function (criteria) {
+        app.loading(true);
+        var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/ApprovalProcess/ApproveComments.html");
+        Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(criteria), function (response) {
+            console.log(response.data[0].ApproveComments);
+            var ApproveComments = response.data[0].ApproveComments;
+            var args = {
+                init: {
+                    title: "审批意见",
+                    data: {
+                        ApproveComments: ApproveComments
+                    },
+                    htmlContent: htmlContent
+                },
+                bindEventHandle: {
+
+                }
+            };
+
+            Common.message.ShowCustomer(app, args);
+        }, function (error) {
+            app.message(error);
+        });
+    }
+
     //获取打印服务地址
     self.getPrintServiceURL = function () {
         var printServicesUrl = null;
