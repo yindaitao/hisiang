@@ -49,7 +49,14 @@ namespace SmartOffice
             foreach (var inv in invDic)
             {
                 con = cri.Conditions.New();
-                con.BracketOpenNum = 1;
+                if (invDic.FirstOrDefault() == inv)
+                {
+                    con.BracketOpenNum = 2;
+                }
+                else
+                {
+                    con.BracketOpenNum = 1;
+                }
                 con.FieldName = "InvoiceCode";
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = inv.InvoiceCode;
@@ -59,6 +66,10 @@ namespace SmartOffice
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = inv.InvoiceNo;
                 con.BracketCloseNum = 1;
+                if (invDic.LastOrDefault() == inv)
+                {
+                    con.BracketCloseNum = 2;
+                }
                 con.Relationship = Relationship.OR;
             }
             var resultSearch = parser.Search<InvoiceCodeQuery>(cri);
