@@ -1,0 +1,272 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel" style="overflow:hidden;">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">薪资条发送</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="Salary">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                    <li class="active" data-bind="click:tabClickEvent.bind($data,'3')">
+                                        <a href="#HtmlStringTemplate-tabinfo-salarySlip">发送工资条</a>
+                                    </li>
+                                </ul>
+                                <div style="position:relative;margin-right:0px;margin-top:-24px;">
+                                    <!--ko if:SalaryStatus.Canceled()==='No'-->
+                                    <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Pending'-->
+                                    <span class="label label-info label-tag-lg pull-right">审批中</span>
+                                    <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                        <span class="glyphicon glyphicon-paperclip"></span>
+                                    </button>
+                                    <!-- /ko -->
+                                    <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'--><!--&&SalaryStatus.Closed()==='Yes'&&SalaryStatus.DocStatus()==='Close'-->
+
+                                    <span class="label label-success label-tag-lg pull-right">已审核通过</span><!---->
+                                    <!-- /ko -->
+                                    <!-- ko if: SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open') -->
+                                    <span class="label label-warning label-tag-lg pull-right">已拒绝</span>
+                                    <!-- /ko -->
+                                    <button type="button" class="btn btn-default btn-sm pull-right" data-bind="click:approveComments">
+                                        审批意见
+                                    </button>
+                                    <!-- /ko -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-content">
+                            <!--发送工资条-->
+                            <div id="HtmlStringTemplate-tabinfo-salarySlip" class="tab-pane fade in active">
+                                <div class="panel-tab">
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">方案类型</label>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emSalaryType,optionsText:'Name',optionsValue:'Code',value:currentSalaryTypeSS,event:{change:selectSalaryTypeChangedEvent.bind()}">
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">薪酬月份</label>
+                                            </div>
+                                            <div class="col-md-7 col-sm-pull-2">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-dateSS'
+                                                                                 ,bindField:currentYearMonthSS
+                                                                                 ,bindSelectType:'Month'
+                                                                                 ,bindTitle:'选择月份'
+                                                     ,changedEvent:dataChangedEventSS">
+                                                </my-inputdatebox>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">记账公司</label>
+                                            </div>
+                                            <div class="col-md-7 col-sm-pull-2">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-currentSolutionNameSS'
+                                                                            ,bindField:currentInvCompanyNameSS()
+                                                                            ,bindTitle:'记账公司'
+                                                                            ,selectEvent:selectCompanyEventSS.bind('','','')
+                                                                            ,changedEvent:changeCompanyEventSS.bind(null,currentInvCompanyNameSS())">
+                                                </my-inputselectbox>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="row">
+                                                <!--<div class="col-sm-7">
+                                                    <input class="form-control input-xs" type="text" placeholder="请输入关键字" data-bind="value:KeyValueSS">
+                                                </div>-->
+                                                <div class="col-sm-2">
+                                                    <button type="button" class="btn btn-default btn-xs" style="margin-top:-1px;" data-bind="click: btnSearchEventSS">查找</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                    <!--薪资表开始-->
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div id="HtmlStringTemplateTop" class="abc">
+                                                <div id="foo" style="overflow:auto">
+                                                    <!--左-开始-->
+                                                    <div id="HtmlStringTemplate-gridview-Salary" class="SalarySolution-gridview">
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th width="30">#</th>
+                                                                    <th width="23">
+                                                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                                                                   bindTrueValue:'Yes',
+                                                                                                   bindClick:allSelectedEventSS.bind($data,$data,$element,$context),
+                                                                                                   bindField:AllSelectedCheckboxSS">
+                                                                        </my-inputcheckbox>
+                                                                    </th>
+                                                                    <th width="80" data-field="EmployeeName">名称</th>
+                                                                    <th width="120" data-field="IsSendSS">是否发送工资条</th>
+                                                                    <th width="80" data-field="SendSSTimes">发送次数</th>
+                                                                    <th width="80" data-field="ReadTimes">阅读次数</th>
+                                                                    <th width="120" data-field="SendType">查看类型</th>
+                                                                    <th width="60" data-field="LimitTimeType">时间类型</th>
+                                                                    <th width="80" data-field="LimitTime">限制时长</th>
+                                                                    <th width="120" data-field="SendDate">发送时间</th>
+                                                                    <th width="120" data-field="FirstReadDate">第一次查看时间</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody data-bind="foreach:SalaryList">
+                                                                <tr>
+                                                                    <td width="30" data-bind="text:$index()+1"></td>
+                                                                    <th width="23">
+                                                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'+$index(),
+                                                                                                   bindTrueValue:'Yes',
+                                                                                                   bindClick:$parent.selectedEventSS.bind($data,$data,$element,$context),
+                                                                                                   bindField:Choosed">
+                                                                        </my-inputcheckbox>
+                                                                    </th>
+                                                                    <td width="80">
+                                                                        <label data-bind="text:EmployeeName" />
+                                                                    </td>
+                                                                    <td width="120">
+                                                                        <select disabled class="form-control input-xs"
+                                                                                data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsSendSS,optionsCaption: '未选择'" />
+                                                                    </td>
+                                                                    <td width="80">
+                                                                        <label data-bind="text:SendSSTimes" />
+                                                                    </td>
+                                                                    <td width="80">
+                                                                        <label data-bind="text:ReadTimes" />
+                                                                    </td>
+                                                                    <td width="120">
+                                                                        <select disabled class="form-control input-xs"
+                                                                                data-bind="options:Enumerator.emSendType,optionsText:'Name',optionsValue:'Code',value:SendType,optionsCaption: '未选择'" />
+                                                                    </td>
+                                                                    <td width="60">
+                                                                        <select disabled class="form-control input-xs"
+                                                                                data-bind="options:Enumerator.emLimitTimeType,optionsText:'Name',optionsValue:'Code',value:LimitTimeType" />
+                                                                    </td>
+                                                                    <td width="80">
+                                                                        <label data-bind="text:LimitTime" />
+                                                                    </td>
+                                                                    <td width="120">
+                                                                        <label data-bind="text:SendDate" />
+                                                                    </td>
+                                                                    <td width="130">
+                                                                        <label data-bind="text:FirstReadDate" />
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <!--左-结束-->
+                                                </div>
+                                                <div id="bar" style="overflow:auto;">
+                                                    <!--右-开始-->
+                                                    <div class="row" style="padding-left:10px;">
+                                                        <div class="col-sm-12">
+                                                            <div class="row">
+                                                                <div class="col-sm-10">发送类型</div>
+                                                                <div class="col-sm-10">
+                                                                    <select class="form-control input-xs"
+                                                                            data-bind="options:Enumerator.emSendType,optionsText:'Name',optionsValue:'Code',value:SendTypeSS,optionsCaption: '请选择'">
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row" style="padding-left:10px;margin-top:10px;" data-bind="visible:SendTypeSS()==='ReadedLimitTimeClose'||SendTypeSS()==='LimitTimeAvailable'">
+                                                        <div class="col-sm-4">
+                                                            <div class="row">
+                                                                <div class="col-sm-10">按</div>
+                                                                <div class="col-sm-10">
+                                                                    <select class="form-control input-xs"
+                                                                            data-bind="options:Enumerator.emLimitTimeType,optionsText:'Name',optionsValue:'Code',value:ByTimeType,optionsCaption: '请选择'">
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-7">
+                                                            <div class="row">
+                                                                <div class="col-sm-10">时长限制</div>
+                                                                <div class="col-sm-10">
+                                                                    <input class="form-control input-xs" type="number" min="0" data-bind="value:LimtTime" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row" style="padding-left:10px;margin-top:10px;">
+                                                        <div class="col-sm-12">
+                                                            <div class="row">
+                                                                <div class="col-sm-10">操作</div>
+                                                                <div class="col-sm-10">
+                                                                    <button class="btn btn-primary btn-sm btn-block" data-bind="click: btnSendSSEvent">发送</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row" style="padding-left:10px;margin-top:10px;">
+                                                        <div class="col-sm-12">
+                                                            <div class="row">
+                                                                <div class="col-sm-10">修改终端显示项目</div>
+                                                                <div class="col-sm-10">
+                                                                    <button class="btn btn-primary btn-sm btn-block" data-bind="click: EditFieldCodeClientShow">修改</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!--右-结束-->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--薪资表结束-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <div class="col-sm-12">
+                        <div class="col-sm-8 text-left">
+
+                            <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'&&(SalaryStatus.Closed()!=='Yes'||SalaryStatus.DocStatus()!=='Close')&&TabActivitedFlag()==='2'-->
+                            <!--ko if:currentSolutionType()==='Salary'-->
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventA">薪酬费用</button>
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventP">代缴个税</button>
+                            <!--/ko-->
+                            <!--ko if:currentSolutionType()==='Insure'-->
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventO">社保费用</button>
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventC">公积金费用</button>
+                            <!--/ko-->
+                            <!-- /ko -->
+                            <!-- ko if:TabActivitedFlag()==='2'&&SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'-->
+                            <!--ko if:currentSalaryType()==='Salary'-->
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:SalaryMakeRequest">薪酬或个税报销</button>
+                            <!--/ko-->
+                            <!--ko if:currentSalaryType()==='Insure'-->
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:InsureMakeRequest">社保或公积金报销</button>
+                            <!--/ko-->
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:editSomebodySalaryEvent,enable:SalaryGridView.isSelected ">修改/查看工资数据</button>
+                            <!-- /ko -->
+
+                        </div>
+                        <div class="col-sm-4 text-right">
+                            <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

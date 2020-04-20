@@ -48,6 +48,8 @@
         CollectionListViewModel: "Views/Collection/CollectionListViewModel",
         SalaryBaseItemViewModel: "Views/SalaryBaseItem/SalaryBaseItemViewModel",
         SalaryViewModel: "Views/Salary/SalaryViewModel",
+        SalaryList2RequestViewModel: "Views/Salary/SalaryList2RequestViewModel",
+        SalarySlipSendViewModel: "Views/Salary/SalarySlipSendViewModel",
         PerformanceViewModel: "Views/Performance/PerformanceViewModel",
         EmpBaseSalaryViewModel: "Views/EmpBaseSalary/EmpBaseSalaryViewModel",
         WorkReportListViewModel: "Views/WorkReport/WorkReportListViewModel",
@@ -120,6 +122,8 @@ define([
     'CollectionListViewModel',
     'SalaryBaseItemViewModel',
     'SalaryViewModel',
+    'SalaryList2RequestViewModel',
+    'SalarySlipSendViewModel',
     'PerformanceViewModel',
     'EmpBaseSalaryViewModel',
     'WorkReportListViewModel',
@@ -191,6 +195,8 @@ define([
     CollectionListViewModel,
     SalaryBaseItemViewModel,
     SalaryViewModel,
+    SalaryList2RequestViewModel,
+    SalarySlipSendViewModel,
     PerformanceViewModel,
     EmpBaseSalaryViewModel,
     WorkReportListViewModel,
@@ -1091,12 +1097,36 @@ define([
                     });
                     break;
                 case "LeaveJobRequestList":
-                    //奖励
+                    //离职申请
                     app.register({
                         modelId: modelId,
                         modelType: ModelCode,
                         htmlURL: "Views/LeaveJobRequest/LeaveJobRequestList.html",
                         factory: LeaveJobRequestListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "SalaryList2Request":
+                    //薪资查询报销
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Salary/SalaryList2Request.html",
+                        factory: SalaryList2RequestViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "SalarySlipSend":
+                    //发送工资条
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Salary/SalarySlipSend.html",
+                        factory: SalarySlipSendViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

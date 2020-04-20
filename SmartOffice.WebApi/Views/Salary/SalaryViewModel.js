@@ -157,75 +157,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         objectName: "SalarySolutionListGridView",
                         tableId: self.modelId + "-gridview1"
                     });
-
-                    //gridView 初始化
-                    self.SalaryGridView.initializer({
-                        objectName: "SalaryGridView",
-                        tableId: self.modelId + "-gridview",
-                        isAuto: true,
-                        isNavigator: false,
-                        fields: self.fields,
-                        models: self.results,
-                        issum: true,
-                        dataLoadCompleted: {
-                            state: "",
-                            Callback: function (state, module) {
-                                app.loading(false);
-                                flagData(true);
-                            }
-                        }
-                    });
-
-                    //每人薪资
-                    self.SalaryListGridView.initializer({
-                        objectName: "SalaryListGridView",
-                        tableId: self.modelId + "-gridview-Salary",
-                        model: myModelEveryOne.Salary,
-                        models: self.SalaryList
-                    });
-
-
-                    //左右结构
-                    $('#' + self.modelId + '-tabinfo-salarySlip .abc').width(1000).height($('#' + self.modelId + '-gridview-Salary').height() + 29 + 29 + 1).split({ orientation: 'vertical', limit: 100, position: '80%' });
-                    /*注册元素变化*/
-                    $('#' + self.modelId + ' .viewform-header').resize(function () {
-                        var editH = $('#' + self.modelId + 'Form .viewform-header').width();
-                        if ($('#' + self.modelId + '-gridview-Salary').width() >= $('#' + self.modelId + 'Form .viewform-header').width()) {
-                            editH = 1000;
-                        }
-                        self.SalaryListGridView.ResetGridViewWH();
-                        $('#' + self.modelId + '-tabinfo-salarySlip .abc').width(editH).height($('#' + self.modelId + '-gridview-Salary').height() + 29 + 29 + 1).split({ orientation: 'vertical', limit: 100, position: '80%' });
-                    });
-                    //var criteria = {
-                    //    type: "Search",
-                    //    Parameter: {
-                    //        Conditions: [
-                    //            { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
-                    //        ]
-                    //    }
-                    //};
-                    //Common.Utilities.ajax("api/SalarySolution/GetRecords", JSON.stringify(criteria), function (response) {
-                    //    if (response.RecordCount >= 1) {
-                    //        for (var i = 0; i < response.RecordCount; i++) {
-                    //            var solution = response.data[i];
-                    //            self.solutionList.push({ Code: solution.DocEntry, Name: solution.SolutionName, Type: solution.SalaryType });
-                    //        }
-                    //        self.currentSolutionId(response.data[0].DocEntry);
-                    //    }
-                    //    flagData(true);
-                    //}, function (error) {
-                    //    flagData(false);
-                    //    app.message(error);
-                    //});
-
-                    //gridView 加载数据状态
-                    ko.computed(function () {
-                        var State = self.SalaryGridView.loading();
-                        if (flagData() === true && State === false)
-                            app.loading(false);
-                        else
-                            app.loading(true);
-                    });
+                    self.currentYearMonth2(Common.Convert.formatDateTime(new Date(), 'yyyy-MM'));
+                    self.LoadSalarySolutionList(self.currentYearMonth2());
                     app.loading(false);
 
                 } catch (e) {
