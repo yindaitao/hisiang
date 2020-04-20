@@ -459,34 +459,7 @@ namespace MagicBox.BusinessLogic
             var response = ApproveProcessHandle(an as ApprovalNote);
             if (response.RecordCount >= 1)
             {
-                var appflow = an.DocEntry;
-                #region 获取单据状态 
-                var cria = new Criteria();
-                var conapl = cria.Conditions.New();
-                conapl.FieldName = "ApprovalNoteEntry";
-                conapl.Operation = emOperateSymbol.EQUAL;
-                conapl.ConditionValue = appflow;
-                var aolresult = parser.Search<IApprovalOrderLine>(cria);
-                if (aolresult.ResultFlag == false) throw new Exception(aolresult.ResultMessage);
-                var aol = aolresult.BusinessObjects.FirstOrDefault();
-                cria = new Criteria();
-                conapl = cria.Conditions.New();
-                conapl.FieldName = "DocEntry";
-                conapl.Operation = emOperateSymbol.EQUAL;
-                conapl.ConditionValue = aol.DocEntry;
-                var aoresult = parser.Search<IApprovalOrder>(cria);
-                if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
-                var ao = aoresult.BusinessObjects.FirstOrDefault();
-                if (ao.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Pending)
-                {
-                    response.data = ao.DocEntry;
-                }
-                else
-                {
-                    var currentaol = ao.ApprovalOrderLines.FirstOrDefault().ApprovalOrderUserLines.Where(key => key.ApprovalNoteEntry > appflow).OrderBy(key => key.LineNum).FirstOrDefault();
-                    response.data = currentaol.ApprovalNoteEntry;
-                }
-                #endregion
+                response.data = appOrder.DocEntry;
             }
             var jsonString = Newtonsoft.Json.JsonConvert.SerializeObject(appContent);
             MagicBox.Log.Logger.Writer("审批内容：\r\n" + jsonString + "\r\n审批完成！");
