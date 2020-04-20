@@ -201,7 +201,7 @@ namespace MagicBox.Controllers
                 //驻留内存
                 PermanentMemory.Instance(manager);
 
-                return manager.Approve(appContent);
+                return manager.ApproveForExternal(appContent);
             }
             catch (Exception ex)
             {
