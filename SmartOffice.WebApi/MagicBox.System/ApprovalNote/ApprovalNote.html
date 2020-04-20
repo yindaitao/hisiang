@@ -174,16 +174,6 @@
                                     <!-- ko if:ApprovalNote.isCarbonCopy() !== 'Yes' -->
                                     <!-- ko if:ApprovalNote.ApproveStatus()==="Pending" -->
                                     <div class="row">
-                                        <div class="input-class">
-                                            <my-richeditor id="HtmlStringTemplate-richeditor"
-                                                           params="element:'HtmlStringTemplate-richeditor'
-                                                           ,height:230
-                                                           ,bindText:ApprovalNote.ApprovalComments">
-                                            </my-richeditor>
-                                        </div>
-                                    </div>
-                                    <hr />
-                                    <div class="row">
                                         <div class="col-sm-8 col-sm-offset-2">
                                             <div class="col-sm-4">
                                                 <button type="button" class="btn btn-block btn-success" data-bind="click:approvedEvent,enable:isSave()">同意</button>
@@ -191,6 +181,15 @@
                                             <div class="col-sm-4 col-sm-offset-4">
                                                 <button type="button" class="btn btn-block btn-danger" data-bind="click:rejectedEvent,enable:isSave()">拒绝</button>
                                             </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-class">
+                                            <my-richeditor id="HtmlStringTemplate-richeditor"
+                                                           params="element:'HtmlStringTemplate-richeditor'
+                                                           ,height:230
+                                                           ,bindText:ApprovalNote.ApprovalComments">
+                                            </my-richeditor>
                                         </div>
                                     </div>
                                     <!-- /ko -->
