@@ -426,7 +426,7 @@ namespace MagicBox.BusinessLogic
             Entity.CompanyId = UserManager.GetUser(currentUserId).CompanyId;
             Entity.SourceType = MagicBoxEnumerator.emApproveType.External;
             var approveOrderEntry = CreateApproveFlow(parser, Entity, Entity.Creator);
-            var res= new WebApiResponse()
+            var res = new WebApiResponse()
             {
                 RecordCount = 1,
                 data = approveOrderEntry
@@ -436,11 +436,11 @@ namespace MagicBox.BusinessLogic
         }
 
         /// <summary>
-        /// 流程审批
+        /// 外部审批流程
         /// </summary>
         /// <param name="appContent"></param>
         /// <returns></returns>
-        public WebApiResponse Approve(ApproveContent appContent)
+        public WebApiResponse ApproveForExternal(ApproveContent appContent)
         {
             var cri = new Criteria();
             var con = cri.Conditions.New();
@@ -448,42 +448,18 @@ namespace MagicBox.BusinessLogic
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = appContent.ApproveEntry;
             var parser = new BusinessObjectParser();
-            var result = parser.Search<IApprovalNote>(cri);
+            var result = parser.Search<IApprovalOrderUserLine>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-            var an = result.BusinessObjects.FirstOrDefault();
+            var appOrder = result.BusinessObjects.FirstOrDefault();
+            if (appOrder == null) throw new Exception("OA中的审批流程不存在，请联系管理员");
+            var an = MagicBoxSystemUtilities.GetBusinessObject<IApprovalNote>(parser, "DocEntry", appOrder.ApprovalNoteEntry);
             an.ApproveStatus = appContent.status;
             an.ApprovalComments = appContent.ApproveComment;
+            an.Approver = appContent.Approver;
             var response = ApproveProcessHandle(an as ApprovalNote);
             if (response.RecordCount >= 1)
             {
-                var appflow = an.DocEntry;
-                #region 获取单据状态 
-                var cria = new Criteria();
-                var conapl = cria.Conditions.New();
-                conapl.FieldName = "ApprovalNoteEntry";
-                conapl.Operation = emOperateSymbol.EQUAL;
-                conapl.ConditionValue = appflow;
-                var aolresult = parser.Search<IApprovalOrderLine>(cria);
-                if (aolresult.ResultFlag == false) throw new Exception(aolresult.ResultMessage);
-                var aol = aolresult.BusinessObjects.FirstOrDefault();
-                cria = new Criteria();
-                conapl = cria.Conditions.New();
-                conapl.FieldName = "DocEntry";
-                conapl.Operation = emOperateSymbol.EQUAL;
-                conapl.ConditionValue = aol.DocEntry;
-                var aoresult = parser.Search<IApprovalOrder>(cria);
-                if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
-                var ao = aoresult.BusinessObjects.FirstOrDefault();
-                if (ao.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Pending)
-                {
-                    response.data = ao.DocEntry;
-                }
-                else
-                {
-                    var currentaol = ao.ApprovalOrderLines.FirstOrDefault().ApprovalOrderUserLines.Where(key => key.ApprovalNoteEntry > appflow).OrderBy(key => key.LineNum).FirstOrDefault();
-                    response.data = currentaol.ApprovalNoteEntry;
-                }
-                #endregion
+                response.data = appOrder.DocEntry;
             }
             var jsonString = Newtonsoft.Json.JsonConvert.SerializeObject(appContent);
             MagicBox.Log.Logger.Writer("审批内容：\r\n" + jsonString + "\r\n审批完成！");
@@ -577,8 +553,9 @@ namespace MagicBox.BusinessLogic
                         var ao = GetApproveOrder(parser, sourceAppNoteEntity);
                         var currentAppOrderLine = GetCurrentApproveOrderLine(parser, ao.DocEntry, sourceAppNoteEntity);
                         var ApprovalQty = 0;
-                        if (currentAppOrderLine!=null) {
-                            ApprovalQty = currentAppOrderLine.ApprovalQty.Value; 
+                        if (currentAppOrderLine != null)
+                        {
+                            ApprovalQty = currentAppOrderLine.ApprovalQty.Value;
                         }
                         //var ApprovalQty = currentAppOrderLine.ApprovalQty == null ? 0 : currentAppOrderLine.ApprovalQty.Value;
 
@@ -612,7 +589,7 @@ namespace MagicBox.BusinessLogic
                         {
                             approvedQty = currentAppOrderLine.ApprovalOrderUserLines.Where(key => key.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved).Count();
                         }
-                        
+
                         #endregion
                         if (ApprovalQty > approvedQty + 1)
                         {
@@ -1107,25 +1084,24 @@ namespace MagicBox.BusinessLogic
         {
             var cri = new Criteria();
             var con = cri.Conditions.New();
-            con.FieldName = "ApproveStatus";
+            con.FieldName = "Approver";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "P";
+            con.ConditionValue = sourceAppNoteEntity.Approver;
             con.Relationship = Relationship.AND;
             con = cri.Conditions.New();
-            con.FieldName = "BusinessType";
+            con.FieldName = "ApprovalNoteEntry";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = sourceAppNoteEntity.BusinessType;
-            con.Relationship = Relationship.AND;
+            con.ConditionValue = sourceAppNoteEntity.DocEntry;
+
+            var aolresult = parser.Search<IApprovalOrderUserLine>(cri);
+            if (aolresult.ResultFlag == false) throw new Exception(aolresult.ResultMessage);
+            var aouserline = aolresult.BusinessObjects.FirstOrDefault();
+
+            cri = new Criteria();
             con = cri.Conditions.New();
-            con.FieldName = "BusinessOrderNo";
+            con.FieldName = "DocEntry";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = sourceAppNoteEntity.BusinessOrderNo;
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "Template";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = sourceAppNoteEntity.Template;
-            con.Relationship = Relationship.AND;
+            con.ConditionValue = aouserline.DocEntry;
             var aoresult = parser.Search<IApprovalOrder>(cri);
             if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
             var ao = aoresult.BusinessObjects.FirstOrDefault();
@@ -1402,11 +1378,25 @@ namespace MagicBox.BusinessLogic
 
     public class ApproveContent
     {
+        /// <summary>
+        /// 审批人
+        /// </summary>
+        public int Approver { get; set; }
+
+        /// <summary>
+        /// 审批流号
+        /// </summary>
         public int ApproveEntry { get; set; }
 
+        /// <summary>
+        /// 审批状态
+        /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         public Core.Data.Enumerator.emApproveStatus status { get; set; }
 
+        /// <summary>
+        /// 审批意见
+        /// </summary>
         public string ApproveComment { get; set; }
     }
 }
