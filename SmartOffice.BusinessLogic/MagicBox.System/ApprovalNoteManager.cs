@@ -1084,25 +1084,24 @@ namespace MagicBox.BusinessLogic
         {
             var cri = new Criteria();
             var con = cri.Conditions.New();
-            con.FieldName = "ApproveStatus";
+            con.FieldName = "Approver";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "P";
+            con.ConditionValue = sourceAppNoteEntity.Approver;
             con.Relationship = Relationship.AND;
             con = cri.Conditions.New();
-            con.FieldName = "BusinessType";
+            con.FieldName = "ApprovalNoteEntry";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = sourceAppNoteEntity.BusinessType;
-            con.Relationship = Relationship.AND;
+            con.ConditionValue = sourceAppNoteEntity.DocEntry;
+
+            var aolresult = parser.Search<IApprovalOrderUserLine>(cri);
+            if (aolresult.ResultFlag == false) throw new Exception(aolresult.ResultMessage);
+            var aouserline = aolresult.BusinessObjects.FirstOrDefault();
+
+            cri = new Criteria();
             con = cri.Conditions.New();
-            con.FieldName = "BusinessOrderNo";
+            con.FieldName = "DocEntry";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = sourceAppNoteEntity.BusinessOrderNo;
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "Template";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = sourceAppNoteEntity.Template;
-            con.Relationship = Relationship.AND;
+            con.ConditionValue = aouserline.DocEntry;
             var aoresult = parser.Search<IApprovalOrder>(cri);
             if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
             var ao = aoresult.BusinessObjects.FirstOrDefault();
