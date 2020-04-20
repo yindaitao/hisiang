@@ -70,7 +70,7 @@
 ----------------------------------*/
 .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
      border: 1px solid #ccc; 
-     background: #F7F7F7; 
+     /*background: #F7F7F7;*/ 
 }
 .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: #2e6e9e; text-decoration: none; }
 .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: 1px solid #ccc; background: #eee; font-weight: bold;}
@@ -588,7 +588,7 @@ button.ui-button::-moz-focus-inner { border: 0; padding: 0; } /* reset extra pad
 
 /*Grid*/
 .ui-jqgrid {position: relative;}
-.ui-jqgrid .ui-jqgrid-view {position: relative;left:0; top: 0; padding: 0; }
+.ui-jqgrid .ui-jqgrid-view {position: relative;left:0; top: 0; padding: 0;overflow:auto; }
 /* caption*/
 .ui-jqgrid .ui-jqgrid-titlebar {padding: .3em .2em .2em .3em; position: relative; font-size: 12px; border-left: 0 none;border-right: 0 none; border-top: 0 none;}
 .ui-jqgrid .ui-jqgrid-caption {text-align: left;}
@@ -600,7 +600,11 @@ button.ui-button::-moz-focus-inner { border: 0; padding: 0; } /* reset extra pad
 .ui-jqgrid .ui-jqgrid-hdiv {position: relative; margin: 0;padding: 0; overflow-x: hidden; border-left: 0 none !important; border-top : 0 none !important; border-right : 0 none !important;}
 .ui-jqgrid .ui-jqgrid-hbox {float: left; padding-right: 20px;}
 .ui-jqgrid .ui-jqgrid-htable {table-layout:fixed;margin:0;}
-.ui-jqgrid .ui-jqgrid-htable th {height:29px; line-height:19px; padding: 0 2px 0 2px;font-weight:normal;}
+    .ui-jqgrid .ui-jqgrid-htable th {
+        height: 29px;
+        line-height: 19px;
+        padding: 0 2px 0 2px; /*font-weight:normal;*/
+    }
 .ui-jqgrid .ui-jqgrid-htable th div {overflow: hidden; position:relative; height:19px;}
 .ui-th-column, .ui-jqgrid .ui-jqgrid-htable th.ui-th-column {
     overflow: hidden;white-space: nowrap;text-align:center;border-top : 0 none;border-bottom : 0 none;
@@ -708,7 +712,7 @@ tr.ui-search-toolbar select {margin: 1px 0 0 0}
     border-style: solid;
     height: 26px;
     border-color: #ccc;
-    background: #F7F7F7;
+    /*background: #F7F7F7;*/
     padding-top:1px;
 }
 .ui-jqgrid .ui-jqgrid-pager .ui-pg-div {padding:1px 0;float:left;position:relative;}

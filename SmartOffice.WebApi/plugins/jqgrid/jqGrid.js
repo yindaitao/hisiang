@@ -1906,7 +1906,7 @@
             },
             beginReq = function () {
                 window.setTimeout(function () {
-                    Loading(true);
+                    app.loading(true); 
                 }, 0);
                 //ts.grid.hDiv.loading = true;
                 //if(ts.p.hiddengrid) { return;}
@@ -1924,7 +1924,7 @@
             },
             endReq = function () {
                 window.setTimeout(function () {
-                    Loading(false);
+                    app.loading(false);
                 }, 0);
                 var jgrid = $.jgrid.jqID(ts.p.id);
                 var $jqgrid_bdiv = $("#gview_" + ts.p.id).find('.ui-jqgrid-bdiv');

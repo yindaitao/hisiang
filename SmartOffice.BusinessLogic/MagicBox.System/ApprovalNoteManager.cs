@@ -1297,7 +1297,7 @@ namespace MagicBox.BusinessLogic
         {
             try
             {
-                if (IsRejectReceiveWeChatMessages(approveNote.Approver) == false) return;
+                if (IsRejectReceiveWeChatMessages(approveNote.Originator) == false) return;
                 var businessType = BusinessObjectManager.GetBusinessObject(approveNote.BusinessType).ObjectName;
                 var template_Id = "OPENTM407139553";
                 PushWechatManager.SendApproveResultMessageToWx(approveNote.DocEntry, approveNote.BusinessOrderNo
