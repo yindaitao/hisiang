@@ -9,10 +9,11 @@
         EditSalaryDetailViewModel: "Views/Salary/EditSalaryDetailViewModel",
         SalarySolutionModel: "Views/Models/SalarySolutionModel",
         SalaryComputeViewModel: "Views/Models/SalaryComputeViewModel",
+        SalaryApproveViewModel: "Views/Salary/SalaryApproveViewModel"
     }
 });
-define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel', 'EditSalaryDetailViewModel', 'SalarySolutionModel', 'SalaryComputeViewModel'],
-    function (Enumerator, SalaryStatusModel, SalaryModel, SalaryDetailViewModel, EditSalaryDetailViewModel, SalarySolutionModel, SalaryComputeViewModel) {
+define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel', 'EditSalaryDetailViewModel', 'SalarySolutionModel', 'SalaryComputeViewModel', 'SalaryApproveViewModel'],
+    function (Enumerator, SalaryStatusModel, SalaryModel, SalaryDetailViewModel, EditSalaryDetailViewModel, SalarySolutionModel, SalaryComputeViewModel, SalaryApproveViewModel) {
         var SalaryViewModel = function (app, options) {
             var self = this;
 
@@ -651,22 +652,65 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 self.sbumitApproveEvent = function () {
                     try {
                         app.loading(true);
-
+                        var strContent = "";
                         var obj = {
-                            solution: self.currentSolutionId(),
+                            solution: '',
                             date: self.currentYearMonth2()
                         };
 
                         //获取提交内容的系统给出的提示内容
                         var result = Common.Utilities.ajaxAsync("api/Salary/GetSalaryApproveContent", obj);
                         if (result.RecordCount >= 1) {
-                            self.SalaryStatus.Remarks(result.data);
+                            //
+                            if (result.data.indexOf('&') > -1) {
+                                var strs = result.data.toString().split('&');
+                                ko.utils.arrayForEach(strs, function (item, index) {
+                                    self.OpenRemarkForm(item);
+                                });
+                                self.SalaryStatus.Remarks(result.data);
+                            } else {
+                                self.OpenRemarkForm(result.data);
+                            }
+                        }
+                        else {
+                            toastr.warning("没有要审批的内容");
                         }
                         app.loading(false);
+
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //一次可能出现多个审批内容
+                self.OpenRemarkForm = function (value) {
+                    try {
+                        var method = "Search";
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "SalaryApprove",
+                            BusinessObjectType: SalaryApproveViewModel,
+                            html: "Views/Salary/SalaryApprove.html",
+                            Method: method,//New And Search
+                            Models: ko.observableArray([]),
+                            baseObject: value,
+                            callback: function () {
+
+                            }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+
+                    return false;
+
+                    try {
                         var htmlContent = Common.Utilities.getHtmlString("Views/Salary/SalaryApprove.html");
                         //使用正则全部匹配
                         var reg = new RegExp("HtmlStringTemplate", "g");
-                        var newString = self.modelId;
+                        var newString = Common.Utilities.newGuid();
                         htmlContent = htmlContent.replace(reg, newString);
 
                         var args = {
@@ -708,11 +752,13 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 }
                             }
                         };
+                        //Common.Utilities.show(args);
                         Common.message.ShowCustomer(app, args);
                     } catch (e) {
                         app.message(e);
                     }
                 };
+
 
                 //审核进度
                 self.approveProcessEvent = function () {
@@ -2208,16 +2254,16 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
             {
                 self.allSelectedEvent = function (obj, element, context) {
                     if (self.AllSelectedCheckbox() === "Yes") {
-                        ko.utils.arrayForEach(self.SalarySolutionList(), function (item, index) {
+                        ko.utils.arrayForEach(self.SalarySolutionViewList(), function (item, index) {
                             item.Choosed("Yes");
                         });
                     } else {
-                        ko.utils.arrayForEach(self.SalarySolutionList(), function (item, index) {
+                        ko.utils.arrayForEach(self.SalarySolutionViewList(), function (item, index) {
                             item.Choosed("No");
                         });
                     }
                     var isHaveSelected = false;
-                    ko.utils.arrayForEach(self.SalarySolutionList(), function (item, index) {
+                    ko.utils.arrayForEach(self.SalarySolutionViewList(), function (item, index) {
                         if (item.Choosed === 'Yes') {
                             self.IsSelectSalarySolutions(true);
                             isHaveSelected = true;
@@ -2229,8 +2275,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 };
                 self.selectedEvent = function (line, element, context) {
                     var isHaveSelected = false;
-                    ko.utils.arrayForEach(self.SalarySolutionList(), function (item, index) {
-                        if (item.Choosed === 'Yes') {
+                    ko.utils.arrayForEach(self.SalarySolutionViewList(), function (item, index) {
+                        if (item.Choosed() === 'Yes') {
                             self.IsSelectSalarySolutions(true);
                             isHaveSelected = true;
                         }

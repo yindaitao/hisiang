@@ -128,7 +128,7 @@ namespace SmartOffice.BusinessLogic
         {
             var user = UserManager.GetUser(CurrentUserId);
             var parser = new BusinessObjectParser();
-            var content = parser.ExecuteScalar($"EXEC SP_SalaryApproveContent '{user.CompanyId}','{Solution}','{YearMonth}'");
+            var content = parser.ExecuteScalar($"EXEC SP_SalaryApproveContent '{user.CompanyId}','{Solution}','{YearMonth}','{CurrentUserId}'");
             if (content == null || string.IsNullOrEmpty(content.ToString()))
             {
                 return new WebApiResponse

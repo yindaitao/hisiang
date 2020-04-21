@@ -400,6 +400,36 @@ define([], function () {
 				}
 			}, self.SolutionName);
 			
+			//记账公司编码
+			self.InvCompanyId = ko.observable(entity.InvCompanyId);
+			self.InvCompanyId.subscribe(function (oldValue) {
+				//todo
+			}, self.InvCompanyId, "beforeChange");
+			self.InvCompanyId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvCompanyId);
+			
+			//记账公司名称
+			self.InvCompanyName = ko.observable(entity.InvCompanyName);
+			self.InvCompanyName.subscribe(function (oldValue) {
+				//todo
+			}, self.InvCompanyName, "beforeChange");
+			self.InvCompanyName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvCompanyName);
+			
 			//薪资费用单据编码
 			self.SalaryRequestDocEntry = ko.observable(entity.SalaryRequestDocEntry);
 			self.SalaryRequestDocEntry.subscribe(function (oldValue) {
