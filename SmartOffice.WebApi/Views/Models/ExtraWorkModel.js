@@ -384,22 +384,22 @@ define([], function () {
 					}
 				}
 			}, self.ExtraWorkType);
-
-            //加班补偿
-            self.Compensate = ko.observable(entity.Compensate);
-            self.Compensate.subscribe(function (oldValue) {
-                //todo
-            }, self.Compensate, "beforeChange");
-            self.Compensate.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.Compensate);
-
+			
+			//加班补偿
+			self.Compensate = ko.observable(entity.Compensate);
+			self.Compensate.subscribe(function (oldValue) {
+				//todo
+			}, self.Compensate, "beforeChange");
+			self.Compensate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Compensate);
+			
 			//开始时间
 			self.BeginDate = ko.observable(entity.BeginDate);
 			self.BeginDate.subscribe(function (oldValue) {
@@ -444,6 +444,21 @@ define([], function () {
 					}
 				}
 			}, self.Hours);
+			
+			//加班时长文字
+			self.ExtraWorkHoursText = ko.observable(entity.ExtraWorkHoursText);
+			self.ExtraWorkHoursText.subscribe(function (oldValue) {
+				//todo
+			}, self.ExtraWorkHoursText, "beforeChange");
+			self.ExtraWorkHoursText.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ExtraWorkHoursText);
 			
 			//加班事由
 			self.Cause = ko.observable(entity.Cause);

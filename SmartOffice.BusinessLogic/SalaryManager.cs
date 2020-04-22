@@ -78,6 +78,11 @@ namespace SmartOffice.BusinessLogic
                 conSS.FieldName = "CompanyId";
                 conSS.Operation = emOperateSymbol.EQUAL;
                 conSS.ConditionValue = entity.CompanyId;
+                conSS.Relationship = Relationship.AND;
+                conSS = criSS.Conditions.New();
+                conSS.FieldName = "InvCompanyId";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = entity.InvCompanyId;
                 var retSS = parser.Search<SalaryStatus>(criSS);
                 if (!retSS.ResultFlag)
                 {
@@ -95,6 +100,7 @@ namespace SmartOffice.BusinessLogic
                         item.Canceled = entity.Canceled;
                         item.Closed = entity.Closed;
                         item.DocStatus = entity.DocStatus;
+                        item.Remarks = entity.Remarks;
                         var ret = parser.Save<SalaryStatus>(item);
                         if (!ret.ResultFlag)
                         {
@@ -128,7 +134,7 @@ namespace SmartOffice.BusinessLogic
         {
             var user = UserManager.GetUser(CurrentUserId);
             var parser = new BusinessObjectParser();
-            var content = parser.ExecuteScalar($"EXEC SP_SalaryApproveContent '{user.CompanyId}','{Solution}','{YearMonth}'");
+            var content = parser.ExecuteScalar($"EXEC SP_SalaryApproveContent '{user.CompanyId}','{Solution}','{YearMonth}','{CurrentUserId}'");
             if (content == null || string.IsNullOrEmpty(content.ToString()))
             {
                 return new WebApiResponse

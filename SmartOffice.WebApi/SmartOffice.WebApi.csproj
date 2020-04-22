@@ -468,6 +468,7 @@
     <Content Include="Views\Reward\RewardViewModel.js" />
     <Content Include="Views\Salary\EditSalaryDetail.html" />
     <Content Include="Views\Salary\EditSalaryDetailViewModel.js" />
+    <Content Include="Views\Salary\SalaryApproveViewModel.js" />
     <Content Include="Views\Salary\SalaryList2Request.html" />
     <Content Include="Views\Salary\SalaryList2RequestViewModel.js" />
     <Content Include="Views\Salary\SalarySlipSend.html" />
