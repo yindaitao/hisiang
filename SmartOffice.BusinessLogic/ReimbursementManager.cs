@@ -102,6 +102,7 @@ namespace SmartOffice.BusinessLogic
                 collection.InvOrganizationCode = Entity.InvOrganizationCode;
                 collection.InvOrganizationName = Entity.InvOrganizationName;
                 collection.Attachments = Entity.Attachments;
+                collection.Remarks = Entity.Remarks;
 
                 var cm = new CollectionManager();
                 return cm.Save(collection, currentUserId, parser);
