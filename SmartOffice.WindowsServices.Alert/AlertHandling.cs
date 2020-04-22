@@ -22,7 +22,7 @@ namespace SmartOffice.WindowsServices.Alert
     {
         bool stop = false;
         object Locker = new object();
-        bool isRunning = false;
+
 
         public AlertHandling()
         {
@@ -44,7 +44,26 @@ namespace SmartOffice.WindowsServices.Alert
                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                     foreach (var alert in result.BusinessObjects)
                     {
-                        if (alert.Activated == MagicBox.Core.Data.Enumerator.emYesOrNo.No || alert.isRunning == MagicBox.Core.Data.Enumerator.emYesOrNo.No)
+                        if (alert.Activated == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && alert.isRunning == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                        {
+                            //判断警报是否已存在内存中
+                            var stateobj = stateObjs.Where(key => key.name == alert.Code).FirstOrDefault();
+                            if (stateobj == null)
+                            {
+                                //警报不存在
+                                var thread = new Thread(DoWork);
+                                stateobj = new stateObj
+                                {
+                                    name = alert.Code,
+                                    thread = thread,
+                                    alert = alert
+                                };
+                                thread.Name = alert.Code;
+                                thread.Start(stateobj);
+                                stateObjs.Add(stateobj);
+                            }
+                        }
+                        else
                         {
                             var stateobj = stateObjs.Where(key => key.name == alert.Code).FirstOrDefault();
                             if (stateobj != null)
@@ -53,22 +72,6 @@ namespace SmartOffice.WindowsServices.Alert
                                 stateobj.thread.Abort();
                                 stateObjs.Remove(stateobj);
                             }
-
-                        }
-                        if (alert.Activated == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && alert.isRunning == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
-                        {
-                            var stateobj = stateObjs.Where(key => key.name == alert.Code).FirstOrDefault();
-                            if (stateobj != null) continue;
-                            var thread = new Thread(DoWork);
-                            stateobj = new stateObj
-                            {
-                                name = alert.Code,
-                                thread = thread,
-                                alert = alert
-                            };
-                            thread.Name = alert.Code;
-                            thread.Start(stateobj);
-                            stateObjs.Add(stateobj);
                         }
                     }
 
@@ -97,9 +100,10 @@ namespace SmartOffice.WindowsServices.Alert
                     {
                         var obj = state as stateObj;
                         var alert = obj.alert;
-                        long Delaytime = GetDelaytime(alert);//延迟时间                        
-                        long Period = GetFrequecy(alert);//间隔时间                        
-                        var tc = new Timer(Running, obj, Delaytime, Period);
+                        obj.Delaytime = GetDelaytime(alert);//延迟时间                        
+                        obj.Period = GetFrequecy(alert);//间隔时间             
+                        obj.isRunning = false;
+                        var tc = new Timer(Running, obj, obj.Delaytime, obj.Period);
                         obj.myTimer = tc;
                         GC.Collect();
                     }
@@ -278,13 +282,14 @@ namespace SmartOffice.WindowsServices.Alert
         /// <param name="state"></param>
         private void Running(object state)
         {
+            var obj = state as stateObj;
             try
             {
-                if (isRunning == false)
+                if (obj.isRunning == false)
                 {
-                    isRunning = true;
+                    obj.isRunning = true;
 
-                    var obj = SendServices.Send(state);
+                    obj = SendServices.Send(state);
 
                     switch (obj.alert.FrequencyType)
                     {
@@ -292,19 +297,18 @@ namespace SmartOffice.WindowsServices.Alert
                         case emFrequencyType.Month:
                         case emFrequencyType.Week:
                             //间隔时间
-                            long Period = GetFrequecy(obj.alert, true);
-                            Logger.Writer(obj.alert.Name + "新的间隔时间：" + Period.ToString());
-                            obj.myTimer.Change(Period, 0);
+                            obj.Period = GetFrequecy(obj.alert, true);
+                            obj.myTimer.Change(obj.Period, 0);
                             break;
                     }
 
-
-                    isRunning = false;
+                    obj.isRunning = false;
                 }
+
             }
             catch (Exception ex)
             {
-                isRunning = false;
+                obj.isRunning = false;
                 Logger.Writer(ex);
             }
         }
@@ -328,10 +332,25 @@ namespace SmartOffice.WindowsServices.Alert
 
     internal class stateObj
     {
+        /// <summary>
+        /// 运行标志
+        /// </summary>
+        public bool isRunning { get; set; }
+
         public string name { get; set; }
         public Thread thread { get; set; }
         public MagicBox.Models.IAlert alert { get; set; }
         public Timer myTimer { get; set; }
+
+        /// <summary>
+        /// 延迟时间
+        /// </summary>
+        public long Delaytime { get; set; }
+
+        /// <summary>
+        /// 间隔时间
+        /// </summary>
+        public long Period { get; set; }
     }
 
 }

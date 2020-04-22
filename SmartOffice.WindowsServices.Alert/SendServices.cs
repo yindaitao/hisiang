@@ -21,7 +21,6 @@ namespace SmartOffice.WindowsServices.Alert
 
             var obj = state as stateObj;
             var alert = obj.alert;
-            //var alert = (state as MagicBox.Models.Alert);
             var db = MagicBox.Database.DatabaseFactory.CreateDatabase();
             if (alert.AlertType == emAlertType.Alert)
             {
