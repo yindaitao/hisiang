@@ -54,7 +54,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 记账公司编码
         /// </summary>
-        System.Int32?  InvCompanyId { get; set; }
+        System.String  InvCompanyId { get; set; }
         
         /// <summary>
         /// 记账公司名称

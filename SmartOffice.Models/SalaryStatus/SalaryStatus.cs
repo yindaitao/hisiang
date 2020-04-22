@@ -273,11 +273,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 记账公司编码
         /// </summary>
-        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(Int32))]
-        public System.Int32? InvCompanyId
+        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String))]
+        public System.String InvCompanyId
         {
-            get { return this.GetPropertyValue<System.Int32?>("InvCompanyId"); }
-            set { this.SetPropertyValue<System.Int32?>("InvCompanyId", value); }
+            get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
         }
         
         /// <summary>
