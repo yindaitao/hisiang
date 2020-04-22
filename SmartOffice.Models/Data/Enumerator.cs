@@ -316,6 +316,10 @@ namespace SmartOffice
             [Description("已终止")]
             TerminationOfcontract,
 
+            [Value("V")]
+            [Description("已辞职")]
+            VoluntaryResignation,
+
             [Value("I")]
             [Description("作废")]
             Invaild,

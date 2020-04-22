@@ -508,6 +508,7 @@ var Enumerator = {
         { Code: "Stop", Value: "S", Name: "已到期", },
         { Code: "CancelContract", Value: "C", Name: "已解除", },
         { Code: "TerminationOfcontract", Value: "T", Name: "已终止", },
+        { Code: "VoluntaryResignation", Value: "V", Name: "已辞职", },
         { Code: "Invaild", Value: "I", Name: "作废", },
     ]),
 
