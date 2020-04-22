@@ -505,7 +505,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     try {
                         app.loading(true);
                         var arr = [];
-                        ko.utils.arrayForEach(self.SalarySolutionList(), function (item, index) {
+                        ko.utils.arrayForEach(self.SalarySolutionViewList(), function (item, index) {
                             if (item.Choosed() === 'Yes') {
                                 var obj = {
                                     solution: item.DocEntry(),
@@ -576,7 +576,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     try {
                         app.loading(true);
                         var arr = [];
-                        ko.utils.arrayForEach(self.SalarySolutionList(), function (item, index) {
+                        ko.utils.arrayForEach(self.SalarySolutionViewList(), function (item, index) {
                             if (item.Choosed() === 'Yes') {
                                 var obj = {
                                     solution: item.DocEntry(),
@@ -665,11 +665,23 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             if (result.data.indexOf('&') > -1) {
                                 var strs = result.data.toString().split('&');
                                 ko.utils.arrayForEach(strs, function (item, index) {
-                                    self.OpenRemarkForm(item);
+
+                                    if (item.indexOf('##') > -1) {
+                                        self.OpenRemarkForm({ YearMonth: self.currentYearMonth2(), InvCompanyId: item.split('##')[1], Content: item.split('##')[0] });
+                                    } else {
+                                        //self.OpenRemarkForm(item);
+                                        //没有记账公司，直接跳过，无法确定唯一数据
+                                    }
                                 });
+
                                 self.SalaryStatus.Remarks(result.data);
                             } else {
-                                self.OpenRemarkForm(result.data);
+                                if (result.data.indexOf('##') > -1) {
+                                    self.OpenRemarkForm({ YearMonth: self.currentYearMonth2(), InvCompanyId: result.data.split('##')[1], Content: result.data.split('##')[0] });
+                                } else {
+                                    //self.OpenRemarkForm(item);
+                                    //没有记账公司，直接跳过，无法确定唯一数据
+                                }
                             }
                         }
                         else {
@@ -696,64 +708,10 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             Models: ko.observableArray([]),
                             baseObject: value,
                             callback: function () {
-
+                                self.SalarySolutionListGridView.refresh();
                             }
                         };
                         Common.Utilities.show(args);
-                    } catch (e) {
-                        app.message(e);
-                    }
-
-                    return false;
-
-                    try {
-                        var htmlContent = Common.Utilities.getHtmlString("Views/Salary/SalaryApprove.html");
-                        //使用正则全部匹配
-                        var reg = new RegExp("HtmlStringTemplate", "g");
-                        var newString = Common.Utilities.newGuid();
-                        htmlContent = htmlContent.replace(reg, newString);
-
-                        var args = {
-                            init: {
-                                title: "工资表审批",
-                                data: {
-                                    SalaryStatus: self.SalaryStatus,
-                                },
-                                htmlContent: htmlContent
-                            },
-                            bindEventHandle: {
-                                confirm: function () {
-                                    var thisSelf = this;
-                                    app.loading(true);
-                                    Common.Utilities.ajax("api/Salary/Approve", ko.toJSON(self.SalaryStatus),
-                                        //执行成功
-                                        function (response) {
-                                            if (response.RecordCount >= 1) {
-                                                toastr.success("提交审批成功");
-                                                //获取薪资状态表数据
-                                                getSalaryStatusData(self.currentYearMonth2());
-                                            }
-                                            else {
-                                                app.message(response.data);
-                                            }
-                                            app.loading(false);
-                                        },
-                                        //执行错误
-                                        function (e) {
-                                            app.message(e);
-                                        }
-                                    );
-                                    thisSelf.closing();
-                                },
-                                cancel: function () {
-                                    var thisSelf = this;
-                                    thisSelf.closing();
-                                    app.loading(false);
-                                }
-                            }
-                        };
-                        //Common.Utilities.show(args);
-                        Common.message.ShowCustomer(app, args);
                     } catch (e) {
                         app.message(e);
                     }

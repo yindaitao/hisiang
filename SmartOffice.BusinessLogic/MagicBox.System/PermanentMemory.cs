@@ -789,7 +789,7 @@ namespace MagicBox.BusinessLogic
                         case "SalaryStatus":
                             #region 薪资审批
                             /*绑定算法*/
-                            if (false)
+                            if (true)
                             {
                                 var requestEntity = (bo as SalaryStatus);
                                 var criSS = new Criteria();
@@ -807,6 +807,11 @@ namespace MagicBox.BusinessLogic
                                 conSS.FieldName = "CompanyId";
                                 conSS.Operation = emOperateSymbol.EQUAL;
                                 conSS.ConditionValue = requestEntity.CompanyId;
+                                conSS.Relationship = Relationship.AND;
+                                conSS = criSS.Conditions.New();
+                                conSS.FieldName = "InvCompanyId";
+                                conSS.Operation = emOperateSymbol.EQUAL;
+                                conSS.ConditionValue = requestEntity.InvCompanyId;
                                 var retSS = parser.Search<SalaryStatus>(criSS);
                                 if (!retSS.ResultFlag)
                                 {
@@ -829,7 +834,7 @@ namespace MagicBox.BusinessLogic
                                 }
                             }
                             /*非绑定算法*/
-                            if (true)
+                            if (false)
                             {
                                 //上游已经处理,此处不做处理
                             }
