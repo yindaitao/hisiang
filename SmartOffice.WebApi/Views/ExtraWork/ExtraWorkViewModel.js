@@ -375,6 +375,7 @@ define(['Enumerator', 'ExtraWorkModel','DataAuthorizationModel'],
                                 Common.Utilities.ajax("api/ExtraWork/Save", ko.toJSON(self.ExtraWork),
                                     //执行成功
                                     function (response) {
+                                        app.loading(false);
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.ExtraWork, response.data, self.ExtraWork);
                                             toastr.success('作废成功!');
