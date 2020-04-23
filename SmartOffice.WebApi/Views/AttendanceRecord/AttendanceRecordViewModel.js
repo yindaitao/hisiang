@@ -193,7 +193,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                                     model: myModel.AttendanceRecord,
                                     models: self.AttendanceRecordList,
                                     data: {
-                                        LoadChildren: "Load",
+                                        LoadChildren: "NoLoad",
                                         Conditions: [
                                             { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
                                         ]
@@ -227,7 +227,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                                     model: myModel.AttendanceRecord,
                                     models: self.AttendanceRecordList,
                                     data: {
-                                        LoadChildren: "Load",
+                                        LoadChildren: "NoLoad",
                                         Conditions: [
                                             { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
                                         ]
@@ -286,7 +286,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         model: myModel.AttendanceRecord,
                         models: self.AttendanceRecordList,
                         data: {
-                            LoadChildren: "Load",
+                            LoadChildren: "NoLoad",
                             Conditions: self.Conditions
                         }
                     });
@@ -372,7 +372,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                             model: myModel.AttendanceRecord,
                             models: self.AttendanceRecordList,
                             data: {
-                                LoadChildren: "Load",
+                                LoadChildren: "NoLoad",
                                 Conditions: cons
                             }
                         });
