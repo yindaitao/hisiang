@@ -53,7 +53,6 @@ define(['Enumerator', 'EmployeeModel'],
                     /*-------------------------------------------------------------*/
                     //初始化数据
                     {
-
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -67,7 +66,6 @@ define(['Enumerator', 'EmployeeModel'],
                                 }
                                 break;
                         }
-
                     }
 
                     //gridView 初始化
@@ -270,47 +268,68 @@ define(['Enumerator', 'EmployeeModel'],
                 self.GetQrCodeImg = function (userid) {
                     Common.Utilities.ajax("api/WeChat/FollowQRCodeByUserId", JSON.stringify(userid), function (response) {
                         if (response.RecordCount === 1) {
-                            var htmlContent = Common.Utilities.getHtmlString("Platform/QRCode.html");
-                            //使用正则全部匹配
-                            var reg = new RegExp("HtmlStringTemplate", "g");
-                            var newString = self.modelId;
-                            htmlContent = htmlContent.replace(reg, newString);
+                            Common.Utilities.ajax("api/Employee/GetDefaultPassword", JSON.stringify(userid), function (ret) {
+                                if (ret.RecordCount > 0) {
+                                    var Content = {
+                                        Account: ko.observable(self.Employee.Account()),
+                                        DefaultPassword: ko.observable(ret.data)
+                                    };
+                                    self.OpenQrcodeForm(response.data, Content);
+                                } else {
+                                    toastr.error("获取二维码数据失败");
+                                }
+                            }, function (err) {
+                                toastr.error("获取默认密码失败");
+                            });
+                        }
+                    }, function (err) {
+                        toastr.error("获取二维码数据失败");
+                    });
+                };
 
-                            var args = {
-                                init: {
-                                    title: "二维码信息",
-                                    htmlContent: htmlContent,
-                                    data: {
-                                        intvalue: -1,
-                                        QRCodeURL: ko.observable(response.data)
-                                    },
-                                    initialize: function (msgSelf) {
-                                        var _self = msgSelf;
-                                        _self.intvalue = setInterval(function () {
-                                            try {
-                                                Common.Utilities.ajax("api/User/GetOpenId", JSON.stringify(userid), function (result) {
-                                                    if (Common.Utilities.isEmpty(result) === false) {
-                                                        clearInterval(_self.intvalue);
-                                                        _self.closing();
-                                                    }
-                                                });
-                                            }
-                                            catch (e) {
+                //打开二维码窗体
+                self.OpenQrcodeForm = function (Url, DefaultPassword) {
+                    var htmlContent = Common.Utilities.getHtmlString("Platform/QRCode.html");
+                    //使用正则全部匹配
+                    var reg = new RegExp("HtmlStringTemplate", "g");
+                    var newString = self.modelId;
+                    htmlContent = htmlContent.replace(reg, newString);
+
+                    var args = {
+                        init: {
+                            title: "二维码信息",
+                            htmlContent: htmlContent,
+                            data: {
+                                intvalue: -1,
+                                QRCodeURL: ko.observable(Url),
+                                IsShowPswd: ko.observable(true),
+                                Content: ko.observable(DefaultPassword)
+                            },
+                            initialize: function (msgSelf) {
+                                var _self = msgSelf;
+                                _self.intvalue = setInterval(function () {
+                                    try {
+                                        Common.Utilities.ajax("api/User/GetOpenId", JSON.stringify(userid), function (result) {
+                                            if (Common.Utilities.isEmpty(result) === false) {
                                                 clearInterval(_self.intvalue);
                                                 _self.closing();
                                             }
-                                        }, 1000);
+                                        });
                                     }
-                                },
-                                bindEventHandle: {
-                                    close: function (theself) {
-                                        clearInterval(theself.self.intvalue);
+                                    catch (e) {
+                                        clearInterval(_self.intvalue);
+                                        _self.closing();
                                     }
-                                }
-                            };
-                            Common.message.ShowCustomer(app, args);
+                                }, 1000);
+                            }
+                        },
+                        bindEventHandle: {
+                            close: function (theself) {
+                                clearInterval(theself.self.intvalue);
+                            }
                         }
-                    }, function (err) { });
+                    };
+                    Common.message.ShowCustomer(app, args);
                 };
 
                 //添加事件

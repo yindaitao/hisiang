@@ -113,6 +113,31 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 获取默认密码
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Employee/GetDefaultPassword")]
+        public WebApiResponse GetDefaultPassword()
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["DefaultPassword"].ToString()))
+                {
+                    return new WebApiResponse() { RecordCount = 1, data = ConfigurationManager.AppSettings["DefaultPassword"].ToString() };
+                }
+                return new WebApiResponse() { RecordCount = 1, data = "" };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message.ToString());
+            }
+        }
+
         /// <summary>
         /// MD5字符串加密
         /// </summary>
