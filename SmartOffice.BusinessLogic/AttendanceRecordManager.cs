@@ -542,6 +542,19 @@ namespace SmartOffice.BusinessLogic
             var SearchCriteria = Newtonsoft.Json.JsonConvert.DeserializeObject<UICriteria>(request.Parameter.ToString());
             var cri = new Criteria();
             MagicBoxSystemUtilities.CreateCriteria(cri, SearchCriteria);
+
+            #region 以记账公司为单位进行发送确认
+            var user = EmployeeManager.GetEmployee(CurrentUserId);
+            List<Employee> list = new List<Employee>();
+            GetOrganizationAllUsers("B", user.InvCompanyId, parser, user.CompanyId, ref list);
+            if (list.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = null };
+            }
+            GetCriteria(ref cri, list, "UserId", "UserId");
+            #endregion
+
+
             var retList = parser.Search<AttendanceRecord>(cri);
             if (!retList.ResultFlag)
             {
@@ -589,6 +602,125 @@ namespace SmartOffice.BusinessLogic
             }
             return new WebApiResponse() { RecordCount = EntityList.Count, data = "已发送，发送成功:" + index + "条" };
         }
+
+        /// <summary>
+        /// 获取部门下所有的用户
+        /// </summary>
+        /// <param name="OrgCode"></param>
+        /// <param name="list"></param>
+        public void GetOrganizationAllUsers(string Type /*D:部门，B：记账公司*/, string OrgCode, BusinessObjectParser parser, string CompanyId, ref List<Employee> list)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = Type == "D" ? "OrganizationCode" : "InvCompanyId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = OrgCode;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "CompanyId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = CompanyId;
+            var ret = parser.Search<Employee>(cri);
+            if (ret.ResultFlag)
+            {
+                list = ret.BusinessObjects.ToList();
+            }
+        }
+
+
+        /// <summary>
+        /// 组合查询条件
+        /// </summary>
+        /// <param name="cri"></param>
+        /// <param name="list"></param>
+        public void GetCriteria(ref Criteria cri, List<Employee> list, string FieldName, string EqualFieldName)
+        {
+            var lastCon = cri.Conditions.LastOrDefault();
+            if (lastCon != null) lastCon.Relationship = Relationship.AND;
+            var index = 0;
+            foreach (var item in list)
+            {
+                if (string.IsNullOrEmpty(item.UserId.ToString()))
+                {
+                    continue;
+                }
+                if (list.Count == 1)
+                {
+                    var con = cri.Conditions.New();
+                    con.FieldName = FieldName;
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = item.GetType().GetProperty(EqualFieldName).GetValue(item, null);
+                    con.Relationship = Relationship.AND;
+                }
+                if (list.Count == 2)
+                {
+                    #region index==0
+                    if (index == 0)
+                    {
+                        var con = cri.Conditions.New();
+                        con.BracketOpenNum = 1;
+                        con.FieldName = FieldName;
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.GetType().GetProperty(EqualFieldName).GetValue(item, null);
+                        con.Relationship = Relationship.OR;
+                    }
+                    #endregion
+
+                    #region index==1
+                    if (index == 1)
+                    {
+                        var con = cri.Conditions.New();
+                        con.BracketCloseNum = 1;
+                        con.FieldName = FieldName;
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.GetType().GetProperty(EqualFieldName).GetValue(item, null);
+                        con.Relationship = Relationship.AND;
+                    }
+                    #endregion
+                }
+                if (list.Count > 2)
+                {
+                    #region index==0
+                    if (index == 0)
+                    {
+                        var con = cri.Conditions.New();
+                        con.BracketOpenNum = 1;
+                        con.FieldName = FieldName;
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.GetType().GetProperty(EqualFieldName).GetValue(item, null);
+                        con.Relationship = Relationship.OR;
+                    }
+                    #endregion
+
+                    #region index=list.Count-1
+                    else if (index == list.Count - 1)
+                    {
+                        var con = cri.Conditions.New();
+                        con.BracketCloseNum = 1;
+                        con.FieldName = FieldName;
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.GetType().GetProperty(EqualFieldName).GetValue(item, null);
+                        con.Relationship = Relationship.AND;
+                    }
+                    #endregion
+
+                    #region index>0 and index<list.Count-1
+                    else
+                    {
+                        var con = cri.Conditions.New();
+                        con.FieldName = FieldName;
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.GetType().GetProperty(EqualFieldName).GetValue(item, null);
+                        con.Relationship = Relationship.OR;
+                    }
+                    #endregion
+                }
+                index++;
+            }
+        }
+
+
+
 
         /// <summary>
         /// 批量导入考勤

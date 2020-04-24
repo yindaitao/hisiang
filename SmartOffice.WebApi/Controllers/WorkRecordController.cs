@@ -32,7 +32,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new WorkRecordManager();
-                return manager.GetRecordsForCompany(request, CurrentUserId);
+                return manager.APIController(request, CurrentUserId, "WorkRecord", "UserId", "UserId");//.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {

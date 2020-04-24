@@ -28,7 +28,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new HolidayDelayManager();
-                return manager.APIController(request, CurrentUserId, "HolidayDelay", "CreatorId");//.GetRecordsForCurrentUser(request, CurrentUserId);
+                return manager.APIController(request, CurrentUserId, "HolidayDelay", "CreatorId", "UserId");//.GetRecordsForCurrentUser(request, CurrentUserId);
             }
             catch (Exception ex)
             {

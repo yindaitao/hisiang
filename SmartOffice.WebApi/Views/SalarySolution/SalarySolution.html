@@ -53,9 +53,11 @@
                                     <li class="active">
                                         <a href="#HtmlStringTemplate-Staff-tabinfo">员工</a>
                                     </li>
+                                    <!--ko if:IsShowSalaryItemTab()-->
                                     <li>
                                         <a href="#HtmlStringTemplate-Item-tabinfo">工资项目</a>
                                     </li>
+                                    <!--/ko-->
                                     <li>
                                         <a href="#HtmlStringTemplate-Author-tabinfo">权限用户</a>
                                     </li>
@@ -108,7 +110,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div id="HtmlStringTemplate-Item-tabinfo" class="tab-pane">
+                                    <div id="HtmlStringTemplate-Item-tabinfo" class="tab-pane" data-bind="visible:IsShowSalaryItemTab()">
                                         <div class="panel-tab">
                                             <div class="row">
                                                 <div class="col-sm-5">
