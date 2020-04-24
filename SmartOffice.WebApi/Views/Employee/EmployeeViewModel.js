@@ -149,7 +149,7 @@ define(['Enumerator', 'EmployeeModel'],
                     flagData(false);
                     app.message(error);
                 });
-            }
+            };
 
             //关闭
             self.closing = function (data, event) {
