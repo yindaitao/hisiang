@@ -404,6 +404,9 @@ namespace SmartOffice
         /// </summary>
         public enum emEmployeeStatus
         {
+            [Value("N")]
+            [Description("新入职")]
+            NewEntry,
 
             [Value("O")]
             [Description("未转正")]
@@ -416,6 +419,10 @@ namespace SmartOffice
             [Value("L")]
             [Description("离职")]
             LeaveJob,
+
+            [Value("W")]
+            [Description("离职待薪")]
+            LeaveJobWaitSalary,
 
             [Value("E")]
             [Description("其他")]
