@@ -24,9 +24,9 @@ namespace SmartOffice.BusinessLogic
         {
             try
             {
-                flowEntity.BusinessObjectName = "Salary";
-                flowEntity.BusinessObjectType = "SalaryViewModel";
-                flowEntity.BusienssObjectHtml = "Views/Salary/Salary.html";
+                flowEntity.BusinessObjectName = "SalaryList2Request";
+                flowEntity.BusinessObjectType = "SalaryList2RequestViewModel";
+                flowEntity.BusienssObjectHtml = "Views/Salary/SalaryList2Request.html";
 
                 var content = approveContent(entity);
                 flowEntity.RequestContent = content;

@@ -52,15 +52,16 @@ define(['Enumerator', 'SalaryStatusModel'],
                         }
                     };
                     Common.Utilities.ajax("api/Salary/GetRecords", JSON.stringify(criteria), function (response) {
+                        app.loading(false);
                         if (response.RecordCount >= 1) {
                             Common.Utilities.InitNewObject(myModel.SalaryStatus, response.data[0], self.SalaryStatus);
                             self.SalaryStatus.Remarks(options.baseObject.Content);
                         }
                         else {
                             toastr.warning("查无薪资状态数据");
+                            app.message(response.data);
                             self.closing();
                         }
-                        app.loading(false);
                     }, function (error) {
                         app.message(error);
                     });
