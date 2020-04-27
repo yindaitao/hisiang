@@ -35,12 +35,6 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.RequestContent = content;
                 flowEntity.ref1 = entity.Amount.ToString();
 
-                var bp = MagicBoxSystemUtilities.GetBusinessObject<IBusinessPartner>(new BusinessObjectParser(), "BPCode", entity.BPCode);
-                if (bp != null)
-                {
-                    flowEntity.ref3 = bp.BPName;
-                }
-
             }
             catch (Exception ex)
             {
@@ -104,7 +98,7 @@ namespace SmartOffice.BusinessLogic
             //审核内容
             var content = $@"{approveCount}收款计划：{entity.DocEntry.ToString()};
 收款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
-业务伙伴：{entity.BPName}
+付款公司：{entity.CustCode}
 支付方式：{PayTypeName}  金额：{entity.Amount.ToString()}
 备注：{entity.Remarks}
 申请人：{creator}

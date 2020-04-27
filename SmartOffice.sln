@@ -97,6 +97,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26
 		DataStructures\Finance\Payment.xml = DataStructures\Finance\Payment.xml
 		DataStructures\Finance\PettyCash.xml = DataStructures\Finance\PettyCash.xml
 		DataStructures\Finance\PettyCashDetail.xml = DataStructures\Finance\PettyCashDetail.xml
+		DataStructures\Finance\ReceiptInvoice.xml = DataStructures\Finance\ReceiptInvoice.xml
 		DataStructures\Finance\Reimbursement.xml = DataStructures\Finance\Reimbursement.xml
 		DataStructures\Finance\Repayment.xml = DataStructures\Finance\Repayment.xml
 	EndProjectSection
@@ -105,7 +106,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Request", "Request", "{1789
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\Request\BorrowRequest.xml = DataStructures\Request\BorrowRequest.xml
 		DataStructures\Request\BusinessTravelRequest.xml = DataStructures\Request\BusinessTravelRequest.xml
+		DataStructures\Request\CollectionRequest.xml = DataStructures\Request\CollectionRequest.xml
 		DataStructures\Request\PaymentRequest.xml = DataStructures\Request\PaymentRequest.xml
+		DataStructures\Request\ReceiptInvoiceRequest.xml = DataStructures\Request\ReceiptInvoiceRequest.xml
 		DataStructures\Request\ReimbursementRequest.xml = DataStructures\Request\ReimbursementRequest.xml
 		DataStructures\Request\RepaymentRequest.xml = DataStructures\Request\RepaymentRequest.xml
 	EndProjectSection
