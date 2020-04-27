@@ -1,0 +1,23 @@
+﻿<div class="row">
+    <div class="col-sm-5">
+        <div class="col-sm-4">
+            <label class="control-label">审批人</label>
+        </div>
+        <div class="col-sm-6">
+            <div class="input-class">
+                <input class="form-control input-xs" type="text" disabled="disabled" placeholder="审批人" data-bind="value:Approver" />
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-7">
+        <div class="col-sm-4">
+            <label class="control-label">审批时间</label>
+        </div>
+        <div class="col-sm-6">
+            <div class="input-class">
+                <input class="form-control input-xs" type="text" disabled="disabled" placeholder="审批时间" data-bind="value:AppDatetime" />
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row" data-bind="html:AppComments"></div>
