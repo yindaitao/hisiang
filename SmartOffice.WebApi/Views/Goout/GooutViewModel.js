@@ -529,6 +529,7 @@ define(['Enumerator', 'GooutModel','DataAuthorizationModel'],
                                 Common.Utilities.ajax("api/Goout/Save", ko.toJSON(self.Goout),
                                     //执行成功
                                     function (response) {
+                                        app.loading(false);
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Goout, response.data, self.Goout);
                                             toastr.success('作废成功!');

@@ -587,7 +587,12 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
                                 init: {
                                     htmlContent: htmlContent,
                                     data: {
-                                        QRCodeURL: ko.observable(result.data)
+                                        QRCodeURL: ko.observable(result.data),
+                                        IsShowPswd: ko.observable(false),
+                                        Content: ko.observable({
+                                            Account: ko.observable(""),
+                                            DefaultPassword: ko.observable("")
+                                        })
                                     },
                                     initialize: function (msgSelf) {
                                         var _self = msgSelf;

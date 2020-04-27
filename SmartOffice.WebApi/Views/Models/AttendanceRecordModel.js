@@ -159,6 +159,81 @@ define([], function () {
 				}
 			}, self.LineStatus);
 			
+			//在职离职
+			self.IsOnJob = ko.observable(entity.IsOnJob);
+			self.IsOnJob.subscribe(function (oldValue) {
+				//todo
+			}, self.IsOnJob, "beforeChange");
+			self.IsOnJob.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsOnJob);
+			
+			//是否工作日
+			self.IsWorkDate = ko.observable(entity.IsWorkDate);
+			self.IsWorkDate.subscribe(function (oldValue) {
+				//todo
+			}, self.IsWorkDate, "beforeChange");
+			self.IsWorkDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsWorkDate);
+			
+			//工作日名称
+			self.WorkDateText = ko.observable(entity.WorkDateText);
+			self.WorkDateText.subscribe(function (oldValue) {
+				//todo
+			}, self.WorkDateText, "beforeChange");
+			self.WorkDateText.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.WorkDateText);
+			
+			//上班打卡时间
+			self.FirstCheckDate = ko.observable(entity.FirstCheckDate);
+			self.FirstCheckDate.subscribe(function (oldValue) {
+				//todo
+			}, self.FirstCheckDate, "beforeChange");
+			self.FirstCheckDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.FirstCheckDate);
+			
+			//下班打卡时间
+			self.SecondCheckDate = ko.observable(entity.SecondCheckDate);
+			self.SecondCheckDate.subscribe(function (oldValue) {
+				//todo
+			}, self.SecondCheckDate, "beforeChange");
+			self.SecondCheckDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SecondCheckDate);
+			
 			//员工Id
 			self.UserId = ko.observable(entity.UserId);
 			self.UserId.subscribe(function (oldValue) {

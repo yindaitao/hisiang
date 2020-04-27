@@ -127,10 +127,11 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         return false;
                     }
 
-
+                    app.loading(true);
                     var criteria = {
                         type: options.Method,
                         Parameter: {
+                            LoadChildren: "NoLoad",
                             Conditions: [
                                 { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
@@ -139,6 +140,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                     };
                     Common.Utilities.ajax("api/AttendanceRecord/GetRecordsArr", JSON.stringify(criteria), function (response) {
                         let isHas = false;
+                        app.loading(false);
                         if (response.RecordCount >= 1) {
                             ko.utils.arrayForEach(response.data, function (item, index) {
                                 if (item.Closed === 'Yes' && item.DocStatus === 'Close') {
@@ -193,7 +195,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                                     model: myModel.AttendanceRecord,
                                     models: self.AttendanceRecordList,
                                     data: {
-                                        LoadChildren: "Load",
+                                        LoadChildren: "NoLoad",
                                         Conditions: [
                                             { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
                                         ]
@@ -227,7 +229,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                                     model: myModel.AttendanceRecord,
                                     models: self.AttendanceRecordList,
                                     data: {
-                                        LoadChildren: "Load",
+                                        LoadChildren: "NoLoad",
                                         Conditions: [
                                             { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
                                         ]
@@ -286,7 +288,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         model: myModel.AttendanceRecord,
                         models: self.AttendanceRecordList,
                         data: {
-                            LoadChildren: "Load",
+                            LoadChildren: "NoLoad",
                             Conditions: self.Conditions
                         }
                     });
@@ -372,7 +374,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                             model: myModel.AttendanceRecord,
                             models: self.AttendanceRecordList,
                             data: {
-                                LoadChildren: "Load",
+                                LoadChildren: "NoLoad",
                                 Conditions: cons
                             }
                         });

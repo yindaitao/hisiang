@@ -32,7 +32,7 @@ define(['Enumerator', 'HolidayDelayModel'],
                     app.loading(false);
                     //初始化数据
                     {
-                        
+
                         var flagData = ko.observable(false);
                         switch (options.Method) {
                             case "New"://创建新订单
@@ -66,15 +66,22 @@ define(['Enumerator', 'HolidayDelayModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         if (flagData() === true) {
-                            if (self.HolidayDelay.Canceled() === "No"&& self.HolidayDelay.Closed() === "No"
-                                && ((self.HolidayDelay.Approve() === "Yes"
-                                    && self.HolidayDelay.ApproveStatus() === "Rejected")
-                                || self.HolidayDelay.Approve()==="No"
-                                || self.HolidayDelay.UIStatus() === "New")//进入审核并且示被拒绝
+                            if
+                                //    (self.HolidayDelay.Canceled() === "No" && self.HolidayDelay.Closed() === "No"
+                                //    && ((self.HolidayDelay.Approve() === "Yes"
+                                //        && self.HolidayDelay.ApproveStatus() === "Rejected")
+                                //    || self.HolidayDelay.Approve()==="No"
+                                //    || self.HolidayDelay.UIStatus() === "New")//进入审核并且示被拒绝
+                                //)
+                                ((self.HolidayDelay.Canceled() === "Yes"//单据已取消
+                                    || self.HolidayDelay.DocStatus() === "Close"//单据已关闭
+                                    || (self.HolidayDelay.DocStatus() === "Open" && self.HolidayDelay.Approve() === "Yes" && self.HolidayDelay.ApproveStatus() !== 'Rejected')
+                                    || (self.HolidayDelay.UIStatus() !== "New" && self.HolidayDelay.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                                ) && options.baseFrom !== "approveNote"
                             ) {
-                                self.OrderDisable(false);
-                            } else {
                                 self.OrderDisable(true);
+                            } else {
+                                self.OrderDisable(false);
 
                             }
                             app.loading(false);
@@ -86,18 +93,20 @@ define(['Enumerator', 'HolidayDelayModel'],
                     {
                         //获取为休完的年假
                         ko.computed(function () {
-                            if (!Common.Utilities.isEmpty(self.HolidayDelay.Days())) {
-                                Common.Utilities.ajax("api/HolidayType/GetRestDays", "01", function (res) {
-                                    if (res.RecordCount > 0) {
-                                        if (self.HolidayDelay.Days() > res.data.restDays) {
-                                            app.message("您的可延期年假只剩" + res.data.restDays + "天");
-                                            self.HolidayDelay.Days(0);
-                                            return false;
+                            if (options.Method === 'New' || (self.HolidayDelay.Approve() === 'No' && self.HolidayDelay.UIStatus() === 'Orignal')) {
+                                if (!Common.Utilities.isEmpty(self.HolidayDelay.Days())) {
+                                    Common.Utilities.ajax("api/HolidayType/GetRestDays", "01", function (res) {
+                                        if (res.RecordCount > 0) {
+                                            if (self.HolidayDelay.Days() > res.data.restDays) {
+                                                app.message("您的可延期年假只剩" + res.data.restDays + "天");
+                                                self.HolidayDelay.Days(0);
+                                                return false;
+                                            }
                                         }
-                                    }
-                                }, function (error) {
-                                    app.message(error);
-                                });
+                                    }, function (error) {
+                                        app.message(error);
+                                    });
+                                }
                             }
                         });
                     }
@@ -163,7 +172,7 @@ define(['Enumerator', 'HolidayDelayModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (self.HolidayDelay.Days()<=0) {
+                        if (self.HolidayDelay.Days() <= 0) {
                             app.message("天数不能小于0");
                             return false;
                         }

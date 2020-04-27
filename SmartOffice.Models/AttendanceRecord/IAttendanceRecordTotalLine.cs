@@ -12,6 +12,31 @@ namespace SmartOffice.Models
         #region properties
         
         /// <summary>
+        /// 在职离职
+        /// </summary>
+        Enumerator.emYesOrNo  IsOnJob { get; set; }
+        
+        /// <summary>
+        /// 是否工作日
+        /// </summary>
+        Enumerator.emYesOrNo  IsWorkDate { get; set; }
+        
+        /// <summary>
+        /// 工作日名称
+        /// </summary>
+        System.String  WorkDateText { get; set; }
+        
+        /// <summary>
+        /// 上班打卡时间
+        /// </summary>
+        System.DateTime?  FirstCheckDate { get; set; }
+        
+        /// <summary>
+        /// 下班打卡时间
+        /// </summary>
+        System.DateTime?  SecondCheckDate { get; set; }
+        
+        /// <summary>
         /// 员工Id
         /// </summary>
         System.Int32  UserId { get; set; }

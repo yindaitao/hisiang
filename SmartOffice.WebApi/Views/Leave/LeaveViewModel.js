@@ -565,6 +565,7 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel'],
                                 Common.Utilities.ajax("api/Leave/Save", ko.toJSON(self.Leave),
                                     //执行成功
                                     function (response) {
+                                        app.loading(false);
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Leave, response.data, self.Leave);
                                             toastr.success('作废成功!');

@@ -9,6 +9,7 @@ using MagicBox.Models;
 using MagicBox.BusinessLogic;
 using System.Security.Cryptography;
 using System.Text;
+using System.Configuration;
 
 namespace SmartOffice.Controllers
 {
@@ -87,16 +88,13 @@ namespace SmartOffice.Controllers
                     user.IsFinance = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
                     user.IsFinanceManager = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
                     user.OrganizationCode = Entity.OrganizationCode;
-                    user.Password = GenerateMD5("1234");
+                    user.Password = GenerateMD5(ConfigurationManager.AppSettings["DefaultPassword"].ToString());
                     user.UserCode = Entity.Account;
                     if (curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager && curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.OPManager && curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.OPUser)
                     {
                         user.CompanyId = curUser.CompanyId;
                     }
-                    if (curUser.UserType == MagicBox.MagicBoxEnumerator.emUserType.UserManager)
-                    {
-                        user.UserType = MagicBox.MagicBoxEnumerator.emUserType.User;
-                    }
+                    user.UserType = MagicBox.MagicBoxEnumerator.emUserType.User;
                     user.UserName = Entity.EmployeeName;
                     var uManager = new UserManager();
                     WebApiResponse rep = uManager.Save(user, CurrentUserId);
@@ -115,6 +113,31 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 获取默认密码
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Employee/GetDefaultPassword")]
+        public WebApiResponse GetDefaultPassword()
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["DefaultPassword"].ToString()))
+                {
+                    return new WebApiResponse() { RecordCount = 1, data = ConfigurationManager.AppSettings["DefaultPassword"].ToString() };
+                }
+                return new WebApiResponse() { RecordCount = 1, data = "" };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message.ToString());
+            }
+        }
+
         /// <summary>
         /// MD5字符串加密
         /// </summary>

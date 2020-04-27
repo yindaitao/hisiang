@@ -117,6 +117,60 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 在职离职
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsOnJob", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsOnJob
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsOnJob"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsOnJob", value); }
+        }
+        
+        /// <summary>
+        /// 是否工作日
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsWorkDate", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsWorkDate
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsWorkDate"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsWorkDate", value); }
+        }
+        
+        /// <summary>
+        /// 工作日名称
+        /// </summary>
+        [PropertyMapping(FieldName = "WorkDateText", DbType = typeof(String))]
+        public System.String WorkDateText
+        {
+            get { return this.GetPropertyValue<System.String>("WorkDateText"); }
+            set { this.SetPropertyValue<System.String>("WorkDateText", value); }
+        }
+        
+        /// <summary>
+        /// 上班打卡时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "FirstCheckDate", DbType = typeof(DateTime))]
+        public System.DateTime? FirstCheckDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("FirstCheckDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("FirstCheckDate", value); }
+        }
+        
+        /// <summary>
+        /// 下班打卡时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "SecondCheckDate", DbType = typeof(DateTime))]
+        public System.DateTime? SecondCheckDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("SecondCheckDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("SecondCheckDate", value); }
+        }
+        
+        /// <summary>
         /// 员工Id
         /// </summary>
         [PropertyMapping(FieldName = "UserId", DbType = typeof(Int32))]

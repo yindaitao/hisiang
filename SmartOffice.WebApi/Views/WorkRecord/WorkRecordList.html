@@ -37,7 +37,9 @@
                                             <th width="150" data-field="CheckDatetime">打卡时间</th>
                                             <th width="50" data-field="DistanceToAim">距离</th>
                                             <th width="80" data-field="RecordIsEffective" data-emtype="Yes" data-emname="emYesOrNo">是否有效</th>
-                                            <th width="80" data-field="CheckType" data-emtype="Yes" data-emname="emCheckType">打卡类型</th>
+                                            <th width="80" data-field="CheckType" data-emtype="Yes" data-emname="emCheckType">正常/补打</th>
+                                            <th width="80" data-field="CurentLng">打卡经度</th>
+                                            <th width="80" data-field="CurentLat">打卡纬度</th>
                                             <th width="170" data-field="RecordAddress">地址</th>
                                             <th width="80" data-field="RecordPicPath">图片</th>
                                             <th width="120" data-field="RecordRemarks">备注</th>
@@ -49,10 +51,10 @@
                                             <th width="23">
                                                 <input type="checkbox" data-bind="checked:Choosed">
                                                 <!--<my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'+$index(),
-                                                                                                   bindTrueValue:'Yes',
-                                                                                                   bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
-                                                                                                   bindField:Choosed">
-                                                </my-inputcheckbox>-->
+                                                           bindTrueValue:'Yes',
+                                                           bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
+                                                           bindField:Choosed">
+        </my-inputcheckbox>-->
                                             </th>
 
                                             <td width="100">
@@ -77,10 +79,20 @@
                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code', value:RecordIsEffective,enable:UIStatus()==='New',optionsCaption:'请选择'"></select>
                                             </td>
                                             <td width="80">
-                                                <select class="form-control input-xs" placeholder="打卡类型" disabled
+                                                <select class="form-control input-xs" placeholder="正常/补打" disabled
                                                         data-bind="options:Enumerator.emCheckType,optionsText:'Name',optionsValue:'Code', value:CheckType,optionsCaption:'请选择'"></select>
                                             </td>
-                                            <td width="170" data-bind="text:RecordAddress"></td>
+                                            <td width="80">
+                                                <label data-bind="text:CurentLng()"></label>
+                                            </td>
+                                            <td width="80">
+                                                <label data-bind="text:CurentLat()"></label>
+                                            </td>
+                                            <td width="170">
+                                                <!--ko if:RecordAddress()!==null&&RecordAddress()!==''&&CurentLat()!==null&&CurentLat()!==''-->
+                                                <label data-bind="text:RecordAddress()"></label>
+                                                <!--/ko-->
+                                            </td>
                                             <td width="80">
                                                 <!--<label data-bind="text:RecordPicPath().length"></label>-->
                                                 <!--ko if:RecordPicPath()!==null&&RecordPicPath()!==''-->

@@ -28,7 +28,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new PerformanceManager();
-                var result = manager.APIController(request, CurrentUserId, "Performance", "EmployeeId");
+                var result = manager.APIController(request, CurrentUserId, "Performance", "EmployeeId", "EmployeeId");
                 return result;
             }
             catch (Exception ex)

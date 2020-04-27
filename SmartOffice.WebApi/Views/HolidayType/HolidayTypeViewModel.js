@@ -257,7 +257,7 @@ define(['Enumerator', 'HolidayTypeModel'],
                             toastr.warning("请输入最大请假时长");
                             return false;
                         }
-                        if (self.HolidayType.isSalary() === 'Yes' && Common.Utilities.isEmpty(self.HolidayType.Qty())) {
+                        if (self.HolidayType.isSalary() === 'Yes' && self.HolidayType.isLevel() === 'No' && Common.Utilities.isEmpty(self.HolidayType.Qty())) {
                             toastr.warning("请输入带薪天数");
                             return false;
                         }

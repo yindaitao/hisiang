@@ -49,6 +49,10 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
 
             var flagData = ko.observable(false);
 
+            //控制工资项目页签显示
+            self.IsShowSalaryItemTab = ko.observable(false);
+
+
             //是否复制薪资方案
             self.isCopySolution = ko.observable(false);
 
@@ -200,10 +204,42 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         }
                     });
 
+
+                    //查询有无权限看【工资项目页签】
+                    self.ValidateIsShowSalaryItemTab();
                 }
                 catch (e) {
                     app.message(e);
                 }
+            };
+
+            self.ValidateIsShowSalaryItemTab = function () {
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        LoadChildren: "Load",
+                        Conditions: [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                            { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "SalarySolutionForm", Relationship: "AND" },
+                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                        ]
+                    }
+                };
+
+                Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria),
+                    function (res) {
+                        if (res.RecordCount > 0) {
+                            ko.utils.arrayForEach(res.data[0].DataButtonAuthorizations, function (item, index) {
+                                if (item.BtnName === '工资项目') {
+                                    self.IsShowSalaryItemTab(true);
+                                }
+                            });
+                        }
+                    },
+                    function (err) {
+                        app.message(err);
+                    });
             };
 
             //关闭

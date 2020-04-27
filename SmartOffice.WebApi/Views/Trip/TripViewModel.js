@@ -268,6 +268,7 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
                                 Common.Utilities.ajax("api/Trip/Save", ko.toJSON(self.Trip),
                                     //执行成功
                                     function (response) {
+                                        app.loading(false);
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Trip, response.data, self.Trip);
                                             toastr.success('作废成功!');
