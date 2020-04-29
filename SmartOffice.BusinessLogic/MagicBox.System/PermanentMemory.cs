@@ -827,14 +827,14 @@ namespace MagicBox.BusinessLogic
                                         item.ApproveStatus = requestEntity.ApproveStatus;
                                         item.ApproveNoteEntry = requestEntity.ApproveNoteEntry;
                                         item.Canceled = requestEntity.Canceled;
-                                        item.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
-                                        item.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                        item.Closed = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emYesOrNo.Yes : Core.Data.Enumerator.emYesOrNo.No;
+                                        item.DocStatus = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emDocStatus.Close : Core.Data.Enumerator.emDocStatus.Open;
                                         parser.Save<SalaryStatus>(item);
                                     }
                                     else
                                     {
-                                        requestEntity.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
-                                        requestEntity.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                        requestEntity.Closed = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emYesOrNo.Yes : Core.Data.Enumerator.emYesOrNo.No;
+                                        requestEntity.DocStatus = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emDocStatus.Close : Core.Data.Enumerator.emDocStatus.Open;
                                         requestEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
                                         parser.Save<SalaryStatus>(requestEntity);
                                     }

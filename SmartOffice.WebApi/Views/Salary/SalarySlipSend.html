@@ -29,15 +29,17 @@
                                     </button>
                                     <!-- /ko -->
                                     <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'--><!--&&SalaryStatus.Closed()==='Yes'&&SalaryStatus.DocStatus()==='Close'-->
-
-                                    <span class="label label-success label-tag-lg pull-right">已审核通过</span><!---->
-                                    <!-- /ko -->
-                                    <!-- ko if: SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open') -->
-                                    <span class="label label-warning label-tag-lg pull-right">已拒绝</span>
-                                    <!-- /ko -->
                                     <button type="button" class="btn btn-default btn-sm pull-right" data-bind="click:approveComments">
                                         审批意见
                                     </button>
+                                    <span class="label label-success label-tag-lg pull-right">已审核通过</span><!---->
+                                    <!-- /ko -->
+                                    <!-- ko if: SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open') -->
+                                    <button type="button" class="btn btn-default btn-sm pull-right" data-bind="click:approveComments">
+                                        审批意见
+                                    </button>
+                                    <span class="label label-warning label-tag-lg pull-right">已拒绝</span>
+                                    <!-- /ko -->
                                     <!-- /ko -->
                                 </div>
                             </div>
