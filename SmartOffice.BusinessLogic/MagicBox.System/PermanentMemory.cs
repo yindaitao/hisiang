@@ -91,6 +91,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.PersonName = request.PersonName;
                                     newObj.EmployeePersonId = request.EmployeePersonId;
                                     newObj.IsWaitInvoice = request.IsWaitInvoice;
+                                    newObj.IsInnerFee = request.IsInnerFee;
 
 
                                     foreach (var oldLine in request.ReimbursementRequestLines)

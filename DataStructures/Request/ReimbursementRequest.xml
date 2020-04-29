@@ -160,6 +160,12 @@
         </ValidDataType>
       </Field>
 
+      <Field Name="IsInnerFee" Description="内部结算费用" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
     </Table>
     <!--普通报销明细子表-->
     <Table Name="ReimbursementRequestLine" Description="费用报销申请明细" Type="DocumentLine"  ClassName="ReimbursementRequestLine" CollectionClassName="ReimbursementRequestLines">
