@@ -75,6 +75,7 @@ define(['Enumerator', 'SalaryStatusModel'],
                     Common.Utilities.ajax("api/Salary/Approve", ko.toJSON(self.SalaryStatus),
                         //执行成功
                         function (response) {
+                            app.loading(false);
                             if (response.RecordCount >= 1) {
                                 toastr.success("提交审批成功");
                                 Common.Utilities.InitNewObject(myModel.SalaryStatus, response.data[0], self.SalaryStatus);
@@ -85,7 +86,6 @@ define(['Enumerator', 'SalaryStatusModel'],
                             else {
                                 app.message(response.data);
                             }
-                            app.loading(false);
                         },
                         //执行错误
                         function (e) {
