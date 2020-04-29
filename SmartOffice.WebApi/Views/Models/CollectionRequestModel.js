@@ -1,6 +1,6 @@
 /**************************************************************
     MagicBox自动生成
-    "CollectionRequest" - 收款计划
+    "CollectionRequest" - 收款申请
 ***************************************************************/
 require.config({
     //版本号
@@ -159,12 +159,12 @@ define([], function () {
 				}
 			}, self.Canceled);
 			
-			//发票类型
-			self.VatCode = ko.observable(entity.VatCode);
-			self.VatCode.subscribe(function (oldValue) {
+			//单据类型
+			self.BaseType = ko.observable(entity.BaseType);
+			self.BaseType.subscribe(function (oldValue) {
 				//todo
-			}, self.VatCode, "beforeChange");
-			self.VatCode.subscribe(function (newValue) {
+			}, self.BaseType, "beforeChange");
+			self.BaseType.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -172,14 +172,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.VatCode);
+			}, self.BaseType);
 			
-			//发票类型名称
-			self.VatName = ko.observable(entity.VatName);
-			self.VatName.subscribe(function (oldValue) {
+			//单据编码
+			self.BaseEntry = ko.observable(entity.BaseEntry);
+			self.BaseEntry.subscribe(function (oldValue) {
 				//todo
-			}, self.VatName, "beforeChange");
-			self.VatName.subscribe(function (newValue) {
+			}, self.BaseEntry, "beforeChange");
+			self.BaseEntry.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -187,22 +187,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.VatName);
-			
-			//税率
-			self.VatRate = ko.observable(entity.VatRate);
-			self.VatRate.subscribe(function (oldValue) {
-				//todo
-			}, self.VatRate, "beforeChange");
-			self.VatRate.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.VatRate);
+			}, self.BaseEntry);
 			
 			//金额
 			self.Amount = ko.observable(entity.Amount);
@@ -219,12 +204,12 @@ define([], function () {
 				}
 			}, self.Amount);
 			
-			//单据张数
-			self.Count = ko.observable(entity.Count);
-			self.Count.subscribe(function (oldValue) {
+			//开票公司Id
+			self.InvCompanyId = ko.observable(entity.InvCompanyId);
+			self.InvCompanyId.subscribe(function (oldValue) {
 				//todo
-			}, self.Count, "beforeChange");
-			self.Count.subscribe(function (newValue) {
+			}, self.InvCompanyId, "beforeChange");
+			self.InvCompanyId.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -232,14 +217,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Count);
+			}, self.InvCompanyId);
 			
-			//图片名称
-			self.ImgName = ko.observable(entity.ImgName);
-			self.ImgName.subscribe(function (oldValue) {
+			//开票公司名称
+			self.InvCompanyName = ko.observable(entity.InvCompanyName);
+			self.InvCompanyName.subscribe(function (oldValue) {
 				//todo
-			}, self.ImgName, "beforeChange");
-			self.ImgName.subscribe(function (newValue) {
+			}, self.InvCompanyName, "beforeChange");
+			self.InvCompanyName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -247,14 +232,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.ImgName);
+			}, self.InvCompanyName);
 			
-			//图片路径
-			self.Imgs = ko.observable(entity.Imgs);
-			self.Imgs.subscribe(function (oldValue) {
+			//发票类型
+			self.InvoiceType = ko.observable(entity.InvoiceType);
+			self.InvoiceType.subscribe(function (oldValue) {
 				//todo
-			}, self.Imgs, "beforeChange");
-			self.Imgs.subscribe(function (newValue) {
+			}, self.InvoiceType, "beforeChange");
+			self.InvoiceType.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -262,14 +247,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Imgs);
+			}, self.InvoiceType);
 			
-			//开票日期
-			self.DocDate = ko.observable(entity.DocDate);
-			self.DocDate.subscribe(function (oldValue) {
+			//发票抬头
+			self.InvoiceTitle = ko.observable(entity.InvoiceTitle);
+			self.InvoiceTitle.subscribe(function (oldValue) {
 				//todo
-			}, self.DocDate, "beforeChange");
-			self.DocDate.subscribe(function (newValue) {
+			}, self.InvoiceTitle, "beforeChange");
+			self.InvoiceTitle.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -277,8 +262,38 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.DocDate);
-					
+			}, self.InvoiceTitle);
+			
+			//发票备注
+			self.InvoiceRemarks = ko.observable(entity.InvoiceRemarks);
+			self.InvoiceRemarks.subscribe(function (oldValue) {
+				//todo
+			}, self.InvoiceRemarks, "beforeChange");
+			self.InvoiceRemarks.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvoiceRemarks);
+
+			//发票日期
+			self.InvoiceDate = ko.observable(entity.InvoiceDate);
+			self.InvoiceDate.subscribe(function (oldValue) {
+				//todo
+			}, self.InvoiceDate, "beforeChange");
+			self.InvoiceDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvoiceDate);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {
@@ -301,7 +316,7 @@ define([], function () {
 		};
 		
 
-		//收款计划
+		//收款申请
 		myModel.CollectionRequest = function (entity) {
 			var self = this;		
 			
@@ -669,11 +684,11 @@ define([], function () {
 			}, self.DocDate);
 			
 			//业务伙伴编码
-			self.BPCode = ko.observable(entity.BPCode);
-			self.BPCode.subscribe(function (oldValue) {
+			self.CustCode = ko.observable(entity.CustCode);
+			self.CustCode.subscribe(function (oldValue) {
 				//todo
-			}, self.BPCode, "beforeChange");
-			self.BPCode.subscribe(function (newValue) {
+			}, self.CustCode, "beforeChange");
+			self.CustCode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -681,14 +696,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BPCode);
+			}, self.CustCode);
 			
 			//业务伙伴名称
-			self.BPName = ko.observable(entity.BPName);
-			self.BPName.subscribe(function (oldValue) {
+			self.CustName = ko.observable(entity.CustName);
+			self.CustName.subscribe(function (oldValue) {
 				//todo
-			}, self.BPName, "beforeChange");
-			self.BPName.subscribe(function (newValue) {
+			}, self.CustName, "beforeChange");
+			self.CustName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -696,112 +711,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BPName);
-			
-			//开户银行
-			self.Bank = ko.observable(entity.Bank);
-			self.Bank.subscribe(function (oldValue) {
-				//todo
-			}, self.Bank, "beforeChange");
-			self.Bank.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Bank);
-			
-			//开户名
-			self.AccountName = ko.observable(entity.AccountName);
-			self.AccountName.subscribe(function (oldValue) {
-				//todo
-			}, self.AccountName, "beforeChange");
-			self.AccountName.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.AccountName);
-			
-			//账号
-			self.AccountCode = ko.observable(entity.AccountCode);
-			self.AccountCode.subscribe(function (oldValue) {
-				//todo
-			}, self.AccountCode, "beforeChange");
-			self.AccountCode.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.AccountCode);
-			
-			//币种
-			self.Currency = ko.observable(entity.Currency);
-			self.Currency.subscribe(function (oldValue) {
-				//todo
-			}, self.Currency, "beforeChange");
-			self.Currency.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Currency);
-			
-			//费用类型Code
-			self.CostTypeCode = ko.observable(entity.CostTypeCode);
-			self.CostTypeCode.subscribe(function (oldValue) {
-				//todo
-			}, self.CostTypeCode, "beforeChange");
-			self.CostTypeCode.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.CostTypeCode);
-			
-			//费用类型名称
-			self.CostTypeName = ko.observable(entity.CostTypeName);
-			self.CostTypeName.subscribe(function (oldValue) {
-				//todo
-			}, self.CostTypeName, "beforeChange");
-			self.CostTypeName.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.CostTypeName);
-			
-			//费用类型类型
-			self.CostTypeType = ko.observable(entity.CostTypeType);
-			self.CostTypeType.subscribe(function (oldValue) {
-				//todo
-			}, self.CostTypeType, "beforeChange");
-			self.CostTypeType.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.CostTypeType);
+			}, self.CustName);
 			
 			//合同Id
 			self.ContractEntry = ko.observable(entity.ContractEntry);
@@ -878,7 +788,22 @@ define([], function () {
 				}
 			}, self.PayType);
 			
-			//是否开票
+			//开票类型
+			self.isFirstMoney = ko.observable(entity.isFirstMoney);
+			self.isFirstMoney.subscribe(function (oldValue) {
+				//todo
+			}, self.isFirstMoney, "beforeChange");
+			self.isFirstMoney.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isFirstMoney);
+			
+			//是否需要开票
 			self.Invoice = ko.observable(entity.Invoice);
 			self.Invoice.subscribe(function (oldValue) {
 				//todo
@@ -893,7 +818,7 @@ define([], function () {
 				}
 			}, self.Invoice);
 			
-			//需支付金额
+			//金额
 			self.Amount = ko.observable(entity.Amount);
 			self.Amount.subscribe(function (oldValue) {
 				//todo

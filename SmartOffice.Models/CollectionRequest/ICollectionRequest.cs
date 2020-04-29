@@ -5,7 +5,7 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 收款计划
+    /// 收款申请
     /// </summary>
     public interface ICollectionRequest : IBusinessObjectBase , IDocument, IApprove
     {
@@ -49,47 +49,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 业务伙伴编码
         /// </summary>
-        System.String  BPCode { get; set; }
+        System.String  CustCode { get; set; }
         
         /// <summary>
         /// 业务伙伴名称
         /// </summary>
-        System.String  BPName { get; set; }
-        
-        /// <summary>
-        /// 开户银行
-        /// </summary>
-        System.String  Bank { get; set; }
-        
-        /// <summary>
-        /// 开户名
-        /// </summary>
-        System.String  AccountName { get; set; }
-        
-        /// <summary>
-        /// 账号
-        /// </summary>
-        System.String  AccountCode { get; set; }
-        
-        /// <summary>
-        /// 币种
-        /// </summary>
-        System.String  Currency { get; set; }
-        
-        /// <summary>
-        /// 费用类型Code
-        /// </summary>
-        System.String  CostTypeCode { get; set; }
-        
-        /// <summary>
-        /// 费用类型名称
-        /// </summary>
-        System.String  CostTypeName { get; set; }
-        
-        /// <summary>
-        /// 费用类型类型
-        /// </summary>
-        System.String  CostTypeType { get; set; }
+        System.String  CustName { get; set; }
         
         /// <summary>
         /// 合同Id
@@ -117,12 +82,17 @@ namespace SmartOffice.Models
         Enumerator.emPayType  PayType { get; set; }
         
         /// <summary>
-        /// 是否开票
+        /// 开票类型
+        /// </summary>
+        Enumerator.emInvoiceTP  isFirstMoney { get; set; }
+        
+        /// <summary>
+        /// 是否需要开票
         /// </summary>
         Enumerator.emYesOrNo  Invoice { get; set; }
         
         /// <summary>
-        /// 需支付金额
+        /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
         

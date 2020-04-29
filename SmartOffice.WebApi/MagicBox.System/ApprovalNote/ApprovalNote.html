@@ -33,9 +33,7 @@
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
                                             <!-- ko foreach:$data.stageUserList -->
                                             <div>
-                                                <label class="control-label" data-bind="text:$data.UserName"></label>
-                                                <label class="control-label" data-bind="text:$data.AppDatetime"></label>
-                                                <div data-bind="html:$data.AppComments"></div>
+                                                <button type="button" class="btn btn-info btn-xs" data-bind="text:$data.UserName()+'的审批意见',click:$root['HtmlStringTemplate']().showApproveComments.bind($data,$data)">审批人及意见</button>
                                             </div>
                                             <!-- /ko -->
                                         </div>
@@ -46,9 +44,7 @@
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
                                             <!-- ko foreach:$data.stageUserList -->
                                             <div>
-                                                <label class="control-label" data-bind="text:$data.UserName"></label>
-                                                <label class="control-label" data-bind="text:$data.AppDatetime"></label>
-                                                <div data-bind="html:$data.AppComments"></div>
+                                                <button type="button" class="btn btn-info btn-xs" data-bind="text:$data.UserName()+'的审批意见',click:$root['HtmlStringTemplate']().showApproveComments.bind($data,$data)">审批人及意见</button>
                                             </div>
                                             <!-- /ko -->
                                         </div>
@@ -59,9 +55,7 @@
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
                                             <!-- ko foreach:$data.stageUserList -->
                                             <div>
-                                                <label class="control-label" data-bind="text:$data.UserName"></label>
-                                                <label class="control-label" data-bind="text:$data.AppDatetime"></label>
-                                                <div data-bind="html:$data.AppComments"></div>
+                                                <button type="button" class="btn btn-info btn-xs" data-bind="text:$data.UserName()+'的审批意见',click:$root['HtmlStringTemplate']().showApproveComments.bind($data,$data)">审批人及意见</button>
                                             </div>
                                             <!-- /ko -->
                                         </div>
@@ -72,9 +66,7 @@
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
                                             <!-- ko foreach:$data.stageUserList -->
                                             <div>
-                                                <label class="control-label" data-bind="text:$data.UserName"></label>
-                                                <label class="control-label" data-bind="text:$data.AppDatetime"></label>
-                                                <div data-bind="html:$data.AppComments"></div>
+                                                <button type="button" class="btn btn-info btn-xs" data-bind="text:$data.UserName()+'的审批意见',click:$root['HtmlStringTemplate']().showApproveComments.bind($data,$data)">审批人及意见</button>
                                             </div>
                                             <!-- /ko -->
                                         </div>

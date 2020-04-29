@@ -7,53 +7,58 @@ namespace SmartOffice.Models
     /// <summary>
     /// 发票信息
     /// </summary>
-    public interface ICollectionRequestLine : IBusinessObjectBase , IDocumentLine
+    public interface ICollectionRequestLine : IBusinessObjectBase, IDocumentLine
     {
         #region properties
-        
+
         /// <summary>
-        /// 发票类型
+        /// 单据类型
         /// </summary>
-        System.String  VatCode { get; set; }
-        
+        System.String BaseType { get; set; }
+
         /// <summary>
-        /// 发票类型名称
+        /// 单据编码
         /// </summary>
-        System.String  VatName { get; set; }
-        
-        /// <summary>
-        /// 税率
-        /// </summary>
-        System.Decimal  VatRate { get; set; }
-        
+        System.String BaseEntry { get; set; }
+
         /// <summary>
         /// 金额
         /// </summary>
-        System.Decimal  Amount { get; set; }
-        
+        System.Decimal Amount { get; set; }
+
         /// <summary>
-        /// 单据张数
+        /// 开票公司Id
         /// </summary>
-        System.Int32  Count { get; set; }
-        
+        System.String InvCompanyId { get; set; }
+
         /// <summary>
-        /// 图片名称
+        /// 开票公司名称
         /// </summary>
-        System.String  ImgName { get; set; }
-        
+        System.String InvCompanyName { get; set; }
+
         /// <summary>
-        /// 图片路径
+        /// 发票类型
         /// </summary>
-        System.String  Imgs { get; set; }
-        
+        Enumerator.emInvoice? InvoiceType { get; set; }
+
         /// <summary>
-        /// 开票日期
+        /// 发票抬头
         /// </summary>
-        System.DateTime  DocDate { get; set; }
-        
+        System.String InvoiceTitle { get; set; }
+
+        /// <summary>
+        /// 发票备注
+        /// </summary>
+        System.String InvoiceRemarks { get; set; }
+
+        /// <summary>
+        /// 发票日期
+        /// </summary>
+        System.DateTime? InvoiceDate { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

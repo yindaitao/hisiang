@@ -286,6 +286,34 @@ define(['Enumerator', 'ApprovalNoteModel'],
                     app.message(e);
                 }
             }
+
+            //审批人及意见
+            self.showApproveComments = function (obj) {
+                try {
+                    console.log(obj);
+                    app.loading(true);
+                    var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/ApprovalProcess/ApprovalComment.html");
+
+                    var args = {
+                        init: {
+                            title: "审批意见",
+                            data: {
+                                Approver: obj.UserName,
+                                AppDatetime: obj.AppDatetime,
+                                AppComments: obj.AppComments
+                            },
+                            htmlContent: htmlContent
+                        },
+                        bindEventHandle: {
+
+                        }
+                    };
+
+                    Common.message.ShowCustomer(app, args);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
         };
         return ApprovalNoteViewModel;
     });
