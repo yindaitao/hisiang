@@ -674,7 +674,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     Currency: "CNY",
                                     Count: 1,
                                     UIStatus: "New",
-                                    ObjectType:"ReimbursementRequest"
+                                    ObjectType: "ReimbursementRequest"
                                 });
                             } else if (Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)) > 1) {
                                 self.ReimbursementRequestLineGridView.addRow({
@@ -1754,6 +1754,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.BPCode = ko.observable(entity.BPCode);
                                     myself.BPName = ko.observable(entity.BPName);
                                     myself.ShortName = ko.observable(entity.ShortName);
+                                    myself.BPType = ko.observable(entity.BPType);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1762,6 +1763,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.BPCode(selectedData.BPCode);
                                     obj.BPName(selectedData.BPName);
+                                    obj.IsInnerFee(selectedData.BPType === "BranchOffice" ? "Yes" : "No");
 
                                     var cri = {
                                         type: "Search",
@@ -1795,6 +1797,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.BPCode(null);
                                         obj.BPName(null);
+                                        obj.IsInnerFee(null);
                                     }
                                 }
                             };
@@ -1810,6 +1813,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.BPCode(null);
                                 obj.BPName(null);
+                                obj.IsInnerFee(null);
                                 return;
                             }
                             app.loading(true);
@@ -1830,7 +1834,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 if (response.RecordCount === 1) {
                                     obj.BPCode(response.data[0].BPCode);
                                     obj.BPName(response.data[0].BPName);
-
+                                    obj.IsInnerFee(response.data[0].BPType === "BranchOffice" ? "Yes" : "No");
 
                                     var cri = {
                                         type: "Search",
@@ -1866,6 +1870,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             } else {
                                 obj.BPCode(null);
                                 obj.BPName(null);
+                                obj.IsInnerFee(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

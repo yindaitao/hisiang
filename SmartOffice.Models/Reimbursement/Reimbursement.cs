@@ -690,6 +690,17 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 内部结算费用
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsInnerFee", DbType = typeof(String))]
+        public Enumerator.emYesOrNo? IsInnerFee
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo?>("IsInnerFee"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo?>("IsInnerFee", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

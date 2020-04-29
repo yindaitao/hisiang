@@ -221,8 +221,8 @@ var Enumerator = {
 
     //
     emBPType: ko.observableArray([
-        { Code: "BranchOffice", Value: "B", Name: "内部", },
         { Code: "OtherOffice", Value: "O", Name: "往来", },
+        { Code: "BranchOffice", Value: "B", Name: "内部", },
     ]),
 
     //报销类型

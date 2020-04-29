@@ -91,6 +91,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.PersonName = request.PersonName;
                                     newObj.EmployeePersonId = request.EmployeePersonId;
                                     newObj.IsWaitInvoice = request.IsWaitInvoice;
+                                    newObj.IsInnerFee = request.IsInnerFee;
 
 
                                     foreach (var oldLine in request.ReimbursementRequestLines)
@@ -927,8 +928,8 @@ namespace MagicBox.BusinessLogic
                         }
                         else
                         {
-                            Logger.Writer("文件路径："+ entity.AttachmentPath);
-                            var fileName =AppDomain.CurrentDomain.BaseDirectory + entity.AttachmentPath.Replace("/","\\");
+                            Logger.Writer("文件路径：" + entity.AttachmentPath);
+                            var fileName = AppDomain.CurrentDomain.BaseDirectory + entity.AttachmentPath.Replace("/", "\\");
                             using (var fs = new FileStream(fileName, FileMode.Open, System.IO.FileAccess.Read, FileShare.ReadWrite))
                             {
                                 //var length = Convert.ToInt32(fs.Length);
