@@ -828,9 +828,16 @@ namespace MagicBox.BusinessLogic
                                         item.ApproveStatus = requestEntity.ApproveStatus;
                                         item.ApproveNoteEntry = requestEntity.ApproveNoteEntry;
                                         item.Canceled = requestEntity.Canceled;
-                                        item.Closed = requestEntity.Closed;
-                                        item.DocStatus = requestEntity.DocStatus;
+                                        item.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                        item.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
                                         parser.Save<SalaryStatus>(item);
+                                    }
+                                    else
+                                    {
+                                        requestEntity.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                        requestEntity.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                        requestEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                                        parser.Save<SalaryStatus>(requestEntity);
                                     }
                                 }
                             }

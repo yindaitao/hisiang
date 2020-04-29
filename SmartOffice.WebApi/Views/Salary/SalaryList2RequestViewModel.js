@@ -223,6 +223,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     var criteria = {
                         type: options.Method,
                         Parameter: {
+                            LoadChild: 'Load',
                             Conditions: [
                                 { FieldName: "Year", Operation: "EQUAL", ConditionValue: value.substr(0, 4), Relationship: "AND" },
                                 { FieldName: "Month", Operation: "EQUAL", ConditionValue: value.substr(value.length - 2, 2), Relationship: "AND" }
@@ -231,7 +232,13 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     };
                     Common.Utilities.ajax("api/Salary/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
-                            Common.Utilities.InitNewObject(myModel.SalaryStatus, response.data[0], self.SalaryStatus);
+
+                            ko.utils.arrayForEach(response.data, function (item, index) {
+                                if (self.currentInvCompanyId() === item.InvCompanyId) {
+                                    Common.Utilities.InitNewObject(myModel.SalaryStatus, item, self.SalaryStatus);
+                                }
+                            });
+
                         } else {
                             self.SalaryStatus.Approve("No");
                             self.SalaryStatus.Canceled("No");
