@@ -40,85 +40,6 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
-        /// 公司内部自动生成收款单
-        /// </summary>
-        /// <param name="Entity"></param>
-        /// <param name="parser"></param>
-        /// <returns></returns>
-        private WebApiResponse CreateReceiptPayment(Reimbursement Entity, int currentUserId, BusinessObjectParser parser)
-        {
-            if (String.IsNullOrEmpty(Entity.BPCode))
-            {
-                return new WebApiResponse
-                {
-                    RecordCount = 0,
-                    data = "收款公司为空"
-                };
-            }
-            if (Entity.IsInnerFee == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
-            {
-                var collection = new Collection();
-                collection.BaseEntry = Entity.DocEntry.ToString();
-                collection.BaseType = Entity.ObjectType;
-                collection.CreateDate = Convert.ToDateTime(Entity.UpdateDate);
-                collection.CreatorId = Convert.ToInt32(Entity.UpdatorId);
-                collection.DocDate = Entity.DocDate;
-
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "ACCode";
-                con.ConditionType = emConditionType.FieldValue;
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = Entity.InvCompanyId;
-                con.Relationship = Relationship.AND;
-                var searResult2 = parser.Search<IAccountingCompany>(cri);
-                var accCompany = searResult2.BusinessObjects.FirstOrDefault();
-                if (accCompany == null) throw new Exception("记账公司不存在");
-
-                collection.BPCode = accCompany.BPCode;
-                collection.BPName = accCompany.BPName;
-                collection.CompanyId = Entity.CompanyId;
-                collection.Bank = Entity.Bank;
-                collection.AccountName = Entity.AccountName;
-                collection.AccountCode = Entity.AccountCode;
-                collection.Currency = Entity.Currency;
-                collection.CostTypeCode = Entity.CostTypeCode;
-                collection.CostTypeName = Entity.CostTypeName;
-                collection.CostTypeType = Entity.CostTypeType;
-                collection.PayType = Entity.PayType;
-                collection.Amount = Entity.Amount;
-                //业务伙伴中标记了该业务伙伴的记账公司，所以直接获取业务伙伴的记账公司
-
-                cri = new Criteria();
-                con = cri.Conditions.New();
-                con.FieldName = "BPCode";
-                con.ConditionType = emConditionType.FieldValue;
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = Entity.BPCode;
-                con.Relationship = Relationship.AND;
-                var searResult1 = parser.Search<IBusinessPartner>(cri);
-                var bp = searResult1.BusinessObjects.FirstOrDefault();
-                if (bp == null) throw new Exception("供应商公司不存在");
-                collection.InvCompanyId = bp.InvCompanyId;
-                collection.InvCompanyName = bp.InvCompanyName;
-
-                collection.InvOrganizationCode = Entity.InvOrganizationCode;
-                collection.InvOrganizationName = Entity.InvOrganizationName;
-                collection.Attachments = Entity.Attachments;
-                collection.Remarks = Entity.Remarks;
-
-                var cm = new CollectionManager();
-                return cm.Save(collection, currentUserId, parser);
-            }
-
-            return new WebApiResponse
-            {
-                RecordCount = 1,
-                data = null
-            };
-        }
-
-        /// <summary>
         /// 批量完结操作
         /// </summary>
         /// <param name="reimbursements">实体</param>
@@ -189,9 +110,6 @@ namespace SmartOffice.BusinessLogic
                         }
                     }
                     #endregion
-                    //如果记账公司和收款公司属于内部公司，收款公司无需再申请收款，直接自动生成收款单
-                    var receResult = CreateReceiptPayment(Entity, currentUserId, parser);
-                    if (receResult.RecordCount < 0) throw new Exception(receResult.data.ToString());
                     #endregion
                     var secResult = parser.Save<IReimbursementRequest>(requestEntity);
                     if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
@@ -292,10 +210,6 @@ namespace SmartOffice.BusinessLogic
                         }
                     }
                     #endregion
-                    //如果记账公司和收款公司属于内部公司，收款公司无需再申请收款，直接自动生成收款单
-                    var receResult = CreateReceiptPayment(Entity, currentUserId, parser);
-                    if (receResult.RecordCount < 0) throw new Exception(receResult.data.ToString());
-
                 }
                 #endregion
                 var secResult = parser.Save<IReimbursementRequest>(requestEntity);

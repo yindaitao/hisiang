@@ -216,11 +216,6 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emYesOrNo IsWaitInvoice { get; set; }
 
-        /// <summary>
-        /// 内部结算费用
-        /// </summary>
-        Enumerator.emYesOrNo? IsInnerFee { get; set; }
-
         #endregion
         #region Collection
 

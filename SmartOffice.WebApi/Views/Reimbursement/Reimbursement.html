@@ -222,7 +222,7 @@
                                                     <div class="col-sm-3 text-right">
                                                         <label class="control-label">收款公司</label>
                                                     </div>
-                                                    <div class="col-sm-7">
+                                                    <div class="col-sm-9">
                                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                ,bindField:Reimbursement.BPName
                                                                ,bindTitle:'收款公司'
@@ -231,16 +231,6 @@
                                                                ,enable:OrderDisable()===false">
                                                         </my-inputselectbox>
                                                     </div>
-                                                    <!-- ko if:Reimbursement.IsInnerFee() === 'Yes' -->
-                                                    <div class="col-sm-2">
-                                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'
-                                                              ,bindTrueValue:'Yes'
-                                                              ,bindField:Reimbursement.IsInnerFee
-                                                              ,bindTitle:'内部结算'
-                                                              ,enable:OrderDisable()===false">
-                                                        </my-inputcheckbox>
-                                                    </div>
-                                                    <!-- /ko -->
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-sm-3 text-right">
