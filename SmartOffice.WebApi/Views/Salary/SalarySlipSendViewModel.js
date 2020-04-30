@@ -247,7 +247,12 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     };
                     Common.Utilities.ajax("api/Salary/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
-                            Common.Utilities.InitNewObject(myModel.SalaryStatus, response.data[0], self.SalaryStatus);
+                            //Common.Utilities.InitNewObject(myModel.SalaryStatus, response.data[0], self.SalaryStatus);
+                            ko.utils.arrayForEach(response.data, function (item, index) {
+                                if (self.currentInvCompanyId() === item.InvCompanyId) {
+                                    Common.Utilities.InitNewObject(myModel.SalaryStatus, item, self.SalaryStatus);
+                                }
+                            });
                         } else {
                             self.SalaryStatus.Approve("No");
                             self.SalaryStatus.Canceled("No");
@@ -765,7 +770,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 //审批意见
                 self.approveComments = function () {
                     try {
-                        Common.BusinessLogic.ApproveComments("api/SalaryStatus/GetRecords", self.SalaryStatus.DocEntry());
+                        Common.BusinessLogic.ApproveComments("api/Salary/GetRecords", self.SalaryStatus.DocEntry());
                     } catch (e) {
                         app.message(e);
                     }
