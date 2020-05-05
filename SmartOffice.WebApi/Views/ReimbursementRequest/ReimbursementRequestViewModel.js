@@ -1763,7 +1763,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.BPCode(selectedData.BPCode);
                                     obj.BPName(selectedData.BPName);
-                                    obj.IsInnerFee(selectedData.BPType === "BranchOffice" ? "Yes" : "No");
 
                                     var cri = {
                                         type: "Search",
@@ -1797,7 +1796,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.BPCode(null);
                                         obj.BPName(null);
-                                        obj.IsInnerFee(null);
                                     }
                                 }
                             };
@@ -1813,7 +1811,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.BPCode(null);
                                 obj.BPName(null);
-                                obj.IsInnerFee(null);
                                 return;
                             }
                             app.loading(true);
@@ -1834,7 +1831,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 if (response.RecordCount === 1) {
                                     obj.BPCode(response.data[0].BPCode);
                                     obj.BPName(response.data[0].BPName);
-                                    obj.IsInnerFee(response.data[0].BPType === "BranchOffice" ? "Yes" : "No");
 
                                     var cri = {
                                         type: "Search",
@@ -1870,7 +1866,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             } else {
                                 obj.BPCode(null);
                                 obj.BPName(null);
-                                obj.IsInnerFee(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
