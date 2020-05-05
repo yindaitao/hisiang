@@ -87,5 +87,25 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 计算时间差
+        /// </summary>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Leave/CalcDateDiffByStartEndDateTime")]
+        public WebApiResponse CalcDateDiffByStartEndDateTime(DateDiffParam Entity)
+        {
+            try
+            {
+                var manager = new LeaveManager();
+                return manager.CalcDateDiffByStartEndDateTime(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }

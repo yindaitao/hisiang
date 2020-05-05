@@ -192,5 +192,48 @@ namespace SmartOffice.BusinessLogic
             }
             return new WebApiResponse() { RecordCount = 0, data = "验证无效" };
         }
+
+        /// <summary>
+        /// 计算时间差
+        /// </summary>
+        /// <param name="Entity">参数实体</param>
+        /// <param name="currentUserId">当前用户Id</param>
+        /// <returns></returns>
+        public WebApiResponse CalcDateDiffByStartEndDateTime(DateDiffParam Entity, int currentUserId)
+        {
+            try
+            {
+                DateTime Sdt = Convert.ToDateTime(Entity.StartDateTime);
+                DateTime Edt = Convert.ToDateTime(Entity.EndDateTime);
+                int OperatorId = Convert.ToInt32(Entity.OperatorId);
+                var user = UserManager.GetUser(currentUserId);
+                var HolidayType = Entity.HolidayType;
+                string sqlstr = "exec P_CalcDateDiffByStartEndDateTime '" + Sdt + "','" + Edt + "','" + HolidayType + "'," + OperatorId + "," + currentUserId + ",'" + user.CompanyId + "'";
+                var parser = new BusinessObjectParser();
+                var tab = parser.ExecuteDataTable(sqlstr);
+                if (tab == null || tab.Rows.Count <= 0)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = null };
+                }
+                var RetInfo = new
+                {
+                    Num = Convert.ToDecimal(tab.Rows[0]["Num"].ToString()).ToString("0.0"),
+                    Unit = tab.Rows[0]["Unit"].ToString(),
+                    UnitText = tab.Rows[0]["UnitText"].ToString()
+                };
+                return new WebApiResponse() { RecordCount = 1, data = RetInfo };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message.ToString());
+            }
+        }
+    }
+    public class DateDiffParam
+    {
+        public string StartDateTime { get; set; }
+        public string EndDateTime { get; set; }
+        public string OperatorId { get; set; }
+        public string HolidayType { get; set; }
     }
 }
