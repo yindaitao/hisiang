@@ -1,0 +1,121 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">带薪假期剩余量</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="RemainSalaryHolidayLog">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <div class="col-sm-3 text-right">
+                                    <label class="control-label">选择年</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
+                                                                                 ,bindField:currentYear
+                                                                                 ,bindSelectType:'Year'
+                                                                                 ,bindTitle:'选择年份'
+                                                     ,changedEvent:dataChangedEvent">
+                                    </my-inputdatebox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:MakeEveryOneData,enable:Common.Utilities.isEmpty(currentYear())===false">一键维护</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:selectEmployeeEvent,enable:Common.Utilities.isEmpty(currentYear())===false">选择人员</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:Common.Utilities.isEmpty(currentYear())===false">删除</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:importEvent,enable:Common.Utilities.isEmpty(currentYear())===false">导入</button>-->
+                                <my-buttonfile id="HtmlStringTemplate-upload"
+                                               params="element:'HtmlStringTemplate-upload'
+                                                                           ,title:'导入'
+                                                                           ,IsSelfClass:true
+                                                                           ,SelfClass:'btn btn-default btn-sm'
+                                                                           ,enable:Common.Utilities.isEmpty(currentYear())===false
+                                                                           ,gridViewId:'HtmlStringTemplate-gridview'
+                                                                           ,successCallback:importEvent" style="display:inline-block">
+                                </my-buttonfile>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保存</button>
+                            </div>
+                            <div class="col-sm-8">
+                                <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,searchEvent:searchEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
+                                            ,exportEvent:exportEvent">
+                                </my-listfromtoolbar>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="RemainSalaryHolidayLog-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="23">
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindClick:allSelectedEvent.bind($data,$data,$element,$context),
+                                                          bindField:AllSelectedCheckbox">
+                                                </my-inputcheckbox>
+                                            </th>
+                                            <th width="120" data-field="UserName">姓名</th>
+                                            <th width="70" data-field="Year">年</th>
+                                            <th width="50" data-field="Month">月</th>
+                                            <td width="90" data-field="HolidayTypeName">类型</td>
+                                            <th width="90" data-field="RemainNum">剩余量</th>
+                                            <th width="200" data-field="Remarks">备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:RemainSalaryHolidayLogList">
+                                        <tr>
+                                            <th width="30" data-bind="text:$index()+1"></th>
+                                            <td width="23">
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
+                                                          bindField:Choosed">
+                                                </my-inputcheckbox>
+                                            </td>
+                                            <td width="120" data-bind="text:UserName"></td>
+                                            <td width="70" data-bind="text:Year"></td>
+                                            <td width="50" data-bind="text:Month">
+                                                <input class="form-control input-xs" type="text" placeholder="月份" data-bind="value:Month,valueUpdate:'afterkeydown'">
+                                            </td>
+                                            <td width="90">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                                                                       bindField:HolidayTypeName,
+                                                                                       bindTitle:'请假类型',
+                                                                                       selectEvent:$parent.selectHolidayType.bind(null,$data,$data,null),
+                                                                                       changedEvent:$parent.changeHolidayType.bind($data)">
+                                                </my-inputselectbox>
+                                            </td>
+                                            <td width="90">
+                                                <input class="form-control input-xs" type="text" placeholder="剩余量" data-bind="value:RemainNum,valueUpdate:'afterkeydown'">
+                                            </td>
+                                            <td width="120">
+                                                <input class="form-control input-xs" type="text" placeholder="备注" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

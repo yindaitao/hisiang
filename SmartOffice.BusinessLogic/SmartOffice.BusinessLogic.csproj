@@ -105,6 +105,7 @@
     <Compile Include="QuestionManager.cs" />
     <Compile Include="ReceiptInvoiceManager.cs" />
     <Compile Include="ReceiptInvoiceRequestManager.cs" />
+    <Compile Include="RemainSalaryHolidayLogManager.cs" />
     <Compile Include="RewardManager.cs" />
     <Compile Include="SalaryComputeViewManager.cs" />
     <Compile Include="SourceManager.cs" />
