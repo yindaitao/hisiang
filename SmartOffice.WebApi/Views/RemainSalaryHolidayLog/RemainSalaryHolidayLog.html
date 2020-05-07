@@ -68,9 +68,12 @@
                                                 </my-inputcheckbox>
                                             </th>
                                             <th width="120" data-field="UserName">姓名</th>
+                                            <th width="70" data-field="EmployeeStatus">在职/离职</th>
+                                            <th width="70" data-field="StartDate">入职日期</th>
                                             <th width="70" data-field="Year">年</th>
                                             <th width="50" data-field="Month">月</th>
                                             <td width="90" data-field="HolidayTypeName">类型</td>
+                                            <th width="90" data-field="TotalNum">总量</th>
                                             <th width="90" data-field="RemainNum">剩余量</th>
                                             <th width="200" data-field="Remarks">备注</th>
                                         </tr>
@@ -86,6 +89,27 @@
                                                 </my-inputcheckbox>
                                             </td>
                                             <td width="120" data-bind="text:UserName"></td>
+                                            <td width="120">
+                                                <!--ko if:EmployeeStatus()==='N'-->
+                                                <label>新入职</label>
+                                                <!--/ko-->
+                                                <!--ko if:EmployeeStatus()==='O'-->
+                                                <label>未转正</label>
+                                                <!--/ko-->
+                                                <!--ko if:EmployeeStatus()==='C'-->
+                                                <label>在职</label>
+                                                <!--/ko-->
+                                                <!--ko if:EmployeeStatus()==='L'-->
+                                                <label>离职</label>
+                                                <!--/ko-->
+                                                <!--ko if:EmployeeStatus()==='W'-->
+                                                <label>离职待薪</label>
+                                                <!--/ko-->
+                                                <!--ko if:EmployeeStatus()==='E'-->
+                                                <label>其他</label>
+                                                <!--/ko-->
+                                            </td>
+                                            <td width="70" data-bind="text:StartDate"></td>
                                             <td width="70" data-bind="text:Year"></td>
                                             <td width="50" data-bind="text:Month">
                                                 <input class="form-control input-xs" type="text" placeholder="月份" data-bind="value:Month,valueUpdate:'afterkeydown'">
@@ -98,6 +122,7 @@
                                                                                        changedEvent:$parent.changeHolidayType.bind($data)">
                                                 </my-inputselectbox>
                                             </td>
+                                            <td width="90" data-bind="text:TotalNum"></td>
                                             <td width="90">
                                                 <input class="form-control input-xs" type="text" placeholder="剩余量" data-bind="value:RemainNum,valueUpdate:'afterkeydown'">
                                             </td>

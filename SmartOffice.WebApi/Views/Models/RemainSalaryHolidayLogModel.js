@@ -325,6 +325,36 @@ define([], function () {
 				}
 			}, self.UserName);
 			
+			//员工状态
+			self.EmployeeStatus = ko.observable(entity.EmployeeStatus);
+			self.EmployeeStatus.subscribe(function (oldValue) {
+				//todo
+			}, self.EmployeeStatus, "beforeChange");
+			self.EmployeeStatus.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EmployeeStatus);
+			
+			//入职日期
+			self.StartDate = ko.observable(entity.StartDate);
+			self.StartDate.subscribe(function (oldValue) {
+				//todo
+			}, self.StartDate, "beforeChange");
+			self.StartDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.StartDate);
+			
 			//年度
 			self.Year = ko.observable(entity.Year);
 			self.Year.subscribe(function (oldValue) {
@@ -384,6 +414,21 @@ define([], function () {
 					}
 				}
 			}, self.HolidayTypeName);
+			
+			//总数量
+			self.TotalNum = ko.observable(entity.TotalNum);
+			self.TotalNum.subscribe(function (oldValue) {
+				//todo
+			}, self.TotalNum, "beforeChange");
+			self.TotalNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.TotalNum);
 			
 			//剩余数量
 			self.RemainNum = ko.observable(entity.RemainNum);

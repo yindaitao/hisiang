@@ -220,6 +220,27 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 员工状态
+        /// </summary>
+        [PropertyMapping(FieldName = "EmployeeStatus", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeStatus", LeftField = "UserId", RightField = "UserId")]
+        public System.String EmployeeStatus
+        {
+            get { return this.GetPropertyValue<System.String>("EmployeeStatus"); }
+            set { this.SetPropertyValue<System.String>("EmployeeStatus", value); }
+        }
+        
+        /// <summary>
+        /// 入职日期
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "StartDate", DbType = typeof(DateTime), IsLink = true, LinkTable = "Employee", ShowField = "StartDate", LeftField = "UserId", RightField = "UserId")]
+        public System.DateTime? StartDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("StartDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("StartDate", value); }
+        }
+        
+        /// <summary>
         /// 年度
         /// </summary>
         [PropertyMapping(FieldName = "Year", DbType = typeof(String))]
@@ -257,6 +278,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("HolidayTypeName"); }
             set { this.SetPropertyValue<System.String>("HolidayTypeName", value); }
+        }
+        
+        /// <summary>
+        /// 总数量
+        /// </summary>
+        [PropertyMapping(FieldName = "TotalNum", DbType = typeof(Decimal), DefaultValue = "0")]
+        public System.Decimal TotalNum
+        {
+            get { return this.GetPropertyValue<System.Decimal>("TotalNum"); }
+            set { this.SetPropertyValue<System.Decimal>("TotalNum", value); }
         }
         
         /// <summary>

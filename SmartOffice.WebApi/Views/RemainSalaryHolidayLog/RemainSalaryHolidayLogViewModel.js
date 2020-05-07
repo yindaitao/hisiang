@@ -142,8 +142,7 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                             data: {
                                 LoadChildren: "NoLoad",
                                 Conditions: [
-                                    { FieldName: "Year", Operation: "EQUAL", ConditionValue: value.substr(0, 4), Relationship: "AND" },
-                                    { FieldName: "Month", Operation: "EQUAL", ConditionValue: value.substr(value.length - 2, 2), Relationship: "AND" }
+                                    { FieldName: "Year", Operation: "EQUAL", ConditionValue: value.substr(0, 4), Relationship: "AND" }
                                 ]
                             },
                         });
@@ -346,8 +345,8 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                         if (self.IsDelete() === false) {
                             var isReturn = false;
                             ko.utils.arrayForEach(handleDataList, function (item, index) {
-                                if (Common.Utilities.isEmpty(item.Quantity()) || Common.Utilities.isEmpty(item.Amount())) {
-                                    toastr.warning("数量或金额不能为空！！");
+                                if (Common.Utilities.isEmpty(item.RemainNum())) {
+                                    toastr.warning("剩余量不能为空！！");
                                     isReturn = true;
                                 }
                             });
@@ -452,9 +451,16 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                 self.MakeEveryOneData = function () {
                     app.message("确定要生成【" + self.currentYear() + "】年的假期剩余数据?如果选择【是】新数据会覆盖之前数据。建议做好备份!!!", "YesNo", function (result) {
                         if (result) {
-                            //app.loading(true);
+                            app.loading(true);
                             var entity = { Year: self.currentYear() };
-
+                            Common.Utilities.ajax("api/RemainSalaryHolidayLog/MakeEveryOneData", ko.toJSON(entity), function (response) {
+                                if (response.RecordCount > 0) {
+                                    toastr.success(response.data);
+                                }
+                                app.loading(false);
+                            }, function (error) {
+                                app.message(error);
+                            });
                         }
                     });
                 };

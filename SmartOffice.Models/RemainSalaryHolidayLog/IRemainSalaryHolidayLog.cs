@@ -47,6 +47,16 @@ namespace SmartOffice.Models
         System.String  UserName { get; set; }
         
         /// <summary>
+        /// 员工状态
+        /// </summary>
+        System.String  EmployeeStatus { get; set; }
+        
+        /// <summary>
+        /// 入职日期
+        /// </summary>
+        System.DateTime?  StartDate { get; set; }
+        
+        /// <summary>
         /// 年度
         /// </summary>
         System.String  Year { get; set; }
@@ -65,6 +75,11 @@ namespace SmartOffice.Models
         /// 请假类型描述
         /// </summary>
         System.String  HolidayTypeName { get; set; }
+        
+        /// <summary>
+        /// 总数量
+        /// </summary>
+        System.Decimal  TotalNum { get; set; }
         
         /// <summary>
         /// 剩余数量

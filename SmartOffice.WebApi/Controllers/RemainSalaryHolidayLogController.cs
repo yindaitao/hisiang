@@ -38,6 +38,27 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/RemainSalaryHolidayLog/GetRecordsList")]
+        public WebApiResponse GetRecordsList(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new RemainSalaryHolidayLogManager();
+                var result = manager.GetRecords(request);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取数据ByUserId
         /// </summary>
         /// <param name="request"></param>
