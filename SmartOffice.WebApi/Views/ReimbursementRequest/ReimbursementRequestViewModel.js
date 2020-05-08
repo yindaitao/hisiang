@@ -621,6 +621,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
+                                DeleteDataList = [];
+                                DeleteDataList2 = [];
+                                DeleteDataList3 = [];
+                                self.selectedList = ko.observableArray();
                                 app.loading(false);
                             }
                             else {
