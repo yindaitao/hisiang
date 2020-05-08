@@ -436,6 +436,7 @@
     <Content Include="Views\Models\LeaveJobRequestModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceRequestModel.js" />
+    <Content Include="Views\Models\RemainSalaryHolidayLogModel.js" />
     <Content Include="Views\Models\RewardModel.js" />
     <Content Include="Views\Models\SalaryComputeViewModel.js" />
     <Content Include="Views\Models\UsersSystemSettingsModel.js" />
@@ -462,6 +463,9 @@
     <Content Include="Views\ReceiptInvoice\ReceiptInvoiceList.html" />
     <Content Include="Views\ReceiptInvoice\ReceiptInvoiceListViewModel.js" />
     <Content Include="Views\ReceiptInvoice\ReceiptInvoiceViewModel.js" />
+    <Content Include="Views\RemainSalaryHolidayLog\RemainSalaryHolidayLog.css" />
+    <Content Include="Views\RemainSalaryHolidayLog\RemainSalaryHolidayLog.html" />
+    <Content Include="Views\RemainSalaryHolidayLog\RemainSalaryHolidayLogViewModel.js" />
     <Content Include="Views\Reward\Reward.css" />
     <Content Include="Views\Reward\Reward.html" />
     <Content Include="Views\Reward\RewardList.html" />
@@ -1043,6 +1047,7 @@
     <Compile Include="Controllers\QuestionController.cs" />
     <Compile Include="Controllers\ReceiptInvoiceController.cs" />
     <Compile Include="Controllers\ReceiptInvoiceRequestController.cs" />
+    <Compile Include="Controllers\RemainSalaryHolidayLogController.cs" />
     <Compile Include="Controllers\RewardController.cs" />
     <Compile Include="Controllers\SalaryComputeViewController.cs" />
     <Compile Include="Controllers\SourceController.cs" />

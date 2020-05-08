@@ -436,6 +436,8 @@
     <Compile Include="Reimbursement\ReimbursementLines.cs" />
     <Compile Include="Reimbursement\ReimbursementRepaymentLine.cs" />
     <Compile Include="Reimbursement\ReimbursementRepaymentLines.cs" />
+    <Compile Include="RemainSalaryHolidayLog\IRemainSalaryHolidayLog.cs" />
+    <Compile Include="RemainSalaryHolidayLog\RemainSalaryHolidayLog.cs" />
     <Compile Include="RepaymentRequest\IRepaymentRequest.cs" />
     <Compile Include="RepaymentRequest\IRepaymentRequestLine.cs" />
     <Compile Include="RepaymentRequest\IRepaymentRequestLines.cs" />

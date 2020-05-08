@@ -759,16 +759,43 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel'],
                     Common.Utilities.ajax("api/HolidayType/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
                             if (response.data[0].isSalary === 'Yes') {
-                                self.Leave.LeaveHoursText("Day");
                                 self.isSalary('Yes');
-                                var str = { HolidayType: self.Leave.HolidayType(), UserId: self.Leave.CreatorId() };// self.Leave.HolidayType() + '*' + self.Leave.CreatorId();
-                                Common.Utilities.ajax("api/HolidayType/GetRestDays4Sys", JSON.stringify(str), function (res) {
+                                self.salaryDays(0);
+                                var conditions = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "Year", Operation: "CONTAIN", ConditionValue: new Date().getFullYear(), Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "CONTAIN", ConditionValue: app.user.company(), Relationship: "AND" },
+                                    { FieldName: "HolidayType", Operation: "CONTAIN", ConditionValue: self.Leave.HolidayType(), Relationship: "AND" },
+                                    { FieldName: "UserId", Operation: "CONTAIN", ConditionValue: self.Leave.CreatorId(), Relationship: "AND" }
+                                ];
+                                //获取分支机构
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions
+                                    }
+                                };
+                                Common.Utilities.ajax("api/RemainSalaryHolidayLog/GetRecordsList", JSON.stringify(criteria), function (res) {
                                     if (res.RecordCount > 0) {
-                                        self.salaryDays(res.data.restDays);
+                                        self.salaryDays(res.data[0].RemainNum);
                                     }
                                 }, function (error) {
                                     app.message(error);
                                 });
+                                self.Leave.LeaveHoursText("Day");
+
+
+                                //self.Leave.LeaveHoursText("Day");
+                                //self.isSalary('Yes');
+                                //var str = { HolidayType: self.Leave.HolidayType(), UserId: self.Leave.CreatorId() };// self.Leave.HolidayType() + '*' + self.Leave.CreatorId();
+                                //Common.Utilities.ajax("api/HolidayType/GetRestDays4Sys", JSON.stringify(str), function (res) {
+                                //    if (res.RecordCount > 0) {
+                                //        self.salaryDays(res.data.restDays);
+                                //    }
+                                //}, function (error) {
+                                //    app.message(error);
+                                //});
                             }
                         }
                     }, function (error) {
@@ -820,10 +847,25 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel'],
                                     self.isSalary(selectedData.isSalary);
                                     //如果是带还薪假，则获取当前用户可休的天数
                                     if (self.isSalary() === "Yes") {
-                                        var str = { HolidayType: self.Leave.HolidayType(), UserId: self.Leave.CreatorId() };//self.Leave.HolidayType() + '*' + self.Leave.CreatorId();
-                                        Common.Utilities.ajax("api/HolidayType/GetRestDays4Sys", JSON.stringify(str), function (res) {
+                                        self.salaryDays(0);
+                                        var conditions = [
+                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                            { FieldName: "Year", Operation: "CONTAIN", ConditionValue: new Date().getFullYear(), Relationship: "AND" },
+                                            { FieldName: "CompanyId", Operation: "CONTAIN", ConditionValue: app.user.company(), Relationship: "AND" },
+                                            { FieldName: "HolidayType", Operation: "CONTAIN", ConditionValue: self.Leave.HolidayType(), Relationship: "AND" },
+                                            { FieldName: "UserId", Operation: "CONTAIN", ConditionValue: self.Leave.CreatorId(), Relationship: "AND" }
+                                        ];
+                                        //获取分支机构
+                                        var criteria = {
+                                            type: "Search",
+                                            Parameter: {
+                                                LoadChildren: "NoLoad",
+                                                Conditions: conditions
+                                            }
+                                        };
+                                        Common.Utilities.ajax("api/RemainSalaryHolidayLog/GetRecordsList", JSON.stringify(criteria), function (res) {
                                             if (res.RecordCount > 0) {
-                                                self.salaryDays(res.data.restDays);
+                                                self.salaryDays(res.data[0].RemainNum);
                                             }
                                         }, function (error) {
                                             app.message(error);

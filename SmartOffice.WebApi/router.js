@@ -51,6 +51,7 @@
         SalaryList2RequestViewModel: "Views/Salary/SalaryList2RequestViewModel",
         SalarySlipSendViewModel: "Views/Salary/SalarySlipSendViewModel",
         PerformanceViewModel: "Views/Performance/PerformanceViewModel",
+        RemainSalaryHolidayLogViewModel: "Views/RemainSalaryHolidayLog/RemainSalaryHolidayLogViewModel",
         EmpBaseSalaryViewModel: "Views/EmpBaseSalary/EmpBaseSalaryViewModel",
         WorkReportListViewModel: "Views/WorkReport/WorkReportListViewModel",
         CustomerListViewModel: "Views/Customer/CustomerListViewModel",
@@ -125,6 +126,7 @@ define([
     'SalaryList2RequestViewModel',
     'SalarySlipSendViewModel',
     'PerformanceViewModel',
+    'RemainSalaryHolidayLogViewModel',
     'EmpBaseSalaryViewModel',
     'WorkReportListViewModel',
     'CustomerListViewModel',
@@ -198,6 +200,7 @@ define([
     SalaryList2RequestViewModel,
     SalarySlipSendViewModel,
     PerformanceViewModel,
+    RemainSalaryHolidayLogViewModel,
     EmpBaseSalaryViewModel,
     WorkReportListViewModel,
     CustomerListViewModel,
@@ -1127,6 +1130,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Salary/SalarySlipSend.html",
                         factory: SalarySlipSendViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "RemainSalaryHolidayLog":
+                    //剩余假期
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/RemainSalaryHolidayLog/RemainSalaryHolidayLog.html",
+                        factory: RemainSalaryHolidayLogViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

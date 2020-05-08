@@ -133,6 +133,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Attendance", "Attendance", 
 		DataStructures\Attendance\HolidaySchedule.xml = DataStructures\Attendance\HolidaySchedule.xml
 		DataStructures\Attendance\HolidayType.xml = DataStructures\Attendance\HolidayType.xml
 		DataStructures\Attendance\Leave.xml = DataStructures\Attendance\Leave.xml
+		DataStructures\Attendance\RemainSalaryHolidayLog.xml = DataStructures\Attendance\RemainSalaryHolidayLog.xml
 		DataStructures\Attendance\Schedule.xml = DataStructures\Attendance\Schedule.xml
 		DataStructures\Attendance\Trip.xml = DataStructures\Attendance\Trip.xml
 		DataStructures\Attendance\WorkRecord.xml = DataStructures\Attendance\WorkRecord.xml
