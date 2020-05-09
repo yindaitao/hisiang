@@ -47,6 +47,9 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                 //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 
+            //模板路径
+            self.ImportTemplatePath = ko.observable("");
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -58,6 +61,13 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
 
                         model: myModel.RemainSalaryHolidayLog,
                         models: self.RemainSalaryHolidayLogList
+                    });
+
+                    //获取模板下载路径
+                    Common.Utilities.ajax("api/RemainSalaryHolidayLog/GetImportTemplatePath", {}, function (response) {
+                        self.ImportTemplatePath(response);
+                    }, function (error) {
+
                     });
 
                     //gridView 加载数据状态
@@ -200,7 +210,7 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                                         Year: self.currentYear().substr(0, 4),
                                         CanSplitUse: 'Yes',
                                         UnitText: 'Day',
-                                        Activated:'Yes'
+                                        Activated: 'Yes'
                                     }, true);
                                 }
                             },
@@ -277,15 +287,20 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                                         Creator: app.user.userName(),
                                         CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
                                         UIStatus: "New",
-                                        EmployeeId: '',
-                                        EmployeeName: line['姓名'],
-                                        Quantity: parseFloat(line["数量"]),
-                                        Amount: parseFloat(line["金额"].replace(',', '')),
+                                        UserId: '',
+                                        UserName: line['姓名'],
+                                        TotalNum: line["总量"],
+                                        RemainNum: line["剩余量"],
                                         Year: self.currentYear().substr(0, 4),
-                                        Month: self.currentMonth().substr(self.currentMonth().length - 2, 2),
+                                        HolidayTypeName: line['假期类型'],
+                                        CanSplitUse: line['是否允许累加使用'] === '是' ? 'Yes' : 'No',
+                                        UnitText: line['计量单位'] === '天' ? 'Day' : 'Hour',
+                                        EnabledSdt: line['启用开始时间'],
+                                        EnabledEdt: line['启用结束时间'],
                                         Remarks: line['备注']
-                                    }, false);
+                                    }, true);
 
+                                    /*查询员工工号*/
                                     var EmployeeName = line["姓名"];
 
                                     var conditions = [
@@ -308,8 +323,39 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                                     };
                                     Common.Utilities.ajaxWithData("api/Employee/GetRecords", criteria, requestData, function (response, requestData) {
                                         if (response.RecordCount >= 1) {
-                                            requestData.newLine.EmployeeId(response.data[0].EmployeeId);
-                                            requestData.newLine.EmployeeName(response.data[0].EmployeeName);
+                                            requestData.newLine.UserId(response.data[0].UserId);
+                                            requestData.newLine.UserName(response.data[0].EmployeeName);
+                                        }
+                                    }, function (e) {
+                                        app.message(e);
+                                    });
+
+
+                                    /*查询假期类型编码*/
+                                    var HolidayTypeName = line["假期类型"];
+
+                                    conditions = [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    ];
+                                    if (Common.Utilities.isEmpty(HolidayTypeName) === false) {
+                                        conditions.push({ FieldName: "Name", Operation: "EQUAL", ConditionValue: HolidayTypeName, Relationship: "AND" });
+                                    }
+                                    //获取分支机构
+                                    criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: conditions
+                                        }
+                                    };
+                                    requestData = {
+                                        newLine: newLine,
+                                        RecordCount: recordCount
+                                    };
+                                    Common.Utilities.ajaxWithData("api/HolidayType/GetRecords", criteria, requestData, function (response, requestData) {
+                                        if (response.RecordCount >= 1) {
+                                            requestData.newLine.HolidayType(response.data[0].Code);
+                                            requestData.newLine.HolidayTypeName(response.data[0].Name);
                                         }
                                     }, function (e) {
                                         app.message(e);

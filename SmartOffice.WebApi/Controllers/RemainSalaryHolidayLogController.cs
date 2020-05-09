@@ -121,5 +121,23 @@ namespace SmartOffice.WebApi.Controllers
             }
         }
 
+
+        /// <summary>
+        /// 获取批量导入模板下载地址
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/RemainSalaryHolidayLog/GetImportTemplatePath")]
+        public string GetImportTemplatePath()
+        {
+            try
+            {
+                return Request.RequestUri.Scheme + "://" + Request.RequestUri.Host + ":" + Request.RequestUri.Port + "/template/带薪假剩余量导入模板.xlsx";
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }

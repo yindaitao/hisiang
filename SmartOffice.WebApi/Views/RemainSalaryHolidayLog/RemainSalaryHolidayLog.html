@@ -71,7 +71,7 @@
                                             <th width="70" data-field="EmployeeStatus">在职/离职</th>
                                             <th width="120" data-field="StartDate">入职日期</th>
                                             <th width="70" data-field="Year">年</th>
-                                            <th width="50" data-field="Month">月</th>
+                                            <!--<th width="50" data-field="Month">月</th>-->
                                             <td width="90" data-field="HolidayTypeName">类型</td>
                                             <th width="50" data-field="TotalNum">总量</th>
                                             <th width="50" data-field="RemainNum">剩余量</th>
@@ -117,9 +117,9 @@
                                             <td width="70">
                                                 <input class="form-control input-xs" type="text" placeholder="年" data-bind="value:Year,valueUpdate:'afterkeydown'">
                                             </td>
-                                            <td width="50" data-bind="text:Month">
+                                            <!--<td width="50" data-bind="text:Month">
                                                 <input class="form-control input-xs" type="text" placeholder="月份" data-bind="value:Month,valueUpdate:'afterkeydown'">
-                                            </td>
+                                            </td>-->
                                             <td width="90">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                                                        bindField:HolidayTypeName,
@@ -163,7 +163,13 @@
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                    <div class="col-sm-6 text-left">
+                        <a style="margin-left:10px" href="javascript:void(0);" data-bind="attr:{href:ImportTemplatePath()}">下载批量导入模板</a>
+                    </div>
+                    <div class="col-sm-6 text-right">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                    </div>
+
                 </div>
             </div>
         </div>
