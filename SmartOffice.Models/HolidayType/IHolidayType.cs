@@ -69,7 +69,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 周期
         /// </summary>
-        Enumerator.emPeriod  Period { get; set; }
+        Enumerator.emPeriod?  Period { get; set; }
         
         /// <summary>
         /// 周期期是否末清零
@@ -97,7 +97,7 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo  IsConversion { get; set; }
         
         /// <summary>
-        /// 是否限制最低司令
+        /// 是否限制最低司龄
         /// </summary>
         Enumerator.emYesOrNo  IsLimitMinCompanyAge { get; set; }
         
@@ -119,7 +119,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 最小请假时长
         /// </summary>
-        System.Int32?  MinQty { get; set; }
+        System.Decimal?  MinQty { get; set; }
         
         /// <summary>
         /// 最小请假时长单位
@@ -134,7 +134,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 最大请假时长
         /// </summary>
-        System.Int32?  MaxQty { get; set; }
+        System.Decimal?  MaxQty { get; set; }
         
         /// <summary>
         /// 最大请假时长单位

@@ -444,6 +444,66 @@ define([], function () {
 					}
 				}
 			}, self.RemainNum);
+			
+			//启用开始时间
+			self.EnabledSdt = ko.observable(entity.EnabledSdt);
+			self.EnabledSdt.subscribe(function (oldValue) {
+				//todo
+			}, self.EnabledSdt, "beforeChange");
+			self.EnabledSdt.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EnabledSdt);
+			
+			//启用结束时间
+			self.EnabledEdt = ko.observable(entity.EnabledEdt);
+			self.EnabledEdt.subscribe(function (oldValue) {
+				//todo
+			}, self.EnabledEdt, "beforeChange");
+			self.EnabledEdt.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EnabledEdt);
+			
+			//是否允许累加使用
+			self.CanSplitUse = ko.observable(entity.CanSplitUse);
+			self.CanSplitUse.subscribe(function (oldValue) {
+				//todo
+			}, self.CanSplitUse, "beforeChange");
+			self.CanSplitUse.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CanSplitUse);
+			
+			//计量单位
+			self.UnitText = ko.observable(entity.UnitText);
+			self.UnitText.subscribe(function (oldValue) {
+				//todo
+			}, self.UnitText, "beforeChange");
+			self.UnitText.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.UnitText);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

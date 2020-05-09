@@ -143,6 +143,10 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                                 LoadChildren: "NoLoad",
                                 Conditions: [
                                     { FieldName: "Year", Operation: "EQUAL", ConditionValue: value.substr(0, 4), Relationship: "AND" }
+                                ],
+                                Sorts: [
+                                    { FieldName: "UserName", type: "Descending" },
+                                    { FieldName: "HolidayTypeName", type: "Descending" }
                                 ]
                             },
                         });
@@ -186,9 +190,6 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                             selectedCallBack: function (selectedDatas) {
                                 for (var i in selectedDatas) {
                                     var selectedData = selectedDatas[i];
-
-                                    console.log("看这个");
-                                    console.log(selectedDatas);
                                     self.RemainSalaryHolidayLogGridView.addRow({
                                         CreatorId: app.user.userId(),
                                         Creator: app.user.userName(),
@@ -196,8 +197,11 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                                         UIStatus: "New",
                                         UserId: selectedData.UserId,
                                         UserName: selectedData.EmployeeName,
-                                        Year: self.currentYear().substr(0, 4)
-                                    }, false);
+                                        Year: self.currentYear().substr(0, 4),
+                                        CanSplitUse: 'Yes',
+                                        UnitText: 'Day',
+                                        Activated:'Yes'
+                                    }, true);
                                 }
                             },
                             noSelectedValueCallBack: function () {
@@ -402,7 +406,8 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                                 LoadChildren: "NoLoad",
                                 Conditions: conds,
                                 Sorts: [
-                                    { FieldName: "DocEntry", type: "Descending" }
+                                    { FieldName: "UserName", type: "Descending" },
+                                    { FieldName: "HolidayTypeName", type: "Descending" }
                                 ]
                             }
                         });
@@ -425,7 +430,8 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                                 LoadChildren: "NoLoad",
                                 Conditions: cons,
                                 Sorts: [
-                                    { FieldName: "DocEntry", type: "Descending" }
+                                    { FieldName: "UserName", type: "Descending" },
+                                    { FieldName: "HolidayTypeName", type: "Descending" }
                                 ]
                             },
                         });
@@ -474,10 +480,6 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                 {
                     //获取请假类型
                     self.selectHolidayType = function (element, data, conditions, consss) {
-                        console.log(conditions);
-                        console.log(data);
-                        console.log(element);
-                        console.log(consss);
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
@@ -514,12 +516,18 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                                     if (self.isSalary() === "Yes") {
                                         data.HolidayType(selectedData.Code);
                                         data.HolidayTypeName(selectedData.Name);
-                                        var str = { HolidayType: data.HolidayType(), UserId: data.UserId() };
-                                        Common.Utilities.ajax("api/HolidayType/GetRestDays4Sys", JSON.stringify(str), function (res) {
+                                        var str = { HolidayType: selectedData.Code, UserId: data.UserId() };
+                                        Common.Utilities.ajax("api/HolidayType/GetRestDaysByCalc", JSON.stringify(str), function (res) {
                                             if (res.RecordCount > 0) {
-                                                //
+                                                data.RemainNum(res.data.restDays);
+                                                data.TotalNum(res.data.holidays);
+                                            } else {
+                                                data.RemainNum(null);
+                                                data.TotalNum(null);
                                             }
                                         }, function (error) {
+                                            data.RemainNum(null);
+                                            data.TotalNum(null);
                                             app.message(error);
                                         });
                                     } else {
@@ -558,7 +566,9 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                             var response = Common.Utilities.ajaxAsync("api/Project/GetProjects", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
+                                    //
                                 } else {
+                                    //
                                 }
                             } else {
                                 app.message("您输入的值不存在，请重新输入");

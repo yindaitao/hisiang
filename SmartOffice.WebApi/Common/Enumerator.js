@@ -650,5 +650,11 @@ var Enumerator = {
         { Code: "Cash", Value: "2", Name: "现金", },
         { Code: "Holiday", Value: "3", Name: "带薪假期", },
     ]),
+
+    //计量单位
+    emUnitText: ko.observableArray([
+        { Code: "Hour", Value: "H", Name: "小时", },
+        { Code: "Day", Value: "D", Name: "天", },
+    ]),
 };
 

@@ -86,6 +86,26 @@ namespace SmartOffice.Models
         /// </summary>
         System.Decimal  RemainNum { get; set; }
         
+        /// <summary>
+        /// 启用开始时间
+        /// </summary>
+        System.DateTime?  EnabledSdt { get; set; }
+        
+        /// <summary>
+        /// 启用结束时间
+        /// </summary>
+        System.DateTime?  EnabledEdt { get; set; }
+        
+        /// <summary>
+        /// 是否允许累加使用
+        /// </summary>
+        Enumerator.emYesOrNo  CanSplitUse { get; set; }
+        
+        /// <summary>
+        /// 计量单位
+        /// </summary>
+        Enumerator.emUnitText  UnitText { get; set; }
+        
         #endregion
         #region Collection
 		

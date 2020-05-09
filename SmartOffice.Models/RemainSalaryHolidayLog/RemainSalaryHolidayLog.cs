@@ -301,6 +301,50 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 启用开始时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "EnabledSdt", DbType = typeof(DateTime))]
+        public System.DateTime? EnabledSdt
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("EnabledSdt"); }
+            set { this.SetPropertyValue<System.DateTime?>("EnabledSdt", value); }
+        }
+        
+        /// <summary>
+        /// 启用结束时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "EnabledEdt", DbType = typeof(DateTime))]
+        public System.DateTime? EnabledEdt
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("EnabledEdt"); }
+            set { this.SetPropertyValue<System.DateTime?>("EnabledEdt", value); }
+        }
+        
+        /// <summary>
+        /// 是否允许累加使用
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "CanSplitUse", DbType = typeof(String), DefaultValue = "Y")]
+        public Enumerator.emYesOrNo CanSplitUse
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("CanSplitUse"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("CanSplitUse", value); }
+        }
+        
+        /// <summary>
+        /// 计量单位
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "UnitText", DbType = typeof(String), DefaultValue = "D")]
+        public Enumerator.emUnitText UnitText
+        {
+            get { return this.GetPropertyValue<Enumerator.emUnitText>("UnitText"); }
+            set { this.SetPropertyValue<Enumerator.emUnitText>("UnitText", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

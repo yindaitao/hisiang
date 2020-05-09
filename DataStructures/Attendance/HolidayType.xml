@@ -87,7 +87,7 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
-      <Field Name="MinQty" Description="最小请假时长" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="MinQty" Description="最小请假时长" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="MinQtyUnit" Description="最小请假时长单位" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="MinQtyUnit" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emLimitTimeType" Description="时间类型">
           <ValidValue Name="Year" Value="Y" Description="年"/>
@@ -103,7 +103,7 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
-      <Field Name="MaxQty" Description="最大请假时长" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="MaxQty" Description="最大请假时长" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="MaxQtyUnit" Description="最大请假时长单位" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="MaxQtyUnit" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emLimitTimeType" Description="时间类型">
           <ValidValue Name="Year" Value="Y" Description="年"/>

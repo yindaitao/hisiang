@@ -30,7 +30,7 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
-        /// 获取指定用户，指定假期可休息的天数
+        /// 获取指定用户，指定假期可休息的天数(获取存量表)
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
@@ -38,6 +38,44 @@ namespace SmartOffice.BusinessLogic
         {
             var user = UserManager.GetUser(currentUserId);
             var sql = $@"EXEC GetRestDaysForHolidayTypeAndUser '{HolidayCode}',{currentUserId},'{user.CompanyId}'";
+            var parser = new BusinessObjectParser();
+            var dt = parser.ExecuteDataTable(sql);
+
+            var holidays = dt.Rows[0]["Holidays"] == DBNull.Value ? 0 : Convert.ToDecimal(dt.Rows[0]["Holidays"]);
+            var restDays = dt.Rows[0]["RestDays"] == DBNull.Value ? 0 : Convert.ToDecimal(dt.Rows[0]["RestDays"]);
+            var MinQty = dt.Rows[0]["MinQty"] == DBNull.Value ? 0 : Convert.ToDecimal(dt.Rows[0]["MinQty"]);
+            var MinQtyUnit = string.IsNullOrEmpty(dt.Rows[0]["MinQtyUnit"].ToString()) ? "" : dt.Rows[0]["MinQtyUnit"].ToString();
+            var MaxQty = dt.Rows[0]["MaxQty"] == DBNull.Value ? 0 : Convert.ToDecimal(dt.Rows[0]["MaxQty"]);
+            var MaxQtyUnit = string.IsNullOrEmpty(dt.Rows[0]["MaxQtyUnit"].ToString()) ? "" : dt.Rows[0]["MaxQtyUnit"].ToString();
+            var MinRemark = string.IsNullOrEmpty(dt.Rows[0]["MinRemark"].ToString()) ? "" : dt.Rows[0]["MinRemark"].ToString();
+            var MaxRemark = string.IsNullOrEmpty(dt.Rows[0]["MaxRemark"].ToString()) ? "" : dt.Rows[0]["MaxRemark"].ToString();
+            return new WebApiResponse
+            {
+                RecordCount = 1,
+                data = new
+                {
+                    holidays,
+                    restDays,
+                    MinQty,
+                    MinQtyUnit,
+                    MaxQty,
+                    MaxQtyUnit,
+                    MinRemark,
+                    MaxRemark
+                }
+            };
+
+        }
+
+        /// <summary>
+        /// 获取指定用户，指定假期可休息的天数（自动计算）
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRestDaysForHolidayTypeAndUserByCalc(CalcRestDaysRqParam entity, int currentUserId)
+        {
+            var user = UserManager.GetUser(currentUserId);
+            var sql = $@"EXEC P_CalcEveryOneRestDaysByHolidayType '{entity.HolidayType}',{entity.UserId},'{user.CompanyId}'";
             var parser = new BusinessObjectParser();
             var dt = parser.ExecuteDataTable(sql);
 
@@ -232,4 +270,10 @@ namespace SmartOffice.BusinessLogic
             }
         }
     }
+    public class CalcRestDaysRqParam
+    {
+        public string HolidayType { get; set; }
+        public int UserId { get; set; }
+    }
+
 }
