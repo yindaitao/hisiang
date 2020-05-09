@@ -443,6 +443,36 @@ define([], function () {
 				}
 			}, self.OrganizationName);
 			
+			//记账公司Id
+			self.InvCompanyId = ko.observable(entity.InvCompanyId);
+			self.InvCompanyId.subscribe(function (oldValue) {
+				//todo
+			}, self.InvCompanyId, "beforeChange");
+			self.InvCompanyId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvCompanyId);
+			
+			//记账公司
+			self.InvCompanyName = ko.observable(entity.InvCompanyName);
+			self.InvCompanyName.subscribe(function (oldValue) {
+				//todo
+			}, self.InvCompanyName, "beforeChange");
+			self.InvCompanyName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvCompanyName);
+			
 			//取消
 			self.Canceled = ko.observable(entity.Canceled);
 			self.Canceled.subscribe(function (oldValue) {
@@ -563,6 +593,21 @@ define([], function () {
 				}
 			}, self.ApproveNoteEntry);
 			
+			//审批人
+			self.Approvers = ko.observable(entity.Approvers);
+			self.Approvers.subscribe(function (oldValue) {
+				//todo
+			}, self.Approvers, "beforeChange");
+			self.Approvers.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Approvers);
+			
 			//出发时间
 			self.BeginDate = ko.observable(entity.BeginDate);
 			self.BeginDate.subscribe(function (oldValue) {
@@ -593,7 +638,7 @@ define([], function () {
 				}
 			}, self.EndDate);
 			
-			//出差详情(包含出发地点,到达地点等详细信息)
+			//行程及交通工具
 			self.BeginDateAndStartPlace = ko.observable(entity.BeginDateAndStartPlace);
 			self.BeginDateAndStartPlace.subscribe(function (oldValue) {
 				//todo

@@ -42,6 +42,21 @@ namespace SmartOffice.Models
         System.String  OrganizationName { get; set; }
         
         /// <summary>
+        /// 记账公司Id
+        /// </summary>
+        System.String  InvCompanyId { get; set; }
+        
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
+        /// 审批人
+        /// </summary>
+        System.String  Approvers { get; set; }
+        
+        /// <summary>
         /// 加班类型
         /// </summary>
         Enumerator.emExtraWorkType  ExtraWorkType { get; set; }
@@ -64,7 +79,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 加班时长
         /// </summary>
-        System.Decimal  Hours { get; set; }
+        System.Decimal?  Hours { get; set; }
         
         /// <summary>
         /// 加班时长文字

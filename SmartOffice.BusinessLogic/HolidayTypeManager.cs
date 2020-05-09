@@ -43,6 +43,7 @@ namespace SmartOffice.BusinessLogic
 
             var holidays = dt.Rows[0]["Holidays"] == DBNull.Value ? 0 : Convert.ToDecimal(dt.Rows[0]["Holidays"]);
             var restDays = dt.Rows[0]["RestDays"] == DBNull.Value ? 0 : Convert.ToDecimal(dt.Rows[0]["RestDays"]);
+            var restDaysUnit = string.IsNullOrEmpty(dt.Rows[0]["restDaysUnit"].ToString()) ? "" : dt.Rows[0]["restDaysUnit"].ToString();
             var MinQty = dt.Rows[0]["MinQty"] == DBNull.Value ? 0 : Convert.ToDecimal(dt.Rows[0]["MinQty"]);
             var MinQtyUnit = string.IsNullOrEmpty(dt.Rows[0]["MinQtyUnit"].ToString()) ? "" : dt.Rows[0]["MinQtyUnit"].ToString();
             var MaxQty = dt.Rows[0]["MaxQty"] == DBNull.Value ? 0 : Convert.ToDecimal(dt.Rows[0]["MaxQty"]);
@@ -56,6 +57,7 @@ namespace SmartOffice.BusinessLogic
                 {
                     holidays,
                     restDays,
+                    restDaysUnit,
                     MinQty,
                     MinQtyUnit,
                     MaxQty,

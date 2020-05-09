@@ -834,7 +834,7 @@ namespace MagicBox.BusinessLogic
                                             arhEntityNew.DocNum = arhEntityNew.DocEntry.ToString();
                                             arhEntityNew.CompanyId = request.CompanyId;
                                             arhEntityNew.UserId = request.CreatorId;
-                                            arhEntityNew.RemainValue = request.Hours;
+                                            arhEntityNew.RemainValue = string.IsNullOrEmpty(request.Hours.ToString()) ? 0 : Convert.ToDecimal(request.Hours);
                                             arhEntityNew.UIStatus = SmartOffice.Enumerator.emUIStatus.New;
                                             var Line = new AvailableRemainHolidayLine();
                                             Line.DocEntry = arhEntityNew.DocEntry;
@@ -879,7 +879,7 @@ namespace MagicBox.BusinessLogic
                                                 throw new Exception("已超过系统限制次数");
                                             }
                                             #endregion
-                                            arhEntity.RemainValue = arhEntity.RemainValue + request.Hours;
+                                            arhEntity.RemainValue = arhEntity.RemainValue + (string.IsNullOrEmpty(request.Hours.ToString()) ? 0 : Convert.ToDecimal(request.Hours));
                                             arhEntity.UpdatorId = request.UpdatorId;
                                             arhEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.New;
                                             var Line = new AvailableRemainHolidayLine();

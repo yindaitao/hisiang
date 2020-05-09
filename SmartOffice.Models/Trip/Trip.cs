@@ -166,6 +166,26 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 记账公司Id
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "InvCompanyId", LeftField = "CreatorId", RightField = "UserId")]
+        public System.String InvCompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
+        }
+        
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompany", ShowField = "ACName", LeftField = "InvCompanyId", RightField = "ACCode")]
+        public System.String InvCompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
+        }
+        
+        /// <summary>
         /// 取消
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -251,6 +271,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 审批人
+        /// </summary>
+        [PropertyMapping(FieldName = "Approvers", DbType = typeof(String), IsLink = true, LinkTable = "V_ApproversTableByDocEntryGroup", ShowField = "Approvers", LeftField = "ApproveNoteEntry", RightField = "DocEntry")]
+        public System.String Approvers
+        {
+            get { return this.GetPropertyValue<System.String>("Approvers"); }
+            set { this.SetPropertyValue<System.String>("Approvers", value); }
+        }
+        
+        /// <summary>
         /// 出发时间
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
@@ -271,9 +301,9 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("EndDate"); }
             set { this.SetPropertyValue<System.DateTime>("EndDate", value); }
         }
-
+        
         /// <summary>
-        /// 行程及交通工具(包含出发地点,到达地点等详细信息)
+        /// 行程及交通工具
         /// </summary>
         [PropertyMapping(FieldName = "BeginDateAndStartPlace", DbType = typeof(String))]
         public System.String BeginDateAndStartPlace
