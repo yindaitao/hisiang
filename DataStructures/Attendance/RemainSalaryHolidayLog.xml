@@ -49,6 +49,21 @@
       <Field Name="HolidayTypeName" Description="请假类型描述" DbType="nvarchar(200)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="HolidayType" ShowField="Name" LeftField="HolidayType"  RightField="Code"/>
       <Field Name="TotalNum" Description="总数量" DbType="numeric" PSize="19" SSize="6" DefaultValue="0" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="RemainNum" Description="剩余数量" DbType="numeric" PSize="19" SSize="6" DefaultValue="0" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <!--补充字段-->
+      <Field Name="EnabledSdt" Description="启用开始时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="EnabledSdt" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="EnabledEdt" Description="启用结束时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="EnabledEdt" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="CanSplitUse" Description="是否允许累加使用" DbType="char" PSize="1" SSize="" DefaultValue="Y" PropertyName="CanSplitUse" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="UnitText" Description="计量单位" DbType="char" PSize="1" SSize="" DefaultValue="D" PropertyName="UnitText" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emUnitText" Description="计量单位">
+          <ValidValue Name="Hour" Value="H" Description="小时"/>
+          <ValidValue Name="Day" Value="D" Description="天"/>
+        </ValidDataType>
+      </Field>
     </Table>
   </TableStructure>
   <ObjectStructure>

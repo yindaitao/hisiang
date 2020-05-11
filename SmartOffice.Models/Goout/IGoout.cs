@@ -7,83 +7,93 @@ namespace SmartOffice.Models
     /// <summary>
     /// 外出/出差
     /// </summary>
-    public interface IGoout : IBusinessObjectBase, IDocument, IApprove
+    public interface IGoout : IBusinessObjectBase , IDocument, IApprove
     {
         #region properties
-
+        
         /// <summary>
         /// 创建人名称
         /// </summary>
-        System.String Creator { get; set; }
-
+        System.String  Creator { get; set; }
+        
         /// <summary>
         /// 更新人名称
         /// </summary>
-        System.String Updator { get; set; }
-
+        System.String  Updator { get; set; }
+        
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
-        System.String CompanyId { get; set; }
-
+        System.String  CompanyId { get; set; }
+        
         /// <summary>
         /// 付费的客户公司
         /// </summary>
-        System.String CompanyName { get; set; }
-
+        System.String  CompanyName { get; set; }
+        
         /// <summary>
         /// 部门代码
         /// </summary>
-        System.String OrganizationCode { get; set; }
-
+        System.String  OrganizationCode { get; set; }
+        
         /// <summary>
         /// 部门名称
         /// </summary>
-        System.String OrganizationName { get; set; }
-
+        System.String  OrganizationName { get; set; }
+        
         /// <summary>
-        /// 审批流水号
+        /// 记账公司Id
         /// </summary>
-        System.Int32? ApproveNoteEntry { get; set; }
-
+        System.String  InvCompanyId { get; set; }
+        
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
+        /// 审批人
+        /// </summary>
+        System.String  Approvers { get; set; }
+        
         /// <summary>
         /// 类型描述
         /// </summary>
-        Enumerator.emGooutType GooutType { get; set; }
-
+        Enumerator.emGooutType  GooutType { get; set; }
+        
         /// <summary>
         /// 开始时间
         /// </summary>
-        System.DateTime BeginDate { get; set; }
-
+        System.DateTime  BeginDate { get; set; }
+        
         /// <summary>
         /// 结束时间
         /// </summary>
-        System.DateTime EndDate { get; set; }
-
+        System.DateTime  EndDate { get; set; }
+        
         /// <summary>
         /// 外出时长
         /// </summary>
-        System.Decimal Hours { get; set; }
-
+        System.Decimal  Hours { get; set; }
+        
         /// <summary>
         /// 外出时长文字
         /// </summary>
-        Enumerator.emGooutDate GooutHoursText { get; set; }
-
+        Enumerator.emGooutDate  GooutHoursText { get; set; }
+        
         /// <summary>
         /// 外出事由
         /// </summary>
-        System.String Cause { get; set; }
-
+        System.String  Cause { get; set; }
+        
         /// <summary>
         /// 附件
         /// </summary>
-        System.String Attachment { get; set; }
-
+        System.String  Attachment { get; set; }
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }

@@ -1411,6 +1411,22 @@ namespace SmartOffice
             Holiday,
 
         }
+
+        /// <summary>
+        /// 计量单位
+        /// </summary>
+        public enum emUnitText
+        {
+
+            [Value("H")]
+            [Description("小时")]
+            Hour,
+
+            [Value("D")]
+            [Description("天")]
+            Day,
+
+        }
     }
 }
 

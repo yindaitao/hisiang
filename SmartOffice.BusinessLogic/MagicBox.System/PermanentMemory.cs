@@ -574,6 +574,29 @@ namespace MagicBox.BusinessLogic
                                     if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
                                     #endregion
 
+                                    #region 系统初始化表
+                                    var initCri = new Criteria();
+                                    var initCon = initCri.Conditions.New();
+                                    initCon.FieldName = "CompanyId";
+                                    initCon.Operation = emOperateSymbol.EQUAL;
+                                    initCon.ConditionValue = request.CompanyId;
+                                    initCon.Relationship = Relationship.AND;
+                                    initCon = initCri.Conditions.New();
+                                    initCon.FieldName = "Activated";
+                                    initCon.Operation = emOperateSymbol.EQUAL;
+                                    initCon.ConditionValue = "Y";
+                                    var retInit = parser.Search<Initialize>(initCri);
+                                    if (!retInit.ResultFlag)
+                                    {
+                                        throw new Exception("查询系统初始化表异常，" + retInit.ResultMessage.ToString());
+                                    }
+                                    var initEntity = retInit.BusinessObjects.FirstOrDefault();
+                                    if (initEntity == null || string.IsNullOrEmpty(initEntity.Day.ToString()) || initEntity.Day <= 0)
+                                    {
+                                        throw new Exception("初始表中每天工作时长数据异常");
+                                    }
+                                    #endregion
+
                                     #region 剩余假期计算(剩余量减去本次请假总量)
                                     var cri2 = new Criteria();
                                     var con2 = cri2.Conditions.New();
@@ -584,7 +607,7 @@ namespace MagicBox.BusinessLogic
                                     con2 = cri2.Conditions.New();
                                     con2.FieldName = "Year";
                                     con2.Operation = emOperateSymbol.EQUAL;
-                                    con2.ConditionValue = new DateTime().Year.ToString();
+                                    con2.ConditionValue = DateTime.Now.Year.ToString();
                                     con2.Relationship = Relationship.AND;
                                     con2 = cri2.Conditions.New();
                                     con2.FieldName = "HolidayType";
@@ -609,11 +632,34 @@ namespace MagicBox.BusinessLogic
                                     {
                                         //更新一条记录
                                         var arhEntity2 = arhRet2.BusinessObjects.FirstOrDefault();
-                                        if (request.LeaveHours > arhEntity2.RemainNum)
+
+                                        //换算成统一单位进行比较、增减
+                                        #region 单位换算
+                                        var clRemain = arhEntity2.RemainNum;
+                                        var rqRemain = 0.0m;
+                                        if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Hour && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Hour)
+                                        {
+                                            rqRemain = request.LeaveHours;
+                                        }
+                                        if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Hour && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Day)
+                                        {
+                                            rqRemain = request.LeaveHours * initEntity.Day;
+                                        }
+                                        if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Day && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Hour)
+                                        {
+                                            rqRemain = request.LeaveHours / initEntity.Day;
+                                        }
+                                        if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Day && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Day)
+                                        {
+                                            rqRemain = request.LeaveHours;
+                                        }
+                                        #endregion
+
+                                        if (rqRemain > clRemain)
                                         {
                                             throw new Exception("请假时长大于剩余可用时长,不允许通过审核");
                                         }
-                                        arhEntity2.RemainNum = arhEntity2.RemainNum - request.LeaveHours;
+                                        arhEntity2.RemainNum = clRemain - rqRemain;                         /*存量-申请量*/
                                         arhEntity2.UpdatorId = request.UpdatorId;
                                         arhEntity2.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
                                         var arhUpdateRet2 = parser.Save<RemainSalaryHolidayLog>(arhEntity2);
@@ -624,98 +670,100 @@ namespace MagicBox.BusinessLogic
                                     }
                                     #endregion
                                     break;
-                                case Core.Data.Enumerator.emApproveStatus.Rejected:
-                                    var request1 = (bo as ILeave);
-                                    #region 存休加量处理
-                                    if (request1.IsChangeShifts == Core.Data.Enumerator.emYesOrNo.Yes)
-                                    {
-                                        var cri = new Criteria();
-                                        var con = cri.Conditions.New();
-                                        con.FieldName = "UserId";
-                                        con.Operation = emOperateSymbol.EQUAL;
-                                        con.ConditionValue = request1.CreatorId;
-                                        con.Relationship = Relationship.AND;
-                                        con = cri.Conditions.New();
-                                        con.FieldName = "Canceled";
-                                        con.Operation = emOperateSymbol.EQUAL;
-                                        con.ConditionValue = "N";
-                                        con.Relationship = Relationship.AND;
-                                        con = cri.Conditions.New();
-                                        con.FieldName = "CompanyId";
-                                        con.Operation = emOperateSymbol.EQUAL;
-                                        con.ConditionValue = request1.CompanyId;
-                                        var arhRet = parser.Search<AvailableRemainHoliday>(cri);
-                                        if (!arhRet.ResultFlag)
-                                        {
-                                            throw new Exception("存量表查询时异常," + arhRet.ResultMessage.ToString());
-                                        }
-                                        if (arhRet.BusinessObjects.FirstOrDefault() == null)
-                                        {
-                                            //创建一条记录
-                                            throw new Exception("当前申请人【" + request1.Creator + "】无存休,无法通过审批");
-                                        }
-                                        if (arhRet.BusinessObjects.FirstOrDefault() != null)
-                                        {
-                                            //更新一条记录
-                                            var arhEntity = arhRet.BusinessObjects.FirstOrDefault();
-                                            arhEntity.RemainValue = arhEntity.RemainValue + request1.LeaveHours;
-                                            arhEntity.UpdatorId = request1.UpdatorId;
-                                            arhEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
-                                            var arhUpdateRet = parser.Save<AvailableRemainHoliday>(arhEntity);
-                                            if (!arhUpdateRet.ResultFlag)
-                                            {
-                                                throw new Exception("更新存量表时异常,信息:" + arhUpdateRet.ResultMessage.ToString());
-                                            }
-                                        }
-                                    }
-                                    #endregion
+                                #region 审批拒绝代码注释
+                                //case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                //    var request1 = (bo as ILeave);
+                                //    #region 存休加量处理
+                                //    if (request1.IsChangeShifts == Core.Data.Enumerator.emYesOrNo.Yes)
+                                //    {
+                                //        var cri = new Criteria();
+                                //        var con = cri.Conditions.New();
+                                //        con.FieldName = "UserId";
+                                //        con.Operation = emOperateSymbol.EQUAL;
+                                //        con.ConditionValue = request1.CreatorId;
+                                //        con.Relationship = Relationship.AND;
+                                //        con = cri.Conditions.New();
+                                //        con.FieldName = "Canceled";
+                                //        con.Operation = emOperateSymbol.EQUAL;
+                                //        con.ConditionValue = "N";
+                                //        con.Relationship = Relationship.AND;
+                                //        con = cri.Conditions.New();
+                                //        con.FieldName = "CompanyId";
+                                //        con.Operation = emOperateSymbol.EQUAL;
+                                //        con.ConditionValue = request1.CompanyId;
+                                //        var arhRet = parser.Search<AvailableRemainHoliday>(cri);
+                                //        if (!arhRet.ResultFlag)
+                                //        {
+                                //            throw new Exception("存量表查询时异常," + arhRet.ResultMessage.ToString());
+                                //        }
+                                //        if (arhRet.BusinessObjects.FirstOrDefault() == null)
+                                //        {
+                                //            //创建一条记录
+                                //            throw new Exception("当前申请人【" + request1.Creator + "】无存休,无法通过审批");
+                                //        }
+                                //        if (arhRet.BusinessObjects.FirstOrDefault() != null)
+                                //        {
+                                //            //更新一条记录
+                                //            var arhEntity = arhRet.BusinessObjects.FirstOrDefault();
+                                //            arhEntity.RemainValue = arhEntity.RemainValue + request1.LeaveHours;
+                                //            arhEntity.UpdatorId = request1.UpdatorId;
+                                //            arhEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                                //            var arhUpdateRet = parser.Save<AvailableRemainHoliday>(arhEntity);
+                                //            if (!arhUpdateRet.ResultFlag)
+                                //            {
+                                //                throw new Exception("更新存量表时异常,信息:" + arhUpdateRet.ResultMessage.ToString());
+                                //            }
+                                //        }
+                                //    }
+                                //    #endregion
 
-                                    #region 剩余假期计算(剩余量加本次请假总量)
-                                    var cri1 = new Criteria();
-                                    var con1 = cri1.Conditions.New();
-                                    con1.FieldName = "UserId";
-                                    con1.Operation = emOperateSymbol.EQUAL;
-                                    con1.ConditionValue = request1.CreatorId;
-                                    con1.Relationship = Relationship.AND;
-                                    con1 = cri1.Conditions.New();
-                                    con1.FieldName = "Year";
-                                    con1.Operation = emOperateSymbol.EQUAL;
-                                    con1.ConditionValue = new DateTime().Year.ToString();
-                                    con1.Relationship = Relationship.AND;
-                                    con1 = cri1.Conditions.New();
-                                    con1.FieldName = "HolidayType";
-                                    con1.Operation = emOperateSymbol.EQUAL;
-                                    con1.ConditionValue = request1.HolidayType;
-                                    con1.Relationship = Relationship.AND;
-                                    con1 = cri1.Conditions.New();
-                                    con1.FieldName = "CompanyId";
-                                    con1.Operation = emOperateSymbol.EQUAL;
-                                    con1.ConditionValue = request1.CompanyId;
-                                    var arhRet1 = parser.Search<RemainSalaryHolidayLog>(cri1);
-                                    if (!arhRet1.ResultFlag)
-                                    {
-                                        throw new Exception("假期剩余表查询时异常," + arhRet1.ResultMessage.ToString());
-                                    }
-                                    if (arhRet1.BusinessObjects.FirstOrDefault() == null)
-                                    {
-                                        //创建一条记录
-                                        throw new Exception("无法通过审批,原因:当前申请人【" + request1.Creator + "】无剩余假期。或者请先维护假期剩余,或者联系HR");
-                                    }
-                                    if (arhRet1.BusinessObjects.FirstOrDefault() != null)
-                                    {
-                                        //更新一条记录
-                                        var arhEntity1 = arhRet1.BusinessObjects.FirstOrDefault();
-                                        arhEntity1.RemainNum = arhEntity1.RemainNum + request1.LeaveHours;
-                                        arhEntity1.UpdatorId = request1.UpdatorId;
-                                        arhEntity1.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
-                                        var arhUpdateRet1 = parser.Save<RemainSalaryHolidayLog>(arhEntity1);
-                                        if (!arhUpdateRet1.ResultFlag)
-                                        {
-                                            throw new Exception("更新存量表时异常,信息:" + arhUpdateRet1.ResultMessage.ToString());
-                                        }
-                                    }
-                                    #endregion
-                                    break;
+                                //    #region 剩余假期计算(剩余量加本次请假总量)
+                                //    var cri1 = new Criteria();
+                                //    var con1 = cri1.Conditions.New();
+                                //    con1.FieldName = "UserId";
+                                //    con1.Operation = emOperateSymbol.EQUAL;
+                                //    con1.ConditionValue = request1.CreatorId;
+                                //    con1.Relationship = Relationship.AND;
+                                //    con1 = cri1.Conditions.New();
+                                //    con1.FieldName = "Year";
+                                //    con1.Operation = emOperateSymbol.EQUAL;
+                                //    con1.ConditionValue = new DateTime().Year.ToString();
+                                //    con1.Relationship = Relationship.AND;
+                                //    con1 = cri1.Conditions.New();
+                                //    con1.FieldName = "HolidayType";
+                                //    con1.Operation = emOperateSymbol.EQUAL;
+                                //    con1.ConditionValue = request1.HolidayType;
+                                //    con1.Relationship = Relationship.AND;
+                                //    con1 = cri1.Conditions.New();
+                                //    con1.FieldName = "CompanyId";
+                                //    con1.Operation = emOperateSymbol.EQUAL;
+                                //    con1.ConditionValue = request1.CompanyId;
+                                //    var arhRet1 = parser.Search<RemainSalaryHolidayLog>(cri1);
+                                //    if (!arhRet1.ResultFlag)
+                                //    {
+                                //        throw new Exception("假期剩余表查询时异常," + arhRet1.ResultMessage.ToString());
+                                //    }
+                                //    if (arhRet1.BusinessObjects.FirstOrDefault() == null)
+                                //    {
+                                //        //创建一条记录
+                                //        throw new Exception("无法通过审批,原因:当前申请人【" + request1.Creator + "】无剩余假期。或者请先维护假期剩余,或者联系HR");
+                                //    }
+                                //    if (arhRet1.BusinessObjects.FirstOrDefault() != null)
+                                //    {
+                                //        //更新一条记录
+                                //        var arhEntity1 = arhRet1.BusinessObjects.FirstOrDefault();
+                                //        arhEntity1.RemainNum = arhEntity1.RemainNum + request1.LeaveHours;
+                                //        arhEntity1.UpdatorId = request1.UpdatorId;
+                                //        arhEntity1.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                                //        var arhUpdateRet1 = parser.Save<RemainSalaryHolidayLog>(arhEntity1);
+                                //        if (!arhUpdateRet1.ResultFlag)
+                                //        {
+                                //            throw new Exception("更新存量表时异常,信息:" + arhUpdateRet1.ResultMessage.ToString());
+                                //        }
+                                //    }
+                                //    #endregion
+                                //    break;
+                                #endregion
                                 default:
                                     break;
                             }
@@ -786,7 +834,7 @@ namespace MagicBox.BusinessLogic
                                             arhEntityNew.DocNum = arhEntityNew.DocEntry.ToString();
                                             arhEntityNew.CompanyId = request.CompanyId;
                                             arhEntityNew.UserId = request.CreatorId;
-                                            arhEntityNew.RemainValue = request.Hours;
+                                            arhEntityNew.RemainValue = string.IsNullOrEmpty(request.Hours.ToString()) ? 0 : Convert.ToDecimal(request.Hours);
                                             arhEntityNew.UIStatus = SmartOffice.Enumerator.emUIStatus.New;
                                             var Line = new AvailableRemainHolidayLine();
                                             Line.DocEntry = arhEntityNew.DocEntry;
@@ -831,7 +879,7 @@ namespace MagicBox.BusinessLogic
                                                 throw new Exception("已超过系统限制次数");
                                             }
                                             #endregion
-                                            arhEntity.RemainValue = arhEntity.RemainValue + request.Hours;
+                                            arhEntity.RemainValue = arhEntity.RemainValue + (string.IsNullOrEmpty(request.Hours.ToString()) ? 0 : Convert.ToDecimal(request.Hours));
                                             arhEntity.UpdatorId = request.UpdatorId;
                                             arhEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.New;
                                             var Line = new AvailableRemainHolidayLine();
@@ -1007,7 +1055,7 @@ namespace MagicBox.BusinessLogic
                             #endregion
                             break;
                         case "LeaveJobRequest":
-                            #region 转正申请
+                            #region 离职申请
                             switch ((bo as IApprove).ApproveStatus)
                             {
                                 case Core.Data.Enumerator.emApproveStatus.Approved:

@@ -63,14 +63,14 @@
                                         <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Leave.DocEntry,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
-                                <div class="col-sm-6 text-right">
+                                <!--<div class="col-sm-6 text-right">
                                     <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsChangeShifts'
                                                       ,bindTrueValue:'Yes'
                                                       ,bindField:Leave.IsChangeShifts
                                                       ,bindTitle:'是否加班倒休'
                                                       ,bindClick:IsChangeShiftsChecked.bind($element,$context)">
                                     </my-inputcheckbox>
-                                </div>
+                                </div>-->
                             </div>
                             <div class="row">
                                 <div class="col-sm-2">
@@ -93,12 +93,15 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
-                                    <!-- ko if:isSalary()==='Yes' -->
-                                    <label class="control-label">剩余<span class="badge badge-danger" data-bind="text:salaryDays">2</span>天【<span data-bind="text:Leave.HolidayTypeName"></span>】</label>
-                                    <!-- /ko -->
-                                    <!-- ko if:Leave.IsChangeShifts()==='Yes' -->
-                                    <label class="control-label">剩余<span class="badge badge-danger" data-bind="text:RemainHoliday">2</span>天【可调休假】</label>
-                                    <!-- /ko -->
+                                    <div class="row">
+                                        <!-- ko if:IsShowToast()===true -->
+                                        <div class="col-sm-6"> 剩余<span class="badge badge-danger" data-bind="text:salaryDays"></span></div>
+                                        <div class="col-sm-6"><select disabled class="form-control input-xs" data-bind="options:Enumerator.emUnitText,optionsText:'Name',optionsValue:'Code',value:RemainSalaryHolidayLog.UnitText"></select></div>
+                                        <!-- /ko -->
+                                        <!-- ko if:Leave.IsChangeShifts()==='Yes' -->
+                                        <div class="col-sm-12"><label class="control-label">剩余<span class="badge badge-danger" data-bind="text:RemainHoliday"></span>天【可调休假】</label></div>
+                                        <!-- /ko -->
+                                    </div>
                                 </div>
                             </div>
                             <div class="row">
@@ -107,7 +110,7 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="input-class">
-                                        <select class="form-control input-xs" data-bind="options:Enumerator.emExtraWorkDate,optionsText:'Name',optionsValue:'Code', value:Leave.LeaveHoursText,click:changeHoursText,enable:isSalary()==='No'"></select>
+                                        <select class="form-control input-xs" data-bind="options:Enumerator.emExtraWorkDate,optionsText:'Name',optionsValue:'Code', value:Leave.LeaveHoursText,click:changeHoursText"></select>
                                     </div>
                                 </div>
                             </div>

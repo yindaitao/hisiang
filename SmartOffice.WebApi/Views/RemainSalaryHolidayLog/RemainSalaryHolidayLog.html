@@ -67,14 +67,18 @@
                                                           bindField:AllSelectedCheckbox">
                                                 </my-inputcheckbox>
                                             </th>
-                                            <th width="120" data-field="UserName">姓名</th>
+                                            <th width="100" data-field="UserName">姓名</th>
                                             <th width="70" data-field="EmployeeStatus">在职/离职</th>
-                                            <th width="70" data-field="StartDate">入职日期</th>
+                                            <th width="120" data-field="StartDate">入职日期</th>
                                             <th width="70" data-field="Year">年</th>
-                                            <th width="50" data-field="Month">月</th>
+                                            <!--<th width="50" data-field="Month">月</th>-->
                                             <td width="90" data-field="HolidayTypeName">类型</td>
-                                            <th width="90" data-field="TotalNum">总量</th>
-                                            <th width="90" data-field="RemainNum">剩余量</th>
+                                            <th width="50" data-field="TotalNum">总量</th>
+                                            <th width="50" data-field="RemainNum">剩余量</th>
+                                            <th width="70" data-field="UnitText">计量单位</th>
+                                            <th width="70" data-field="CanSplitUse">是否允许累加使用</th>
+                                            <th width="100" data-field="EnabledSdt">启用开始时间</th>
+                                            <th width="100" data-field="EnabledEdt">启用结束时间</th>
                                             <th width="200" data-field="Remarks">备注</th>
                                         </tr>
                                     </thead>
@@ -88,8 +92,8 @@
                                                           bindField:Choosed">
                                                 </my-inputcheckbox>
                                             </td>
-                                            <td width="120" data-bind="text:UserName"></td>
-                                            <td width="120">
+                                            <td width="100" data-bind="text:UserName"></td>
+                                            <td width="70">
                                                 <!--ko if:EmployeeStatus()==='N'-->
                                                 <label>新入职</label>
                                                 <!--/ko-->
@@ -109,11 +113,13 @@
                                                 <label>其他</label>
                                                 <!--/ko-->
                                             </td>
-                                            <td width="70" data-bind="text:StartDate"></td>
-                                            <td width="70" data-bind="text:Year"></td>
-                                            <td width="50" data-bind="text:Month">
-                                                <input class="form-control input-xs" type="text" placeholder="月份" data-bind="value:Month,valueUpdate:'afterkeydown'">
+                                            <td width="120" data-bind="text:StartDate"></td>
+                                            <td width="70">
+                                                <input class="form-control input-xs" type="text" placeholder="年" data-bind="value:Year,valueUpdate:'afterkeydown'">
                                             </td>
+                                            <!--<td width="50" data-bind="text:Month">
+                                                <input class="form-control input-xs" type="text" placeholder="月份" data-bind="value:Month,valueUpdate:'afterkeydown'">
+                                            </td>-->
                                             <td width="90">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                                                        bindField:HolidayTypeName,
@@ -122,9 +128,29 @@
                                                                                        changedEvent:$parent.changeHolidayType.bind($data)">
                                                 </my-inputselectbox>
                                             </td>
-                                            <td width="90" data-bind="text:TotalNum"></td>
-                                            <td width="90">
+                                            <td width="50">
+                                                <input class="form-control input-xs" type="text" placeholder="总量" data-bind="value:TotalNum,valueUpdate:'afterkeydown'">
+                                            </td>
+                                            <td width="50">
                                                 <input class="form-control input-xs" type="text" placeholder="剩余量" data-bind="value:RemainNum,valueUpdate:'afterkeydown'">
+                                            </td>
+                                            <td width="70">
+                                                <select class="form-control input-xs" data-bind="options:Enumerator.emUnitText,optionsText:'Name',optionsValue:'Code', value:UnitText"></select>
+                                            </td>
+                                            <td width="70">
+                                                <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code', value:CanSplitUse"></select>
+                                            </td>
+                                            <td width="100">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EnabledSdt-'+($index()+1)
+                                                                                 ,bindField:EnabledSdt
+                                                                                 ,bindTitle:'启用开始时间'">
+                                                </my-inputdatebox>
+                                            </td>
+                                            <td width="100">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EnabledEdt-'+($index()+1)
+                                                                                 ,bindField:EnabledEdt
+                                                                                 ,bindTitle:'启用结束时间'">
+                                                </my-inputdatebox>
                                             </td>
                                             <td width="120">
                                                 <input class="form-control input-xs" type="text" placeholder="备注" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
@@ -137,7 +163,13 @@
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                    <div class="col-sm-6 text-left">
+                        <a style="margin-left:10px" href="javascript:void(0);" data-bind="attr:{href:ImportTemplatePath()}">下载批量导入模板</a>
+                    </div>
+                    <div class="col-sm-6 text-right">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                    </div>
+
                 </div>
             </div>
         </div>

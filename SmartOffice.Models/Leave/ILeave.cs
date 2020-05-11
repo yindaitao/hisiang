@@ -42,6 +42,21 @@ namespace SmartOffice.Models
         System.String  OrganizationName { get; set; }
         
         /// <summary>
+        /// 记账公司Id
+        /// </summary>
+        System.String  InvCompanyId { get; set; }
+        
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
+        /// 审批人
+        /// </summary>
+        System.String  Approvers { get; set; }
+        
+        /// <summary>
         /// 开始时间
         /// </summary>
         System.DateTime  BeginDate { get; set; }

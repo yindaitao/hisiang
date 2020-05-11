@@ -42,6 +42,21 @@ namespace SmartOffice.Models
         System.String  OrganizationName { get; set; }
         
         /// <summary>
+        /// 记账公司Id
+        /// </summary>
+        System.String  InvCompanyId { get; set; }
+        
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
+        /// 审批人
+        /// </summary>
+        System.String  Approvers { get; set; }
+        
+        /// <summary>
         /// 出发时间
         /// </summary>
         System.DateTime  BeginDate { get; set; }
@@ -52,7 +67,7 @@ namespace SmartOffice.Models
         System.DateTime  EndDate { get; set; }
         
         /// <summary>
-        /// 行程及交通工具(包含出发地点,到达地点等详细信息)
+        /// 行程及交通工具
         /// </summary>
         System.String  BeginDateAndStartPlace { get; set; }
         

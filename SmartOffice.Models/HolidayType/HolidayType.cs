@@ -223,10 +223,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "Period", DbType = typeof(String))]
-        public Enumerator.emPeriod Period
+        public Enumerator.emPeriod? Period
         {
-            get { return this.GetPropertyValue<Enumerator.emPeriod>("Period"); }
-            set { this.SetPropertyValue<Enumerator.emPeriod>("Period", value); }
+            get { return this.GetPropertyValue<Enumerator.emPeriod?>("Period"); }
+            set { this.SetPropertyValue<Enumerator.emPeriod?>("Period", value); }
         }
         
         /// <summary>
@@ -283,7 +283,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 是否限制最低司令
+        /// 是否限制最低司龄
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "IsLimitMinCompanyAge", DbType = typeof(String), DefaultValue = "N")]
@@ -328,11 +328,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 最小请假时长
         /// </summary>
-        [PropertyMapping(FieldName = "MinQty", DbType = typeof(Int32))]
-        public System.Int32? MinQty
+        [PropertyMapping(FieldName = "MinQty", DbType = typeof(Decimal))]
+        public System.Decimal? MinQty
         {
-            get { return this.GetPropertyValue<System.Int32?>("MinQty"); }
-            set { this.SetPropertyValue<System.Int32?>("MinQty", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("MinQty"); }
+            set { this.SetPropertyValue<System.Decimal?>("MinQty", value); }
         }
         
         /// <summary>
@@ -360,11 +360,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 最大请假时长
         /// </summary>
-        [PropertyMapping(FieldName = "MaxQty", DbType = typeof(Int32))]
-        public System.Int32? MaxQty
+        [PropertyMapping(FieldName = "MaxQty", DbType = typeof(Decimal))]
+        public System.Decimal? MaxQty
         {
-            get { return this.GetPropertyValue<System.Int32?>("MaxQty"); }
-            set { this.SetPropertyValue<System.Int32?>("MaxQty", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("MaxQty"); }
+            set { this.SetPropertyValue<System.Decimal?>("MaxQty", value); }
         }
         
         /// <summary>
