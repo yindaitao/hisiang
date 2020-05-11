@@ -1070,6 +1070,63 @@ namespace MagicBox.BusinessLogic
                             }
                             #endregion
                             break;
+                        case "HolidayDelay":
+                            #region 年假延期申请
+                            switch ((bo as IHolidayDelay).ApproveStatus)
+                            {
+                                case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    try
+                                    {
+                                        var request = (bo as HolidayDelay);
+                                        parser = new BusinessObjectParser();
+                                        var cri = new Criteria();
+                                        var con = cri.Conditions.New();
+                                        con.FieldName = "Activated";
+                                        con.Operation = emOperateSymbol.EQUAL;
+                                        con.ConditionValue = "Y";
+                                        con.Relationship = Relationship.AND;
+                                        con = cri.Conditions.New();
+                                        con.FieldName = "UserId";
+                                        con.Operation = emOperateSymbol.EQUAL;
+                                        con.ConditionValue = request.CreatorId;
+                                        con.Relationship = Relationship.AND;
+                                        con = cri.Conditions.New();
+                                        con.FieldName = "Year";
+                                        con.Operation = emOperateSymbol.EQUAL;
+                                        con.ConditionValue = DateTime.Now.AddYears(1).Year.ToString();
+                                        con.Relationship = Relationship.AND;
+                                        con = cri.Conditions.New();
+                                        con.FieldName = "HolidayType";
+                                        con.Operation = emOperateSymbol.EQUAL;
+                                        con.ConditionValue = "01";
+                                        var ret = parser.Search<RemainSalaryHolidayLog>(cri);
+                                        if (!ret.ResultFlag)
+                                        {
+                                            throw new Exception("查询假期剩余量异常," + ret.ResultMessage.ToString());
+                                        }
+                                        var entity = ret.BusinessObjects.FirstOrDefault();
+                                        if (string.IsNullOrEmpty(entity.DocEntry.ToString()))
+                                        {
+                                            throw new Exception("不允许审批通过,原因：查询不到假期剩余量数据，请先维护【" + request.Creator + "】该类型假期剩余量");
+                                        }
+                                        entity.RemainNum = entity.RemainNum + request.Days;
+                                        entity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                                        var ret1 = parser.Save<RemainSalaryHolidayLog>(entity);
+                                        if (!ret.ResultFlag)
+                                        {
+                                            throw new Exception("保存假期剩余量异常," + ret1.ResultMessage.ToString());
+                                        }
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        throw new Exception(ex.Message.ToString());
+                                    }
+                                    break;
+                                default:
+                                    break;
+                            }
+                            #endregion
+                            break;
                         default:
                             break;
                     }

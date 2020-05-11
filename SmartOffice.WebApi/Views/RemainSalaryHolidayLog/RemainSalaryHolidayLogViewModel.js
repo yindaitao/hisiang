@@ -287,6 +287,7 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                                         Creator: app.user.userName(),
                                         CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
                                         UIStatus: "New",
+                                        Activated:"Yes",
                                         UserId: '',
                                         UserName: line['姓名'],
                                         TotalNum: line["总量"],
@@ -446,7 +447,7 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                         //gridView 加载数据
                         self.RemainSalaryHolidayLogGridView.dataLoading({
                             url: "api/RemainSalaryHolidayLog/GetRecords",
-                            model: myRemainSalaryHolidayLogModel.RemainSalaryHolidayLog,
+                            model: myModel.RemainSalaryHolidayLog,
                             models: self.RemainSalaryHolidayLogList,
                             data: {
                                 LoadChildren: "NoLoad",
@@ -469,7 +470,7 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                         //gridView 加载数据
                         self.RemainSalaryHolidayLogGridView.dataLoading({
                             url: "api/RemainSalaryHolidayLog/GetRecords",
-                            model: myRemainSalaryHolidayLogModel.RemainSalaryHolidayLog,
+                            model: myModel.RemainSalaryHolidayLog,
                             models: self.RemainSalaryHolidayLogList,
                             data: {
 
