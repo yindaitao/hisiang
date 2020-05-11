@@ -105,8 +105,12 @@ namespace MagicBox.InvoiceParserSerivces
             var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<JsonResult>(jsonString);
             var data = objs.data;
             var lines = data.ret;
+            if (lines.Count <= 0)//无法识别
+            {
+                return resultObjString;
+            }
             var SecondObj = lines.FirstOrDefault();
-
+            
             #region 判断发票类型
             if (SecondObj.templateName == "增值税发票")
             {
