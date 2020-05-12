@@ -65,7 +65,7 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/SystemLog/Save")]
+        [Route("api/SystemLog/SaveList")]
         public WebApiResponse SaveList(IList<SystemLog> EntityList)
         {
             try
