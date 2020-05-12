@@ -37,7 +37,9 @@
           <ValidValue Name="Third" Value="3" Description="灵活时段制"/>
         </ValidDataType>
       </Field>
-
+      <Field Name="Day" Description="每天标准工时" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="8" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Week" Description="每周工作时间" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="5" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Month" Description="每月工作时间" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="21.75" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="FirstEarliestOnTime" Description="第一段最早上班时间" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="FirstOnTime" Description="第一段标准上班时间" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="FirstLatestOnTime" Description="第一段最晚上班时间" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>

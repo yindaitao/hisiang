@@ -116,6 +116,7 @@
     <Compile Include="MagicBox.System\AlertManager.cs" />
     <Compile Include="PaymentManager.cs" />
     <Compile Include="PerformanceManager.cs" />
+    <Compile Include="SystemLogManager.cs" />
     <Compile Include="UsersSystemSettingsManager.cs" />
     <Compile Include="WorkReportManager.cs" />
     <Compile Include="SalaryBaseItemManager.cs" />

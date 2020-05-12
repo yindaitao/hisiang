@@ -240,6 +240,36 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 每天标准工时
+        /// </summary>
+        [PropertyMapping(FieldName = "Day", DbType = typeof(Decimal), DefaultValue = "8")]
+        public System.Decimal Day
+        {
+            get { return this.GetPropertyValue<System.Decimal>("Day"); }
+            set { this.SetPropertyValue<System.Decimal>("Day", value); }
+        }
+        
+        /// <summary>
+        /// 每周工作时间
+        /// </summary>
+        [PropertyMapping(FieldName = "Week", DbType = typeof(Decimal), DefaultValue = "5")]
+        public System.Decimal Week
+        {
+            get { return this.GetPropertyValue<System.Decimal>("Week"); }
+            set { this.SetPropertyValue<System.Decimal>("Week", value); }
+        }
+        
+        /// <summary>
+        /// 每月工作时间
+        /// </summary>
+        [PropertyMapping(FieldName = "Month", DbType = typeof(Decimal), DefaultValue = "21.75")]
+        public System.Decimal Month
+        {
+            get { return this.GetPropertyValue<System.Decimal>("Month"); }
+            set { this.SetPropertyValue<System.Decimal>("Month", value); }
+        }
+        
+        /// <summary>
         /// 第一段最早上班时间
         /// </summary>
         [PropertyMapping(FieldName = "FirstEarliestOnTime", DbType = typeof(String))]
@@ -364,10 +394,10 @@ namespace SmartOffice.Models
         /// 限制半径
         /// </summary>
         [PropertyMapping(FieldName = "LimitRadius", DbType = typeof(Decimal))]
-        public System.Decimal LimitRadius
+        public System.Decimal? LimitRadius
         {
-            get { return this.GetPropertyValue<System.Decimal>("LimitRadius"); }
-            set { this.SetPropertyValue<System.Decimal>("LimitRadius", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("LimitRadius"); }
+            set { this.SetPropertyValue<System.Decimal?>("LimitRadius", value); }
         }
         
         /// <summary>

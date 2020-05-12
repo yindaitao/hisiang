@@ -429,6 +429,7 @@
     <Content Include="Views\LeaveJobRequest\LeaveJobRequestViewModel.js" />
     <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
     <Content Include="Views\Models\CollectionRequestModel.js" />
+    <Content Include="Views\Models\EveryUserDayScheduleLogModel.js" />
     <Content Include="Views\Models\JESettingCashFlowModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
     <Content Include="Views\Models\JESimulationDataModel.js" />
@@ -439,6 +440,8 @@
     <Content Include="Views\Models\RemainSalaryHolidayLogModel.js" />
     <Content Include="Views\Models\RewardModel.js" />
     <Content Include="Views\Models\SalaryComputeViewModel.js" />
+    <Content Include="Views\Models\ScheduleChangingPlanModel.js" />
+    <Content Include="Views\Models\SystemLogModel.js" />
     <Content Include="Views\Models\UsersSystemSettingsModel.js" />
     <Content Include="Views\Notice\MyNotice.css" />
     <Content Include="Views\Notice\MyNotice.html" />
@@ -1060,6 +1063,7 @@
     <Compile Include="Controllers\CollectionController.cs" />
     <Compile Include="Controllers\PaymentController.cs" />
     <Compile Include="Controllers\PerformanceController.cs" />
+    <Compile Include="Controllers\SystemLogController.cs" />
     <Compile Include="Controllers\UsersSystemSettingsController.cs" />
     <Compile Include="Controllers\WorkReportController.cs" />
     <Compile Include="Controllers\SalaryBaseItemController.cs" />
