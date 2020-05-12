@@ -563,6 +563,51 @@ define([], function () {
 				}
 			}, self.WorkType);
 			
+			//每天标准工时
+			self.Day = ko.observable(entity.Day);
+			self.Day.subscribe(function (oldValue) {
+				//todo
+			}, self.Day, "beforeChange");
+			self.Day.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Day);
+			
+			//每周工作时间
+			self.Week = ko.observable(entity.Week);
+			self.Week.subscribe(function (oldValue) {
+				//todo
+			}, self.Week, "beforeChange");
+			self.Week.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Week);
+			
+			//每月工作时间
+			self.Month = ko.observable(entity.Month);
+			self.Month.subscribe(function (oldValue) {
+				//todo
+			}, self.Month, "beforeChange");
+			self.Month.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Month);
+			
 			//第一段最早上班时间
 			self.FirstEarliestOnTime = ko.observable(entity.FirstEarliestOnTime);
 			self.FirstEarliestOnTime.subscribe(function (oldValue) {
