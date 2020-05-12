@@ -247,6 +247,10 @@ namespace MagicBox.BusinessLogic
                             appOrder.Template = approvalTemp.Code;//审批模板
                             #endregion
                             var firstStage = 1;
+                            //部分单据获取不到马总的审批阶段,输出日志查看原因
+                            Logger.Writer($"这个申请付款传过来的ref1(金额):【{Entity.ref1}】");
+                            Logger.Writer($"这个申请付款传过来的ref2:【{Entity.ref2}】");
+                            Logger.Writer($"获取的审批阶段个数:【{approvalTemp.ApprovalTemplateStages.Count()}】");
                             foreach (var stage in approvalTemp.ApprovalTemplateStages.OrderBy(key => key.LineNum))
                             {
                                 //进入审核流程
@@ -333,6 +337,9 @@ namespace MagicBox.BusinessLogic
                                         approveNote.ref5 = Entity.ref5;
                                         approveNote.AttachmentName = Entity.AttachmentName;
                                         approveNote.AttachmentPath = Entity.AttachmentPath;
+
+                                        Logger.Writer($"审批模板:【{approveStageCode}】");
+                                        Logger.Writer($"审批阶段:【{approvalTemp.Code}】");
 
                                         var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
                                         if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
