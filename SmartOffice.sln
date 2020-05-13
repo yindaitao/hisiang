@@ -210,6 +210,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MagicBox.InvoiceParserSeriv
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.Approve.Gushan", "SmartOffice.Approve.Gushan\SmartOffice.Approve.Gushan.csproj", "{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.WindowsServices.BakEveryUserDaySchedule", "SmartOffice.WindowsServices.BakEveryUserDaySchedule\SmartOffice.WindowsServices.BakEveryUserDaySchedule.csproj", "{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -256,6 +258,10 @@ Global
 		{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
