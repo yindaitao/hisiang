@@ -432,14 +432,30 @@ namespace MagicBox.BusinessLogic
             var parser = new BusinessObjectParser();
             Entity.CompanyId = UserManager.GetUser(currentUserId).CompanyId;
             Entity.SourceType = MagicBoxEnumerator.emApproveType.External;
-            var approveOrderEntry = CreateApproveFlow(parser, Entity, Entity.Creator);
-            var res = new WebApiResponse()
+            try
             {
-                RecordCount = 1,
-                data = approveOrderEntry
+                var approveOrderEntry = CreateApproveFlow(parser, Entity, Entity.Creator);
+                var res = new WebApiResponse()
+                {
+                    RecordCount = 1,
+                    data = approveOrderEntry
 
-            };
-            return res;
+                };
+                return res;
+            }
+            catch (Exception e)
+            {
+                var res = new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = e
+
+                };
+                return res;
+            }
+
+
+            
         }
 
         /// <summary>
