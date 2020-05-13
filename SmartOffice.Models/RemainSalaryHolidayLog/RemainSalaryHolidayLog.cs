@@ -345,6 +345,27 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否循环计算扩展
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsCCExtend", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsCCExtend
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsCCExtend"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsCCExtend", value); }
+        }
+        
+        /// <summary>
+        /// 循环计算扩展备注
+        /// </summary>
+        [PropertyMapping(FieldName = "CCERemarks", DbType = typeof(String))]
+        public System.String CCERemarks
+        {
+            get { return this.GetPropertyValue<System.String>("CCERemarks"); }
+            set { this.SetPropertyValue<System.String>("CCERemarks", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

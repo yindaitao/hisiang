@@ -106,6 +106,16 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emUnitText  UnitText { get; set; }
         
+        /// <summary>
+        /// 是否循环计算扩展
+        /// </summary>
+        Enumerator.emYesOrNo  IsCCExtend { get; set; }
+        
+        /// <summary>
+        /// 循环计算扩展备注
+        /// </summary>
+        System.String  CCERemarks { get; set; }
+        
         #endregion
         #region Collection
 		

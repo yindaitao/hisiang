@@ -504,6 +504,36 @@ define([], function () {
 					}
 				}
 			}, self.UnitText);
+			
+			//是否循环计算扩展
+			self.IsCCExtend = ko.observable(entity.IsCCExtend);
+			self.IsCCExtend.subscribe(function (oldValue) {
+				//todo
+			}, self.IsCCExtend, "beforeChange");
+			self.IsCCExtend.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsCCExtend);
+			
+			//循环计算扩展备注
+			self.CCERemarks = ko.observable(entity.CCERemarks);
+			self.CCERemarks.subscribe(function (oldValue) {
+				//todo
+			}, self.CCERemarks, "beforeChange");
+			self.CCERemarks.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CCERemarks);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
