@@ -448,7 +448,7 @@ namespace MagicBox.BusinessLogic
                 var res = new WebApiResponse()
                 {
                     RecordCount = 0,
-                    data = e
+                    data = e.Message
 
                 };
                 return res;
