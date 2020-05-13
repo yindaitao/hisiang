@@ -38,6 +38,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\RecruitRequest.xml = DataStructures\RecruitRequest.xml
 		DataStructures\ReimbursementType.xml = DataStructures\ReimbursementType.xml
 		DataStructures\Role.xml = DataStructures\Role.xml
+		DataStructures\SystemLog.xml = DataStructures\SystemLog.xml
 		DataStructures\TempFilePath.xml = DataStructures\TempFilePath.xml
 		DataStructures\Vat.xml = DataStructures\Vat.xml
 		DataStructures\VehicleManagement.xml = DataStructures\VehicleManagement.xml
@@ -127,6 +128,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Attendance", "Attendance", 
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\Attendance\AttendanceRecord.xml = DataStructures\Attendance\AttendanceRecord.xml
 		DataStructures\Attendance\AvailableRemainHoliday.xml = DataStructures\Attendance\AvailableRemainHoliday.xml
+		DataStructures\Attendance\EveryUserDayScheduleLog.xml = DataStructures\Attendance\EveryUserDayScheduleLog.xml
 		DataStructures\Attendance\ExtraWork.xml = DataStructures\Attendance\ExtraWork.xml
 		DataStructures\Attendance\Goout.xml = DataStructures\Attendance\Goout.xml
 		DataStructures\Attendance\HolidayDelay.xml = DataStructures\Attendance\HolidayDelay.xml
@@ -135,6 +137,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Attendance", "Attendance", 
 		DataStructures\Attendance\Leave.xml = DataStructures\Attendance\Leave.xml
 		DataStructures\Attendance\RemainSalaryHolidayLog.xml = DataStructures\Attendance\RemainSalaryHolidayLog.xml
 		DataStructures\Attendance\Schedule.xml = DataStructures\Attendance\Schedule.xml
+		DataStructures\Attendance\ScheduleChangingPlan.xml = DataStructures\Attendance\ScheduleChangingPlan.xml
 		DataStructures\Attendance\Trip.xml = DataStructures\Attendance\Trip.xml
 		DataStructures\Attendance\WorkRecord.xml = DataStructures\Attendance\WorkRecord.xml
 	EndProjectSection
@@ -207,6 +210,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MagicBox.InvoiceParserSeriv
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.Approve.Gushan", "SmartOffice.Approve.Gushan\SmartOffice.Approve.Gushan.csproj", "{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.WindowsServices.BakEveryUserDaySchedule", "SmartOffice.WindowsServices.BakEveryUserDaySchedule\SmartOffice.WindowsServices.BakEveryUserDaySchedule.csproj", "{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -253,6 +258,10 @@ Global
 		{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2061AA48-8B43-45EC-B48B-CBD9721FDD6D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

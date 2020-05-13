@@ -77,6 +77,21 @@ namespace SmartOffice.Models
         Enumerator.emWorkType  WorkType { get; set; }
         
         /// <summary>
+        /// 每天标准工时
+        /// </summary>
+        System.Decimal  Day { get; set; }
+        
+        /// <summary>
+        /// 每周工作时间
+        /// </summary>
+        System.Decimal  Week { get; set; }
+        
+        /// <summary>
+        /// 每月工作时间
+        /// </summary>
+        System.Decimal  Month { get; set; }
+        
+        /// <summary>
         /// 第一段最早上班时间
         /// </summary>
         System.String  FirstEarliestOnTime { get; set; }
@@ -139,7 +154,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 限制半径
         /// </summary>
-        System.Decimal  LimitRadius { get; set; }
+        System.Decimal?  LimitRadius { get; set; }
         
         #endregion
         #region Collection

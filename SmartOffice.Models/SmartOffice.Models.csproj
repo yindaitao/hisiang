@@ -108,6 +108,8 @@
     <Compile Include="Customer\CustomerUploads.cs" />
     <Compile Include="Customer\ICustomerUpload.cs" />
     <Compile Include="Customer\ICustomerUploads.cs" />
+    <Compile Include="EveryUserDayScheduleLog\EveryUserDayScheduleLog.cs" />
+    <Compile Include="EveryUserDayScheduleLog\IEveryUserDayScheduleLog.cs" />
     <Compile Include="InvoiceNoCheck\InvoiceCodeQuery.cs" />
     <Compile Include="InvoiceNoCheck\IInvoiceCodeQuery.cs" />
     <Compile Include="Backlog\Backlog.cs" />
@@ -480,6 +482,8 @@
     <Compile Include="Salary\Salary.cs" />
     <Compile Include="Salary\SalaryLine.cs" />
     <Compile Include="Salary\SalaryLines.cs" />
+    <Compile Include="ScheduleChangingPlan\IScheduleChangingPlan.cs" />
+    <Compile Include="ScheduleChangingPlan\ScheduleChangingPlan.cs" />
     <Compile Include="Schedule\ISchedule.cs" />
     <Compile Include="Schedule\IScheduleLine.cs" />
     <Compile Include="Schedule\IScheduleLines.cs" />
@@ -496,6 +500,8 @@
     <Compile Include="MagicBox.System\TempFilePath\TempFilePath.cs" />
     <Compile Include="MagicBox.System\Tasks\ITasks.cs" />
     <Compile Include="MagicBox.System\Tasks\Tasks.cs" />
+    <Compile Include="SystemLog\ISystemLog.cs" />
+    <Compile Include="SystemLog\SystemLog.cs" />
     <Compile Include="Trip\ITrip.cs" />
     <Compile Include="Trip\ITripCompanion.cs" />
     <Compile Include="Trip\ITripCompanions.cs" />
