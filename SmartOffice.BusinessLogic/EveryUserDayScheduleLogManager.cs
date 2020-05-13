@@ -22,7 +22,7 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse BakEveryUserDayScheduleLog(WebApiRequest request, int CurrentUserId)
         {
             var user = UserManager.GetUser(CurrentUserId);
-            string strSql = "exec P_BakEveryUserDayScheduleInfo '" + user.CompanyId + "'," + CurrentUserId + "";
+            string strSql = "exec P_BakEveryUserDayScheduleInfo '" + user.CompanyId + "'," + CurrentUserId + ",''";
             var parser = new BusinessObjectParser();
             var tab = parser.ExecuteDataTable(strSql);
             if (tab == null || tab.Rows.Count <= 0)

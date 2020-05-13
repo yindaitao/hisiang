@@ -84,14 +84,15 @@ namespace SmartOffice.WebApi.Controllers
         /// </summary>
         /// <param name="Entity"></param>
         /// <returns></returns>
-        [HttpPost]
+        [AcceptVerbs("GET", "POST")]
+        [AllowAnonymous]
         [Route("api/EveryUserDayScheduleLog/BakEveryUserDayScheduleLog")]
-        public WebApiResponse BakEveryUserDayScheduleLog(WebApiRequest request)
+        public WebApiResponse BakEveryUserDayScheduleLog()
         {
             try
             {
                 var manager = new EveryUserDayScheduleLogManager();
-                return manager.BakEveryUserDayScheduleLog(request, string.IsNullOrEmpty(CurrentUserId.ToString()) && CurrentUserId <= 0 ? 1 : CurrentUserId);
+                return manager.BakEveryUserDayScheduleLog(null, 1);
             }
             catch (Exception ex)
             {
