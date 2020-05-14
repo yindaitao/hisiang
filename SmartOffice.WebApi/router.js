@@ -73,7 +73,8 @@
         ReceiptInvoiceListViewModel: "Views/ReceiptInvoice/ReceiptInvoiceListViewModel",
         KnowladgeListViewModel: "Views/Knowladge/KnowladgeListViewModel",
         RewardListViewModel: "Views/Reward/RewardListViewModel",
-        LeaveJobRequestListViewModel: "Views/LeaveJobRequest/LeaveJobRequestListViewModel"
+        LeaveJobRequestListViewModel: "Views/LeaveJobRequest/LeaveJobRequestListViewModel",
+        EveryUserDayScheduleLogListViewModel: "Views/EveryUserDayScheduleLog/EveryUserDayScheduleLogListViewModel",
     }
 });
 define([
@@ -149,6 +150,7 @@ define([
     'KnowladgeListViewModel',
     'RewardListViewModel',
     'LeaveJobRequestListViewModel',
+    'EveryUserDayScheduleLogListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -222,7 +224,8 @@ define([
     ReceiptInvoiceListViewModel,
     KnowladgeListViewModel,
     RewardListViewModel,
-    LeaveJobRequestListViewModel
+    LeaveJobRequestListViewModel,
+    EveryUserDayScheduleLogListViewModel
 ) {
     return new function () {
         var self = this;
@@ -1142,6 +1145,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/RemainSalaryHolidayLog/RemainSalaryHolidayLog.html",
                         factory: RemainSalaryHolidayLogViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "EveryUserDayScheduleLog":
+                    //每人每天排班日志
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/EveryUserDayScheduleLog/EveryUserDayScheduleLogList.html",
+                        factory: EveryUserDayScheduleLogListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

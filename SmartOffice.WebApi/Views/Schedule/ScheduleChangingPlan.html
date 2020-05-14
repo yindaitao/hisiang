@@ -1,0 +1,104 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">排班人员调整计划</h4>
+                </div>
+
+                <div class="viewform-body small">
+                    <div class="SalaryItem-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="ScheduleChangingPlanList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="23">
+                                                <input type="checkbox">
+                                            </th>
+                                            <th width="100" data-field="UserName">调整人员</th>
+                                            <th width="150" data-field="ImplDate">执行时间</th>
+                                            <th width="120" data-field="FromScheduleName">来自排班</th>
+                                            <th width="120" data-field="ToScheduleName">去向排班</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:ScheduleChangingPlanList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <th width="23">
+                                                <input type="checkbox" data-bind="checked:Choosed">
+                                                <!--<my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'+$index(),
+                                                                                                   bindTrueValue:'Yes',
+                                                                                                   bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
+                                                                                                   bindField:Choosed">
+                                                </my-inputcheckbox>-->
+                                            </th>
+
+                                            <td width="100">
+                                                <my-inputselectbox params="vm:$parent,
+                                                                       element:'HtmlStringTemplate-inputselectbox'+($index()+1),
+                                                                       bindField:UserName,
+                                                                       selectEvent:$parent.selectRole.bind($data,$data,null),
+                                                                       changedEvent:$parent.changeRole.bind($data,$data),
+                                                                       enable:UIStatus()==='New'">
+                                                </my-inputselectbox>
+                                            </td>
+                                            <td width="150">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1)
+                                                                                 ,bindField:ImplDate
+                                                                                 ,bindTitle:'执行时间'
+                                                                                 ,enable:UIStatus()==='New'">
+                                                </my-inputdatebox>
+                                            </td>
+                                            <td width="120">
+                                                <my-inputselectbox params="vm:$parent,
+                                                                       element:'HtmlStringTemplate-inputselectbox'+($index()+1),
+                                                                       bindField:FromScheduleName,
+                                                                       selectEvent:$parent.selectFromSchedule.bind($data,$data,null),
+                                                                       changedEvent:$parent.changeFromSchedule.bind($data,$data),
+                                                                       enable:UIStatus()==='New'">
+                                                </my-inputselectbox>
+                                            </td>
+                                            <td width="120">
+                                                <my-inputselectbox params="vm:$parent,
+                                                                       element:'HtmlStringTemplate-inputselectbox'+($index()+1),
+                                                                       bindField:ToScheduleName,
+                                                                       selectEvent:$parent.selectToSchedule.bind($data,$data,null),
+                                                                       changedEvent:$parent.changeToSchedule.bind($data,$data),
+                                                                       enable:UIStatus()==='New'">
+                                                </my-inputselectbox>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

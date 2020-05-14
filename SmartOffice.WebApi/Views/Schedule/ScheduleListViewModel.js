@@ -4,11 +4,12 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ScheduleModel: "Views/Models/ScheduleModel",
-        ScheduleViewModel: "Views/Schedule/ScheduleViewModel"
+        ScheduleViewModel: "Views/Schedule/ScheduleViewModel",
+        ScheduleChangingPlanViewModel: "Views/Schedule/ScheduleChangingPlanViewModel"
     }
 });
-define(['Enumerator', 'ScheduleModel', 'ScheduleViewModel'],
-    function (Enumerator, ScheduleModel, ScheduleViewModel) {
+define(['Enumerator', 'ScheduleModel', 'ScheduleViewModel','ScheduleChangingPlanViewModel'],
+    function (Enumerator, ScheduleModel, ScheduleViewModel, ScheduleChangingPlanViewModel) {
         var ScheduleListViewModel = function (app, options) {
             var self = this;
 
@@ -186,6 +187,28 @@ define(['Enumerator', 'ScheduleModel', 'ScheduleViewModel'],
                 }
             };
 
+            //添加人员变动计划
+            self.addChangePlan = function () {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        modelForm: true,
+                        BusinessObjectName: "ScheduleChangingPlan",
+                        BusinessObjectType: ScheduleChangingPlanViewModel,
+                        html: "Views/Schedule/ScheduleChangingPlan.html",
+                        Method: "Search",
+                        Models: self.ScheduleList,
+                        baseObject: {},
+                        callback: function () {
+                            //self.SalaryItemGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
         };
         return ScheduleListViewModel;
     });

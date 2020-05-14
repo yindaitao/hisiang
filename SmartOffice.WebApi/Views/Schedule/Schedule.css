@@ -7,6 +7,11 @@
     height: 350px;
 }
 
+/*排班人员调整计划表*/
+.ScheduleChangingPlanList-gridview {
+    height: 350px;
+}
+
 /*窗体大小*/
 .Schedule-frame {
     width: 1000px;

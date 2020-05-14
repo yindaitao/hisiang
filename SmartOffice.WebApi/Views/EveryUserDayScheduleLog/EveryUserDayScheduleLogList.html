@@ -1,0 +1,111 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">每人每天排班记录</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="EveryUserDayScheduleLogList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,searchEvent:searchEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
+                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
+                        <!--,mySpareEvent1:copyEvent1
+                        ,myBindSpareTitle1:'复制'
+                        ,newEvent:newEvent
+                        ,saveEvent:saveEvent
+                        ,isSave:isSave-->
+                        <hr>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="EveryUserDayScheduleLogList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <!--<th width="23">
+                                                <input type="checkbox">
+                                            </th>-->
+                                            <th width="80" data-field="UserName">用户</th>
+                                            <th width="120" data-field="ScheduleDate">记录日期</th>
+                                            <th width="50" data-field="ScheduleCode">排班编码</th>
+                                            <th width="120" data-field="ScheduleName">排班名称</th>
+                                            <th width="100" data-field="StartValidDate">排班生效日期</th>
+                                            <th width="100" data-field="EndValidDate">排班结束日期</th>
+                                            <th width="50" data-field="Day">每天标准工时(小时)</th>
+                                            <th width="70" data-field="FirstEarliestOnTime">第一段最早上班时间</th>
+                                            <th width="70" data-field="FirstOnTime">第一段标准上班时间</th>
+                                            <th width="70" data-field="FirstLatestOnTime">第一段最晚上班时间</th>
+                                            <th width="70" data-field="FirstOffTime">第一段标准下班时间</th>
+                                            <th width="70" data-field="SecondOnTime">第二段标准上班时间</th>
+                                            <th width="70" data-field="SecondEarliestOffTime">第二段最早下班时间</th>
+                                            <th width="70" data-field="SecondOffTime">第二段标准下班时间</th>
+                                            <th width="70" data-field="SecondLatestOffTime">第二段最晚下班时间</th>
+                                            <th width="100" data-field="AttendanceAccording" data-emtype="Yes" data-emname="emAttendanceAccording">打卡依据</th>
+                                            <th width="100" data-field="WorkType" data-emtype="Yes" data-emname="emWorkType">工作方式</th>
+                                            <th width="100" data-field="WifiMac">WifiMac地址</th>
+                                            <th width="110" data-field="Longitude">经度</th>
+                                            <th width="110" data-field="Latitude">纬度</th>
+                                            <th width="80" data-field="LimitRadius">限制半径(米)</th>
+                                            <th width="150" data-field="Remarks">备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:EveryUserDayScheduleLogList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <!--<th width="23" data-bind="text:Choosed">
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'+$index(),
+                                                           bindTrueValue:'Yes',
+                                                           bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
+                                                           bindField:Choosed">
+                                                </my-inputcheckbox>
+                                            </th>-->
+                                            <td width="80" data-bind="text:UserName"></td>
+                                            <td width="120" data-bind="text:ScheduleDate"></td>
+                                            <td width="50" data-bind="text:ScheduleCode"></td>
+                                            <td width="120" data-bind="text:ScheduleName"></td>
+                                            <td width="100" data-bind="text:StartValidDate"></td>
+                                            <td width="100" data-bind="text:EndValidDate"></td>
+                                            <td width="50" data-bind="text:Day"></td>
+                                            <td width="70" data-bind="text:FirstEarliestOnTime"></td>
+                                            <td width="70" data-bind="text:FirstOnTime"></td>
+                                            <td width="70" data-bind="text:FirstLatestOnTime"></td>
+                                            <td width="70" data-bind="text:FirstOffTime"></td>
+                                            <td width="70" data-bind="text:SecondOnTime"></td>
+                                            <td width="70" data-bind="text:SecondEarliestOffTime"></td>
+                                            <td width="70" data-bind="text:SecondOffTime"></td>
+                                            <td width="70" data-bind="text:SecondLatestOffTime"></td>
+                                            <td width="70">
+                                                <select class="form-control input-xs" disabled
+                                                        data-bind="options:Enumerator.emAttendanceAccording,optionsText:'Name',optionsValue:'Code', value:AttendanceAccording,optionsCaption:'请选择'"></select>
+                                            </td>
+                                            <td width="70">
+                                                <select class="form-control input-xs" disabled
+                                                        data-bind="options:Enumerator.emWorkType,optionsText:'Name',optionsValue:'Code', value:WorkType,optionsCaption:'请选择'"></select>
+                                            </td>
+                                            <td width="70" data-bind="text:WifiMac"></td>
+                                            <td width="70" data-bind="text:Longitude"></td>
+                                            <td width="70" data-bind="text:Latitude"></td>
+                                            <td width="70" data-bind="text:LimitRadius"></td>
+                                            <td width="70" data-bind="text:Remarks"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

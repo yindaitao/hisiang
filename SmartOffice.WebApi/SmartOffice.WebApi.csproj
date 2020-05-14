@@ -385,6 +385,9 @@
     <Content Include="Views\CollectionRequest\CollectionRequestList.html" />
     <Content Include="Views\CollectionRequest\CollectionRequestListViewModel.js" />
     <Content Include="Views\CollectionRequest\CollectionRequestViewModel.js" />
+    <Content Include="Views\EveryUserDayScheduleLog\EveryUserDayScheduleLog.css" />
+    <Content Include="Views\EveryUserDayScheduleLog\EveryUserDayScheduleLogList.html" />
+    <Content Include="Views\EveryUserDayScheduleLog\EveryUserDayScheduleLogListViewModel.js" />
     <Content Include="Views\Knowladge\Knowladge.css" />
     <Content Include="Views\Knowladge\Knowladge.html" />
     <Content Include="Views\Knowladge\KnowladgeList.html" />
@@ -481,6 +484,8 @@
     <Content Include="Views\Salary\SalaryList2RequestViewModel.js" />
     <Content Include="Views\Salary\SalarySlipSend.html" />
     <Content Include="Views\Salary\SalarySlipSendViewModel.js" />
+    <Content Include="Views\Schedule\ScheduleChangingPlan.html" />
+    <Content Include="Views\Schedule\ScheduleChangingPlanViewModel.js" />
     <Content Include="Views\Source\Source.css" />
     <Content Include="Views\Source\SourceList.html" />
     <Content Include="Views\Source\SourceListViewModel.js" />
