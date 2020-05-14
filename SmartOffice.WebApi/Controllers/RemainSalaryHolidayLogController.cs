@@ -139,5 +139,26 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 备份每人每天排班
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [AcceptVerbs("GET", "POST")]
+        [AllowAnonymous]
+        [Route("api/RemainSalaryHolidayLog/RunServicesCycleCalculationEveryUserNJ")]
+        public WebApiResponse RunServicesCycleCalculationEveryUserNJ()
+        {
+            try
+            {
+                var manager = new EveryUserDayScheduleLogManager();
+                return manager.RunServicesCycleCalculationEveryUserNJ(null, 1);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }
