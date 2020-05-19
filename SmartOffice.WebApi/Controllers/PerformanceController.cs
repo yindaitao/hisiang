@@ -59,6 +59,28 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取数据ByUserId
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Performance/GetRecordsList")]
+        public WebApiResponse GetRecordsList(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new PerformanceManager();
+                var result = manager.GetRecords(request);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>
