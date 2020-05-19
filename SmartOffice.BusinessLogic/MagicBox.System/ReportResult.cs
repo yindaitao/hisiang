@@ -54,5 +54,9 @@ namespace MagicBox.BusinessLogic
         /// 字段名称
         /// </summary>
         public string Name { get; set; }
+        /// <summary>
+        /// 是否允许编辑
+        /// </summary>
+        public bool IsEdit { get; set; }
     }
 }

@@ -73,7 +73,7 @@
                                                 <!--ko if:ColName.index>=4-->
                                                 <!--data-bind="text:$parent[ColName.Name]"-->
                                                 <!--<span data-bind="text:$parentContext.$index()"></span>,<span data-bind="text:ColName.index"></span>-->
-                                                <input class="form-control input-xs" type="text" data-bind="value:$parent[ColName.Name],valueUpdate:'afterkeydown',event:{change:$parentContext.$parent.InputChangeEvent.bind($data,$parentContext.$index(),ColName.index,$parent[ColName.Name])},attr:{id:$parentContext.$index()+ColName.Name}" />
+                                                <input class="form-control input-xs" type="text" data-bind="enable:ColName.IsEdit,value:$parent[ColName.Name],valueUpdate:'afterkeydown',event:{change:$parentContext.$parent.InputChangeEvent.bind($data,$parentContext.$index(),ColName.index,$parent[ColName.Name])},attr:{id:$parentContext.$index()+ColName.Name}" />
                                                 <!--/ko-->
                                             </td>
                                             <!-- /ko -->
