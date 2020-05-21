@@ -326,10 +326,10 @@ namespace SmartOffice.Models
         /// 当前排班限制半径
         /// </summary>
         [PropertyMapping(FieldName = "ScheduleLmt", DbType = typeof(Decimal))]
-        public System.Decimal ScheduleLmt
+        public System.Decimal? ScheduleLmt
         {
-            get { return this.GetPropertyValue<System.Decimal>("ScheduleLmt"); }
-            set { this.SetPropertyValue<System.Decimal>("ScheduleLmt", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("ScheduleLmt"); }
+            set { this.SetPropertyValue<System.Decimal?>("ScheduleLmt", value); }
         }
         
         /// <summary>
@@ -356,10 +356,10 @@ namespace SmartOffice.Models
         /// 距中心点距离
         /// </summary>
         [PropertyMapping(FieldName = "DistanceToAim", DbType = typeof(Decimal))]
-        public System.Decimal DistanceToAim
+        public System.Decimal? DistanceToAim
         {
-            get { return this.GetPropertyValue<System.Decimal>("DistanceToAim"); }
-            set { this.SetPropertyValue<System.Decimal>("DistanceToAim", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("DistanceToAim"); }
+            set { this.SetPropertyValue<System.Decimal?>("DistanceToAim", value); }
         }
         
         /// <summary>
@@ -371,6 +371,27 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<Enumerator.emYesOrNo?>("RecordIsEffective"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo?>("RecordIsEffective", value); }
+        }
+        
+        /// <summary>
+        /// 是否外勤打卡
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsGooutWRecord", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsGooutWRecord
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsGooutWRecord"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsGooutWRecord", value); }
+        }
+        
+        /// <summary>
+        /// 外出时长
+        /// </summary>
+        [PropertyMapping(FieldName = "Hours", DbType = typeof(Decimal))]
+        public System.Decimal? Hours
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("Hours"); }
+            set { this.SetPropertyValue<System.Decimal?>("Hours", value); }
         }
         
         /// <summary>

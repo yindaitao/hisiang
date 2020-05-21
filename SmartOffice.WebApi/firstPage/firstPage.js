@@ -223,14 +223,14 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                 var balanceFunction = function () {
                     //其他报销
                     Common.Utilities.ajax("api/Reimbursement/GetReimbursementBalance", JSON.stringify(""), function (response) {
-                        self.requestBalance(self.requestBalance() + response.data);
+                        self.requestBalance(parseFloat(self.requestBalance() + response.data).toFixed(2));
                     }, function (error) {
                         app.message(error);
                     });
 
                     //差旅报销
                     Common.Utilities.ajax("api/BusinessTravel/GetBuainessTravelBalance", JSON.stringify(""), function (response) {
-                        self.requestBalance(self.requestBalance() + response.data);
+                        self.requestBalance(parseFloat(self.requestBalance() + response.data).toFixed(2));
                     }, function (error) {
                         app.message(error);
                     });
@@ -263,7 +263,7 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                 //借款
                 var borrowFunction = function () {
                     Common.Utilities.ajax("api/Borrow/GetBorrowBalance", JSON.stringify(""), function (response) {
-                        self.borrowBalance(response.data);
+                        self.borrowBalance(parseFloat(response.data).toFixed(2));
                     }, function (error) {
                         app.message(error);
                     });

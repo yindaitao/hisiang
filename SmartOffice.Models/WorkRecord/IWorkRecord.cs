@@ -99,7 +99,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 当前排班限制半径
         /// </summary>
-        System.Decimal  ScheduleLmt { get; set; }
+        System.Decimal?  ScheduleLmt { get; set; }
         
         /// <summary>
         /// 当前纬度
@@ -114,12 +114,22 @@ namespace SmartOffice.Models
         /// <summary>
         /// 距中心点距离
         /// </summary>
-        System.Decimal  DistanceToAim { get; set; }
+        System.Decimal?  DistanceToAim { get; set; }
         
         /// <summary>
         /// Wifi打卡时是否有效
         /// </summary>
         Enumerator.emYesOrNo?  RecordIsEffective { get; set; }
+        
+        /// <summary>
+        /// 是否外勤打卡
+        /// </summary>
+        Enumerator.emYesOrNo  IsGooutWRecord { get; set; }
+        
+        /// <summary>
+        /// 外出时长
+        /// </summary>
+        System.Decimal?  Hours { get; set; }
         
         #endregion
         #region Collection

@@ -139,7 +139,7 @@ namespace SmartOffice.WebApi.Controllers
                 {
                     Entity.CheckDatetime = DateTime.Now;
                 }
-                return manager.Save(Entity, CurrentUserId);
+                return manager.SaveWithGooutRequest(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {

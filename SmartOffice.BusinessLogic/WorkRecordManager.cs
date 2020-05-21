@@ -54,6 +54,56 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 保存打卡记录，如是外出申请直接保存外出申请单
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <param name="CurrentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse SaveWithGooutRequest(WorkRecord Entity, int CurrentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            parser.BeginTransaction();
+            try
+            {
+                var ret = parser.Save<WorkRecord>(Entity);
+                if (!ret.ResultFlag)
+                {
+                    throw new Exception(ret.ResultMessage.ToString());
+                }
+                if (Entity.IsGooutWRecord == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                {
+                    var manager = new GooutManager();
+                    var gtEntity = new Goout();
+                    gtEntity.DocEntry = manager.GetMaxDocEntry();
+                    gtEntity.DocNum = gtEntity.DocEntry.ToString();
+                    gtEntity.UIStatus = Enumerator.emUIStatus.New;
+                    gtEntity.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    gtEntity.BeginDate = Entity.CheckDatetime;
+                    gtEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    gtEntity.Cause = Entity.RecordRemarks;
+                    gtEntity.Version = 1;
+                    gtEntity.Hours = Entity.Hours == null ? 0 : Convert.ToDecimal(Entity.Hours.Value);
+                    gtEntity.GooutType = Enumerator.emGooutType.Goout;
+                    gtEntity.GooutHoursText = Enumerator.emGooutDate.Hour;
+                    gtEntity.EndDate = Convert.ToDateTime(Entity.CheckDatetime.ToString()).AddHours(Entity.Hours == null ? 0.0 : Convert.ToDouble(Entity.Hours.Value));
+                    gtEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Open;
+                    gtEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    gtEntity.CreatorId = Entity.CreatorId;
+                    gtEntity.CreateDate = DateTime.Now;
+                    gtEntity.Attachment = Entity.RecordPicPath;
+                    var ret1 = manager.Save(gtEntity, CurrentUserId);
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw new Exception(ex.Message.ToString());
+            }
+            return new WebApiResponse() { RecordCount = 1, data = Entity };
+        }
+
+        /// <summary>
         /// 验证是否有请求数据
         /// </summary>
         /// <param name="currentUserId"></param>

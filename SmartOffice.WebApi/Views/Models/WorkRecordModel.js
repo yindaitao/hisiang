@@ -549,6 +549,36 @@ define([], function () {
 					}
 				}
 			}, self.RecordIsEffective);
+			
+			//是否外勤打卡
+			self.IsGooutWRecord = ko.observable(entity.IsGooutWRecord);
+			self.IsGooutWRecord.subscribe(function (oldValue) {
+				//todo
+			}, self.IsGooutWRecord, "beforeChange");
+			self.IsGooutWRecord.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsGooutWRecord);
+			
+			//外出时长
+			self.Hours = ko.observable(entity.Hours);
+			self.Hours.subscribe(function (oldValue) {
+				//todo
+			}, self.Hours, "beforeChange");
+			self.Hours.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Hours);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
