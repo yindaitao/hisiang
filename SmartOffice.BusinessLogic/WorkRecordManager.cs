@@ -72,6 +72,7 @@ namespace SmartOffice.BusinessLogic
                 }
                 if (Entity.IsGooutWRecord == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
+                    var user = EmployeeManager.GetEmployee(CurrentUserId);
                     var manager = new GooutManager();
                     var gtEntity = new Goout();
                     gtEntity.DocEntry = manager.GetMaxDocEntry();
@@ -88,7 +89,11 @@ namespace SmartOffice.BusinessLogic
                     gtEntity.EndDate = Convert.ToDateTime(Entity.CheckDatetime.ToString()).AddHours(Entity.Hours == null ? 0.0 : Convert.ToDouble(Entity.Hours.Value));
                     gtEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Open;
                     gtEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    gtEntity.CompanyId = Entity.CompanyId;
                     gtEntity.CreatorId = Entity.CreatorId;
+                    gtEntity.Creator = user.EmployeeName;
+                    gtEntity.InvCompanyId = user.InvCompanyId;
+                    gtEntity.OrganizationCode = user.OrganizationCode;
                     gtEntity.CreateDate = DateTime.Now;
                     gtEntity.Attachment = Entity.RecordPicPath;
                     var ret1 = manager.Save(gtEntity, CurrentUserId);
