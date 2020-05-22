@@ -32,6 +32,7 @@
                                             <th width="100" data-field="EndDate">结束时间</th>
                                             <th width="60" data-field="Hours">时长</th>
                                             <th width="60" data-field="ExtraWorkHoursText" data-emtype="Yes" data-emname="emExtraWorkDate">单位</th>
+                                            <th width="80" data-field="Compensate" data-emtype="Yes" data-emname="emCompensate">置换方式</th>
                                             <th width="160" data-field="InvCompanyName">所属公司</th>
                                             <th width="100" data-field="OrganizationName">部门名称</th>
                                             <th width="130" data-field="Approvers">审批人</th>
@@ -57,6 +58,10 @@
                                             <td width="60">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emExtraWorkDate,optionsText:'Name',optionsValue:'Code',value:ExtraWorkHoursText" />
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emCompensate,optionsText:'Name',optionsValue:'Code',value:Compensate" />
                                             </td>
                                             <td width="160" data-bind="text:InvCompanyName"></td>
                                             <td width="100" data-bind="text:OrganizationName"></td>
