@@ -69,6 +69,9 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
             //是否显示提示信息
             self.IsShowToast = ko.observable(false);
 
+            //标记
+            self.IsChangeShifts = ko.observable('No');
+
             //ViewModel初始化
             self.initialize = function () {
                 try {

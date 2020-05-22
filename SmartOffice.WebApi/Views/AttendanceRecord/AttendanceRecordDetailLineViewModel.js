@@ -78,6 +78,9 @@ define(['Enumerator', 'AttendanceRecordModel'],
                     Parameter: {
                         Conditions: [
                             { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry }
+                        ],
+                        Sorts: [
+                            { FieldName: "ARDate", type: "Descending" }
                         ]
                     }
                 };

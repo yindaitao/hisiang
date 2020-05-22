@@ -65,7 +65,7 @@ namespace SmartOffice.BusinessLogic
                 try
                 {
                     var user = UserManager.GetUser(currentUserId);
-                    string strSql = "exec P_ValidateLeaveBeforeSave '" + entity.BeginDate + "','" + entity.EndDate + "','" + MagicBox.Common.ConvertEx.GetEnumValue<Enumerator.emLeaveDate>(entity.LeaveHoursText) + "'," + entity.LeaveHours + "," + currentUserId + ",'" + MagicBox.Common.ConvertEx.GetEnumValue<Enumerator.emYesOrNo>(entity.IsChangeShifts) + "','" + entity.HolidayType + "','" + MagicBox.Common.ConvertEx.GetEnumValue<Enumerator.emYesOrNo>(entity.Approve) + "','" + MagicBox.Common.ConvertEx.GetEnumValue<Enumerator.emApproveStatus>((entity.ApproveStatus is null) ? MagicBox.Core.Data.Enumerator.emApproveStatus.Pending : entity.ApproveStatus.Value) + "','" + user.CompanyId + "'";
+                    string strSql = "exec P_ValidateLeaveBeforeSave '" + entity.BeginDate + "','" + entity.EndDate + "','" + MagicBox.Common.ConvertEx.GetEnumValue<Enumerator.emLeaveDate>(entity.LeaveHoursText) + "'," + entity.LeaveHours + "," + currentUserId + ",'" + MagicBox.Common.ConvertEx.GetEnumValue<Enumerator.emYesOrNo>(entity.IsChangeShifts) + "','" + entity.HolidayType + "','" + MagicBox.Common.ConvertEx.GetEnumValue<Enumerator.emYesOrNo>(entity.Approve) + "','" + MagicBox.Common.ConvertEx.GetEnumValue<Enumerator.emApproveStatus>((entity.ApproveStatus is null) ? MagicBox.Core.Data.Enumerator.emApproveStatus.Pending : entity.ApproveStatus.Value) + "','" + user.CompanyId + "','" + entity.Attachment + "'";
                     var tab = parser.ExecuteDataTable(strSql);
                     if (tab == null || tab.Rows.Count <= 0)
                     {
