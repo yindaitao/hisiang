@@ -539,6 +539,8 @@
     <Content Include="Views\Question\QuestionList.html" />
     <Content Include="Views\Question\QuestionListViewModel.js" />
     <Content Include="Views\Question\QuestionViewModel.js" />
+    <Content Include="Views\WorkRecord\WorkRecord.html" />
+    <Content Include="Views\WorkRecord\WorkRecordViewModel.js" />
     <Content Include="Views\WorkReport\WorkReport.css" />
     <Content Include="Views\WorkReport\WorkReport.html" />
     <Content Include="Views\WorkReport\WorkReportList.html" />

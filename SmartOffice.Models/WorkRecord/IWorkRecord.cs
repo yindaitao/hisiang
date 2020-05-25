@@ -7,7 +7,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 出勤记录（工作记录）
     /// </summary>
-    public interface IWorkRecord : IBusinessObjectBase , IDocument
+    public interface IWorkRecord : IBusinessObjectBase , IDocument, IApprove
     {
         #region properties
         
@@ -40,6 +40,11 @@ namespace SmartOffice.Models
         /// 部门名称
         /// </summary>
         System.String  OrganizationName { get; set; }
+        
+        /// <summary>
+        /// 审批次数
+        /// </summary>
+        System.Int32?  ApprovalCount { get; set; }
         
         /// <summary>
         /// 数据来源

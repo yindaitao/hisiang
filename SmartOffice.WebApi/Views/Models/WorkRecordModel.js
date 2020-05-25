@@ -295,6 +295,81 @@ define([], function () {
 				}
 			}, self.DocStatus);
 			
+			//审批
+			self.Approve = ko.observable(entity.Approve);
+			self.Approve.subscribe(function (oldValue) {
+				//todo
+			}, self.Approve, "beforeChange");
+			self.Approve.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Approve);
+			
+			//审批状态
+			self.ApproveStatus = ko.observable(entity.ApproveStatus);
+			self.ApproveStatus.subscribe(function (oldValue) {
+				//todo
+			}, self.ApproveStatus, "beforeChange");
+			self.ApproveStatus.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ApproveStatus);
+			
+			//审批意见
+			self.ApproveComments = ko.observable(entity.ApproveComments);
+			self.ApproveComments.subscribe(function (oldValue) {
+				//todo
+			}, self.ApproveComments, "beforeChange");
+			self.ApproveComments.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ApproveComments);
+			
+			//审批流水号
+			self.ApproveNoteEntry = ko.observable(entity.ApproveNoteEntry);
+			self.ApproveNoteEntry.subscribe(function (oldValue) {
+				//todo
+			}, self.ApproveNoteEntry, "beforeChange");
+			self.ApproveNoteEntry.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ApproveNoteEntry);
+			
+			//审批次数
+			self.ApprovalCount = ko.observable(entity.ApprovalCount);
+			self.ApprovalCount.subscribe(function (oldValue) {
+				//todo
+			}, self.ApprovalCount, "beforeChange");
+			self.ApprovalCount.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ApprovalCount);
+			
 			//数据来源
 			self.DataFrom = ko.observable(entity.DataFrom);
 			self.DataFrom.subscribe(function (oldValue) {

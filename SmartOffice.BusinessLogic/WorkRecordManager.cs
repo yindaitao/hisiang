@@ -1,6 +1,7 @@
 ﻿using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
 using MagicBox.Core;
+using MagicBox.Log;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,46 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class WorkRecordManager : DocumentData<WorkRecord>
     {
+        public WorkRecordManager()
+        {
+            ApproveObjectEvent += WorkRecordManager_ApproveObjectEvent;
+        }
+
+        private void WorkRecordManager_ApproveObjectEvent(WorkRecord entity, FlowEntity flowEntity)
+        {
+            try
+            {
+                flowEntity.BusinessObjectName = "WorkRecord";
+                flowEntity.BusinessObjectType = "WorkRecordViewModel";
+                flowEntity.BusienssObjectHtml = "Views/WorkRecord/WorkRecord.html";
+
+                var content = approveContent(entity);
+                flowEntity.RequestContent = content;
+
+
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
+
+        private string approveContent(WorkRecord entity)
+        {
+            var content = string.Empty;
+            var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
+            var creator = UserManager.GetUser(entity.CreatorId).UserName;
+            //审核内容
+            content = $@"外勤审批       外勤人员：{creator}                                        
+                                        外勤单号：{entity.DocEntry.ToString()};
+                                        外出时间：{entity.CheckDatetime.ToString("yyyy-MM-dd HH:mm:ss.fff")}
+                                        外出地点：{entity.RecordAddress.ToString()}
+                                        外勤原因：{entity.RecordRemarks}
+                                        提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}
+                                        ";
+            return content;
+        }
+
         /// <summary>
         /// 保存
         /// </summary>
@@ -62,47 +103,21 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse SaveWithGooutRequest(WorkRecord Entity, int CurrentUserId)
         {
             var parser = new BusinessObjectParser();
-            parser.BeginTransaction();
             try
             {
-                var ret = parser.Save<WorkRecord>(Entity);
-                if (!ret.ResultFlag)
-                {
-                    throw new Exception(ret.ResultMessage.ToString());
-                }
                 if (Entity.IsGooutWRecord == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
-                    var user = EmployeeManager.GetEmployee(CurrentUserId);
-                    var manager = new GooutManager();
-                    var gtEntity = new Goout();
-                    gtEntity.DocEntry = manager.GetMaxDocEntry();
-                    gtEntity.DocNum = gtEntity.DocEntry.ToString();
-                    gtEntity.UIStatus = Enumerator.emUIStatus.New;
-                    gtEntity.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                    gtEntity.BeginDate = Entity.CheckDatetime;
-                    gtEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                    gtEntity.Cause = Entity.RecordRemarks;
-                    gtEntity.Version = 1;
-                    gtEntity.Hours = Entity.Hours == null ? 0 : Convert.ToDecimal(Entity.Hours.Value);
-                    gtEntity.GooutType = Enumerator.emGooutType.Goout;
-                    gtEntity.GooutHoursText = Enumerator.emGooutDate.Hour;
-                    gtEntity.EndDate = Convert.ToDateTime(Entity.CheckDatetime.ToString()).AddHours(Entity.Hours == null ? 0.0 : Convert.ToDouble(Entity.Hours.Value));
-                    gtEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Open;
-                    gtEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                    gtEntity.CompanyId = Entity.CompanyId;
-                    gtEntity.CreatorId = Entity.CreatorId;
-                    gtEntity.Creator = user.EmployeeName;
-                    gtEntity.InvCompanyId = user.InvCompanyId;
-                    gtEntity.OrganizationCode = user.OrganizationCode;
-                    gtEntity.CreateDate = DateTime.Now;
-                    gtEntity.Attachment = Entity.RecordPicPath;
-                    var ret1 = manager.Save(gtEntity, CurrentUserId);
+                    Entity.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    Entity.ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
                 }
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                else
+                {
+                    Entity.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                }
+                SaveInApprove(parser, Entity, CurrentUserId);
             }
             catch (Exception ex)
             {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
                 throw new Exception(ex.Message.ToString());
             }
             return new WebApiResponse() { RecordCount = 1, data = Entity };

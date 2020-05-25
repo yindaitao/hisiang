@@ -52,6 +52,7 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new LeaveManager();
                 //请假添加前验证
+                #region 请假添加前验证
                 if (Entity.UIStatus == Enumerator.emUIStatus.New)
                 {
                     var response = manager.ValidateBeforeSave(Entity, CurrentUserId);
@@ -60,6 +61,8 @@ namespace SmartOffice.WebApi.Controllers
                         return response;
                     }
                 }
+                #endregion
+
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
