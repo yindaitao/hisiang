@@ -231,6 +231,7 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
                     self[obj()]();
                 };
                 self.HRCancel = function () {
+                    self.Leave.ISHRCancel("Yes");
                     self.cancelEvent();
                 };
             }
@@ -359,6 +360,9 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Leave, response.data, self.Leave);
                                             toastr.success('作废成功!');
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
                                             self.closing();
                                         }
                                         else {
