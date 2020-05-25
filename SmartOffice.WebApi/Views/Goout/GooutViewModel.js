@@ -256,6 +256,7 @@ define(['Enumerator', 'GooutModel','DataAuthorizationModel'],
                     self[obj()]();
                 };
                 self.HRCancel = function () {
+                    self.Goout.ISHRCancel("Yes");
                     self.cancelEvent();
                 };
             }
@@ -533,6 +534,9 @@ define(['Enumerator', 'GooutModel','DataAuthorizationModel'],
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Goout, response.data, self.Goout);
                                             toastr.success('作废成功!');
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
                                             self.closing();
                                         }
                                         else {

@@ -208,6 +208,7 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
                     self[obj()]();
                 };
                 self.HRCancel = function () {
+                    self.Trip.ISHRCancel("Yes");
                     self.cancelEvent();
                 };
             }
@@ -272,6 +273,9 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Trip, response.data, self.Trip);
                                             toastr.success('作废成功!');
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
                                             self.closing();
                                         }
                                         else {

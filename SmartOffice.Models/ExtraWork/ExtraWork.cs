@@ -366,6 +366,27 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否HR作废
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ISHRCancel", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo ISHRCancel
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("ISHRCancel"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("ISHRCancel", value); }
+        }
+        
+        /// <summary>
+        /// HR作废理由
+        /// </summary>
+        [PropertyMapping(FieldName = "HRCancelReason", DbType = typeof(String))]
+        public System.String HRCancelReason
+        {
+            get { return this.GetPropertyValue<System.String>("HRCancelReason"); }
+            set { this.SetPropertyValue<System.String>("HRCancelReason", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

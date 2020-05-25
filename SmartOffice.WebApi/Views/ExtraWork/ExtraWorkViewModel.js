@@ -358,6 +358,7 @@ define(['Enumerator', 'ExtraWorkModel','DataAuthorizationModel'],
                     self[obj()]();
                 };
                 self.HRCancel = function () {
+                    self.ExtraWork.ISHRCancel("Yes");
                     self.cancelEvent();
                 };
             }
@@ -379,6 +380,9 @@ define(['Enumerator', 'ExtraWorkModel','DataAuthorizationModel'],
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.ExtraWork, response.data, self.ExtraWork);
                                             toastr.success('作废成功!');
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
                                             self.closing();
                                         }
                                         else {

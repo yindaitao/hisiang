@@ -91,6 +91,16 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  Attachment { get; set; }
         
+        /// <summary>
+        /// 是否HR作废
+        /// </summary>
+        Enumerator.emYesOrNo  ISHRCancel { get; set; }
+        
+        /// <summary>
+        /// HR作废理由
+        /// </summary>
+        System.String  HRCancelReason { get; set; }
+        
         #endregion
         #region Collection
 		
