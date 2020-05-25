@@ -81,7 +81,13 @@ define(['Enumerator', 'AttendanceRecordModel'],
                         ],
                         Sorts: [
                             { FieldName: "ARDate", type: "Descending" }
-                        ]
+                        ],
+                        ChildCriterias: [{
+                            BusinessObjectSearchType: 'Filter',
+                            BusinessObjectTypeName: 'AttendanceRecordTotalLine',
+                            Conditions: [],
+                            Sorts: [{ FieldName: "ARDate", type: "Descending" }]
+                        }]
                     }
                 };
                 Common.Utilities.ajax("api/AttendanceRecord/GetRecordsArr", JSON.stringify(criteria), function (response) {
