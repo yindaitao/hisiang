@@ -78,6 +78,7 @@ define(['Enumerator'],
                             state: "",
                             Callback: function (state, module) {
                                 app.loading(false);
+                                self.EditOptions([]);
                             }
                         }
                     };
@@ -135,6 +136,7 @@ define(['Enumerator'],
                                 toastr.success('保存成功!');
                             }
                         }, function (error) {
+                            self.EditOptions([]);
                             app.message(error.responseJSON.ExceptionMessage);
                         });
                     } catch (e) {
@@ -180,6 +182,7 @@ define(['Enumerator'],
                             state: "",
                             Callback: function (state, module) {
                                 app.loading(false);
+                                self.EditOptions([]);
                             }
                         }
                     };
@@ -187,6 +190,7 @@ define(['Enumerator'],
                     self.EmpBaseSalaryGridView.dataLoading(args);
                     self.isEnable(false);
                     //app.loading(false);
+                    self.EditOptions([]);
                 };
 
                 //刷新按钮
@@ -211,12 +215,14 @@ define(['Enumerator'],
                             state: "",
                             Callback: function (state, module) {
                                 app.loading(false);
+                                self.EditOptions([]);
                             }
                         }
                     };
                     self.EmpBaseSalaryGridView.dataLoading(args);
                     app.loading(true);
                     self.isEnable(false);
+                    self.EditOptions([]);
                 };
             }
             //薪资类型选择改变
@@ -249,12 +255,14 @@ define(['Enumerator'],
                         state: "",
                         Callback: function (state, module) {
                             app.loading(false);
+                            self.EditOptions([]);
                         }
                     }
                 };
                 self.EmpBaseSalaryGridView.dataLoading(args);
                 app.loading(true);
                 self.isEnable(false);
+                self.EditOptions([]);
             };
             //关闭
             self.closing = function (data, event) {

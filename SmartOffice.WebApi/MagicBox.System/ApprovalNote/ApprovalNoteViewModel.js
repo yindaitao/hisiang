@@ -183,6 +183,8 @@ define(['Enumerator', 'ApprovalNoteModel'],
             //打开原始单据
             self.openSourceOrderEvent = function () {
                 try {
+                    console.log("看下怎么回事儿");
+                    console.log(self.ApprovalNote);
                     var businessOrderNo = self.ApprovalNote.BusinessOrderNo();
                     var businessObjectName = self.ApprovalNote.BusinessObjectName();
                     var businessObjectType = self.ApprovalNote.BusinessObjectType();
