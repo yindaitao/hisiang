@@ -106,9 +106,6 @@ define(['Enumerator', 'SalaryModel'],
                 Common.Utilities.ajax("api/Salary/GetSalaryLines", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
                         ko.utils.arrayForEach(response.data, function (item, index) {
-                            console.log("看书数据");
-                            console.log(item);
-                            console.log(index);
                             if (item.SalaryType === SalaryType.substr(0, 1)) {
                                 Common.Utilities.InitNewObject(myModel.Salary, item, self.Salary);
                             }
