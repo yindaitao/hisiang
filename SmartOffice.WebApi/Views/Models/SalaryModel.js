@@ -23,21 +23,6 @@ define([], function () {
 			
 			self.Status = ko.observable(false);
 
-			//复选框
-			self.Choosed = ko.observable(entity.Choosed);
-			self.Choosed.subscribe(function (oldValue) {
-				//todo
-			}, self.Choosed, "beforeChange");
-			self.Choosed.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original") {
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Choosed);
-
 			
 			//单据编号
 			self.DocEntry = ko.observable(entity.DocEntry);
@@ -607,6 +592,21 @@ define([], function () {
 					}
 				}
 			}, self.SolutionName);
+			
+			//薪资类型
+			self.SalaryType = ko.observable(entity.SalaryType);
+			self.SalaryType.subscribe(function (oldValue) {
+				//todo
+			}, self.SalaryType, "beforeChange");
+			self.SalaryType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SalaryType);
 			
 			//是否发送工资条
 			self.IsSendSS = ko.observable(entity.IsSendSS);

@@ -662,6 +662,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                         return true;
                                     }
                                     return false;
+                                },
+                                SalaryType: function () {
+                                    return self.currentSalaryType();
                                 }
                             },
                             callback: function () {

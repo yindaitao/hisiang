@@ -62,6 +62,11 @@ namespace SmartOffice.Models
         System.String  SolutionName { get; set; }
         
         /// <summary>
+        /// 薪资类型
+        /// </summary>
+        System.String  SalaryType { get; set; }
+        
+        /// <summary>
         /// 是否发送工资条
         /// </summary>
         Enumerator.emYesOrNo  IsSendSS { get; set; }

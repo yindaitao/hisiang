@@ -80,14 +80,17 @@ define(['Enumerator', 'SalaryModel'],
                 var employeeId = null;
                 var year = null;
                 var month = null;
+                var SalaryType = ''
                 if (value === null) {
                     employeeId = options.baseObject.EmployeeId();
                     year = options.baseObject.Year();
                     month = options.baseObject.Month();
+                    SalaryType = options.baseObject.SalaryType();
                 } else {
                     employeeId = value.EmployeeId;
                     year = value.Year;
                     month = value.Month;
+                    SalaryType = value.SalaryType;
                 }
 
                 var criteria = {
@@ -102,7 +105,14 @@ define(['Enumerator', 'SalaryModel'],
                 };
                 Common.Utilities.ajax("api/Salary/GetSalaryLines", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
-                        Common.Utilities.InitNewObject(myModel.Salary, response.data[0], self.Salary);
+                        ko.utils.arrayForEach(response.data, function (item, index) {
+                            console.log("看书数据");
+                            console.log(item);
+                            console.log(index);
+                            if (item.SalaryType === SalaryType.substr(0, 1)) {
+                                Common.Utilities.InitNewObject(myModel.Salary, item, self.Salary);
+                            }
+                        });
                     }
                     flagData(true);
                 }, function (error) {

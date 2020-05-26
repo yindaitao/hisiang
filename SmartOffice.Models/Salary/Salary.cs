@@ -249,6 +249,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 薪资类型
+        /// </summary>
+        [PropertyMapping(FieldName = "SalaryType", DbType = typeof(String), IsLink = true, LinkTable = "SalarySolution", ShowField = "SalaryType", LeftField = "SolutionId", RightField = "DocEntry")]
+        public System.String SalaryType
+        {
+            get { return this.GetPropertyValue<System.String>("SalaryType"); }
+            set { this.SetPropertyValue<System.String>("SalaryType", value); }
+        }
+        
+        /// <summary>
         /// 是否发送工资条
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
