@@ -148,19 +148,6 @@ namespace SmartOffice.BusinessLogic
                             }
                             #endregion
 
-                            #region 获取本人该天的工作时长
-                            cri = new Criteria();
-                            con = cri.Conditions.New();
-                            con.FieldName = "CONVERT(varchar(10),ScheduleDate,21)";
-                            con.Operation = emOperateSymbol.EQUAL;
-                            con.ConditionValue = "CONVERT(varchar(10)," + entity.CreateDate + ",21)";
-                            con.Relationship = Relationship.AND;
-                            con = cri.Conditions.New();
-                            con.FieldName = "UserId";
-                            con.Operation = emOperateSymbol.EQUAL;
-                            con.ConditionValue = entity.CreatorId;
-                            #endregion
-
                             #region 累加假期剩余量,先查询，更新数据再保存
                             cri = new Criteria();
                             con = cri.Conditions.New();

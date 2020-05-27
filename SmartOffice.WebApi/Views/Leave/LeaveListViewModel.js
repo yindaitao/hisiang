@@ -105,6 +105,7 @@ define(['Enumerator', 'LeaveModel', 'LeaveViewModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
+                    self.Conditions = [];
                     var fieldName = columnName.Code;
                     var Conditions = self.Conditions;
                     if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
@@ -112,8 +113,44 @@ define(['Enumerator', 'LeaveModel', 'LeaveViewModel'],
                     } else {
                         var thCond = { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue };
                         Conditions = Common.Utilities.ConnectConditions(Conditions, thCond);
+                        self.Conditions = Common.Utilities.ConnectConditions(self.Conditions, thCond);
                     }
 
+                    //gridView 加载数据
+                    self.LeaveListGridView.dataLoading({
+                        url: "api/Leave/GetRecords",
+                        model: myLeaveModel.Leave,
+                        models: self.LeaveList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: Conditions,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //时间区间查找时间
+            self.seTimeSearchEvent = function (columnName, Stime, Etime) {
+                try {
+
+                    self.Conditions=[];
+                    var fieldName = columnName.Code;
+                    var Conditions = self.Conditions;
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(Stime) || Common.Utilities.isEmpty(Etime)) {
+                        Conditions;
+                    } else {
+                        var thCondS = { FieldName: fieldName, Operation: "GRATER_EQUAL", ConditionValue: Stime, Relationship: "AND" };
+                        var thCondE = { FieldName: fieldName, Operation: "LESS_EQUAL", ConditionValue: Etime, Relationship: "AND" };
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCondS);
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCondE);
+                        self.Conditions = Common.Utilities.ConnectConditions(self.Conditions, thCondS);
+                        self.Conditions = Common.Utilities.ConnectConditions(self.Conditions, thCondE);
+                    }
                     //gridView 加载数据
                     self.LeaveListGridView.dataLoading({
                         url: "api/Leave/GetRecords",

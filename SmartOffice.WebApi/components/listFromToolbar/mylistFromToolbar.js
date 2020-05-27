@@ -4,8 +4,42 @@ var myListFromToolbarViewModel = function (params) {
 
     self.modelId = params.element;
 
+    self.modelKey = ko.observable(params.element + "-datesearch");
+
     //加载枚举
     $.getScript('/Common/Enumerator.js').done(function (succ) { }).fail(function (err) { });
+
+
+
+    //setTimeout(function () {
+    //}, 5000);
+
+    self.Init = function () {
+        $('#' + self.modelKey()).lrdate({
+            dfdata: [
+                { name: '今天', begin: function () { return top.mbox.getDate('yyyy-MM-dd 00:00:00') }, end: function () { return top.mbox.getDate('yyyy-MM-dd 23:59:59') } },
+                { name: '近7天', begin: function () { return top.mbox.getDate('yyyy-MM-dd 00:00:00', 'd', -6) }, end: function () { return top.mbox.getDate('yyyy-MM-dd 23:59:59') } },
+                { name: '近1个月', begin: function () { return top.mbox.getDate('yyyy-MM-dd 00:00:00', 'm', -1) }, end: function () { return top.mbox.getDate('yyyy-MM-dd 23:59:59') } },
+                { name: '近3个月', begin: function () { return top.mbox.getDate('yyyy-MM-dd 00:00:00', 'm', -3) }, end: function () { return top.mbox.getDate('yyyy-MM-dd 23:59:59') } }
+            ],
+            // 月
+            mShow: false,
+            premShow: false,
+            // 季度
+            jShow: false,
+            prejShow: false,
+            // 年
+            ysShow: false,
+            yxShow: false,
+            preyShow: false,
+            yShow: false,
+            // 默认
+            dfvalue: '1',
+            selectfn: function (begin, end) {
+                params.seTimeSearchEvent(self.currentSearchField(), begin, end);
+            }
+        });
+    };
 
     //窗体ID
     self.FormUuid = ko.observable(self.modelId.split('-')[0]);
@@ -19,6 +53,8 @@ var myListFromToolbarViewModel = function (params) {
 
     //下拉绑定枚举
     self.DropDownOptions = ko.observable([]);
+
+
 
     //添加按钮
     self.myNewEvent = function () {
@@ -116,6 +152,7 @@ var myListFromToolbarViewModel = function (params) {
                 self.DropOrInput("Input");
                 return false;
             }
+            //枚举选项
             if (thisFormfields[selectIndex].emType === "Yes") {
                 self.DropOrInput("Drop");
                 self.DropDownOptions(Enumerator[thisFormfields[selectIndex].emName]());
@@ -124,7 +161,13 @@ var myListFromToolbarViewModel = function (params) {
                 self.currentFieldValue("");
                 self.DropOrInput("Input");
             }
-
+            //时间区间查询
+            if (thisFormfields[selectIndex].IsSEDatetime === "Yes") {
+                self.IsStartEndDateTime(true);
+                self.Init();
+            } else {
+                self.IsStartEndDateTime(false);
+            }
         };
         self.emSelectedValue = ko.observable();
         //枚举选项改变时触发
@@ -169,6 +212,12 @@ var myListFromToolbarViewModel = function (params) {
         }
     }
 
+    //时间区间查询
+    {
+        self.IsStartEndDateTime = ko.observable(false);
+
+    }
+
     //高级查询
     {
         self.isAdvancedSearchButton = ko.observable(params.advancedSearchEvent);
@@ -177,18 +226,32 @@ var myListFromToolbarViewModel = function (params) {
         var getGridViewFields = function () {
 
             var tds = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr:first > th");
-            var fields = [{ Code: "", Name: "", emType: "", emName: "" }];
+            var fields = [];
             var name;
             for (var i = 0; i < tds.length; i++) {
+                var _field = { Code: "", Name: "", emType: "", emName: "", IsSEDatetime: "" };
                 var name = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ") > div").attr("data-field");
                 var emtype = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ") > div").attr("data-emtype");
                 var emname = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ") > div").attr("data-emname");
+                var isqjtime = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ") > div").attr("data-flag");
                 var description = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ")").text().trim();
                 if (description === "#" || description === '') continue;
 
                 if (emtype === undefined || emtype === '' || emtype === null) { emtype = "No"; }
                 if (emname === undefined || emname === '' || emname === null) { emname = ""; }
-                fields.push({ Code: name, Name: description, emType: emtype, emName: emname });
+                //fields.push({ Code: name, Name: description, emType: emtype, emName: emname });
+                _field.Code = name;
+                _field.Name = description;
+                _field.emType = emtype;
+                _field.emName = emname;
+
+                if (isqjtime === undefined || isqjtime === '' || isqjtime === null) {
+                    _field.IsSEDatetime = "No";
+                }
+                if (isqjtime === "Yes") {
+                    _field.IsSEDatetime = "Yes";
+                }
+                fields.push(_field);
             }
             return fields;
         }
@@ -371,4 +434,6 @@ var myListFromToolbarViewModel = function (params) {
     self.myGridSettingEvent = function () {
         return params.gridSettingEvent();
     }
-}
+};
+
+
