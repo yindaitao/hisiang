@@ -271,6 +271,11 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emYesOrNo IsWaitInvoice { get; set; }
 
+        /// <summary>
+        /// 其他提示
+        /// </summary>
+        System.String OtherTip { get; set; }
+
         #endregion
 
         #region Collection

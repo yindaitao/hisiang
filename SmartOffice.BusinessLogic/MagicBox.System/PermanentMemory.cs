@@ -485,6 +485,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.Enclosure = request.Enclosure;
                                     newObj.EnclosureName = request.EnclosureName;
                                     newObj.IsWaitInvoice = request.IsWaitInvoice;
+                                    newObj.OtherTip = request.OtherTip;
 
                                     foreach (var item in request.PaymentRequestDividingLines)//分摊明细
                                     {
