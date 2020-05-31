@@ -22,6 +22,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
             //模块Id
             self.modelId = options.modelId;
 
+            //
+            self.modelKey = ko.observable(options.modelId);
+
             //Model
             var myModel = new SalaryStatusModel();
 
@@ -181,10 +184,123 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     });
                     app.loading(false);
 
+                    //self.InitjqGrid();
+
                 } catch (e) {
                     app.message(e);
                 }
             };
+            {
+                self.pageInit = function () {
+                    $("#gridTableBody").jqGrid(
+                        {
+                            datatype: "local",
+                            height: 250,
+                            colNames: ['Inv No', 'Date', 'Client', 'Amount', 'Tax', 'Total', 'Notes', 'note1', 'note2', 'note3', 'note4', 'note5', 'note6', 'note7'],
+                            colModel: [
+                                { name: 'id', index: 'id', width: 60, sorttype: "int" },
+                                { name: 'invdate', index: 'invdate', width: 90, sorttype: "date" },
+                                { name: 'name', index: 'name', width: 100 },
+                                { name: 'amount', index: 'amount', width: 80, align: "right", sorttype: "float" },
+                                { name: 'tax', index: 'tax', width: 80, align: "right", sorttype: "float" },
+                                { name: 'total', index: 'total', width: 80, align: "right", sorttype: "float" },
+                                { name: 'note', index: 'note', width: 150, sortable: false },
+                                { name: 'note1', index: 'note1', width: 60, sorttype: "int" },
+                                { name: 'note2', index: 'note2', width: 90, sorttype: "date" },
+                                { name: 'note3', index: 'note3', width: 100 },
+                                { name: 'note4', index: 'note4', width: 80, align: "right", sorttype: "float" },
+                                { name: 'note5', index: 'note5', width: 80, align: "right", sorttype: "float" },
+                                { name: 'note6', index: 'note6', width: 80, align: "right", sorttype: "float" },
+                                { name: 'note7', index: 'note7', width: 150, sortable: false }
+                            ],
+                            multiselect: true,
+                            caption: "Manipulating Array Data"
+                        });
+                    var mydata = [
+                        { id: "1", invdate: "2007-10-01", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "2", invdate: "2007-10-02", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "3", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "4", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "5", invdate: "2007-10-05", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "6", invdate: "2007-09-06", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "7", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "8", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "9", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "10", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "11", invdate: "2007-10-05", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "12", invdate: "2007-09-06", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "13", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "14", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "15", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" }
+                    ];
+                    for (var i = 0; i <= mydata.length; i++) {
+                        jQuery("#gridTableBody").jqGrid('addRowData', i + 1, mydata[i]);
+                    }
+                };
+                self.InitjqGrid = function () {
+                    //表格初始化
+                    $("#gridTableBody").jqGrid({
+                        datatype: "local",
+                        height: $(window).height() - 600 - 178,
+                        //height: 'auto',
+                        autowidth: true,
+                        colModel: [
+                            { name: 'id', index: 'id', width: 60, sorttype: "int", frozen: true },
+                            { name: 'invdate', index: 'invdate', width: 90, sorttype: "date", frozen: true },
+                            { name: 'name', index: 'name', width: 100, frozen: true },
+                            { name: 'amount', index: 'amount', width: 80, align: "right", sorttype: "float" },
+                            { name: 'tax', index: 'tax', width: 80, align: "right", sorttype: "float" },
+                            { name: 'total', index: 'total', width: 80, align: "right", sorttype: "float" },
+                            { name: 'note', index: 'note', width: 150, sortable: false },
+                            { name: 'note1', index: 'note1', width: 60, sorttype: "int" },
+                            { name: 'note2', index: 'note2', width: 90, sorttype: "date" },
+                            { name: 'note3', index: 'note3', width: 100 },
+                            { name: 'note4', index: 'note4', width: 80, align: "right", sorttype: "float" },
+                            { name: 'note5', index: 'note5', width: 80, align: "right", sorttype: "float" },
+                            { name: 'note6', index: 'note6', width: 80, align: "right", sorttype: "float" },
+                            { name: 'note7', index: 'note7', width: 150, sortable: false }
+                        ],
+                        viewrecords: true,
+                        rowNum: 10,
+                        rowList: [10, 20, 30, 40, 50],
+                        pager: "#gridTablePager",
+                        rownumbers: true,
+                        shrinkToFit: false,
+                        gridview: true,
+                        multiselect: false,
+                        autoScroll: false,
+                        altRows: true,//隔行换色
+                        loadComplete: function () {
+                            //$('.ui-jqgrid-bdiv').scrollTop(0);
+                            //$(this).jqGrid('setGridWidth', 28);
+                        }
+                    });
+
+                    var mydata = [
+                        { id: "1", invdate: "2007-10-01", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "2", invdate: "2007-10-02", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "3", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "4", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "5", invdate: "2007-10-05", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "6", invdate: "2007-09-06", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "7", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "8", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "9", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "10", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "11", invdate: "2007-10-05", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "12", invdate: "2007-09-06", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "13", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "14", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
+                        { id: "15", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" }
+                    ];
+                    for (var i = 0; i <= mydata.length; i++) {
+                        jQuery("#gridTableBody").jqGrid('addRowData', i + 1, mydata[i]);
+                    }
+                    $("#gridTableBody").setGridWidth(1000);
+                    $("#gridTableBody").jqGrid('setFrozenColumns');
+                };
+            }
+
             {
 
                 /*薪资方案列表加载*/
