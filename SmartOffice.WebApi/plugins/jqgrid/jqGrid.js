@@ -4755,15 +4755,11 @@
                     if ($t.p.toppager) {
                         top = top + $($t.grid.topDiv).outerHeight();
                     }
-                    console.log('1111111111111111111');
-                    console.log(top);
                     if ($t.p.toolbar[0] === true) {
                         if ($t.p.toolbar[1] !== "bottom") {
                             top = top + $($t.grid.uDiv).outerHeight();
                         }
                     }
-                    console.log('222222222222222222');
-                    console.log(top);
                     $t.grid.fhDiv = $('<div style="position:absolute;left:0px;top:' + top + 'px;height:' + hth + 'px;overflow-y:hidden" class="frozen-div ui-state-default ui-jqgrid-hdiv"></div>');
                     $t.grid.fbDiv = $('<div style="position:absolute;left:0px;top:' + (parseInt(top, 10) + parseInt(hth, 10) + 1) + 'px;overflow-y:hidden" class="frozen-bdiv ui-jqgrid-bdiv"></div>');
                     $("#gview_" + $.jgrid.jqID($t.p.id)).append($t.grid.fhDiv);

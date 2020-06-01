@@ -157,7 +157,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     app.loading(true);
 
                     //gridView 初始化
-                    self.SalaryGridView.initializer({
+                    /*self.SalaryGridView.initializer({
                         objectName: "SalaryGridView",
                         tableId: self.modelId + "-gridview",
                         isAuto: true,
@@ -172,132 +172,130 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 flagData(true);
                             }
                         }
+                    });*/
+
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid({
+                        height: $("#" + self.modelId + "-jqGridPanel").height() - 56,
+                        //height: 'auto',
+                        autowidth: true,
+                        colModel: [],
+                        viewrecords: true,
+                        rowNum: 10,
+                        rowList: [10, 20, 30, 40, 50],
+                        pager: "#" + self.modelId + "-jgridTablePager",//"#gridTablePager",
+                        rownumbers: true,
+                        shrinkToFit: false,
+                        gridview: true,
+                        multiselect: true,
+                        autoScroll: false,
+                        altRows: true,//隔行换色
+                        altclass: "ui-jqgrid-row-backgroundcolor"
                     });
+                    $("#" + self.modelId + "-jgridTableBody").setGridWidth(1000);
 
-                    //gridView 加载数据状态
-                    ko.computed(function () {
-                        var State = self.SalaryGridView.loading();
-                        if (flagData() === true && State === false)
-                            app.loading(false);
-                        else
-                            app.loading(true);
+                    /*监听窗体大小变化*/
+                    $("#" + self.modelId + "Form").resize(function () {
+                        var h1 = $("#" + self.modelId + "Form").height();
+                        var hheader = $("#" + self.modelId + "Form .viewform-header").height();
+                        var hfooter = $("#" + self.modelId + "Form .viewform-footer").height();
+                        $("#" + self.modelId + "-jgridTableBody").setGridHeight(h1 - hheader - hfooter - 56 - 40 - 40);
+                        $("#" + self.modelId + "-jgridTableBody").setGridWidth($("#" + self.modelId + "Form").width() - 22);
                     });
-                    app.loading(false);
-
-                    //self.InitjqGrid();
-
                 } catch (e) {
                     app.message(e);
                 }
             };
             {
-                self.pageInit = function () {
-                    $("#gridTableBody").jqGrid(
-                        {
-                            datatype: "local",
-                            height: 250,
-                            colNames: ['Inv No', 'Date', 'Client', 'Amount', 'Tax', 'Total', 'Notes', 'note1', 'note2', 'note3', 'note4', 'note5', 'note6', 'note7'],
-                            colModel: [
-                                { name: 'id', index: 'id', width: 60, sorttype: "int" },
-                                { name: 'invdate', index: 'invdate', width: 90, sorttype: "date" },
-                                { name: 'name', index: 'name', width: 100 },
-                                { name: 'amount', index: 'amount', width: 80, align: "right", sorttype: "float" },
-                                { name: 'tax', index: 'tax', width: 80, align: "right", sorttype: "float" },
-                                { name: 'total', index: 'total', width: 80, align: "right", sorttype: "float" },
-                                { name: 'note', index: 'note', width: 150, sortable: false },
-                                { name: 'note1', index: 'note1', width: 60, sorttype: "int" },
-                                { name: 'note2', index: 'note2', width: 90, sorttype: "date" },
-                                { name: 'note3', index: 'note3', width: 100 },
-                                { name: 'note4', index: 'note4', width: 80, align: "right", sorttype: "float" },
-                                { name: 'note5', index: 'note5', width: 80, align: "right", sorttype: "float" },
-                                { name: 'note6', index: 'note6', width: 80, align: "right", sorttype: "float" },
-                                { name: 'note7', index: 'note7', width: 150, sortable: false }
-                            ],
-                            multiselect: true,
-                            caption: "Manipulating Array Data"
-                        });
-                    var mydata = [
-                        { id: "1", invdate: "2007-10-01", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "2", invdate: "2007-10-02", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "3", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "4", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "5", invdate: "2007-10-05", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "6", invdate: "2007-09-06", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "7", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "8", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "9", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "10", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "11", invdate: "2007-10-05", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "12", invdate: "2007-09-06", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "13", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "14", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "15", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" }
-                    ];
-                    for (var i = 0; i <= mydata.length; i++) {
-                        jQuery("#gridTableBody").jqGrid('addRowData', i + 1, mydata[i]);
-                    }
+                self.GetRecordsList = function (obj) {
+                    app.loading(true);
+                    var criteria = {
+                        type: "Search",
+                        Parameter: obj
+                    };
+                    console.log("开始加载数据:" + (new Date()).valueOf());
+                    Common.Utilities.ajax("api/Salary/GetSalaryDetailByAccountingCompany", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            console.log("数据加载完成1:" + (new Date()).valueOf());
+                            var colModels = [];
+                            ko.utils.arrayForEach(response.fields, function (item, index) {
+                                if (item.Name === '员工') {
+                                    colModels.push({ name: '员工', index: '员工', width: 60, frozen: true });
+                                }
+                                else if (item.Name === '部门名称') {
+                                    colModels.push({ name: '部门名称', index: '部门名称', width: 118, frozen: true });
+                                }
+                                else if (item.Name === '公司') {
+                                    colModels.push({ name: '公司', index: '公司', width: 225, frozen: true });
+                                }
+                                else if (item.Name === '私人记账') {
+                                    colModels.push({ name: '私人记账', index: '私人记账', width: 80, align: "center", frozen: true });
+                                }
+                                else if (item.Name === '工号' || item.Name === '部门' || item.Name === '记账公司' || item.Name === '记账人') {
+                                    colModels.push({ name: item.Name, index: item.Name, width: 80, align: "center", frozen: true, hidden: true });
+                                }
+                                else {
+                                    colModels.push({ name: item.Name, index: item.Name, width: 80, align: "right", sorttype: "float" });
+                                }
+                            });
+                            console.log("数据加载完成2:" + (new Date()).valueOf());
+                            self.InitjqGrid(colModels, response.data);
+                            console.log("数据加载完成3:" + (new Date()).valueOf());
+                        }
+                    }, function (error) {
+                        throw error;
+                    });
                 };
-                self.InitjqGrid = function () {
+                self.SelectRowItem = {};
+                self.IsSelectRow = ko.observable(false);
+                self.InitjqGrid = function (cols, data) {
+                    $("#" + self.modelId + "-jgridTableBody").GridUnload();
+                    if (!cols) {
+                        cols = [
+                            { name: '员工', index: '员工', width: 60, frozen: true },
+                            { name: '部门名称', index: '部门名称', width: 118, frozen: true },
+                            { name: '公司', index: '公司', width: 225, frozen: true },
+                            { name: '私人记账', index: '私人记账', width: 80, align: "center", frozen: true }
+                        ];
+                        data = [];
+                    }
                     //表格初始化
-                    $("#gridTableBody").jqGrid({
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid({
                         datatype: "local",
-                        height: $(window).height() - 600 - 178,
+                        height: $("#" + self.modelId + "-jqGridPanel").height() - 56,
                         //height: 'auto',
                         autowidth: true,
-                        colModel: [
-                            { name: 'id', index: 'id', width: 60, sorttype: "int", frozen: true },
-                            { name: 'invdate', index: 'invdate', width: 90, sorttype: "date", frozen: true },
-                            { name: 'name', index: 'name', width: 100, frozen: true },
-                            { name: 'amount', index: 'amount', width: 80, align: "right", sorttype: "float" },
-                            { name: 'tax', index: 'tax', width: 80, align: "right", sorttype: "float" },
-                            { name: 'total', index: 'total', width: 80, align: "right", sorttype: "float" },
-                            { name: 'note', index: 'note', width: 150, sortable: false },
-                            { name: 'note1', index: 'note1', width: 60, sorttype: "int" },
-                            { name: 'note2', index: 'note2', width: 90, sorttype: "date" },
-                            { name: 'note3', index: 'note3', width: 100 },
-                            { name: 'note4', index: 'note4', width: 80, align: "right", sorttype: "float" },
-                            { name: 'note5', index: 'note5', width: 80, align: "right", sorttype: "float" },
-                            { name: 'note6', index: 'note6', width: 80, align: "right", sorttype: "float" },
-                            { name: 'note7', index: 'note7', width: 150, sortable: false }
-                        ],
+                        colModel: cols,
                         viewrecords: true,
-                        rowNum: 10,
+                        rowNum: 20,
                         rowList: [10, 20, 30, 40, 50],
-                        pager: "#gridTablePager",
+                        pager: "#" + self.modelId + "-jgridTablePager",//"#gridTablePager",
                         rownumbers: true,
                         shrinkToFit: false,
                         gridview: true,
                         multiselect: false,
                         autoScroll: false,
                         altRows: true,//隔行换色
+                        altclass: "ui-jqgrid-row-backgroundcolor",
                         loadComplete: function () {
-                            //$('.ui-jqgrid-bdiv').scrollTop(0);
-                            //$(this).jqGrid('setGridWidth', 28);
+                            self.IsSelectRow(false);
+                            self.SelectRowItem = {};
+                            app.loading(false);
+                            console.log("数据加载完成4:" + (new Date()).valueOf());
+                        },
+                        onSelectRow: function (rowId, status, e) {
+                            var rowData = $("#" + self.modelId + "-jgridTableBody").jqGrid("getRowData", rowId);
+                            self.SelectRowItem = rowData;
+                            self.IsSelectRow(true);
                         }
                     });
-
-                    var mydata = [
-                        { id: "1", invdate: "2007-10-01", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "2", invdate: "2007-10-02", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "3", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "4", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "5", invdate: "2007-10-05", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "6", invdate: "2007-09-06", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "7", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "8", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "9", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "10", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "11", invdate: "2007-10-05", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "12", invdate: "2007-09-06", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "13", invdate: "2007-10-04", name: "test", note: "note", amount: "200.00", tax: "10.00", total: "210.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "14", invdate: "2007-10-03", name: "test2", note: "note2", amount: "300.00", tax: "20.00", total: "320.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" },
-                        { id: "15", invdate: "2007-09-01", name: "test3", note: "note3", amount: "400.00", tax: "30.00", total: "430.00", note1: "note", note2: "note", note3: "note", note4: "note", note5: "note", note6: "note", note7: "note" }
-                    ];
-                    for (var i = 0; i <= mydata.length; i++) {
-                        jQuery("#gridTableBody").jqGrid('addRowData', i + 1, mydata[i]);
+                    for (var i = 0; i <= data.length; i++) {
+                        $("#" + self.modelId + "-jgridTableBody").jqGrid('addRowData', i + 1, data[i]);
                     }
-                    $("#gridTableBody").setGridWidth(1000);
-                    $("#gridTableBody").jqGrid('setFrozenColumns');
+                    //$("#" + self.modelId + "-jgridTableBody").setGridWidth(1000);
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setFrozenColumns');
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
+                        page: 1
+                    }).trigger("reloadGrid");
                 };
             }
 
@@ -381,20 +379,22 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             date: value,
                             SalaryType: self.currentSalaryType()
                         };
+                        app.loading(true);
+                        self.GetRecordsList(obj);
 
-                        //获取薪资明细
-                        self.fields([]);
-                        self.results([]);
-                        //报表没有参数
-                        var args = {
-                            url: "api/Salary/GetSalaryDetailByAccountingCompany",
-                            type: "POST",
-                            dataType: "json",
-                            contentType: "application/json",
-                            data: JSON.stringify(obj),
-                            issum: true
-                        };
-                        self.SalaryGridView.dataLoading(args);
+                        ////获取薪资明细
+                        //self.fields([]);
+                        //self.results([]);
+                        ////报表没有参数
+                        //var args = {
+                        //    url: "api/Salary/GetSalaryDetailByAccountingCompany",
+                        //    type: "POST",
+                        //    dataType: "json",
+                        //    contentType: "application/json",
+                        //    data: JSON.stringify(obj),
+                        //    issum: true
+                        //};
+                        //self.SalaryGridView.dataLoading(args);
 
                     } catch (e) {
                         app.message(e);
@@ -765,7 +765,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             Models: null,
                             baseObject: {
                                 EmployeeId: function () {
-                                    return self.results()[self.SalaryGridView.selectedRowIndex]["工号"];
+                                    return self.SelectRowItem["工号"];
                                 },
                                 Year: function () {
                                     return self.currentYearMonth().substr(0, 4);
@@ -1952,8 +1952,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         SalaryType: self.currentSalaryType()
                     };
                     app.loading(true);
+                    self.GetRecordsList(obj);
                     //获取薪资明细
-                    self.fields([]);
+                    /*self.fields([]);
                     self.results([]);
                     //报表没有参数
                     var args = {
@@ -1970,7 +1971,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             }
                         }
                     };
-                    self.SalaryGridView.dataLoading(args);
+                    self.SalaryGridView.dataLoading(args);*/
                 };
             }
             /*第二版更改使用*/
@@ -2021,8 +2022,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                         date: self.currentYearMonth(),
                                         SalaryType: self.currentSalaryType()
                                     };
+                                    self.GetRecordsList(obj);
                                     //报表没有参数
-                                    var args = {
+                                    /*var args = {
                                         url: "api/Salary/GetSalaryDetailByAccountingCompany",
                                         type: "POST",
                                         dataType: "json",
@@ -2030,7 +2032,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                         data: JSON.stringify(obj),
                                         issum: true
                                     };
-                                    self.SalaryGridView.dataLoading(args);
+                                    self.SalaryGridView.dataLoading(args);*/
                                     //self.CalcSumNum();
                                 }
                             },
