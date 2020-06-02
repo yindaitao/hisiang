@@ -180,8 +180,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         autowidth: true,
                         colModel: [],
                         viewrecords: true,
-                        rowNum: 15,
-                        rowList: [15, 30, 60, 100, 200, 1000, 10000],
+                        rowNum: 20,
+                        rowList: [20, 50, 100, 200, 1000, 10000],
                         pager: "#" + self.modelId + "-jgridTablePager",//"#gridTablePager",
                         rownumbers: true,
                         shrinkToFit: false,
@@ -195,10 +195,10 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
 
                     /*监听窗体大小变化*/
                     $("#" + self.modelId + "Form").resize(function () {
-                        var h1 = $("#" + self.modelId + "Form").height();
-                        var hheader = $("#" + self.modelId + "Form .viewform-header").height();
-                        var hfooter = $("#" + self.modelId + "Form .viewform-footer").height();
-                        $("#" + self.modelId + "-jgridTableBody").setGridHeight(h1 - hheader - hfooter - 56 - 40 - 40);
+                        var h1 = $("#" + self.modelId + "-WindowContentPanelRow").height();
+                        var hheader = $("#" + self.modelId + "-StatusPanelRow").height();
+                        var hfooter = $("#" + self.modelId + "-ToolBarPanelRow").height();
+                        $("#" + self.modelId + "-jgridTableBody").setGridHeight(h1 - hheader - hfooter - 66);
                         $("#" + self.modelId + "-jgridTableBody").setGridWidth($("#" + self.modelId + "Form").width() - 22);
                     });
                 } catch (e) {
@@ -224,13 +224,13 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 else if (item.Name === '部门名称') {
                                     colModels.push({ name: '部门名称', index: '部门名称', width: 118, frozen: true });
                                 }
-                                else if (item.Name === '公司') {
-                                    colModels.push({ name: '公司', index: '公司', width: 225, frozen: true });
-                                }
+                                //else if (item.Name === '公司') {
+                                //    colModels.push({ name: '公司', index: '公司', width: 225, frozen: true });
+                                //}
                                 else if (item.Name === '私人记账') {
                                     colModels.push({ name: '私人记账', index: '私人记账', width: 80, align: "center", frozen: true });
                                 }
-                                else if (item.Name === '工号' || item.Name === '部门' || item.Name === '记账公司' || item.Name === '记账人') {
+                                else if (item.Name === '工号' || item.Name === '部门' || item.Name === '记账公司' || item.Name === '记账人' || item.Name === '公司') {
                                     colModels.push({ name: item.Name, index: item.Name, width: 80, align: "center", frozen: true, hidden: true });
                                 }
                                 else {
@@ -255,7 +255,6 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         cols = [
                             { name: '员工', index: '员工', width: 60, frozen: true },
                             { name: '部门名称', index: '部门名称', width: 118, frozen: true },
-                            { name: '公司', index: '公司', width: 225, frozen: true },
                             { name: '私人记账', index: '私人记账', width: 80, align: "center", frozen: true }
                         ];
                         data = [];
@@ -268,8 +267,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         autowidth: true,
                         colModel: cols,
                         viewrecords: true,
-                        rowNum: 15,
-                        rowList: [15, 30, 60, 100, 200, 1000, 10000],
+                        rowNum: 20,
+                        rowList: [20, 50, 100, 200, 1000, 10000],
                         pager: "#" + self.modelId + "-jgridTablePager",//"#gridTablePager",
                         rownumbers: true,
                         shrinkToFit: false,
@@ -283,7 +282,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             self.IsSelectRow(false);
                             self.SelectRowItem = {};
                             /*汇总*/
-                            var rows = $("#" + self.modelId + "-jgridTableBody").jqGrid("getRowData"), total_count = 0;
+                            var rows = $("#" + self.modelId + "-jgridTableBody").jqGrid("getRowData");
                             var _row = {};
                             for (var _Name in rows[0]) {
                                 _row[_Name] = rows[0][_Name];
@@ -296,13 +295,10 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     else if (Name === '部门名称') {
                                         _row[Name] = "";
                                     }
-                                    else if (Name === '公司') {
-                                        _row[Name] = "";
-                                    }
                                     else if (Name === '私人记账') {
                                         _row[Name] = "合计:";
                                     }
-                                    else if (Name === '工号' || Name === '部门' || Name === '记账公司' || Name === '记账人' || Name === '备注') {
+                                    else if (Name === '工号' || Name === '部门' || Name === '记账公司' || Name === '记账人' || Name === '备注' || Name === '公司') {
                                         //colModels.push({ name: item.Name, index: item.Name, width: 80, align: "center", frozen: true, hidden: true });
                                     }
                                     else {

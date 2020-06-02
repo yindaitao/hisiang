@@ -88,7 +88,7 @@ namespace SmartOffice.BusinessLogic
                 #endregion
 
                 #region HR 首次作废需要回滚剩余假期带薪假期数量
-                if (entity.UIStatus == Enumerator.emUIStatus.Modify && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.ISHRCancel == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                if (entity.UIStatus == Enumerator.emUIStatus.Modify && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.ISHRCancel == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.ApproveStatus == MagicBox.Core.Data.Enumerator.emApproveStatus.Approved)
                 {
                     //查询请假类型是否带薪
                     var cri = new Criteria();
