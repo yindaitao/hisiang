@@ -206,6 +206,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 }
             };
 
+            //jqGrid列表
             {
                 self.GetRecordsList = function (obj) {
                     app.loading(true);
@@ -348,7 +349,6 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
             }
 
             {
-
                 /*薪资方案列表加载*/
                 self.LoadSalarySolutionList = function (value) {
                     //gridView 加载数据
