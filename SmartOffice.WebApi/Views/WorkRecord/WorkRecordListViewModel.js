@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        WorkRecordModel: "Views/Models/WorkRecordModel"
+        WorkRecordModel: "Views/Models/WorkRecordModel",
+        DataAuthorizationModel: "MagicBox.System/Models/DataAuthorizationModel",
     }
 });
-define(['Enumerator', 'WorkRecordModel'],
-    function (Enumerator, WorkRecordModel) {
+define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
+    function (Enumerator, WorkRecordModel, DataAuthorizationModel) {
         var WorkRecordListViewModel = function (app, options) {
             var self = this;
 
@@ -19,6 +20,12 @@ define(['Enumerator', 'WorkRecordModel'],
 
             //Model
             var myModel = new WorkRecordModel();
+
+            //数据权限
+            var myDataAuthor = new DataAuthorizationModel();
+
+            //数据权限对象
+            self.DataAuthorization = new myDataAuthor.DataAuthorization({});
 
             //列表
             self.WorkRecordGridView = new MagicBox.GridView();
@@ -69,11 +76,40 @@ define(['Enumerator', 'WorkRecordModel'],
                         //    }
                         //}
                     });
-
+                    self.ValidateDataAuthorization();
                 } catch (e) {
                     app.message(e);
                 }
             };
+
+            /*HR补打卡*/
+            {
+                self.ValidateDataAuthorization = function () {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "WorkRecordList", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            Common.Utilities.InitNewObject(myDataAuthor.DataAuthorization, response.data[0], self.DataAuthorization);
+                        }
+                    }, function (error) {
+                        throw error;
+                    });
+                };
+                self.APIController = function (obj) {
+                    self[obj()]();
+                };
+                self.HRCancel = function () {
+                    self.copyEvent1();
+                };
+            }
 
             //添加事件
             self.newEvent = function () {

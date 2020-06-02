@@ -22,6 +22,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
             //模块Id
             self.modelId = options.modelId;
 
+            //
+            self.modelKey = ko.observable(options.modelId);
+
             //Model
             var myModel = new SalaryStatusModel();
 
@@ -154,7 +157,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     app.loading(true);
 
                     //gridView 初始化
-                    self.SalaryGridView.initializer({
+                    /*self.SalaryGridView.initializer({
                         objectName: "SalaryGridView",
                         tableId: self.modelId + "-gridview",
                         isAuto: true,
@@ -169,22 +172,133 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 flagData(true);
                             }
                         }
-                    });
+                    });*/
 
-                    //gridView 加载数据状态
-                    ko.computed(function () {
-                        var State = self.SalaryGridView.loading();
-                        if (flagData() === true && State === false)
-                            app.loading(false);
-                        else
-                            app.loading(true);
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid({
+                        height: $("#" + self.modelId + "-jqGridPanel").height() - 56,
+                        //height: 'auto',
+                        autowidth: true,
+                        colModel: [],
+                        viewrecords: true,
+                        rowNum: 10,
+                        rowList: [10, 20, 30, 40, 50],
+                        pager: "#" + self.modelId + "-jgridTablePager",//"#gridTablePager",
+                        rownumbers: true,
+                        shrinkToFit: false,
+                        gridview: true,
+                        multiselect: true,
+                        autoScroll: false,
+                        altRows: true,//隔行换色
+                        altclass: "ui-jqgrid-row-backgroundcolor"
                     });
-                    app.loading(false);
+                    $("#" + self.modelId + "-jgridTableBody").setGridWidth(1000);
 
+                    /*监听窗体大小变化*/
+                    $("#" + self.modelId + "Form").resize(function () {
+                        var h1 = $("#" + self.modelId + "Form").height();
+                        var hheader = $("#" + self.modelId + "Form .viewform-header").height();
+                        var hfooter = $("#" + self.modelId + "Form .viewform-footer").height();
+                        $("#" + self.modelId + "-jgridTableBody").setGridHeight(h1 - hheader - hfooter - 56 - 40 - 40);
+                        $("#" + self.modelId + "-jgridTableBody").setGridWidth($("#" + self.modelId + "Form").width() - 22);
+                    });
                 } catch (e) {
                     app.message(e);
                 }
             };
+            {
+                self.GetRecordsList = function (obj) {
+                    app.loading(true);
+                    var criteria = {
+                        type: "Search",
+                        Parameter: obj
+                    };
+                    console.log("开始加载数据:" + (new Date()).valueOf());
+                    Common.Utilities.ajax("api/Salary/GetSalaryDetailByAccountingCompany", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            console.log("数据加载完成1:" + (new Date()).valueOf());
+                            var colModels = [];
+                            ko.utils.arrayForEach(response.fields, function (item, index) {
+                                if (item.Name === '员工') {
+                                    colModels.push({ name: '员工', index: '员工', width: 60, frozen: true });
+                                }
+                                else if (item.Name === '部门名称') {
+                                    colModels.push({ name: '部门名称', index: '部门名称', width: 118, frozen: true });
+                                }
+                                else if (item.Name === '公司') {
+                                    colModels.push({ name: '公司', index: '公司', width: 225, frozen: true });
+                                }
+                                else if (item.Name === '私人记账') {
+                                    colModels.push({ name: '私人记账', index: '私人记账', width: 80, align: "center", frozen: true });
+                                }
+                                else if (item.Name === '工号' || item.Name === '部门' || item.Name === '记账公司' || item.Name === '记账人') {
+                                    colModels.push({ name: item.Name, index: item.Name, width: 80, align: "center", frozen: true, hidden: true });
+                                }
+                                else {
+                                    colModels.push({ name: item.Name, index: item.Name, width: 80, align: "right", sorttype: "float" });
+                                }
+                            });
+                            console.log("数据加载完成2:" + (new Date()).valueOf());
+                            self.InitjqGrid(colModels, response.data);
+                            console.log("数据加载完成3:" + (new Date()).valueOf());
+                        }
+                    }, function (error) {
+                        throw error;
+                    });
+                };
+                self.SelectRowItem = {};
+                self.IsSelectRow = ko.observable(false);
+                self.InitjqGrid = function (cols, data) {
+                    $("#" + self.modelId + "-jgridTableBody").GridUnload();
+                    if (!cols) {
+                        cols = [
+                            { name: '员工', index: '员工', width: 60, frozen: true },
+                            { name: '部门名称', index: '部门名称', width: 118, frozen: true },
+                            { name: '公司', index: '公司', width: 225, frozen: true },
+                            { name: '私人记账', index: '私人记账', width: 80, align: "center", frozen: true }
+                        ];
+                        data = [];
+                    }
+                    //表格初始化
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid({
+                        datatype: "local",
+                        height: $("#" + self.modelId + "-jqGridPanel").height() - 56,
+                        //height: 'auto',
+                        autowidth: true,
+                        colModel: cols,
+                        viewrecords: true,
+                        rowNum: 20,
+                        rowList: [10, 20, 30, 40, 50],
+                        pager: "#" + self.modelId + "-jgridTablePager",//"#gridTablePager",
+                        rownumbers: true,
+                        shrinkToFit: false,
+                        gridview: true,
+                        multiselect: false,
+                        autoScroll: false,
+                        altRows: true,//隔行换色
+                        altclass: "ui-jqgrid-row-backgroundcolor",
+                        loadComplete: function () {
+                            self.IsSelectRow(false);
+                            self.SelectRowItem = {};
+                            app.loading(false);
+                            console.log("数据加载完成4:" + (new Date()).valueOf());
+                        },
+                        onSelectRow: function (rowId, status, e) {
+                            var rowData = $("#" + self.modelId + "-jgridTableBody").jqGrid("getRowData", rowId);
+                            self.SelectRowItem = rowData;
+                            self.IsSelectRow(true);
+                        }
+                    });
+                    for (var i = 0; i <= data.length; i++) {
+                        $("#" + self.modelId + "-jgridTableBody").jqGrid('addRowData', i + 1, data[i]);
+                    }
+                    //$("#" + self.modelId + "-jgridTableBody").setGridWidth(1000);
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setFrozenColumns');
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
+                        page: 1
+                    }).trigger("reloadGrid");
+                };
+            }
+
             {
 
                 /*薪资方案列表加载*/
@@ -265,20 +379,22 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             date: value,
                             SalaryType: self.currentSalaryType()
                         };
+                        app.loading(true);
+                        self.GetRecordsList(obj);
 
-                        //获取薪资明细
-                        self.fields([]);
-                        self.results([]);
-                        //报表没有参数
-                        var args = {
-                            url: "api/Salary/GetSalaryDetailByAccountingCompany",
-                            type: "POST",
-                            dataType: "json",
-                            contentType: "application/json",
-                            data: JSON.stringify(obj),
-                            issum: true
-                        };
-                        self.SalaryGridView.dataLoading(args);
+                        ////获取薪资明细
+                        //self.fields([]);
+                        //self.results([]);
+                        ////报表没有参数
+                        //var args = {
+                        //    url: "api/Salary/GetSalaryDetailByAccountingCompany",
+                        //    type: "POST",
+                        //    dataType: "json",
+                        //    contentType: "application/json",
+                        //    data: JSON.stringify(obj),
+                        //    issum: true
+                        //};
+                        //self.SalaryGridView.dataLoading(args);
 
                     } catch (e) {
                         app.message(e);
@@ -649,7 +765,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             Models: null,
                             baseObject: {
                                 EmployeeId: function () {
-                                    return self.results()[self.SalaryGridView.selectedRowIndex]["工号"];
+                                    return self.SelectRowItem["工号"];
                                 },
                                 Year: function () {
                                     return self.currentYearMonth().substr(0, 4);
@@ -1836,8 +1952,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         SalaryType: self.currentSalaryType()
                     };
                     app.loading(true);
+                    self.GetRecordsList(obj);
                     //获取薪资明细
-                    self.fields([]);
+                    /*self.fields([]);
                     self.results([]);
                     //报表没有参数
                     var args = {
@@ -1854,7 +1971,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             }
                         }
                     };
-                    self.SalaryGridView.dataLoading(args);
+                    self.SalaryGridView.dataLoading(args);*/
                 };
             }
             /*第二版更改使用*/
@@ -1905,8 +2022,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                         date: self.currentYearMonth(),
                                         SalaryType: self.currentSalaryType()
                                     };
+                                    self.GetRecordsList(obj);
                                     //报表没有参数
-                                    var args = {
+                                    /*var args = {
                                         url: "api/Salary/GetSalaryDetailByAccountingCompany",
                                         type: "POST",
                                         dataType: "json",
@@ -1914,7 +2032,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                         data: JSON.stringify(obj),
                                         issum: true
                                     };
-                                    self.SalaryGridView.dataLoading(args);
+                                    self.SalaryGridView.dataLoading(args);*/
                                     //self.CalcSumNum();
                                 }
                             },

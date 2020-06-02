@@ -85,31 +85,11 @@
                             </div>
                         </div>
                         <hr />
-                        <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="Salary-gridview">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th width="20"></th>
-                                            <!-- ko foreach:fields-->
-                                            <!--ko if:Name!=='工号'&&Name!=='部门'&&Name!=='记账公司'&&Name!=='记账人'-->
-                                            <th width="80" data-bind="text:Name"></th>
-                                            <!--/ko-->
-                                            <!-- /ko -->
 
-                                        </tr>
-                                    </thead>
-                                    <tbody data-bind="foreach:results">
-                                        <tr>
-                                            <td data-bind="text:$index()+1"></td>
-                                            <!-- ko foreach:$parent.fields-->
-                                            <!--ko if:$data.Name!=='工号'&&$data.Name!=='部门'&&$data.Name!=='记账公司'&&$data.Name!=='记账人'-->
-                                            <td data-bind="text:$parent[$data.Name]"></td>
-                                            <!--/ko-->
-                                            <!-- /ko -->
-                                        </tr>
-                                    </tbody>
-                                </table>
+                        <div class="row Salary-gridview" id="HtmlStringTemplate-jqGridPanel">
+                            <div class="col-sm-12">
+                                <table id="HtmlStringTemplate-jgridTableBody" class="jgridTableBody"></table>
+                                <div id="HtmlStringTemplate-jgridTablePager" class="jgridTablePager"></div>
                             </div>
                         </div>
                     </div>
@@ -136,7 +116,7 @@
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:InsureMakeRequest">社保或公积金报销</button>
                             <!--/ko-->
                             <!-- /ko -->
-                            <button type="button" class="btn btn-success btn-sm" data-bind="click:editSomebodySalaryEvent,enable:SalaryGridView.isSelected ">修改/查看工资数据</button>
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:editSomebodySalaryEvent,enable:IsSelectRow()">修改/查看工资数据</button>
                         </div>
                         <div class="col-sm-4 text-right">
                             <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>

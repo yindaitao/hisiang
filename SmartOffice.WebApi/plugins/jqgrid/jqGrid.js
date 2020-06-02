@@ -77,23 +77,23 @@
         },
         parseDate: function (format, date, newformat, opts) {
             var token = /\\.|[dDjlNSwzWFmMntLoYyaABgGhHisueIOPTZcrU]/g,
-            timezone = /\b(?:[PMCEA][SDP]T|(?:Pacific|Mountain|Central|Eastern|Atlantic) (?:Standard|Daylight|Prevailing) Time|(?:GMT|UTC)(?:[-+]\d{4})?)\b/g,
-            timezoneClip = /[^-+\dA-Z]/g,
-            msDateRegExp = new RegExp("^\/Date\\((([-+])?[0-9]+)(([-+])([0-9]{2})([0-9]{2}))?\\)\/$"),
-            msMatch = ((typeof date === 'string') ? date.match(msDateRegExp) : null),
-            pad = function (value, length) {
-                value = String(value);
-                length = parseInt(length, 10) || 2;
-                while (value.length < length) { value = '0' + value; }
-                return value;
-            },
-            ts = { m: 1, d: 1, y: 1970, h: 0, i: 0, s: 0, u: 0 },
-            timestamp = 0, dM, k, hl,
-            h12to24 = function (ampm, h) {
-                if (ampm === 0) { if (h === 12) { h = 0; } }
-                else { if (h !== 12) { h += 12; } }
-                return h;
-            };
+                timezone = /\b(?:[PMCEA][SDP]T|(?:Pacific|Mountain|Central|Eastern|Atlantic) (?:Standard|Daylight|Prevailing) Time|(?:GMT|UTC)(?:[-+]\d{4})?)\b/g,
+                timezoneClip = /[^-+\dA-Z]/g,
+                msDateRegExp = new RegExp("^\/Date\\((([-+])?[0-9]+)(([-+])([0-9]{2})([0-9]{2}))?\\)\/$"),
+                msMatch = ((typeof date === 'string') ? date.match(msDateRegExp) : null),
+                pad = function (value, length) {
+                    value = String(value);
+                    length = parseInt(length, 10) || 2;
+                    while (value.length < length) { value = '0' + value; }
+                    return value;
+                },
+                ts = { m: 1, d: 1, y: 1970, h: 0, i: 0, s: 0, u: 0 },
+                timestamp = 0, dM, k, hl,
+                h12to24 = function (ampm, h) {
+                    if (ampm === 0) { if (h === 12) { h = 0; } }
+                    else { if (h !== 12) { h += 12; } }
+                    return h;
+                };
             if (opts === undefined) {
                 opts = $.jgrid.formatter.date;
             }
@@ -289,9 +289,9 @@
         },
         cellWidth: function () {
             var $testDiv = $("<div class='ui-jqgrid' style='left:10000px'><table class='ui-jqgrid-btable' style='width:5px;'><tr class='jqgrow'><td style='width:5px;display:block;'></td></tr></table></div>"),
-            testCell = $testDiv.appendTo("body")
-                .find("td")
-                .width();
+                testCell = $testDiv.appendTo("body")
+                    .find("td")
+                    .width();
             $testDiv.remove();
             return Math.abs(testCell - 5) > 0.1;
         },
@@ -305,18 +305,18 @@
                     d = $.data(d);
                 }
                 var self = this,
-                _data = d,
-                _usecase = true,
-                _trim = false,
-                _query = q,
-                _stripNum = /[\$,%]/g,
-                _lastCommand = null,
-                _lastField = null,
-                _orDepth = 0,
-                _negate = false,
-                _queuedOperator = "",
-                _sorting = [],
-                _useProperties = true;
+                    _data = d,
+                    _usecase = true,
+                    _trim = false,
+                    _query = q,
+                    _stripNum = /[\$,%]/g,
+                    _lastCommand = null,
+                    _lastField = null,
+                    _orDepth = 0,
+                    _negate = false,
+                    _queuedOperator = "",
+                    _sorting = [],
+                    _useProperties = true;
                 if (typeof d === "object" && d.push) {
                     if (d.length > 0) {
                         if (typeof d[0] !== "object") {
@@ -444,10 +444,10 @@
                 };
                 this._doSort = function (d, q) {
                     var by = _sorting[q].by,
-                    dir = _sorting[q].dir,
-                    type = _sorting[q].type,
-                    dfmt = _sorting[q].datefmt,
-                    sfunc = _sorting[q].sfunc;
+                        dir = _sorting[q].dir,
+                        type = _sorting[q].type,
+                        dfmt = _sorting[q].datefmt,
+                        sfunc = _sorting[q].sfunc;
                     if (q === _sorting.length - 1) {
                         return self._getOrder(d, by, dir, type, dfmt, sfunc);
                     }
@@ -463,7 +463,7 @@
                 };
                 this._getOrder = function (data, by, dir, type, dfmt, sfunc) {
                     var sortData = [], _sortData = [], newDir = dir === "a" ? 1 : -1, i, ab, j,
-                    findSortKey;
+                        findSortKey;
 
                     if (type === undefined) { type = "text"; }
                     if (type === 'float' || type === 'number' || type === 'currency' || type === 'numeric') {
@@ -518,8 +518,8 @@
                 };
                 this._getGroup = function (data, by, dir, type, dfmt) {
                     var results = [],
-                    group = null,
-                    last = null, val;
+                        group = null,
+                        last = null, val;
                     $.each(self._getOrder(data, by, dir, type, dfmt), function (i, v) {
                         val = $.jgrid.getAccessor(v, by);
                         if (val == null) { val = ""; }
@@ -637,7 +637,7 @@
                     if (v === undefined) { v = null; }
                     //var val=v===null?f:v,
                     var val = v,
-                    swst = t.stype === undefined ? "text" : t.stype;
+                        swst = t.stype === undefined ? "text" : t.stype;
                     if (v !== null) {
                         switch (swst) {
                             case 'int':
@@ -692,7 +692,7 @@
                 };
                 this.startsWith = function (f, v) {
                     var val = (v == null) ? f : v,
-                    length = _trim ? $.trim(val.toString()).length : val.toString().length;
+                        length = _trim ? $.trim(val.toString()).length : val.toString().length;
                     if (_useProperties) {
                         self._append(self._getStr('jQuery.jgrid.getAccessor(this,\'' + f + '\')') + '.substr(0,' + length + ') == ' + self._getStr('"' + self._toStr(v) + '"'));
                     } else {
@@ -705,7 +705,7 @@
                 };
                 this.endsWith = function (f, v) {
                     var val = (v == null) ? f : v,
-                    length = _trim ? $.trim(val.toString()).length : val.toString().length;
+                        length = _trim ? $.trim(val.toString()).length : val.toString().length;
                     if (_useProperties) {
                         self._append(self._getStr('jQuery.jgrid.getAccessor(this,\'' + f + '\')') + '.substr(' + self._getStr('jQuery.jgrid.getAccessor(this,\'' + f + '\')') + '.length-' + length + ',' + length + ') == "' + self._toStr(v) + '"');
                     } else {
@@ -891,8 +891,8 @@
                 dragMove: function (x) {
                     if (this.resizing) {
                         var diff = x.clientX - this.resizing.startX,
-                        h = this.headers[this.resizing.idx],
-                        newWidth = p.direction === "ltr" ? h.width + diff : h.width - diff, hn, nWn;
+                            h = this.headers[this.resizing.idx],
+                            newWidth = p.direction === "ltr" ? h.width + diff : h.width - diff, hn, nWn;
                         if (newWidth > 33) {
                             this.curGbox.css({ left: this.resizing.sOL + diff });
                             if (p.forceFit === true) {
@@ -913,7 +913,7 @@
                     this.hDiv.style.cursor = "default";
                     if (this.resizing) {
                         var idx = this.resizing.idx,
-                        nw = this.headers[idx].newWidth || this.headers[idx].width;
+                            nw = this.headers[idx].newWidth || this.headers[idx].width;
                         nw = parseInt(nw, 10);
                         this.resizing = false;
                         $("#rs_m" + $.jgrid.jqID(p.id)).css("display", "none");
@@ -1017,25 +1017,25 @@
                 },
                 selectionPreserver: function (ts) {
                     var p = ts.p,
-                    sr = p.selrow, sra = p.selarrrow ? $.makeArray(p.selarrrow) : null,
-                    left = ts.grid.bDiv.scrollLeft,
-                    restoreSelection = function () {
-                        var i;
-                        p.selrow = null;
-                        p.selarrrow = [];
-                        if (p.multiselect && sra && sra.length > 0) {
-                            for (i = 0; i < sra.length; i++) {
-                                if (sra[i] !== sr) {
-                                    $(ts).jqGrid("setSelection", sra[i], false, null);
+                        sr = p.selrow, sra = p.selarrrow ? $.makeArray(p.selarrrow) : null,
+                        left = ts.grid.bDiv.scrollLeft,
+                        restoreSelection = function () {
+                            var i;
+                            p.selrow = null;
+                            p.selarrrow = [];
+                            if (p.multiselect && sra && sra.length > 0) {
+                                for (i = 0; i < sra.length; i++) {
+                                    if (sra[i] !== sr) {
+                                        $(ts).jqGrid("setSelection", sra[i], false, null);
+                                    }
                                 }
                             }
-                        }
-                        if (sr) {
-                            $(ts).jqGrid("setSelection", sr, false, null);
-                        }
-                        ts.grid.bDiv.scrollLeft = left;
-                        $(ts).unbind('.selectionPreserver', restoreSelection);
-                    };
+                            if (sr) {
+                                $(ts).jqGrid("setSelection", sr, false, null);
+                            }
+                            ts.grid.bDiv.scrollLeft = left;
+                            $(ts).unbind('.selectionPreserver', restoreSelection);
+                        };
                     $(ts).bind('jqGridGridComplete.selectionPreserver', restoreSelection);
                 }
             };
@@ -1063,7 +1063,7 @@
                 return;
             }
             var gv = $("<div class='ui-jqgrid-view'></div>"),
-            isMSIE = $.jgrid.msie;
+                isMSIE = $.jgrid.msie;
             ts.p.direction = $.trim(ts.p.direction.toLowerCase());
             if ($.inArray(ts.p.direction, ["ltr", "rtl"]) === -1) { ts.p.direction = "ltr"; }
             dir = ts.p.direction;
@@ -1077,516 +1077,407 @@
             $("<div class='loading ui-state-default ui-state-active' id='load_" + this.id + "'>" + this.p.loadtext + "</div>").insertBefore(gv);
             $(this).attr({ cellspacing: "0", cellpadding: "0", border: "0", "role": "grid", "aria-multiselectable": !!this.p.multiselect, "aria-labelledby": "gbox_" + this.id });
             var sortkeys = ["shiftKey", "altKey", "ctrlKey"],
-            intNum = function (val, defval) {
-                val = parseInt(val, 10);
-                if (isNaN(val)) { return defval || 0; }
-                return val;
-            },
-            formatCol = function (pos, rowInd, tv, rawObject, rowId, rdata) {
-                var cm = ts.p.colModel[pos],
-                ral = cm.align, result = "style=\"", clas = cm.classes, nm = cm.name, celp, acp = [];
-                if (ral) { result += "text-align:" + ral + ";"; }
-                if (cm.hidden === true) { result += "display:none;"; }
-                if (rowInd === 0) {
-                    result += "width: " + grid.headers[pos].width + "px;";
-                } else if (cm.cellattr && $.isFunction(cm.cellattr)) {
-                    celp = cm.cellattr.call(ts, rowId, tv, rawObject, cm, rdata);
-                    if (celp && typeof celp === "string") {
-                        celp = celp.replace(/style/i, 'style').replace(/title/i, 'title');
-                        if (celp.indexOf('title') > -1) { cm.title = false; }
-                        if (celp.indexOf('class') > -1) { clas = undefined; }
-                        acp = celp.replace('-style', '-sti').split(/style/);
-                        if (acp.length === 2) {
-                            acp[1] = $.trim(acp[1].replace('-sti', '-style').replace("=", ""));
-                            if (acp[1].indexOf("'") === 0 || acp[1].indexOf('"') === 0) {
-                                acp[1] = acp[1].substring(1);
+                intNum = function (val, defval) {
+                    val = parseInt(val, 10);
+                    if (isNaN(val)) { return defval || 0; }
+                    return val;
+                },
+                formatCol = function (pos, rowInd, tv, rawObject, rowId, rdata) {
+                    var cm = ts.p.colModel[pos],
+                        ral = cm.align, result = "style=\"", clas = cm.classes, nm = cm.name, celp, acp = [];
+                    if (ral) { result += "text-align:" + ral + ";"; }
+                    if (cm.hidden === true) { result += "display:none;"; }
+                    if (rowInd === 0) {
+                        result += "width: " + grid.headers[pos].width + "px;";
+                    } else if (cm.cellattr && $.isFunction(cm.cellattr)) {
+                        celp = cm.cellattr.call(ts, rowId, tv, rawObject, cm, rdata);
+                        if (celp && typeof celp === "string") {
+                            celp = celp.replace(/style/i, 'style').replace(/title/i, 'title');
+                            if (celp.indexOf('title') > -1) { cm.title = false; }
+                            if (celp.indexOf('class') > -1) { clas = undefined; }
+                            acp = celp.replace('-style', '-sti').split(/style/);
+                            if (acp.length === 2) {
+                                acp[1] = $.trim(acp[1].replace('-sti', '-style').replace("=", ""));
+                                if (acp[1].indexOf("'") === 0 || acp[1].indexOf('"') === 0) {
+                                    acp[1] = acp[1].substring(1);
+                                }
+                                result += acp[1].replace(/'/gi, '"');
+                            } else {
+                                result += "\"";
                             }
-                            result += acp[1].replace(/'/gi, '"');
-                        } else {
-                            result += "\"";
                         }
                     }
-                }
-                if (!acp.length) { acp[0] = ""; result += "\""; }
-                result += (clas !== undefined ? (" class=\"" + clas + "\"") : "") + ((cm.title && tv) ? (" title=\"" + $.jgrid.stripHtml(tv) + "\"") : "");
-                result += " aria-describedby=\"" + ts.p.id + "_" + nm + "\"";
-                return result + acp[0];
-            },
-            cellVal = function (val) {
-                return val == null || val === "" ? "&#160;" : (ts.p.autoencode ? $.jgrid.htmlEncode(val) : String(val));
-            },
-            formatter = function (rowId, cellval, colpos, rwdat, _act) {
-                var cm = ts.p.colModel[colpos], v;
-                if (cm.formatter !== undefined) {
-                    rowId = String(ts.p.idPrefix) !== "" ? $.jgrid.stripPref(ts.p.idPrefix, rowId) : rowId;
-                    var opts = { rowId: rowId, colModel: cm, gid: ts.p.id, pos: colpos };
-                    if ($.isFunction(cm.formatter)) {
-                        v = cm.formatter.call(ts, cellval, opts, rwdat, _act);
-                    } else if ($.fmatter) {
-                        v = $.fn.fmatter.call(ts, cm.formatter, cellval, opts, rwdat, _act);
+                    if (!acp.length) { acp[0] = ""; result += "\""; }
+                    result += (clas !== undefined ? (" class=\"" + clas + "\"") : "") + ((cm.title && tv) ? (" title=\"" + $.jgrid.stripHtml(tv) + "\"") : "");
+                    result += " aria-describedby=\"" + ts.p.id + "_" + nm + "\"";
+                    return result + acp[0];
+                },
+                cellVal = function (val) {
+                    return val == null || val === "" ? "&#160;" : (ts.p.autoencode ? $.jgrid.htmlEncode(val) : String(val));
+                },
+                formatter = function (rowId, cellval, colpos, rwdat, _act) {
+                    var cm = ts.p.colModel[colpos], v;
+                    if (cm.formatter !== undefined) {
+                        rowId = String(ts.p.idPrefix) !== "" ? $.jgrid.stripPref(ts.p.idPrefix, rowId) : rowId;
+                        var opts = { rowId: rowId, colModel: cm, gid: ts.p.id, pos: colpos };
+                        if ($.isFunction(cm.formatter)) {
+                            v = cm.formatter.call(ts, cellval, opts, rwdat, _act);
+                        } else if ($.fmatter) {
+                            v = $.fn.fmatter.call(ts, cm.formatter, cellval, opts, rwdat, _act);
+                        } else {
+                            v = cellVal(cellval);
+                        }
                     } else {
                         v = cellVal(cellval);
                     }
-                } else {
-                    v = cellVal(cellval);
-                }
-                return v;
-            },
-            addCell = function (rowId, cell, pos, irow, srvr, rdata) {
-                var v, prp;
-                v = formatter(rowId, cell, pos, srvr, 'add');
-                prp = formatCol(pos, irow, v, srvr, rowId, rdata);
-                return "<td role=\"gridcell\" " + prp + ">" + v + "</td>";
-            },
-            addMulti = function (rowid, pos, irow, checked) {
-                var v = "<input role=\"checkbox\" type=\"checkbox\"" + " id=\"jqg_" + ts.p.id + "_" + rowid + "\" class=\"cbox\" name=\"jqg_" + ts.p.id + "_" + rowid + "\"" + (checked ? "checked=\"checked\"" : "") + "/>",
-                prp = formatCol(pos, irow, '', null, rowid, true);
-                return "<td role=\"gridcell\" " + prp + ">" + v + "</td>";
-            },
-            addRowNum = function (pos, irow, pG, rN) {
-                var v = (parseInt(pG, 10) - 1) * parseInt(rN, 10) + 1 + irow,
-                prp = formatCol(pos, irow, v, null, irow, true);
-                return "<td role=\"gridcell\" class=\"ui-state-default jqgrid-rownum\" " + prp + ">" + v + "</td>";
-            },
-            reader = function (datatype) {
-                var field, f = [], j = 0, i;
-                for (i = 0; i < ts.p.colModel.length; i++) {
-                    field = ts.p.colModel[i];
-                    if (field.name !== 'cb' && field.name !== 'subgrid' && field.name !== 'rn') {
-                        f[j] = datatype === "local" ?
-                        field.name :
-                        ((datatype === "xml" || datatype === "xmlstring") ? field.xmlmap || field.name : field.jsonmap || field.name);
-                        if (ts.p.keyName !== false && field.key === true) {
-                            ts.p.keyName = f[j];
-                        }
-                        j++;
-                    }
-                }
-                return f;
-            },
-            orderedCols = function (offset) {
-                var order = ts.p.remapColumns;
-                if (!order || !order.length) {
-                    order = $.map(ts.p.colModel, function (v, i) { return i; });
-                }
-                if (offset) {
-                    order = $.map(order, function (v) { return v < offset ? null : v - offset; });
-                }
-                return order;
-            },
-            emptyRows = function (scroll, locdata) {
-                var firstrow;
-                if (this.p.deepempty) {
-                    $(this.rows).slice(1).remove();
-                } else {
-                    firstrow = this.rows.length > 0 ? this.rows[0] : null;
-                    $(this.firstChild).empty().append(firstrow);
-                }
-                if (scroll && this.p.scroll) {
-                    $(this.grid.bDiv.firstChild).css({ height: "auto" });
-                    $(this.grid.bDiv.firstChild.firstChild).css({ height: 0, display: "none" });
-                    if (this.grid.bDiv.scrollTop !== 0) {
-                        this.grid.bDiv.scrollTop = 0;
-                    }
-                }
-                if (locdata === true && this.p.treeGrid) {
-                    this.p.data = []; this.p._index = {};
-                }
-            },
-            refreshIndex = function () {
-                var datalen = ts.p.data.length, idname, i, val;
-
-                if (ts.p.keyName === false || ts.p.loadonce === true) {
-                    idname = ts.p.localReader.id;
-                } else {
-                    idname = ts.p.keyName;
-                }
-                for (i = 0; i < datalen; i++) {
-                    val = $.jgrid.getAccessor(ts.p.data[i], idname);
-                    if (val === undefined) { val = String(i + 1); }
-                    ts.p._index[val] = i;
-                }
-            },
-            constructTr = function (id, hide, altClass, rd, cur, selected) {
-                var tabindex = '-1', restAttr = '', attrName, style = hide ? 'display:none;' : '',
-                    classes = 'ui-widget-content jqgrow ui-row-' + ts.p.direction + (altClass ? ' ' + altClass : '') + (selected ? ' ui-state-highlight' : ''),
-                    rowAttrObj = $(ts).triggerHandler("jqGridRowAttr", [rd, cur, id]);
-                if (typeof rowAttrObj !== "object") {
-                    rowAttrObj = $.isFunction(ts.p.rowattr) ? ts.p.rowattr.call(ts, rd, cur, id) : {};
-                }
-                if (!$.isEmptyObject(rowAttrObj)) {
-                    if (rowAttrObj.hasOwnProperty("id")) {
-                        id = rowAttrObj.id;
-                        delete rowAttrObj.id;
-                    }
-                    if (rowAttrObj.hasOwnProperty("tabindex")) {
-                        tabindex = rowAttrObj.tabindex;
-                        delete rowAttrObj.tabindex;
-                    }
-                    if (rowAttrObj.hasOwnProperty("style")) {
-                        style += rowAttrObj.style;
-                        delete rowAttrObj.style;
-                    }
-                    if (rowAttrObj.hasOwnProperty("class")) {
-                        classes += ' ' + rowAttrObj['class'];
-                        delete rowAttrObj['class'];
-                    }
-                    // dot't allow to change role attribute
-                    try { delete rowAttrObj.role; } catch (ra) { }
-                    for (attrName in rowAttrObj) {
-                        if (rowAttrObj.hasOwnProperty(attrName)) {
-                            restAttr += ' ' + attrName + '=' + rowAttrObj[attrName];
+                    return v;
+                },
+                addCell = function (rowId, cell, pos, irow, srvr, rdata) {
+                    var v, prp;
+                    v = formatter(rowId, cell, pos, srvr, 'add');
+                    prp = formatCol(pos, irow, v, srvr, rowId, rdata);
+                    return "<td role=\"gridcell\" " + prp + ">" + v + "</td>";
+                },
+                addMulti = function (rowid, pos, irow, checked) {
+                    var v = "<input role=\"checkbox\" type=\"checkbox\"" + " id=\"jqg_" + ts.p.id + "_" + rowid + "\" class=\"cbox\" name=\"jqg_" + ts.p.id + "_" + rowid + "\"" + (checked ? "checked=\"checked\"" : "") + "/>",
+                        prp = formatCol(pos, irow, '', null, rowid, true);
+                    return "<td role=\"gridcell\" " + prp + ">" + v + "</td>";
+                },
+                addRowNum = function (pos, irow, pG, rN) {
+                    var v = (parseInt(pG, 10) - 1) * parseInt(rN, 10) + 1 + irow,
+                        prp = formatCol(pos, irow, v, null, irow, true);
+                    return "<td role=\"gridcell\" class=\"ui-state-default jqgrid-rownum\" " + prp + ">" + v + "</td>";
+                },
+                reader = function (datatype) {
+                    var field, f = [], j = 0, i;
+                    for (i = 0; i < ts.p.colModel.length; i++) {
+                        field = ts.p.colModel[i];
+                        if (field.name !== 'cb' && field.name !== 'subgrid' && field.name !== 'rn') {
+                            f[j] = datatype === "local" ?
+                                field.name :
+                                ((datatype === "xml" || datatype === "xmlstring") ? field.xmlmap || field.name : field.jsonmap || field.name);
+                            if (ts.p.keyName !== false && field.key === true) {
+                                ts.p.keyName = f[j];
+                            }
+                            j++;
                         }
                     }
-                }
-                return '<tr role="row" id="' + id + '" tabindex="' + tabindex + '" class="' + classes + '"' +
-                    (style === '' ? '' : ' style="' + style + '"') + restAttr + '>';
-            },
-            addXmlData = function (xml, t, rcnt, more, adjust) {
-                var startReq = new Date(),
-                locdata = (ts.p.datatype !== "local" && ts.p.loadonce) || ts.p.datatype === "xmlstring",
-                xmlid = "_id_", xmlRd = ts.p.xmlReader,
-                frd = ts.p.datatype === "local" ? "local" : "xml";
-                if (locdata) {
-                    ts.p.data = [];
-                    ts.p._index = {};
-                    ts.p.localReader.id = xmlid;
-                }
-                ts.p.reccount = 0;
-                if ($.isXMLDoc(xml)) {
-                    if (ts.p.treeANode === -1 && !ts.p.scroll) {
-                        emptyRows.call(ts, false, true);
-                        rcnt = 1;
-                    } else { rcnt = rcnt > 1 ? rcnt : 1; }
-                } else { return; }
-                var self = $(ts), i, fpos, ir = 0, v, gi = ts.p.multiselect === true ? 1 : 0, si = 0, addSubGridCell, ni = ts.p.rownumbers === true ? 1 : 0, idn, getId, f = [], F, rd = {}, xmlr, rid, rowData = [], cn = (ts.p.altRows === true) ? ts.p.altclass : "", cn1;
-                if (ts.p.subGrid === true) {
-                    si = 1;
-                    addSubGridCell = $.jgrid.getMethod("addSubGridCell");
-                }
-                if (!xmlRd.repeatitems) { f = reader(frd); }
-                if (ts.p.keyName === false) {
-                    idn = $.isFunction(xmlRd.id) ? xmlRd.id.call(ts, xml) : xmlRd.id;
-                } else {
-                    idn = ts.p.keyName;
-                }
-                if (String(idn).indexOf("[") === -1) {
-                    if (f.length) {
-                        getId = function (trow, k) { return $(idn, trow).text() || k; };
+                    return f;
+                },
+                orderedCols = function (offset) {
+                    var order = ts.p.remapColumns;
+                    if (!order || !order.length) {
+                        order = $.map(ts.p.colModel, function (v, i) { return i; });
+                    }
+                    if (offset) {
+                        order = $.map(order, function (v) { return v < offset ? null : v - offset; });
+                    }
+                    return order;
+                },
+                emptyRows = function (scroll, locdata) {
+                    var firstrow;
+                    if (this.p.deepempty) {
+                        $(this.rows).slice(1).remove();
                     } else {
-                        getId = function (trow, k) { return $(xmlRd.cell, trow).eq(idn).text() || k; };
+                        firstrow = this.rows.length > 0 ? this.rows[0] : null;
+                        $(this.firstChild).empty().append(firstrow);
                     }
-                }
-                else {
-                    getId = function (trow, k) { return trow.getAttribute(idn.replace(/[\[\]]/g, "")) || k; };
-                }
-                ts.p.userData = {};
-                ts.p.page = intNum($.jgrid.getXmlData(xml, xmlRd.page), ts.p.page);
-                ts.p.lastpage = intNum($.jgrid.getXmlData(xml, xmlRd.total), 1);
-                ts.p.records = intNum($.jgrid.getXmlData(xml, xmlRd.records));
-                if ($.isFunction(xmlRd.userdata)) {
-                    ts.p.userData = xmlRd.userdata.call(ts, xml) || {};
-                } else {
-                    $.jgrid.getXmlData(xml, xmlRd.userdata, true).each(function () { ts.p.userData[this.getAttribute("name")] = $(this).text(); });
-                }
-                var gxml = $.jgrid.getXmlData(xml, xmlRd.root, true);
-                gxml = $.jgrid.getXmlData(gxml, xmlRd.row, true);
-                if (!gxml) { gxml = []; }
-                var gl = gxml.length, j = 0, grpdata = [], rn = parseInt(ts.p.rowNum, 10), br = ts.p.scroll ? $.jgrid.randId() : 1, altr;
-                if (gl > 0 && ts.p.page <= 0) { ts.p.page = 1; }
-                if (gxml && gl) {
+                    if (scroll && this.p.scroll) {
+                        $(this.grid.bDiv.firstChild).css({ height: "auto" });
+                        $(this.grid.bDiv.firstChild.firstChild).css({ height: 0, display: "none" });
+                        if (this.grid.bDiv.scrollTop !== 0) {
+                            this.grid.bDiv.scrollTop = 0;
+                        }
+                    }
+                    if (locdata === true && this.p.treeGrid) {
+                        this.p.data = []; this.p._index = {};
+                    }
+                },
+                refreshIndex = function () {
+                    var datalen = ts.p.data.length, idname, i, val;
+
+                    if (ts.p.keyName === false || ts.p.loadonce === true) {
+                        idname = ts.p.localReader.id;
+                    } else {
+                        idname = ts.p.keyName;
+                    }
+                    for (i = 0; i < datalen; i++) {
+                        val = $.jgrid.getAccessor(ts.p.data[i], idname);
+                        if (val === undefined) { val = String(i + 1); }
+                        ts.p._index[val] = i;
+                    }
+                },
+                constructTr = function (id, hide, altClass, rd, cur, selected) {
+                    var tabindex = '-1', restAttr = '', attrName, style = hide ? 'display:none;' : '',
+                        classes = 'ui-widget-content jqgrow ui-row-' + ts.p.direction + (altClass ? ' ' + altClass : '') + (selected ? ' ui-state-highlight' : ''),
+                        rowAttrObj = $(ts).triggerHandler("jqGridRowAttr", [rd, cur, id]);
+                    if (typeof rowAttrObj !== "object") {
+                        rowAttrObj = $.isFunction(ts.p.rowattr) ? ts.p.rowattr.call(ts, rd, cur, id) : {};
+                    }
+                    if (!$.isEmptyObject(rowAttrObj)) {
+                        if (rowAttrObj.hasOwnProperty("id")) {
+                            id = rowAttrObj.id;
+                            delete rowAttrObj.id;
+                        }
+                        if (rowAttrObj.hasOwnProperty("tabindex")) {
+                            tabindex = rowAttrObj.tabindex;
+                            delete rowAttrObj.tabindex;
+                        }
+                        if (rowAttrObj.hasOwnProperty("style")) {
+                            style += rowAttrObj.style;
+                            delete rowAttrObj.style;
+                        }
+                        if (rowAttrObj.hasOwnProperty("class")) {
+                            classes += ' ' + rowAttrObj['class'];
+                            delete rowAttrObj['class'];
+                        }
+                        // dot't allow to change role attribute
+                        try { delete rowAttrObj.role; } catch (ra) { }
+                        for (attrName in rowAttrObj) {
+                            if (rowAttrObj.hasOwnProperty(attrName)) {
+                                restAttr += ' ' + attrName + '=' + rowAttrObj[attrName];
+                            }
+                        }
+                    }
+                    return '<tr role="row" id="' + id + '" tabindex="' + tabindex + '" class="' + classes + '"' +
+                        (style === '' ? '' : ' style="' + style + '"') + restAttr + '>';
+                },
+                addXmlData = function (xml, t, rcnt, more, adjust) {
+                    var startReq = new Date(),
+                        locdata = (ts.p.datatype !== "local" && ts.p.loadonce) || ts.p.datatype === "xmlstring",
+                        xmlid = "_id_", xmlRd = ts.p.xmlReader,
+                        frd = ts.p.datatype === "local" ? "local" : "xml";
+                    if (locdata) {
+                        ts.p.data = [];
+                        ts.p._index = {};
+                        ts.p.localReader.id = xmlid;
+                    }
+                    ts.p.reccount = 0;
+                    if ($.isXMLDoc(xml)) {
+                        if (ts.p.treeANode === -1 && !ts.p.scroll) {
+                            emptyRows.call(ts, false, true);
+                            rcnt = 1;
+                        } else { rcnt = rcnt > 1 ? rcnt : 1; }
+                    } else { return; }
+                    var self = $(ts), i, fpos, ir = 0, v, gi = ts.p.multiselect === true ? 1 : 0, si = 0, addSubGridCell, ni = ts.p.rownumbers === true ? 1 : 0, idn, getId, f = [], F, rd = {}, xmlr, rid, rowData = [], cn = (ts.p.altRows === true) ? ts.p.altclass : "", cn1;
+                    if (ts.p.subGrid === true) {
+                        si = 1;
+                        addSubGridCell = $.jgrid.getMethod("addSubGridCell");
+                    }
+                    if (!xmlRd.repeatitems) { f = reader(frd); }
+                    if (ts.p.keyName === false) {
+                        idn = $.isFunction(xmlRd.id) ? xmlRd.id.call(ts, xml) : xmlRd.id;
+                    } else {
+                        idn = ts.p.keyName;
+                    }
+                    if (String(idn).indexOf("[") === -1) {
+                        if (f.length) {
+                            getId = function (trow, k) { return $(idn, trow).text() || k; };
+                        } else {
+                            getId = function (trow, k) { return $(xmlRd.cell, trow).eq(idn).text() || k; };
+                        }
+                    }
+                    else {
+                        getId = function (trow, k) { return trow.getAttribute(idn.replace(/[\[\]]/g, "")) || k; };
+                    }
+                    ts.p.userData = {};
+                    ts.p.page = intNum($.jgrid.getXmlData(xml, xmlRd.page), ts.p.page);
+                    ts.p.lastpage = intNum($.jgrid.getXmlData(xml, xmlRd.total), 1);
+                    ts.p.records = intNum($.jgrid.getXmlData(xml, xmlRd.records));
+                    if ($.isFunction(xmlRd.userdata)) {
+                        ts.p.userData = xmlRd.userdata.call(ts, xml) || {};
+                    } else {
+                        $.jgrid.getXmlData(xml, xmlRd.userdata, true).each(function () { ts.p.userData[this.getAttribute("name")] = $(this).text(); });
+                    }
+                    var gxml = $.jgrid.getXmlData(xml, xmlRd.root, true);
+                    gxml = $.jgrid.getXmlData(gxml, xmlRd.row, true);
+                    if (!gxml) { gxml = []; }
+                    var gl = gxml.length, j = 0, grpdata = [], rn = parseInt(ts.p.rowNum, 10), br = ts.p.scroll ? $.jgrid.randId() : 1, altr;
+                    if (gl > 0 && ts.p.page <= 0) { ts.p.page = 1; }
+                    if (gxml && gl) {
+                        if (adjust) { rn *= adjust + 1; }
+                        var afterInsRow = $.isFunction(ts.p.afterInsertRow), hiderow = false, groupingPrepare;
+                        if (ts.p.grouping) {
+                            hiderow = ts.p.groupingView.groupCollapse === true;
+                            groupingPrepare = $.jgrid.getMethod("groupingPrepare");
+                        }
+                        while (j < gl) {
+                            xmlr = gxml[j];
+                            rid = getId(xmlr, br + j);
+                            rid = ts.p.idPrefix + rid;
+                            altr = rcnt === 0 ? 0 : rcnt + 1;
+                            cn1 = (altr + j) % 2 === 1 ? cn : '';
+                            var iStartTrTag = rowData.length;
+                            rowData.push("");
+                            if (ni) {
+                                rowData.push(addRowNum(0, j, ts.p.page, ts.p.rowNum));
+                            }
+                            if (gi) {
+                                rowData.push(addMulti(rid, ni, j, false));
+                            }
+                            if (si) {
+                                rowData.push(addSubGridCell.call(self, gi + ni, j + rcnt));
+                            }
+                            if (xmlRd.repeatitems) {
+                                if (!F) { F = orderedCols(gi + si + ni); }
+                                var cells = $.jgrid.getXmlData(xmlr, xmlRd.cell, true);
+                                $.each(F, function (k) {
+                                    var cell = cells[this];
+                                    if (!cell) { return false; }
+                                    v = cell.textContent || cell.text;
+                                    rd[ts.p.colModel[k + gi + si + ni].name] = v;
+                                    rowData.push(addCell(rid, v, k + gi + si + ni, j + rcnt, xmlr, rd));
+                                });
+                            } else {
+                                for (i = 0; i < f.length; i++) {
+                                    v = $.jgrid.getXmlData(xmlr, f[i]);
+                                    rd[ts.p.colModel[i + gi + si + ni].name] = v;
+                                    rowData.push(addCell(rid, v, i + gi + si + ni, j + rcnt, xmlr, rd));
+                                }
+                            }
+                            rowData[iStartTrTag] = constructTr(rid, hiderow, cn1, rd, xmlr, false);
+                            rowData.push("</tr>");
+                            if (ts.p.grouping) {
+                                grpdata.push(rowData);
+                                if (!ts.p.groupingView._locgr) {
+                                    groupingPrepare.call(self, rd, j);
+                                }
+                                rowData = [];
+                            }
+                            if (locdata || ts.p.treeGrid === true) {
+                                rd[xmlid] = $.jgrid.stripPref(ts.p.idPrefix, rid);
+                                ts.p.data.push(rd);
+                                ts.p._index[rd[xmlid]] = ts.p.data.length - 1;
+                            }
+                            if (ts.p.gridview === false) {
+                                $("tbody:first", t).append(rowData.join(''));
+                                self.triggerHandler("jqGridAfterInsertRow", [rid, rd, xmlr]);
+                                if (afterInsRow) { ts.p.afterInsertRow.call(ts, rid, rd, xmlr); }
+                                rowData = [];
+                            }
+                            rd = {};
+                            ir++;
+                            j++;
+                            if (ir === rn) { break; }
+                        }
+                    }
+                    if (ts.p.gridview === true) {
+                        fpos = ts.p.treeANode > -1 ? ts.p.treeANode : 0;
+                        if (ts.p.grouping) {
+                            if (!locdata) {
+                                self.jqGrid('groupingRender', grpdata, ts.p.colModel.length, ts.p.page, rn);
+                                grpdata = null;
+                            }
+                        } else if (ts.p.treeGrid === true && fpos > 0) {
+                            $(ts.rows[fpos]).after(rowData.join(''));
+                        } else {
+                            $("tbody:first", t).append(rowData.join(''));
+                        }
+                    }
+                    if (ts.p.subGrid === true) {
+                        try { self.jqGrid("addSubGrid", gi + ni); } catch (_) { }
+                    }
+                    ts.p.totaltime = new Date() - startReq;
+                    if (ir > 0) { if (ts.p.records === 0) { ts.p.records = gl; } }
+                    rowData = null;
+                    if (ts.p.treeGrid === true) {
+                        try { self.jqGrid("setTreeNode", fpos + 1, ir + fpos + 1); } catch (e) { }
+                    }
+                    if (!ts.p.treeGrid && !ts.p.scroll) { ts.grid.bDiv.scrollTop = 0; }
+                    ts.p.reccount = ir;
+                    ts.p.treeANode = -1;
+                    if (ts.p.userDataOnFooter) { self.jqGrid("footerData", "set", ts.p.userData, true); }
+                    if (locdata) {
+                        ts.p.records = gl;
+                        ts.p.lastpage = Math.ceil(gl / rn);
+                    }
+                    if (!more) { ts.updatepager(false, true); }
+                    if (locdata) {
+                        while (ir < gl) {
+                            xmlr = gxml[ir];
+                            rid = getId(xmlr, ir + br);
+                            rid = ts.p.idPrefix + rid;
+                            if (xmlRd.repeatitems) {
+                                if (!F) { F = orderedCols(gi + si + ni); }
+                                var cells2 = $.jgrid.getXmlData(xmlr, xmlRd.cell, true);
+                                $.each(F, function (k) {
+                                    var cell = cells2[this];
+                                    if (!cell) { return false; }
+                                    v = cell.textContent || cell.text;
+                                    rd[ts.p.colModel[k + gi + si + ni].name] = v;
+                                });
+                            } else {
+                                for (i = 0; i < f.length; i++) {
+                                    v = $.jgrid.getXmlData(xmlr, f[i]);
+                                    rd[ts.p.colModel[i + gi + si + ni].name] = v;
+                                }
+                            }
+                            rd[xmlid] = $.jgrid.stripPref(ts.p.idPrefix, rid);
+                            if (ts.p.grouping) {
+                                groupingPrepare.call(self, rd, ir);
+                            }
+                            ts.p.data.push(rd);
+                            ts.p._index[rd[xmlid]] = ts.p.data.length - 1;
+                            rd = {};
+                            ir++;
+                        }
+                        if (ts.p.grouping) {
+                            ts.p.groupingView._locgr = true;
+                            self.jqGrid('groupingRender', grpdata, ts.p.colModel.length, ts.p.page, rn);
+                            grpdata = null;
+                        }
+                    }
+                },
+                addJSONData = function (data, t, rcnt, more, adjust) {
+                    var startReq = new Date();
+                    if (data) {
+                        if (ts.p.treeANode === -1 && !ts.p.scroll) {
+                            emptyRows.call(ts, false, true);
+                            rcnt = 1;
+                        } else { rcnt = rcnt > 1 ? rcnt : 1; }
+                    } else { return; }
+
+                    var dReader, locid = "_id_", frd,
+                        locdata = (ts.p.datatype !== "local" && ts.p.loadonce) || ts.p.datatype === "jsonstring";
+                    if (locdata) { ts.p.data = []; ts.p._index = {}; ts.p.localReader.id = locid; }
+                    ts.p.reccount = 0;
+                    if (ts.p.datatype === "local") {
+                        dReader = ts.p.localReader;
+                        frd = 'local';
+                    } else {
+                        dReader = ts.p.jsonReader;
+                        frd = 'json';
+                    }
+                    var self = $(ts), ir = 0, v, i, j, f = [], cur, gi = ts.p.multiselect ? 1 : 0, si = ts.p.subGrid === true ? 1 : 0, addSubGridCell, ni = ts.p.rownumbers === true ? 1 : 0, arrayReader = orderedCols(gi + si + ni), objectReader = reader(frd), rowReader, len, drows, idn, rd = {}, fpos, idr, rowData = [], cn = (ts.p.altRows === true) ? ts.p.altclass : "", cn1;
+                    ts.p.page = intNum($.jgrid.getAccessor(data, dReader.page), ts.p.page);
+                    ts.p.lastpage = intNum($.jgrid.getAccessor(data, dReader.total), 1);
+                    ts.p.records = intNum($.jgrid.getAccessor(data, dReader.records));
+                    ts.p.userData = $.jgrid.getAccessor(data, dReader.userdata) || {};
+                    if (si) {
+                        addSubGridCell = $.jgrid.getMethod("addSubGridCell");
+                    }
+                    if (ts.p.keyName === false) {
+                        idn = $.isFunction(dReader.id) ? dReader.id.call(ts, data) : dReader.id;
+                    } else {
+                        idn = ts.p.keyName;
+                    }
+                    drows = $.jgrid.getAccessor(data, dReader.root);
+                    if (drows == null && $.isArray(data)) { drows = data; }
+                    if (!drows) { drows = []; }
+                    len = drows.length; i = 0;
+                    if (len > 0 && ts.p.page <= 0) { ts.p.page = 1; }
+                    var rn = parseInt(ts.p.rowNum, 10), br = ts.p.scroll ? $.jgrid.randId() : 1, altr, selected = false, selr;
                     if (adjust) { rn *= adjust + 1; }
-                    var afterInsRow = $.isFunction(ts.p.afterInsertRow), hiderow = false, groupingPrepare;
+                    if (ts.p.datatype === "local" && !ts.p.deselectAfterSort) {
+                        selected = true;
+                    }
+                    var afterInsRow = $.isFunction(ts.p.afterInsertRow), grpdata = [], hiderow = false, groupingPrepare;
                     if (ts.p.grouping) {
                         hiderow = ts.p.groupingView.groupCollapse === true;
                         groupingPrepare = $.jgrid.getMethod("groupingPrepare");
                     }
-                    while (j < gl) {
-                        xmlr = gxml[j];
-                        rid = getId(xmlr, br + j);
-                        rid = ts.p.idPrefix + rid;
-                        altr = rcnt === 0 ? 0 : rcnt + 1;
-                        cn1 = (altr + j) % 2 === 1 ? cn : '';
-                        var iStartTrTag = rowData.length;
-                        rowData.push("");
-                        if (ni) {
-                            rowData.push(addRowNum(0, j, ts.p.page, ts.p.rowNum));
-                        }
-                        if (gi) {
-                            rowData.push(addMulti(rid, ni, j, false));
-                        }
-                        if (si) {
-                            rowData.push(addSubGridCell.call(self, gi + ni, j + rcnt));
-                        }
-                        if (xmlRd.repeatitems) {
-                            if (!F) { F = orderedCols(gi + si + ni); }
-                            var cells = $.jgrid.getXmlData(xmlr, xmlRd.cell, true);
-                            $.each(F, function (k) {
-                                var cell = cells[this];
-                                if (!cell) { return false; }
-                                v = cell.textContent || cell.text;
-                                rd[ts.p.colModel[k + gi + si + ni].name] = v;
-                                rowData.push(addCell(rid, v, k + gi + si + ni, j + rcnt, xmlr, rd));
-                            });
-                        } else {
-                            for (i = 0; i < f.length; i++) {
-                                v = $.jgrid.getXmlData(xmlr, f[i]);
-                                rd[ts.p.colModel[i + gi + si + ni].name] = v;
-                                rowData.push(addCell(rid, v, i + gi + si + ni, j + rcnt, xmlr, rd));
-                            }
-                        }
-                        rowData[iStartTrTag] = constructTr(rid, hiderow, cn1, rd, xmlr, false);
-                        rowData.push("</tr>");
-                        if (ts.p.grouping) {
-                            grpdata.push(rowData);
-                            if (!ts.p.groupingView._locgr) {
-                                groupingPrepare.call(self, rd, j);
-                            }
-                            rowData = [];
-                        }
-                        if (locdata || ts.p.treeGrid === true) {
-                            rd[xmlid] = $.jgrid.stripPref(ts.p.idPrefix, rid);
-                            ts.p.data.push(rd);
-                            ts.p._index[rd[xmlid]] = ts.p.data.length - 1;
-                        }
-                        if (ts.p.gridview === false) {
-                            $("tbody:first", t).append(rowData.join(''));
-                            self.triggerHandler("jqGridAfterInsertRow", [rid, rd, xmlr]);
-                            if (afterInsRow) { ts.p.afterInsertRow.call(ts, rid, rd, xmlr); }
-                            rowData = [];
-                        }
-                        rd = {};
-                        ir++;
-                        j++;
-                        if (ir === rn) { break; }
-                    }
-                }
-                if (ts.p.gridview === true) {
-                    fpos = ts.p.treeANode > -1 ? ts.p.treeANode : 0;
-                    if (ts.p.grouping) {
-                        if (!locdata) {
-                            self.jqGrid('groupingRender', grpdata, ts.p.colModel.length, ts.p.page, rn);
-                            grpdata = null;
-                        }
-                    } else if (ts.p.treeGrid === true && fpos > 0) {
-                        $(ts.rows[fpos]).after(rowData.join(''));
-                    } else {
-                        $("tbody:first", t).append(rowData.join(''));
-                    }
-                }
-                if (ts.p.subGrid === true) {
-                    try { self.jqGrid("addSubGrid", gi + ni); } catch (_) { }
-                }
-                ts.p.totaltime = new Date() - startReq;
-                if (ir > 0) { if (ts.p.records === 0) { ts.p.records = gl; } }
-                rowData = null;
-                if (ts.p.treeGrid === true) {
-                    try { self.jqGrid("setTreeNode", fpos + 1, ir + fpos + 1); } catch (e) { }
-                }
-                if (!ts.p.treeGrid && !ts.p.scroll) { ts.grid.bDiv.scrollTop = 0; }
-                ts.p.reccount = ir;
-                ts.p.treeANode = -1;
-                if (ts.p.userDataOnFooter) { self.jqGrid("footerData", "set", ts.p.userData, true); }
-                if (locdata) {
-                    ts.p.records = gl;
-                    ts.p.lastpage = Math.ceil(gl / rn);
-                }
-                if (!more) { ts.updatepager(false, true); }
-                if (locdata) {
-                    while (ir < gl) {
-                        xmlr = gxml[ir];
-                        rid = getId(xmlr, ir + br);
-                        rid = ts.p.idPrefix + rid;
-                        if (xmlRd.repeatitems) {
-                            if (!F) { F = orderedCols(gi + si + ni); }
-                            var cells2 = $.jgrid.getXmlData(xmlr, xmlRd.cell, true);
-                            $.each(F, function (k) {
-                                var cell = cells2[this];
-                                if (!cell) { return false; }
-                                v = cell.textContent || cell.text;
-                                rd[ts.p.colModel[k + gi + si + ni].name] = v;
-                            });
-                        } else {
-                            for (i = 0; i < f.length; i++) {
-                                v = $.jgrid.getXmlData(xmlr, f[i]);
-                                rd[ts.p.colModel[i + gi + si + ni].name] = v;
-                            }
-                        }
-                        rd[xmlid] = $.jgrid.stripPref(ts.p.idPrefix, rid);
-                        if (ts.p.grouping) {
-                            groupingPrepare.call(self, rd, ir);
-                        }
-                        ts.p.data.push(rd);
-                        ts.p._index[rd[xmlid]] = ts.p.data.length - 1;
-                        rd = {};
-                        ir++;
-                    }
-                    if (ts.p.grouping) {
-                        ts.p.groupingView._locgr = true;
-                        self.jqGrid('groupingRender', grpdata, ts.p.colModel.length, ts.p.page, rn);
-                        grpdata = null;
-                    }
-                }
-            },
-            addJSONData = function (data, t, rcnt, more, adjust) {
-                var startReq = new Date();
-                if (data) {
-                    if (ts.p.treeANode === -1 && !ts.p.scroll) {
-                        emptyRows.call(ts, false, true);
-                        rcnt = 1;
-                    } else { rcnt = rcnt > 1 ? rcnt : 1; }
-                } else { return; }
-
-                var dReader, locid = "_id_", frd,
-                locdata = (ts.p.datatype !== "local" && ts.p.loadonce) || ts.p.datatype === "jsonstring";
-                if (locdata) { ts.p.data = []; ts.p._index = {}; ts.p.localReader.id = locid; }
-                ts.p.reccount = 0;
-                if (ts.p.datatype === "local") {
-                    dReader = ts.p.localReader;
-                    frd = 'local';
-                } else {
-                    dReader = ts.p.jsonReader;
-                    frd = 'json';
-                }
-                var self = $(ts), ir = 0, v, i, j, f = [], cur, gi = ts.p.multiselect ? 1 : 0, si = ts.p.subGrid === true ? 1 : 0, addSubGridCell, ni = ts.p.rownumbers === true ? 1 : 0, arrayReader = orderedCols(gi + si + ni), objectReader = reader(frd), rowReader, len, drows, idn, rd = {}, fpos, idr, rowData = [], cn = (ts.p.altRows === true) ? ts.p.altclass : "", cn1;
-                ts.p.page = intNum($.jgrid.getAccessor(data, dReader.page), ts.p.page);
-                ts.p.lastpage = intNum($.jgrid.getAccessor(data, dReader.total), 1);
-                ts.p.records = intNum($.jgrid.getAccessor(data, dReader.records));
-                ts.p.userData = $.jgrid.getAccessor(data, dReader.userdata) || {};
-                if (si) {
-                    addSubGridCell = $.jgrid.getMethod("addSubGridCell");
-                }
-                if (ts.p.keyName === false) {
-                    idn = $.isFunction(dReader.id) ? dReader.id.call(ts, data) : dReader.id;
-                } else {
-                    idn = ts.p.keyName;
-                }
-                drows = $.jgrid.getAccessor(data, dReader.root);
-                if (drows == null && $.isArray(data)) { drows = data; }
-                if (!drows) { drows = []; }
-                len = drows.length; i = 0;
-                if (len > 0 && ts.p.page <= 0) { ts.p.page = 1; }
-                var rn = parseInt(ts.p.rowNum, 10), br = ts.p.scroll ? $.jgrid.randId() : 1, altr, selected = false, selr;
-                if (adjust) { rn *= adjust + 1; }
-                if (ts.p.datatype === "local" && !ts.p.deselectAfterSort) {
-                    selected = true;
-                }
-                var afterInsRow = $.isFunction(ts.p.afterInsertRow), grpdata = [], hiderow = false, groupingPrepare;
-                if (ts.p.grouping) {
-                    hiderow = ts.p.groupingView.groupCollapse === true;
-                    groupingPrepare = $.jgrid.getMethod("groupingPrepare");
-                }
-                while (i < len) {
-                    cur = drows[i];
-                    idr = $.jgrid.getAccessor(cur, idn);
-                    if (idr === undefined) {
-                        if (typeof idn === "number" && ts.p.colModel[idn + gi + si + ni] != null) {
-                            // reread id by name
-                            idr = $.jgrid.getAccessor(cur, ts.p.colModel[idn + gi + si + ni].name);
-                        }
-                        if (idr === undefined) {
-                            idr = br + i;
-                            if (f.length === 0) {
-                                if (dReader.cell) {
-                                    var ccur = $.jgrid.getAccessor(cur, dReader.cell) || cur;
-                                    idr = ccur != null && ccur[idn] !== undefined ? ccur[idn] : idr;
-                                    ccur = null;
-                                }
-                            }
-                        }
-                    }
-                    idr = ts.p.idPrefix + idr;
-                    altr = rcnt === 1 ? 0 : rcnt;
-                    cn1 = (altr + i) % 2 === 1 ? cn : '';
-                    if (selected) {
-                        if (ts.p.multiselect) {
-                            selr = ($.inArray(idr, ts.p.selarrrow) !== -1);
-                        } else {
-                            selr = (idr === ts.p.selrow);
-                        }
-                    }
-                    var iStartTrTag = rowData.length;
-                    rowData.push("");
-                    if (ni) {
-                        rowData.push(addRowNum(0, i, ts.p.page, ts.p.rowNum));
-                    }
-                    if (gi) {
-                        rowData.push(addMulti(idr, ni, i, selr));
-                    }
-                    if (si) {
-                        rowData.push(addSubGridCell.call(self, gi + ni, i + rcnt));
-                    }
-                    rowReader = objectReader;
-                    if (dReader.repeatitems) {
-                        if (dReader.cell) { cur = $.jgrid.getAccessor(cur, dReader.cell) || cur; }
-                        if ($.isArray(cur)) { rowReader = arrayReader; }
-                    }
-                    for (j = 0; j < rowReader.length; j++) {
-                        v = $.jgrid.getAccessor(cur, rowReader[j]);
-                        rd[ts.p.colModel[j + gi + si + ni].name] = v;
-                        rowData.push(addCell(idr, v, j + gi + si + ni, i + rcnt, cur, rd));
-                    }
-                    rowData[iStartTrTag] = constructTr(idr, hiderow, cn1, rd, cur, selr);
-                    rowData.push("</tr>");
-                    if (ts.p.grouping) {
-                        grpdata.push(rowData);
-                        if (!ts.p.groupingView._locgr) {
-                            groupingPrepare.call(self, rd, i);
-                        }
-                        rowData = [];
-                    }
-                    if (locdata || ts.p.treeGrid === true) {
-                        rd[locid] = $.jgrid.stripPref(ts.p.idPrefix, idr);
-                        ts.p.data.push(rd);
-                        ts.p._index[rd[locid]] = ts.p.data.length - 1;
-                    }
-                    if (ts.p.gridview === false) {
-                        $("#" + $.jgrid.jqID(ts.p.id) + " tbody:first").append(rowData.join(''));
-                        self.triggerHandler("jqGridAfterInsertRow", [idr, rd, cur]);
-                        if (afterInsRow) { ts.p.afterInsertRow.call(ts, idr, rd, cur); }
-                        rowData = [];//ari=0;
-                    }
-                    rd = {};
-                    ir++;
-                    i++;
-                    if (ir === rn) { break; }
-                }
-                if (ts.p.gridview === true) {
-                    fpos = ts.p.treeANode > -1 ? ts.p.treeANode : 0;
-                    if (ts.p.grouping) {
-                        if (!locdata) {
-                            self.jqGrid('groupingRender', grpdata, ts.p.colModel.length, ts.p.page, rn);
-                            grpdata = null;
-                        }
-                    } else if (ts.p.treeGrid === true && fpos > 0) {
-                        $(ts.rows[fpos]).after(rowData.join(''));
-                    } else {
-                        $("#" + $.jgrid.jqID(ts.p.id) + " tbody:first").append(rowData.join(''));
-                    }
-                }
-                if (ts.p.subGrid === true) {
-                    try { self.jqGrid("addSubGrid", gi + ni); } catch (_) { }
-                }
-                ts.p.totaltime = new Date() - startReq;
-                if (ir > 0) {
-                    if (ts.p.records === 0) { ts.p.records = len; }
-                }
-                rowData = null;
-                if (ts.p.treeGrid === true) {
-                    try { self.jqGrid("setTreeNode", fpos + 1, ir + fpos + 1); } catch (e) { }
-                }
-                if (!ts.p.treeGrid && !ts.p.scroll) { ts.grid.bDiv.scrollTop = 0; }
-                ts.p.reccount = ir;
-                ts.p.treeANode = -1;
-                if (ts.p.userDataOnFooter) { self.jqGrid("footerData", "set", ts.p.userData, true); }
-                if (locdata) {
-                    ts.p.records = len;
-                    ts.p.lastpage = Math.ceil(len / rn);
-                }
-                if (!more) { ts.updatepager(false, true); }
-                if (locdata) {
-                    while (ir < len && drows[ir]) {
-                        cur = drows[ir];
+                    while (i < len) {
+                        cur = drows[i];
                         idr = $.jgrid.getAccessor(cur, idn);
                         if (idr === undefined) {
                             if (typeof idn === "number" && ts.p.colModel[idn + gi + si + ni] != null) {
@@ -1594,832 +1485,941 @@
                                 idr = $.jgrid.getAccessor(cur, ts.p.colModel[idn + gi + si + ni].name);
                             }
                             if (idr === undefined) {
-                                idr = br + ir;
+                                idr = br + i;
                                 if (f.length === 0) {
                                     if (dReader.cell) {
-                                        var ccur2 = $.jgrid.getAccessor(cur, dReader.cell) || cur;
-                                        idr = ccur2 != null && ccur2[idn] !== undefined ? ccur2[idn] : idr;
-                                        ccur2 = null;
+                                        var ccur = $.jgrid.getAccessor(cur, dReader.cell) || cur;
+                                        idr = ccur != null && ccur[idn] !== undefined ? ccur[idn] : idr;
+                                        ccur = null;
                                     }
                                 }
                             }
                         }
-                        if (cur) {
-                            idr = ts.p.idPrefix + idr;
-                            rowReader = objectReader;
-                            if (dReader.repeatitems) {
-                                if (dReader.cell) { cur = $.jgrid.getAccessor(cur, dReader.cell) || cur; }
-                                if ($.isArray(cur)) { rowReader = arrayReader; }
+                        idr = ts.p.idPrefix + idr;
+                        altr = rcnt === 1 ? 0 : rcnt;
+                        cn1 = (altr + i) % 2 === 1 ? cn : '';
+                        if (selected) {
+                            if (ts.p.multiselect) {
+                                selr = ($.inArray(idr, ts.p.selarrrow) !== -1);
+                            } else {
+                                selr = (idr === ts.p.selrow);
                             }
-
-                            for (j = 0; j < rowReader.length; j++) {
-                                rd[ts.p.colModel[j + gi + si + ni].name] = $.jgrid.getAccessor(cur, rowReader[j]);
+                        }
+                        var iStartTrTag = rowData.length;
+                        rowData.push("");
+                        if (ni) {
+                            rowData.push(addRowNum(0, i, ts.p.page, ts.p.rowNum));
+                        }
+                        if (gi) {
+                            rowData.push(addMulti(idr, ni, i, selr));
+                        }
+                        if (si) {
+                            rowData.push(addSubGridCell.call(self, gi + ni, i + rcnt));
+                        }
+                        rowReader = objectReader;
+                        if (dReader.repeatitems) {
+                            if (dReader.cell) { cur = $.jgrid.getAccessor(cur, dReader.cell) || cur; }
+                            if ($.isArray(cur)) { rowReader = arrayReader; }
+                        }
+                        for (j = 0; j < rowReader.length; j++) {
+                            v = $.jgrid.getAccessor(cur, rowReader[j]);
+                            rd[ts.p.colModel[j + gi + si + ni].name] = v;
+                            rowData.push(addCell(idr, v, j + gi + si + ni, i + rcnt, cur, rd));
+                        }
+                        rowData[iStartTrTag] = constructTr(idr, hiderow, cn1, rd, cur, selr);
+                        rowData.push("</tr>");
+                        if (ts.p.grouping) {
+                            grpdata.push(rowData);
+                            if (!ts.p.groupingView._locgr) {
+                                groupingPrepare.call(self, rd, i);
                             }
+                            rowData = [];
+                        }
+                        if (locdata || ts.p.treeGrid === true) {
                             rd[locid] = $.jgrid.stripPref(ts.p.idPrefix, idr);
-                            if (ts.p.grouping) {
-                                groupingPrepare.call(self, rd, ir);
-                            }
                             ts.p.data.push(rd);
                             ts.p._index[rd[locid]] = ts.p.data.length - 1;
-                            rd = {};
                         }
+                        if (ts.p.gridview === false) {
+                            $("#" + $.jgrid.jqID(ts.p.id) + " tbody:first").append(rowData.join(''));
+                            self.triggerHandler("jqGridAfterInsertRow", [idr, rd, cur]);
+                            if (afterInsRow) { ts.p.afterInsertRow.call(ts, idr, rd, cur); }
+                            rowData = [];//ari=0;
+                        }
+                        rd = {};
                         ir++;
+                        i++;
+                        if (ir === rn) { break; }
                     }
-                    if (ts.p.grouping) {
-                        ts.p.groupingView._locgr = true;
-                        self.jqGrid('groupingRender', grpdata, ts.p.colModel.length, ts.p.page, rn);
-                        grpdata = null;
-                    }
-                }
-            },
-            addLocalData = function () {
-                var st = ts.p.multiSort ? [] : "", sto = [], fndsort = false, cmtypes = {}, grtypes = [], grindexes = [], srcformat, sorttype, newformat;
-                if (!$.isArray(ts.p.data)) {
-                    return;
-                }
-                var grpview = ts.p.grouping ? ts.p.groupingView : false, lengrp, gin;
-                $.each(ts.p.colModel, function () {
-                    sorttype = this.sorttype || "text";
-                    if (sorttype === "date" || sorttype === "datetime") {
-                        if (this.formatter && typeof this.formatter === 'string' && this.formatter === 'date') {
-                            if (this.formatoptions && this.formatoptions.srcformat) {
-                                srcformat = this.formatoptions.srcformat;
-                            } else {
-                                srcformat = $.jgrid.formatter.date.srcformat;
+                    if (ts.p.gridview === true) {
+                        fpos = ts.p.treeANode > -1 ? ts.p.treeANode : 0;
+                        if (ts.p.grouping) {
+                            if (!locdata) {
+                                self.jqGrid('groupingRender', grpdata, ts.p.colModel.length, ts.p.page, rn);
+                                grpdata = null;
                             }
-                            if (this.formatoptions && this.formatoptions.newformat) {
-                                newformat = this.formatoptions.newformat;
+                        } else if (ts.p.treeGrid === true && fpos > 0) {
+                            $(ts.rows[fpos]).after(rowData.join(''));
+                        } else {
+                            $("#" + $.jgrid.jqID(ts.p.id) + " tbody:first").append(rowData.join(''));
+                        }
+                    }
+                    if (ts.p.subGrid === true) {
+                        try { self.jqGrid("addSubGrid", gi + ni); } catch (_) { }
+                    }
+                    ts.p.totaltime = new Date() - startReq;
+                    if (ir > 0) {
+                        if (ts.p.records === 0) { ts.p.records = len; }
+                    }
+                    rowData = null;
+                    if (ts.p.treeGrid === true) {
+                        try { self.jqGrid("setTreeNode", fpos + 1, ir + fpos + 1); } catch (e) { }
+                    }
+                    if (!ts.p.treeGrid && !ts.p.scroll) { ts.grid.bDiv.scrollTop = 0; }
+                    ts.p.reccount = ir;
+                    ts.p.treeANode = -1;
+                    if (ts.p.userDataOnFooter) { self.jqGrid("footerData", "set", ts.p.userData, true); }
+                    if (locdata) {
+                        ts.p.records = len;
+                        ts.p.lastpage = Math.ceil(len / rn);
+                    }
+                    if (!more) { ts.updatepager(false, true); }
+                    if (locdata) {
+                        while (ir < len && drows[ir]) {
+                            cur = drows[ir];
+                            idr = $.jgrid.getAccessor(cur, idn);
+                            if (idr === undefined) {
+                                if (typeof idn === "number" && ts.p.colModel[idn + gi + si + ni] != null) {
+                                    // reread id by name
+                                    idr = $.jgrid.getAccessor(cur, ts.p.colModel[idn + gi + si + ni].name);
+                                }
+                                if (idr === undefined) {
+                                    idr = br + ir;
+                                    if (f.length === 0) {
+                                        if (dReader.cell) {
+                                            var ccur2 = $.jgrid.getAccessor(cur, dReader.cell) || cur;
+                                            idr = ccur2 != null && ccur2[idn] !== undefined ? ccur2[idn] : idr;
+                                            ccur2 = null;
+                                        }
+                                    }
+                                }
+                            }
+                            if (cur) {
+                                idr = ts.p.idPrefix + idr;
+                                rowReader = objectReader;
+                                if (dReader.repeatitems) {
+                                    if (dReader.cell) { cur = $.jgrid.getAccessor(cur, dReader.cell) || cur; }
+                                    if ($.isArray(cur)) { rowReader = arrayReader; }
+                                }
+
+                                for (j = 0; j < rowReader.length; j++) {
+                                    rd[ts.p.colModel[j + gi + si + ni].name] = $.jgrid.getAccessor(cur, rowReader[j]);
+                                }
+                                rd[locid] = $.jgrid.stripPref(ts.p.idPrefix, idr);
+                                if (ts.p.grouping) {
+                                    groupingPrepare.call(self, rd, ir);
+                                }
+                                ts.p.data.push(rd);
+                                ts.p._index[rd[locid]] = ts.p.data.length - 1;
+                                rd = {};
+                            }
+                            ir++;
+                        }
+                        if (ts.p.grouping) {
+                            ts.p.groupingView._locgr = true;
+                            self.jqGrid('groupingRender', grpdata, ts.p.colModel.length, ts.p.page, rn);
+                            grpdata = null;
+                        }
+                    }
+                },
+                addLocalData = function () {
+                    var st = ts.p.multiSort ? [] : "", sto = [], fndsort = false, cmtypes = {}, grtypes = [], grindexes = [], srcformat, sorttype, newformat;
+                    if (!$.isArray(ts.p.data)) {
+                        return;
+                    }
+                    var grpview = ts.p.grouping ? ts.p.groupingView : false, lengrp, gin;
+                    $.each(ts.p.colModel, function () {
+                        sorttype = this.sorttype || "text";
+                        if (sorttype === "date" || sorttype === "datetime") {
+                            if (this.formatter && typeof this.formatter === 'string' && this.formatter === 'date') {
+                                if (this.formatoptions && this.formatoptions.srcformat) {
+                                    srcformat = this.formatoptions.srcformat;
+                                } else {
+                                    srcformat = $.jgrid.formatter.date.srcformat;
+                                }
+                                if (this.formatoptions && this.formatoptions.newformat) {
+                                    newformat = this.formatoptions.newformat;
+                                } else {
+                                    newformat = $.jgrid.formatter.date.newformat;
+                                }
                             } else {
-                                newformat = $.jgrid.formatter.date.newformat;
+                                srcformat = newformat = this.datefmt || "Y-m-d";
+                            }
+                            cmtypes[this.name] = { "stype": sorttype, "srcfmt": srcformat, "newfmt": newformat, "sfunc": this.sortfunc || null };
+                        } else {
+                            cmtypes[this.name] = { "stype": sorttype, "srcfmt": '', "newfmt": '', "sfunc": this.sortfunc || null };
+                        }
+                        if (ts.p.grouping) {
+                            for (gin = 0, lengrp = grpview.groupField.length; gin < lengrp; gin++) {
+                                if (this.name === grpview.groupField[gin]) {
+                                    var grindex = this.name;
+                                    if (this.index) {
+                                        grindex = this.index;
+                                    }
+                                    grtypes[gin] = cmtypes[grindex];
+                                    grindexes[gin] = grindex;
+                                }
+                            }
+                        }
+                        if (ts.p.multiSort) {
+                            if (this.lso) {
+                                st.push(this.name);
+                                var tmplso = this.lso.split("-");
+                                sto.push(tmplso[tmplso.length - 1]);
                             }
                         } else {
-                            srcformat = newformat = this.datefmt || "Y-m-d";
+                            if (!fndsort && (this.index === ts.p.sortname || this.name === ts.p.sortname)) {
+                                st = this.name; // ???
+                                fndsort = true;
+                            }
                         }
-                        cmtypes[this.name] = { "stype": sorttype, "srcfmt": srcformat, "newfmt": newformat, "sfunc": this.sortfunc || null };
-                    } else {
-                        cmtypes[this.name] = { "stype": sorttype, "srcfmt": '', "newfmt": '', "sfunc": this.sortfunc || null };
+                    });
+                    if (ts.p.treeGrid) {
+                        $(ts).jqGrid("SortTree", st, ts.p.sortorder, cmtypes[st].stype || 'text', cmtypes[st].srcfmt || '');
+                        return;
+                    }
+                    var compareFnMap = {
+                        'eq': function (queryObj) { return queryObj.equals; },
+                        'ne': function (queryObj) { return queryObj.notEquals; },
+                        'lt': function (queryObj) { return queryObj.less; },
+                        'le': function (queryObj) { return queryObj.lessOrEquals; },
+                        'gt': function (queryObj) { return queryObj.greater; },
+                        'ge': function (queryObj) { return queryObj.greaterOrEquals; },
+                        'cn': function (queryObj) { return queryObj.contains; },
+                        'nc': function (queryObj, op) { return op === "OR" ? queryObj.orNot().contains : queryObj.andNot().contains; },
+                        'bw': function (queryObj) { return queryObj.startsWith; },
+                        'bn': function (queryObj, op) { return op === "OR" ? queryObj.orNot().startsWith : queryObj.andNot().startsWith; },
+                        'en': function (queryObj, op) { return op === "OR" ? queryObj.orNot().endsWith : queryObj.andNot().endsWith; },
+                        'ew': function (queryObj) { return queryObj.endsWith; },
+                        'ni': function (queryObj, op) { return op === "OR" ? queryObj.orNot().equals : queryObj.andNot().equals; },
+                        'in': function (queryObj) { return queryObj.equals; },
+                        'nu': function (queryObj) { return queryObj.isNull; },
+                        'nn': function (queryObj, op) { return op === "OR" ? queryObj.orNot().isNull : queryObj.andNot().isNull; }
+
+                    },
+                        query = $.jgrid.from(ts.p.data);
+                    if (ts.p.ignoreCase) { query = query.ignoreCase(); }
+                    function tojLinq(group) {
+                        var s = 0, index, gor, ror, opr, rule;
+                        if (group.groups != null) {
+                            gor = group.groups.length && group.groupOp.toString().toUpperCase() === "OR";
+                            if (gor) {
+                                query.orBegin();
+                            }
+                            for (index = 0; index < group.groups.length; index++) {
+                                if (s > 0 && gor) {
+                                    query.or();
+                                }
+                                try {
+                                    tojLinq(group.groups[index]);
+                                } catch (e) { alert(e); }
+                                s++;
+                            }
+                            if (gor) {
+                                query.orEnd();
+                            }
+                        }
+                        if (group.rules != null) {
+                            //if(s>0) {
+                            //	var result = query.select();
+                            //	query = $.jgrid.from( result);
+                            //	if (ts.p.ignoreCase) { query = query.ignoreCase(); } 
+                            //}
+                            try {
+                                ror = group.rules.length && group.groupOp.toString().toUpperCase() === "OR";
+                                if (ror) {
+                                    query.orBegin();
+                                }
+                                for (index = 0; index < group.rules.length; index++) {
+                                    rule = group.rules[index];
+                                    opr = group.groupOp.toString().toUpperCase();
+                                    if (compareFnMap[rule.op] && rule.field) {
+                                        if (s > 0 && opr && opr === "OR") {
+                                            query = query.or();
+                                        }
+                                        query = compareFnMap[rule.op](query, opr)(rule.field, rule.data, cmtypes[rule.field]);
+                                    }
+                                    s++;
+                                }
+                                if (ror) {
+                                    query.orEnd();
+                                }
+                            } catch (g) { alert(g); }
+                        }
+                    }
+
+                    if (ts.p.search === true) {
+                        var srules = ts.p.postData.filters;
+                        if (srules) {
+                            if (typeof srules === "string") { srules = $.jgrid.parse(srules); }
+                            tojLinq(srules);
+                        } else {
+                            try {
+                                query = compareFnMap[ts.p.postData.searchOper](query)(ts.p.postData.searchField, ts.p.postData.searchString, cmtypes[ts.p.postData.searchField]);
+                            } catch (se) { }
+                        }
                     }
                     if (ts.p.grouping) {
-                        for (gin = 0, lengrp = grpview.groupField.length; gin < lengrp; gin++) {
-                            if (this.name === grpview.groupField[gin]) {
-                                var grindex = this.name;
-                                if (this.index) {
-                                    grindex = this.index;
-                                }
-                                grtypes[gin] = cmtypes[grindex];
-                                grindexes[gin] = grindex;
-                            }
+                        for (gin = 0; gin < lengrp; gin++) {
+                            query.orderBy(grindexes[gin], grpview.groupOrder[gin], grtypes[gin].stype, grtypes[gin].srcfmt);
                         }
                     }
                     if (ts.p.multiSort) {
-                        if (this.lso) {
-                            st.push(this.name);
-                            var tmplso = this.lso.split("-");
-                            sto.push(tmplso[tmplso.length - 1]);
-                        }
+                        $.each(st, function (i) {
+                            query.orderBy(this, sto[i], cmtypes[this].stype, cmtypes[this].srcfmt, cmtypes[this].sfunc);
+                        });
                     } else {
-                        if (!fndsort && (this.index === ts.p.sortname || this.name === ts.p.sortname)) {
-                            st = this.name; // ???
-                            fndsort = true;
-                        }
-                    }
-                });
-                if (ts.p.treeGrid) {
-                    $(ts).jqGrid("SortTree", st, ts.p.sortorder, cmtypes[st].stype || 'text', cmtypes[st].srcfmt || '');
-                    return;
-                }
-                var compareFnMap = {
-                    'eq': function (queryObj) { return queryObj.equals; },
-                    'ne': function (queryObj) { return queryObj.notEquals; },
-                    'lt': function (queryObj) { return queryObj.less; },
-                    'le': function (queryObj) { return queryObj.lessOrEquals; },
-                    'gt': function (queryObj) { return queryObj.greater; },
-                    'ge': function (queryObj) { return queryObj.greaterOrEquals; },
-                    'cn': function (queryObj) { return queryObj.contains; },
-                    'nc': function (queryObj, op) { return op === "OR" ? queryObj.orNot().contains : queryObj.andNot().contains; },
-                    'bw': function (queryObj) { return queryObj.startsWith; },
-                    'bn': function (queryObj, op) { return op === "OR" ? queryObj.orNot().startsWith : queryObj.andNot().startsWith; },
-                    'en': function (queryObj, op) { return op === "OR" ? queryObj.orNot().endsWith : queryObj.andNot().endsWith; },
-                    'ew': function (queryObj) { return queryObj.endsWith; },
-                    'ni': function (queryObj, op) { return op === "OR" ? queryObj.orNot().equals : queryObj.andNot().equals; },
-                    'in': function (queryObj) { return queryObj.equals; },
-                    'nu': function (queryObj) { return queryObj.isNull; },
-                    'nn': function (queryObj, op) { return op === "OR" ? queryObj.orNot().isNull : queryObj.andNot().isNull; }
-
-                },
-                query = $.jgrid.from(ts.p.data);
-                if (ts.p.ignoreCase) { query = query.ignoreCase(); }
-                function tojLinq(group) {
-                    var s = 0, index, gor, ror, opr, rule;
-                    if (group.groups != null) {
-                        gor = group.groups.length && group.groupOp.toString().toUpperCase() === "OR";
-                        if (gor) {
-                            query.orBegin();
-                        }
-                        for (index = 0; index < group.groups.length; index++) {
-                            if (s > 0 && gor) {
-                                query.or();
-                            }
-                            try {
-                                tojLinq(group.groups[index]);
-                            } catch (e) { alert(e); }
-                            s++;
-                        }
-                        if (gor) {
-                            query.orEnd();
-                        }
-                    }
-                    if (group.rules != null) {
-                        //if(s>0) {
-                        //	var result = query.select();
-                        //	query = $.jgrid.from( result);
-                        //	if (ts.p.ignoreCase) { query = query.ignoreCase(); } 
-                        //}
-                        try {
-                            ror = group.rules.length && group.groupOp.toString().toUpperCase() === "OR";
-                            if (ror) {
-                                query.orBegin();
-                            }
-                            for (index = 0; index < group.rules.length; index++) {
-                                rule = group.rules[index];
-                                opr = group.groupOp.toString().toUpperCase();
-                                if (compareFnMap[rule.op] && rule.field) {
-                                    if (s > 0 && opr && opr === "OR") {
-                                        query = query.or();
-                                    }
-                                    query = compareFnMap[rule.op](query, opr)(rule.field, rule.data, cmtypes[rule.field]);
-                                }
-                                s++;
-                            }
-                            if (ror) {
-                                query.orEnd();
-                            }
-                        } catch (g) { alert(g); }
-                    }
-                }
-
-                if (ts.p.search === true) {
-                    var srules = ts.p.postData.filters;
-                    if (srules) {
-                        if (typeof srules === "string") { srules = $.jgrid.parse(srules); }
-                        tojLinq(srules);
-                    } else {
-                        try {
-                            query = compareFnMap[ts.p.postData.searchOper](query)(ts.p.postData.searchField, ts.p.postData.searchString, cmtypes[ts.p.postData.searchField]);
-                        } catch (se) { }
-                    }
-                }
-                if (ts.p.grouping) {
-                    for (gin = 0; gin < lengrp; gin++) {
-                        query.orderBy(grindexes[gin], grpview.groupOrder[gin], grtypes[gin].stype, grtypes[gin].srcfmt);
-                    }
-                }
-                if (ts.p.multiSort) {
-                    $.each(st, function (i) {
-                        query.orderBy(this, sto[i], cmtypes[this].stype, cmtypes[this].srcfmt, cmtypes[this].sfunc);
-                    });
-                } else {
-                    if (st && ts.p.sortorder && fndsort) {
-                        if (ts.p.sortorder.toUpperCase() === "DESC") {
-                            query.orderBy(ts.p.sortname, "d", cmtypes[st].stype, cmtypes[st].srcfmt, cmtypes[st].sfunc);
-                        } else {
-                            query.orderBy(ts.p.sortname, "a", cmtypes[st].stype, cmtypes[st].srcfmt, cmtypes[st].sfunc);
-                        }
-                    }
-                }
-                var queryResults = query.select(),
-                recordsperpage = parseInt(ts.p.rowNum, 10),
-                total = queryResults.length,
-                page = parseInt(ts.p.page, 10),
-                totalpages = Math.ceil(total / recordsperpage),
-                retresult = {};
-                if ((ts.p.search || ts.p.resetsearch) && ts.p.grouping && ts.p.groupingView._locgr) {
-                    ts.p.groupingView.groups = [];
-                    var j, grPrepare = $.jgrid.getMethod("groupingPrepare"), key, udc;
-                    if (ts.p.footerrow && ts.p.userDataOnFooter) {
-                        for (key in ts.p.userData) {
-                            if (ts.p.userData.hasOwnProperty(key)) {
-                                ts.p.userData[key] = 0;
+                        if (st && ts.p.sortorder && fndsort) {
+                            if (ts.p.sortorder.toUpperCase() === "DESC") {
+                                query.orderBy(ts.p.sortname, "d", cmtypes[st].stype, cmtypes[st].srcfmt, cmtypes[st].sfunc);
+                            } else {
+                                query.orderBy(ts.p.sortname, "a", cmtypes[st].stype, cmtypes[st].srcfmt, cmtypes[st].sfunc);
                             }
                         }
-                        udc = true;
                     }
-                    for (j = 0; j < total; j++) {
-                        if (udc) {
+                    var queryResults = query.select(),
+                        recordsperpage = parseInt(ts.p.rowNum, 10),
+                        total = queryResults.length,
+                        page = parseInt(ts.p.page, 10),
+                        totalpages = Math.ceil(total / recordsperpage),
+                        retresult = {};
+                    if ((ts.p.search || ts.p.resetsearch) && ts.p.grouping && ts.p.groupingView._locgr) {
+                        ts.p.groupingView.groups = [];
+                        var j, grPrepare = $.jgrid.getMethod("groupingPrepare"), key, udc;
+                        if (ts.p.footerrow && ts.p.userDataOnFooter) {
                             for (key in ts.p.userData) {
-                                ts.p.userData[key] += parseFloat(queryResults[j][key] || 0);
+                                if (ts.p.userData.hasOwnProperty(key)) {
+                                    ts.p.userData[key] = 0;
+                                }
+                            }
+                            udc = true;
+                        }
+                        for (j = 0; j < total; j++) {
+                            if (udc) {
+                                for (key in ts.p.userData) {
+                                    ts.p.userData[key] += parseFloat(queryResults[j][key] || 0);
+                                }
+                            }
+                            grPrepare.call($(ts), queryResults[j], j, recordsperpage);
+                        }
+                    }
+                    queryResults = queryResults.slice((page - 1) * recordsperpage, page * recordsperpage);
+                    query = null;
+                    cmtypes = null;
+                    retresult[ts.p.localReader.total] = totalpages;
+                    retresult[ts.p.localReader.page] = page;
+                    retresult[ts.p.localReader.records] = total;
+                    retresult[ts.p.localReader.root] = queryResults;
+                    retresult[ts.p.localReader.userdata] = ts.p.userData;
+                    queryResults = null;
+                    return retresult;
+                },
+                updatepager = function (rn, dnd) {
+                    var cp, last, base, from, to, tot, fmt, pgboxes = "", sppg,
+                        tspg = ts.p.pager ? "_" + $.jgrid.jqID(ts.p.pager.substr(1)) : "",
+                        tspg_t = ts.p.toppager ? "_" + ts.p.toppager.substr(1) : "";
+                    base = parseInt(ts.p.page, 10) - 1;
+                    if (base < 0) { base = 0; }
+                    base = base * parseInt(ts.p.rowNum, 10);
+                    to = base + ts.p.reccount;
+                    if (ts.p.scroll) {
+                        var rows = $("tbody:first > tr:gt(0)", ts.grid.bDiv);
+                        base = to - rows.length;
+                        ts.p.reccount = rows.length;
+                        var rh = rows.outerHeight() || ts.grid.prevRowHeight;
+                        if (rh) {
+                            var top = base * rh;
+                            var height = parseInt(ts.p.records, 10) * rh;
+                            $(">div:first", ts.grid.bDiv).css({ height: height }).children("div:first").css({ height: top, display: top ? "" : "none" });
+                            if (ts.grid.bDiv.scrollTop == 0 && ts.p.page > 1) {
+                                ts.grid.bDiv.scrollTop = ts.p.rowNum * (ts.p.page - 1) * rh;
                             }
                         }
-                        grPrepare.call($(ts), queryResults[j], j, recordsperpage);
+                        ts.grid.bDiv.scrollLeft = ts.grid.hDiv.scrollLeft;
                     }
-                }
-                queryResults = queryResults.slice((page - 1) * recordsperpage, page * recordsperpage);
-                query = null;
-                cmtypes = null;
-                retresult[ts.p.localReader.total] = totalpages;
-                retresult[ts.p.localReader.page] = page;
-                retresult[ts.p.localReader.records] = total;
-                retresult[ts.p.localReader.root] = queryResults;
-                retresult[ts.p.localReader.userdata] = ts.p.userData;
-                queryResults = null;
-                return retresult;
-            },
-            updatepager = function (rn, dnd) {
-                var cp, last, base, from, to, tot, fmt, pgboxes = "", sppg,
-                tspg = ts.p.pager ? "_" + $.jgrid.jqID(ts.p.pager.substr(1)) : "",
-                tspg_t = ts.p.toppager ? "_" + ts.p.toppager.substr(1) : "";
-                base = parseInt(ts.p.page, 10) - 1;
-                if (base < 0) { base = 0; }
-                base = base * parseInt(ts.p.rowNum, 10);
-                to = base + ts.p.reccount;
-                if (ts.p.scroll) {
-                    var rows = $("tbody:first > tr:gt(0)", ts.grid.bDiv);
-                    base = to - rows.length;
-                    ts.p.reccount = rows.length;
-                    var rh = rows.outerHeight() || ts.grid.prevRowHeight;
-                    if (rh) {
-                        var top = base * rh;
-                        var height = parseInt(ts.p.records, 10) * rh;
-                        $(">div:first", ts.grid.bDiv).css({ height: height }).children("div:first").css({ height: top, display: top ? "" : "none" });
-                        if (ts.grid.bDiv.scrollTop == 0 && ts.p.page > 1) {
-                            ts.grid.bDiv.scrollTop = ts.p.rowNum * (ts.p.page - 1) * rh;
-                        }
-                    }
-                    ts.grid.bDiv.scrollLeft = ts.grid.hDiv.scrollLeft;
-                }
-                pgboxes = ts.p.pager || "";
-                pgboxes += ts.p.toppager ? (pgboxes ? "," + ts.p.toppager : ts.p.toppager) : "";
-                if (pgboxes) {
-                    fmt = $.jgrid.formatter.integer || {};
-                    cp = intNum(ts.p.page);
-                    last = intNum(ts.p.lastpage);
-                    $(".selbox", pgboxes)[this.p.useProp ? 'prop' : 'attr']("disabled", false);
-                    if (ts.p.pginput === true) {
-                        $('.ui-pg-input', pgboxes).val(ts.p.page);
-                        sppg = ts.p.toppager ? '#sp_1' + tspg + ",#sp_1" + tspg_t : '#sp_1' + tspg;
-                        var sumpage = $.fmatter ? $.fmatter.util.NumberFormat(ts.p.lastpage, fmt) : ts.p.lastpage;
-                        $(sppg).html(sumpage.replace(/ /g, ''));
+                    pgboxes = ts.p.pager || "";
+                    pgboxes += ts.p.toppager ? (pgboxes ? "," + ts.p.toppager : ts.p.toppager) : "";
+                    if (pgboxes) {
+                        fmt = $.jgrid.formatter.integer || {};
+                        cp = intNum(ts.p.page);
+                        last = intNum(ts.p.lastpage);
+                        $(".selbox", pgboxes)[this.p.useProp ? 'prop' : 'attr']("disabled", false);
+                        if (ts.p.pginput === true) {
+                            $('.ui-pg-input', pgboxes).val(ts.p.page);
+                            sppg = ts.p.toppager ? '#sp_1' + tspg + ",#sp_1" + tspg_t : '#sp_1' + tspg;
+                            var sumpage = $.fmatter ? $.fmatter.util.NumberFormat(ts.p.lastpage, fmt) : ts.p.lastpage;
+                            $(sppg).html(sumpage.replace(/ /g, ''));
 
-                    }
-                    if (ts.p.viewrecords) {
-                        if (ts.p.reccount === 0) {
-                            $(".ui-paging-info", pgboxes).html(ts.p.emptyrecords);
-                        } else {
-                            from = base + 1;
-                            tot = ts.p.records;
-                            if ($.fmatter) {
-                                from = $.fmatter.util.NumberFormat(from, fmt);
-                                to = $.fmatter.util.NumberFormat(to, fmt);
-                                tot = $.fmatter.util.NumberFormat(tot, fmt);
+                        }
+                        if (ts.p.viewrecords) {
+                            if (ts.p.reccount === 0) {
+                                $(".ui-paging-info", pgboxes).html(ts.p.emptyrecords);
+                            } else {
+                                from = base + 1;
+                                tot = ts.p.records;
+                                if ($.fmatter) {
+                                    from = $.fmatter.util.NumberFormat(from, fmt);
+                                    to = $.fmatter.util.NumberFormat(to, fmt);
+                                    tot = $.fmatter.util.NumberFormat(tot, fmt);
+                                }
+                                var _totaltime = Number(ts.p.totaltime) + Number(ts.p.costtime);
+                                $(".ui-paging-info", pgboxes).html($.jgrid.format(ts.p.recordtext, from.replace(/ /g, ''), to.replace(/ /g, ''), tot.replace(/ /g, ''), _totaltime));
                             }
-                            var _totaltime = Number(ts.p.totaltime) + Number(ts.p.costtime);
-                            $(".ui-paging-info", pgboxes).html($.jgrid.format(ts.p.recordtext, from.replace(/ /g, ''), to.replace(/ /g, ''), tot.replace(/ /g, ''), _totaltime));
+                        }
+                        if (ts.p.pgbuttons === true) {
+                            if (cp <= 0) { cp = last = 0; }
+                            if (cp === 1 || cp === 0) {
+                                $("#first" + tspg + ", #prev" + tspg).addClass('ui-state-disabled').removeClass('ui-state-hover');
+                                if (ts.p.toppager) { $("#first_t" + tspg_t + ", #prev_t" + tspg_t).addClass('ui-state-disabled').removeClass('ui-state-hover'); }
+                            } else {
+                                $("#first" + tspg + ", #prev" + tspg).removeClass('ui-state-disabled');
+                                if (ts.p.toppager) { $("#first_t" + tspg_t + ", #prev_t" + tspg_t).removeClass('ui-state-disabled'); }
+                            }
+                            if (cp === last || cp === 0) {
+                                $("#next" + tspg + ", #last" + tspg).addClass('ui-state-disabled').removeClass('ui-state-hover');
+                                if (ts.p.toppager) { $("#next_t" + tspg_t + ", #last_t" + tspg_t).addClass('ui-state-disabled').removeClass('ui-state-hover'); }
+                            } else {
+                                $("#next" + tspg + ", #last" + tspg).removeClass('ui-state-disabled');
+                                if (ts.p.toppager) { $("#next_t" + tspg_t + ", #last_t" + tspg_t).removeClass('ui-state-disabled'); }
+                            }
                         }
                     }
-                    if (ts.p.pgbuttons === true) {
-                        if (cp <= 0) { cp = last = 0; }
-                        if (cp === 1 || cp === 0) {
-                            $("#first" + tspg + ", #prev" + tspg).addClass('ui-state-disabled').removeClass('ui-state-hover');
-                            if (ts.p.toppager) { $("#first_t" + tspg_t + ", #prev_t" + tspg_t).addClass('ui-state-disabled').removeClass('ui-state-hover'); }
+                    if (rn === true && ts.p.rownumbers === true) {
+                        $(">td.jqgrid-rownum", ts.rows).each(function (i) {
+                            $(this).html(base + 1 + i);
+                        });
+                    }
+                    if (dnd && ts.p.jqgdnd) { $(ts).jqGrid('gridDnD', 'updateDnD'); }
+                    $(ts).triggerHandler("jqGridGridComplete");
+                    if ($.isFunction(ts.p.gridComplete)) { ts.p.gridComplete.call(ts); }
+                    $(ts).triggerHandler("jqGridAfterGridComplete");
+                },
+                beginReq = function () {
+                    window.setTimeout(function () {
+                        app.loading(true);
+                    }, 0);
+                    //ts.grid.hDiv.loading = true;
+                    //if(ts.p.hiddengrid) { return;}
+                    //switch(ts.p.loadui) {
+                    //	case "disable":
+                    //		break;
+                    //	case "enable":
+                    //		$("#load_"+$.jgrid.jqID(ts.p.id)).show();
+                    //		break;
+                    //	case "block":
+                    //		$("#lui_"+$.jgrid.jqID(ts.p.id)).show();
+                    //		$("#load_"+$.jgrid.jqID(ts.p.id)).show();
+                    //		break;
+                    //}
+                },
+                endReq = function () {
+                    window.setTimeout(function () {
+                        app.loading(false);
+                    }, 0);
+                    var jgrid = $.jgrid.jqID(ts.p.id);
+                    var $jqgrid_bdiv = $("#gview_" + ts.p.id).find('.ui-jqgrid-bdiv');
+                    $jqgrid_bdiv.find('.jqgridNotdata').remove();
+                    var re_records = $("#" + jgrid).getGridParam('records');
+                    if (re_records == 0 || re_records == null) {
+                        $jqgrid_bdiv.append('<div class="jqgridNotdata">没有找到您要的相关数据</div>');
+                        if ($('.ui-jqgrid-btable').width() > $jqgrid_bdiv.width()) {
+                            $('.jqgridNotdata').width($('.ui-jqgrid-btable').width());
                         } else {
-                            $("#first" + tspg + ", #prev" + tspg).removeClass('ui-state-disabled');
-                            if (ts.p.toppager) { $("#first_t" + tspg_t + ", #prev_t" + tspg_t).removeClass('ui-state-disabled'); }
-                        }
-                        if (cp === last || cp === 0) {
-                            $("#next" + tspg + ", #last" + tspg).addClass('ui-state-disabled').removeClass('ui-state-hover');
-                            if (ts.p.toppager) { $("#next_t" + tspg_t + ", #last_t" + tspg_t).addClass('ui-state-disabled').removeClass('ui-state-hover'); }
-                        } else {
-                            $("#next" + tspg + ", #last" + tspg).removeClass('ui-state-disabled');
-                            if (ts.p.toppager) { $("#next_t" + tspg_t + ", #last_t" + tspg_t).removeClass('ui-state-disabled'); }
+                            $('.jqgridNotdata').width($jqgrid_bdiv.width() - 6);
                         }
                     }
-                }
-                if (rn === true && ts.p.rownumbers === true) {
-                    $(">td.jqgrid-rownum", ts.rows).each(function (i) {
-                        $(this).html(base + 1 + i);
-                    });
-                }
-                if (dnd && ts.p.jqgdnd) { $(ts).jqGrid('gridDnD', 'updateDnD'); }
-                $(ts).triggerHandler("jqGridGridComplete");
-                if ($.isFunction(ts.p.gridComplete)) { ts.p.gridComplete.call(ts); }
-                $(ts).triggerHandler("jqGridAfterGridComplete");
-            },
-            beginReq = function () {
-                window.setTimeout(function () {
-                    app.loading(true); 
-                }, 0);
-                //ts.grid.hDiv.loading = true;
-                //if(ts.p.hiddengrid) { return;}
-                //switch(ts.p.loadui) {
-                //	case "disable":
-                //		break;
-                //	case "enable":
-                //		$("#load_"+$.jgrid.jqID(ts.p.id)).show();
-                //		break;
-                //	case "block":
-                //		$("#lui_"+$.jgrid.jqID(ts.p.id)).show();
-                //		$("#load_"+$.jgrid.jqID(ts.p.id)).show();
-                //		break;
-                //}
-            },
-            endReq = function () {
-                window.setTimeout(function () {
-                    app.loading(false);
-                }, 0);
-                var jgrid = $.jgrid.jqID(ts.p.id);
-                var $jqgrid_bdiv = $("#gview_" + ts.p.id).find('.ui-jqgrid-bdiv');
-                $jqgrid_bdiv.find('.jqgridNotdata').remove();
-                var re_records = $("#" + jgrid).getGridParam('records');
-                if (re_records == 0 || re_records == null) {
-                    $jqgrid_bdiv.append('<div class="jqgridNotdata">没有找到您要的相关数据</div>');
-                    if ($('.ui-jqgrid-btable').width() > $jqgrid_bdiv.width()) {
-                        $('.jqgridNotdata').width($('.ui-jqgrid-btable').width());
-                    } else {
-                        $('.jqgridNotdata').width($jqgrid_bdiv.width() - 6);
-                    }
-                }
-                //去掉树表格图标
-                $('.ui-icon-radio-off').hide();//$('.ui-icon-radio-off').each(function () { $(this).parent().width($(this).parent().width() - 2) })
-                //ts.grid.hDiv.loading = false;
-                //switch(ts.p.loadui) {
-                //	case "disable":
-                //		break;
-                //	case "enable":
-                //		$("#load_"+$.jgrid.jqID(ts.p.id)).hide();
-                //		break;
-                //	case "block":
-                //		$("#lui_"+$.jgrid.jqID(ts.p.id)).hide();
-                //		$("#load_"+$.jgrid.jqID(ts.p.id)).hide();
-                //		break;
-                //}
-            },
-            populate = function (npage) {
-                if (!ts.grid.hDiv.loading) {
-                    var pvis = ts.p.scroll && npage === false,
-                    prm = {}, dt, dstr, pN = ts.p.prmNames;
-                    if (ts.p.page <= 0) { ts.p.page = Math.min(1, ts.p.lastpage); }
-                    if (pN.search !== null) { prm[pN.search] = ts.p.search; } if (pN.nd !== null) { prm[pN.nd] = new Date().getTime(); }
-                    if (pN.rows !== null) { prm[pN.rows] = ts.p.rowNum; } if (pN.page !== null) { prm[pN.page] = ts.p.page; }
-                    if (pN.sort !== null) { prm[pN.sort] = ts.p.sortname; } if (pN.order !== null) { prm[pN.order] = ts.p.sortorder; }
-                    if (ts.p.rowTotal !== null && pN.totalrows !== null) { prm[pN.totalrows] = ts.p.rowTotal; }
-                    var lcf = $.isFunction(ts.p.loadComplete), lc = lcf ? ts.p.loadComplete : null;
-                    var adjust = 0;
-                    npage = npage || 1;
-                    if (npage > 1) {
-                        if (pN.npage !== null) {
-                            prm[pN.npage] = npage;
-                            adjust = npage - 1;
-                            npage = 1;
-                        } else {
-                            lc = function (req) {
-                                ts.p.page++;
-                                ts.grid.hDiv.loading = false;
-                                if (lcf) {
-                                    ts.p.loadComplete.call(ts, req);
-                                }
-                                populate(npage - 1);
-                            };
-                        }
-                    } else if (pN.npage !== null) {
-                        delete ts.p.postData[pN.npage];
-                    }
-                    if (ts.p.grouping) {
-                        $(ts).jqGrid('groupingSetup');
-                        var grp = ts.p.groupingView, gi, gs = "";
-                        for (gi = 0; gi < grp.groupField.length; gi++) {
-                            var index = grp.groupField[gi];
-                            $.each(ts.p.colModel, function (cmIndex, cmValue) {
-                                if (cmValue.name === index && cmValue.index) {
-                                    index = cmValue.index;
-                                }
-                            });
-                            gs += index + " " + grp.groupOrder[gi] + ", ";
-                        }
-                        prm[pN.sort] = gs + prm[pN.sort];
-                    }
-                    $.extend(ts.p.postData, prm);
-                    var rcnt = !ts.p.scroll ? 1 : ts.rows.length - 1;
-                    var bfr = $(ts).triggerHandler("jqGridBeforeRequest");
-                    if (bfr === false || bfr === 'stop') { return; }
-                    if ($.isFunction(ts.p.datatype)) { ts.p.datatype.call(ts, ts.p.postData, "load_" + ts.p.id, rcnt, npage, adjust); return; }
-                    if ($.isFunction(ts.p.beforeRequest)) {
-                        bfr = ts.p.beforeRequest.call(ts);
-                        if (bfr === undefined) { bfr = true; }
-                        if (bfr === false) { return; }
-                    }
-                    dt = ts.p.datatype.toLowerCase();
-                    switch (dt) {
-                        case "json":
-                        case "jsonp":
-                        case "xml":
-                        case "script":
-                            $.ajax($.extend({
-                                url: ts.p.url,
-                                type: ts.p.mtype,
-                                dataType: dt,
-                                data: $.isFunction(ts.p.serializeGridData) ? ts.p.serializeGridData.call(ts, ts.p.postData) : ts.p.postData,
-                                success: function (data, st, xhr) {
-                                    if (data == null) { endReq(); }
-                                    if (data != null && data.costtime != null) {
-                                        ts.p.costtime = data.costtime;//加载的时候 查询耗时
+                    //去掉树表格图标
+                    $('.ui-icon-radio-off').hide();//$('.ui-icon-radio-off').each(function () { $(this).parent().width($(this).parent().width() - 2) })
+                    //ts.grid.hDiv.loading = false;
+                    //switch(ts.p.loadui) {
+                    //	case "disable":
+                    //		break;
+                    //	case "enable":
+                    //		$("#load_"+$.jgrid.jqID(ts.p.id)).hide();
+                    //		break;
+                    //	case "block":
+                    //		$("#lui_"+$.jgrid.jqID(ts.p.id)).hide();
+                    //		$("#load_"+$.jgrid.jqID(ts.p.id)).hide();
+                    //		break;
+                    //}
+                },
+                populate = function (npage) {
+                    if (!ts.grid.hDiv.loading) {
+                        var pvis = ts.p.scroll && npage === false,
+                            prm = {}, dt, dstr, pN = ts.p.prmNames;
+                        if (ts.p.page <= 0) { ts.p.page = Math.min(1, ts.p.lastpage); }
+                        if (pN.search !== null) { prm[pN.search] = ts.p.search; } if (pN.nd !== null) { prm[pN.nd] = new Date().getTime(); }
+                        if (pN.rows !== null) { prm[pN.rows] = ts.p.rowNum; } if (pN.page !== null) { prm[pN.page] = ts.p.page; }
+                        if (pN.sort !== null) { prm[pN.sort] = ts.p.sortname; } if (pN.order !== null) { prm[pN.order] = ts.p.sortorder; }
+                        if (ts.p.rowTotal !== null && pN.totalrows !== null) { prm[pN.totalrows] = ts.p.rowTotal; }
+                        var lcf = $.isFunction(ts.p.loadComplete), lc = lcf ? ts.p.loadComplete : null;
+                        var adjust = 0;
+                        npage = npage || 1;
+                        if (npage > 1) {
+                            if (pN.npage !== null) {
+                                prm[pN.npage] = npage;
+                                adjust = npage - 1;
+                                npage = 1;
+                            } else {
+                                lc = function (req) {
+                                    ts.p.page++;
+                                    ts.grid.hDiv.loading = false;
+                                    if (lcf) {
+                                        ts.p.loadComplete.call(ts, req);
                                     }
-                                    if ($.isFunction(ts.p.beforeProcessing)) {
-                                        if (ts.p.beforeProcessing.call(ts, data, st, xhr) === false) {
-                                            endReq();
-                                            return;
+                                    populate(npage - 1);
+                                };
+                            }
+                        } else if (pN.npage !== null) {
+                            delete ts.p.postData[pN.npage];
+                        }
+                        if (ts.p.grouping) {
+                            $(ts).jqGrid('groupingSetup');
+                            var grp = ts.p.groupingView, gi, gs = "";
+                            for (gi = 0; gi < grp.groupField.length; gi++) {
+                                var index = grp.groupField[gi];
+                                $.each(ts.p.colModel, function (cmIndex, cmValue) {
+                                    if (cmValue.name === index && cmValue.index) {
+                                        index = cmValue.index;
+                                    }
+                                });
+                                gs += index + " " + grp.groupOrder[gi] + ", ";
+                            }
+                            prm[pN.sort] = gs + prm[pN.sort];
+                        }
+                        $.extend(ts.p.postData, prm);
+                        var rcnt = !ts.p.scroll ? 1 : ts.rows.length - 1;
+                        var bfr = $(ts).triggerHandler("jqGridBeforeRequest");
+                        if (bfr === false || bfr === 'stop') { return; }
+                        if ($.isFunction(ts.p.datatype)) { ts.p.datatype.call(ts, ts.p.postData, "load_" + ts.p.id, rcnt, npage, adjust); return; }
+                        if ($.isFunction(ts.p.beforeRequest)) {
+                            bfr = ts.p.beforeRequest.call(ts);
+                            if (bfr === undefined) { bfr = true; }
+                            if (bfr === false) { return; }
+                        }
+                        dt = ts.p.datatype.toLowerCase();
+                        switch (dt) {
+                            case "json":
+                            case "jsonp":
+                            case "xml":
+                            case "script":
+                                $.ajax($.extend({
+                                    url: ts.p.url,
+                                    type: ts.p.mtype,
+                                    dataType: dt,
+                                    data: $.isFunction(ts.p.serializeGridData) ? ts.p.serializeGridData.call(ts, ts.p.postData) : ts.p.postData,
+                                    success: function (data, st, xhr) {
+                                        if (data == null) { endReq(); }
+                                        if (data != null && data.costtime != null) {
+                                            ts.p.costtime = data.costtime;//加载的时候 查询耗时
                                         }
+                                        if ($.isFunction(ts.p.beforeProcessing)) {
+                                            if (ts.p.beforeProcessing.call(ts, data, st, xhr) === false) {
+                                                endReq();
+                                                return;
+                                            }
+                                        }
+                                        if (dt === "xml") { addXmlData(data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
+                                        else { addJSONData(data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
+                                        $(ts).triggerHandler("jqGridLoadComplete", [data]);
+                                        if (lc) { lc.call(ts, data); }
+                                        $(ts).triggerHandler("jqGridAfterLoadComplete", [data]);
+                                        if (pvis) { ts.grid.populateVisible(); }
+                                        if (ts.p.loadonce || ts.p.treeGrid) { ts.p.datatype = "local"; }
+                                        data = null;
+                                        if (npage === 1) { endReq(); }
+                                    },
+                                    error: function (xhr, st, err) {
+                                        if ($.isFunction(ts.p.loadError)) { ts.p.loadError.call(ts, xhr, st, err); }
+                                        if (npage === 1) { endReq(); }
+                                        xhr = null;
+                                    },
+                                    beforeSend: function (xhr, settings) {
+                                        var gotoreq = true;
+                                        if ($.isFunction(ts.p.loadBeforeSend)) {
+                                            gotoreq = ts.p.loadBeforeSend.call(ts, xhr, settings);
+                                        }
+                                        if (gotoreq === undefined) { gotoreq = true; }
+                                        if (gotoreq === false) {
+                                            return false;
+                                        }
+                                        beginReq();
                                     }
-                                    if (dt === "xml") { addXmlData(data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
-                                    else { addJSONData(data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
-                                    $(ts).triggerHandler("jqGridLoadComplete", [data]);
-                                    if (lc) { lc.call(ts, data); }
-                                    $(ts).triggerHandler("jqGridAfterLoadComplete", [data]);
-                                    if (pvis) { ts.grid.populateVisible(); }
-                                    if (ts.p.loadonce || ts.p.treeGrid) { ts.p.datatype = "local"; }
-                                    data = null;
-                                    if (npage === 1) { endReq(); }
-                                },
-                                error: function (xhr, st, err) {
-                                    if ($.isFunction(ts.p.loadError)) { ts.p.loadError.call(ts, xhr, st, err); }
-                                    if (npage === 1) { endReq(); }
-                                    xhr = null;
-                                },
-                                beforeSend: function (xhr, settings) {
-                                    var gotoreq = true;
-                                    if ($.isFunction(ts.p.loadBeforeSend)) {
-                                        gotoreq = ts.p.loadBeforeSend.call(ts, xhr, settings);
-                                    }
-                                    if (gotoreq === undefined) { gotoreq = true; }
-                                    if (gotoreq === false) {
-                                        return false;
-                                    }
-                                    beginReq();
-                                }
-                            }, $.jgrid.ajaxOptions, ts.p.ajaxGridOptions));
-                            break;
-                        case "xmlstring":
-                            beginReq();
-                            dstr = typeof ts.p.datastr !== 'string' ? ts.p.datastr : $.parseXML(ts.p.datastr);
-                            addXmlData(dstr, ts.grid.bDiv);
-                            $(ts).triggerHandler("jqGridLoadComplete", [dstr]);
-                            if (lcf) { ts.p.loadComplete.call(ts, dstr); }
-                            $(ts).triggerHandler("jqGridAfterLoadComplete", [dstr]);
-                            ts.p.datatype = "local";
-                            ts.p.datastr = null;
-                            endReq();
-                            break;
-                        case "jsonstring":
-                            beginReq();
-                            if (typeof ts.p.datastr === 'string') { dstr = $.jgrid.parse(ts.p.datastr); }
-                            else { dstr = ts.p.datastr; }
-                            addJSONData(dstr, ts.grid.bDiv);
-                            $(ts).triggerHandler("jqGridLoadComplete", [dstr]);
-                            if (lcf) { ts.p.loadComplete.call(ts, dstr); }
-                            $(ts).triggerHandler("jqGridAfterLoadComplete", [dstr]);
-                            ts.p.datatype = "local";
-                            ts.p.datastr = null;
-                            endReq();
-                            break;
-                        case "local":
-                        case "clientside":
-                            beginReq();
-                            ts.p.datatype = "local";
-                            var req = addLocalData();
-                            addJSONData(req, ts.grid.bDiv, rcnt, npage > 1, adjust);
-                            $(ts).triggerHandler("jqGridLoadComplete", [req]);
-                            if (lc) { lc.call(ts, req); }
-                            $(ts).triggerHandler("jqGridAfterLoadComplete", [req]);
-                            if (pvis) { ts.grid.populateVisible(); }
-                            endReq();
-                            break;
+                                }, $.jgrid.ajaxOptions, ts.p.ajaxGridOptions));
+                                break;
+                            case "xmlstring":
+                                beginReq();
+                                dstr = typeof ts.p.datastr !== 'string' ? ts.p.datastr : $.parseXML(ts.p.datastr);
+                                addXmlData(dstr, ts.grid.bDiv);
+                                $(ts).triggerHandler("jqGridLoadComplete", [dstr]);
+                                if (lcf) { ts.p.loadComplete.call(ts, dstr); }
+                                $(ts).triggerHandler("jqGridAfterLoadComplete", [dstr]);
+                                ts.p.datatype = "local";
+                                ts.p.datastr = null;
+                                endReq();
+                                break;
+                            case "jsonstring":
+                                beginReq();
+                                if (typeof ts.p.datastr === 'string') { dstr = $.jgrid.parse(ts.p.datastr); }
+                                else { dstr = ts.p.datastr; }
+                                addJSONData(dstr, ts.grid.bDiv);
+                                $(ts).triggerHandler("jqGridLoadComplete", [dstr]);
+                                if (lcf) { ts.p.loadComplete.call(ts, dstr); }
+                                $(ts).triggerHandler("jqGridAfterLoadComplete", [dstr]);
+                                ts.p.datatype = "local";
+                                ts.p.datastr = null;
+                                endReq();
+                                break;
+                            case "local":
+                            case "clientside":
+                                beginReq();
+                                ts.p.datatype = "local";
+                                var req = addLocalData();
+                                addJSONData(req, ts.grid.bDiv, rcnt, npage > 1, adjust);
+                                $(ts).triggerHandler("jqGridLoadComplete", [req]);
+                                if (lc) { lc.call(ts, req); }
+                                $(ts).triggerHandler("jqGridAfterLoadComplete", [req]);
+                                if (pvis) { ts.grid.populateVisible(); }
+                                endReq();
+                                break;
+                        }
                     }
-                }
-            },
-            setHeadCheckBox = function (checked) {
-                $('#cb_' + $.jgrid.jqID(ts.p.id), ts.grid.hDiv)[ts.p.useProp ? 'prop' : 'attr']("checked", checked);
-                var fid = ts.p.frozenColumns ? ts.p.id + "_frozen" : "";
-                if (fid) {
-                    $('#cb_' + $.jgrid.jqID(ts.p.id), ts.grid.fhDiv)[ts.p.useProp ? 'prop' : 'attr']("checked", checked);
-                }
-            },
-            setPager = function (pgid, tp) {
-                // TBD - consider escaping pgid with pgid = $.jgrid.jqID(pgid);
-                var sep = "<td class='ui-pg-button' style='width:4px;'><span class='ui-separator'></span></td>",
-                pginp = "",
-                pgl = "<table cellspacing='0' cellpadding='0' border='0' style='table-layout:auto;float:left;' class='ui-pg-table'><tbody><tr>",
-                str = "", pgcnt, lft, cent, rgt, twd, tdw, i,
-                clearVals = function (onpaging) {
-                    var ret;
-                    if ($.isFunction(ts.p.onPaging)) { ret = ts.p.onPaging.call(ts, onpaging); }
-                    if (ret === 'stop') { return false; }
-                    ts.p.selrow = null;
-                    if (ts.p.multiselect) { ts.p.selarrrow = []; setHeadCheckBox(false); }
-                    ts.p.savedRow = [];
-                    return true;
-                };
-                pgid = pgid.substr(1);
-                tp += "_" + pgid;
-                pgcnt = "pg_" + pgid;
-                lft = pgid + "_left"; cent = pgid + "_center"; rgt = pgid + "_right";
-                $("#" + $.jgrid.jqID(pgid))
-                .append("<div id='" + pgcnt + "' class='ui-pager-control' role='group'><table cellspacing='0' cellpadding='0' border='0' class='ui-pg-table' style='table-layout:fixed;height:100%;' role='row'><tbody><tr><td id='" + cent + "' align='center' style='white-space:pre;'></td><td id='" + rgt + "' align='right'></td><td id='" + lft + "' align='left'></td></tr></tbody></table></div>")
-                .attr("dir", "ltr"); //explicit setting
-                if (ts.p.rowList.length > 0) {
-                    str = "<td dir='" + dir + "'>";
-                    str += "<select class='ui-pg-selbox' role='listbox'>";
-                    var strnm;
-                    for (i = 0; i < ts.p.rowList.length; i++) {
-                        strnm = ts.p.rowList[i].toString().split(":");
-                        if (strnm.length === 1) {
-                            strnm[1] = strnm[0];
-                        }
-                        str += "<option role=\"option\" value=\"" + strnm[0] + "\"" + ((intNum(ts.p.rowNum, 0) === intNum(strnm[0], 0)) ? " selected=\"selected\"" : "") + ">" + strnm[1] + "</option>";
+                },
+                setHeadCheckBox = function (checked) {
+                    $('#cb_' + $.jgrid.jqID(ts.p.id), ts.grid.hDiv)[ts.p.useProp ? 'prop' : 'attr']("checked", checked);
+                    var fid = ts.p.frozenColumns ? ts.p.id + "_frozen" : "";
+                    if (fid) {
+                        $('#cb_' + $.jgrid.jqID(ts.p.id), ts.grid.fhDiv)[ts.p.useProp ? 'prop' : 'attr']("checked", checked);
                     }
-                    str += "</select></td>";
-                }
-                if (dir === "rtl") { pgl += str; }
-                if (ts.p.pginput === true) { pginp = "<td dir='" + dir + "'>" + $.jgrid.format(ts.p.pgtext || "", "<input class='ui-pg-input' type='text' size='2' maxlength='7' value='0' role='textbox'/>", "<span id='sp_1_" + $.jgrid.jqID(pgid) + "'></span>") + "</td>"; }
-                if (ts.p.pgbuttons === true) {
-                    var po = ["first" + tp, "prev" + tp, "next" + tp, "last" + tp]; if (dir === "rtl") { po.reverse(); }
-                    pgl += "<td id='" + po[0] + "' class='ui-pg-button ui-corner-all'><span class='ui-icon-seek-first'></span></td>";
-                    pgl += "<td id='" + po[1] + "' class='ui-pg-button ui-corner-all'><span class='ui-icon-seek-prev'></span></td>";
-                    pgl += pginp !== "" ? sep + pginp + sep : "";
-                    pgl += "<td id='" + po[2] + "' class='ui-pg-button ui-corner-all'><span class='ui-icon-seek-next'></span></td>";
-                    pgl += "<td id='" + po[3] + "' class='ui-pg-button ui-corner-all'><span class='ui-icon-seek-end'></span></td>";
-                } else if (pginp !== "") { pgl += pginp; }
-                if (dir === "ltr") { pgl += str; }
-                pgl += "</tr></tbody></table>";
-                if (ts.p.viewrecords === true) { $("td#" + pgid + "_" + ts.p.recordpos, "#" + pgcnt).append("<div dir='" + dir + "' style='text-align:left' class='ui-paging-info'></div>"); }
-                $("td#" + pgid + "_" + ts.p.pagerpos, "#" + pgcnt).append(pgl);
-                tdw = $(".ui-jqgrid").css("font-size") || "11px";
-                $(document.body).append("<div id='testpg' class='ui-jqgrid ui-widget ui-widget-content' style='font-size:" + tdw + ";visibility:hidden;' ></div>");
-                twd = $(pgl).clone().appendTo("#testpg").width();
-                $("#testpg").remove();
-                if (twd > 0) {
-                    if (pginp !== "") { twd += 10; } //should be param
-                    $("td#" + pgid + "_" + ts.p.pagerpos, "#" + pgcnt).width(twd - 4);
-                }
-                ts.p._nvtd = [];
-                ts.p._nvtd[0] = twd ? Math.floor((ts.p.width - twd) / 2) : Math.floor(ts.p.width / 3);
-                ts.p._nvtd[1] = 0;
-                pgl = null;
-                $('.ui-pg-selbox', "#" + pgcnt).bind('change', function () {
-                    if (!clearVals('records')) { return false; }
-                    ts.p.page = Math.round(ts.p.rowNum * (ts.p.page - 1) / this.value - 0.5) + 1;
-                    ts.p.rowNum = this.value;
-                    if (ts.p.pager) { $('.ui-pg-selbox', ts.p.pager).val(this.value); }
-                    if (ts.p.toppager) { $('.ui-pg-selbox', ts.p.toppager).val(this.value); }
-                    populate();
-                    return false;
-                });
-                if (ts.p.pgbuttons === true) {
-                    $(".ui-pg-button", "#" + pgcnt).hover(function () {
-                        if ($(this).hasClass('ui-state-disabled')) {
-                            this.style.cursor = 'default';
-                        } else {
-                            $(this).addClass('ui-state-hover');
-                            this.style.cursor = 'pointer';
+                },
+                setPager = function (pgid, tp) {
+                    // TBD - consider escaping pgid with pgid = $.jgrid.jqID(pgid);
+                    var sep = "<td class='ui-pg-button' style='width:4px;'><span class='ui-separator'></span></td>",
+                        pginp = "",
+                        pgl = "<table cellspacing='0' cellpadding='0' border='0' style='table-layout:auto;float:left;' class='ui-pg-table'><tbody><tr>",
+                        str = "", pgcnt, lft, cent, rgt, twd, tdw, i,
+                        clearVals = function (onpaging) {
+                            var ret;
+                            if ($.isFunction(ts.p.onPaging)) { ret = ts.p.onPaging.call(ts, onpaging); }
+                            if (ret === 'stop') { return false; }
+                            ts.p.selrow = null;
+                            if (ts.p.multiselect) { ts.p.selarrrow = []; setHeadCheckBox(false); }
+                            ts.p.savedRow = [];
+                            return true;
+                        };
+                    pgid = pgid.substr(1);
+                    tp += "_" + pgid;
+                    pgcnt = "pg_" + pgid;
+                    lft = pgid + "_left"; cent = pgid + "_center"; rgt = pgid + "_right";
+                    $("#" + $.jgrid.jqID(pgid))
+                        .append("<div id='" + pgcnt + "' class='ui-pager-control' role='group'><table cellspacing='0' cellpadding='0' border='0' class='ui-pg-table' style='table-layout:fixed;height:100%;' role='row'><tbody><tr><td id='" + cent + "' align='center' style='white-space:pre;'></td><td id='" + rgt + "' align='right'></td><td id='" + lft + "' align='left'></td></tr></tbody></table></div>")
+                        .attr("dir", "ltr"); //explicit setting
+                    if (ts.p.rowList.length > 0) {
+                        str = "<td dir='" + dir + "'>";
+                        str += "<select class='ui-pg-selbox' role='listbox'>";
+                        var strnm;
+                        for (i = 0; i < ts.p.rowList.length; i++) {
+                            strnm = ts.p.rowList[i].toString().split(":");
+                            if (strnm.length === 1) {
+                                strnm[1] = strnm[0];
+                            }
+                            str += "<option role=\"option\" value=\"" + strnm[0] + "\"" + ((intNum(ts.p.rowNum, 0) === intNum(strnm[0], 0)) ? " selected=\"selected\"" : "") + ">" + strnm[1] + "</option>";
                         }
-                    }, function () {
-                        if (!$(this).hasClass('ui-state-disabled')) {
-                            $(this).removeClass('ui-state-hover');
-                            this.style.cursor = "default";
-                        }
-                    });
-                    $("#first" + $.jgrid.jqID(tp) + ", #prev" + $.jgrid.jqID(tp) + ", #next" + $.jgrid.jqID(tp) + ", #last" + $.jgrid.jqID(tp)).click(function () {
-                        if ($(this).hasClass("ui-state-disabled")) {
-                            return false;
-                        }
-                        var cp = intNum(ts.p.page, 1),
-                        last = intNum(ts.p.lastpage, 1), selclick = false,
-                        fp = true, pp = true, np = true, lp = true;
-                        if (last === 0 || last === 1) { fp = false; pp = false; np = false; lp = false; }
-                        else if (last > 1 && cp >= 1) {
-                            if (cp === 1) { fp = false; pp = false; }
-                                //else if( cp>1 && cp <last){ }
-                            else if (cp === last) { np = false; lp = false; }
-                        } else if (last > 1 && cp === 0) { np = false; lp = false; cp = last - 1; }
-                        if (!clearVals(this.id)) { return false; }
-                        if (this.id === 'first' + tp && fp) { ts.p.page = 1; selclick = true; }
-                        if (this.id === 'prev' + tp && pp) { ts.p.page = (cp - 1); selclick = true; }
-                        if (this.id === 'next' + tp && np) { ts.p.page = (cp + 1); selclick = true; }
-                        if (this.id === 'last' + tp && lp) { ts.p.page = last; selclick = true; }
-                        if (selclick) {
-                            populate();
-                        }
+                        str += "</select></td>";
+                    }
+                    if (dir === "rtl") { pgl += str; }
+                    if (ts.p.pginput === true) { pginp = "<td dir='" + dir + "'>" + $.jgrid.format(ts.p.pgtext || "", "<input class='ui-pg-input' type='text' size='2' maxlength='7' value='0' role='textbox'/>", "<span id='sp_1_" + $.jgrid.jqID(pgid) + "'></span>") + "</td>"; }
+                    if (ts.p.pgbuttons === true) {
+                        var po = ["first" + tp, "prev" + tp, "next" + tp, "last" + tp]; if (dir === "rtl") { po.reverse(); }
+                        pgl += "<td id='" + po[0] + "' class='ui-pg-button ui-corner-all'><span class='ui-icon-seek-first'></span></td>";
+                        pgl += "<td id='" + po[1] + "' class='ui-pg-button ui-corner-all'><span class='ui-icon-seek-prev'></span></td>";
+                        pgl += pginp !== "" ? sep + pginp + sep : "";
+                        pgl += "<td id='" + po[2] + "' class='ui-pg-button ui-corner-all'><span class='ui-icon-seek-next'></span></td>";
+                        pgl += "<td id='" + po[3] + "' class='ui-pg-button ui-corner-all'><span class='ui-icon-seek-end'></span></td>";
+                    } else if (pginp !== "") { pgl += pginp; }
+                    if (dir === "ltr") { pgl += str; }
+                    pgl += "</tr></tbody></table>";
+                    if (ts.p.viewrecords === true) { $("td#" + pgid + "_" + ts.p.recordpos, "#" + pgcnt).append("<div dir='" + dir + "' style='text-align:left' class='ui-paging-info'></div>"); }
+                    $("td#" + pgid + "_" + ts.p.pagerpos, "#" + pgcnt).append(pgl);
+                    tdw = $(".ui-jqgrid").css("font-size") || "11px";
+                    $(document.body).append("<div id='testpg' class='ui-jqgrid ui-widget ui-widget-content' style='font-size:" + tdw + ";visibility:hidden;' ></div>");
+                    twd = $(pgl).clone().appendTo("#testpg").width();
+                    $("#testpg").remove();
+                    if (twd > 0) {
+                        if (pginp !== "") { twd += 10; } //should be param
+                        $("td#" + pgid + "_" + ts.p.pagerpos, "#" + pgcnt).width(twd - 4);
+                    }
+                    ts.p._nvtd = [];
+                    ts.p._nvtd[0] = twd ? Math.floor((ts.p.width - twd) / 2) : Math.floor(ts.p.width / 3);
+                    ts.p._nvtd[1] = 0;
+                    pgl = null;
+                    $('.ui-pg-selbox', "#" + pgcnt).bind('change', function () {
+                        if (!clearVals('records')) { return false; }
+                        ts.p.page = Math.round(ts.p.rowNum * (ts.p.page - 1) / this.value - 0.5) + 1;
+                        ts.p.rowNum = this.value;
+                        if (ts.p.pager) { $('.ui-pg-selbox', ts.p.pager).val(this.value); }
+                        if (ts.p.toppager) { $('.ui-pg-selbox', ts.p.toppager).val(this.value); }
+                        populate();
                         return false;
                     });
-                }
-                if (ts.p.pginput === true) {
-                    $('input.ui-pg-input', "#" + pgcnt).keypress(function (e) {
-                        var key = e.charCode || e.keyCode || 0;
-                        if (key === 13) {
-                            if (!clearVals('user')) { return false; }
-                            $(this).val(intNum($(this).val(), 1));
-                            ts.p.page = ($(this).val() > 0) ? $(this).val() : ts.p.page;
-                            populate();
-                            return false;
-                        }
-                        return this;
-                    });
-                }
-            },
-            multiSort = function (iCol, obj) {
-                var splas, sort = "", cm = ts.p.colModel, fs = false, ls,
-                        selTh = ts.p.frozenColumns ? obj : ts.grid.headers[iCol].el, so = "";
-                $("span.ui-grid-ico-sort", selTh).addClass('ui-state-disabled');
-                $(selTh).attr("aria-selected", "false");
-
-                if (cm[iCol].lso) {
-                    if (cm[iCol].lso === "asc") {
-                        cm[iCol].lso += "-desc";
-                        so = "desc";
-                    } else if (cm[iCol].lso === "desc") {
-                        cm[iCol].lso += "-asc";
-                        so = "asc";
-                    } else if (cm[iCol].lso === "asc-desc" || cm[iCol].lso === "desc-asc") {
-                        cm[iCol].lso = "";
-                    }
-                } else {
-                    cm[iCol].lso = so = cm[iCol].firstsortorder || 'asc';
-                }
-                if (so) {
-                    $("span.s-ico", selTh).show();
-                    $("span.ui-icon-" + so, selTh).removeClass('ui-state-disabled');
-                    $(selTh).attr("aria-selected", "true");
-                } else {
-                    if (!ts.p.viewsortcols[0]) {
-                        $("span.s-ico", selTh).hide();
-                    }
-                }
-                ts.p.sortorder = "";
-                $.each(cm, function (i) {
-                    if (this.lso) {
-                        if (i > 0 && fs) {
-                            sort += ", ";
-                        }
-                        splas = this.lso.split("-");
-                        sort += cm[i].index || cm[i].name;
-                        sort += " " + splas[splas.length - 1];
-                        fs = true;
-                        ts.p.sortorder = splas[splas.length - 1];
-                    }
-                });
-                ls = sort.lastIndexOf(ts.p.sortorder);
-                sort = sort.substring(0, ls);
-                ts.p.sortname = sort;
-            },
-            sortData = function (index, idxcol, reload, sor, obj) {
-                if (!ts.p.colModel[idxcol].sortable) { return; }
-                if (ts.p.savedRow.length > 0) { return; }
-                if (!reload) {
-                    if (ts.p.lastsort === idxcol) {
-                        if (ts.p.sortorder === 'asc') {
-                            ts.p.sortorder = 'desc';
-                        } else if (ts.p.sortorder === 'desc') { ts.p.sortorder = 'asc'; }
-                    } else { ts.p.sortorder = ts.p.colModel[idxcol].firstsortorder || 'asc'; }
-                    ts.p.page = 1;
-                }
-                if (ts.p.multiSort) {
-                    multiSort(idxcol, obj);
-                } else {
-                    if (sor) {
-                        if (ts.p.lastsort === idxcol && ts.p.sortorder === sor && !reload) { return; }
-                        ts.p.sortorder = sor;
-                    }
-                    var previousSelectedTh = ts.grid.headers[ts.p.lastsort].el, newSelectedTh = ts.p.frozenColumns ? obj : ts.grid.headers[idxcol].el;
-
-                    $("span.ui-grid-ico-sort", previousSelectedTh).addClass('ui-state-disabled');
-                    $(previousSelectedTh).attr("aria-selected", "false");
-                    if (ts.p.frozenColumns) {
-                        ts.grid.fhDiv.find("span.ui-grid-ico-sort").addClass('ui-state-disabled');
-                        ts.grid.fhDiv.find("th").attr("aria-selected", "false");
-                    }
-                    $("span.ui-icon-" + ts.p.sortorder, newSelectedTh).removeClass('ui-state-disabled');
-                    $(newSelectedTh).attr("aria-selected", "true");
-                    if (!ts.p.viewsortcols[0]) {
-                        if (ts.p.lastsort !== idxcol) {
-                            if (ts.p.frozenColumns) {
-                                ts.grid.fhDiv.find("span.s-ico").hide();
+                    if (ts.p.pgbuttons === true) {
+                        $(".ui-pg-button", "#" + pgcnt).hover(function () {
+                            if ($(this).hasClass('ui-state-disabled')) {
+                                this.style.cursor = 'default';
+                            } else {
+                                $(this).addClass('ui-state-hover');
+                                this.style.cursor = 'pointer';
                             }
-                            $("span.s-ico", previousSelectedTh).hide();
-                            $("span.s-ico", newSelectedTh).show();
+                        }, function () {
+                            if (!$(this).hasClass('ui-state-disabled')) {
+                                $(this).removeClass('ui-state-hover');
+                                this.style.cursor = "default";
+                            }
+                        });
+                        $("#first" + $.jgrid.jqID(tp) + ", #prev" + $.jgrid.jqID(tp) + ", #next" + $.jgrid.jqID(tp) + ", #last" + $.jgrid.jqID(tp)).click(function () {
+                            if ($(this).hasClass("ui-state-disabled")) {
+                                return false;
+                            }
+                            var cp = intNum(ts.p.page, 1),
+                                last = intNum(ts.p.lastpage, 1), selclick = false,
+                                fp = true, pp = true, np = true, lp = true;
+                            if (last === 0 || last === 1) { fp = false; pp = false; np = false; lp = false; }
+                            else if (last > 1 && cp >= 1) {
+                                if (cp === 1) { fp = false; pp = false; }
+                                //else if( cp>1 && cp <last){ }
+                                else if (cp === last) { np = false; lp = false; }
+                            } else if (last > 1 && cp === 0) { np = false; lp = false; cp = last - 1; }
+                            if (!clearVals(this.id)) { return false; }
+                            if (this.id === 'first' + tp && fp) { ts.p.page = 1; selclick = true; }
+                            if (this.id === 'prev' + tp && pp) { ts.p.page = (cp - 1); selclick = true; }
+                            if (this.id === 'next' + tp && np) { ts.p.page = (cp + 1); selclick = true; }
+                            if (this.id === 'last' + tp && lp) { ts.p.page = last; selclick = true; }
+                            if (selclick) {
+                                populate();
+                            }
+                            return false;
+                        });
+                    }
+                    if (ts.p.pginput === true) {
+                        $('input.ui-pg-input', "#" + pgcnt).keypress(function (e) {
+                            var key = e.charCode || e.keyCode || 0;
+                            if (key === 13) {
+                                if (!clearVals('user')) { return false; }
+                                $(this).val(intNum($(this).val(), 1));
+                                ts.p.page = ($(this).val() > 0) ? $(this).val() : ts.p.page;
+                                populate();
+                                return false;
+                            }
+                            return this;
+                        });
+                    }
+                },
+                multiSort = function (iCol, obj) {
+                    var splas, sort = "", cm = ts.p.colModel, fs = false, ls,
+                        selTh = ts.p.frozenColumns ? obj : ts.grid.headers[iCol].el, so = "";
+                    $("span.ui-grid-ico-sort", selTh).addClass('ui-state-disabled');
+                    $(selTh).attr("aria-selected", "false");
+
+                    if (cm[iCol].lso) {
+                        if (cm[iCol].lso === "asc") {
+                            cm[iCol].lso += "-desc";
+                            so = "desc";
+                        } else if (cm[iCol].lso === "desc") {
+                            cm[iCol].lso += "-asc";
+                            so = "asc";
+                        } else if (cm[iCol].lso === "asc-desc" || cm[iCol].lso === "desc-asc") {
+                            cm[iCol].lso = "";
+                        }
+                    } else {
+                        cm[iCol].lso = so = cm[iCol].firstsortorder || 'asc';
+                    }
+                    if (so) {
+                        $("span.s-ico", selTh).show();
+                        $("span.ui-icon-" + so, selTh).removeClass('ui-state-disabled');
+                        $(selTh).attr("aria-selected", "true");
+                    } else {
+                        if (!ts.p.viewsortcols[0]) {
+                            $("span.s-ico", selTh).hide();
                         }
                     }
-                    index = index.substring(5 + ts.p.id.length + 1); // bad to be changed!?!
-                    ts.p.sortname = ts.p.colModel[idxcol].index || index;
-                }
-                if ($(ts).triggerHandler("jqGridSortCol", [ts.p.sortname, idxcol, ts.p.sortorder]) === 'stop') {
+                    ts.p.sortorder = "";
+                    $.each(cm, function (i) {
+                        if (this.lso) {
+                            if (i > 0 && fs) {
+                                sort += ", ";
+                            }
+                            splas = this.lso.split("-");
+                            sort += cm[i].index || cm[i].name;
+                            sort += " " + splas[splas.length - 1];
+                            fs = true;
+                            ts.p.sortorder = splas[splas.length - 1];
+                        }
+                    });
+                    ls = sort.lastIndexOf(ts.p.sortorder);
+                    sort = sort.substring(0, ls);
+                    ts.p.sortname = sort;
+                },
+                sortData = function (index, idxcol, reload, sor, obj) {
+                    if (!ts.p.colModel[idxcol].sortable) { return; }
+                    if (ts.p.savedRow.length > 0) { return; }
+                    if (!reload) {
+                        if (ts.p.lastsort === idxcol) {
+                            if (ts.p.sortorder === 'asc') {
+                                ts.p.sortorder = 'desc';
+                            } else if (ts.p.sortorder === 'desc') { ts.p.sortorder = 'asc'; }
+                        } else { ts.p.sortorder = ts.p.colModel[idxcol].firstsortorder || 'asc'; }
+                        ts.p.page = 1;
+                    }
+                    if (ts.p.multiSort) {
+                        multiSort(idxcol, obj);
+                    } else {
+                        if (sor) {
+                            if (ts.p.lastsort === idxcol && ts.p.sortorder === sor && !reload) { return; }
+                            ts.p.sortorder = sor;
+                        }
+                        var previousSelectedTh = ts.grid.headers[ts.p.lastsort].el, newSelectedTh = ts.p.frozenColumns ? obj : ts.grid.headers[idxcol].el;
+
+                        $("span.ui-grid-ico-sort", previousSelectedTh).addClass('ui-state-disabled');
+                        $(previousSelectedTh).attr("aria-selected", "false");
+                        if (ts.p.frozenColumns) {
+                            ts.grid.fhDiv.find("span.ui-grid-ico-sort").addClass('ui-state-disabled');
+                            ts.grid.fhDiv.find("th").attr("aria-selected", "false");
+                        }
+                        $("span.ui-icon-" + ts.p.sortorder, newSelectedTh).removeClass('ui-state-disabled');
+                        $(newSelectedTh).attr("aria-selected", "true");
+                        if (!ts.p.viewsortcols[0]) {
+                            if (ts.p.lastsort !== idxcol) {
+                                if (ts.p.frozenColumns) {
+                                    ts.grid.fhDiv.find("span.s-ico").hide();
+                                }
+                                $("span.s-ico", previousSelectedTh).hide();
+                                $("span.s-ico", newSelectedTh).show();
+                            }
+                        }
+                        index = index.substring(5 + ts.p.id.length + 1); // bad to be changed!?!
+                        ts.p.sortname = ts.p.colModel[idxcol].index || index;
+                    }
+                    if ($(ts).triggerHandler("jqGridSortCol", [ts.p.sortname, idxcol, ts.p.sortorder]) === 'stop') {
+                        ts.p.lastsort = idxcol;
+                        return;
+                    }
+                    if ($.isFunction(ts.p.onSortCol)) { if (ts.p.onSortCol.call(ts, ts.p.sortname, idxcol, ts.p.sortorder) === 'stop') { ts.p.lastsort = idxcol; return; } }
+                    if (ts.p.datatype === "local") {
+                        if (ts.p.deselectAfterSort) { $(ts).jqGrid("resetSelection"); }
+                    } else {
+                        ts.p.selrow = null;
+                        if (ts.p.multiselect) { setHeadCheckBox(false); }
+                        ts.p.selarrrow = [];
+                        ts.p.savedRow = [];
+                    }
+                    if (ts.p.scroll) {
+                        var sscroll = ts.grid.bDiv.scrollLeft;
+                        emptyRows.call(ts, true, false);
+                        ts.grid.hDiv.scrollLeft = sscroll;
+                    }
+                    if (ts.p.subGrid && ts.p.datatype === 'local') {
+                        $("td.sgexpanded", "#" + $.jgrid.jqID(ts.p.id)).each(function () {
+                            $(this).trigger("click");
+                        });
+                    }
+                    populate();
                     ts.p.lastsort = idxcol;
-                    return;
-                }
-                if ($.isFunction(ts.p.onSortCol)) { if (ts.p.onSortCol.call(ts, ts.p.sortname, idxcol, ts.p.sortorder) === 'stop') { ts.p.lastsort = idxcol; return; } }
-                if (ts.p.datatype === "local") {
-                    if (ts.p.deselectAfterSort) { $(ts).jqGrid("resetSelection"); }
-                } else {
-                    ts.p.selrow = null;
-                    if (ts.p.multiselect) { setHeadCheckBox(false); }
-                    ts.p.selarrrow = [];
-                    ts.p.savedRow = [];
-                }
-                if (ts.p.scroll) {
-                    var sscroll = ts.grid.bDiv.scrollLeft;
-                    emptyRows.call(ts, true, false);
-                    ts.grid.hDiv.scrollLeft = sscroll;
-                }
-                if (ts.p.subGrid && ts.p.datatype === 'local') {
-                    $("td.sgexpanded", "#" + $.jgrid.jqID(ts.p.id)).each(function () {
-                        $(this).trigger("click");
-                    });
-                }
-                populate();
-                ts.p.lastsort = idxcol;
-                if (ts.p.sortname !== index && idxcol) { ts.p.lastsort = idxcol; }
-            },
-            setColWidth = function () {
-                var initwidth = 0, brd = $.jgrid.cell_width ? 0 : intNum(ts.p.cellLayout, 0), vc = 0, lvc, scw = intNum(ts.p.scrollOffset, 0), cw, hs = false, aw, gw = 0, cr;
-                $.each(ts.p.colModel, function () {
-                    if (this.hidden === undefined) { this.hidden = false; }
-                    if (ts.p.grouping && ts.p.autowidth) {
-                        var ind = $.inArray(this.name, ts.p.groupingView.groupField);
-                        if (ind >= 0 && ts.p.groupingView.groupColumnShow.length > ind) {
-                            this.hidden = !ts.p.groupingView.groupColumnShow[ind];
+                    if (ts.p.sortname !== index && idxcol) { ts.p.lastsort = idxcol; }
+                },
+                setColWidth = function () {
+                    var initwidth = 0, brd = $.jgrid.cell_width ? 0 : intNum(ts.p.cellLayout, 0), vc = 0, lvc, scw = intNum(ts.p.scrollOffset, 0), cw, hs = false, aw, gw = 0, cr;
+                    $.each(ts.p.colModel, function () {
+                        if (this.hidden === undefined) { this.hidden = false; }
+                        if (ts.p.grouping && ts.p.autowidth) {
+                            var ind = $.inArray(this.name, ts.p.groupingView.groupField);
+                            if (ind >= 0 && ts.p.groupingView.groupColumnShow.length > ind) {
+                                this.hidden = !ts.p.groupingView.groupColumnShow[ind];
+                            }
                         }
-                    }
-                    this.widthOrg = cw = intNum(this.width, 0);
-                    if (this.hidden === false) {
-                        initwidth += cw + brd;
-                        if (this.fixed) {
-                            gw += cw + brd;
-                        } else {
-                            vc++;
-                        }
-                    }
-                });
-                if (isNaN(ts.p.width)) {
-                    ts.p.width = initwidth + ((ts.p.shrinkToFit === false && !isNaN(ts.p.height)) ? scw : 0);
-                }
-                grid.width = ts.p.width;
-                ts.p.tblwidth = initwidth;
-                if (ts.p.shrinkToFit === false && ts.p.forceFit === true) { ts.p.forceFit = false; }
-                if (ts.p.shrinkToFit === true && vc > 0) {
-                    aw = grid.width - brd * vc - gw;
-                    if (!isNaN(ts.p.height)) {
-                        aw -= scw;
-                        hs = true;
-                    }
-                    initwidth = 0;
-                    $.each(ts.p.colModel, function (i) {
-                        if (this.hidden === false && !this.fixed) {
-                            cw = Math.round(aw * this.width / (ts.p.tblwidth - brd * vc - gw));
-                            this.width = cw;
-                            initwidth += cw;
-                            lvc = i;
+                        this.widthOrg = cw = intNum(this.width, 0);
+                        if (this.hidden === false) {
+                            initwidth += cw + brd;
+                            if (this.fixed) {
+                                gw += cw + brd;
+                            } else {
+                                vc++;
+                            }
                         }
                     });
-                    cr = 0;
-                    if (hs) {
-                        if (grid.width - gw - (initwidth + brd * vc) !== scw) {
-                            cr = grid.width - gw - (initwidth + brd * vc) - scw;
+                    if (isNaN(ts.p.width)) {
+                        ts.p.width = initwidth + ((ts.p.shrinkToFit === false && !isNaN(ts.p.height)) ? scw : 0);
+                    }
+                    grid.width = ts.p.width;
+                    ts.p.tblwidth = initwidth;
+                    if (ts.p.shrinkToFit === false && ts.p.forceFit === true) { ts.p.forceFit = false; }
+                    if (ts.p.shrinkToFit === true && vc > 0) {
+                        aw = grid.width - brd * vc - gw;
+                        if (!isNaN(ts.p.height)) {
+                            aw -= scw;
+                            hs = true;
                         }
-                    } else if (!hs && Math.abs(grid.width - gw - (initwidth + brd * vc)) !== 1) {
-                        cr = grid.width - gw - (initwidth + brd * vc);
+                        initwidth = 0;
+                        $.each(ts.p.colModel, function (i) {
+                            if (this.hidden === false && !this.fixed) {
+                                cw = Math.round(aw * this.width / (ts.p.tblwidth - brd * vc - gw));
+                                this.width = cw;
+                                initwidth += cw;
+                                lvc = i;
+                            }
+                        });
+                        cr = 0;
+                        if (hs) {
+                            if (grid.width - gw - (initwidth + brd * vc) !== scw) {
+                                cr = grid.width - gw - (initwidth + brd * vc) - scw;
+                            }
+                        } else if (!hs && Math.abs(grid.width - gw - (initwidth + brd * vc)) !== 1) {
+                            cr = grid.width - gw - (initwidth + brd * vc);
+                        }
+                        ts.p.colModel[lvc].width += cr;
+                        ts.p.tblwidth = initwidth + cr + brd * vc + gw;
+                        if (ts.p.tblwidth > ts.p.width) {
+                            ts.p.colModel[lvc].width -= (ts.p.tblwidth - parseInt(ts.p.width, 10));
+                            ts.p.tblwidth = ts.p.width;
+                        }
                     }
-                    ts.p.colModel[lvc].width += cr;
-                    ts.p.tblwidth = initwidth + cr + brd * vc + gw;
-                    if (ts.p.tblwidth > ts.p.width) {
-                        ts.p.colModel[lvc].width -= (ts.p.tblwidth - parseInt(ts.p.width, 10));
-                        ts.p.tblwidth = ts.p.width;
+                },
+                nextVisible = function (iCol) {
+                    var ret = iCol, j = iCol, i;
+                    for (i = iCol + 1; i < ts.p.colModel.length; i++) {
+                        if (ts.p.colModel[i].hidden !== true) {
+                            j = i; break;
+                        }
                     }
-                }
-            },
-            nextVisible = function (iCol) {
-                var ret = iCol, j = iCol, i;
-                for (i = iCol + 1; i < ts.p.colModel.length; i++) {
-                    if (ts.p.colModel[i].hidden !== true) {
-                        j = i; break;
+                    return j - ret;
+                },
+                getOffset = function (iCol) {
+                    var $th = $(ts.grid.headers[iCol].el), ret = [$th.position().left + $th.outerWidth()];
+                    if (ts.p.direction === "rtl") { ret[0] = ts.p.width - ret[0]; }
+                    ret[0] -= ts.grid.bDiv.scrollLeft;
+                    ret.push($(ts.grid.hDiv).position().top);
+                    ret.push($(ts.grid.bDiv).offset().top - $(ts.grid.hDiv).offset().top + $(ts.grid.bDiv).height());
+                    return ret;
+                },
+                getColumnHeaderIndex = function (th) {
+                    var i, headers = ts.grid.headers, ci = $.jgrid.getCellIndex(th);
+                    for (i = 0; i < headers.length; i++) {
+                        if (th === headers[i].el) {
+                            ci = i;
+                            break;
+                        }
                     }
-                }
-                return j - ret;
-            },
-            getOffset = function (iCol) {
-                var $th = $(ts.grid.headers[iCol].el), ret = [$th.position().left + $th.outerWidth()];
-                if (ts.p.direction === "rtl") { ret[0] = ts.p.width - ret[0]; }
-                ret[0] -= ts.grid.bDiv.scrollLeft;
-                ret.push($(ts.grid.hDiv).position().top);
-                ret.push($(ts.grid.bDiv).offset().top - $(ts.grid.hDiv).offset().top + $(ts.grid.bDiv).height());
-                return ret;
-            },
-            getColumnHeaderIndex = function (th) {
-                var i, headers = ts.grid.headers, ci = $.jgrid.getCellIndex(th);
-                for (i = 0; i < headers.length; i++) {
-                    if (th === headers[i].el) {
-                        ci = i;
-                        break;
-                    }
-                }
-                return ci;
-            };
+                    return ci;
+                };
             this.p.id = this.id;
             if ($.inArray(ts.p.multikey, sortkeys) === -1) { ts.p.multikey = false; }
             ts.p.keyName = false;
@@ -2492,8 +2492,8 @@
             }
             if (ts.p.data.length) { refreshIndex(); }
             var thead = "<thead><tr class='ui-jqgrid-labels' role='rowheader'>",
-            tdc, idn, w, res, sort,
-            td, ptr, tbody, imgs, iac = "", idc = "", sortarr = [], sortord = [], sotmp = [];
+                tdc, idn, w, res, sort,
+                td, ptr, tbody, imgs, iac = "", idc = "", sortarr = [], sortord = [], sotmp = [];
             if (ts.p.shrinkToFit === true && ts.p.forceFit === true) {
                 for (i = ts.p.colModel.length - 1; i >= 0; i--) {
                     if (!ts.p.colModel[i].hidden) {
@@ -2599,7 +2599,7 @@
             var tfoot = "";
             if (ts.p.footerrow) { tfoot += "<table role='grid' style='width:" + ts.p.tblwidth + "px' class='ui-jqgrid-ftable' cellspacing='0' cellpadding='0' border='0'><tbody><tr role='row' class='ui-widget-content footrow footrow-" + dir + "'>"; }
             var thr = $("tr:first", thead),
-            firstr = "<tr class='jqgfirstrow' role='row' style='height:auto'>";
+                firstr = "<tr class='jqgfirstrow' role='row' style='height:auto'>";
             ts.p.disableClick = false;
             $("th", thr).each(function (j) {
                 w = ts.p.colModel[j].width;
@@ -2607,7 +2607,7 @@
                 if (ts.p.colModel[j].resizable) {
                     res = document.createElement("span");
                     $(res).html("&#160;").addClass('ui-jqgrid-resize ui-jqgrid-resize-' + dir)
-                    .css("cursor", "col-resize");
+                        .css("cursor", "col-resize");
                     $(this).addClass(ts.p.resizeclass);
                 } else {
                     res = "";
@@ -2690,8 +2690,8 @@
             $(this).addClass('ui-jqgrid-btable').append(firstr);
             firstr = null;
             var hTable = $("<table class='ui-jqgrid-htable' style='width:" + ts.p.tblwidth + "px' role='grid' aria-labelledby='gbox_" + this.id + "' cellspacing='0' cellpadding='0' border='0'></table>").append(thead),
-            hg = (ts.p.caption && ts.p.hiddengrid === true) ? true : false,
-            hb = $("<div class='ui-jqgrid-hbox" + (dir === "rtl" ? "-rtl" : "") + "'></div>");
+                hg = (ts.p.caption && ts.p.hiddengrid === true) ? true : false,
+                hb = $("<div class='ui-jqgrid-hbox" + (dir === "rtl" ? "-rtl" : "") + "'></div>");
             thead = null;
             grid.hDiv = document.createElement("div");
             $(grid.hDiv)
@@ -2728,7 +2728,7 @@
                     return this;
                 }
                 var scb = $(td).hasClass("cbox"),
-                cSel = $(ts).triggerHandler("jqGridBeforeSelectRow", [ptr[0].id, e]);
+                    cSel = $(ts).triggerHandler("jqGridBeforeSelectRow", [ptr[0].id, e]);
                 cSel = (cSel === false || cSel === 'stop') ? false : true;
                 if (cSel && $.isFunction(ts.p.beforeSelectRow)) { cSel = ts.p.beforeSelectRow.call(ts, ptr[0].id, e); }
                 if (td.tagName === 'A' || ((td.tagName === 'INPUT' || td.tagName === 'TEXTAREA' || td.tagName === 'OPTION' || td.tagName === 'SELECT') && !scb)) { return; }
@@ -2808,25 +2808,25 @@
                 if (ts.p._inlinenav === true) { $(ts).jqGrid('showAddEditButtons'); }
                 return false;
             })
-            .dblclick(function (e) {
-                td = e.target;
-                ptr = $(td, ts.rows).closest("tr.jqgrow");
-                if ($(ptr).length === 0) { return; }
-                ri = ptr[0].rowIndex;
-                ci = $.jgrid.getCellIndex(td);
-                $(ts).triggerHandler("jqGridDblClickRow", [$(ptr).attr("id"), ri, ci, e]);
-                if ($.isFunction(ts.p.ondblClickRow)) { ts.p.ondblClickRow.call(ts, $(ptr).attr("id"), ri, ci, e); }
-            })
-            .bind('contextmenu', function (e) {
-                td = e.target;
-                ptr = $(td, ts.rows).closest("tr.jqgrow");
-                if ($(ptr).length === 0) { return; }
-                if (!ts.p.multiselect) { $(ts).jqGrid("setSelection", ptr[0].id, true, e); }
-                ri = ptr[0].rowIndex;
-                ci = $.jgrid.getCellIndex(td);
-                $(ts).triggerHandler("jqGridRightClickRow", [$(ptr).attr("id"), ri, ci, e]);
-                if ($.isFunction(ts.p.onRightClickRow)) { ts.p.onRightClickRow.call(ts, $(ptr).attr("id"), ri, ci, e); }
-            });
+                .dblclick(function (e) {
+                    td = e.target;
+                    ptr = $(td, ts.rows).closest("tr.jqgrow");
+                    if ($(ptr).length === 0) { return; }
+                    ri = ptr[0].rowIndex;
+                    ci = $.jgrid.getCellIndex(td);
+                    $(ts).triggerHandler("jqGridDblClickRow", [$(ptr).attr("id"), ri, ci, e]);
+                    if ($.isFunction(ts.p.ondblClickRow)) { ts.p.ondblClickRow.call(ts, $(ptr).attr("id"), ri, ci, e); }
+                })
+                .bind('contextmenu', function (e) {
+                    td = e.target;
+                    ptr = $(td, ts.rows).closest("tr.jqgrow");
+                    if ($(ptr).length === 0) { return; }
+                    if (!ts.p.multiselect) { $(ts).jqGrid("setSelection", ptr[0].id, true, e); }
+                    ri = ptr[0].rowIndex;
+                    ci = $.jgrid.getCellIndex(td);
+                    $(ts).triggerHandler("jqGridRightClickRow", [$(ptr).attr("id"), ri, ci, e]);
+                    if ($.isFunction(ts.p.onRightClickRow)) { ts.p.onRightClickRow.call(ts, $(ptr).attr("id"), ri, ci, e); }
+                });
             grid.bDiv = document.createElement("div");
             if (isMSIE) { if (String(ts.p.height).toLowerCase() === "auto") { ts.p.height = "100%"; } }
             $(grid.bDiv)
@@ -2850,9 +2850,9 @@
             var arf = ts.p.hidegrid === true ? $("<a role='link' class='ui-jqgrid-titlebar-close ui-corner-all HeaderButton' />").hover(
                 function () { arf.addClass('ui-state-hover'); },
                 function () { arf.removeClass('ui-state-hover'); })
-            .append("<span class='ui-icon ui-icon-circle-triangle-n'></span>").css((dir === "rtl" ? "left" : "right"), "0px") : "";
+                .append("<span class='ui-icon ui-icon-circle-triangle-n'></span>").css((dir === "rtl" ? "left" : "right"), "0px") : "";
             $(grid.cDiv).append(arf).append("<span class='ui-jqgrid-title'>" + ts.p.caption + "</span>")
-            .addClass("ui-jqgrid-titlebar ui-jqgrid-caption" + (dir === "rtl" ? "-rtl" : "") + " ui-widget-header ui-corner-top ui-helper-clearfix");
+                .addClass("ui-jqgrid-titlebar ui-jqgrid-caption" + (dir === "rtl" ? "-rtl" : "") + " ui-widget-header ui-corner-top ui-helper-clearfix");
             $(grid.cDiv).insertBefore(grid.hDiv);
             if (ts.p.toolbar[0]) {
                 grid.uDiv = document.createElement("div");
@@ -2890,8 +2890,8 @@
                 if (ts.p.hidegrid === true) {
                     $(".ui-jqgrid-titlebar-close", grid.cDiv).click(function (e) {
                         var onHdCl = $.isFunction(ts.p.onHeaderClick),
-                        elems = ".ui-jqgrid-bdiv, .ui-jqgrid-hdiv, .ui-jqgrid-pager, .ui-jqgrid-sdiv",
-                        counter, self = this;
+                            elems = ".ui-jqgrid-bdiv, .ui-jqgrid-hdiv, .ui-jqgrid-pager, .ui-jqgrid-sdiv",
+                            counter, self = this;
                         if (ts.p.toolbar[0] === true) {
                             if (ts.p.toolbar[1] === 'both') {
                                 elems += ', #' + $(grid.ubDiv).attr('id');
@@ -2930,9 +2930,9 @@
                 }
             } else { $(grid.cDiv).hide(); }
             $(grid.hDiv).after(grid.bDiv)
-            .mousemove(function (e) {
-                if (grid.resizing) { grid.dragMove(e); return false; }
-            });
+                .mousemove(function (e) {
+                    if (grid.resizing) { grid.dragMove(e); return false; }
+                });
             $(".ui-jqgrid-labels", grid.hDiv).bind("selectstart", function () { return false; });
             $(document).bind("mouseup.jqGrid" + ts.p.id, function () {
                 if (grid.resizing) { grid.dragEnd(); return false; }
@@ -2975,7 +2975,7 @@
                     //row = this.rows.namedItem( rowid );
                     var i = this.rows.length;
                     while (i--) {
-                        if (rowid !=null && rowid.toString() === this.rows[i].id) {
+                        if (rowid != null && rowid.toString() === this.rows[i].id) {
                             row = this.rows[i];
                             break;
                         }
@@ -3011,9 +3011,9 @@
                 if (!pt || !pt.className || pt.className.indexOf('ui-state-disabled') > -1) { return; }
                 function scrGrid(iR) {
                     var ch = $($t.grid.bDiv)[0].clientHeight,
-                    st = $($t.grid.bDiv)[0].scrollTop,
-                    rpos = $($t.rows[iR]).position().top,
-                    rh = $t.rows[iR].clientHeight;
+                        st = $($t.grid.bDiv)[0].scrollTop,
+                        rpos = $($t.rows[iR]).position().top,
+                        rh = $t.rows[iR].clientHeight;
                     if (rpos + rh >= ch + st) { $($t.grid.bDiv)[0].scrollTop = rpos - (ch + st) + rh + st; }
                     else if (rpos < ch + st) {
                         if (rpos < st) {
@@ -3193,7 +3193,7 @@
                 }
                 if ($t.p.datatype === 'local') {
                     var id = $.jgrid.stripPref($t.p.idPrefix, rowid),
-                    pos = $t.p._index[id];
+                        pos = $t.p._index[id];
                     if (pos !== undefined) {
                         $t.p.data.splice(pos, 1);
                         $t.refreshIndex();
@@ -3234,7 +3234,7 @@
                         });
                         if (t.p.datatype === 'local') {
                             var id = $.jgrid.stripPref(t.p.idPrefix, rowid),
-                            pos = t.p._index[id], key;
+                                pos = t.p._index[id], key;
                             if (t.p.treeGrid) {
                                 for (key in t.p.treeReader) {
                                     if (t.p.treeReader.hasOwnProperty(key)) {
@@ -3288,7 +3288,7 @@
                     }
                     cn = t.p.altclass;
                     var k = 0, cna = "", lcdata = {},
-                    air = $.isFunction(t.p.afterInsertRow) ? true : false;
+                        air = $.isFunction(t.p.afterInsertRow) ? true : false;
                     while (k < datalen) {
                         data = rdata[k];
                         row = [];
@@ -3426,7 +3426,7 @@
                 if (typeof colname === 'string') { colname = [colname]; }
                 show = show !== "none" ? "" : "none";
                 var sw = show === "" ? true : false,
-                gh = $t.p.groupHeader && (typeof $t.p.groupHeader === 'object' || $.isFunction($t.p.groupHeader));
+                    gh = $t.p.groupHeader && (typeof $t.p.groupHeader === 'object' || $.isFunction($t.p.groupHeader));
                 if (gh) { $($t).jqGrid('destroyGroupHeader', false); }
                 $(this.p.colModel).each(function (i) {
                     if ($.inArray(this.name, colname) !== -1 && this.hidden === sw) {
@@ -3518,7 +3518,7 @@
             return this.each(function () {
                 if (!this.grid) { return; }
                 var $t = this, cw,
-                initwidth = 0, brd = $.jgrid.cell_width ? 0 : $t.p.cellLayout, lvc, vc = 0, hs = false, scw = $t.p.scrollOffset, aw, gw = 0, cr;
+                    initwidth = 0, brd = $.jgrid.cell_width ? 0 : $t.p.cellLayout, lvc, vc = 0, hs = false, scw = $t.p.scrollOffset, aw, gw = 0, cr;
                 if (typeof shrink !== 'boolean') {
                     shrink = $t.p.shrinkToFit;
                 }
@@ -3818,7 +3818,7 @@
                 $t.p.scrollrows = o.scrollingRows;
                 $($t).keydown(function (event) {
                     var target = $($t).find('tr[tabindex=0]')[0], id, r, mind,
-                    expanded = $t.p.treeReader.expanded_field;
+                        expanded = $t.p.treeReader.expanded_field;
                     //check for arrow keys
                     if (target) {
                         mind = $t.p._index[$.jgrid.stripPref($t.p.idPrefix, target.id)];
@@ -3878,7 +3878,7 @@
                                 }
                             }
                         }
-                            //check if enter was pressed on a grid or treegrid node
+                        //check if enter was pressed on a grid or treegrid node
                         else if (event.keyCode === 13) {
                             $($t).triggerHandler("jqGridKeyEnter", [$t.p.selrow]);
                             if ($.isFunction(o.onEnter)) {
@@ -4166,160 +4166,160 @@
                     $($t).triggerHandler("jqGridToolbarAfterSearch");
                     if ($.isFunction(p.afterSearch)) { p.afterSearch.call($t); }
                 },
-                clearToolbar = function (trigger) {
-                    var sdata = {}, j = 0, nm;
-                    trigger = (typeof trigger !== 'boolean') ? true : trigger;
-                    $.each($t.p.colModel, function () {
-                        var v, $elem = $("#gs_" + $.jgrid.jqID(this.name), (this.frozen === true && $t.p.frozenColumns === true) ? $t.grid.fhDiv : $t.grid.hDiv);
-                        if (this.searchoptions && this.searchoptions.defaultValue !== undefined) { v = this.searchoptions.defaultValue; }
-                        nm = this.index || this.name;
-                        switch (this.stype) {
-                            case 'select':
-                                $elem.find("option").each(function (i) {
-                                    if (i === 0) { this.selected = true; }
-                                    if ($(this).val() === v) {
-                                        this.selected = true;
-                                        return false;
+                    clearToolbar = function (trigger) {
+                        var sdata = {}, j = 0, nm;
+                        trigger = (typeof trigger !== 'boolean') ? true : trigger;
+                        $.each($t.p.colModel, function () {
+                            var v, $elem = $("#gs_" + $.jgrid.jqID(this.name), (this.frozen === true && $t.p.frozenColumns === true) ? $t.grid.fhDiv : $t.grid.hDiv);
+                            if (this.searchoptions && this.searchoptions.defaultValue !== undefined) { v = this.searchoptions.defaultValue; }
+                            nm = this.index || this.name;
+                            switch (this.stype) {
+                                case 'select':
+                                    $elem.find("option").each(function (i) {
+                                        if (i === 0) { this.selected = true; }
+                                        if ($(this).val() === v) {
+                                            this.selected = true;
+                                            return false;
+                                        }
+                                    });
+                                    if (v !== undefined) {
+                                        // post the key and not the text
+                                        sdata[nm] = v;
+                                        j++;
+                                    } else {
+                                        try {
+                                            delete $t.p.postData[nm];
+                                        } catch (e) { }
                                     }
-                                });
-                                if (v !== undefined) {
-                                    // post the key and not the text
-                                    sdata[nm] = v;
-                                    j++;
-                                } else {
-                                    try {
-                                        delete $t.p.postData[nm];
-                                    } catch (e) { }
-                                }
-                                break;
-                            case 'text':
-                                $elem.val(v || "");
-                                if (v !== undefined) {
-                                    sdata[nm] = v;
-                                    j++;
-                                } else {
-                                    try {
-                                        delete $t.p.postData[nm];
-                                    } catch (y) { }
-                                }
-                                break;
-                            case 'custom':
-                                if ($.isFunction(this.searchoptions.custom_value) && $elem.length > 0 && $elem[0].nodeName.toUpperCase() === "SPAN") {
-                                    this.searchoptions.custom_value.call($t, $elem.children(".customelement:first"), "set", v || "");
-                                }
-                                break;
-                        }
-                    });
-                    var sd = j > 0 ? true : false;
-                    $t.p.resetsearch = true;
-                    if (p.stringResult === true || $t.p.datatype === "local") {
-                        var ruleGroup = "{\"groupOp\":\"" + p.groupOp + "\",\"rules\":[";
-                        var gi = 0;
-                        $.each(sdata, function (i, n) {
-                            if (gi > 0) { ruleGroup += ","; }
-                            ruleGroup += "{\"field\":\"" + i + "\",";
-                            ruleGroup += "\"op\":\"" + "eq" + "\",";
-                            n += "";
-                            ruleGroup += "\"data\":\"" + n.replace(/\\/g, '\\\\').replace(/\"/g, '\\"') + "\"}";
-                            gi++;
+                                    break;
+                                case 'text':
+                                    $elem.val(v || "");
+                                    if (v !== undefined) {
+                                        sdata[nm] = v;
+                                        j++;
+                                    } else {
+                                        try {
+                                            delete $t.p.postData[nm];
+                                        } catch (y) { }
+                                    }
+                                    break;
+                                case 'custom':
+                                    if ($.isFunction(this.searchoptions.custom_value) && $elem.length > 0 && $elem[0].nodeName.toUpperCase() === "SPAN") {
+                                        this.searchoptions.custom_value.call($t, $elem.children(".customelement:first"), "set", v || "");
+                                    }
+                                    break;
+                            }
                         });
-                        ruleGroup += "]}";
-                        $.extend($t.p.postData, { filters: ruleGroup });
-                        $.each(['searchField', 'searchString', 'searchOper'], function (i, n) {
-                            if ($t.p.postData.hasOwnProperty(n)) { delete $t.p.postData[n]; }
-                        });
-                    } else {
-                        $.extend($t.p.postData, sdata);
-                    }
-                    var saveurl;
-                    if ($t.p.searchurl) {
-                        saveurl = $t.p.url;
-                        $($t).jqGrid("setGridParam", { url: $t.p.searchurl });
-                    }
-                    var bcv = $($t).triggerHandler("jqGridToolbarBeforeClear") === 'stop' ? true : false;
-                    if (!bcv && $.isFunction(p.beforeClear)) { bcv = p.beforeClear.call($t); }
-                    if (!bcv) {
-                        if (trigger) {
-                            $($t).jqGrid("setGridParam", { search: sd }).trigger("reloadGrid", [{ page: 1 }]);
+                        var sd = j > 0 ? true : false;
+                        $t.p.resetsearch = true;
+                        if (p.stringResult === true || $t.p.datatype === "local") {
+                            var ruleGroup = "{\"groupOp\":\"" + p.groupOp + "\",\"rules\":[";
+                            var gi = 0;
+                            $.each(sdata, function (i, n) {
+                                if (gi > 0) { ruleGroup += ","; }
+                                ruleGroup += "{\"field\":\"" + i + "\",";
+                                ruleGroup += "\"op\":\"" + "eq" + "\",";
+                                n += "";
+                                ruleGroup += "\"data\":\"" + n.replace(/\\/g, '\\\\').replace(/\"/g, '\\"') + "\"}";
+                                gi++;
+                            });
+                            ruleGroup += "]}";
+                            $.extend($t.p.postData, { filters: ruleGroup });
+                            $.each(['searchField', 'searchString', 'searchOper'], function (i, n) {
+                                if ($t.p.postData.hasOwnProperty(n)) { delete $t.p.postData[n]; }
+                            });
+                        } else {
+                            $.extend($t.p.postData, sdata);
                         }
-                    }
-                    if (saveurl) { $($t).jqGrid("setGridParam", { url: saveurl }); }
-                    $($t).triggerHandler("jqGridToolbarAfterClear");
-                    if ($.isFunction(p.afterClear)) { p.afterClear(); }
-                },
-                toggleToolbar = function () {
-                    var trow = $("tr.ui-search-toolbar", $t.grid.hDiv),
-                    trow2 = $t.p.frozenColumns === true ? $("tr.ui-search-toolbar", $t.grid.fhDiv) : false;
-                    if (trow.css("display") === 'none') {
-                        trow.show();
-                        if (trow2) {
-                            trow2.show();
+                        var saveurl;
+                        if ($t.p.searchurl) {
+                            saveurl = $t.p.url;
+                            $($t).jqGrid("setGridParam", { url: $t.p.searchurl });
                         }
-                    } else {
-                        trow.hide();
-                        if (trow2) {
-                            trow2.hide();
-                        }
-                    }
-                },
-                buildRuleMenu = function (elem, left, top) {
-                    $("#sopt_menu").remove();
-
-                    left = parseInt(left, 10);
-                    top = parseInt(top, 10) + 18;
-
-                    var fs = $('.ui-jqgrid-view').css('font-size') || '11px';
-                    var str = '<ul id="sopt_menu" class="ui-search-menu" role="menu" tabindex="0" style="font-size:' + fs + ';left:' + left + 'px;top:' + top + 'px;">',
-                    selected = $(elem).attr("soper"), selclass,
-                    aoprs = [], ina;
-                    var i = 0, nm = $(elem).attr("colname"), len = $t.p.colModel.length;
-                    while (i < len) {
-                        if ($t.p.colModel[i].name === nm) {
-                            break;
-                        }
-                        i++;
-                    }
-                    var cm = $t.p.colModel[i], options = $.extend({}, cm.searchoptions);
-                    if (!options.sopt) {
-                        options.sopt = [];
-                        options.sopt[0] = cm.stype === 'select' ? 'eq' : p.defaultSearch;
-                    }
-                    $.each(p.odata, function () { aoprs.push(this.oper); });
-                    for (i = 0 ; i < options.sopt.length; i++) {
-                        ina = $.inArray(options.sopt[i], aoprs);
-                        if (ina !== -1) {
-                            selclass = selected === p.odata[ina].oper ? "ui-state-highlight" : "";
-                            str += '<li class="ui-menu-item ' + selclass + '" role="presentation"><a class="ui-corner-all g-menu-item" tabindex="0" role="menuitem" value="' + p.odata[ina].oper + '" oper="' + p.operands[p.odata[ina].oper] + '"><table cellspacing="0" cellpadding="0" border="0"><tr><td width="25px">' + p.operands[p.odata[ina].oper] + '</td><td>' + p.odata[ina].text + '</td></tr></table></a></li>';
-                        }
-                    }
-                    str += "</ul>";
-                    $('body').append(str);
-                    $("#sopt_menu").addClass("ui-menu ui-widget ui-widget-content ui-corner-all");
-                    $("#sopt_menu > li > a").hover(
-                        function () { $(this).addClass("ui-state-hover"); },
-                        function () { $(this).removeClass("ui-state-hover"); }
-                    ).click(function (e) {
-                        var v = $(this).attr("value"),
-                        oper = $(this).attr("oper");
-                        $($t).triggerHandler("jqGridToolbarSelectOper", [v, oper, elem]);
-                        $("#sopt_menu").hide();
-                        $(elem).text(oper).attr("soper", v);
-                        if (p.autosearch === true) {
-                            var inpelm = $(elem).parent().next().children()[0];
-                            if ($(inpelm).val() || v === "nu" || v === "nn") {
-                                triggerToolbar();
+                        var bcv = $($t).triggerHandler("jqGridToolbarBeforeClear") === 'stop' ? true : false;
+                        if (!bcv && $.isFunction(p.beforeClear)) { bcv = p.beforeClear.call($t); }
+                        if (!bcv) {
+                            if (trigger) {
+                                $($t).jqGrid("setGridParam", { search: sd }).trigger("reloadGrid", [{ page: 1 }]);
                             }
                         }
-                    });
-                };
+                        if (saveurl) { $($t).jqGrid("setGridParam", { url: saveurl }); }
+                        $($t).triggerHandler("jqGridToolbarAfterClear");
+                        if ($.isFunction(p.afterClear)) { p.afterClear(); }
+                    },
+                    toggleToolbar = function () {
+                        var trow = $("tr.ui-search-toolbar", $t.grid.hDiv),
+                            trow2 = $t.p.frozenColumns === true ? $("tr.ui-search-toolbar", $t.grid.fhDiv) : false;
+                        if (trow.css("display") === 'none') {
+                            trow.show();
+                            if (trow2) {
+                                trow2.show();
+                            }
+                        } else {
+                            trow.hide();
+                            if (trow2) {
+                                trow2.hide();
+                            }
+                        }
+                    },
+                    buildRuleMenu = function (elem, left, top) {
+                        $("#sopt_menu").remove();
+
+                        left = parseInt(left, 10);
+                        top = parseInt(top, 10) + 18;
+
+                        var fs = $('.ui-jqgrid-view').css('font-size') || '11px';
+                        var str = '<ul id="sopt_menu" class="ui-search-menu" role="menu" tabindex="0" style="font-size:' + fs + ';left:' + left + 'px;top:' + top + 'px;">',
+                            selected = $(elem).attr("soper"), selclass,
+                            aoprs = [], ina;
+                        var i = 0, nm = $(elem).attr("colname"), len = $t.p.colModel.length;
+                        while (i < len) {
+                            if ($t.p.colModel[i].name === nm) {
+                                break;
+                            }
+                            i++;
+                        }
+                        var cm = $t.p.colModel[i], options = $.extend({}, cm.searchoptions);
+                        if (!options.sopt) {
+                            options.sopt = [];
+                            options.sopt[0] = cm.stype === 'select' ? 'eq' : p.defaultSearch;
+                        }
+                        $.each(p.odata, function () { aoprs.push(this.oper); });
+                        for (i = 0; i < options.sopt.length; i++) {
+                            ina = $.inArray(options.sopt[i], aoprs);
+                            if (ina !== -1) {
+                                selclass = selected === p.odata[ina].oper ? "ui-state-highlight" : "";
+                                str += '<li class="ui-menu-item ' + selclass + '" role="presentation"><a class="ui-corner-all g-menu-item" tabindex="0" role="menuitem" value="' + p.odata[ina].oper + '" oper="' + p.operands[p.odata[ina].oper] + '"><table cellspacing="0" cellpadding="0" border="0"><tr><td width="25px">' + p.operands[p.odata[ina].oper] + '</td><td>' + p.odata[ina].text + '</td></tr></table></a></li>';
+                            }
+                        }
+                        str += "</ul>";
+                        $('body').append(str);
+                        $("#sopt_menu").addClass("ui-menu ui-widget ui-widget-content ui-corner-all");
+                        $("#sopt_menu > li > a").hover(
+                            function () { $(this).addClass("ui-state-hover"); },
+                            function () { $(this).removeClass("ui-state-hover"); }
+                        ).click(function (e) {
+                            var v = $(this).attr("value"),
+                                oper = $(this).attr("oper");
+                            $($t).triggerHandler("jqGridToolbarSelectOper", [v, oper, elem]);
+                            $("#sopt_menu").hide();
+                            $(elem).text(oper).attr("soper", v);
+                            if (p.autosearch === true) {
+                                var inpelm = $(elem).parent().next().children()[0];
+                                if ($(inpelm).val() || v === "nu" || v === "nn") {
+                                    triggerToolbar();
+                                }
+                            }
+                        });
+                    };
                 // create the row
                 var tr = $("<tr class='ui-search-toolbar' role='rowheader'></tr>");
                 var timeoutHnd;
                 $.each($t.p.colModel, function (ci) {
                     var cm = this, soptions, surl, self, select = "", sot = "=", so, i,
-                    th = $("<th role='columnheader' class='ui-state-default ui-th-column ui-th-" + $t.p.direction + "'></th>"),
-                    thd = $("<div style='position:relative;height:auto;padding-right:0.3em;padding-left:0.3em;'></div>"),
-                    stbl = $("<table class='ui-search-table' cellspacing='0'><tr><td class='ui-search-oper'></td><td class='ui-search-input'></td><td class='ui-search-clear'></td></tr></table>");
+                        th = $("<th role='columnheader' class='ui-state-default ui-th-column ui-th-" + $t.p.direction + "'></th>"),
+                        thd = $("<div style='position:relative;height:auto;padding-right:0.3em;padding-left:0.3em;'></div>"),
+                        stbl = $("<table class='ui-search-table' cellspacing='0'><tr><td class='ui-search-oper'></td><td class='ui-search-input'></td><td class='ui-search-clear'></td></tr></table>");
                     if (this.hidden === true) { $(th).css("display", "none"); }
                     this.search = this.search === false ? false : true;
                     if (this.stype === undefined) { this.stype = 'text'; }
@@ -4501,8 +4501,8 @@
                 if (p.searchOperators) {
                     $(".soptclass", tr).click(function (e) {
                         var offset = $(this).offset(),
-                        left = (offset.left),
-                        top = (offset.top);
+                            left = (offset.left),
+                            top = (offset.top);
                         buildRuleMenu(this, left, top);
                         e.stopPropagation();
                     });
@@ -4514,9 +4514,9 @@
                 }
                 $(".clearsearchclass", tr).click(function (e) {
                     var ptr = $(this).parents("tr:first"),
-                    coli = parseInt($("td.ui-search-oper", ptr).attr('colindex'), 10),
-                    sval = $.extend({}, $t.p.colModel[coli].searchoptions || {}),
-                    dval = sval.defaultValue ? sval.defaultValue : "";
+                        coli = parseInt($("td.ui-search-oper", ptr).attr('colindex'), 10),
+                        sval = $.extend({}, $t.p.colModel[coli].searchoptions || {}),
+                        dval = sval.defaultValue ? sval.defaultValue : "";
                     if ($t.p.colModel[coli].stype === "select") {
                         if (dval) {
                             $("td.ui-search-input select", ptr).val(dval);
@@ -4556,7 +4556,7 @@
             }
             return this.each(function () {
                 var $t = this, $tr, i, l, headers, $th, $resizing, grid = $t.grid,
-                thead = $("table.ui-jqgrid-htable thead", grid.hDiv), cm = $t.p.colModel, hc;
+                    thead = $("table.ui-jqgrid-htable thead", grid.hDiv), cm = $t.p.colModel, hc;
                 if (!grid) { return; }
 
                 $(this).unbind('.setGroupHeaders');
@@ -4596,36 +4596,36 @@
             return this.each(function () {
                 this.p.groupHeader = o;
                 var ts = this,
-                i, cmi, skip = 0, $tr, $colHeader, th, $th, thStyle,
-                iCol,
-                cghi,
-                //startColumnName,
-                numberOfColumns,
-                titleText,
-                cVisibleColumns,
-                colModel = ts.p.colModel,
-                cml = colModel.length,
-                ths = ts.grid.headers,
-                $htable = $("table.ui-jqgrid-htable", ts.grid.hDiv),
-                $trLabels = $htable.children("thead").children("tr.ui-jqgrid-labels:last").addClass("jqg-second-row-header"),
-                $thead = $htable.children("thead"),
-                $theadInTable,
-                $firstHeaderRow = $htable.find(".jqg-first-row-header");
+                    i, cmi, skip = 0, $tr, $colHeader, th, $th, thStyle,
+                    iCol,
+                    cghi,
+                    //startColumnName,
+                    numberOfColumns,
+                    titleText,
+                    cVisibleColumns,
+                    colModel = ts.p.colModel,
+                    cml = colModel.length,
+                    ths = ts.grid.headers,
+                    $htable = $("table.ui-jqgrid-htable", ts.grid.hDiv),
+                    $trLabels = $htable.children("thead").children("tr.ui-jqgrid-labels:last").addClass("jqg-second-row-header"),
+                    $thead = $htable.children("thead"),
+                    $theadInTable,
+                    $firstHeaderRow = $htable.find(".jqg-first-row-header");
                 if ($firstHeaderRow[0] === undefined) {
                     $firstHeaderRow = $('<tr>', { role: "row", "aria-hidden": "true" }).addClass("jqg-first-row-header").css("height", "auto");
                 } else {
                     $firstHeaderRow.empty();
                 }
                 var $firstRow,
-                inColumnHeader = function (text, columnHeaders) {
-                    var length = columnHeaders.length, i;
-                    for (i = 0; i < length; i++) {
-                        if (columnHeaders[i].startColumnName === text) {
-                            return i;
+                    inColumnHeader = function (text, columnHeaders) {
+                        var length = columnHeaders.length, i;
+                        for (i = 0; i < length; i++) {
+                            if (columnHeaders[i].startColumnName === text) {
+                                return i;
+                            }
                         }
-                    }
-                    return -1;
-                };
+                        return -1;
+                    };
 
                 $(ts).prepend($thead);
                 $tr = $('<tr>', { role: "rowheader" }).addClass("ui-jqgrid-labels jqg-third-row-header");
@@ -4645,7 +4645,7 @@
                         titleText = cghi.titleText;
 
                         // caclulate the number of visible columns from the next numberOfColumns columns
-                        for (cVisibleColumns = 0, iCol = 0; iCol < numberOfColumns && (i + iCol < cml) ; iCol++) {
+                        for (cVisibleColumns = 0, iCol = 0; iCol < numberOfColumns && (i + iCol < cml); iCol++) {
                             if (!colModel[i + iCol].hidden) {
                                 cVisibleColumns++;
                             }
@@ -4748,8 +4748,9 @@
                     i++;
                 }
                 if (maxfrozen >= 0 && frozen) {
+                    $($("#gview_" + $.jgrid.jqID($t.p.id)).find('.ui-jqgrid-htable')[0]).show();
                     var top = $t.p.caption ? $($t.grid.cDiv).outerHeight() : 0,
-                    hth = $(".ui-jqgrid-htable", "#gview_" + $.jgrid.jqID($t.p.id)).height();
+                        hth = $($("#gview_" + $.jgrid.jqID($t.p.id)).find('.ui-jqgrid-htable>thead>tr>th')[0]).height(); //$(".ui-jqgrid-htable", "#gview_" + $.jgrid.jqID($t.p.id)).height();
                     //headers
                     if ($t.p.toppager) {
                         top = top + $($t.grid.topDiv).outerHeight();
@@ -4759,7 +4760,7 @@
                             top = top + $($t.grid.uDiv).outerHeight();
                         }
                     }
-                    $t.grid.fhDiv = $('<div style="position:absolute;left:0px;top:' + top + 'px;height:' + hth + 'px;" class="frozen-div ui-state-default ui-jqgrid-hdiv"></div>');
+                    $t.grid.fhDiv = $('<div style="position:absolute;left:0px;top:' + top + 'px;height:' + hth + 'px;overflow-y:hidden" class="frozen-div ui-state-default ui-jqgrid-hdiv"></div>');
                     $t.grid.fbDiv = $('<div style="position:absolute;left:0px;top:' + (parseInt(top, 10) + parseInt(hth, 10) + 1) + 'px;overflow-y:hidden" class="frozen-bdiv ui-jqgrid-bdiv"></div>');
                     $("#gview_" + $.jgrid.jqID($t.p.id)).append($t.grid.fhDiv);
                     var htbl = $(".ui-jqgrid-htable", "#gview_" + $.jgrid.jqID($t.p.id)).clone(true);
@@ -4798,9 +4799,9 @@
                     $(htbl).width(1);
                     // resizing stuff
                     $($t.grid.fhDiv).append(htbl)
-                    .mousemove(function (e) {
-                        if ($t.grid.resizing) { $t.grid.dragMove(e); return false; }
-                    });
+                        .mousemove(function (e) {
+                            if ($t.grid.resizing) { $t.grid.dragMove(e); return false; }
+                        });
                     $($t).bind('jqGridResizeStop.setFrozenColumns', function (e, w, index) {
                         var rhth = $(".ui-jqgrid-htable", $t.grid.fhDiv);
                         $("th:eq(" + index + ")", rhth).width(w);
@@ -4835,7 +4836,7 @@
                     }
                     $($t).bind('jqGridAfterGridComplete.setFrozenColumns', function () {
                         $("#" + $.jgrid.jqID($t.p.id) + "_frozen").remove();
-                        $($t.grid.fbDiv).height($($t.grid.bDiv).height() - 16);
+                        $($t.grid.fbDiv).height($($t.grid.bDiv).height() - 8);
                         var btbl = $("#" + $.jgrid.jqID($t.p.id)).clone(true);
                         $("tr[role=row]", btbl).each(function () {
                             $("td[role=gridcell]:gt(" + maxfrozen + ")", this).remove();
@@ -4957,17 +4958,17 @@
         params: {}
     };
     var s = 0, H = $.jqm.hash, A = [], F = false,
-    e = function (h) { f(h); },
-    f = function (h) { try { $(':input:visible', h.w)[0].focus(); } catch (_) { } },
-    L = function (t) { $(document)[t]("keypress", m)[t]("keydown", m)[t]("mousedown", m); },
-    m = function (e) { var h = H[A[A.length - 1]], r = (!$(e.target).parents('.jqmID' + h.s)[0]); if (r) { $('.jqmID' + h.s).each(function () { var $self = $(this), offset = $self.offset(); if (offset.top <= e.pageY && e.pageY <= offset.top + $self.height() && offset.left <= e.pageX && e.pageX <= offset.left + $self.width()) { r = false; return false; } }); f(h); } return !r; },
-    hs = function (w, t, c) {
-        return w.each(function () {
-            var s = this._jqm; $(t).each(function () {
-                if (!this[c]) { this[c] = []; $(this).click(function () { for (var i in { jqmShow: 1, jqmHide: 1 }) for (var s in this[i]) if (H[this[i][s]]) H[this[i][s]].w[i](this); return F; }); } this[c].push(s);
+        e = function (h) { f(h); },
+        f = function (h) { try { $(':input:visible', h.w)[0].focus(); } catch (_) { } },
+        L = function (t) { $(document)[t]("keypress", m)[t]("keydown", m)[t]("mousedown", m); },
+        m = function (e) { var h = H[A[A.length - 1]], r = (!$(e.target).parents('.jqmID' + h.s)[0]); if (r) { $('.jqmID' + h.s).each(function () { var $self = $(this), offset = $self.offset(); if (offset.top <= e.pageY && e.pageY <= offset.top + $self.height() && offset.left <= e.pageX && e.pageX <= offset.left + $self.width()) { r = false; return false; } }); f(h); } return !r; },
+        hs = function (w, t, c) {
+            return w.each(function () {
+                var s = this._jqm; $(t).each(function () {
+                    if (!this[c]) { this[c] = []; $(this).click(function () { for (var i in { jqmShow: 1, jqmHide: 1 }) for (var s in this[i]) if (H[this[i][s]]) H[this[i][s]].w[i](this); return F; }); } this[c].push(s);
+                });
             });
-        });
-    };
+        };
 })(jQuery);/*
  * jqDnR - Minimalistic Drag'n'Resize for jQuery.
  *
@@ -4998,46 +4999,46 @@
         }
     };
     var J = $.jqDnR, M = J.dnr, E = J.e, E1, M1,
-    i = function (e, h, k, aR) {
-        return e.each(function () {
-            h = (h) ? $(h, e) : e;
-            h.bind('mousedown', { e: e, k: k }, function (v) {
-                var d = v.data, p = {}; E = d.e; E1 = aR ? $(aR) : false;
-                // attempt utilization of dimensions plugin to fix IE issues
-                if (E.css('position') != 'relative') { try { E.position(p); } catch (e) { } }
-                M = {
-                    X: p.left || f('left') || 0,
-                    Y: p.top || f('top') || 0,
-                    W: f('width') || E[0].scrollWidth || 0,
-                    H: f('height') || E[0].scrollHeight || 0,
-                    pX: v.pageX,
-                    pY: v.pageY,
-                    k: d.k
-                    //o:E.css('opacity')
-                };
-                // also resize
-                if (E1 && d.k != 'd') {
-                    M1 = {
-                        X: p.left || f1('left') || 0,
-                        Y: p.top || f1('top') || 0,
-                        W: E1[0].offsetWidth || f1('width') || 0,
-                        H: E1[0].offsetHeight || f1('height') || 0,
+        i = function (e, h, k, aR) {
+            return e.each(function () {
+                h = (h) ? $(h, e) : e;
+                h.bind('mousedown', { e: e, k: k }, function (v) {
+                    var d = v.data, p = {}; E = d.e; E1 = aR ? $(aR) : false;
+                    // attempt utilization of dimensions plugin to fix IE issues
+                    if (E.css('position') != 'relative') { try { E.position(p); } catch (e) { } }
+                    M = {
+                        X: p.left || f('left') || 0,
+                        Y: p.top || f('top') || 0,
+                        W: f('width') || E[0].scrollWidth || 0,
+                        H: f('height') || E[0].scrollHeight || 0,
                         pX: v.pageX,
                         pY: v.pageY,
                         k: d.k
+                        //o:E.css('opacity')
                     };
-                } else { M1 = false; }
-                //E.css({opacity:0.8});
-                if ($("input.hasDatepicker", E[0])[0]) {
-                    try { $("input.hasDatepicker", E[0]).datepicker('hide'); } catch (dpe) { }
-                }
-                $(document).mousemove($.jqDnR.drag).mouseup($.jqDnR.stop);
-                return false;
+                    // also resize
+                    if (E1 && d.k != 'd') {
+                        M1 = {
+                            X: p.left || f1('left') || 0,
+                            Y: p.top || f1('top') || 0,
+                            W: E1[0].offsetWidth || f1('width') || 0,
+                            H: E1[0].offsetHeight || f1('height') || 0,
+                            pX: v.pageX,
+                            pY: v.pageY,
+                            k: d.k
+                        };
+                    } else { M1 = false; }
+                    //E.css({opacity:0.8});
+                    if ($("input.hasDatepicker", E[0])[0]) {
+                        try { $("input.hasDatepicker", E[0]).datepicker('hide'); } catch (dpe) { }
+                    }
+                    $(document).mousemove($.jqDnR.drag).mouseup($.jqDnR.stop);
+                    return false;
+                });
             });
-        });
-    },
-    f = function (k) { return parseInt(E.css(k), 10) || false; },
-    f1 = function (k) { return parseInt(E1.css(k), 10) || false; };
+        },
+        f = function (k) { return parseInt(E.css(k), 10) || false; },
+        f1 = function (k) { return parseInt(E1.css(k), 10) || false; };
 })(jQuery);/*
 	The below work is licensed under Creative Commons GNU LGPL License.
 
@@ -5458,7 +5459,7 @@ var xmlJsonClass = {
                             sOutput += sDecimalSeparator;
                             nDotIndex = sOutput.length - 1;
                         }
-                            // Replace the "."
+                        // Replace the "."
                         else if (sDecimalSeparator !== ".") {
                             sOutput = sOutput.replace(".", sDecimalSeparator);
                         }
@@ -5528,7 +5529,7 @@ var xmlJsonClass = {
     };
     $.fn.fmatter.showlink = function (cellval, opts) {
         var op = { baseLinkUrl: opts.baseLinkUrl, showAction: opts.showAction, addParam: opts.addParam || "", target: opts.target, idName: opts.idName },
-		target = "", idUrl;
+            target = "", idUrl;
         if (opts.colModel !== undefined && opts.colModel.formatoptions !== undefined) {
             op = $.extend({}, op, opts.colModel.formatoptions);
         }
@@ -5597,7 +5598,7 @@ var xmlJsonClass = {
         }
         if (oSelect) {
             var msl = (opts.colModel.editoptions != null && opts.colModel.editoptions.multiple === true) === true ? true : false,
-			scell = [], sv;
+                scell = [], sv;
             if (msl) { scell = cellval.split(","); scell = $.map(scell, function (n) { return $.trim(n); }); }
             if ($.fmatter.isString(oSelect)) {
                 // mybe here we can use some caching with care ????
@@ -5633,26 +5634,26 @@ var xmlJsonClass = {
     };
     $.fn.fmatter.rowactions = function (act) {
         var $tr = $(this).closest("tr.jqgrow"),
-			rid = $tr.attr("id"),
-			$id = $(this).closest("table.ui-jqgrid-btable").attr('id').replace(/_frozen([^_]*)$/, '$1'),
-			$grid = $("#" + $id),
-			$t = $grid[0],
-			p = $t.p,
-			cm = p.colModel[$.jgrid.getCellIndex(this)],
-			$actionsDiv = cm.frozen ? $("tr#" + rid + " td:eq(" + $.jgrid.getCellIndex(this) + ") > div", $grid) : $(this).parent(),
-			op = {
-			    extraparam: {}
-			},
-			saverow = function (rowid, res) {
-			    if ($.isFunction(op.afterSave)) { op.afterSave.call($t, rowid, res); }
-			    $actionsDiv.find("div.ui-inline-edit,div.ui-inline-del").show();
-			    $actionsDiv.find("div.ui-inline-save,div.ui-inline-cancel").hide();
-			},
-			restorerow = function (rowid) {
-			    if ($.isFunction(op.afterRestore)) { op.afterRestore.call($t, rowid); }
-			    $actionsDiv.find("div.ui-inline-edit,div.ui-inline-del").show();
-			    $actionsDiv.find("div.ui-inline-save,div.ui-inline-cancel").hide();
-			};
+            rid = $tr.attr("id"),
+            $id = $(this).closest("table.ui-jqgrid-btable").attr('id').replace(/_frozen([^_]*)$/, '$1'),
+            $grid = $("#" + $id),
+            $t = $grid[0],
+            p = $t.p,
+            cm = p.colModel[$.jgrid.getCellIndex(this)],
+            $actionsDiv = cm.frozen ? $("tr#" + rid + " td:eq(" + $.jgrid.getCellIndex(this) + ") > div", $grid) : $(this).parent(),
+            op = {
+                extraparam: {}
+            },
+            saverow = function (rowid, res) {
+                if ($.isFunction(op.afterSave)) { op.afterSave.call($t, rowid, res); }
+                $actionsDiv.find("div.ui-inline-edit,div.ui-inline-del").show();
+                $actionsDiv.find("div.ui-inline-save,div.ui-inline-cancel").hide();
+            },
+            restorerow = function (rowid) {
+                if ($.isFunction(op.afterRestore)) { op.afterRestore.call($t, rowid); }
+                $actionsDiv.find("div.ui-inline-edit,div.ui-inline-del").show();
+                $actionsDiv.find("div.ui-inline-save,div.ui-inline-cancel").hide();
+            };
 
         if (cm.formatoptions !== undefined) {
             op = $.extend(op, cm.formatoptions);
@@ -5709,7 +5710,7 @@ var xmlJsonClass = {
     };
     $.fn.fmatter.actions = function (cellval, opts) {
         var op = { keys: false, editbutton: true, delbutton: true, editformbutton: false },
-			rowid = opts.rowId, str = "", ocl;
+            rowid = opts.rowId, str = "", ocl;
         if (opts.colModel.formatoptions !== undefined) {
             op = $.extend(op, opts.colModel.formatoptions);
         }
@@ -5734,9 +5735,9 @@ var xmlJsonClass = {
     $.unformat = function (cellval, options, pos, cnt) {
         // specific for jqGrid only
         var ret, formatType = options.colModel.formatter,
-		op = options.colModel.formatoptions || {}, sep,
-		re = /([\.\*\_\'\(\)\{\}\+\?\\])/g,
-		unformatFunc = options.colModel.unformat || ($.fn.fmatter[formatType] && $.fn.fmatter[formatType].unformat);
+            op = options.colModel.formatoptions || {}, sep,
+            re = /([\.\*\_\'\(\)\{\}\+\?\\])/g,
+            unformatFunc = options.colModel.unformat || ($.fn.fmatter[formatType] && $.fn.fmatter[formatType].unformat);
         if (unformatFunc !== undefined && $.isFunction(unformatFunc)) {
             ret = unformatFunc.call(this, $(cellval).text(), options, cellval);
         } else if (formatType !== undefined && $.fmatter.isString(formatType)) {
@@ -5789,13 +5790,13 @@ var xmlJsonClass = {
         var cell = $(cellval).text();
         if (cnt === true) { return cell; }
         var op = $.extend({}, options.colModel.formatoptions !== undefined ? options.colModel.formatoptions : options.colModel.editoptions),
-		sep = op.separator === undefined ? ":" : op.separator,
-		delim = op.delimiter === undefined ? ";" : op.delimiter;
+            sep = op.separator === undefined ? ":" : op.separator,
+            delim = op.delimiter === undefined ? ";" : op.delimiter;
 
         if (op.value) {
             var oSelect = op.value,
-			msl = op.multiple === true ? true : false,
-			scell = [], sv;
+                msl = op.multiple === true ? true : false,
+                scell = [], sv;
             if (msl) { scell = cell.split(","); scell = $.map(scell, function (n) { return $.trim(n); }); }
             if ($.fmatter.isString(oSelect)) {
                 var so = oSelect.split(delim), j = 0, i;
@@ -5902,9 +5903,9 @@ var xmlJsonClass = {
             mh.id = aIDs.modalhead;
             $(mh).append("<span class='ui-jqdialog-title'>" + p.caption + "</span>");
             var ahr = $("<a class='ui-jqdialog-titlebar-close ui-corner-all'></a>")
-            .hover(function () { ahr.addClass('ui-state-hover'); },
-                function () { ahr.removeClass('ui-state-hover'); })
-            .append("<span class='ui-icon ui-icon-closethick'></span>");
+                .hover(function () { ahr.addClass('ui-state-hover'); },
+                    function () { ahr.removeClass('ui-state-hover'); })
+                .append("<span class='ui-icon ui-icon-closethick'></span>");
             $(mh).append(ahr);
             if (rtlsup) {
                 mw.dir = "rtl";
@@ -5969,7 +5970,7 @@ var xmlJsonClass = {
                 zIndex: p.zIndex,
                 overflow: 'hidden'
             }, coord))
-            .attr({ tabIndex: "-1", "role": "dialog", "aria-labelledby": aIDs.modalhead, "aria-hidden": "true" });
+                .attr({ tabIndex: "-1", "role": "dialog", "aria-labelledby": aIDs.modalhead, "aria-hidden": "true" });
             if (p.drag === undefined) { p.drag = true; }
             if (p.resize === undefined) { p.resize = true; }
             if (p.drag) {
@@ -6056,7 +6057,7 @@ var xmlJsonClass = {
                 }
             }
             var dh = isNaN(mopt.dataheight) ? mopt.dataheight : mopt.dataheight + "px",
-            cn = "text-align:" + mopt.align + ";";
+                cn = "text-align:" + mopt.align + ";";
             var cnt = "<div id='info_id'>";
             cnt += "<div id='infocnt' style='margin:0px;padding-bottom:1em;width:100%;overflow:auto;position:relative;height:" + dh + ";" + cn + "'>" + content + "</div>";
             cnt += c_b ? "<div class='ui-widget-content ui-helper-clearfix' style='text-align:" + mopt.buttonalign + ";padding-bottom:0.8em;padding-top:0.5em;background-image: none;border-width: 1px 0 0 0;'><a id='closedialog' class='fm-button ui-state-default ui-corner-all'>" + c_b + "</a>" + buttstr + "</div>" :
@@ -6204,9 +6205,9 @@ var xmlJsonClass = {
                             context: { elem: elem, options: options, vl: vl },
                             success: function (data) {
                                 var ovm = [], elem = this.elem, vl = this.vl,
-                                options = $.extend({}, this.options),
-                                msl = options.multiple === true,
-                                a = $.isFunction(options.buildSelect) ? options.buildSelect.call($t, data) : data;
+                                    options = $.extend({}, this.options),
+                                    msl = options.multiple === true,
+                                    a = $.isFunction(options.buildSelect) ? options.buildSelect.call($t, data) : data;
                                 if (typeof a === 'string') {
                                     a = $($.trim(a)).html();
                                 }
@@ -6246,8 +6247,8 @@ var xmlJsonClass = {
                         }
                         if (typeof options.value === 'function') { options.value = options.value(); }
                         var so, sv, ov,
-                        sep = options.separator === undefined ? ":" : options.separator,
-                        delim = options.delimiter === undefined ? ";" : options.delimiter;
+                            sep = options.separator === undefined ? ":" : options.separator,
+                            delim = options.delimiter === undefined ? ";" : options.delimiter;
                         if (typeof options.value === 'string') {
                             so = options.value.split(delim);
                             for (i = 0; i < so.length; i++) {
@@ -6331,7 +6332,7 @@ var xmlJsonClass = {
                 // EXCEPT for centurial years which are not also divisible by 400.
                 return (((year % 4 === 0) && (year % 100 !== 0 || (year % 400 === 0))) ? 29 : 28);
             },
-            tsp = {}, sep;
+                tsp = {}, sep;
             format = format.toLowerCase();
             //we search for /,-,. for the date separator
             if (format.indexOf("/") !== -1) {
@@ -6363,7 +6364,7 @@ var xmlJsonClass = {
                 yln = -1;
             }
             var daysInMonth = [0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
-            strDate;
+                strDate;
             if (j === -1) {
                 return false;
             }
@@ -6580,7 +6581,7 @@ var xmlJsonClass = {
                 };
             }
             var i, len = this.p.columns.length, cl,
-            isIE = /msie/i.test(navigator.userAgent) && !window.opera;
+                isIE = /msie/i.test(navigator.userAgent) && !window.opera;
 
             // translating the options
             this.p.initFilter = $.extend(true, {}, this.p.filter);
@@ -6676,8 +6677,8 @@ var xmlJsonClass = {
                 var that = this, i;
                 // this table will hold all the group (tables) and rules (rows)
                 var table = $("<table class='group ui-widget ui-widget-content' style='border:0px none;'><tbody></tbody></table>"),
-                // create error message row
-                align = "left";
+                    // create error message row
+                    align = "left";
                 if (this.p.direction === "rtl") {
                     align = "right";
                     table.attr("dir", "rtl");
@@ -6705,11 +6706,11 @@ var xmlJsonClass = {
                     }
 
                     groupOpSelect
-                    .append(str)
-                    .bind('change', function () {
-                        group.groupOp = $(groupOpSelect).val();
-                        that.onchange(); // signals that the filter has changed
-                    });
+                        .append(str)
+                        .bind('change', function () {
+                            group.groupOp = $(groupOpSelect).val();
+                            that.onchange(); // signals that the filter has changed
+                        });
                 }
                 // button for adding a new subgroup
                 var inputAddSubgroup = "<span></span>";
@@ -6744,8 +6745,8 @@ var xmlJsonClass = {
                         for (i = 0; i < that.p.columns.length; i++) {
                             // but show only serchable and serchhidden = true fields
                             var searchable = (that.p.columns[i].search === undefined) ? true : that.p.columns[i].search,
-                            hidden = (that.p.columns[i].hidden === true),
-                            ignoreHiding = (that.p.columns[i].searchoptions.searchhidden === true);
+                                hidden = (that.p.columns[i].hidden === true),
+                                ignoreHiding = (that.p.columns[i].searchoptions.searchhidden === true);
                             if ((ignoreHiding && searchable) || (searchable && !hidden)) {
                                 cm = that.p.columns[i];
                                 break;
@@ -6814,7 +6815,7 @@ var xmlJsonClass = {
                 if (group.rules !== undefined) {
                     for (i = 0; i < group.rules.length; i++) {
                         table.append(
-                           this.createTableRowForRule(group.rules[i], group)
+                            this.createTableRowForRule(group.rules[i], group)
                         );
                     }
                 }
@@ -6829,11 +6830,11 @@ var xmlJsonClass = {
                 // be referenced in anonimous method calls
 
                 var that = this, $t = getGrid(), tr = $("<tr></tr>"),
-                //document.createElement("tr"),
+                    //document.createElement("tr"),
 
-                // first column used for padding
-                //tdFirstHolderForRule = document.createElement("td"),
-                i, op, trpar, cm, str = "", selected;
+                    // first column used for padding
+                    //tdFirstHolderForRule = document.createElement("td"),
+                    i, op, trpar, cm, str = "", selected;
                 //tdFirstHolderForRule.setAttribute("class", "first");
                 tr.append("<td class='first'></td>");
 
@@ -6875,7 +6876,7 @@ var xmlJsonClass = {
                     var s = "", so = 0;
                     aoprs = [];
                     $.each(that.p.ops, function () { aoprs.push(this.oper); });
-                    for (i = 0 ; i < op.length; i++) {
+                    for (i = 0; i < op.length; i++) {
                         ina = $.inArray(op[i], aoprs);
                         if (ina !== -1) {
                             if (so === 0) {
@@ -6912,8 +6913,8 @@ var xmlJsonClass = {
                 for (i = 0; i < that.p.columns.length; i++) {
                     // but show only serchable and serchhidden = true fields
                     var searchable = (that.p.columns[i].search === undefined) ? true : that.p.columns[i].search,
-                    hidden = (that.p.columns[i].hidden === true),
-                    ignoreHiding = (that.p.columns[i].searchoptions.searchhidden === true);
+                        hidden = (that.p.columns[i].hidden === true),
+                        ignoreHiding = (that.p.columns[i].searchoptions.searchhidden === true);
                     if ((ignoreHiding && searchable) || (searchable && !hidden)) {
                         selected = "";
                         if (rule.field === that.p.columns[i].name) {
@@ -6989,11 +6990,11 @@ var xmlJsonClass = {
                 ruleDataTd.append(ruleDataInput);
                 $.jgrid.bindEv.call($t, ruleDataInput, cm.searchoptions);
                 $(ruleDataInput)
-                .addClass("input-elm")
-                .bind('change', function () {
-                    rule.data = cm.inputtype === 'custom' ? cm.searchoptions.custom_value.call($t, $(this).children(".customelement:first"), 'get') : $(this).val();
-                    that.onchange(); // signals that the filter has changed
-                });
+                    .addClass("input-elm")
+                    .bind('change', function () {
+                        rule.data = cm.inputtype === 'custom' ? cm.searchoptions.custom_value.call($t, $(this).children(".customelement:first"), 'get') : $(this).val();
+                        that.onchange(); // signals that the filter has changed
+                    });
 
                 // create action container
                 var ruleDeleteTd = $("<td></td>");
@@ -7055,7 +7056,7 @@ var xmlJsonClass = {
             };
             this.getStringForRule = function (rule) {
                 var opUF = "", opC = "", i, cm, ret, val,
-                numtypes = ['int', 'integer', 'float', 'number', 'currency']; // jqGrid
+                    numtypes = ['int', 'integer', 'float', 'number', 'currency']; // jqGrid
                 for (i = 0; i < this.p.ops.length; i++) {
                     if (this.p.ops[i].oper === rule.op) {
                         opUF = this.p.operands.hasOwnProperty(rule.op) ? this.p.operands[rule.op] : "";
@@ -7277,11 +7278,11 @@ var xmlJsonClass = {
                 var $t = this;
                 if (!$t.grid) { return; }
                 var fid = "fbox_" + $t.p.id,
-                showFrm = true,
-                mustReload = true,
-                IDs = { themodal: 'searchmod' + fid, modalhead: 'searchhd' + fid, modalcontent: 'searchcnt' + fid, scrollelm: fid },
-                defaultFilters = $t.p.postData[p.sFilter],
-                fl;
+                    showFrm = true,
+                    mustReload = true,
+                    IDs = { themodal: 'searchmod' + fid, modalhead: 'searchhd' + fid, modalcontent: 'searchcnt' + fid, scrollelm: fid },
+                    defaultFilters = $t.p.postData[p.sFilter],
+                    fl;
                 if (typeof defaultFilters === "string") {
                     defaultFilters = $.jgrid.parse(defaultFilters);
                 }
@@ -7308,16 +7309,16 @@ var xmlJsonClass = {
                     showFilter($("#fbox_" + $.jgrid.jqID(+$t.p.id)));
                 } else {
                     var fil = $("<div><div id='" + fid + "' class='searchFilter' style='overflow:auto'></div></div>").insertBefore("#gview_" + $.jgrid.jqID($t.p.id)),
-                    align = "left", butleft = "";
+                        align = "left", butleft = "";
                     if ($t.p.direction === "rtl") {
                         align = "right";
                         butleft = " style='text-align:left'";
                         fil.attr("dir", "rtl");
                     }
                     var columns = $.extend([], $t.p.colModel),
-                    bS = "<a id='" + fid + "_search' class='fm-button ui-state-default ui-corner-all fm-button-icon-right ui-reset'><span class='ui-icon ui-icon-search'></span>" + p.Find + "</a>",
-                    bC = "<a id='" + fid + "_reset' class='fm-button ui-state-default ui-corner-all fm-button-icon-left ui-search'><span class='ui-icon ui-icon-arrowreturnthick-1-w'></span>" + p.Reset + "</a>",
-                    bQ = "", tmpl = "", colnm, found = false, bt, cmi = -1;
+                        bS = "<a id='" + fid + "_search' class='fm-button ui-state-default ui-corner-all fm-button-icon-right ui-reset'><span class='ui-icon ui-icon-search'></span>" + p.Find + "</a>",
+                        bC = "<a id='" + fid + "_reset' class='fm-button ui-state-default ui-corner-all fm-button-icon-left ui-search'><span class='ui-icon ui-icon-arrowreturnthick-1-w'></span>" + p.Reset + "</a>",
+                        bQ = "", tmpl = "", colnm, found = false, bt, cmi = -1;
                     if (p.showQuery) {
                         bQ = "<a id='" + fid + "_query' class='fm-button ui-state-default ui-corner-all fm-button-icon-left'><span class='ui-icon ui-icon-comment'></span>Query</a>";
                     }
@@ -7329,8 +7330,8 @@ var xmlJsonClass = {
                             // find first searchable column and set it if no default filter
                             if (!found) {
                                 var searchable = (n.search === undefined) ? true : n.search,
-                                hidden = (n.hidden === true),
-                                ignoreHiding = (n.searchoptions && n.searchoptions.searchhidden === true);
+                                    hidden = (n.hidden === true),
+                                    ignoreHiding = (n.searchoptions && n.searchoptions.searchhidden === true);
                                 if ((ignoreHiding && searchable) || (searchable && !hidden)) {
                                     found = true;
                                     colnm = n.index || n.name;
@@ -7418,9 +7419,9 @@ var xmlJsonClass = {
                         $("#" + $.jgrid.jqID(IDs.themodal)).keydown(function (e) {
                             var $target = $(e.target);
                             if (p.searchOnEnter && e.which === 13 && // 13 === $.ui.keyCode.ENTER
-                                    !$target.hasClass('add-group') && !$target.hasClass('add-rule') &&
-                                    !$target.hasClass('delete-group') && !$target.hasClass('delete-rule') &&
-                                    (!$target.hasClass("fm-button") || !$target.is("[id$=_query]"))) {
+                                !$target.hasClass('add-group') && !$target.hasClass('add-rule') &&
+                                !$target.hasClass('delete-group') && !$target.hasClass('delete-rule') &&
+                                (!$target.hasClass("fm-button") || !$target.is("[id$=_query]"))) {
                                 $("#" + fid + "_search").click();
                                 return false;
                             }
@@ -7497,7 +7498,7 @@ var xmlJsonClass = {
                     });
                     $("#" + fid + "_reset").bind('click', function () {
                         var sdata = {},
-                        fl = $("#" + fid);
+                            fl = $("#" + fid);
                         $t.p.search = false;
                         $t.p.resetsearch = true;
                         if (p.multipleSearch === false) {
@@ -7586,14 +7587,14 @@ var xmlJsonClass = {
                 var $t = this;
                 if (!$t.grid || !rowid) { return; }
                 var gID = $t.p.id,
-                frmgr = "FrmGrid_" + gID, frmtborg = "TblGrid_" + gID, frmtb = "#" + $.jgrid.jqID(frmtborg),
-                IDs = { themodal: 'editmod' + gID, modalhead: 'edithd' + gID, modalcontent: 'editcnt' + gID, scrollelm: frmgr },
-                onBeforeShow = $.isFunction(rp_ge[$t.p.id].beforeShowForm) ? rp_ge[$t.p.id].beforeShowForm : false,
-                onAfterShow = $.isFunction(rp_ge[$t.p.id].afterShowForm) ? rp_ge[$t.p.id].afterShowForm : false,
-                onBeforeInit = $.isFunction(rp_ge[$t.p.id].beforeInitData) ? rp_ge[$t.p.id].beforeInitData : false,
-                onInitializeForm = $.isFunction(rp_ge[$t.p.id].onInitializeForm) ? rp_ge[$t.p.id].onInitializeForm : false,
-                showFrm = true,
-                maxCols = 1, maxRows = 0, postdata, diff, frmoper;
+                    frmgr = "FrmGrid_" + gID, frmtborg = "TblGrid_" + gID, frmtb = "#" + $.jgrid.jqID(frmtborg),
+                    IDs = { themodal: 'editmod' + gID, modalhead: 'edithd' + gID, modalcontent: 'editcnt' + gID, scrollelm: frmgr },
+                    onBeforeShow = $.isFunction(rp_ge[$t.p.id].beforeShowForm) ? rp_ge[$t.p.id].beforeShowForm : false,
+                    onAfterShow = $.isFunction(rp_ge[$t.p.id].afterShowForm) ? rp_ge[$t.p.id].afterShowForm : false,
+                    onBeforeInit = $.isFunction(rp_ge[$t.p.id].beforeInitData) ? rp_ge[$t.p.id].beforeInitData : false,
+                    onInitializeForm = $.isFunction(rp_ge[$t.p.id].onInitializeForm) ? rp_ge[$t.p.id].onInitializeForm : false,
+                    showFrm = true,
+                    maxCols = 1, maxRows = 0, postdata, diff, frmoper;
                 frmgr = $.jgrid.jqID(frmgr);
                 if (rowid === "new") {
                     rowid = "_empty";
@@ -7668,7 +7669,7 @@ var xmlJsonClass = {
                 }
                 function createData(rowid, obj, tb, maxcols) {
                     var nm, hc, trdata, cnt = 0, tmp, dc, elc, retpos = [], ind = false,
-                    tdtmpl = "<td class='CaptionTD'>&#160;</td><td class='DataTD'>&#160;</td>", tmpl = "", i; //*2
+                        tdtmpl = "<td class='CaptionTD'>&#160;</td><td class='DataTD'>&#160;</td>", tmpl = "", i; //*2
                     for (i = 1; i <= maxcols; i++) {
                         tmpl += tdtmpl;
                     }
@@ -7700,9 +7701,9 @@ var xmlJsonClass = {
                                 }
                             }
                             var opt = $.extend({}, this.editoptions || {}, { id: nm, name: nm, rowId: rowid }),
-                            frmopt = $.extend({}, { elmprefix: '', elmsuffix: '', rowabove: false, rowcontent: '' }, this.formoptions || {}),
-                            rp = parseInt(frmopt.rowpos, 10) || cnt + 1,
-                            cp = parseInt((parseInt(frmopt.colpos, 10) || 1) * 2, 10);
+                                frmopt = $.extend({}, { elmprefix: '', elmsuffix: '', rowabove: false, rowcontent: '' }, this.formoptions || {}),
+                                rp = parseInt(frmopt.rowpos, 10) || cnt + 1,
+                                cp = parseInt((parseInt(frmopt.colpos, 10) || 1) * 2, 10);
                             if (rowid === "_empty" && opt.defaultValue) {
                                 tmp = $.isFunction(opt.defaultValue) ? opt.defaultValue.call($t) : opt.defaultValue;
                             }
@@ -8136,15 +8137,15 @@ var xmlJsonClass = {
                 }
                 function getCurrPos() {
                     var rowsInGrid = $($t).jqGrid("getDataIDs"),
-                    selrow = $("#id_g", frmtb).val(),
-                    pos = $.inArray(selrow, rowsInGrid);
+                        selrow = $("#id_g", frmtb).val(),
+                        pos = $.inArray(selrow, rowsInGrid);
                     return [pos, rowsInGrid];
                 }
 
                 var dh = isNaN(rp_ge[$(this)[0].p.id].dataheight) ? rp_ge[$(this)[0].p.id].dataheight : rp_ge[$(this)[0].p.id].dataheight + "px",
-                dw = isNaN(rp_ge[$(this)[0].p.id].datawidth) ? rp_ge[$(this)[0].p.id].datawidth : rp_ge[$(this)[0].p.id].datawidth + "px",
-                frm = $("<form name='FormPost' id='" + frmgr + "' class='FormGrid' onSubmit='return false;' style='width:" + dw + ";overflow:auto;position:relative;height:" + dh + ";'></form>").data("disabled", false),
-                tbl = $("<table id='" + frmtborg + "' class='EditTable' cellspacing='0' cellpadding='0' border='0'><tbody></tbody></table>");
+                    dw = isNaN(rp_ge[$(this)[0].p.id].datawidth) ? rp_ge[$(this)[0].p.id].datawidth : rp_ge[$(this)[0].p.id].datawidth + "px",
+                    frm = $("<form name='FormPost' id='" + frmgr + "' class='FormGrid' onSubmit='return false;' style='width:" + dw + ";overflow:auto;position:relative;height:" + dh + ";'></form>").data("disabled", false),
+                    tbl = $("<table id='" + frmtborg + "' class='EditTable' cellspacing='0' cellpadding='0' border='0'><tbody></tbody></table>");
                 $($t.p.colModel).each(function () {
                     var fmto = this.formoptions;
                     maxCols = Math.max(maxCols, fmto ? fmto.colpos || 0 : 0);
@@ -8171,14 +8172,14 @@ var xmlJsonClass = {
                 // use carefull only to change here colproperties.
                 // create data
                 var rtlb = $t.p.direction === "rtl" ? true : false,
-                bp = rtlb ? "nData" : "pData",
-                bn = rtlb ? "pData" : "nData";
+                    bp = rtlb ? "nData" : "pData",
+                    bn = rtlb ? "pData" : "nData";
                 createData(rowid, $t, tbl, maxCols);
                 // buttons at footer
                 var bP = "<a id='" + bp + "' class='fm-button ui-state-default ui-corner-left'><span class='ui-icon ui-icon-triangle-1-w'></span></a>",
-                bN = "<a id='" + bn + "' class='fm-button ui-state-default ui-corner-right'><span class='ui-icon ui-icon-triangle-1-e'></span></a>",
-                bS = "<a id='sData' class='fm-button ui-state-default ui-corner-all'>" + p.bSubmit + "</a>",
-                bC = "<a id='cData' class='fm-button ui-state-default ui-corner-all'>" + p.bCancel + "</a>";
+                    bN = "<a id='" + bn + "' class='fm-button ui-state-default ui-corner-right'><span class='ui-icon ui-icon-triangle-1-e'></span></a>",
+                    bS = "<a id='sData' class='fm-button ui-state-default ui-corner-all'>" + p.bSubmit + "</a>",
+                    bC = "<a id='cData' class='fm-button ui-state-default ui-corner-all'>" + p.bCancel + "</a>";
                 var bt = "<table border='0' cellspacing='0' cellpadding='0' class='EditTable' id='" + frmtborg + "_2'><tbody><tr><td colspan='2'><hr class='ui-widget-content' style='margin:1px'/></td></tr><tr id='Act_Buttons'><td class='navButton'>" + (rtlb ? bN + bP : bP + bN) + "</td><td class='EditButton'>" + bS + bC + "</td></tr>";
                 bt += "<tr style='display:none' class='binfo'><td class='bottominfo' colspan='2'>" + rp_ge[$t.p.id].bottominfo + "</td></tr>";
                 bt += "</tbody></table>";
@@ -8240,22 +8241,22 @@ var xmlJsonClass = {
                 if (p.checkOnUpdate) {
                     $("a.ui-jqdialog-titlebar-close span", "#" + $.jgrid.jqID(IDs.themodal)).removeClass("jqmClose");
                     $("a.ui-jqdialog-titlebar-close", "#" + $.jgrid.jqID(IDs.themodal)).unbind("click")
-                    .click(function () {
-                        if (!checkUpdates()) { return false; }
-                        $.jgrid.hideModal("#" + $.jgrid.jqID(IDs.themodal), { gb: "#gbox_" + $.jgrid.jqID(gID), jqm: p.jqModal, onClose: rp_ge[$t.p.id].onClose });
-                        return false;
-                    });
+                        .click(function () {
+                            if (!checkUpdates()) { return false; }
+                            $.jgrid.hideModal("#" + $.jgrid.jqID(IDs.themodal), { gb: "#gbox_" + $.jgrid.jqID(gID), jqm: p.jqModal, onClose: rp_ge[$t.p.id].onClose });
+                            return false;
+                        });
                 }
                 p.saveicon = $.extend([true, "left", "ui-icon-disk"], p.saveicon);
                 p.closeicon = $.extend([true, "left", "ui-icon-close"], p.closeicon);
                 // beforeinitdata after creation of the form
                 if (p.saveicon[0] === true) {
                     $("#sData", frmtb + "_2").addClass(p.saveicon[1] === "right" ? 'fm-button-icon-right' : 'fm-button-icon-left')
-                    .append("<span class='ui-icon " + p.saveicon[2] + "'></span>");
+                        .append("<span class='ui-icon " + p.saveicon[2] + "'></span>");
                 }
                 if (p.closeicon[0] === true) {
                     $("#cData", frmtb + "_2").addClass(p.closeicon[1] === "right" ? 'fm-button-icon-right' : 'fm-button-icon-left')
-                    .append("<span class='ui-icon " + p.closeicon[2] + "'></span>");
+                        .append("<span class='ui-icon " + p.closeicon[2] + "'></span>");
                 }
                 if (rp_ge[$t.p.id].checkOnSubmit || rp_ge[$t.p.id].checkOnUpdate) {
                     bS = "<a id='sNew' class='fm-button ui-state-default ui-corner-all' style='z-index:1002'>" + p.bYes + "</a>";
@@ -8429,12 +8430,12 @@ var xmlJsonClass = {
                 var $t = this;
                 if (!$t.grid || !rowid) { return; }
                 var gID = $t.p.id,
-                frmgr = "ViewGrid_" + $.jgrid.jqID(gID), frmtb = "ViewTbl_" + $.jgrid.jqID(gID),
-                frmgr_id = "ViewGrid_" + gID, frmtb_id = "ViewTbl_" + gID,
-                IDs = { themodal: 'viewmod' + gID, modalhead: 'viewhd' + gID, modalcontent: 'viewcnt' + gID, scrollelm: frmgr },
-                onBeforeInit = $.isFunction(rp_ge[$t.p.id].beforeInitData) ? rp_ge[$t.p.id].beforeInitData : false,
-                showFrm = true,
-                maxCols = 1, maxRows = 0;
+                    frmgr = "ViewGrid_" + $.jgrid.jqID(gID), frmtb = "ViewTbl_" + $.jgrid.jqID(gID),
+                    frmgr_id = "ViewGrid_" + gID, frmtb_id = "ViewTbl_" + gID,
+                    IDs = { themodal: 'viewmod' + gID, modalhead: 'viewhd' + gID, modalcontent: 'viewcnt' + gID, scrollelm: frmgr },
+                    onBeforeInit = $.isFunction(rp_ge[$t.p.id].beforeInitData) ? rp_ge[$t.p.id].beforeInitData : false,
+                    showFrm = true,
+                    maxCols = 1, maxRows = 0;
                 if (!p.recreateForm) {
                     if ($($t).data("viewProp")) {
                         $.extend(rp_ge[$(this)[0].p.id], $($t).data("viewProp"));
@@ -8447,9 +8448,9 @@ var xmlJsonClass = {
                 }
                 function createData(rowid, obj, tb, maxcols) {
                     var nm, hc, trdata, cnt = 0, tmp, dc, retpos = [], ind = false, i,
-                    tdtmpl = "<td class='CaptionTD form-view-label ui-widget-content' width='" + p.labelswidth + "'>&#160;</td><td class='DataTD form-view-data ui-helper-reset ui-widget-content'>&#160;</td>", tmpl = "",
-                    tdtmpl2 = "<td class='CaptionTD form-view-label ui-widget-content'>&#160;</td><td class='DataTD form-view-data ui-widget-content'>&#160;</td>",
-                    fmtnum = ['integer', 'number', 'currency'], max1 = 0, max2 = 0, maxw, setme, viewfld;
+                        tdtmpl = "<td class='CaptionTD form-view-label ui-widget-content' width='" + p.labelswidth + "'>&#160;</td><td class='DataTD form-view-data ui-helper-reset ui-widget-content'>&#160;</td>", tmpl = "",
+                        tdtmpl2 = "<td class='CaptionTD form-view-label ui-widget-content'>&#160;</td><td class='DataTD form-view-data ui-widget-content'>&#160;</td>",
+                        fmtnum = ['integer', 'number', 'currency'], max1 = 0, max2 = 0, maxw, setme, viewfld;
                     for (i = 1; i <= maxcols; i++) {
                         tmpl += i === 1 ? tdtmpl : tdtmpl2;
                     }
@@ -8493,8 +8494,8 @@ var xmlJsonClass = {
                             }
                             setme = this.align === 'right' && maxw !== 0 ? true : false;
                             var frmopt = $.extend({}, { rowabove: false, rowcontent: '' }, this.formoptions || {}),
-                            rp = parseInt(frmopt.rowpos, 10) || cnt + 1,
-                            cp = parseInt((parseInt(frmopt.colpos, 10) || 1) * 2, 10);
+                                rp = parseInt(frmopt.rowpos, 10) || cnt + 1,
+                                cp = parseInt((parseInt(frmopt.colpos, 10) || 1) * 2, 10);
                             if (frmopt.rowabove) {
                                 var newdata = $("<tr><td class='contentinfo' colspan='" + (maxcols * 2) + "'>" + frmopt.rowcontent + "</td></tr>");
                                 $(tb).append(newdata);
@@ -8568,15 +8569,15 @@ var xmlJsonClass = {
                 }
                 function getCurrPos() {
                     var rowsInGrid = $($t).jqGrid("getDataIDs"),
-                    selrow = $("#id_g", "#" + frmtb).val(),
-                    pos = $.inArray(selrow, rowsInGrid);
+                        selrow = $("#id_g", "#" + frmtb).val(),
+                        pos = $.inArray(selrow, rowsInGrid);
                     return [pos, rowsInGrid];
                 }
 
                 var dh = isNaN(rp_ge[$(this)[0].p.id].dataheight) ? rp_ge[$(this)[0].p.id].dataheight : rp_ge[$(this)[0].p.id].dataheight + "px",
-                dw = isNaN(rp_ge[$(this)[0].p.id].datawidth) ? rp_ge[$(this)[0].p.id].datawidth : rp_ge[$(this)[0].p.id].datawidth + "px",
-                frm = $("<form name='FormPost' id='" + frmgr_id + "' class='FormGrid' style='width:" + dw + ";overflow:auto;position:relative;height:" + dh + ";'></form>"),
-                tbl = $("<table id='" + frmtb_id + "' class='EditTable' cellspacing='1' cellpadding='2' border='0' style='table-layout:fixed'><tbody></tbody></table>");
+                    dw = isNaN(rp_ge[$(this)[0].p.id].datawidth) ? rp_ge[$(this)[0].p.id].datawidth : rp_ge[$(this)[0].p.id].datawidth + "px",
+                    frm = $("<form name='FormPost' id='" + frmgr_id + "' class='FormGrid' style='width:" + dw + ";overflow:auto;position:relative;height:" + dh + ";'></form>"),
+                    tbl = $("<table id='" + frmtb_id + "' class='EditTable' cellspacing='1' cellpadding='2' border='0' style='table-layout:fixed'><tbody></tbody></table>");
                 $($t.p.colModel).each(function () {
                     var fmto = this.formoptions;
                     maxCols = Math.max(maxCols, fmto ? fmto.colpos || 0 : 0);
@@ -8593,12 +8594,12 @@ var xmlJsonClass = {
                 if (showFrm === false) { return; }
                 createData(rowid, $t, tbl, maxCols);
                 var rtlb = $t.p.direction === "rtl" ? true : false,
-                bp = rtlb ? "nData" : "pData",
-                bn = rtlb ? "pData" : "nData",
+                    bp = rtlb ? "nData" : "pData",
+                    bn = rtlb ? "pData" : "nData",
                     // buttons at footer
-                bP = "<a id='" + bp + "' class='fm-button ui-state-default ui-corner-left'><span class='ui-icon ui-icon-triangle-1-w'></span></a>",
-                bN = "<a id='" + bn + "' class='fm-button ui-state-default ui-corner-right'><span class='ui-icon ui-icon-triangle-1-e'></span></a>",
-                bC = "<a id='cData' class='fm-button ui-state-default ui-corner-all'>" + p.bClose + "</a>";
+                    bP = "<a id='" + bp + "' class='fm-button ui-state-default ui-corner-left'><span class='ui-icon ui-icon-triangle-1-w'></span></a>",
+                    bN = "<a id='" + bn + "' class='fm-button ui-state-default ui-corner-right'><span class='ui-icon ui-icon-triangle-1-e'></span></a>",
+                    bC = "<a id='cData' class='fm-button ui-state-default ui-corner-all'>" + p.bClose + "</a>";
                 if (maxRows > 0) {
                     var sd = [];
                     $.each($(tbl)[0].rows, function (i, r) {
@@ -8641,7 +8642,7 @@ var xmlJsonClass = {
                 p.closeicon = $.extend([true, "left", "ui-icon-close"], p.closeicon);
                 if (p.closeicon[0] === true) {
                     $("#cData", "#" + frmtb + "_2").addClass(p.closeicon[1] === "right" ? 'fm-button-icon-right' : 'fm-button-icon-left')
-                    .append("<span class='ui-icon " + p.closeicon[2] + "'></span>");
+                        .append("<span class='ui-icon " + p.closeicon[2] + "'></span>");
                 }
                 if ($.isFunction(p.beforeShowForm)) { p.beforeShowForm.call($t, $("#" + frmgr)); }
                 $.jgrid.viewModal("#" + $.jgrid.jqID(IDs.themodal), {
@@ -8747,13 +8748,13 @@ var xmlJsonClass = {
                 if (!$t.grid) { return; }
                 if (!rowids) { return; }
                 var onBeforeShow = $.isFunction(rp_ge[$t.p.id].beforeShowForm),
-                onAfterShow = $.isFunction(rp_ge[$t.p.id].afterShowForm),
-                onBeforeInit = $.isFunction(rp_ge[$t.p.id].beforeInitData) ? rp_ge[$t.p.id].beforeInitData : false,
-                gID = $t.p.id, onCS = {},
-                showFrm = true,
-                dtbl = "DelTbl_" + $.jgrid.jqID(gID), postd, idname, opers, oper,
-                dtbl_id = "DelTbl_" + gID,
-                IDs = { themodal: 'delmod' + gID, modalhead: 'delhd' + gID, modalcontent: 'delcnt' + gID, scrollelm: dtbl };
+                    onAfterShow = $.isFunction(rp_ge[$t.p.id].afterShowForm),
+                    onBeforeInit = $.isFunction(rp_ge[$t.p.id].beforeInitData) ? rp_ge[$t.p.id].beforeInitData : false,
+                    gID = $t.p.id, onCS = {},
+                    showFrm = true,
+                    dtbl = "DelTbl_" + $.jgrid.jqID(gID), postd, idname, opers, oper,
+                    dtbl_id = "DelTbl_" + gID,
+                    IDs = { themodal: 'delmod' + gID, modalhead: 'delhd' + gID, modalcontent: 'delcnt' + gID, scrollelm: dtbl };
                 if ($.isArray(rowids)) { rowids = rowids.join(); }
                 if ($("#" + $.jgrid.jqID(IDs.themodal))[0] !== undefined) {
                     if (onBeforeInit) {
@@ -8774,8 +8775,8 @@ var xmlJsonClass = {
                     if (onAfterShow) { rp_ge[$t.p.id].afterShowForm.call($t, $("#" + dtbl)); }
                 } else {
                     var dh = isNaN(rp_ge[$t.p.id].dataheight) ? rp_ge[$t.p.id].dataheight : rp_ge[$t.p.id].dataheight + "px",
-                    dw = isNaN(p.datawidth) ? p.datawidth : p.datawidth + "px",
-                    tbl = "<div id='" + dtbl_id + "' class='formdata' style='width:" + dw + ";overflow:auto;position:relative;height:" + dh + ";'>";
+                        dw = isNaN(p.datawidth) ? p.datawidth : p.datawidth + "px",
+                        tbl = "<div id='" + dtbl_id + "' class='formdata' style='width:" + dw + ";overflow:auto;position:relative;height:" + dh + ";'>";
                     tbl += "<table class='DelTable'><tbody>";
                     // error data
                     tbl += "<tr id='DelError' style='display:none'><td class='ui-state-error'></td></tr>";
@@ -8784,7 +8785,7 @@ var xmlJsonClass = {
                     // buttons at footer
                     tbl += "</tbody></table></div>";
                     var bS = "<a id='dData' class='fm-button ui-state-default ui-corner-all'>" + p.bSubmit + "</a>",
-                    bC = "<a id='eData' class='fm-button ui-state-default ui-corner-all'>" + p.bCancel + "</a>";
+                        bC = "<a id='eData' class='fm-button ui-state-default ui-corner-all'>" + p.bCancel + "</a>";
                     tbl += "<table cellspacing='0' cellpadding='0' border='0' class='EditTable' id='" + dtbl + "_2'><tbody><tr><td><hr class='ui-widget-content' style='margin:1px'/></td></tr><tr><td class='DelButton EditButton'>" + bS + "&#160;" + bC + "</td></tr></tbody></table>";
                     p.gbox = "#gbox_" + $.jgrid.jqID(gID);
                     $.jgrid.createModal(IDs, tbl, p, "#gview_" + $.jgrid.jqID($t.p.id), $("#gview_" + $.jgrid.jqID($t.p.id))[0]);
@@ -8805,15 +8806,15 @@ var xmlJsonClass = {
                     p.cancelicon = $.extend([true, "left", "ui-icon-cancel"], rp_ge[$t.p.id].cancelicon);
                     if (p.delicon[0] === true) {
                         $("#dData", "#" + dtbl + "_2").addClass(p.delicon[1] === "right" ? 'fm-button-icon-right' : 'fm-button-icon-left')
-                        .append("<span class='ui-icon " + p.delicon[2] + "'></span>");
+                            .append("<span class='ui-icon " + p.delicon[2] + "'></span>");
                     }
                     if (p.cancelicon[0] === true) {
                         $("#eData", "#" + dtbl + "_2").addClass(p.cancelicon[1] === "right" ? 'fm-button-icon-right' : 'fm-button-icon-left')
-                        .append("<span class='ui-icon " + p.cancelicon[2] + "'></span>");
+                            .append("<span class='ui-icon " + p.cancelicon[2] + "'></span>");
                     }
                     $("#dData", "#" + dtbl + "_2").click(function () {
                         var ret = [true, ""], pk,
-                        postdata = $("#DelData>td", "#" + dtbl).text(); //the pair is name=val1,val2,...
+                            postdata = $("#DelData>td", "#" + dtbl).text(); //the pair is name=val1,val2,...
                         onCS = {};
                         if ($.isFunction(rp_ge[$t.p.id].onclickSubmit)) { onCS = rp_ge[$t.p.id].onclickSubmit.call($t, rp_ge[$t.p.id], postdata) || {}; }
                         if ($.isFunction(rp_ge[$t.p.id].beforeSubmit)) { ret = rp_ge[$t.p.id].beforeSubmit.call($t, postdata); }
@@ -8960,7 +8961,7 @@ var xmlJsonClass = {
             return this.each(function () {
                 if (this.nav) { return; }
                 var alertIDs = { themodal: 'alertmod_' + this.p.id, modalhead: 'alerthd_' + this.p.id, modalcontent: 'alertcnt_' + this.p.id },
-                $t = this, twd, tdw;
+                    $t = this, twd, tdw;
                 if (!$t.grid || typeof elem !== 'string') { return; }
                 if ($("#" + alertIDs.themodal)[0] === undefined) {
                     if (!o.alerttop && !o.alertleft) {
@@ -8998,20 +8999,20 @@ var xmlJsonClass = {
                     );
                 }
                 var clone = 1, i,
-                onHoverIn = function () {
-                    if (!$(this).hasClass('ui-state-disabled')) {
-                        $(this).addClass("ui-state-hover");
-                    }
-                },
-                onHoverOut = function () {
-                    $(this).removeClass("ui-state-hover");
-                };
+                    onHoverIn = function () {
+                        if (!$(this).hasClass('ui-state-disabled')) {
+                            $(this).addClass("ui-state-hover");
+                        }
+                    },
+                    onHoverOut = function () {
+                        $(this).removeClass("ui-state-hover");
+                    };
                 if (o.cloneToTop && $t.p.toppager) { clone = 2; }
                 for (i = 0; i < clone; i++) {
                     var tbd,
-                    navtbl = $("<table cellspacing='0' cellpadding='0' border='0' class='ui-pg-table navtable' style='float:right;table-layout:auto;'><tbody><tr></tr></tbody></table>"),
-                    sep = "<td class='ui-pg-button ui-state-disabled' style='width:4px;'><span class='ui-separator'></span></td>",
-                    pgid, elemids;
+                        navtbl = $("<table cellspacing='0' cellpadding='0' border='0' class='ui-pg-table navtable' style='float:right;table-layout:auto;'><tbody><tr></tr></tbody></table>"),
+                        sep = "<td class='ui-pg-button ui-state-disabled' style='width:4px;'><span class='ui-separator'></span></td>",
+                        pgid, elemids;
                     if (i === 0) {
                         pgid = elem;
                         elemids = $t.p.id;
@@ -9030,17 +9031,17 @@ var xmlJsonClass = {
                         $(tbd).append("<div class='ui-pg-div'><span class='ui-icon " + o.addicon + "'></span>" + o.addtext + "</div>");
                         $("tr", navtbl).append(tbd);
                         $(tbd, navtbl)
-                        .attr({ "title": o.addtitle || "", id: pAdd.id || "add_" + elemids })
-                        .click(function () {
-                            if (!$(this).hasClass('ui-state-disabled')) {
-                                if ($.isFunction(o.addfunc)) {
-                                    o.addfunc.call($t);
-                                } else {
-                                    $($t).jqGrid("editGridRow", "new", pAdd);
+                            .attr({ "title": o.addtitle || "", id: pAdd.id || "add_" + elemids })
+                            .click(function () {
+                                if (!$(this).hasClass('ui-state-disabled')) {
+                                    if ($.isFunction(o.addfunc)) {
+                                        o.addfunc.call($t);
+                                    } else {
+                                        $($t).jqGrid("editGridRow", "new", pAdd);
+                                    }
                                 }
-                            }
-                            return false;
-                        }).hover(onHoverIn, onHoverOut);
+                                return false;
+                            }).hover(onHoverIn, onHoverOut);
                         tbd = null;
                     }
                     if (o.edit) {
@@ -9049,23 +9050,23 @@ var xmlJsonClass = {
                         $(tbd).append("<div class='ui-pg-div'><span class='ui-icon " + o.editicon + "'></span>" + o.edittext + "</div>");
                         $("tr", navtbl).append(tbd);
                         $(tbd, navtbl)
-                        .attr({ "title": o.edittitle || "", id: pEdit.id || "edit_" + elemids })
-                        .click(function () {
-                            if (!$(this).hasClass('ui-state-disabled')) {
-                                var sr = $t.p.selrow;
-                                if (sr) {
-                                    if ($.isFunction(o.editfunc)) {
-                                        o.editfunc.call($t, sr);
+                            .attr({ "title": o.edittitle || "", id: pEdit.id || "edit_" + elemids })
+                            .click(function () {
+                                if (!$(this).hasClass('ui-state-disabled')) {
+                                    var sr = $t.p.selrow;
+                                    if (sr) {
+                                        if ($.isFunction(o.editfunc)) {
+                                            o.editfunc.call($t, sr);
+                                        } else {
+                                            $($t).jqGrid("editGridRow", sr, pEdit);
+                                        }
                                     } else {
-                                        $($t).jqGrid("editGridRow", sr, pEdit);
+                                        $.jgrid.viewModal("#" + alertIDs.themodal, { gbox: "#gbox_" + $.jgrid.jqID($t.p.id), jqm: true });
+                                        $("#jqg_alrt").focus();
                                     }
-                                } else {
-                                    $.jgrid.viewModal("#" + alertIDs.themodal, { gbox: "#gbox_" + $.jgrid.jqID($t.p.id), jqm: true });
-                                    $("#jqg_alrt").focus();
                                 }
-                            }
-                            return false;
-                        }).hover(onHoverIn, onHoverOut);
+                                return false;
+                            }).hover(onHoverIn, onHoverOut);
                         tbd = null;
                     }
                     if (o.view) {
@@ -9074,23 +9075,23 @@ var xmlJsonClass = {
                         $(tbd).append("<div class='ui-pg-div'><span class='ui-icon " + o.viewicon + "'></span>" + o.viewtext + "</div>");
                         $("tr", navtbl).append(tbd);
                         $(tbd, navtbl)
-                        .attr({ "title": o.viewtitle || "", id: pView.id || "view_" + elemids })
-                        .click(function () {
-                            if (!$(this).hasClass('ui-state-disabled')) {
-                                var sr = $t.p.selrow;
-                                if (sr) {
-                                    if ($.isFunction(o.viewfunc)) {
-                                        o.viewfunc.call($t, sr);
+                            .attr({ "title": o.viewtitle || "", id: pView.id || "view_" + elemids })
+                            .click(function () {
+                                if (!$(this).hasClass('ui-state-disabled')) {
+                                    var sr = $t.p.selrow;
+                                    if (sr) {
+                                        if ($.isFunction(o.viewfunc)) {
+                                            o.viewfunc.call($t, sr);
+                                        } else {
+                                            $($t).jqGrid("viewGridRow", sr, pView);
+                                        }
                                     } else {
-                                        $($t).jqGrid("viewGridRow", sr, pView);
+                                        $.jgrid.viewModal("#" + alertIDs.themodal, { gbox: "#gbox_" + $.jgrid.jqID($t.p.id), jqm: true });
+                                        $("#jqg_alrt").focus();
                                     }
-                                } else {
-                                    $.jgrid.viewModal("#" + alertIDs.themodal, { gbox: "#gbox_" + $.jgrid.jqID($t.p.id), jqm: true });
-                                    $("#jqg_alrt").focus();
                                 }
-                            }
-                            return false;
-                        }).hover(onHoverIn, onHoverOut);
+                                return false;
+                            }).hover(onHoverIn, onHoverOut);
                         tbd = null;
                     }
                     if (o.del) {
@@ -9099,28 +9100,28 @@ var xmlJsonClass = {
                         $(tbd).append("<div class='ui-pg-div'><span class='ui-icon " + o.delicon + "'></span>" + o.deltext + "</div>");
                         $("tr", navtbl).append(tbd);
                         $(tbd, navtbl)
-                        .attr({ "title": o.deltitle || "", id: pDel.id || "del_" + elemids })
-                        .click(function () {
-                            if (!$(this).hasClass('ui-state-disabled')) {
-                                var dr;
-                                if ($t.p.multiselect) {
-                                    dr = $t.p.selarrrow;
-                                    if (dr.length === 0) { dr = null; }
-                                } else {
-                                    dr = $t.p.selrow;
-                                }
-                                if (dr) {
-                                    if ($.isFunction(o.delfunc)) {
-                                        o.delfunc.call($t, dr);
+                            .attr({ "title": o.deltitle || "", id: pDel.id || "del_" + elemids })
+                            .click(function () {
+                                if (!$(this).hasClass('ui-state-disabled')) {
+                                    var dr;
+                                    if ($t.p.multiselect) {
+                                        dr = $t.p.selarrrow;
+                                        if (dr.length === 0) { dr = null; }
                                     } else {
-                                        $($t).jqGrid("delGridRow", dr, pDel);
+                                        dr = $t.p.selrow;
                                     }
-                                } else {
-                                    $.jgrid.viewModal("#" + alertIDs.themodal, { gbox: "#gbox_" + $.jgrid.jqID($t.p.id), jqm: true }); $("#jqg_alrt").focus();
+                                    if (dr) {
+                                        if ($.isFunction(o.delfunc)) {
+                                            o.delfunc.call($t, dr);
+                                        } else {
+                                            $($t).jqGrid("delGridRow", dr, pDel);
+                                        }
+                                    } else {
+                                        $.jgrid.viewModal("#" + alertIDs.themodal, { gbox: "#gbox_" + $.jgrid.jqID($t.p.id), jqm: true }); $("#jqg_alrt").focus();
+                                    }
                                 }
-                            }
-                            return false;
-                        }).hover(onHoverIn, onHoverOut);
+                                return false;
+                            }).hover(onHoverIn, onHoverOut);
                         tbd = null;
                     }
                     if (o.add || o.edit || o.del || o.view) { $("tr", navtbl).append(sep); }
@@ -9130,17 +9131,17 @@ var xmlJsonClass = {
                         $(tbd).append("<div class='ui-pg-div'><span class='ui-icon " + o.searchicon + "'></span>" + o.searchtext + "</div>");
                         $("tr", navtbl).append(tbd);
                         $(tbd, navtbl)
-                        .attr({ "title": o.searchtitle || "", id: pSearch.id || "search_" + elemids })
-                        .click(function () {
-                            if (!$(this).hasClass('ui-state-disabled')) {
-                                if ($.isFunction(o.searchfunc)) {
-                                    o.searchfunc.call($t, pSearch);
-                                } else {
-                                    $($t).jqGrid("searchGrid", pSearch);
+                            .attr({ "title": o.searchtitle || "", id: pSearch.id || "search_" + elemids })
+                            .click(function () {
+                                if (!$(this).hasClass('ui-state-disabled')) {
+                                    if ($.isFunction(o.searchfunc)) {
+                                        o.searchfunc.call($t, pSearch);
+                                    } else {
+                                        $($t).jqGrid("searchGrid", pSearch);
+                                    }
                                 }
-                            }
-                            return false;
-                        }).hover(onHoverIn, onHoverOut);
+                                return false;
+                            }).hover(onHoverIn, onHoverOut);
                         if (pSearch.showOnLoad && pSearch.showOnLoad === true) {
                             $(tbd, navtbl).click();
                         }
@@ -9151,35 +9152,35 @@ var xmlJsonClass = {
                         $(tbd).append("<div class='ui-pg-div'><span class='ui-icon " + o.refreshicon + "'></span>" + o.refreshtext + "</div>");
                         $("tr", navtbl).append(tbd);
                         $(tbd, navtbl)
-                        .attr({ "title": o.refreshtitle || "", id: "refresh_" + elemids })
-                        .click(function () {
-                            if (!$(this).hasClass('ui-state-disabled')) {
-                                if ($.isFunction(o.beforeRefresh)) { o.beforeRefresh.call($t); }
-                                $t.p.search = false;
-                                $t.p.resetsearch = true;
-                                try {
-                                    if (o.refreshstate !== 'currentfilter') {
-                                        var gID = $t.p.id;
-                                        $t.p.postData.filters = "";
-                                        try {
-                                            $("#fbox_" + $.jgrid.jqID(gID)).jqFilter('resetFilter');
-                                        } catch (ef) { }
-                                        if ($.isFunction($t.clearToolbar)) { $t.clearToolbar.call($t, false); }
+                            .attr({ "title": o.refreshtitle || "", id: "refresh_" + elemids })
+                            .click(function () {
+                                if (!$(this).hasClass('ui-state-disabled')) {
+                                    if ($.isFunction(o.beforeRefresh)) { o.beforeRefresh.call($t); }
+                                    $t.p.search = false;
+                                    $t.p.resetsearch = true;
+                                    try {
+                                        if (o.refreshstate !== 'currentfilter') {
+                                            var gID = $t.p.id;
+                                            $t.p.postData.filters = "";
+                                            try {
+                                                $("#fbox_" + $.jgrid.jqID(gID)).jqFilter('resetFilter');
+                                            } catch (ef) { }
+                                            if ($.isFunction($t.clearToolbar)) { $t.clearToolbar.call($t, false); }
+                                        }
+                                    } catch (e) { }
+                                    switch (o.refreshstate) {
+                                        case 'firstpage':
+                                            $($t).trigger("reloadGrid", [{ page: 1 }]);
+                                            break;
+                                        case 'current':
+                                        case 'currentfilter':
+                                            $($t).trigger("reloadGrid", [{ current: true }]);
+                                            break;
                                     }
-                                } catch (e) { }
-                                switch (o.refreshstate) {
-                                    case 'firstpage':
-                                        $($t).trigger("reloadGrid", [{ page: 1 }]);
-                                        break;
-                                    case 'current':
-                                    case 'currentfilter':
-                                        $($t).trigger("reloadGrid", [{ current: true }]);
-                                        break;
+                                    if ($.isFunction(o.afterRefresh)) { o.afterRefresh.call($t); }
                                 }
-                                if ($.isFunction(o.afterRefresh)) { o.afterRefresh.call($t); }
-                            }
-                            return false;
-                        }).hover(onHoverIn, onHoverOut);
+                                return false;
+                            }).hover(onHoverIn, onHoverOut);
                         tbd = null;
                     }
                     tdw = $(".ui-jqgrid").css("font-size") || "11px";
@@ -9231,21 +9232,21 @@ var xmlJsonClass = {
                         $("tr", findnav).append(tbd);
                     }
                     $(tbd, findnav)
-                    .attr("title", p.title || "")
-                    .click(function (e) {
-                        if (!$(this).hasClass('ui-state-disabled')) {
-                            if ($.isFunction(p.onClickButton)) { p.onClickButton.call($t, e); }
-                        }
-                        return false;
-                    })
-                    .hover(
-                        function () {
+                        .attr("title", p.title || "")
+                        .click(function (e) {
                             if (!$(this).hasClass('ui-state-disabled')) {
-                                $(this).addClass('ui-state-hover');
+                                if ($.isFunction(p.onClickButton)) { p.onClickButton.call($t, e); }
                             }
-                        },
-                        function () { $(this).removeClass("ui-state-hover"); }
-                    );
+                            return false;
+                        })
+                        .hover(
+                            function () {
+                                if (!$(this).hasClass('ui-state-disabled')) {
+                                    $(this).addClass('ui-state-hover');
+                                }
+                            },
+                            function () { $(this).removeClass("ui-state-hover"); }
+                        );
                 }
             });
         },
@@ -9769,7 +9770,7 @@ var xmlJsonClass = {
                     $($t.p.colModel).each(function () {
                         if (this.editoptions && this.editoptions.defaultValue) {
                             var opt = this.editoptions.defaultValue,
-                            tmp = $.isFunction(opt) ? opt.call($t) : opt;
+                                tmp = $.isFunction(opt) ? opt.call($t) : opt;
                             p.initdata[this.name] = tmp;
                         }
                     });
@@ -9781,7 +9782,7 @@ var xmlJsonClass = {
                     $("#" + $.jgrid.jqID(p.rowID) + " .ui-inline-edit", "#" + $.jgrid.jqID($t.p.id)).click();
                 } else {
                     var opers = $t.p.prmNames,
-                    oper = opers.oper;
+                        oper = opers.oper;
                     p.addRowParams.extraparam[oper] = opers.addoper;
                     $($t).jqGrid('editRow', p.rowID, p.addRowParams);
                     $($t).jqGrid('setSelection', p.rowID);
@@ -9822,7 +9823,7 @@ var xmlJsonClass = {
                                     extraparam: {},
                                     url: null
                                 },
-                                ap = $.extend(defaults, cm[i].formatoptions);
+                                    ap = $.extend(defaults, cm[i].formatoptions);
                                 o.addParams.addRowParams = {
                                     "keys": ap.keys,
                                     "oneditfunc": ap.onEdit,
@@ -9885,7 +9886,7 @@ var xmlJsonClass = {
                             var sr = $t.p.savedRow[0].id;
                             if (sr) {
                                 var opers = $t.p.prmNames,
-                                oper = opers.oper, tmpParams = o.editParams;
+                                    oper = opers.oper, tmpParams = o.editParams;
                                 if ($("#" + $.jgrid.jqID(sr), "#" + gID).hasClass("jqgrid-new-row")) {
                                     o.addParams.addRowParams.extraparam[oper] = opers.addoper;
                                     tmpParams = o.addParams.addRowParams;
@@ -10102,7 +10103,7 @@ var xmlJsonClass = {
                 if ($t.p.savedRow.length >= 1) { fr = 0; } else { fr = null; }
                 if (fr !== null) {
                     var cc = $("td:eq(" + iCol + ")", $t.rows[iRow]), v, v2,
-                    cm = $t.p.colModel[iCol], nm = cm.name, nmjq = $.jgrid.jqID(nm);
+                        cm = $t.p.colModel[iCol], nm = cm.name, nmjq = $.jgrid.jqID(nm);
                     switch (cm.edittype) {
                         case "select":
                             if (!cm.editoptions.multiple) {
@@ -10320,13 +10321,13 @@ var xmlJsonClass = {
                 // trick to process keydown on non input elements
                 $t.p.knv = $t.p.id + "_kn";
                 var selection = $("<div style='position:fixed;top:0px;width:1px;height:1px;' tabindex='0'><div tabindex='-1' style='width:1px;height:1px;' id='" + $t.p.knv + "'></div></div>"),
-                i, kdir;
+                    i, kdir;
                 function scrollGrid(iR, iC, tp) {
                     if (tp.substr(0, 1) === 'v') {
                         var ch = $($t.grid.bDiv)[0].clientHeight,
-                        st = $($t.grid.bDiv)[0].scrollTop,
-                        nROT = $t.rows[iR].offsetTop + $t.rows[iR].clientHeight,
-                        pROT = $t.rows[iR].offsetTop;
+                            st = $($t.grid.bDiv)[0].scrollTop,
+                            nROT = $t.rows[iR].offsetTop + $t.rows[iR].clientHeight,
+                            pROT = $t.rows[iR].offsetTop;
                         if (tp === 'vd') {
                             if (nROT >= ch) {
                                 $($t.grid.bDiv)[0].scrollTop = $($t.grid.bDiv)[0].scrollTop + $t.rows[iR].clientHeight;
@@ -10340,9 +10341,9 @@ var xmlJsonClass = {
                     }
                     if (tp === 'h') {
                         var cw = $($t.grid.bDiv)[0].clientWidth,
-                        sl = $($t.grid.bDiv)[0].scrollLeft,
-                        nCOL = $t.rows[iR].cells[iC].offsetLeft + $t.rows[iR].cells[iC].clientWidth,
-                        pCOL = $t.rows[iR].cells[iC].offsetLeft;
+                            sl = $($t.grid.bDiv)[0].scrollLeft,
+                            nCOL = $t.rows[iR].cells[iC].offsetLeft + $t.rows[iR].cells[iC].clientWidth,
+                            pCOL = $t.rows[iR].cells[iC].offsetLeft;
                         if (nCOL >= cw + parseInt(sl, 10)) {
                             $($t.grid.bDiv)[0].scrollLeft = $($t.grid.bDiv)[0].scrollLeft + $t.rows[iR].cells[iC].clientWidth;
                         } else if (pCOL < sl) {
@@ -10375,50 +10376,50 @@ var xmlJsonClass = {
 
                 $(selection).insertBefore($t.grid.cDiv);
                 $("#" + $t.p.knv)
-                .focus()
-                .keydown(function (e) {
-                    kdir = e.keyCode;
-                    if ($t.p.direction === "rtl") {
-                        if (kdir === 37) { kdir = 39; }
-                        else if (kdir === 39) { kdir = 37; }
-                    }
-                    switch (kdir) {
-                        case 38:
-                            if ($t.p.iRow - 1 > 0) {
-                                scrollGrid($t.p.iRow - 1, $t.p.iCol, 'vu');
-                                $($t).jqGrid("editCell", $t.p.iRow - 1, $t.p.iCol, false);
-                            }
-                            break;
-                        case 40:
-                            if ($t.p.iRow + 1 <= $t.rows.length - 1) {
-                                scrollGrid($t.p.iRow + 1, $t.p.iCol, 'vd');
-                                $($t).jqGrid("editCell", $t.p.iRow + 1, $t.p.iCol, false);
-                            }
-                            break;
-                        case 37:
-                            if ($t.p.iCol - 1 >= 0) {
-                                i = findNextVisible($t.p.iCol - 1, 'lft');
-                                scrollGrid($t.p.iRow, i, 'h');
-                                $($t).jqGrid("editCell", $t.p.iRow, i, false);
-                            }
-                            break;
-                        case 39:
-                            if ($t.p.iCol + 1 <= $t.p.colModel.length - 1) {
-                                i = findNextVisible($t.p.iCol + 1, 'rgt');
-                                scrollGrid($t.p.iRow, i, 'h');
-                                $($t).jqGrid("editCell", $t.p.iRow, i, false);
-                            }
-                            break;
-                        case 13:
-                            if (parseInt($t.p.iCol, 10) >= 0 && parseInt($t.p.iRow, 10) >= 0) {
-                                $($t).jqGrid("editCell", $t.p.iRow, $t.p.iCol, true);
-                            }
-                            break;
-                        default:
-                            return true;
-                    }
-                    return false;
-                });
+                    .focus()
+                    .keydown(function (e) {
+                        kdir = e.keyCode;
+                        if ($t.p.direction === "rtl") {
+                            if (kdir === 37) { kdir = 39; }
+                            else if (kdir === 39) { kdir = 37; }
+                        }
+                        switch (kdir) {
+                            case 38:
+                                if ($t.p.iRow - 1 > 0) {
+                                    scrollGrid($t.p.iRow - 1, $t.p.iCol, 'vu');
+                                    $($t).jqGrid("editCell", $t.p.iRow - 1, $t.p.iCol, false);
+                                }
+                                break;
+                            case 40:
+                                if ($t.p.iRow + 1 <= $t.rows.length - 1) {
+                                    scrollGrid($t.p.iRow + 1, $t.p.iCol, 'vd');
+                                    $($t).jqGrid("editCell", $t.p.iRow + 1, $t.p.iCol, false);
+                                }
+                                break;
+                            case 37:
+                                if ($t.p.iCol - 1 >= 0) {
+                                    i = findNextVisible($t.p.iCol - 1, 'lft');
+                                    scrollGrid($t.p.iRow, i, 'h');
+                                    $($t).jqGrid("editCell", $t.p.iRow, i, false);
+                                }
+                                break;
+                            case 39:
+                                if ($t.p.iCol + 1 <= $t.p.colModel.length - 1) {
+                                    i = findNextVisible($t.p.iCol + 1, 'rgt');
+                                    scrollGrid($t.p.iRow, i, 'h');
+                                    $($t).jqGrid("editCell", $t.p.iRow, i, false);
+                                }
+                                break;
+                            case 13:
+                                if (parseInt($t.p.iCol, 10) >= 0 && parseInt($t.p.iRow, 10) >= 0) {
+                                    $($t).jqGrid("editCell", $t.p.iRow, $t.p.iCol, true);
+                                }
+                                break;
+                            default:
+                                return true;
+                        }
+                        return false;
+                    });
             });
         },
         getChangedCells: function (mthd) {
@@ -10476,16 +10477,16 @@ var xmlJsonClass = {
         setSubGrid: function () {
             return this.each(function () {
                 var $t = this, cm, i,
-                suboptions = {
-                    plusicon: "ui-icon-plus",
-                    minusicon: "ui-icon-minus",
-                    openicon: "ui-icon-carat-1-sw",
-                    expandOnLoad: false,
-                    delayOnLoad: 50,
-                    selectOnExpand: false,
-                    selectOnCollapse: false,
-                    reloadOnExpand: true
-                };
+                    suboptions = {
+                        plusicon: "ui-icon-plus",
+                        minusicon: "ui-icon-minus",
+                        openicon: "ui-icon-carat-1-sw",
+                        expandOnLoad: false,
+                        delayOnLoad: 50,
+                        selectOnExpand: false,
+                        selectOnCollapse: false,
+                        reloadOnExpand: true
+                    };
                 $t.p.subGridOptions = $.extend(suboptions, $t.p.subGridOptions || {});
                 $t.p.colNames.unshift("");
                 $t.p.colModel.unshift({ name: 'subgrid', width: $.jgrid.cell_width ? $t.p.subGridWidth + $t.p.cellLayout : $t.p.subGridWidth, sortable: false, resizable: false, hidedlg: true, search: false, fixed: true });
@@ -10516,8 +10517,8 @@ var xmlJsonClass = {
                 };
                 var subGridXml = function (sjxml, sbid) {
                     var tddiv, i, sgmap,
-                    dummy = $("<table cellspacing='0' cellpadding='0' border='0'><tbody></tbody></table>"),
-                    trdiv = $("<tr></tr>");
+                        dummy = $("<table cellspacing='0' cellpadding='0' border='0'><tbody></tbody></table>"),
+                        trdiv = $("<tr></tr>");
                     for (i = 0; i < ts.p.subGridModel[0].name.length; i++) {
                         tddiv = $("<th class='ui-state-default ui-th-subgrid ui-th-column ui-th-" + ts.p.direction + "'></th>");
                         $(tddiv).html(ts.p.subGridModel[0].name[i]);
@@ -10552,8 +10553,8 @@ var xmlJsonClass = {
                 };
                 var subGridJson = function (sjxml, sbid) {
                     var tddiv, result, i, cur, sgmap, j,
-                    dummy = $("<table cellspacing='0' cellpadding='0' border='0'><tbody></tbody></table>"),
-                    trdiv = $("<tr></tr>");
+                        dummy = $("<table cellspacing='0' cellpadding='0' border='0'><tbody></tbody></table>"),
+                        trdiv = $("<tr></tr>");
                     for (i = 0; i < ts.p.subGridModel[0].name.length; i++) {
                         tddiv = $("<th class='ui-state-default ui-th-subgrid ui-th-column ui-th-" + ts.p.direction + "'></th>");
                         $(tddiv).html(ts.p.subGridModel[0].name[i]);
@@ -10784,12 +10785,12 @@ var xmlJsonClass = {
                 var $t = this;
                 if (!$t.grid || !$t.p.treeGrid) { return; }
                 var expCol = $t.p.expColInd,
-                expanded = $t.p.treeReader.expanded_field,
-                isLeaf = $t.p.treeReader.leaf_field,
-                level = $t.p.treeReader.level_field,
-                icon = $t.p.treeReader.icon_field,
-                loaded = $t.p.treeReader.loaded, lft, rgt, curLevel, ident, lftpos, twrap,
-                ldat, lf;
+                    expanded = $t.p.treeReader.expanded_field,
+                    isLeaf = $t.p.treeReader.leaf_field,
+                    level = $t.p.treeReader.level_field,
+                    icon = $t.p.treeReader.icon_field,
+                    loaded = $t.p.treeReader.loaded, lft, rgt, curLevel, ident, lftpos, twrap,
+                    ldat, lf;
                 while (i < len) {
                     var ind = $.jgrid.stripPref($t.p.idPrefix, $t.rows[i].id), dind = $t.p._index[ind], expan;
                     ldat = $t.p.data[dind];
@@ -10854,8 +10855,8 @@ var xmlJsonClass = {
                         .find("div.treeclick")
                         .bind("click", function (e) {
                             var target = e.target || e.srcElement,
-                            ind2 = $.jgrid.stripPref($t.p.idPrefix, $(target, $t.rows).closest("tr.jqgrow")[0].id),
-                            pos = $t.p._index[ind2];
+                                ind2 = $.jgrid.stripPref($t.p.idPrefix, $(target, $t.rows).closest("tr.jqgrow")[0].id),
+                                pos = $t.p._index[ind2];
                             if (!$t.p.data[pos][isLeaf]) {
                                 if ($t.p.data[pos][expanded]) {
                                     $($t).jqGrid("collapseRow", $t.p.data[pos]);
@@ -10873,8 +10874,8 @@ var xmlJsonClass = {
                             .css("cursor", "pointer")
                             .bind("click", function (e) {
                                 var target = e.target || e.srcElement,
-                                ind2 = $.jgrid.stripPref($t.p.idPrefix, $(target, $t.rows).closest("tr.jqgrow")[0].id),
-                                pos = $t.p._index[ind2];
+                                    ind2 = $.jgrid.stripPref($t.p.idPrefix, $(target, $t.rows).closest("tr.jqgrow")[0].id),
+                                    pos = $t.p._index[ind2];
                                 if (!$t.p.data[pos][isLeaf]) {
                                     if ($t.p.data[pos][expanded]) {
                                         $($t).jqGrid("collapseRow", $t.p.data[pos]);
@@ -10957,8 +10958,8 @@ var xmlJsonClass = {
                 var $t = this;
                 if (!$t.grid || !$t.p.treeGrid) { return; }
                 var childern = $($t).jqGrid("getNodeChildren", record),
-                //if ($($t).jqGrid("isVisibleNode",record)) {
-                expanded = $t.p.treeReader.expanded_field;
+                    //if ($($t).jqGrid("isVisibleNode",record)) {
+                    expanded = $t.p.treeReader.expanded_field;
                 $(childern).each(function () {
                     var id = $t.p.idPrefix + $.jgrid.getAccessor(this, $t.p.localReader.id);
                     $($($t).jqGrid('getGridRowById', id)).css("display", "");
@@ -10974,7 +10975,7 @@ var xmlJsonClass = {
                 var $t = this;
                 if (!$t.grid || !$t.p.treeGrid) { return; }
                 var childern = $($t).jqGrid("getNodeChildren", record),
-                expanded = $t.p.treeReader.expanded_field;
+                    expanded = $t.p.treeReader.expanded_field;
                 $(childern).each(function () {
                     var id = $t.p.idPrefix + $.jgrid.getAccessor(this, $t.p.localReader.id);
                     $($($t).jqGrid('getGridRowById', id)).css("display", "none");
@@ -11036,9 +11037,9 @@ var xmlJsonClass = {
                 switch ($t.p.treeGridModel) {
                     case 'nested':
                         var lftc = $t.p.treeReader.left_field,
-                        rgtc = $t.p.treeReader.right_field,
-                        levelc = $t.p.treeReader.level_field,
-                        lft = parseInt(rc[lftc], 10), rgt = parseInt(rc[rgtc], 10), level = parseInt(rc[levelc], 10);
+                            rgtc = $t.p.treeReader.right_field,
+                            levelc = $t.p.treeReader.level_field,
+                            lft = parseInt(rc[lftc], 10), rgt = parseInt(rc[rgtc], 10), level = parseInt(rc[levelc], 10);
                         $(this.p.data).each(function () {
                             if (parseInt(this[levelc], 10) === level - 1 && parseInt(this[lftc], 10) < lft && parseInt(this[rgtc], 10) > rgt) {
                                 result = this;
@@ -11048,8 +11049,8 @@ var xmlJsonClass = {
                         break;
                     case 'adjacency':
                         var parent_id = $t.p.treeReader.parent_id_field,
-                        dtid = $t.p.localReader.id,
-                        ind = rc[dtid], pos = $t.p._index[ind];
+                            dtid = $t.p.localReader.id,
+                            ind = rc[dtid], pos = $t.p._index[ind];
                         while (pos--) {
                             if ($t.p.data[pos][dtid] === $.jgrid.stripPref($t.p.idPrefix, rc[parent_id])) {
                                 result = $t.p.data[pos];
@@ -11069,9 +11070,9 @@ var xmlJsonClass = {
                 switch ($t.p.treeGridModel) {
                     case 'nested':
                         var lftc = $t.p.treeReader.left_field,
-                        rgtc = $t.p.treeReader.right_field,
-                        levelc = $t.p.treeReader.level_field,
-                        lft = parseInt(rc[lftc], 10), rgt = parseInt(rc[rgtc], 10), level = parseInt(rc[levelc], 10);
+                            rgtc = $t.p.treeReader.right_field,
+                            levelc = $t.p.treeReader.level_field,
+                            lft = parseInt(rc[lftc], 10), rgt = parseInt(rc[rgtc], 10), level = parseInt(rc[levelc], 10);
                         $(this.p.data).each(function () {
                             if (parseInt(this[levelc], 10) === level + 1 && parseInt(this[lftc], 10) > lft && parseInt(this[rgtc], 10) < rgt) {
                                 result.push(this);
@@ -11080,7 +11081,7 @@ var xmlJsonClass = {
                         break;
                     case 'adjacency':
                         var parent_id = $t.p.treeReader.parent_id_field,
-                        dtid = $t.p.localReader.id;
+                            dtid = $t.p.localReader.id;
                         $(this.p.data).each(function () {
                             if (this[parent_id] == $.jgrid.stripPref($t.p.idPrefix, rc[dtid])) {
                                 result.push(this);
@@ -11099,9 +11100,9 @@ var xmlJsonClass = {
                 switch ($t.p.treeGridModel) {
                     case 'nested':
                         var lftc = $t.p.treeReader.left_field,
-                        rgtc = $t.p.treeReader.right_field,
-                        levelc = $t.p.treeReader.level_field,
-                        lft = parseInt(rc[lftc], 10), rgt = parseInt(rc[rgtc], 10), level = parseInt(rc[levelc], 10);
+                            rgtc = $t.p.treeReader.right_field,
+                            levelc = $t.p.treeReader.level_field,
+                            lft = parseInt(rc[lftc], 10), rgt = parseInt(rc[rgtc], 10), level = parseInt(rc[levelc], 10);
                         $(this.p.data).each(function () {
                             if (parseInt(this[levelc], 10) >= level && parseInt(this[lftc], 10) >= lft && parseInt(this[lftc], 10) <= rgt) {
                                 result.push(this);
@@ -11112,7 +11113,7 @@ var xmlJsonClass = {
                         if (rc) {
                             result.push(rc);
                             var parent_id = $t.p.treeReader.parent_id_field,
-                            dtid = $t.p.localReader.id;
+                                dtid = $t.p.localReader.id;
                             $(this.p.data).each(function (i) {
                                 len = result.length;
                                 for (i = 0; i < len; i++) {
@@ -11147,7 +11148,7 @@ var xmlJsonClass = {
                 var $t = this;
                 if (!$t.grid || !$t.p.treeGrid) { return; }
                 var ancestors = $($t).jqGrid("getNodeAncestors", rc),
-                expanded = $t.p.treeReader.expanded_field;
+                    expanded = $t.p.treeReader.expanded_field;
                 $(ancestors).each(function () {
                     result = result && this[expanded];
                     if (!result) { return false; }
@@ -11161,7 +11162,7 @@ var xmlJsonClass = {
                 var $t = this;
                 if (!$t.grid || !$t.p.treeGrid) { return; }
                 var isLeaf = $t.p.treeReader.leaf_field,
-                loaded = $t.p.treeReader.loaded;
+                    loaded = $t.p.treeReader.loaded;
                 if (rc !== undefined) {
                     if (rc[loaded] !== undefined) {
                         result = rc[loaded];
@@ -11180,11 +11181,11 @@ var xmlJsonClass = {
             return this.each(function () {
                 if (!this.grid || !this.p.treeGrid) { return; }
                 var expanded = this.p.treeReader.expanded_field,
-                parent = this.p.treeReader.parent_id_field,
-                loaded = this.p.treeReader.loaded,
-                level = this.p.treeReader.level_field,
-                lft = this.p.treeReader.left_field,
-                rgt = this.p.treeReader.right_field;
+                    parent = this.p.treeReader.parent_id_field,
+                    loaded = this.p.treeReader.loaded,
+                    level = this.p.treeReader.level_field,
+                    lft = this.p.treeReader.left_field,
+                    rgt = this.p.treeReader.right_field;
 
                 if (!rc[expanded]) {
                     var id = $.jgrid.getAccessor(rc, this.p.localReader.id);
@@ -11230,8 +11231,8 @@ var xmlJsonClass = {
             return this.each(function () {
                 if (!this.grid || !this.p.treeGrid) { return; }
                 var i, len,
-                rec, records = [], $t = this, query, roots,
-                rt = $(this).jqGrid("getRootNodes");
+                    rec, records = [], $t = this, query, roots,
+                    rt = $(this).jqGrid("getRootNodes");
                 // Sorting roots
                 query = $.jgrid.from(rt);
                 query.orderBy(sortname, newDir, st, datefmt);
@@ -11254,7 +11255,7 @@ var xmlJsonClass = {
             return this.each(function () {
                 if (!this.grid || !this.p.treeGrid) { return; }
                 var i, len,
-                child, ch, query, children;
+                    child, ch, query, children;
                 ch = $(this).jqGrid("getNodeChildren", rec);
                 query = $.jgrid.from(ch);
                 query.orderBy(sortname, newDir, st, datefmt);
@@ -11279,8 +11280,8 @@ var xmlJsonClass = {
         delTreeNode: function (rowid) {
             return this.each(function () {
                 var $t = this, rid = $t.p.localReader.id, i,
-                left = $t.p.treeReader.left_field,
-                right = $t.p.treeReader.right_field, myright, width, res, key;
+                    left = $t.p.treeReader.left_field,
+                    right = $t.p.treeReader.right_field, myright, width, res, key;
                 if (!$t.grid || !$t.p.treeGrid) { return; }
                 var rc = $t.p._index[rowid];
                 if (rc !== undefined) {
@@ -11325,14 +11326,14 @@ var xmlJsonClass = {
             if (data) {
                 // we suppose tha the id is autoincremet and
                 var expanded = $t.p.treeReader.expanded_field,
-                isLeaf = $t.p.treeReader.leaf_field,
-                level = $t.p.treeReader.level_field,
-                //icon = $t.p.treeReader.icon_field,
-                parent = $t.p.treeReader.parent_id_field,
-                left = $t.p.treeReader.left_field,
-                right = $t.p.treeReader.right_field,
-                loaded = $t.p.treeReader.loaded,
-                method, parentindex, parentdata, parentlevel, i, len, max = 0, rowind = parentid, leaf, maxright;
+                    isLeaf = $t.p.treeReader.leaf_field,
+                    level = $t.p.treeReader.level_field,
+                    //icon = $t.p.treeReader.icon_field,
+                    parent = $t.p.treeReader.parent_id_field,
+                    left = $t.p.treeReader.left_field,
+                    right = $t.p.treeReader.right_field,
+                    loaded = $t.p.treeReader.loaded,
+                    method, parentindex, parentdata, parentlevel, i, len, max = 0, rowind = parentid, leaf, maxright;
                 if (expandData === undefined) { expandData = false; }
                 if (nodeid === undefined || nodeid === null) {
                     i = $t.p.data.length - 1;
@@ -11463,7 +11464,7 @@ var xmlJsonClass = {
                 for (j = 0; j < al; j++) {
                     if ($.isArray(args[j])) {
                         var nmarr = args[j],
-                        k = nmarr.length;
+                            k = nmarr.length;
                         while (k--) {
                             if (i === nmarr[k].nm) {
                                 return nmarr[k].v;
@@ -11542,12 +11543,12 @@ var xmlJsonClass = {
         groupingPrepare: function (record, irow) {
             this.each(function () {
                 var grp = this.p.groupingView, $t = this, i,
-                grlen = grp.groupField.length,
-                fieldName,
-                v,
-                displayName,
-                displayValue,
-                changed = 0;
+                    grlen = grp.groupField.length,
+                    fieldName,
+                    v,
+                    displayName,
+                    displayValue,
+                    changed = 0;
                 for (i = 0; i < grlen; i++) {
                     fieldName = grp.groupField[i];
                     displayName = grp.displayField[i];
@@ -11635,30 +11636,30 @@ var xmlJsonClass = {
         groupingToggle: function (hid) {
             this.each(function () {
                 var $t = this,
-                grp = $t.p.groupingView,
-                strpos = hid.split('_'),
-                num = parseInt(strpos[strpos.length - 2], 10);
+                    grp = $t.p.groupingView,
+                    strpos = hid.split('_'),
+                    num = parseInt(strpos[strpos.length - 2], 10);
                 strpos.splice(strpos.length - 2, 2);
                 var uid = strpos.join("_"),
-                minus = grp.minusicon,
-                plus = grp.plusicon,
-                tar = $("#" + $.jgrid.jqID(hid)),
-                r = tar.length ? tar[0].nextSibling : null,
-                tarspan = $("#" + $.jgrid.jqID(hid) + " span." + "tree-wrap-" + $t.p.direction),
-                getGroupingLevelFromClass = function (className) {
-                    var nums = $.map(className.split(" "), function (item) {
-                        if (item.substring(0, uid.length + 1) === uid + "_") {
-                            return parseInt(item.substring(uid.length + 1), 10);
-                        }
-                    });
-                    return nums.length > 0 ? nums[0] : undefined;
-                },
-                itemGroupingLevel,
-                showData,
-                collapsed = false,
-                frz = $t.p.frozenColumns ? $t.p.id + "_frozen" : false,
-                tar2 = frz ? $("#" + $.jgrid.jqID(hid), "#" + $.jgrid.jqID(frz)) : false,
-                r2 = (tar2 && tar2.length) ? tar2[0].nextSibling : null;
+                    minus = grp.minusicon,
+                    plus = grp.plusicon,
+                    tar = $("#" + $.jgrid.jqID(hid)),
+                    r = tar.length ? tar[0].nextSibling : null,
+                    tarspan = $("#" + $.jgrid.jqID(hid) + " span." + "tree-wrap-" + $t.p.direction),
+                    getGroupingLevelFromClass = function (className) {
+                        var nums = $.map(className.split(" "), function (item) {
+                            if (item.substring(0, uid.length + 1) === uid + "_") {
+                                return parseInt(item.substring(uid.length + 1), 10);
+                            }
+                        });
+                        return nums.length > 0 ? nums[0] : undefined;
+                    },
+                    itemGroupingLevel,
+                    showData,
+                    collapsed = false,
+                    frz = $t.p.frozenColumns ? $t.p.id + "_frozen" : false,
+                    tar2 = frz ? $("#" + $.jgrid.jqID(hid), "#" + $.jgrid.jqID(frz)) : false,
+                    r2 = (tar2 && tar2.length) ? tar2[0].nextSibling : null;
                 if (tarspan.hasClass(minus)) {
                     if (grp.showSummaryOnHide) {
                         if (r) {
@@ -11736,8 +11737,8 @@ var xmlJsonClass = {
         groupingRender: function (grdata, colspans, page, rn) {
             return this.each(function () {
                 var $t = this,
-                grp = $t.p.groupingView,
-                str = "", icon = "", hid, clid, pmrtl = grp.groupCollapse ? grp.plusicon : grp.minusicon, gv, cp = [], len = grp.groupField.length;
+                    grp = $t.p.groupingView,
+                    str = "", icon = "", hid, clid, pmrtl = grp.groupCollapse ? grp.plusicon : grp.minusicon, gv, cp = [], len = grp.groupField.length;
                 pmrtl += " tree-wrap-" + $t.p.direction;
                 $.each($t.p.colModel, function (i, n) {
                     var ii;
@@ -11770,11 +11771,11 @@ var xmlJsonClass = {
                 }
                 function buildSummaryTd(i, ik, grp, foffset) {
                     var fdata = findGroupIdx(i, ik, grp),
-                    cm = $t.p.colModel,
-                    vv, grlen = fdata.cnt, str = "", k;
+                        cm = $t.p.colModel,
+                        vv, grlen = fdata.cnt, str = "", k;
                     for (k = foffset; k < colspans; k++) {
                         var tmpdata = "<td " + $t.formatCol(k, 1, '') + ">&#160;</td>",
-                        tplfld = "{0}";
+                            tplfld = "{0}";
                         $.each(fdata.summary, function () {
                             if (this.nm === cm[k].name) {
                                 if (cm[k].summaryTpl) {
@@ -11836,7 +11837,7 @@ var xmlJsonClass = {
                     var leaf = len - 1 === n.idx;
                     if (leaf) {
                         var gg = grp.groups[i + 1], kk, ik, offset = 0, sgr = n.startRow,
-                        end = gg !== undefined ? gg.startRow : grp.groups[i].startRow + grp.groups[i].cnt;
+                            end = gg !== undefined ? gg.startRow : grp.groups[i].startRow + grp.groups[i].cnt;
                         if (grp._locgr) {
                             offset = (page - 1) * rn;
                             if (offset > n.startRow) {
@@ -12263,8 +12264,8 @@ var xmlJsonClass = {
                     "placeholder": {
                         element: function (item) {
                             var el = $(document.createElement(item[0].nodeName))
-                            .addClass(item[0].className + " ui-sortable-placeholder ui-state-highlight")
-                            .removeClass("ui-sortable-helper")[0];
+                                .addClass(item[0].className + " ui-sortable-placeholder ui-state-highlight")
+                                .removeClass("ui-sortable-helper")[0];
                             return el;
                         },
                         update: function (self, p) {
@@ -12274,9 +12275,9 @@ var xmlJsonClass = {
                     },
                     "update": function (event, ui) {
                         var p = $(ui.item).parent(),
-                        th = $(">th", p),
-                        colModel = ts.p.colModel,
-                        cmMap = {}, tid = ts.p.id + "_";
+                            th = $(">th", p),
+                            colModel = ts.p.colModel,
+                            cmMap = {}, tid = ts.p.id + "_";
                         $.each(colModel, function (i) { cmMap[this.name] = i; });
                         var permutation = [];
                         th.each(function () {
@@ -12453,7 +12454,7 @@ var xmlJsonClass = {
                 }
 
                 select.append("<option value='" + i + "' " +
-                              (this.hidden ? "" : "selected='selected'") + ">" + $.jgrid.stripHtml(colNames[i]) + "</option>");
+                    (this.hidden ? "" : "selected='selected'") + ">" + $.jgrid.stripHtml(colNames[i]) + "</option>");
             });
             function call(fn, obj) {
                 if (!fn) { return; }
@@ -12484,7 +12485,7 @@ var xmlJsonClass = {
                         "axis": "y",
                         "items": ".jqgrow"
                     },
-                    opts || {});
+                        opts || {});
                     if (opts.start && $.isFunction(opts.start)) {
                         opts._start_ = opts.start;
                         delete opts.start;
@@ -12877,27 +12878,27 @@ function tableToGrid(selector, options) {
             // The function return the new colModel and the transformed data
             // again with group setup options which then will be passed to the grid
             var columns = [],
-            pivotrows = [],
-            summaries = [],
-            member = [],
-            groupOptions = {
-                grouping: true,
-                groupingView: {
-                    groupField: [],
-                    groupSummary: [],
-                    groupSummaryPos: []
-                }
-            },
-            headers = [],
-            o = $.extend({
-                rowTotals: false,
-                rowTotalsText: 'Total',
-                // summary columns
-                colTotals: false,
-                groupSummary: true,
-                groupSummaryPos: 'header',
-                frozenStaticCols: false
-            }, options || {});
+                pivotrows = [],
+                summaries = [],
+                member = [],
+                groupOptions = {
+                    grouping: true,
+                    groupingView: {
+                        groupField: [],
+                        groupSummary: [],
+                        groupSummaryPos: []
+                    }
+                },
+                headers = [],
+                o = $.extend({
+                    rowTotals: false,
+                    rowTotalsText: 'Total',
+                    // summary columns
+                    colTotals: false,
+                    groupSummary: true,
+                    groupSummaryPos: 'header',
+                    frozenStaticCols: false
+                }, options || {});
             this.each(function () {
 
                 var
@@ -13157,7 +13158,7 @@ function tableToGrid(selector, options) {
                                                 titleText: items.text
                                             });
                                             var collen = headers[items.level - 1].groupHeaders.length,
-                                            colpos = collen === 1 ? swaplen : initColLen + (collen - 1) * aggrlen;
+                                                colpos = collen === 1 ? swaplen : initColLen + (collen - 1) * aggrlen;
                                             headers[items.level - 1].groupHeaders[collen - 1].startColumnName = columns[colpos].name;
                                             headers[items.level - 1].groupHeaders[collen - 1].numberOfColumns = columns.length - colpos;
                                             initColLen = columns.length;
@@ -13260,8 +13261,8 @@ function tableToGrid(selector, options) {
 
                 function pivot(data) {
                     var pivotGrid = jQuery($t).jqGrid('pivotSetup', data, pivotOpt),
-                    footerrow = $.assocArraySize(pivotGrid.summary) > 0 ? true : false,
-                    query = $.jgrid.from(pivotGrid.rows), i;
+                        footerrow = $.assocArraySize(pivotGrid.summary) > 0 ? true : false,
+                        query = $.jgrid.from(pivotGrid.rows), i;
                     for (i = 0; i < pivotGrid.groupOptions.groupingView.groupField.length; i++) {
                         query.orderBy(pivotGrid.groupOptions.groupingView.groupField[i], "a", 'text', '');
                     }
@@ -13276,7 +13277,7 @@ function tableToGrid(selector, options) {
                     }, pivotGrid.groupOptions, gridOpt || {}));
                     var gHead = pivotGrid.groupHeaders;
                     if (gHead.length) {
-                        for (i = 0; i < gHead.length ; i++) {
+                        for (i = 0; i < gHead.length; i++) {
                             if (gHead[i] && gHead[i].groupHeaders.length) {
                                 jQuery($t).jqGrid('setGroupHeaders', gHead[i]);
                             }
