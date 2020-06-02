@@ -175,13 +175,13 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     });*/
 
                     $("#" + self.modelId + "-jgridTableBody").jqGrid({
-                        height: $("#" + self.modelId + "-jqGridPanel").height() - 56,
+                        height: $("#" + self.modelId + "-jqGridPanel").height() - 56 - 21,
                         //height: 'auto',
                         autowidth: true,
                         colModel: [],
                         viewrecords: true,
-                        rowNum: 10,
-                        rowList: [10, 20, 30, 40, 50],
+                        rowNum: 15,
+                        rowList: [15, 30, 60, 100, 200, 1000, 10000],
                         pager: "#" + self.modelId + "-jgridTablePager",//"#gridTablePager",
                         rownumbers: true,
                         shrinkToFit: false,
@@ -205,6 +205,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     app.message(e);
                 }
             };
+
+            //jqGrid列表
             {
                 self.GetRecordsList = function (obj) {
                     app.loading(true);
@@ -212,10 +214,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         type: "Search",
                         Parameter: obj
                     };
-                    console.log("开始加载数据:" + (new Date()).valueOf());
                     Common.Utilities.ajax("api/Salary/GetSalaryDetailByAccountingCompany", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
-                            console.log("数据加载完成1:" + (new Date()).valueOf());
                             var colModels = [];
                             ko.utils.arrayForEach(response.fields, function (item, index) {
                                 if (item.Name === '员工') {
@@ -237,11 +237,13 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     colModels.push({ name: item.Name, index: item.Name, width: 80, align: "right", sorttype: "float" });
                                 }
                             });
-                            console.log("数据加载完成2:" + (new Date()).valueOf());
                             self.InitjqGrid(colModels, response.data);
-                            console.log("数据加载完成3:" + (new Date()).valueOf());
+                        }
+                        else {
+                            app.loading(false);
                         }
                     }, function (error) {
+                        app.loading(false);
                         throw error;
                     });
                 };
@@ -261,13 +263,13 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     //表格初始化
                     $("#" + self.modelId + "-jgridTableBody").jqGrid({
                         datatype: "local",
-                        height: $("#" + self.modelId + "-jqGridPanel").height() - 56,
+                        height: $("#" + self.modelId + "-jqGridPanel").height() - 56 - 21,
                         //height: 'auto',
                         autowidth: true,
                         colModel: cols,
                         viewrecords: true,
-                        rowNum: 20,
-                        rowList: [10, 20, 30, 40, 50],
+                        rowNum: 15,
+                        rowList: [15, 30, 60, 100, 200, 1000, 10000],
                         pager: "#" + self.modelId + "-jgridTablePager",//"#gridTablePager",
                         rownumbers: true,
                         shrinkToFit: false,
@@ -275,12 +277,42 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         multiselect: false,
                         autoScroll: false,
                         altRows: true,//隔行换色
+                        footerrow: true,
                         altclass: "ui-jqgrid-row-backgroundcolor",
                         loadComplete: function () {
                             self.IsSelectRow(false);
                             self.SelectRowItem = {};
+                            /*汇总*/
+                            var rows = $("#" + self.modelId + "-jgridTableBody").jqGrid("getRowData"), total_count = 0;
+                            var _row = {};
+                            for (var _Name in rows[0]) {
+                                _row[_Name] = rows[0][_Name];
+                            }
+                            for (var i = 0, l = rows.length; i < l; i++) {
+                                for (var Name in _row) {
+                                    if (Name === '员工') {
+                                        _row[Name] = "";
+                                    }
+                                    else if (Name === '部门名称') {
+                                        _row[Name] = "";
+                                    }
+                                    else if (Name === '公司') {
+                                        _row[Name] = "";
+                                    }
+                                    else if (Name === '私人记账') {
+                                        _row[Name] = "合计:";
+                                    }
+                                    else if (Name === '工号' || Name === '部门' || Name === '记账公司' || Name === '记账人' || Name === '备注') {
+                                        //colModels.push({ name: item.Name, index: item.Name, width: 80, align: "center", frozen: true, hidden: true });
+                                    }
+                                    else {
+                                        _row[Name] = i === 0 ? parseFloat(rows[i][Name]) : parseFloat(_row[Name]) + parseFloat(rows[i][Name]);
+                                        _row[Name] = parseFloat(_row[Name]).toFixed(2);
+                                    }
+                                }
+                            }
+                            $("#" + self.modelId + "-jgridTableBody").jqGrid("footerData", "set", _row);
                             app.loading(false);
-                            console.log("数据加载完成4:" + (new Date()).valueOf());
                         },
                         onSelectRow: function (rowId, status, e) {
                             var rowData = $("#" + self.modelId + "-jgridTableBody").jqGrid("getRowData", rowId);
@@ -297,10 +329,26 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         page: 1
                     }).trigger("reloadGrid");
                 };
+                self.btnRefreshEvent = function () {
+                    if (Common.Utilities.isEmpty(self.currentInvCompanyName())) {
+                        toastr.error("请选择记账公司");
+                        return false;
+                    }
+                    if (Common.Utilities.isEmpty(self.currentYearMonth())) {
+                        toastr.error("请选择月份");
+                        return false;
+                    }
+                    self.KeyValue("");
+                    var obj = {
+                        InvCompanyId: self.currentInvCompanyId(),
+                        date: self.currentYearMonth(),
+                        SalaryType: self.currentSalaryType()
+                    };
+                    self.GetRecordsList(obj); //重新载入 
+                };
             }
 
             {
-
                 /*薪资方案列表加载*/
                 self.LoadSalarySolutionList = function (value) {
                     //gridView 加载数据
@@ -494,8 +542,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 //查询按钮
                 self.btnSearchEvent = function (value) {
                     try {
-                        if (Common.Utilities.isEmpty(self.currentSolutionId())) {
-                            toastr.error("请选择薪资方案");
+                        if (Common.Utilities.isEmpty(self.currentInvCompanyName())) {
+                            toastr.error("请选择记账公司");
                             return false;
                         }
                         if (Common.Utilities.isEmpty(self.currentYearMonth())) {
@@ -510,24 +558,26 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         getSalaryStatusData(self.currentYearMonth());
 
                         var obj = {
-                            solution: self.currentSolutionId(),
+                            InvCompanyId: self.currentInvCompanyId(),
                             date: self.currentYearMonth(),
+                            SalaryType: self.currentSalaryType(),
                             keyvalue: self.KeyValue()
                         };
+                        self.GetRecordsList(obj);
 
-                        //获取薪资明细
-                        self.fields([]);
-                        self.results([]);
-                        //报表没有参数
-                        var args = {
-                            url: "api/Salary/GetSalaryDetail",
-                            type: "POST",
-                            dataType: "json",
-                            contentType: "application/json",
-                            data: JSON.stringify(obj),
-                            issum: true
-                        };
-                        self.SalaryGridView.dataLoading(args);
+                        ////获取薪资明细
+                        //self.fields([]);
+                        //self.results([]);
+                        ////报表没有参数
+                        //var args = {
+                        //    url: "api/Salary/GetSalaryDetail",
+                        //    type: "POST",
+                        //    dataType: "json",
+                        //    contentType: "application/json",
+                        //    data: JSON.stringify(obj),
+                        //    issum: true
+                        //};
+                        //self.SalaryGridView.dataLoading(args);
 
                     } catch (e) {
                         app.message(e);

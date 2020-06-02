@@ -4836,7 +4836,7 @@
                     }
                     $($t).bind('jqGridAfterGridComplete.setFrozenColumns', function () {
                         $("#" + $.jgrid.jqID($t.p.id) + "_frozen").remove();
-                        $($t.grid.fbDiv).height($($t.grid.bDiv).height() - 8);
+                        $($t.grid.fbDiv).height($($t.grid.bDiv).height() - 7);
                         var btbl = $("#" + $.jgrid.jqID($t.p.id)).clone(true);
                         $("tr[role=row]", btbl).each(function () {
                             $("td[role=gridcell]:gt(" + maxfrozen + ")", this).remove();
