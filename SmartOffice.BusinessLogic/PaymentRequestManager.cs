@@ -104,8 +104,8 @@ namespace SmartOffice.BusinessLogic
 费用类型：{entity.CostTypeName}
 支付方式：{PayTypeName}  
 需支付金额：{entity.Amount.ToString()}
-备注：{entity.Remarks}
-其他提示：{entity.OtherTip}
+其他提示：{entity.Remarks}
+凭单备注：{entity.OtherTip}
 申请人：{creator}
 记账公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
 提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}
