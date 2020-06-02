@@ -97,11 +97,33 @@ namespace SmartOffice.BusinessLogic
             {
                 PayTypeName = "无需支付";
             }
+            var ReimbursementTypeNAME = "";
+            if (entity.ReimbursementType == Enumerator.emReimbursementType.Person)
+            {
+                ReimbursementTypeNAME = "私人费用";
+            }
+            else if (entity.ReimbursementType == Enumerator.emReimbursementType.Share)
+            {
+                ReimbursementTypeNAME = "分摊费用";
+            }
+            else if (entity.ReimbursementType == Enumerator.emReimbursementType.Other)
+            {
+                ReimbursementTypeNAME = "部门费用";
+            }
+            else if (entity.ReimbursementType == Enumerator.emReimbursementType.Internal)
+            {
+                ReimbursementTypeNAME = "内部往来费用";
+            }
+            else if (entity.ReimbursementType == Enumerator.emReimbursementType.Union)
+            {
+                ReimbursementTypeNAME = "工会会费";
+            }
             //审核内容
             var content = $@"{approveCount}付款申请：{entity.DocEntry.ToString()};
 付款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
-业务伙伴：{entity.BPName}
+收款公司：{entity.BPName}
 费用类型：{entity.CostTypeName}
+报销类型：{ReimbursementTypeNAME}
 支付方式：{PayTypeName}  
 需支付金额：{entity.Amount.ToString()}
 其他提示：{entity.Remarks}
