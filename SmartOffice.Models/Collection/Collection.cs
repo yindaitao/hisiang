@@ -239,7 +239,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
+        /// <summary>
+        /// 其他提示
+        /// </summary>
+        [PropertyMapping(FieldName = "OtherTip", DbType = typeof(String))]
+        public System.String OtherTip
+        {
+            get { return this.GetPropertyValue<System.String>("OtherTip"); }
+            set { this.SetPropertyValue<System.String>("OtherTip", value); }
+        }
+
         /// <summary>
         /// 最终状态
         /// </summary>
