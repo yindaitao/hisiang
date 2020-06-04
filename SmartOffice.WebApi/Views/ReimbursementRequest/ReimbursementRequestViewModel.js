@@ -119,15 +119,17 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             case "CreateNewRequest"://系统数据直接创建新订单
                                 {
                                     CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
-                                    self.ReimbursementRequest.Remarks(options.baseObject.RemarksText);
+                                    
                                     if (options.baseObject.FromType === "Common") {
                                         self.ReimbursementRequest.ReimbursementType("Share");
                                         self.ReimbursementRequest.ShareType("Part");
+                                        self.ReimbursementRequest.Remarks(options.baseObject.RemarksText);
                                     }
                                     if (options.baseObject.FromType === "Private") {
                                         self.ReimbursementRequest.ReimbursementType("Person");
                                         self.ReimbursementRequest.EmployeePersonId(options.baseObject.BelongUsers.EmployeeId);
                                         self.ReimbursementRequest.EmployeePersonName(options.baseObject.BelongUsers.EmployeeName);
+                                        self.ReimbursementRequest.OperatingRemarks(options.baseObject.RemarksText);
                                     }
                                     self.ReimbursementRequest.CostTypeCode(options.baseObject.Data[0].CostTypeCode);
                                     self.ReimbursementRequest.CostTypeName(options.baseObject.Data[0].CostTypeName);
@@ -176,8 +178,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         }
                                         if (options.baseObject.FromType === "Private") {
                                             let strRemark = "," + item["员工"] + ":" + totalAmount;
-                                            strRemark = self.ReimbursementRequest.Remarks() + strRemark;
-                                            self.ReimbursementRequest.Remarks(strRemark);
+                                            strRemark = self.ReimbursementRequest.OperatingRemarks() + strRemark;
+                                            self.ReimbursementRequest.OperatingRemarks(strRemark);
                                         }
                                     });
 
