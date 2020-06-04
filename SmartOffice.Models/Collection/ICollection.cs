@@ -250,10 +250,15 @@ namespace SmartOffice.Models
         /// 单据张数
         /// </summary>
         System.Int32  InvoiceQty { get; set; }
-        
+
+        /// <summary>
+        /// 其他提示
+        /// </summary>
+        System.String OtherTip { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 收款开票单据集合
         /// </summary>

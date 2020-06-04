@@ -287,19 +287,19 @@
                                                 <div class="col-sm-4 text-right">
                                                     <label class="control-label">凭证号</label>
                                                 </div>
-                                                <div class="col-sm-4">
+                                                <div class="col-sm-8">
                                                     <div class="input-class">
                                                         <input class="form-control input-text input-xs" type="text" placeholder="凭证号" disabled
                                                                data-bind="value:Collection.VoucherNo,valueUpdate:'afterkeydown',css:{requireVerification:Common.Utilities.isEmpty(Collection.VoucherNo())}" />
                                                     </div>
                                                 </div>
                                                 <!-- /ko -->
-                                                <!-- ko if:Collection.Amount() === 0 || Collection.CollectionType() === 'NoNeedPay'-->
+                                            </div>
+                                            <div class="row">
                                                 <div class="col-sm-4 text-right">
                                                     <label class="control-label">处理日期</label>
                                                 </div>
-                                                <!-- /ko -->
-                                                <div class="col-sm-4">
+                                                <div class="col-sm-8">
                                                     <div>
                                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
                                                        bindField:Collection.PayDate,bindTitle:'处理日期'">

@@ -576,7 +576,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Remarks);
+            }, self.Remarks);
+
+            //其他提示
+            self.OtherTip = ko.observable(entity.OtherTip);
+            self.OtherTip.subscribe(function (oldValue) {
+                //todo
+            }, self.OtherTip, "beforeChange");
+            self.OtherTip.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.OtherTip);
 			
 			//最终状态
 			self.FinalState = ko.observable(entity.FinalState);
