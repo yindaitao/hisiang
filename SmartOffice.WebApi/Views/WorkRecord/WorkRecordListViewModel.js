@@ -43,44 +43,181 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
             self.initialize = function () {
                 try {
                     //gridView 加载数据状态
-                    ko.computed(function () {
-                        var State = self.WorkRecordGridView.loading();
-                        if (State === false)
-                            app.loading(false);
-                        else
-                            app.loading(true);
-                    });
+                    //ko.computed(function () {
+                    //    var State = self.WorkRecordGridView.loading();
+                    //    if (State === false)
+                    //        app.loading(false);
+                    //    else
+                    //        app.loading(true);
+                    //});
 
-                    //gridView 初始化
-                    self.WorkRecordGridView.initializer({
-                        objectName: "WorkRecordGridView",
-                        tableId: self.modelId + "-gridview"
-                    });
+                    ////gridView 初始化
+                    //self.WorkRecordGridView.initializer({
+                    //    objectName: "WorkRecordGridView",
+                    //    tableId: self.modelId + "-gridview"
+                    //});
 
-                    //gridView 加载数据
-                    self.WorkRecordGridView.dataLoading({
-                        url: "api/WorkRecord/GetRecords",
-                        model: myModel.WorkRecord,
-                        models: self.WorkRecordList,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: self.Conditions,
-                            Sorts: [
-                                { FieldName: "CheckDatetime", type: "Descending" }
-                            ]
-                        },
-                        //dataLoadCompleted: {
-                        //    state: "",
-                        //    Callback: function (state, module) {
-                        //        self.isSave(false);
-                        //    }
-                        //}
-                    });
+                    ////gridView 加载数据
+                    //self.WorkRecordGridView.dataLoading({
+                    //    url: "api/WorkRecord/GetRecords",
+                    //    model: myModel.WorkRecord,
+                    //    models: self.WorkRecordList,
+                    //    data: {
+                    //        LoadChildren: "NoLoad",
+                    //        Conditions: self.Conditions,
+                    //        Sorts: [
+                    //            { FieldName: "CheckDatetime", type: "Descending" }
+                    //        ]
+                    //    }
+                    //});
+                    self.jqGridInit();
                     self.ValidateDataAuthorization();
+
+                    /*监听窗体大小变化*/
+                    $("#" + self.modelId + "Form").resize(function () {
+                        var h1 = $("#" + self.modelId + "-WindowContentPanelRow").height();
+                        //var hheader = $("#" + self.modelId + "-StatusPanelRow").height();
+                        var hfooter = $("#" + self.modelId + "-ToolBarPanelRow").height();
+                        $("#" + self.modelId + "-jgridTableBody").setGridHeight(h1 - hfooter - 66);
+                        $("#" + self.modelId + "-jgridTableBody").setGridWidth($("#" + self.modelId + "Form").width() - 22);
+                    });
                 } catch (e) {
                     app.message(e);
                 }
             };
+
+            //jqGrid
+            {
+                self.IsSelectRow = ko.observable(false);
+                self.SelectRowItem = {};
+                var cols = function () {
+                    var cols = [
+                        { label: '打卡用户', name: 'UserName', index: 'UserName', width: 70, frozen: true, source: { Code: "UserName", Name: "打卡用户", emType: "No", emName: "", IsSEDatetime: 'No' } },
+                        { label: '打卡时间', name: 'CheckDatetime', index: 'CheckDatetime', width: 187, frozen: true, source: { Code: "CheckDatetime", Name: "打卡时间", emType: "No", emName: "", IsSEDatetime: 'Yes' } },
+                        { label: '', name: 'DocEntry', index: 'DocEntry', width: 60, hidden: true },
+                        { label: '距离', name: 'DistanceToAim', index: 'DistanceToAim', align: 'right', width: 60, frozen: false, source: { Code: "DistanceToAim", Name: "距离", emType: "No", emName: "", IsSEDatetime: 'No' } },
+                        {
+                            label: '是否有效', name: 'RecordIsEffective', index: 'RecordIsEffective', width: 110, align: 'center',
+                            formatter: function (cellvalue, options, rowObject) {
+                                if (cellvalue === 'Yes') { return "是"; }
+                                if (cellvalue === 'No') { return "否"; }
+                                else { return ""; }
+                            }, source: { Code: "RecordIsEffective", Name: "是否有效", emType: "Yes", emName: "emYesOrNo", IsSEDatetime: 'No' }
+                        },
+                        {
+                            label: '正常/补打', name: 'CheckType', index: 'CheckType', width: 120, align: 'center',
+                            editable: false, edittype: "select", editoptions: { value: "General:正常打卡;Repair:补打" },
+                            formatter: function (cellvalue, options, rowObject) {
+                                if (cellvalue === 'General') return "正常打卡";
+                                if (cellvalue === 'Repair') return "补打卡";
+                                //    return "<div data-bind='component: \"message-editor\"'></div>";//'<select class="form-control input-xs" placeholder=\'正常/补打\' data-bind="options:Enumerator.emCheckType,optionsText:\'Name\',optionsValue:\'Code\', value:\'' + cellvalue + '\',optionsCaption:\'请选择\'"></select>';
+                            }, source: { Code: "CheckType", Name: "正常/补打", emType: "Yes", emName: "emCheckType", IsSEDatetime: 'No' }
+                        },
+                        { label: '打卡经度', name: 'CurentLng', index: 'CurentLng', width: 100, frozen: false, source: { Code: "CurentLng", Name: "打卡经度", emType: "No", emName: "", IsSEDatetime: 'No' } },
+                        { label: '打卡纬度', name: 'CurentLat', index: 'CurentLat', width: 100, frozen: false, source: { Code: "CurentLat", Name: "打卡纬度", emType: "No", emName: "", IsSEDatetime: 'No' } },
+                        { label: '打卡地址', name: 'RecordAddress', index: 'RecordAddress', width: 220, frozen: false, source: { Code: "RecordAddress", Name: "打卡地址", emType: "No", emName: "", IsSEDatetime: 'No' } },
+                        {
+                            label: '是否外勤', name: 'IsGooutWRecord', index: 'IsGooutWRecord', width: 110, align: 'center',
+                            formatter: function (cellvalue, options, rowObject) {
+                                if (cellvalue === 'Yes') return "是";
+                                if (cellvalue === 'No') return "否";
+                            }, source: { Code: "IsGooutWRecord", Name: "是否外勤", emType: "Yes", emName: "emYesOrNo", IsSEDatetime: 'No' }
+                        },
+                        {
+                            label: '审批状态', name: 'ApproveStatus', index: 'ApproveStatus', width: 110, align: 'center',
+                            formatter: function (cellvalue, options, rowObject) {
+                                if (cellvalue === 'Pending') { return "待审核"; }
+                                else if (cellvalue === 'Approved') { return "已批准"; }
+                                else if (cellvalue === 'Rejected') { return "已拒绝"; }
+                                else { return ""; }
+                            }, source: { Code: "ApproveStatus", Name: "审批状态", emType: "Yes", emName: "emApproveStatus", IsSEDatetime: 'No' }
+                        },
+                        {
+                            label: '图片', name: 'RecordPicPath', index: 'RecordPicPath', width: 100, frozen: false, align: 'center',
+                            formatter: function (cellvalue, options, rowObject) {
+                                var html = "<button id='btn_row_" + rowObject.DocEntry + "' data-data='" + cellvalue + "' class='btn btn-link btn-xs'>查看图片</button>";
+                                if (cellvalue.length > 0) return html;
+                                else return "";
+                            }
+                        },
+                        { label: '备注', name: 'RecordRemarks', index: 'RecordRemarks', width: 200, frozen: false, source: { Code: "RecordRemarks", Name: "备注", emType: "No", emName: "", IsSEDatetime: 'No' } }
+                    ];
+
+                    return cols;
+                };
+                var initParams = function (val) {
+                    var data = {
+                        type: "Initialize",
+                        //rowsPerPage: 20,
+                        //pageIndex: 1,
+                        Parameter: {
+                            LoadChildren: "NoLoad",
+                            Conditions: val
+                            //Sorts: [
+                            //    { FieldName: "CheckDatetime", type: "Descending" }
+                            //]
+                        }
+                    };
+                    return data;
+                };
+                self.jqGridInit = function () {
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid({
+                        url: "api/WorkRecord/GetRecords",
+                        postData: initParams([]),
+                        datatype: "json",
+                        mtype: "POST",
+                        height: $("#" + self.modelId + "-jqGridPanel").height() - 56,
+                        //height: 'auto',
+                        autowidth: true,
+                        colModel: cols(),
+                        viewrecords: true,
+                        rowNum: 20,
+                        rowList: [20, 50, 100, 200, 1000, 5000],
+                        pager: "#" + self.modelId + "-jgridTablePager",//"#gridTablePager",
+                        sortname: 'CheckDatetime',
+                        sortorder: "desc",
+                        rownumbers: true,
+                        shrinkToFit: false,
+                        gridview: true,
+                        multiselect: false,
+                        autoScroll: false,
+                        altRows: true,//隔行换色
+                        altclass: "ui-jqgrid-row-backgroundcolor",
+                        loadComplete: function () {
+                            self.IsSelectRow(false);
+                            self.SelectRowItem = {};
+                            ko.utils.arrayForEach($("#" + self.modelId + "-jgridTableBody").jqGrid('getRowData'), function (item, index) {
+                                $("#btn_row_" + item.DocEntry).on('click', function () {
+                                    self.showImgList({
+                                        RecordPicPath: ko.observable($("#btn_row_" + item.DocEntry).attr('data-data'))
+                                    }, null);
+                                });
+                            });
+                            myListFromToolbarViewModel({
+                                element: self.modelId + "-listfromtoolbar"
+                                , TableType: "jqGrid"
+                                , searchEvent: self.searchEvent
+                                , isSave: self.isSave
+                                , saveEvent: self.saveEvent
+                                , advancedSearchEvent: self.advancedSearchEvent
+                                , exportEvent: self.exportEvent
+                                , seTimeSearchEvent: self.seTimeSearchEvent
+                            });
+                            app.loading(false);
+                        },
+                        onSelectRow: function (rowId, status, e) {
+                            var rowData = $("#" + self.modelId + "-jgridTableBody").jqGrid("getRowData", rowId);
+                            self.SelectRowItem = rowData;
+                            self.IsSelectRow(true);
+                            $("#" + self.modelId + "-jgridTableBody").jqGrid('editRow', rowId, true);
+                        }
+                    });
+                };
+                self.jqGridInit();
+                $("#" + self.modelId + "-jgridTableBody").setGridWidth(850);
+                $("#" + self.modelId + "-jgridTableBody").jqGrid('setFrozenColumns');
+            }
+
 
             /*HR补打卡*/
             {
@@ -129,6 +266,31 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
                 }
             };
 
+            //时间区间查找时间
+            self.seTimeSearchEvent = function (columnName, Stime, Etime) {
+                try {
+
+                    self.Conditions = [];
+                    var fieldName = columnName.Code;
+                    var Conditions = self.Conditions;
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(Stime) || Common.Utilities.isEmpty(Etime)) {
+                        Conditions;
+                    } else {
+                        var thCondS = { FieldName: fieldName, Operation: "GRATER_EQUAL", ConditionValue: Stime, Relationship: "AND" };
+                        var thCondE = { FieldName: fieldName, Operation: "LESS_EQUAL", ConditionValue: Etime, Relationship: "AND" };
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCondS);
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCondE);
+                        self.Conditions = Common.Utilities.ConnectConditions(self.Conditions, thCondS);
+                        self.Conditions = Common.Utilities.ConnectConditions(self.Conditions, thCondE);
+                    }
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
+                        postData: initParams(Conditions)
+                    }).trigger("reloadGrid");
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
             //删除事件
             self.deleteEvent = function () {
                 try {
@@ -170,26 +332,28 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
                         var thCond = { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue };
                         Conditions = Common.Utilities.ConnectConditions(Conditions, thCond);
                     }
-
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
+                        postData: initParams(Conditions)
+                    }).trigger("reloadGrid");
                     //gridView 加载数据
-                    self.WorkRecordGridView.dataLoading({
-                        url: "api/WorkRecord/GetRecords",
-                        model: myModel.WorkRecord,
-                        models: self.WorkRecordList,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: Conditions,
-                            Sorts: [
-                                { FieldName: "CheckDatetime", type: "Descending" }
-                            ]
-                        },
-                        //dataLoadCompleted: {
-                        //    state: "",
-                        //    Callback: function (state, module) {
-                        //        self.isSave(false);
-                        //    }
-                        //}
-                    });
+                    //self.WorkRecordGridView.dataLoading({
+                    //    url: "api/WorkRecord/GetRecords",
+                    //    model: myModel.WorkRecord,
+                    //    models: self.WorkRecordList,
+                    //    data: {
+                    //        LoadChildren: "NoLoad",
+                    //        Conditions: Conditions,
+                    //        Sorts: [
+                    //            { FieldName: "CheckDatetime", type: "Descending" }
+                    //        ]
+                    //    },
+                    //    //dataLoadCompleted: {
+                    //    //    state: "",
+                    //    //    Callback: function (state, module) {
+                    //    //        self.isSave(false);
+                    //    //    }
+                    //    //}
+                    //});
                 } catch (e) {
                     app.message(e);
                 }
@@ -459,6 +623,7 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
 
             /*查看图片*/
             self.showImgList = function (data, data2) {
+                console.log("DDDDDDDDDDDDDDDDD");
                 if (!Common.Utilities.isEmpty(data.RecordPicPath())) {
                     var reg = new RegExp(",", "g");
                     var newString = "|";
@@ -466,6 +631,10 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
                     var param = { url: _RecordPicPath };
                     Common.ImageListShow.show(app, param);
                 }
+            };
+            self.showImgList1 = function (val, val1) {
+                console.log("RRRRRRTTTTTTTTTTTTTTT");
+                return self.showImgList({ RecordPicPath: ko.observable(val) }, null);
             };
         };
         return WorkRecordListViewModel;

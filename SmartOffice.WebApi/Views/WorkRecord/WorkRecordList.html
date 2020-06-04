@@ -12,7 +12,7 @@
                     <h4 class="viewform-title" id="HtmlStringTemplate">出勤记录</h4>
                 </div>
                 <div class="viewform-body">
-                    <div class="WorkRecordList">
+                    <div class="WorkRecordList" id="HtmlStringTemplate-WindowContentPanelRow">
                         <!--<div class="btn-group">
                             <button type="button" class="btn btn-default  btn-sm" data-bind="click:copyEvent1">复制</button>
                             <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent">添加</button>
@@ -20,99 +20,23 @@
                         <!--,mySpareEvent1:copyEvent1
                         ,myBindSpareTitle1:'复制'
                         ,newEvent:newEvent-->
-                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
-
-                                            ,searchEvent:searchEvent
-                                            ,isSave:isSave
-                                            ,saveEvent:saveEvent
-                                            ,advancedSearchEvent:advancedSearchEvent
-                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
+                        <div class="row" id="HtmlStringTemplate-ToolBarPanelRow">
+                            <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                                ,TableType:'jqGrid'
+                                                ,searchEvent:searchEvent
+                                                ,isSave:isSave
+                                                ,saveEvent:saveEvent
+                                                ,advancedSearchEvent:advancedSearchEvent
+                                                ,seTimeSearchEvent:seTimeSearchEvent
+                                                ,exportEvent:exportEvent"></my-listfromtoolbar>
+                        </div>
                         <hr>
-
-                        <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="WorkRecordList-gridview">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th width="30">#</th>
-                                            <th width="23">
-                                                <input type="checkbox">
-                                            </th>
-                                            <th width="100" data-field="UserName">打卡用户</th>
-                                            <th width="150" data-field="CheckDatetime">打卡时间</th>
-                                            <th width="50" data-field="DistanceToAim">距离</th>
-                                            <th width="80" data-field="RecordIsEffective" data-emtype="Yes" data-emname="emYesOrNo">是否有效</th>
-                                            <th width="80" data-field="CheckType" data-emtype="Yes" data-emname="emCheckType">正常/补打</th>
-                                            <th width="80" data-field="CurentLng">打卡经度</th>
-                                            <th width="80" data-field="CurentLat">打卡纬度</th>
-                                            <th width="170" data-field="RecordAddress">地址</th>
-                                            <th width="80" data-field="RecordPicPath">图片</th>
-                                            <th width="120" data-field="RecordRemarks">备注</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody data-bind="foreach:WorkRecordList">
-                                        <tr>
-                                            <td width="30" data-bind="text:$index()+1"></td>
-                                            <th width="23">
-                                                <input type="checkbox" data-bind="checked:Choosed">
-                                                <!--<my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'+$index(),
-                                                                                                   bindTrueValue:'Yes',
-                                                                                                   bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
-                                                                                                   bindField:Choosed">
-                                                </my-inputcheckbox>-->
-                                            </th>
-
-                                            <td width="100">
-                                                <my-inputselectbox params="vm:$parent,
-                                                                       element:'HtmlStringTemplate-inputselectbox'+($index()+1),
-                                                                       bindField:UserName,
-                                                                       selectEvent:$parent.selectRole.bind($data,$data,null),
-                                                                       changedEvent:$parent.changeRole.bind($data,$data),
-                                                                       enable:UIStatus()==='New'">
-                                                </my-inputselectbox>
-                                            </td>
-                                            <td width="150">
-                                                <input type="text" placeholder="打卡时间" class="form-control input-sm"
-                                                       data-bind="value:CheckDatetime,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
-                                            </td>
-                                            <td width="50">
-                                                <input type="text" placeholder="距离" class="form-control input-sm"
-                                                       data-bind="value:DistanceToAim,valueUpdate: 'afterkeydown'">
-                                            </td>
-                                            <td width="80">
-                                                <select class="form-control input-xs" placeholder="是否有效"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code', value:RecordIsEffective,enable:UIStatus()==='New',optionsCaption:'请选择'"></select>
-                                            </td>
-                                            <td width="80">
-                                                <select class="form-control input-xs" placeholder="正常/补打" disabled
-                                                        data-bind="options:Enumerator.emCheckType,optionsText:'Name',optionsValue:'Code', value:CheckType,optionsCaption:'请选择'"></select>
-                                            </td>
-                                            <td width="80">
-                                                <label data-bind="text:CurentLng()"></label>
-                                            </td>
-                                            <td width="80">
-                                                <label data-bind="text:CurentLat()"></label>
-                                            </td>
-                                            <td width="170">
-                                                <!--ko if:RecordAddress()!==null&&RecordAddress()!==''&&CurentLat()!==null&&CurentLat()!==''-->
-                                                <label data-bind="text:RecordAddress()"></label>
-                                                <!--/ko-->
-                                            </td>
-                                            <td width="80">
-                                                <!--<label data-bind="text:RecordPicPath().length"></label>-->
-                                                <!--ko if:RecordPicPath()!==null&&RecordPicPath()!==''-->
-                                                <button class="btn btn-link" data-bind="click:$parent.showImgList.bind($data,$data)">查看图片</button>
-                                                <!--/ko-->
-                                            </td>
-                                            <td width="120">
-                                                <input type="text" placeholder="备注" class="form-control input-sm"
-                                                       data-bind="value:RecordRemarks,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
-                                            </td>
-                                        </tr>
-
-                                    </tbody>
-                                </table>
+                        <div class="row WorkRecordList-gridview" id="HtmlStringTemplate-jqGridPanel">
+                            <div class="col-sm-12">
+                                <table id="HtmlStringTemplate-jgridTableBody"></table>
+                                <div id="HtmlStringTemplate-jgridTablePager"></div>
                             </div>
+
                         </div>
                     </div>
                 </div>

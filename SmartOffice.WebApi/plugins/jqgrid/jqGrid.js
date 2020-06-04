@@ -2013,30 +2013,41 @@
                             case "jsonp":
                             case "xml":
                             case "script":
-                                $.ajax($.extend({
+                                var _data = $.isFunction(ts.p.serializeGridData) ? ts.p.serializeGridData.call(ts, ts.p.postData) : ts.p.postData;
+                                console.log("看下这个参数");
+                                console.log(_data);
+                                _data.pageIndex = _data.page;
+                                _data.rowsPerPage = _data.rows;
+                                _data.Parameter.Sorts = [];
+                                _data.Parameter.Sorts.push({ FieldName: _data.sidx, type: _data.sord.toLowerCase() === 'desc' ? "Descending" : "Ascending" });
+                                var pms = $.extend({
                                     url: ts.p.url,
                                     type: ts.p.mtype,
                                     dataType: dt,
-                                    data: $.isFunction(ts.p.serializeGridData) ? ts.p.serializeGridData.call(ts, ts.p.postData) : ts.p.postData,
+                                    contentType: "application/json",
+                                    async: true,
+                                    data: JSON.stringify(_data),
                                     success: function (data, st, xhr) {
+                                        if (data.RecordCount <= 0) { endReq(); }
                                         if (data == null) { endReq(); }
                                         if (data != null && data.costtime != null) {
                                             ts.p.costtime = data.costtime;//加载的时候 查询耗时
                                         }
                                         if ($.isFunction(ts.p.beforeProcessing)) {
-                                            if (ts.p.beforeProcessing.call(ts, data, st, xhr) === false) {
+                                            if (ts.p.beforeProcessing.call(ts, data.data, st, xhr) === false) {
                                                 endReq();
                                                 return;
                                             }
                                         }
-                                        if (dt === "xml") { addXmlData(data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
-                                        else { addJSONData(data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
-                                        $(ts).triggerHandler("jqGridLoadComplete", [data]);
-                                        if (lc) { lc.call(ts, data); }
-                                        $(ts).triggerHandler("jqGridAfterLoadComplete", [data]);
+                                        var __data = { page: _data.pageIndex, records: data.RecordCount, rows: data.data, total: (data.RecordCount + _data.rowsPerPage - 1) / _data.rowsPerPage };
+                                        if (dt === "xml") { addXmlData(__data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
+                                        else { addJSONData(__data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
+                                        $(ts).triggerHandler("jqGridLoadComplete", [__data]);
+                                        if (lc) { lc.call(ts, __data); }
+                                        $(ts).triggerHandler("jqGridAfterLoadComplete", [__data]);
                                         if (pvis) { ts.grid.populateVisible(); }
                                         if (ts.p.loadonce || ts.p.treeGrid) { ts.p.datatype = "local"; }
-                                        data = null;
+                                        __data = null;
                                         if (npage === 1) { endReq(); }
                                     },
                                     error: function (xhr, st, err) {
@@ -2055,7 +2066,8 @@
                                         }
                                         beginReq();
                                     }
-                                }, $.jgrid.ajaxOptions, ts.p.ajaxGridOptions));
+                                }, $.jgrid.ajaxOptions, ts.p.ajaxGridOptions);
+                                $.ajax(pms);
                                 break;
                             case "xmlstring":
                                 beginReq();
@@ -2517,7 +2529,7 @@
             }
             for (i = 0; i < this.p.colNames.length; i++) {
                 var tooltip = ts.p.headertitles ? (" title=\"" + $.jgrid.stripHtml(ts.p.colNames[i]) + "\"") : "";
-                thead += "<th id='" + ts.p.id + "_" + ts.p.colModel[i].name + "' role='columnheader' class='ui-state-default ui-th-column ui-th-" + dir + "'" + tooltip + ">";
+                thead += "<th id='" + ts.p.id + "_" + ts.p.colModel[i].name + "' role='columnheader' " + (ts.p.colModel[i].source !== undefined ? "data-source='" + JSON.stringify(ts.p.colModel[i].source) + "'" : "") + " class='ui-state-default ui-th-column ui-th-" + dir + "'" + tooltip + ">";
                 idn = ts.p.colModel[i].index || ts.p.colModel[i].name;
                 var align = 'left';
                 if (ts.p.colModel[i].align) {

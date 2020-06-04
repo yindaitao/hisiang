@@ -175,13 +175,14 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     });*/
 
                     $("#" + self.modelId + "-jgridTableBody").jqGrid({
+                        datatype: "local",
                         height: $("#" + self.modelId + "-jqGridPanel").height() - 56 - 21,
                         //height: 'auto',
                         autowidth: true,
                         colModel: [],
                         viewrecords: true,
                         rowNum: 20,
-                        rowList: [20, 50, 100, 200, 1000, 10000],
+                        rowList: [20, 50, 100, 200, 1000, 5000],
                         pager: "#" + self.modelId + "-jgridTablePager",//"#gridTablePager",
                         rownumbers: true,
                         shrinkToFit: false,
@@ -237,6 +238,16 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     colModels.push({ name: item.Name, index: item.Name, width: 80, align: "right", sorttype: "float" });
                                 }
                             });
+                            self.fields([]);
+                            ko.utils.arrayForEach(response.fields, function (item, index) {
+                                self.fields().push(item);
+                            });
+                            self.results([]);
+                            ko.utils.arrayForEach(response.data, function (item, index) {
+                                self.results().push(item);
+                            });
+                            //self.fields = response.fields;
+                            //self.results = response.data;
                             self.InitjqGrid(colModels, response.data);
                         }
                         else {
@@ -268,7 +279,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         colModel: cols,
                         viewrecords: true,
                         rowNum: 20,
-                        rowList: [20, 50, 100, 200, 1000, 10000],
+                        rowList: [20, 50, 100, 200, 1000, 5000],
                         pager: "#" + self.modelId + "-jgridTablePager",//"#gridTablePager",
                         rownumbers: true,
                         shrinkToFit: false,
@@ -303,7 +314,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     }
                                     else {
                                         _row[Name] = i === 0 ? parseFloat(rows[i][Name]) : parseFloat(_row[Name]) + parseFloat(rows[i][Name]);
-                                        _row[Name] = parseFloat(_row[Name]).toFixed(2);
+                                        _row[Name] = parseFloat(_row[Name]).toString() === 'NaN' ? 0 : parseFloat(_row[Name]).toFixed(2);
                                     }
                                 }
                             }
