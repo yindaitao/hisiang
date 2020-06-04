@@ -1,7 +1,7 @@
 ﻿define();
 var myListFromToolbarViewModel = function (params) {
     var self = this;
-
+    console.log("重新进来");
     self.modelId = params.element;
 
     self.modelKey = ko.observable(params.element + "-datesearch");
@@ -9,7 +9,9 @@ var myListFromToolbarViewModel = function (params) {
     //加载枚举
     $.getScript('/Common/Enumerator.js').done(function (succ) { }).fail(function (err) { });
 
+    self.TableType = ko.observable("MagicBoxGrid");
 
+    if (!Common.Utilities.isEmpty(params.TableType) && params.TableType === 'jqGrid') { self.TableType("jqGrid"); }
 
     //setTimeout(function () {
     //}, 5000);
@@ -112,7 +114,7 @@ var myListFromToolbarViewModel = function (params) {
         //导出
         self.myExportEvent = function () {
 
-            var fields = getGridViewFields();
+            var fields = self.TableType() === "jqGrid" ? getGridViewFields4JqGrid() : getGridViewFields();
 
             return params.exportEvent(fields);
         }
@@ -146,7 +148,7 @@ var myListFromToolbarViewModel = function (params) {
         self.DropOrInput = ko.observable("Input");
         self.FieldNameChange = function (option) {
             var selectIndex = $('#' + 'selectBox' + params.element.split('-')[0]).get(0).selectedIndex;
-            var thisFormfields = getGridViewFields();
+            var thisFormfields = self.TableType() === "jqGrid" ? getGridViewFields4JqGrid() : getGridViewFields();
             if (selectIndex === 0) {
                 self.currentFieldValue("");
                 self.DropOrInput("Input");
@@ -239,7 +241,7 @@ var myListFromToolbarViewModel = function (params) {
 
                 if (emtype === undefined || emtype === '' || emtype === null) { emtype = "No"; }
                 if (emname === undefined || emname === '' || emname === null) { emname = ""; }
-                //fields.push({ Code: name, Name: description, emType: emtype, emName: emname });
+                //fields.push({ Code: name, Name: description, emType: emtype, emName: emname,IsSEDatetime:'No' });
                 _field.Code = name;
                 _field.Name = description;
                 _field.emType = emtype;
@@ -256,7 +258,21 @@ var myListFromToolbarViewModel = function (params) {
             return fields;
         }
 
-        var myfields = getGridViewFields();
+        var getGridViewFields4JqGrid = function () {
+            console.log("也能行");
+            var tds = $("#gbox_" + params.element.split('-')[0] + "-jgridTableBody").find("th.ui-th-column,th.ui-th-ltr");//.find(".ui-jqgrid-hdiv").find(".ui-jqgrid-hbox").find(".ui-jqgrid-htable")
+            var fields = [];
+            ko.utils.arrayForEach(tds, function (item, index) {
+                if (!Common.Utilities.isEmpty($(item).attr('data-source'))) {
+                    fields.push(JSON.parse($(item).attr('data-source')));
+                }
+            });
+            console.log("走到这里");
+            console.log(fields);
+            return fields;
+        };
+        
+        var myfields = self.TableType() === "jqGrid" ? getGridViewFields4JqGrid() : getGridViewFields();
         self.searchFields(myfields);
 
         //高级查询
@@ -268,7 +284,7 @@ var myListFromToolbarViewModel = function (params) {
             var newString = self.modelId;
             htmlContent = htmlContent.replace(reg, newString);
 
-            var fields = getGridViewFields();
+            var fields = self.TableType() === "jqGrid" ? getGridViewFields4JqGrid() : getGridViewFields();
 
             var args = {
                 init: {
