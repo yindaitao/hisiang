@@ -4,11 +4,12 @@
     paths: {
         Enumerator: "Common/Enumerator",
         WorkRecordModel: "Views/Models/WorkRecordModel",
+        WorkRecordViewModel: "Views/WorkRecord/WorkRecordViewModel",
         DataAuthorizationModel: "MagicBox.System/Models/DataAuthorizationModel",
     }
 });
-define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
-    function (Enumerator, WorkRecordModel, DataAuthorizationModel) {
+define(['Enumerator', 'WorkRecordModel', 'WorkRecordViewModel', 'DataAuthorizationModel'],
+    function (Enumerator, WorkRecordModel, WorkRecordViewModel, DataAuthorizationModel) {
         var WorkRecordListViewModel = function (app, options) {
             var self = this;
 
@@ -30,6 +31,9 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
             //列表
             self.WorkRecordGridView = new MagicBox.GridView();
 
+            //对象实体
+            self.WorkRecord = new myModel.WorkRecord({});
+
             //绑定对象到UI
             self.WorkRecordList = ko.observableArray();
 
@@ -37,14 +41,14 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
             self.Conditions = [];
 
             //有需要保存的数据
-            self.isSave = true;//myModel.Status;
+            self.isSave = ko.observable(true);//myModel.Status;
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     //gridView 加载数据状态
                     //ko.computed(function () {
-                    //    var State = self.WorkRecordGridView.loading();
+                    //    //var State = self.WorkRecordGridView.loading();
                     //    if (State === false)
                     //        app.loading(false);
                     //    else
@@ -93,9 +97,11 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
                 var cols = function () {
                     var cols = [
                         { label: '打卡用户', name: 'UserName', index: 'UserName', width: 70, frozen: true, source: { Code: "UserName", Name: "打卡用户", emType: "No", emName: "", IsSEDatetime: 'No' } },
-                        { label: '打卡时间', name: 'CheckDatetime', index: 'CheckDatetime', width: 187, frozen: true, source: { Code: "CheckDatetime", Name: "打卡时间", emType: "No", emName: "", IsSEDatetime: 'Yes' } },
+                        { label: '打卡时间', name: 'CheckDatetime', index: 'CheckDatetime', width: 187, frozen: true, editable: true, source: { Code: "CheckDatetime", Name: "打卡时间", emType: "No", emName: "", IsSEDatetime: 'Yes' } },
+                        { label: '用户主键', name: 'UserId', index: 'UserId', width: 187, frozen: false, editable: false, hidden: true },
+                        { label: 'UI状态', name: 'UIStatus', index: 'UIStatus', width: 187, frozen: false, editable: false, hidden: true },
                         { label: '', name: 'DocEntry', index: 'DocEntry', width: 60, hidden: true },
-                        { label: '距离', name: 'DistanceToAim', index: 'DistanceToAim', align: 'right', width: 60, frozen: false, source: { Code: "DistanceToAim", Name: "距离", emType: "No", emName: "", IsSEDatetime: 'No' } },
+                        { label: '距离', name: 'DistanceToAim', index: 'DistanceToAim', align: 'right', width: 60, editable: true, frozen: false, source: { Code: "DistanceToAim", Name: "距离", emType: "No", emName: "", IsSEDatetime: 'No' } },
                         {
                             label: '是否有效', name: 'RecordIsEffective', index: 'RecordIsEffective', width: 110, align: 'center',
                             formatter: function (cellvalue, options, rowObject) {
@@ -135,12 +141,15 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
                         {
                             label: '图片', name: 'RecordPicPath', index: 'RecordPicPath', width: 100, frozen: false, align: 'center',
                             formatter: function (cellvalue, options, rowObject) {
+                                if (Common.Utilities.isEmpty(cellvalue)) {
+                                    return "";
+                                }
                                 var html = "<button id='btn_row_" + rowObject.DocEntry + "' data-data='" + cellvalue + "' class='btn btn-link btn-xs'>查看图片</button>";
                                 if (cellvalue.length > 0) return html;
                                 else return "";
                             }
                         },
-                        { label: '备注', name: 'RecordRemarks', index: 'RecordRemarks', width: 200, frozen: false, source: { Code: "RecordRemarks", Name: "备注", emType: "No", emName: "", IsSEDatetime: 'No' } }
+                        { label: '备注', name: 'RecordRemarks', index: 'RecordRemarks', width: 200, frozen: false, editable: true, source: { Code: "RecordRemarks", Name: "备注", emType: "No", emName: "", IsSEDatetime: 'No' } }
                     ];
 
                     return cols;
@@ -197,19 +206,18 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
                                 element: self.modelId + "-listfromtoolbar"
                                 , TableType: "jqGrid"
                                 , searchEvent: self.searchEvent
-                                , isSave: self.isSave
-                                , saveEvent: self.saveEvent
                                 , advancedSearchEvent: self.advancedSearchEvent
-                                , exportEvent: self.exportEvent
                                 , seTimeSearchEvent: self.seTimeSearchEvent
+                                , resetWidth: true
                             });
+                            //self.isSave(false);
                             app.loading(false);
                         },
                         onSelectRow: function (rowId, status, e) {
                             var rowData = $("#" + self.modelId + "-jgridTableBody").jqGrid("getRowData", rowId);
                             self.SelectRowItem = rowData;
                             self.IsSelectRow(true);
-                            $("#" + self.modelId + "-jgridTableBody").jqGrid('editRow', rowId, true);
+                            //$("#" + self.modelId + "-jgridTableBody").jqGrid('editRow', rowId, true);
                         }
                     });
                 };
@@ -372,6 +380,23 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
             //保存事件
             self.saveEvent = function (myself, event, callback) {
                 try {
+                    ko.utils.arrayForEach(self.jqGridRowId, function (item, index) {
+                        $("#" + self.modelId + "-jgridTableBody").jqGrid('saveRow', item);
+                        var rowData = $("#" + self.modelId + "-jgridTableBody").jqGrid('getRowData', item);
+                        self.WorkRecord = new myModel.WorkRecord({});
+                        CreateNewObject(myModel.WorkRecord, rowData, self.WorkRecord);
+                        self.WorkRecordList().push(self.WorkRecord);
+                    });
+                    //ko.utils.arrayForEach($("#" + self.modelId + "-jgridTableBody").jqGrid('getRowData'), function (item, index) {
+                    //    if (item.UIStatus === 'New') {
+                    //        console.log(item);
+                    //        self.WorkRecord = new myModel.WorkRecord({});
+                    //        CreateNewObject(myModel.WorkRecord, item, self.WorkRecord);
+                    //        self.WorkRecordList().push(self.WorkRecord);
+                    //    }
+                    //});
+                    console.log("看集合");
+                    console.log(self.WorkRecordList());
                     var sp = self.WorkRecordList();
                     for (var item in sp) {
                         if (Common.Utilities.isEmpty(sp[item].UserName()) || Common.Utilities.isEmpty(sp[item].CheckDatetime()) || Common.Utilities.isEmpty(sp[item].CheckType())) {
@@ -403,19 +428,24 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
+
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
+                        postData: initParams(cons)
+                    }).trigger("reloadGrid");
+
                     //gridView 加载数据
-                    self.WorkRecordGridView.dataLoading({
-                        url: "api/WorkRecord/GetRecords",
-                        model: myModel.WorkRecord,
-                        models: self.WorkRecordList,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: cons,
-                            Sorts: [
-                                { FieldName: "CheckDatetime", type: "Descending" }
-                            ]
-                        }
-                    });
+                    //self.WorkRecordGridView.dataLoading({
+                    //    url: "api/WorkRecord/GetRecords",
+                    //    model: myModel.WorkRecord,
+                    //    models: self.WorkRecordList,
+                    //    data: {
+                    //        LoadChildren: "NoLoad",
+                    //        Conditions: cons,
+                    //        Sorts: [
+                    //            { FieldName: "CheckDatetime", type: "Descending" }
+                    //        ]
+                    //    }
+                    //});
                 } catch (e) {
                     app.message(e);
                 }
@@ -449,48 +479,135 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
             };
 
             var line = null;
-            //复制
-            self.copyEvent1 = function () {
-                var i = 0;
-                ko.utils.arrayForEach(self.WorkRecordList(), function (item, index) {
-                    console.log(item.Choosed());
-                    if (item.Choosed()) { i++; line = item; line = item; }
-                });
-                if (i !== 1) {
+            //更正打卡
+            self.UpdateEvent = function () {
+                if (!self.IsSelectRow()) {
                     toastr.warning("请选择一条数据进行复制操作");
                     return false;
                 }
-                toastr.success("复制成功");
-                self.WorkRecordGridView.addRow({
-                    UserName: line.UserName(),
-                    CheckDatetime: line.CheckDatetime(),
-                    DistanceToAim: line.DistanceToAim(),
-                    RecordIsEffective: line.RecordIsEffective(),
-                    CheckType: "Repair",
-                    RecordAddress: line.RecordAddress(),
-                    RecordRemarks: line.RecordRemarks(),
-                    Year: null,
-                    Name: null,
-                    Date: null,
-                    CreatorId: line.CreatorId(),
-                    Creator: app.user.userName(),
-                    CompanyId: app.user.company(),
-                    Canceled: line.Canceled(),
-                    Closed: line.Closed(),
-                    DocStatus: line.DocStatus(),
-                    DataFrom: line.DataFrom(),
-                    RecordPicPath: line.RecordPicPath(),
-                    AttendanceAccording: line.AttendanceAccording(),
-                    ScheduleLat: line.ScheduleLat(),
-                    ScheduleLng: line.ScheduleLng(),
-                    ScheduleLmt: line.ScheduleLmt(),
-                    CurentLat: line.CurentLat(),
-                    CurentLng: line.CurentLng(),
-                    UserId: line.UserId(),
-                    CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
-                    Remarks: null,
-                    UIStatus: "New"
-                }, true);
+                try {
+                    var newData = self.SelectRowItem;
+                    var method = "Modify";
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        BusinessObjectName: "WorkRecord",
+                        BusinessObjectType: WorkRecordViewModel,
+                        html: "Views/WorkRecord/WorkRecord.html",
+                        Method: method,//New And Search
+                        Models: self.WorkRecordList,
+                        baseObject: newData,
+                        callback: function () {
+                            $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {}).trigger("reloadGrid");
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+            //复制
+            self.jqGridRowId = [];
+            self.copyEvent1 = function () {
+                var i = 0;
+                //ko.utils.arrayForEach(self.WorkRecordList(), function (item, index) {
+                //    console.log(item.Choosed());
+                //    if (item.Choosed()) { i++; line = item; line = item; }
+                //});
+                if (!self.IsSelectRow()) {
+                    toastr.warning("请选择一条数据进行复制操作");
+                    return false;
+                }
+
+
+                try {
+                    var newData = self.SelectRowItem;
+                    var method = "Search";
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        BusinessObjectName: "WorkRecord",
+                        BusinessObjectType: WorkRecordViewModel,
+                        html: "Views/WorkRecord/WorkRecord.html",
+                        Method: method,//New And Search
+                        Models: self.WorkRecordList,
+                        baseObject: newData,
+                        callback: function () {
+                            $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {}).trigger("reloadGrid");
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+
+
+                //toastr.success("复制成功");
+                //var newData = self.SelectRowItem;
+                //console.log(newData);
+                //newData.CheckType = "Repair";
+                //newData.RecordPicPath = "";
+                //newData.IsGooutWRecord = "No";
+                //newData.UIStatus = "New";
+                //var rowid = $("#" + self.modelId + "-jgridTableBody").getGridParam("records") + 1;
+                //self.jqGridRowId.push(rowid);
+                //$("#" + self.modelId + "-jgridTableBody").jqGrid('addRowData', rowid, newData, 'first');
+                //$("#" + self.modelId + "-jgridTableBody").jqGrid("editRow", rowid, { keys: true });//开启可编辑模式
+                //self.WorkRecordGridView.addRow({
+                //    UserName: line.UserName(),
+                //    CheckDatetime: line.CheckDatetime(),
+                //    DistanceToAim: line.DistanceToAim(),
+                //    RecordIsEffective: line.RecordIsEffective(),
+                //    CheckType: "Repair",
+                //    RecordAddress: line.RecordAddress(),
+                //    RecordRemarks: line.RecordRemarks(),
+                //    Year: null,
+                //    Name: null,
+                //    Date: null,
+                //    CreatorId: line.CreatorId(),
+                //    Creator: app.user.userName(),
+                //    CompanyId: app.user.company(),
+                //    Canceled: line.Canceled(),
+                //    Closed: line.Closed(),
+                //    DocStatus: line.DocStatus(),
+                //    DataFrom: line.DataFrom(),
+                //    RecordPicPath: line.RecordPicPath(),
+                //    AttendanceAccording: line.AttendanceAccording(),
+                //    ScheduleLat: line.ScheduleLat(),
+                //    ScheduleLng: line.ScheduleLng(),
+                //    ScheduleLmt: line.ScheduleLmt(),
+                //    CurentLat: line.CurentLat(),
+                //    CurentLng: line.CurentLng(),
+                //    UserId: line.UserId(),
+                //    CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                //    Remarks: null,
+                //    UIStatus: "New"
+                //}, true);
+
+            };
+            var CreateNewObject = function (jsModel, data, bindUIModel) {
+                Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
+                bindUIModel.UIStatus("New");
+                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("WorkRecord"));
+                bindUIModel.CreatorId(app.user.userId());
+                bindUIModel.Creator(app.user.userName());
+                bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                //bindUIModel.UserName((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                //bindUIModel.InvDate((new Date()).format("yyyy-MM"));
+
+                bindUIModel.CompanyId(app.user.company());
+                bindUIModel.CompanyName(app.user.companyname());
+                bindUIModel.OrganizationCode(app.user.organization());
+                bindUIModel.OrganizationName(app.user.organizationname());
+
+                //bindUIModel.InvOrganizationCode(app.user.organization());
+                //bindUIModel.InvOrganizationName(app.user.organizationname());
+            };
+            //刷新
+            self.refreshEvent1 = function () {
+                $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
+                    postData: initParams([])
+                }).trigger("reloadGrid");
             };
 
             //黏贴
@@ -623,7 +740,6 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
 
             /*查看图片*/
             self.showImgList = function (data, data2) {
-                console.log("DDDDDDDDDDDDDDDDD");
                 if (!Common.Utilities.isEmpty(data.RecordPicPath())) {
                     var reg = new RegExp(",", "g");
                     var newString = "|";
@@ -631,10 +747,6 @@ define(['Enumerator', 'WorkRecordModel', 'DataAuthorizationModel'],
                     var param = { url: _RecordPicPath };
                     Common.ImageListShow.show(app, param);
                 }
-            };
-            self.showImgList1 = function (val, val1) {
-                console.log("RRRRRRTTTTTTTTTTTTTTT");
-                return self.showImgList({ RecordPicPath: ko.observable(val) }, null);
             };
         };
         return WorkRecordListViewModel;

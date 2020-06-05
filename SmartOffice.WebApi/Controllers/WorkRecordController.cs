@@ -21,6 +21,26 @@ namespace SmartOffice.WebApi.Controllers
     public class WorkRecordController : ApiControllerManager
     {
         /// <summary>
+        /// 获取单据下一个编号
+        /// </summary>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpGet]
+        [Route("api/WorkRecord/GetMaxDocEntry")]
+        public int GetMaxDocEntry()
+        {
+            try
+            {
+                var manager = new WorkRecordManager();
+                return manager.GetMaxDocEntry();
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取数据
         /// </summary>
         /// <param name="request"></param>

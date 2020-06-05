@@ -10,38 +10,38 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">外勤</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">打卡记录</h4>
                 </div>
                 <div class="viewform-body small">
-                    <div class="ExtraWork-frame">
+                    <div class="WorkRecord-frame">
                         <div class="row">
                             <div class="col-sm-6">
-                                <!--ko if:ExtraWork.Canceled()!=='Yes'-->
+                                <!--ko if:WorkRecord.Canceled()!=='Yes'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                                <!-- ko if:ExtraWork.Approve()==='No'||Common.Utilities.isEmpty(ExtraWork.Approve())||(ExtraWork.Approve()==='Yes'&&ExtraWork.ApproveStatus()==='Rejected')-->
+                                <!-- ko if:WorkRecord.Approve()==='No'||Common.Utilities.isEmpty(WorkRecord.Approve())||(WorkRecord.Approve()==='Yes'&&WorkRecord.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>-->
                                 <!-- /ko -->
-                                <!-- ko if:ExtraWork.Approve()==='No'||Common.Utilities.isEmpty(ExtraWork.Approve())||(ExtraWork.Approve()==='Yes'&&ExtraWork.ApproveStatus()==='Rejected')|| baseFrom()==='approveNote' -->
+                                <!-- ko if:WorkRecord.Approve()==='No'||Common.Utilities.isEmpty(WorkRecord.Approve())||(WorkRecord.Approve()==='Yes'&&WorkRecord.ApproveStatus()==='Rejected')|| baseFrom()==='approveNote' -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
                                 <!-- /ko-->
                             </div>
                             <div class="col-sm-6 text-right">
-                                <!-- ko if:ExtraWork.Canceled()==='Yes'-->
+                                <!-- ko if:WorkRecord.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:ExtraWork.Approve()==='Yes'&&ExtraWork.ApproveStatus()==='Pending'&& ExtraWork.Canceled()==='No'-->
+                                <!-- ko if:WorkRecord.Approve()==='Yes'&&WorkRecord.ApproveStatus()==='Pending'&& WorkRecord.Canceled()==='No'-->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
                                     <span class="glyphicon glyphicon-paperclip"></span>
                                 </button>
                                 <!-- /ko -->
-                                <!-- ko if: ExtraWork.ApproveStatus()==='Rejected'&&(ExtraWork.Closed()==='No' && ExtraWork.DocStatus()==='Open'&& ExtraWork.Canceled()==='No') -->
+                                <!-- ko if: WorkRecord.ApproveStatus()==='Rejected'&&(WorkRecord.Closed()==='No' && WorkRecord.DocStatus()==='Open'&& WorkRecord.Canceled()==='No') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
                                 <!-- /ko -->
-                                <!-- ko if:ExtraWork.ApproveStatus()==='Approved'&& ExtraWork.Canceled()==='No' -->
-                                <span class="label label-success label-tag-lg">已批准<span data-bind="text:ExtraWork.PayDate"></span></span>
+                                <!-- ko if:WorkRecord.ApproveStatus()==='Approved'&& WorkRecord.Canceled()==='No' -->
+                                <span class="label label-success label-tag-lg">已批准<span data-bind="text:WorkRecord.PayDate"></span></span>
                                 <!-- /ko -->
                             </div>
                         </div>
@@ -54,83 +54,96 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:ExtraWork.DocEntry,valueUpdate:'afterkeydown'" />
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:WorkRecord.DocEntry,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="col-sm-4">
-                                        <label class="control-label">外勤补偿方式</label>
+                                        <label class="control-label">打卡类型</label>
                                     </div>
                                     <div class="col-md-6">
-                                        <select class="form-control input-xs col-sm-pull-2" data-bind="options:Enumerator.emCompensate,optionsText:'Name',optionsValue:'Code', value:ExtraWork.Compensate"></select>
+                                        <select class="form-control input-xs col-sm-pull-2" disabled="disabled" data-bind="options:Enumerator.emCheckType,optionsText:'Name',optionsValue:'Code', value:WorkRecord.CheckType"></select>
                                     </div>
                                 </div>
                             </div>
-                            <!-- ko if:ExtraWork.Canceled()==='Yes' -->
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="col-sm-2">
-                                        <label class="control-label">外勤类型</label>
+                                        <label class="control-label">打卡用户</label>
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="input-class">
-                                            <select class="form-control input-xs" data-bind="options:Enumerator.emExtraWorkType,optionsText:'Name',optionsValue:'Code', value:ExtraWork.ExtraWorkType"></select>
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="打卡用户" data-bind="value:WorkRecord.UserName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">是否外勤</label>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs" disabled="disabled" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code', value:WorkRecord.IsGooutWRecord"></select>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <!-- /ko -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">打卡纬度</label>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="打卡纬度" data-bind="value:WorkRecord.CurentLat,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">打卡经度</label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="打卡经度" data-bind="value:WorkRecord.CurentLng,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">打卡时间</label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="打卡时间" data-bind="value:WorkRecord.CheckDatetime,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">打卡距离</label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="打卡距离" data-bind="value:WorkRecord.DistanceToAim,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
                             <div class="row">
                                 <div class="col-sm-1">
-                                    <label class="control-label">外勤事由</label>
+                                    <label class="control-label">打卡点地址</label>
                                 </div>
                                 <div class="col-sm-11">
                                     <div class="input-class">
-                                        <textarea class="form-control input-xs" rows="4" data-bind="value:ExtraWork.Cause,valueUpdate:'afterkeydown'" placeholder="外勤事由"></textarea>
-                                    </div>
-                                </div>
-
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-1">
-                                    <label class="control-label">开始日期</label>
-                                </div>
-                                <div class="col-sm-3">
-                                    <div class="input-class">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
-                                                       bindField:ExtraWork.BeginDate,bindTitle:'开始日期',
-                                                         bindSelectType:'Minute',enable:OrderDisable()===false">
-                                        </my-inputdatebox>
-                                    </div>
-                                </div>
-                                <div class="col-sm-1">
-                                    <label class="control-label">结束日期</label>
-                                </div>
-                                <div class="col-sm-3">
-                                    <div class="input-class">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
-                                                       bindField:ExtraWork.EndDate,bindTitle:'结束日期',
-                                                         bindSelectType:'Minute',enable:OrderDisable()===false">
-                                        </my-inputdatebox>
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="打卡点地址" data-bind="value:WorkRecord.RecordAddress,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-1">
-                                    <label class="control-label">外勤时长</label>
+                                    <label class="control-label">备注</label>
                                 </div>
-                                <div class="col-sm-3">
+                                <div class="col-sm-11">
                                     <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text" placeholder="外勤时长" data-bind="value:ExtraWork.Hours,valueUpdate:'afterkeydown'" />
-                                    </div>
-                                </div>
-                                <div class="col-sm-1">
-                                    <label class="control-label">单位</label>
-                                </div>
-                                <div class="col-sm-3">
-                                    <div class="input-class">
-                                        <select class="form-control input-xs" data-bind="options:Enumerator.emExtraWorkDate,optionsText:'Name',optionsValue:'Code', value:ExtraWork.ExtraWorkHoursText" disabled></select>
+                                        <textarea class="form-control input-xs" rows="4" data-bind="value:WorkRecord.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -140,7 +153,7 @@
                                         <label class="control-label">创建人</label>
                                     </div>
                                     <div class="col-sm-7">
-                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:ExtraWork.Creator,valueUpdate:'afterkeydown'">
+                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:WorkRecord.Creator,valueUpdate:'afterkeydown'">
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
@@ -148,7 +161,7 @@
                                         <label class="control-label">创建时间</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:ExtraWork.CreateDate,valueUpdate:'afterkeydown'">
+                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:WorkRecord.CreateDate,valueUpdate:'afterkeydown'">
                                     </div>
                                 </div>
                                 <div class="col-sm-2">
@@ -156,7 +169,7 @@
                                         <label class="control-label">修改人</label>
                                     </div>
                                     <div class="col-sm-7">
-                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:ExtraWork.Updator,valueUpdate:'afterkeydown'">
+                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:WorkRecord.Updator,valueUpdate:'afterkeydown'">
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
@@ -164,33 +177,18 @@
                                         <label class="control-label">修改时间</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:ExtraWork.UpdateDate,valueUpdate:'afterkeydown'">
+                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:WorkRecord.UpdateDate,valueUpdate:'afterkeydown'">
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- ko if:DataAuthorization.DataButtonAuthorizations().length>0-->
-                        <div class="row">
-                            <hr />
-                            <div class="col-sm-2">
-                                <label class="control-label">HR作废原因</label>
-                            </div>
-                            <div class="col-sm-9">
-                                <div class="input-class">
-                                    <textarea class="form-control input-xs" rows="4" data-bind="value:ExtraWork.HRCancelReason,valueUpdate:'afterkeydown'" placeholder="HR作废原因"></textarea>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- /ko -->
                     </div>
                 </div>
                 <div class="viewform-footer">
                     <div class="row">
                         <div class="col-sm-10">
                             <div class="row">
-                                <div class="col-sm-1" data-bind="foreach:DataAuthorization.DataButtonAuthorizations">
-                                    <button type="button" data-bind="click:$parent.APIController.bind($data.BtnFunction,$data.BtnFunction),text:$data.BtnName,attr:{'class':$data.BtnClass()}">关 闭</button>
-                                </div>
+
                             </div>
                         </div>
                         <div class="col-sm-2 text-right">
