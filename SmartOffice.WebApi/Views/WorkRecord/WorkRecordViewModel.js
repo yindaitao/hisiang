@@ -59,6 +59,7 @@ define(['Enumerator', 'WorkRecordModel'],
                                 Common.Utilities.ajax("api/WorkRecord/GetRecords", JSON.stringify(criteria), function (response) {
                                     if (response.RecordCount >= 1) {
                                         Common.Utilities.InitNewObject(myModel.WorkRecord, response.data[0], self.WorkRecord);
+                                        self.WorkRecord.DataFrom("BackStage");
                                         self.WorkRecord.UIStatus("New");
                                         self.WorkRecord.CheckType("Repair");
                                         self.WorkRecord.CreatorId(app.user.userId());
