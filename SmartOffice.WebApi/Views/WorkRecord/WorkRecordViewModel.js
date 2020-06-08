@@ -72,6 +72,34 @@ define(['Enumerator', 'WorkRecordModel'],
                                 });
                             }
                             break;
+                        case "SearchApproved":
+                            {
+                                console.log(options.baseObject);
+                                console.log(options);
+                                var criteria2 = {
+                                    type: options.Method,
+                                    Parameter: {
+                                        Conditions: [
+                                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                                        ]
+                                    }
+                                };
+                                Common.Utilities.ajax("api/WorkRecord/GetRecords", JSON.stringify(criteria2), function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        Common.Utilities.InitNewObject(myModel.WorkRecord, response.data[0], self.WorkRecord);
+                                        self.WorkRecord.UIStatus("New");
+                                        self.WorkRecord.CheckType("Repair");
+                                        self.WorkRecord.CreatorId(app.user.userId());
+                                        self.WorkRecord.Creator(app.user.userName());
+                                        self.WorkRecord.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                                    }
+                                    flagData(true);
+                                }, function (error) {
+                                    flagData(false);
+                                    app.message(error);
+                                });
+                            }
+                            break;
                         case "Modify":
                             {
                                 var criteria1 = {

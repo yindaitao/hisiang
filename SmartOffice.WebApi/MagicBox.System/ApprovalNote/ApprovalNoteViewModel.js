@@ -193,7 +193,10 @@ define(['Enumerator', 'ApprovalNoteModel'],
                     if (Common.Utilities.isEmpty(businessObjectName)) return;
                     app.loading(true);
                     var bo = {};
+                    console.log("-------------");
+                    console.log(businessOrderNo);
                     bo[businessObjectKey] = function () { return businessOrderNo; };
+                    console.log(bo);
                     var args = {
                         app: app,
                         Method: "SearchApproved",
