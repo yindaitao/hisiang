@@ -156,6 +156,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.Decimal?  LimitRadius { get; set; }
         
+        /// <summary>
+        /// 是否其他经纬度打卡
+        /// </summary>
+        Enumerator.emYesOrNo  IsExtraLatLong { get; set; }
+        
         #endregion
         #region Collection
 		
@@ -163,6 +168,11 @@ namespace SmartOffice.Models
         /// 排班管理-人员集合
         /// </summary>
         IScheduleLines ScheduleLines { get; }
+		
+        /// <summary>
+        /// 其他打卡位置经纬度集合
+        /// </summary>
+        IExtraLongLatLines ExtraLongLatLines { get; }
 		
         #endregion
     }

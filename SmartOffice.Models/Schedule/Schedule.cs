@@ -401,6 +401,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否其他经纬度打卡
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsExtraLongLat", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsExtraLatLong
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsExtraLatLong"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsExtraLatLong", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -457,6 +468,15 @@ namespace SmartOffice.Models
         /// </summary>
         public IScheduleLines ScheduleLines { get { return _ScheduleLines; } }
         
+        /// <summary>
+        /// 其他打卡位置经纬度集合
+        /// </summary>
+        private IExtraLongLatLines _ExtraLongLatLines;
+        /// <summary>
+        /// 其他打卡位置经纬度集合
+        /// </summary>
+        public IExtraLongLatLines ExtraLongLatLines { get { return _ExtraLongLatLines; } }
+        
         #endregion
         /// <summary>
         /// 排班管理构造函数
@@ -466,6 +486,9 @@ namespace SmartOffice.Models
             
             _ScheduleLines = new ScheduleLines(this);            
             base.SetPropertyValue<IScheduleLines>("ScheduleLines", _ScheduleLines);
+            
+            _ExtraLongLatLines = new ExtraLongLatLines(this);            
+            base.SetPropertyValue<IExtraLongLatLines>("ExtraLongLatLines", _ExtraLongLatLines);
             
             this.ObjectType = "Schedule";
         }

@@ -198,7 +198,7 @@
                                 <div class="col-sm-8">
                                     <div class="col-sm-2">
                                         <label class="control-label">经度</label>
-                                        <button class="btn btn-link" data-bind="click: GetPosLatLng">拾取</button>
+                                        <button class="btn btn-link btn-xs" data-bind="click: GetPosLatLng">拾取</button>
                                     </div>
                                     <div class="col-sm-3">
                                         <div class="input-class">
@@ -208,7 +208,7 @@
                                     </div>
                                     <div class="col-sm-2">
                                         <label class="control-label">纬度</label>
-                                        <button class="btn btn-link" data-bind="click: GetPosLatLng">拾取</button>
+                                        <button class="btn btn-link  btn-xs" data-bind="click: GetPosLatLng">拾取</button>
                                     </div>
                                     <div class="col-sm-3">
                                         <div class="input-class">
@@ -227,6 +227,20 @@
                                                    placeholder="请输入限制半径" data-bind="value:Schedule.LimitRadius,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-8">
+                                    <div class="col-sm-5">
+                                        <div class="input-class">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsExtraLongLat'
+                                                      ,bindTrueValue:'Yes'
+                                                      ,bindField:Schedule.IsExtraLatLong
+                                                      ,bindTitle:'是否有其他打卡地点'">
+                                            </my-inputcheckbox>
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
                             <!-- /ko -->
@@ -283,6 +297,11 @@
                                 <li class="active">
                                     <a href="#HtmlStringTemplate-schedule-Line-tabinfo">可看人员</a>
                                 </li>
+                                <!-- ko if:Schedule.IsExtraLatLong() === 'Yes' -->
+                                <li>
+                                    <a href="#HtmlStringTemplate-schedule-Line-ExtraLongLat">其他打卡地点</a>
+                                </li>
+                                <!--/ko-->
                             </ul>
                             <div class="tab-content">
                                 <div id="HtmlStringTemplate-schedule-Line-tabinfo" class="tab-pane fade in active">
@@ -329,6 +348,46 @@
                                                                        selectEvent:$parent.selectRole.bind($data,$data,null),
                                                                        changedEvent:$parent.changeRole.bind($data,$data)">
                                                             </my-inputselectbox>
+                                                        </td>
+                                                        <td width="230">
+                                                            <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="HtmlStringTemplate-schedule-Line-ExtraLongLat" class="tab-pane fade">
+                                    <div class="panel-tab">
+                                        <div class="row">
+                                            <button type="button" class="btn btn-default  btn-xs" data-bind="click:newLineEvent4ExtraLongLat">添加行</button>
+                                            <button type="button" class="btn btn-default  btn-xs" data-bind="click:deleteLineEvent4ExtraLongLat,enable:ExtraLongLatLineGridView.isSelected()">删除行</button>
+                                            <hr />
+                                        </div>
+                                        <div id="HtmlStringTemplate-schedule-LineExtraLongLat-gridview" class="ScheduleLine-gridview">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th width="20">#</th>
+                                                        <th width="150">经度</th>
+                                                        <th width="150">维度</th>
+                                                        <th width="150">限制半径</th>
+                                                        <th width="230">备注</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody data-bind="foreach:Schedule.ExtraLongLatLines">
+                                                    <tr data-bind="visible:UIStatus()!=='Delete'">
+                                                        <td data-bind="text:$index()+1" data-edit="false"></td>
+                                                        <td width="150">
+                                                            <input type="text" data-bind="value:Longitude,valueUpdate:'afterkeydown'">
+                                                        </td>
+                                                        <td width="150">
+                                                            <input type="text" data-bind="value:Latitude,valueUpdate:'afterkeydown'">
+                                                        </td>
+                                                        <td width="150">
+                                                            <input type="text" data-bind="value:LimitRadius,valueUpdate:'afterkeydown'">
                                                         </td>
                                                         <td width="230">
                                                             <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
