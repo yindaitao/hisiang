@@ -967,11 +967,11 @@ define([], function () {
 			}, self.LimitRadius);
 			
 			//是否其他经纬度打卡
-			self.IsExtraLatLong = ko.observable(entity.IsExtraLatLong);
-			self.IsExtraLatLong.subscribe(function (oldValue) {
+			self.IsExtraLongLat = ko.observable(entity.IsExtraLongLat);
+			self.IsExtraLongLat.subscribe(function (oldValue) {
 				//todo
-			}, self.IsExtraLatLong, "beforeChange");
-			self.IsExtraLatLong.subscribe(function (newValue) {
+			}, self.IsExtraLongLat, "beforeChange");
+			self.IsExtraLongLat.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -979,7 +979,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.IsExtraLatLong);
+			}, self.IsExtraLongLat);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

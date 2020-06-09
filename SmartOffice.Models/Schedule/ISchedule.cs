@@ -159,7 +159,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 是否其他经纬度打卡
         /// </summary>
-        Enumerator.emYesOrNo  IsExtraLatLong { get; set; }
+        Enumerator.emYesOrNo  IsExtraLongLat { get; set; }
         
         #endregion
         #region Collection

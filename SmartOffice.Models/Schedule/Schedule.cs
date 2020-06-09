@@ -405,10 +405,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "IsExtraLongLat", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo IsExtraLatLong
+        public Enumerator.emYesOrNo IsExtraLongLat
         {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsExtraLatLong"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsExtraLatLong", value); }
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsExtraLongLat"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsExtraLongLat", value); }
         }
         
         /// <summary>

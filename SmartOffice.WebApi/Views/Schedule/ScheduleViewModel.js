@@ -387,17 +387,17 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                                 var isRetun = false;
                                 ko.utils.arrayForEach(self.Schedule.ExtraLongLatLines(), function (item, index) {
                                     if (Common.Utilities.isEmpty(item.Longitude())) {
-                                        app.message((index + 1) + "请输入经度");
+                                        app.message("第"+(index + 1) + "行,请输入经度");
                                         isRetun = true;
                                         return false;
                                     }
                                     if (Common.Utilities.isEmpty(item.Latitude())) {
-                                        app.message((index + 1) + "请输入纬度");
+                                        app.message("第" + (index + 1) + "行,请输入纬度");
                                         isRetun = true;
                                         return false;
                                     }
                                     if (Common.Utilities.isEmpty(item.LimitRadius()) || parseFloat(item.LimitRadius()) <= 0 || parseFloat(item.LimitRadius()).toString() === 'NaN') {
-                                        app.message((index + 1) + "请输入有效限制半径，可以为小数");
+                                        app.message("第" + (index + 1) + "行,请输入有效限制半径，可以为小数");
                                         isRetun = true;
                                         return false;
                                     }
