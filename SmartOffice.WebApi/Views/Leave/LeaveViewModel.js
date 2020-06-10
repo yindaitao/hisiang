@@ -123,7 +123,7 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
                         var param = {
                             StartDateTime: self.Leave.BeginDate(),
                             EndDateTime: self.Leave.EndDate(),
-                            OperatorId: app.user.userId(),
+                            OperatorId: self.Leave.CreatorId(),
                             HolidayType: self.Leave.HolidayType()
                         };
                         Common.Utilities.ajax("api/Leave/CalcDateDiffByStartEndDateTime", JSON.stringify(param), function (response) {
