@@ -293,10 +293,11 @@
                                                                                 ,successCallback:uploadComplatedEvent">
                                                 </my-upload>
 
-                                                <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'
-                                                                ,visible:Common.Utilities.isEmpty(Borrow.Attachments())===false}"
-                                                              params="element:'HtmlStringTemplate-imgshow'
-                                                                ,bindField:Borrow.Attachments"></my-imageshow>
+                                                <my-fileuri data-bind="visible:Common.Utilities.isEmpty(Borrow.Attachments())===false"
+                                                            params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:'查看水单',
+                                                                                                bindFilePath:Borrow.Attachments">
+                                                </my-fileuri>
                                             </div>
                                         </div>
                                     </div>
