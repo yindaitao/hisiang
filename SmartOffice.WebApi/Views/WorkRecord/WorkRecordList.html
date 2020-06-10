@@ -21,14 +21,20 @@
                         ,myBindSpareTitle1:'复制'
                         ,newEvent:newEvent-->
                         <div class="row" id="HtmlStringTemplate-ToolBarPanelRow">
-                            <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
-                                                ,TableType:'jqGrid'
-                                                ,searchEvent:searchEvent
-                                                ,isSave:isSave
-                                                ,saveEvent:saveEvent
-                                                ,advancedSearchEvent:advancedSearchEvent
-                                                ,seTimeSearchEvent:seTimeSearchEvent
-                                                ,exportEvent:exportEvent"></my-listfromtoolbar>
+                            <div class="col-sm-4">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-default  btn-sm" data-bind="click:refreshEvent1">刷新</button>
+                                    <!--<button type="button" class="btn btn-default  btn-sm" data-bind="click:saveEvent">保存</button>-->
+                                    <button type="button" class="btn btn-default  btn-sm" data-bind="click:exportEvent">导出</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-8">
+                                <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                                                ,TableType:'jqGrid'
+                                                                ,searchEvent:searchEvent
+                                                                ,advancedSearchEvent:advancedSearchEvent
+                                                                ,seTimeSearchEvent:seTimeSearchEvent,, resetWidth: true"></my-listfromtoolbar>
+                            </div>
                         </div>
                         <hr>
                         <div class="row WorkRecordList-gridview" id="HtmlStringTemplate-jqGridPanel">
@@ -44,8 +50,10 @@
                     <div class="row">
                         <div class="col-sm-10">
                             <div class="row">
-                                <div class="col-sm-1" data-bind="foreach:DataAuthorization.DataButtonAuthorizations">
-                                    <button type="button" data-bind="click:$parent.APIController.bind($data.BtnFunction,$data.BtnFunction),text:$data.BtnName,attr:{'class':$data.BtnClass()}">关 闭</button>
+                                <div data-bind="foreach:DataAuthorization.DataButtonAuthorizations">
+                                    <div class="col-sm-1" style="margin-left:5px;">
+                                        <button type="button" data-bind="click:$parent.APIController.bind($data.BtnFunction,$data.BtnFunction),text:$data.BtnName,attr:{'class':$data.BtnClass()}">关 闭</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>

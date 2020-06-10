@@ -29,6 +29,8 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
 
             self.ScheduleLineGridView = new MagicBox.GridView();
 
+            self.ExtraLongLatLineGridView = new MagicBox.GridView();
+
             self.checkUserUse = ko.observable(true);
 
             //ViewModel初始化
@@ -83,6 +85,14 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                         isNavigator: false,
                         model: myModel.ScheduleLine,
                         models: self.Schedule.ScheduleLines
+                    });
+
+                    self.ExtraLongLatLineGridView.initializer({
+                        objectName: "ExtraLongLatLineGridView",
+                        tableId: self.modelId + "-schedule-LineExtraLongLat-gridview",
+                        isNavigator: false,
+                        model: myModel.ExtraLongLatLine,
+                        models: self.Schedule.ExtraLongLatLines
                     });
 
                     {
@@ -256,12 +266,43 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                 }
             };
 
+            self.newLineEvent4ExtraLongLat = function () {
+                try {
+                    var lineNum = Common.Utilities.GetNextLineNum(self.Schedule.ExtraLongLatLines());
+                    var obj = {
+                        ScheduleCode: self.Schedule.ScheduleCode(),
+                        LineNum: lineNum,
+                        VisOrder: lineNum,
+                        ObjType: "Schedule",
+                        Version: 1,
+                        Remarks: null,
+                        UIStatus: "New"
+                    };
+                    self.ExtraLongLatLineGridView.addRow(obj);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
             //删除行
             self.deleteLineEvent = function () {
                 try {
                     var line = self.ScheduleLineGridView.selectedRow;
                     if (line.UIStatus() === 'New') {
                         self.Schedule.ScheduleLines.remove(line);
+                    } else {
+                        line.UIStatus("Delete");
+                    }
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            self.deleteLineEvent4ExtraLongLat = function () {
+                try {
+                    var line = self.ExtraLongLatLineGridView.selectedRow;
+                    if (line.UIStatus() === 'New') {
+                        self.Schedule.ExtraLongLatLines.remove(line);
                     } else {
                         line.UIStatus("Delete");
                     }
@@ -337,6 +378,33 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                             if (Common.Utilities.isEmpty(self.Schedule.LimitRadius()) || parseFloat(self.Schedule.LimitRadius()) <= 0 || parseFloat(self.Schedule.LimitRadius()).toString() === 'NaN') {
                                 app.message("请输入有效限制半径，可以为小数");
                                 return false;
+                            }
+                            if (self.Schedule.IsExtraLongLat() === "Yes") {
+                                if (self.Schedule.ExtraLongLatLines().length <= 0) {
+                                    app.message("请添加其他打卡地点");
+                                    return false;
+                                }
+                                var isRetun = false;
+                                ko.utils.arrayForEach(self.Schedule.ExtraLongLatLines(), function (item, index) {
+                                    if (Common.Utilities.isEmpty(item.Longitude())) {
+                                        app.message("第"+(index + 1) + "行,请输入经度");
+                                        isRetun = true;
+                                        return false;
+                                    }
+                                    if (Common.Utilities.isEmpty(item.Latitude())) {
+                                        app.message("第" + (index + 1) + "行,请输入纬度");
+                                        isRetun = true;
+                                        return false;
+                                    }
+                                    if (Common.Utilities.isEmpty(item.LimitRadius()) || parseFloat(item.LimitRadius()) <= 0 || parseFloat(item.LimitRadius()).toString() === 'NaN') {
+                                        app.message("第" + (index + 1) + "行,请输入有效限制半径，可以为小数");
+                                        isRetun = true;
+                                        return false;
+                                    }
+                                });
+                                if (isRetun) {
+                                    return false;
+                                }
                             }
                         }
                         if (self.Schedule.AttendanceAccording() === "Wifi") {

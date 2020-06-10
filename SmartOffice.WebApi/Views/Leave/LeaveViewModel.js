@@ -394,10 +394,10 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
                         app.message("请选择结束日期");
                         return false;
                     }
-                    if (Common.Utilities.isEmpty(self.Leave.Cause())) {
-                        app.message("请输入请假事由");
-                        return false;
-                    }
+                    //if (Common.Utilities.isEmpty(self.Leave.Cause())) {
+                    //    app.message("请输入请假事由");
+                    //    return false;
+                    //}
                     if (self.Leave.LeaveHours() <= 0) {
                         app.message("请假时长不得小于等于0");
                         return false;

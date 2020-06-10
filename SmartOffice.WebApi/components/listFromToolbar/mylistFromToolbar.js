@@ -271,7 +271,7 @@ var myListFromToolbarViewModel = function (params) {
             console.log(fields);
             return fields;
         };
-        
+
         var myfields = self.TableType() === "jqGrid" ? getGridViewFields4JqGrid() : getGridViewFields();
         self.searchFields(myfields);
 

@@ -7,7 +7,7 @@
     }
 });
 define(['Enumerator', 'WorkRecordModel'],
-    function (Enumerator, WorkRecordModel, DataAuthorizationModel) {
+    function (Enumerator, WorkRecordModel) {
         var WorkRecordViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -27,12 +27,6 @@ define(['Enumerator', 'WorkRecordModel'],
             //有需要保存的数据
             self.isSave = myModel.Status;
 
-            //数据权限
-            var myDataAuthor = new DataAuthorizationModel();
-
-            //数据权限对象
-            self.DataAuthorization = new myDataAuthor.DataAuthorization({});
-
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
@@ -50,7 +44,90 @@ define(['Enumerator', 'WorkRecordModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    //
+                    var docEntry = options.baseObject.DocEntry;
+                    switch (options.Method) {
+                        case "Search":
+                            {
+                                var criteria = {
+                                    type: options.Method,
+                                    Parameter: {
+                                        Conditions: [
+                                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry }
+                                        ]
+                                    }
+                                };
+                                Common.Utilities.ajax("api/WorkRecord/GetRecords", JSON.stringify(criteria), function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        Common.Utilities.InitNewObject(myModel.WorkRecord, response.data[0], self.WorkRecord);
+                                        self.WorkRecord.DataFrom("BackStage");
+                                        self.WorkRecord.UIStatus("New");
+                                        self.WorkRecord.CheckType("Repair");
+                                        self.WorkRecord.CreatorId(app.user.userId());
+                                        self.WorkRecord.Creator(app.user.userName());
+                                        self.WorkRecord.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                                    }
+                                    flagData(true);
+                                }, function (error) {
+                                    flagData(false);
+                                    app.message(error);
+                                });
+                            }
+                            break;
+                        case "SearchApproved":
+                            {
+                                console.log(options.baseObject);
+                                console.log(options);
+                                var criteria2 = {
+                                    type: options.Method,
+                                    Parameter: {
+                                        Conditions: [
+                                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                                        ]
+                                    }
+                                };
+                                Common.Utilities.ajax("api/WorkRecord/GetRecords", JSON.stringify(criteria2), function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        Common.Utilities.InitNewObject(myModel.WorkRecord, response.data[0], self.WorkRecord);
+                                        self.WorkRecord.UIStatus("New");
+                                        self.WorkRecord.CheckType("Repair");
+                                        self.WorkRecord.CreatorId(app.user.userId());
+                                        self.WorkRecord.Creator(app.user.userName());
+                                        self.WorkRecord.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                                    }
+                                    flagData(true);
+                                }, function (error) {
+                                    flagData(false);
+                                    app.message(error);
+                                });
+                            }
+                            break;
+                        case "Modify":
+                            {
+                                var criteria1 = {
+                                    type: options.Method,
+                                    Parameter: {
+                                        Conditions: [
+                                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry }
+                                        ]
+                                    }
+                                };
+                                Common.Utilities.ajax("api/WorkRecord/GetRecords", JSON.stringify(criteria1), function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        Common.Utilities.InitNewObject(myModel.WorkRecord, response.data[0], self.WorkRecord);
+                                        self.WorkRecord.UIStatus("Modify");
+                                        self.WorkRecord.UpdatorId(app.user.userId());
+                                        self.WorkRecord.Updator(app.user.userName());
+                                        self.WorkRecord.UpdateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                                    }
+                                    flagData(true);
+                                }, function (error) {
+                                    flagData(false);
+                                    app.message(error);
+                                });
+                            }
+                            break;
+                    }
+                    app.loading(false);
                 }
                 catch (e) {
                     app.message(e);
@@ -154,36 +231,6 @@ define(['Enumerator', 'WorkRecordModel'],
                 bindUIModel.CompanyName(app.user.companyname());
             };
 
-            /*HR作废*/
-            {
-                self.ValidateDataAuthorization = function () {
-                    var criteria = {
-                        type: "Search",
-                        Parameter: {
-                            Conditions: [
-                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                                { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "WorkRecord", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
-                            ]
-                        }
-                    };
-                    Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria), function (response) {
-                        if (response.RecordCount >= 1) {
-                            Common.Utilities.InitNewObject(myDataAuthor.DataAuthorization, response.data[0], self.DataAuthorization);
-                        }
-                    }, function (error) {
-                        throw error;
-                    });
-                };
-                self.APIController = function (obj) {
-                    self[obj()]();
-                };
-                self.HRCancel = function () {
-                    self.WorkRecord.ISHRCancel("Yes");
-                    self.cancelEvent();
-                };
-            }
-
             //事件处理
             {
                 //作废事件
@@ -226,39 +273,20 @@ define(['Enumerator', 'WorkRecordModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-
-
-                        if (Common.Utilities.isEmpty(self.WorkRecord.Hours())) {
-                            app.message("输入加班时长");
+                        if (Common.Utilities.isEmpty(self.WorkRecord.CheckDatetime())) {
+                            app.message("请输入打卡时间");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.WorkRecord.BeginDate())) {
-                            app.message("请选择开始日期");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.WorkRecord.EndDate())) {
-                            app.message("请输选择结束日期");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.WorkRecord.Cause())) {
-                            app.message("请输入加班事由");
+                        if (Common.Utilities.isEmpty(self.WorkRecord.DistanceToAim())) {
+                            app.message("请输入打卡距离");
                             return false;
                         }
                         self.WorkRecord.Canceled("No");
-                        Common.Utilities.ajax("api/WorkRecord/Save", ko.toJSON(self.WorkRecord),
+                        Common.Utilities.ajax("api/WorkRecord/OnlySave", ko.toJSON(self.WorkRecord),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-
                                     Common.Utilities.InitNewObject(myModel.WorkRecord, response.data, self.WorkRecord);
-                                    if (options.Method === "Search") {
-                                        app.loading(false);
-                                        self.isSave(false);
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.WorkRecord(response.data));
-                                        self.isSave(false);
-                                    }
                                     toastr.success('保存成功!');
                                     app.loading(false);
                                     if (options.callback) {
