@@ -260,7 +260,7 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                         Remarks: null,
                         UIStatus: "New"
                     };
-                    self.ScheduleLineGridView.addRow(obj);
+                    self.ScheduleLineGridView.addRow(obj, true);
                 } catch (e) {
                     app.message(e);
                 }

@@ -194,6 +194,9 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
                     {
                         //计算请假时长
                         ko.computed(function () {
+                            if ((self.Leave.ISHRCancel() === "Yes" || self.Leave.Canceled() === "Yes") && self.Leave.UIStatus() === "Modify") {
+                                return;
+                            }
                             if (!Common.Utilities.isEmpty(self.Leave.EndDate()) && !Common.Utilities.isEmpty(self.Leave.BeginDate()) && (self.Leave.UIStatus() === 'New' || self.Leave.UIStatus() === 'Modify')) {
                                 self.CalcTimeLength();
                             }
