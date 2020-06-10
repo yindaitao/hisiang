@@ -22,9 +22,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>-->
                                 <!-- /ko -->
-                                <!-- ko if:WorkRecord.Approve()==='No'||Common.Utilities.isEmpty(WorkRecord.Approve())||(WorkRecord.Approve()==='Yes'&&WorkRecord.ApproveStatus()==='Rejected')|| baseFrom()==='approveNote' -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
-                                <!-- /ko -->
                                 <!-- /ko-->
                             </div>
                             <div class="col-sm-6 text-right">

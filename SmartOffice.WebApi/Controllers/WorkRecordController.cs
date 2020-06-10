@@ -167,7 +167,26 @@ namespace SmartOffice.WebApi.Controllers
             }
         }
 
-
+        /// <summary>
+        /// 仅保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/WorkRecord/OnlySave")]
+        public WebApiResponse OnlySave(WorkRecord Entity)
+        {
+            try
+            {
+                var manager = new WorkRecordManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
 
         /// <summary>
         /// 逆地址编码(腾讯地图)

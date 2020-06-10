@@ -395,8 +395,6 @@ define(['Enumerator', 'WorkRecordModel', 'WorkRecordViewModel', 'DataAuthorizati
                     //        self.WorkRecordList().push(self.WorkRecord);
                     //    }
                     //});
-                    console.log("看集合");
-                    console.log(self.WorkRecordList());
                     var sp = self.WorkRecordList();
                     for (var item in sp) {
                         if (Common.Utilities.isEmpty(sp[item].UserName()) || Common.Utilities.isEmpty(sp[item].CheckDatetime()) || Common.Utilities.isEmpty(sp[item].CheckType())) {

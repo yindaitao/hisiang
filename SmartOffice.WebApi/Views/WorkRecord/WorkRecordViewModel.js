@@ -282,7 +282,7 @@ define(['Enumerator', 'WorkRecordModel'],
                             return false;
                         }
                         self.WorkRecord.Canceled("No");
-                        Common.Utilities.ajax("api/WorkRecord/SaveEntity", ko.toJSON(self.WorkRecord),
+                        Common.Utilities.ajax("api/WorkRecord/OnlySave", ko.toJSON(self.WorkRecord),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
