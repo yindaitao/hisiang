@@ -248,10 +248,11 @@
                                                                                 ,successCallback:uploadComplatedEvent">
                                         </my-upload>
 
-                                        <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'
-                                                                ,visible:Common.Utilities.isEmpty(Repayment.Attachments())===false}"
-                                                      params="element:'HtmlStringTemplate-imgshow'
-                                                                ,bindField:Repayment.Attachments"></my-imageshow>
+                                        <my-fileuri data-bind="visible:Common.Utilities.isEmpty(Repayment.Attachments())===false"
+                                                    params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:'查看凭据',
+                                                                                                bindFilePath:Repayment.Attachments">
+                                        </my-fileuri>
                                     </div>
                                 </div>
                             </div>
