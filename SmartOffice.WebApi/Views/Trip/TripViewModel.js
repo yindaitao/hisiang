@@ -116,6 +116,9 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
                     {
                         //计算时长
                         ko.computed(function () {
+                            if ((self.Trip.ISHRCancel() === "Yes" || self.Trip.Canceled() === "Yes") && self.Trip.UIStatus() === "Modify") {
+                                return;
+                            }
                             if (!Common.Utilities.isEmpty(self.Trip.EndDate()) && !Common.Utilities.isEmpty(self.Trip.BeginDate()) && (self.Trip.UIStatus() === 'New' || self.Trip.UIStatus() === 'Modify')) {
                                 self.CalcTimeLength();
                                 var endTime = self.Trip.EndDate();

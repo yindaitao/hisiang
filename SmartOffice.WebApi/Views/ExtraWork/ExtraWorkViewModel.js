@@ -144,6 +144,9 @@ define(['Enumerator', 'ExtraWorkModel','DataAuthorizationModel'],
                     {
                         //计算时长
                         ko.computed(function () {
+                            if ((self.ExtraWork.ISHRCancel() === "Yes" || self.ExtraWork.Canceled() === "Yes") && self.ExtraWork.UIStatus() === "Modify") {
+                                return;
+                            }
                             if (!Common.Utilities.isEmpty(self.ExtraWork.EndDate()) && !Common.Utilities.isEmpty(self.ExtraWork.BeginDate()) && flagData() === true && (self.ExtraWork.UIStatus() === 'New' || self.ExtraWork.UIStatus() === 'Modify')) {
                                 self.CalcTimeLength();
                                 /*var endTime = self.ExtraWork.EndDate();

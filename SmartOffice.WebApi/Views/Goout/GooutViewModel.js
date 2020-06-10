@@ -137,6 +137,9 @@ define(['Enumerator', 'GooutModel','DataAuthorizationModel'],
                     {
                         //计算外出时长
                         ko.computed(function () {
+                            if ((self.Goout.ISHRCancel() === "Yes" || self.Goout.Canceled() === "Yes") && self.Goout.UIStatus() === "Modify") {
+                                return;
+                            }
                             if (!Common.Utilities.isEmpty(self.Goout.EndDate()) && !Common.Utilities.isEmpty(self.Goout.BeginDate()) && (self.Goout.UIStatus() === 'New' || self.Goout.UIStatus() === 'Modify')) {
                                 self.CalcTimeLength();
                                 var endTime = self.Goout.EndDate();

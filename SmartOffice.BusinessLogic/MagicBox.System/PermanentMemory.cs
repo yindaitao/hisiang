@@ -520,6 +520,34 @@ namespace MagicBox.BusinessLogic
                             {
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
                                     var request = (bo as ILeave);
+                                    #region 如果已经作废就不用再审批
+                                    if (request.Canceled == Core.Data.Enumerator.emYesOrNo.Yes || request.ISHRCancel == Core.Data.Enumerator.emYesOrNo.Yes)
+                                    {
+                                        var _criAPN = new Criteria();
+                                        var _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "DocEntry";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.ApproveNoteEntry;
+                                        _conAPN.Relationship = Relationship.AND;
+                                        _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "BusinessOrderNo";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.DocEntry;
+                                        var _retAPN = parser.Search<ApprovalOrder>(_criAPN);
+                                        if (_retAPN.ResultFlag)
+                                        {
+                                            var etyAPN = _retAPN.BusinessObjects.FirstOrDefault();
+                                            if (!string.IsNullOrEmpty(etyAPN.DocEntry.ToString()))
+                                            {
+                                                etyAPN.UIStatus = MagicBoxEnumerator.emUIStatus.Modify;
+                                                etyAPN.Canceled = Core.Data.Enumerator.emYesOrNo.Yes;
+                                                parser.Save<ApprovalOrder>(etyAPN);
+                                            }
+                                        }
+                                        throw new Exception("已作废无需审批,请刷新列表继续其他审批");
+                                    }
+                                    #endregion
+
                                     #region 存休减量处理
                                     if (request.IsChangeShifts == Core.Data.Enumerator.emYesOrNo.Yes)
                                     {
@@ -624,7 +652,7 @@ namespace MagicBox.BusinessLogic
                                     {
                                         throw new Exception(request.HolidayTypeName + "对象为空");
                                     }
-                                    if (entityHT.isSalary== Core.Data.Enumerator.emYesOrNo.Yes)
+                                    if (entityHT.isSalary == Core.Data.Enumerator.emYesOrNo.Yes)
                                     {
                                         #region 剩余假期计算(剩余量减去本次请假总量)
                                         var cri2 = new Criteria();
@@ -804,6 +832,35 @@ namespace MagicBox.BusinessLogic
                             {
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
                                     var request = (bo as IGoout);
+                                    #region 如果已经作废就不用再审批
+                                    if (request.Canceled == Core.Data.Enumerator.emYesOrNo.Yes || request.ISHRCancel == Core.Data.Enumerator.emYesOrNo.Yes)
+                                    {
+                                        var _criAPN = new Criteria();
+                                        var _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "DocEntry";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.ApproveNoteEntry;
+                                        _conAPN.Relationship = Relationship.AND;
+                                        _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "BusinessOrderNo";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.DocEntry;
+                                        var _retAPN = parser.Search<ApprovalOrder>(_criAPN);
+                                        if (_retAPN.ResultFlag)
+                                        {
+                                            var etyAPN = _retAPN.BusinessObjects.FirstOrDefault();
+                                            if (!string.IsNullOrEmpty(etyAPN.DocEntry.ToString()))
+                                            {
+                                                etyAPN.UIStatus = MagicBoxEnumerator.emUIStatus.Modify;
+                                                etyAPN.Canceled = Core.Data.Enumerator.emYesOrNo.Yes;
+                                                parser.Save<ApprovalOrder>(etyAPN);
+                                            }
+                                        }
+                                        throw new Exception("已作废无需审批,请刷新列表继续其他审批");
+                                    }
+                                    #endregion
+
+
                                     request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
                                     request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
                                     var ret = parser.Save<IGoout>(request);
@@ -818,6 +875,34 @@ namespace MagicBox.BusinessLogic
                             {
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
                                     var request = (bo as ITrip);
+                                    #region 如果已经作废就不用再审批
+                                    if (request.Canceled == Core.Data.Enumerator.emYesOrNo.Yes || request.ISHRCancel == Core.Data.Enumerator.emYesOrNo.Yes)
+                                    {
+                                        var _criAPN = new Criteria();
+                                        var _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "DocEntry";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.ApproveNoteEntry;
+                                        _conAPN.Relationship = Relationship.AND;
+                                        _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "BusinessOrderNo";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.DocEntry;
+                                        var _retAPN = parser.Search<ApprovalOrder>(_criAPN);
+                                        if (_retAPN.ResultFlag)
+                                        {
+                                            var etyAPN = _retAPN.BusinessObjects.FirstOrDefault();
+                                            if (!string.IsNullOrEmpty(etyAPN.DocEntry.ToString()))
+                                            {
+                                                etyAPN.UIStatus = MagicBoxEnumerator.emUIStatus.Modify;
+                                                etyAPN.Canceled = Core.Data.Enumerator.emYesOrNo.Yes;
+                                                parser.Save<ApprovalOrder>(etyAPN);
+                                            }
+                                        }
+                                        throw new Exception("已作废无需审批,请刷新列表继续其他审批");
+                                    }
+                                    #endregion
+                                    
                                     request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
                                     request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
                                     var ret = parser.Save<ITrip>(request);
@@ -832,6 +917,33 @@ namespace MagicBox.BusinessLogic
                             {
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
                                     var request = (bo as IExtraWork);
+                                    #region 如果已经作废就不用再审批
+                                    if (request.Canceled == Core.Data.Enumerator.emYesOrNo.Yes || request.ISHRCancel == Core.Data.Enumerator.emYesOrNo.Yes)
+                                    {
+                                        var _criAPN = new Criteria();
+                                        var _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "DocEntry";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.ApproveNoteEntry;
+                                        _conAPN.Relationship = Relationship.AND;
+                                        _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "BusinessOrderNo";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.DocEntry;
+                                        var _retAPN = parser.Search<ApprovalOrder>(_criAPN);
+                                        if (_retAPN.ResultFlag)
+                                        {
+                                            var etyAPN = _retAPN.BusinessObjects.FirstOrDefault();
+                                            if (!string.IsNullOrEmpty(etyAPN.DocEntry.ToString()))
+                                            {
+                                                etyAPN.UIStatus = MagicBoxEnumerator.emUIStatus.Modify;
+                                                etyAPN.Canceled = Core.Data.Enumerator.emYesOrNo.Yes;
+                                                parser.Save<ApprovalOrder>(etyAPN);
+                                            }
+                                        }
+                                        throw new Exception("已作废无需审批,请刷新列表继续其他审批");
+                                    }
+                                    #endregion
                                     #region 存休增量处理
                                     if (request.Compensate == SmartOffice.Enumerator.emCompensate.Rest)
                                     {
