@@ -87,6 +87,7 @@ namespace SmartOffice.BusinessLogic
                 collection.Attachments = Entity.Attachments;
                 //生成的收款单获取对应付款单的备注
                 collection.Remarks = Entity.Remarks;
+                collection.OtherTip = Entity.OtherTip;
 
                 var cm = new CollectionManager();
                 return cm.Save(collection, currentUserId, parser);
