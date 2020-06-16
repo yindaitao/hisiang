@@ -235,7 +235,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     colModels.push({ name: item.Name, index: item.Name, width: 80, align: "center", frozen: true, hidden: true });
                                 }
                                 else {
-                                    colModels.push({ name: item.Name, index: item.Name, width: 80, align: "right", sorttype: "float" });
+                                    colModels.push({ name: item.Name, index: item.Name, width: 110, align: "right", sorttype: "float" });
                                 }
                             });
                             self.fields([]);
@@ -1444,7 +1444,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                         RemarksText = "";
                                         for (var _item in newItem) {
                                             AimTotal += parseFloat(newItem[_item]);
-                                            RemarksText += _item + ',';
+                                            //RemarksText += _item + ',';
                                         }
                                         if (AimTotal > 0) {
                                             var _newItem = {};
@@ -1472,7 +1472,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                         RemarksText1 = "";
                                         for (var _item1 in newItem) {
                                             AimTotal1 += parseFloat(newItem[_item1]);
-                                            RemarksText1 += _item1 + ',';
+                                            //RemarksText1 += _item1 + ',';
                                         }
                                         if (AimTotal1 > 0) {
                                             _newItem = {};
@@ -1532,8 +1532,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 var RTCode = "";
                                 var RTName = "";
 
-                                RemarksText = "【" + self.currentYearMonth() + "】" + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
-                                RemarksText1 = "【" + self.currentYearMonth() + "】" + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
+                                //RemarksText = "【" + self.currentYearMonth() + "】" + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
+                                //RemarksText1 = "【" + self.currentYearMonth() + "】" + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
                                 try {
                                     app.loading(true);
                                     self.selectInvCompanyNew(obj, AimArrData, AimArrData1, RemarksText, RemarksText1, CTCode, CTName, RTCode, RTName, Type, selectedData.IsRemarkDetail, selectedData.FieldCode);
@@ -1764,7 +1764,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     try {
                         var RequestRemark = ""; var Arr = [];
                         RequestRemark = "";
-                        RequestRemark = '【' + self.currentInvCompanyName() + '】,' + RemarksText;
+                        //RequestRemark = '【' + self.currentInvCompanyName() + '】,' + RemarksText;
                         Arr = [];
                         if (AimArrData.length >= 1) {
                             ko.utils.arrayForEach(AimArrData, function (_item, _index) {
@@ -1850,7 +1850,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                         };
                                         var searchRequest1 = Common.Utilities.ajaxAsync("api/ReimbursementRequest/GetRecords", criteria1);
                                         if (searchRequest1.RecordCount <= 0) {
-                                            self.OpenRequestForm(obj, Arr, RequestRemark + "【私人记账】" + detailRemark, CTCode, CTName, RTCode, RTName, Type, self.currentInvCompanyId(), self.currentInvCompanyName(), IsRemarkDetail, "Private", BelongToUsers.data[0]);
+                                            self.OpenRequestForm(obj, Arr, RequestRemark + detailRemark, CTCode, CTName, RTCode, RTName, Type, self.currentInvCompanyId(), self.currentInvCompanyName(), IsRemarkDetail, "Private", BelongToUsers.data[0]);
                                         } else {
                                             toastr.error("【私人记账】" + self.currentYearMonth() + "," + Arr[0]["公司"] + "," + Arr[0]["CostTypeName"] + ",挂账人【" + BelongToUsers.data[0].EmployeeName + "】已添加报销单");
                                         }
@@ -1882,7 +1882,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                             };
                                             var searchRequest1 = Common.Utilities.ajaxAsync("api/ReimbursementRequest/GetRecords", criteria1);
                                             if (searchRequest1.RecordCount <= 0) {
-                                                self.OpenRequestForm(obj, SameBelongUser, RequestRemark + "【私人记账】" + detailRemark, CTCode, CTName, RTCode, RTName, Type, self.currentInvCompanyId(), self.currentInvCompanyName(), IsRemarkDetail, "Private", itm);
+                                                self.OpenRequestForm(obj, SameBelongUser, RequestRemark+ detailRemark, CTCode, CTName, RTCode, RTName, Type, self.currentInvCompanyId(), self.currentInvCompanyName(), IsRemarkDetail, "Private", itm);
                                             } else {
                                                 toastr.error("【私人记账】" + self.currentYearMonth() + "," + Arr[0]["公司"] + "," + Arr[0]["CostTypeName"] + ",挂账人【" + itm.EmployeeName + "】已添加报销单");
                                             }

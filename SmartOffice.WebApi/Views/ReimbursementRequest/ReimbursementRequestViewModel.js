@@ -123,7 +123,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     if (options.baseObject.FromType === "Common") {
                                         self.ReimbursementRequest.ReimbursementType("Share");
                                         self.ReimbursementRequest.ShareType("Part");
-                                        
+
                                     }
                                     if (options.baseObject.FromType === "Private") {
                                         self.ReimbursementRequest.ReimbursementType("Person");
@@ -177,8 +177,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             });
                                         }
                                         if (options.baseObject.FromType === "Private") {
-                                            let strRemark = "," + item["员工"] + ":" + totalAmount;
-                                            strRemark = self.ReimbursementRequest.Remarks() + strRemark;
+                                            let strRemark = item["员工"] + ":" + totalAmount + "   ,";
+                                            strRemark = strRemark.toString().substr(0, strRemark.length - 1);
+                                            strRemark = self.ReimbursementRequest.Remarks() + "   " + strRemark;
                                             self.ReimbursementRequest.Remarks(strRemark);
                                         }
                                     });
