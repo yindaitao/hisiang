@@ -311,6 +311,8 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                 self.Collection.Canceled("No");
                                 self.Collection.Closed("Yes");
                                 self.Collection.DocStatus("Close");
+                                self.Collection.UpdatorId(app.user.userId());
+                                self.Collection.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.Collection.FinalState("Finish");
                                 if (self.Collection.UIStatus() !== 'New') {
                                     self.Collection.UIStatus("Modify");
