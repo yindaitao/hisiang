@@ -47,7 +47,7 @@
     </Table>
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="MasterData" ObjectCode="BD_AcctPeriod" ObjectName="税码" TableName="BD_AcctPeriod" NameSpace="BD_AcctPeriod" IsLog="Yes" IsUsed="Yes">
+    <Object ObjectType="MasterData" ObjectCode="BD_AcctPeriod" ObjectName="税码" TableName="BD_AcctPeriod" NameSpace="BD_AcctPeriod" IsLog="Yes" IsUsed="">
     </Object>
   </ObjectStructure>
 </DataStructure>
