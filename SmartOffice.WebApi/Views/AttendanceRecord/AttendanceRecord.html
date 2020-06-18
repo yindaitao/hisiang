@@ -73,6 +73,7 @@
                                             <th width="100" data-field="InvCompanyName">记账公司</th>
                                             <td width="70" data-field="SickLeave">病假(次)</td>
                                             <th width="70" data-field="PersonalLeave">事假(次)</th>
+                                            <th width="70" data-field="SalaryLeave">带薪假(次)</th>
                                             <th width="70" data-field="Absence">旷工</th>
                                             <th width="70" data-field="Late">迟到</th>
                                             <th width="70" data-field="Early">早退</th>
@@ -127,6 +128,9 @@
                                             </td>
                                             <td width="70" data-bind="text:PersonalLeave">
                                                 <input class="form-control input-xs" type="text" placeholder="事假" data-bind="value:PersonalLeave,valueUpdate:'afterkeydown'">
+                                            </td>
+                                            <td width="70" data-bind="text:SalaryLeave">
+                                                <input class="form-control input-xs" type="text" placeholder="带薪假" data-bind="value:SalaryLeave,valueUpdate:'afterkeydown'">
                                             </td>
                                             <td width="70" data-bind="text:Absence">
                                                 <input class="form-control input-xs" type="text" placeholder="旷工" data-bind="value:Absence,valueUpdate:'afterkeydown'">

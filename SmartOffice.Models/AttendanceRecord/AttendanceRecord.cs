@@ -373,6 +373,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 带薪假
+        /// </summary>
+        [PropertyMapping(FieldName = "SalaryLeave", DbType = typeof(Decimal))]
+        public System.Decimal? SalaryLeave
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("SalaryLeave"); }
+            set { this.SetPropertyValue<System.Decimal?>("SalaryLeave", value); }
+        }
+        
+        /// <summary>
         /// 旷工
         /// </summary>
         [PropertyMapping(FieldName = "Absence", DbType = typeof(Decimal))]
