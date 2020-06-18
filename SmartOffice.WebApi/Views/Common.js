@@ -37,7 +37,6 @@ Common.BusinessLogic = new function () {
     var invoiceInfoSetValue = function (line, fileObject) {
         line.Imgs(fileObject.filePath);
         line.ImgName(fileObject.rawFileName);
-        console.log("设置数据invoiceInfoSetValue");
         if (Common.Utilities.isEmpty(fileObject.invoiceResult) === false) {
             var invoice = JSON.parse(fileObject.invoiceResult);
             console.log(line.ObjectType());
