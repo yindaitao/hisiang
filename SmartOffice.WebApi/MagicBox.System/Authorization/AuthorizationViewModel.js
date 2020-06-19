@@ -329,9 +329,11 @@ define(['Enumerator', 'UserModel',
                                         //getUserAuth(newLine);
                                     });
 
-                                    app.loading(false);
                                 }
-
+                                else {
+                                    app.message('无此用户');
+                                }
+                                app.loading(false);
                             },
                             function (err) {
                                 app.message(err);
