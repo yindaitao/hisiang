@@ -766,16 +766,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
-                                        console.log("报销金额");
-                                        console.log(self.ReimbursementRequest.ReimbursementAmount());
-                                        console.log("选中的这个单据的未清金额");
-                                        console.log(selectedData.OpenAmount);
-                                        console.log("报销总额");
-                                        console.log(self.sum.costAmountTotal());
-                                        console.log("冲销总额");
-                                        console.log(self.sum.writeOffAmountTotal());
-                                        console.log("报销总额减冲销总额");
-                                        console.log(self.sum.costAmountTotal() - self.sum.writeOffAmountTotal());
 
                                         var amount = 0;
                                         if (self.ReimbursementRequest.ReimbursementAmount() <= selectedData.OpenAmount && self.ReimbursementRequest.ReimbursementRequestLines().length === 0) {

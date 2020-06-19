@@ -20,7 +20,12 @@ namespace SmartOffice.Models
         /// 基础单据
         /// </summary>
         System.String  BaseEntry { get; set; }
-        
+
+        /// <summary>
+        /// 上次余额（是指的本次冲销之前这笔借款的余额）
+        /// </summary>
+        System.Decimal OpenAmount { get; set; }
+
         /// <summary>
         /// 还款金额
         /// </summary>
