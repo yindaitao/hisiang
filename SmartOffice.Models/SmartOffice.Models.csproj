@@ -94,6 +94,8 @@
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHoliday.cs" />
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLine.cs" />
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLines.cs" />
+    <Compile Include="BD_AcctPeriod\BD_AcctPeriod.cs" />
+    <Compile Include="BD_AcctPeriod\IBD_AcctPeriod.cs" />
     <Compile Include="CollectionRequest\CollectionRequest.cs" />
     <Compile Include="CollectionRequest\CollectionRequestLine.cs" />
     <Compile Include="CollectionRequest\CollectionRequestLines.cs" />
