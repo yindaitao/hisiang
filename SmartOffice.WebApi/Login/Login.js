@@ -4,11 +4,12 @@
     paths: {
         Platform: "/Platform/PlatformManager",
         ChooseFormList: "/components/ChooseFormList/ChooseFormList",
+        ExportExcelForm: "/components/ExportExcelForm/ExportExcelForm",
         ImageListShow: '/components/ImageListShow/ImageListShow'
     }
 });
-define(["Platform", "ChooseFormList", "/components/ChooseFormList/ChooseFormListManager.js", "ImageListShow", "/components/ImageListShow/ImageListShowManager.js", "/Common/md5encrypt.js"],
-    function (Platform, ChooseFormList, ImageListShow) {
+define(["Platform", "ChooseFormList","ExportExcelForm", "/components/ChooseFormList/ChooseFormListManager.js", "/components/ExportExcelForm/ExportExcelFormManager.js", "ImageListShow", "/components/ImageListShow/ImageListShowManager.js", "/Common/md5encrypt.js"],
+    function (Platform, ChooseFormList, ExportExcelForm, ImageListShow) {
         return function Login(app) {
             var self = this;
             self.UserName = ko.observable().extend({ required: true });
