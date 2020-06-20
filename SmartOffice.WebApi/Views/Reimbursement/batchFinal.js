@@ -199,6 +199,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                     self.selectedList()[d].Canceled("No");
                                     self.selectedList()[d].Closed("Yes");
                                     self.selectedList()[d].DocStatus("Close");
+                                    self.selectedList()[d].UpdatorId(app.user.userId());
+                                    self.selectedList()[d].UpdateDate(new Date().format("yyyy-MM-dd"));
                                     self.selectedList()[d].FinalState("Finish");
                                     self.selectedList()[d].UIStatus("Modify");
                                 }
@@ -832,6 +834,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                     self.Reimbursement.BankAccount(selectedData.Account);
                                     self.Reimbursement.CommiessionCurrency(selectedData.Currency);
                                     self.Reimbursement.VoucherNo(selectedData.VoucherRoleO);
+                                    self.Reimbursement.PayDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -840,6 +843,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewViewModel'],
                                         self.Reimbursement.BankAccount(null);
                                         self.Reimbursement.CommiessionCurrency(null);
                                         self.Reimbursement.VoucherNo(null);
+                                        self.Reimbursement.PayDate(null);
                                     }
                                 }
                             };

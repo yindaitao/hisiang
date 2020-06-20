@@ -255,6 +255,8 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel'],
                                 self.Payment.Canceled("No");
                                 self.Payment.Closed("Yes");
                                 self.Payment.DocStatus("Close");
+                                self.Payment.UpdatorId(app.user.userId());
+                                self.Payment.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.Payment.FinalState("Finish");
                                 self.Payment.UIStatus("Modify");
                                 self.saveEvent();

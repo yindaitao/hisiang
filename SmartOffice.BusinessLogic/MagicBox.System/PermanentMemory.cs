@@ -118,6 +118,7 @@ namespace MagicBox.BusinessLogic
                                         newItem.LineNum = item.LineNum;
                                         newItem.Remarks = item.Remarks;
                                         newItem.Amount = item.Amount;
+                                        newItem.OpenAmount = item.OpenAmount;
                                         newItem.BaseType = item.BaseType;
                                         newItem.BaseEntry = item.BaseEntry;
                                     }

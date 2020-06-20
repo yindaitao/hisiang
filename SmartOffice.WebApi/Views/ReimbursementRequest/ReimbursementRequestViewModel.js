@@ -1,4 +1,5 @@
-﻿require.config({
+﻿
+require.config({
     //版本号 => 日期
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
@@ -765,16 +766,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
-                                        console.log("报销金额");
-                                        console.log(self.ReimbursementRequest.ReimbursementAmount());
-                                        console.log("选中的这个单据的未清金额");
-                                        console.log(selectedData.OpenAmount);
-                                        console.log("报销总额");
-                                        console.log(self.sum.costAmountTotal());
-                                        console.log("冲销总额");
-                                        console.log(self.sum.writeOffAmountTotal());
-                                        console.log("报销总额减冲销总额");
-                                        console.log(self.sum.costAmountTotal() - self.sum.writeOffAmountTotal());
 
                                         var amount = 0;
                                         if (self.ReimbursementRequest.ReimbursementAmount() <= selectedData.OpenAmount && self.ReimbursementRequest.ReimbursementRequestLines().length === 0) {
@@ -1301,6 +1292,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         self.ReimbursementRequest.Creator(app.user.userName());
                         self.ReimbursementRequest.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                         self.ReimbursementRequest.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                        //如果不清除这三个字段，复制出来的单据会获取到被复制的单据的修改时间，修改人
+                        self.ReimbursementRequest.Updator("");
+                        self.ReimbursementRequest.UpdatorId("");
+                        self.ReimbursementRequest.UpdateDate("");
 
                         self.ReimbursementRequest.CompanyId(app.user.company());
                         self.ReimbursementRequest.CompanyName(app.user.companyname());
@@ -2270,12 +2265,18 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         line.VatCode(selectedData.Code);
                                         line.VatName(selectedData.Name);
                                         line.VatRate(selectedData.Rate);
+                                        if (!Common.Utilities.isEmpty(line.Amount())) {
+                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() * line.VatRate()).Digits2());
+                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() * (1 - line.VatRate())).Digits2());
+                                        }
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                             line.VatCode(null);
                                             line.VatName(null);
                                             line.VatRate(null);
+                                            line.AmountVat(null);
+                                            line.AmountBeforeVat(null);
                                         }
                                     }
                                 };
@@ -2292,6 +2293,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     line.VatCode(null);
                                     line.VatName(null);
                                     line.VatRate(null);
+                                    line.AmountVat(null);
+                                    line.AmountBeforeVat(null);
                                     return;
                                 }
                                 app.loading(true);
@@ -2313,6 +2316,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         line.VatCode(response.data[0].Code);
                                         line.VatName(response.data[0].Name);
                                         line.VatRate(response.data[0].Rate);
+                                        if (!Common.Utilities.isEmpty(line.Amount())) {
+                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() * line.VatRate()).Digits2());
+                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() * (1 - line.VatRate())).Digits2());
+                                        }
                                     } else {
                                         self.selectedVatEvent(line, conditions);
                                     }
@@ -2320,6 +2327,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     line.VatCode(null);
                                     line.VatName(null);
                                     line.VatRate(null);
+                                    line.AmountVat(null);
+                                    line.AmountBeforeVat(null);
                                     app.message("您输入的值不存在，请重新输入");
                                 }
                             }
