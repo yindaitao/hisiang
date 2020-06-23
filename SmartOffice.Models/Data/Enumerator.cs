@@ -1514,6 +1514,53 @@ namespace SmartOffice
             Credit,
 
         }
+        /// <summary>
+        /// 凭证扩展分类
+        /// </summary>
+        public enum emJeExtType
+        {
+
+            [Value("G")]
+            [Description("普通凭证")]
+            GeneralJE,
+
+            [Value("L")]
+            [Description("损益结转")]
+            GainOrLoss,
+
+        }
+
+        /// <summary>
+        /// 入账期依据
+        /// </summary>
+        public enum emPostingBy
+        {
+
+            [Value("B")]
+            [Description("业务日期")]
+            Business,
+
+            [Value("F")]
+            [Description("财务日期s")]
+            Finance,
+
+        }
+
+        /// <summary>
+        /// 借贷方向
+        /// </summary>
+        public enum emDeCr
+        {
+
+            [Value("D")]
+            [Description("借方")]
+            Debit,
+
+            [Value("C")]
+            [Description("贷方")]
+            Credit,
+
+        }
     }
 }
 

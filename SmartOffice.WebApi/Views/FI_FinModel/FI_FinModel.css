@@ -1,0 +1,25 @@
+﻿
+.FI_FinModelList {
+    width: 700px;
+}
+
+.FI_FinModelList-gridview {
+    height: 460px;
+}
+
+.FI_FinModel-frame {
+    width: 800px;
+}
+
+.FI_FinModelLines-gridview {
+    height: 150px;
+}
+
+.FI_FinModelStatements-gridview {
+    height: 150px;
+}
+
+.FI_FinModelImage {
+    height: 92px !important;
+    width: 92px !important;
+}

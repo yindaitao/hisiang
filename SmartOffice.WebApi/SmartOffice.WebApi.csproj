@@ -396,6 +396,11 @@
     <Content Include="Views\FI_Acco\FI_AccoList.html" />
     <Content Include="Views\FI_Acco\FI_AccoListViewModel.js" />
     <Content Include="Views\FI_Acco\FI_AccoViewModel.js" />
+    <Content Include="Views\FI_FinModel\FI_FinModel.css" />
+    <Content Include="Views\FI_FinModel\BusinessPartner.html" />
+    <Content Include="Views\FI_FinModel\FI_FinModelList.html" />
+    <Content Include="Views\FI_FinModel\BusinessPartnerListViewModel.js" />
+    <Content Include="Views\FI_FinModel\BusinessPartnerViewModel.js" />
     <Content Include="Views\Knowladge\Knowladge.css" />
     <Content Include="Views\Knowladge\Knowladge.html" />
     <Content Include="Views\Knowladge\KnowladgeList.html" />
@@ -443,6 +448,7 @@
     <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\EveryUserDayScheduleLogModel.js" />
     <Content Include="Views\Models\FI_AccoModel.js" />
+    <Content Include="Views\Models\FI_FinModelModel.js" />
     <Content Include="Views\Models\JESettingCashFlowModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
     <Content Include="Views\Models\JESimulationDataModel.js" />

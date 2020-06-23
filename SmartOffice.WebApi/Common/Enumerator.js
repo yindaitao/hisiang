@@ -682,5 +682,21 @@ var Enumerator = {
         { Code: "Debit", Value: "D", Name: "借方", },
         { Code: "Credit", Value: "C", Name: "贷方", },
     ]),
+    //借贷方向
+    emDeCr: ko.observableArray([
+        { Code: "Debit", Value: "D", Name: "借方", },
+        { Code: "Credit", Value: "C", Name: "贷方", },
+    ]),
+    //凭证扩展分类
+    emJeExtType: ko.observableArray([
+        { Code: "GeneralJE", Value: "G", Name: "普通凭证", },
+        { Code: "GainOrLoss", Value: "L", Name: "损益结转", },
+    ]),
+
+    //入账期依据
+    emPostingBy: ko.observableArray([
+        { Code: "Business", Value: "B", Name: "业务日期", },
+        { Code: "Finance", Value: "F", Name: "财务日期s", },
+    ]),
 };
 
