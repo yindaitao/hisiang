@@ -384,6 +384,21 @@ define([], function () {
 				}
 			}, self.PersonalLeave);
 			
+			//带薪假
+			self.SalaryLeave = ko.observable(entity.SalaryLeave);
+			self.SalaryLeave.subscribe(function (oldValue) {
+				//todo
+			}, self.SalaryLeave, "beforeChange");
+			self.SalaryLeave.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SalaryLeave);
+			
 			//旷工
 			self.Absence = ko.observable(entity.Absence);
 			self.Absence.subscribe(function (oldValue) {
@@ -1580,6 +1595,21 @@ define([], function () {
 					}
 				}
 			}, self.PersonalLeave);
+			
+			//带薪假
+			self.SalaryLeave = ko.observable(entity.SalaryLeave);
+			self.SalaryLeave.subscribe(function (oldValue) {
+				//todo
+			}, self.SalaryLeave, "beforeChange");
+			self.SalaryLeave.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SalaryLeave);
 			
 			//旷工
 			self.Absence = ko.observable(entity.Absence);
