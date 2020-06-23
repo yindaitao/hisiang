@@ -380,6 +380,9 @@
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />
     <Content Include="Scripts\zoomify\zoomify.min.js" />
+    <Content Include="Views\BD_AcctPeriod\BD_AcctPeriod.css" />
+    <Content Include="Views\BD_AcctPeriod\BD_AcctPeriodList.html" />
+    <Content Include="Views\BD_AcctPeriod\BD_AcctPeriodListViewModel.js" />
     <Content Include="Views\CollectionRequest\CollectionRequest.css" />
     <Content Include="Views\CollectionRequest\CollectionRequest.html" />
     <Content Include="Views\CollectionRequest\CollectionRequestList.html" />
@@ -388,6 +391,11 @@
     <Content Include="Views\EveryUserDayScheduleLog\EveryUserDayScheduleLog.css" />
     <Content Include="Views\EveryUserDayScheduleLog\EveryUserDayScheduleLogList.html" />
     <Content Include="Views\EveryUserDayScheduleLog\EveryUserDayScheduleLogListViewModel.js" />
+    <Content Include="Views\FI_Acco\FI_Acco.css" />
+    <Content Include="Views\FI_Acco\FI_Acco.html" />
+    <Content Include="Views\FI_Acco\FI_AccoList.html" />
+    <Content Include="Views\FI_Acco\FI_AccoListViewModel.js" />
+    <Content Include="Views\FI_Acco\FI_AccoViewModel.js" />
     <Content Include="Views\Knowladge\Knowladge.css" />
     <Content Include="Views\Knowladge\Knowladge.html" />
     <Content Include="Views\Knowladge\KnowladgeList.html" />
@@ -431,8 +439,10 @@
     <Content Include="Views\LeaveJobRequest\LeaveJobRequestListViewModel.js" />
     <Content Include="Views\LeaveJobRequest\LeaveJobRequestViewModel.js" />
     <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
+    <Content Include="Views\Models\BD_AcctPeriodModel.js" />
     <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\EveryUserDayScheduleLogModel.js" />
+    <Content Include="Views\Models\FI_AccoModel.js" />
     <Content Include="Views\Models\JESettingCashFlowModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
     <Content Include="Views\Models\JESimulationDataModel.js" />
@@ -1034,6 +1044,8 @@
   <ItemGroup>
     <Compile Include="ApplicationOAuthProvider.cs" />
     <Compile Include="Controllers\AccountingCompanyController.cs" />
+    <Compile Include="Controllers\FI_AccoController.cs" />
+    <Compile Include="Controllers\BD_AcctPeriodController.cs" />
     <Compile Include="Controllers\AttendanceRecordController.cs" />
     <Compile Include="Controllers\AvailableRemainHolidayController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />

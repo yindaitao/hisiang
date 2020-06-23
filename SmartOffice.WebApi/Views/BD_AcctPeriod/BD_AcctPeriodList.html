@@ -1,0 +1,112 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">会计期间</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="BD_AcctPeriodList">
+                        <div class="row">
+                            <!--<div class="col-sm-1">
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:Calendar">按公历</button>
+                            </div>-->
+                            <div class="col-sm-10">
+                                <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,newEvent:newEvent
+                                            ,deleteEvent:deleteEvent
+                                            ,searchEvent:searchEvent
+                                            ,isSave:isSave
+                                            ,saveEvent:saveEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
+                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
+                            </div>
+                        </div>
+
+                            <hr>
+                            <div class="row">
+                                <div id="HtmlStringTemplate-gridview" class="BD_AcctPeriodList-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="70" data-field="AcctYear">会计年度</th>
+                                                <th width="50" data-field="AcctPeriod">会计期</th>
+                                                <th width="120" data-field="BeginDateF">财务开始日期</th>
+                                                <th width="120" data-field="EndDateF">财务结束日期</th>
+                                                <th width="120" data-field="BeginDateB">业务开始日期</th>
+                                                <th width="120" data-field="EndDateB">业务结束日期</th>
+                                                <th width="120" data-field="Remarks">备注</th>
+                                                <th width="80" data-field="Creator">创建人</th>
+                                                <th width="80" data-field="CreateDate">创建时间</th>
+                                                <th width="80" data-field="Updator">修改人</th>
+                                                <th width="80" data-field="UpdateDate">修改时间</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:BD_AcctPeriodList">
+                                            <tr>
+                                                <td width="30" data-bind="text:$index()+1"></td>
+
+
+                                                <td width="70">
+                                                    <input type="text" placeholder="会计年度" class="form-control input-sm"
+                                                           data-bind="value:AcctYear,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
+                                                </td>
+                                                <td width="50">
+                                                    <input type="text" placeholder="会计期" class="form-control input-sm"
+                                                           data-bind="value:AcctPeriod,valueUpdate: 'afterkeydown'">
+                                                </td>
+                                                <td width="120">
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1-'+($index()+1)
+                                                                                 ,bindField:BeginDateF
+                                                                                 ,bindTitle:'财务开始日期'">
+                                                    </my-inputdatebox>
+                                                </td>
+                                                <td width="120">
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2-'+($index()+1)
+                                                                                 ,bindField:EndDateF
+                                                                                 ,bindTitle:'财务结束日期'">
+                                                    </my-inputdatebox>
+                                                </td>
+                                                <td width="120">
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1)
+                                                                                 ,bindField:BeginDateB
+                                                                                 ,bindTitle:'业务开始日期'">
+                                                    </my-inputdatebox>
+                                                </td>
+                                                <td width="120">
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox4-'+($index()+1)
+                                                                                 ,bindField:EndDateB
+                                                                                 ,bindTitle:'业务结束日期'">
+                                                    </my-inputdatebox>
+                                                </td>
+                                                <td width="120">
+                                                    <input type="text" placeholder="备注" class="form-control input-sm"
+                                                           data-bind="value:Remarks,valueUpdate: 'afterkeydown'">
+                                                </td>
+                                                <td width="80" data-bind="text:Creator"></td>
+                                                <td width="80" data-bind="text:CreateDate"></td>
+                                                <td width="80" data-bind="text:Updator"></td>
+                                                <td width="80" data-bind="text:UpdateDate"></td>
+
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

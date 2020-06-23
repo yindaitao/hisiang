@@ -1427,6 +1427,93 @@ namespace SmartOffice
             Day,
 
         }
+        /// <summary>
+        /// 科目分类
+        /// </summary>
+        public enum emActType
+        {
+
+            [Value("P")]
+            [Description("资产")]
+            Property,
+
+            [Value("L")]
+            [Description("负债")]
+            Liabilities,
+
+            [Value("C")]
+            [Description("共同类")]
+            Common,
+
+            [Value("O")]
+            [Description("所有者权益")]
+            OwnersEquity,
+
+            [Value("S")]
+            [Description("成本")]
+            Cost,
+
+            [Value("G")]
+            [Description("损益")]
+            GainOrLoss,
+
+            [Value("B")]
+            [Description("表外")]
+            OffBalanceSheet,
+
+        }
+
+        /// <summary>
+        /// 科目特征
+        /// </summary>
+        public enum emActFeat
+        {
+
+            [Value("B")]
+            [Description("现金银行")]
+            CashBank,
+
+            [Value("Q")]
+            [Description("数量")]
+            Quantity,
+
+            [Value("C")]
+            [Description("客户")]
+            Client,
+
+            [Value("S")]
+            [Description("供应商")]
+            Supplier,
+
+            [Value("P")]
+            [Description("个人")]
+            Person,
+
+            [Value("G")]
+            [Description("一般")]
+            General,
+
+        }
+
+        /// <summary>
+        /// 余额方向
+        /// </summary>
+        public enum emBalaDire
+        {
+
+            [Value("B")]
+            [Description("两性")]
+            Both,
+
+            [Value("D")]
+            [Description("借方")]
+            Debit,
+
+            [Value("C")]
+            [Description("贷方")]
+            Credit,
+
+        }
     }
 }
 

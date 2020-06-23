@@ -75,6 +75,8 @@
         RewardListViewModel: "Views/Reward/RewardListViewModel",
         LeaveJobRequestListViewModel: "Views/LeaveJobRequest/LeaveJobRequestListViewModel",
         EveryUserDayScheduleLogListViewModel: "Views/EveryUserDayScheduleLog/EveryUserDayScheduleLogListViewModel",
+        BD_AcctPeriodListViewModel: "Views/BD_AcctPeriod/BD_AcctPeriodListViewModel",
+        FI_AccoListViewModel: "Views/FI_Acco/FI_AccoListViewModel",
     }
 });
 define([
@@ -151,6 +153,8 @@ define([
     'RewardListViewModel',
     'LeaveJobRequestListViewModel',
     'EveryUserDayScheduleLogListViewModel',
+    'BD_AcctPeriodListViewModel',
+    'FI_AccoListViewModel',    
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -225,7 +229,9 @@ define([
     KnowladgeListViewModel,
     RewardListViewModel,
     LeaveJobRequestListViewModel,
-    EveryUserDayScheduleLogListViewModel
+    EveryUserDayScheduleLogListViewModel,
+    BD_AcctPeriodListViewModel,
+    FI_AccoListViewModel
 ) {
     return new function () {
         var self = this;
@@ -1157,6 +1163,31 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/EveryUserDayScheduleLog/EveryUserDayScheduleLogList.html",
                         factory: EveryUserDayScheduleLogListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "BD_AcctPeriodList":
+                    //会计期间
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/BD_AcctPeriod/BD_AcctPeriodList.html",
+                        factory: BD_AcctPeriodListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                    
+                case "FI_AccoList":
+                    //会计科目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/FI_Acco/FI_AccoList.html",
+                        factory: FI_AccoListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
