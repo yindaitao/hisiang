@@ -656,5 +656,31 @@ var Enumerator = {
         { Code: "Hour", Value: "H", Name: "小时", },
         { Code: "Day", Value: "D", Name: "天", },
     ]),
+    emActType: ko.observableArray([
+        { Code: "Property", Value: "P", Name: "资产", },
+        { Code: "Liabilities", Value: "L", Name: "负债", },
+        { Code: "Common", Value: "C", Name: "共同类", },
+        { Code: "OwnersEquity", Value: "O", Name: "所有者权益", },
+        { Code: "Cost", Value: "S", Name: "成本", },
+        { Code: "GainOrLoss", Value: "G", Name: "损益", },
+        { Code: "OffBalanceSheet", Value: "B", Name: "表外", },
+    ]),
+
+    //科目特征
+    emActFeat: ko.observableArray([
+        { Code: "CashBank", Value: "B", Name: "现金银行", },
+        { Code: "Quantity", Value: "Q", Name: "数量", },
+        { Code: "Client", Value: "C", Name: "客户", },
+        { Code: "Supplier", Value: "S", Name: "供应商", },
+        { Code: "Person", Value: "P", Name: "个人", },
+        { Code: "General", Value: "G", Name: "一般", },
+    ]),
+
+    //余额方向
+    emBalaDire: ko.observableArray([
+        { Code: "Both", Value: "B", Name: "两性", },
+        { Code: "Debit", Value: "D", Name: "借方", },
+        { Code: "Credit", Value: "C", Name: "贷方", },
+    ]),
 };
 

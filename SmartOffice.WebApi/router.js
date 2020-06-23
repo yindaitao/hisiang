@@ -76,6 +76,7 @@
         LeaveJobRequestListViewModel: "Views/LeaveJobRequest/LeaveJobRequestListViewModel",
         EveryUserDayScheduleLogListViewModel: "Views/EveryUserDayScheduleLog/EveryUserDayScheduleLogListViewModel",
         BD_AcctPeriodListViewModel: "Views/BD_AcctPeriod/BD_AcctPeriodListViewModel",
+        FI_AccoListViewModel: "Views/FI_Acco/FI_AccoListViewModel",
     }
 });
 define([
@@ -153,6 +154,7 @@ define([
     'LeaveJobRequestListViewModel',
     'EveryUserDayScheduleLogListViewModel',
     'BD_AcctPeriodListViewModel',
+    'FI_AccoListViewModel',    
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -228,7 +230,8 @@ define([
     RewardListViewModel,
     LeaveJobRequestListViewModel,
     EveryUserDayScheduleLogListViewModel,
-    BD_AcctPeriodListViewModel
+    BD_AcctPeriodListViewModel,
+    FI_AccoListViewModel
 ) {
     return new function () {
         var self = this;
@@ -1172,6 +1175,19 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/BD_AcctPeriod/BD_AcctPeriodList.html",
                         factory: BD_AcctPeriodListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                    
+                case "FI_AccoList":
+                    //会计科目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/FI_Acco/FI_AccoList.html",
+                        factory: FI_AccoListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

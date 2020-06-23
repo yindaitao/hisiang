@@ -98,6 +98,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26
 		DataStructures\Finance\FI_JeType.xml = DataStructures\Finance\FI_JeType.xml
 		DataStructures\Finance\FI_JournalEntry.xml = DataStructures\Finance\FI_JournalEntry.xml
 		DataStructures\Finance\FI_Post.xml = DataStructures\Finance\FI_Post.xml
+		DataStructures\Finance\FI_PostingFD.xml = DataStructures\Finance\FI_PostingFD.xml
 		DataStructures\Finance\FI_PrjClass.xml = DataStructures\Finance\FI_PrjClass.xml
 		DataStructures\Finance\FI_PrjItem.xml = DataStructures\Finance\FI_PrjItem.xml
 		DataStructures\Finance\JESetting.xml = DataStructures\Finance\JESetting.xml
