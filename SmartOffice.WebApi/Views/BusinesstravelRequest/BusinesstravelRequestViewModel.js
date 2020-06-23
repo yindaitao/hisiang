@@ -411,11 +411,11 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     isNull = true;
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(data.DocDate())) {
-                                    app.message("费用明细,第" + (index + 1) + "行，请选择费用日期");
-                                    isNull = true;
-                                    return false;
-                                }
+                                //if (Common.Utilities.isEmpty(data.DocDate())) {
+                                //    app.message("费用明细,第" + (index + 1) + "行，请选择费用日期");
+                                //    isNull = true;
+                                //    return false;
+                                //}
                                 if (Common.Utilities.isEmpty(data.Amount())) {
                                     app.message("费用明细,第" + (index + 1) + "行，请输入金额");
                                     isNull = true;
