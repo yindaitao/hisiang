@@ -77,6 +77,7 @@
         EveryUserDayScheduleLogListViewModel: "Views/EveryUserDayScheduleLog/EveryUserDayScheduleLogListViewModel",
         BD_AcctPeriodListViewModel: "Views/BD_AcctPeriod/BD_AcctPeriodListViewModel",
         FI_AccoListViewModel: "Views/FI_Acco/FI_AccoListViewModel",
+        FI_FinModelListViewModel: "Views/FI_FinModel/FI_FinModelListViewModel",
     }
 });
 define([
@@ -155,6 +156,7 @@ define([
     'EveryUserDayScheduleLogListViewModel',
     'BD_AcctPeriodListViewModel',
     'FI_AccoListViewModel',    
+    'FI_FinModelListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -231,7 +233,8 @@ define([
     LeaveJobRequestListViewModel,
     EveryUserDayScheduleLogListViewModel,
     BD_AcctPeriodListViewModel,
-    FI_AccoListViewModel
+    FI_AccoListViewModel,
+    FI_FinModelListViewModel
 ) {
     return new function () {
         var self = this;
@@ -1192,7 +1195,19 @@ define([
                             mySelf.initialize();
                         }
                     });
-                    break;
+                    break; 
+                case "FI_FinModelList":
+                    //会计科目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/FI_FinModel/FI_FinModelList.html",
+                        factory: FI_FinModelListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break; 
                 default:
                     app.message("正在建设中……");
                     return;

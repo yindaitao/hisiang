@@ -397,10 +397,10 @@
     <Content Include="Views\FI_Acco\FI_AccoListViewModel.js" />
     <Content Include="Views\FI_Acco\FI_AccoViewModel.js" />
     <Content Include="Views\FI_FinModel\FI_FinModel.css" />
-    <Content Include="Views\FI_FinModel\BusinessPartner.html" />
+    <Content Include="Views\FI_FinModel\FI_FinModel.html" />
     <Content Include="Views\FI_FinModel\FI_FinModelList.html" />
-    <Content Include="Views\FI_FinModel\BusinessPartnerListViewModel.js" />
-    <Content Include="Views\FI_FinModel\BusinessPartnerViewModel.js" />
+    <Content Include="Views\FI_FinModel\FI_FinModelListViewModel.js" />
+    <Content Include="Views\FI_FinModel\FI_FinModelViewModel.js" />
     <Content Include="Views\Knowladge\Knowladge.css" />
     <Content Include="Views\Knowladge\Knowladge.html" />
     <Content Include="Views\Knowladge\KnowladgeList.html" />
@@ -1058,6 +1058,7 @@
     <Compile Include="Controllers\AreaController.cs" />
     <Compile Include="Controllers\CollectionRequestController.cs" />
     <Compile Include="Controllers\EveryUserDayScheduleLogController.cs" />
+    <Compile Include="Controllers\FI_FinModelController.cs" />
     <Compile Include="Controllers\JESettingCashFlowController.cs" />
     <Compile Include="Controllers\JESettingController.cs" />
     <Compile Include="Controllers\CityController.cs" />
