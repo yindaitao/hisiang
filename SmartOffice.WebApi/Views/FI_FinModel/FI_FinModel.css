@@ -11,13 +11,10 @@
     width: 800px;
 }
 
-.FI_FinModelLines-gridview {
+.FI_FinModel_Posting-gridview {
     height: 150px;
 }
 
-.FI_FinModelStatements-gridview {
-    height: 150px;
-}
 
 .FI_FinModelImage {
     height: 92px !important;

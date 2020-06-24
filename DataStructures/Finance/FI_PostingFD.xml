@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <DataStructure>
   <TableStructure>
-    <Table  Name="FI_Post" Description="财务基础信息" Type="Document"  ClassName="FI_Post">
+    <Table  Name="FI_PostingFD" Description="过账函数库" Type="Document"  ClassName="FI_PostingFD">
       <Field Name="DocEntry" Description="单据编号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>      
       <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="CreatorId" Description="创建人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -32,68 +32,41 @@
       </Field>
 
       <Field Name="Remarks" Description="备注" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      
-      <Field Name="Inited" Description="初始化标志" DbType="Char(1)" PSize="" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emYesOrNo" Description="">
-          <ValidValue Name="Yes" Value="Y" Description="是"/>
-          <ValidValue Name="No" Value="N" Description="否"/>
-        </ValidDataType>
-      </Field>
-      <Field Name="InitDate_Fa" Description="初始日期-固定资产" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="Inited_Fa" Description="初始化标志-固定资产" DbType="Char(1)" PSize="" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emYesOrNo" Description="">
-          <ValidValue Name="Yes" Value="Y" Description="是"/>
-          <ValidValue Name="No" Value="N" Description="否"/>
-        </ValidDataType>
-      </Field>
-      <Field Name="ActCodLen1" Description="科目代码宽度-第一级Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="ActCodLen2" Description="科目代码宽度-第二级Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="ActCodLen3" Description="科目代码宽度-第三级Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>      
-      <Field Name="ActCodLen4" Description="科目代码宽度-第四级Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="ActCodLen5" Description="科目代码宽度-第五级Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="ActCodLen6" Description="科目代码宽度-第六级Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="ActCodLen7" Description="科目代码宽度-第七级Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="ActCodLen8" Description="科目代码宽度-第八级Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="ActCodLen9" Description="科目代码宽度-第九级Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="ActCodLen10" Description="科目代码宽度-第十级Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
 
-      <Field Name="ActNamDis_JE" Description="凭证科目名称显示风格" DbType="char" PSize="1" SSize="" DefaultValue="P" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emActNamDis_JE" Description="凭证科目名称显示风格">
-          <ValidValue Name="Part" Value="P" Description="科目名称的累计显示级数"/>
-          <ValidValue Name="All" Value="A" Description="所有各级科目名称"/>
-          <ValidValue Name="Final" Value="F" Description="末级科目名称"/>
+      <Field Name="CompanyId" Description="付费的客户公司Id" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="CompanyName" Description="付费的客户公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
+
+      <Field Name="OrderId" Description="排序号" DbType="numeric" PSize="19" SSize="2" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="BaseType" Description="原单据类型" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="BaseTypeName" Description="单据类型名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="BusinessObject" ShowField="ObjectName" LeftField="BaseType"  RightField="ObjectCode"/>
+      <Field Name="FxType" Description="函数类型" DbType="NVARCHAR(2)" PSize="" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emFxType" Description="">
+          <ValidValue Name="Amount" Value="Am" Description="金额公式"/>
+          <ValidValue Name="Quantity" Value="Qt" Description="数量公式"/>
+          <ValidValue Name="Department" Value="Dp" Description="部门公式"/>
+          <ValidValue Name="Prj" Value="Pj" Description="辅助项公式"/>
+          <ValidValue Name="Customer" Value="Ct" Description="客户公式"/>
+          <ValidValue Name="Vendor" Value="Vd" Description="供应商公式"/>
+          <ValidValue Name="Indivi" Value="Id" Description="个人公式"/>
+          <ValidValue Name="Account" Value="Ac" Description="科目公式"/>
+          <ValidValue Name="Date" Value="Dt" Description="日期公式"/>
+          <ValidValue Name="ForeignCurrency" Value="FC" Description="外币公式"/>
+          <ValidValue Name="Public" Value="Pb" Description="公用公式"/>
         </ValidDataType>
       </Field>
-      <Field Name="DisLen_JE" Description="凭证科目名称显示级数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
-      <Field Name="ActNamDis_LS" Description="账簿科目名称显示风格" DbType="char" PSize="1" SSize="" DefaultValue="P" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emActNamDis_JE" Description="账簿科目名称显示风格">
-          <ValidValue Name="Part" Value="P" Description="科目名称的累计显示级数"/>
-          <ValidValue Name="All" Value="A" Description="所有各级科目名称"/>
-          <ValidValue Name="Final" Value="F" Description="末级科目名称"/>
-        </ValidDataType>
-      </Field>
-      <Field Name="DisLen_LS" Description="账簿科目名称显示级数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
-      <Field Name="ActNamDis_OA" Description="对方科目名称显示风格" DbType="char" PSize="1" SSize="" DefaultValue="P" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emActNamDis_JE" Description="对方科目名称显示风格">
-          <ValidValue Name="Part" Value="P" Description="科目名称的累计显示级数"/>
-          <ValidValue Name="All" Value="A" Description="所有各级科目名称"/>
-          <ValidValue Name="Final" Value="F" Description="末级科目名称"/>
-        </ValidDataType>
-      </Field>
-      <Field Name="DisLen_OA" Description="对方科目名称显示级数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
-      <Field Name="QtyDec" Description="数量小数位数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="PicDec" Description="单价小数位数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="AmtDec" Description="金额小数位数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="PerDec" Description="百分比小数位数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="ExRteDec" Description="汇率小数位数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="FxCode" Description="函数标识" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="FxName" Description="函数名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="FxDesc" Description="逻辑说明" DbType="nvarchar" PSize="150" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="CallSeq" Description="取数优先级" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="CallDesc" Description="取数参数分析" DbType="nvarchar" PSize="150" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Ref1" Description="参考1" DbType="nvarchar" PSize="150" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Ref2" Description="参考2" DbType="nvarchar" PSize="150" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Ref3" Description="参考3" DbType="nvarchar" PSize="150" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>                                                            
       
     </Table>
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="FI_Post" ObjectName="财务基础信息" TableName="FI_Post" NameSpace="FI_Post" IsLog="Yes" IsApprove="">
+    <Object ObjectType="Document" ObjectCode="FI_PostingFD" ObjectName="过账函数库" TableName="FI_PostingFD" NameSpace="FI_PostingFD" IsLog="Yes" IsApprove="">
 
     </Object>
   </ObjectStructure>

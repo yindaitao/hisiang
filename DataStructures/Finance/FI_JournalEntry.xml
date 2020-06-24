@@ -56,8 +56,10 @@
           <ValidValue Name="Out" Value="O" Description="外部"/>
         </ValidDataType>
       </Field>
-      <Field Name="BaseType" Description="源单据类型" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      
       <Field Name="BaseEntry" Description="源单据编码" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="BaseType" Description="源单据类型" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      
 
       <Field Name="JeType" Description="凭证类型" DbType="nvarchar" PSize="6" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="JeTypeName" Description="凭证类型名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="FI_JeType" ShowField="Name" LeftField="JeType"  RightField="Code"/>

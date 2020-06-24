@@ -159,11 +159,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 科目取数公式
         /// </summary>
-        [PropertyMapping(FieldName = "ActForm", DbType = typeof(String))]
-        public System.String ActForm
+        [PropertyMapping(FieldName = "ActCodeForm", DbType = typeof(String))]
+        public System.String ActCodeForm
         {
-            get { return this.GetPropertyValue<System.String>("ActForm"); }
-            set { this.SetPropertyValue<System.String>("ActForm", value); }
+            get { return this.GetPropertyValue<System.String>("ActCodeForm"); }
+            set { this.SetPropertyValue<System.String>("ActCodeForm", value); }
         }
         
         /// <summary>

@@ -34,7 +34,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 科目取数公式
         /// </summary>
-        System.String  ActForm { get; set; }
+        System.String  ActCodeForm { get; set; }
         
         /// <summary>
         /// 借贷方向

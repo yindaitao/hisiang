@@ -96,6 +96,8 @@
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLines.cs" />
     <Compile Include="BD_AcctPeriod\BD_AcctPeriod.cs" />
     <Compile Include="BD_AcctPeriod\IBD_AcctPeriod.cs" />
+    <Compile Include="BusinessObjectDateField\BusinessObjectDateField.cs" />
+    <Compile Include="BusinessObjectDateField\IBusinessObjectDateField.cs" />
     <Compile Include="CollectionRequest\CollectionRequest.cs" />
     <Compile Include="CollectionRequest\CollectionRequestLine.cs" />
     <Compile Include="CollectionRequest\CollectionRequestLines.cs" />
@@ -120,6 +122,8 @@
     <Compile Include="FI_FinModel\IFI_FinModel.cs" />
     <Compile Include="FI_FinModel\IFI_FinModel_Posting.cs" />
     <Compile Include="FI_FinModel\IFI_FinModel_Postings.cs" />
+    <Compile Include="FI_JeType\FI_JeType.cs" />
+    <Compile Include="FI_JeType\IFI_JeType.cs" />
     <Compile Include="InvoiceNoCheck\InvoiceCodeQuery.cs" />
     <Compile Include="InvoiceNoCheck\IInvoiceCodeQuery.cs" />
     <Compile Include="Backlog\Backlog.cs" />

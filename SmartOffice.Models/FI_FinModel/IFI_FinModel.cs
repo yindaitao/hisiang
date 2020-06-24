@@ -54,7 +54,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 原单据类型
         /// </summary>
-        System.Int32?  BaseType { get; set; }
+        Enumerator.emBusinessObject  BaseType { get; set; }
         
         /// <summary>
         /// 模板编号
@@ -104,7 +104,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 附件数
         /// </summary>
-        System.Int32?  JeBills { get; set; }
+        System.String  JeBills { get; set; }
         
         /// <summary>
         /// 附件数取数公式

@@ -85,11 +85,13 @@
     <Compile Include="AvailableRemainHolidayManager.cs" />
     <Compile Include="BacklogManager.cs" />
     <Compile Include="AuthorityManager.cs" />
+    <Compile Include="BusinessObjectDateFieldManager.cs" />
     <Compile Include="FI_AccoManager.cs" />
     <Compile Include="BD_AcctPeriodManager.cs" />
     <Compile Include="CollectionRequestManager.cs" />
     <Compile Include="EveryUserDayScheduleLogManager.cs" />
     <Compile Include="FI_FinModelManager.cs" />
+    <Compile Include="FI_JeTypeManager.cs" />
     <Compile Include="JESettingCashFlowManager.cs" />
     <Compile Include="KnowladgeManager.cs" />
     <Compile Include="JESettingManager.cs" />

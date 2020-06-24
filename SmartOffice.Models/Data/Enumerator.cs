@@ -1561,6 +1561,60 @@ namespace SmartOffice
             Credit,
 
         }
+        /// <summary>
+        /// 业务单据类型
+        /// </summary>
+        public enum emBusinessObject
+        {
+
+            [Value("Borrow")]
+            [Description("借款单")]
+            Borrow,
+
+            [Value("BusinessTravel")]
+            [Description("差旅报销")]
+            BusinessTravel,
+
+            [Value("Reimbursement")]
+            [Description("费用报销")]
+            Reimbursement,
+
+            [Value("Deplete")]
+            [Description("消耗单")]
+            Deplete,
+
+            [Value("Payment")]
+            [Description("付款单")]
+            Payment,
+
+            [Value("PettyCash")]
+            [Description("备用金")]
+            PettyCash,
+
+            [Value("Repayment")]
+            [Description("还款单")]
+            Repayment,
+
+        }
+        /// <summary>
+        /// 凭证属性
+        /// </summary>
+        public enum emJE_property
+        {
+
+            [Value("N")]
+            [Description("无")]
+            Nothing,
+
+            [Value("R")]
+            [Description("收款")]
+            Receive,
+
+            [Value("D")]
+            [Description("付款")]
+            Disburse,
+
+        }
     }
 }
 

@@ -220,11 +220,11 @@ define([], function () {
 			}, self.ActName);
 			
 			//科目取数公式
-			self.ActForm = ko.observable(entity.ActForm);
-			self.ActForm.subscribe(function (oldValue) {
+			self.ActCodeForm = ko.observable(entity.ActCodeForm);
+			self.ActCodeForm.subscribe(function (oldValue) {
 				//todo
-			}, self.ActForm, "beforeChange");
-			self.ActForm.subscribe(function (newValue) {
+			}, self.ActCodeForm, "beforeChange");
+			self.ActCodeForm.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -232,7 +232,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.ActForm);
+			}, self.ActCodeForm);
 			
 			//借贷方向
 			self.DeCr = ko.observable(entity.DeCr);

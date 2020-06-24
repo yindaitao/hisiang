@@ -40,7 +40,18 @@
       <Field Name="InvOrganizationCode" Description="所属部门Id" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="InvOrganizationName" Description="所属部门名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="InvOrganizationCode"  RightField="Code"/>
 
-      <Field Name="BaseType" Description="原单据类型" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="BaseType" Description="原单据类型" DbType="nvarchar" PSize="30" SSize="" DefaultValue="Reimbursement" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emBusinessObject" Description="业务单据类型">
+          <ValidValue Name="Borrow" Value="Borrow" Description="借款单"/>
+          <ValidValue Name="BusinessTravel" Value="BusinessTravel" Description="差旅报销"/>
+          <ValidValue Name="Reimbursement" Value="Reimbursement" Description="费用报销"/>
+          <ValidValue Name="Deplete" Value="Deplete" Description="消耗单"/>
+          <ValidValue Name="Payment" Value="Payment" Description="付款单"/>
+          <ValidValue Name="PettyCash" Value="PettyCash" Description="备用金"/>
+          <ValidValue Name="Repayment" Value="Repayment" Description="还款单"/>
+        </ValidDataType>
+      </Field>
+
 
       <Field Name="TempId" Description="模板编号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="TempName" Description="模板名称" DbType="nvarchar" PSize="150" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" />
@@ -53,17 +64,11 @@
           <ValidValue Name="GainOrLoss" Value="L" Description="损益结转"/>
         </ValidDataType>
       </Field>
-      <Field Name="PostingBy" Description="入账期依据" DbType="char" PSize="1" SSize="" DefaultValue="B" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emPostingBy" Description="入账期依据">
-          <ValidValue Name="Business" Value="B" Description="业务日期"/>
-          <ValidValue Name="Finance" Value="F" Description="财务日期"/>
-        </ValidDataType>
-      </Field>
-      
+      <Field Name="PostingBy" Description="入账期依据" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Abstract" Description="摘要" DbType="nvarchar" PSize="150" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="AbstractForm" Description="摘要取数公式" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
       
-      <Field Name="JeBills" Description="附件数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="JeBills" Description="附件数" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="JeBillsForm" Description="附件数取数公式" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
       <Field Name="ActCode" Description="科目编码" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>

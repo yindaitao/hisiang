@@ -231,11 +231,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 原单据类型
         /// </summary>
-        [PropertyMapping(FieldName = "BaseType", DbType = typeof(Int32))]
-        public System.Int32? BaseType
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "BaseType", DbType = typeof(String), DefaultValue = "Reimbursement")]
+        public Enumerator.emBusinessObject BaseType
         {
-            get { return this.GetPropertyValue<System.Int32?>("BaseType"); }
-            set { this.SetPropertyValue<System.Int32?>("BaseType", value); }
+            get { return this.GetPropertyValue<Enumerator.emBusinessObject>("BaseType"); }
+            set { this.SetPropertyValue<Enumerator.emBusinessObject>("BaseType", value); }
         }
         
         /// <summary>
@@ -333,11 +334,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 附件数
         /// </summary>
-        [PropertyMapping(FieldName = "JeBills", DbType = typeof(Int32))]
-        public System.Int32? JeBills
+        [PropertyMapping(FieldName = "JeBills", DbType = typeof(String))]
+        public System.String JeBills
         {
-            get { return this.GetPropertyValue<System.Int32?>("JeBills"); }
-            set { this.SetPropertyValue<System.Int32?>("JeBills", value); }
+            get { return this.GetPropertyValue<System.String>("JeBills"); }
+            set { this.SetPropertyValue<System.String>("JeBills", value); }
         }
         
         /// <summary>

@@ -15,6 +15,25 @@ namespace SmartOffice.Controllers
     public class FI_FinModelController : ApiControllerManager
     {
         /// <summary>
+        /// 获取单据下一个编号
+        /// </summary>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpGet]
+        [Route("api/FI_FinModel/GetMaxDocEntry")]
+        public int GetMaxDocEntry()
+        {
+            try
+            {
+                var manager = new ReimbursementRequestManager();
+                return manager.GetMaxDocEntry();
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+        /// <summary>
         /// 获取数据
         /// </summary>
         /// <param name="request"></param>

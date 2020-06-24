@@ -1050,6 +1050,7 @@
   <ItemGroup>
     <Compile Include="ApplicationOAuthProvider.cs" />
     <Compile Include="Controllers\AccountingCompanyController.cs" />
+    <Compile Include="Controllers\BusinessObjectDateFieldController.cs" />
     <Compile Include="Controllers\FI_AccoController.cs" />
     <Compile Include="Controllers\BD_AcctPeriodController.cs" />
     <Compile Include="Controllers\AttendanceRecordController.cs" />
@@ -1059,6 +1060,7 @@
     <Compile Include="Controllers\CollectionRequestController.cs" />
     <Compile Include="Controllers\EveryUserDayScheduleLogController.cs" />
     <Compile Include="Controllers\FI_FinModelController.cs" />
+    <Compile Include="Controllers\FI_JeTypeController.cs" />
     <Compile Include="Controllers\JESettingCashFlowController.cs" />
     <Compile Include="Controllers\JESettingController.cs" />
     <Compile Include="Controllers\CityController.cs" />
