@@ -55,6 +55,21 @@ define([], function () {
 				}
 			}, self.DocEntry);
 			
+			//单据编码
+			self.DocNum = ko.observable(entity.DocNum);
+			self.DocNum.subscribe(function (oldValue) {
+				//todo
+			}, self.DocNum, "beforeChange");
+			self.DocNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DocNum);
+			
 			//对象
 			self.ObjectType = ko.observable(entity.ObjectType);
 			self.ObjectType.subscribe(function (oldValue) {
@@ -235,6 +250,36 @@ define([], function () {
 				}
 			}, self.Remarks);
 			
+			//付费的客户公司Id
+			self.CompanyId = ko.observable(entity.CompanyId);
+			self.CompanyId.subscribe(function (oldValue) {
+				//todo
+			}, self.CompanyId, "beforeChange");
+			self.CompanyId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CompanyId);
+			
+			//付费的客户公司
+			self.CompanyName = ko.observable(entity.CompanyName);
+			self.CompanyName.subscribe(function (oldValue) {
+				//todo
+			}, self.CompanyName, "beforeChange");
+			self.CompanyName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CompanyName);
+			
 			//排序号
 			self.OrderId = ko.observable(entity.OrderId);
 			self.OrderId.subscribe(function (oldValue) {
@@ -264,6 +309,21 @@ define([], function () {
 					}
 				}
 			}, self.BaseType);
+			
+			//单据类型名称
+			self.BaseTypeName = ko.observable(entity.BaseTypeName);
+			self.BaseTypeName.subscribe(function (oldValue) {
+				//todo
+			}, self.BaseTypeName, "beforeChange");
+			self.BaseTypeName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BaseTypeName);
 			
 			//函数类型
 			self.FxType = ko.observable(entity.FxType);

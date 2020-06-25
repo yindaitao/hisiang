@@ -19,13 +19,13 @@ namespace SmartOffice.Controllers
         /// </summary>
         /// <returns></returns>
         ///[Zip]
-        [HttpGet]
+        [HttpPost]
         [Route("api/FI_FinModel/GetMaxDocEntry")]
         public int GetMaxDocEntry()
         {
             try
             {
-                var manager = new ReimbursementRequestManager();
+                var manager = new FI_FinModelManager();
                 return manager.GetMaxDocEntry();
             }
             catch (Exception ex)

@@ -1615,6 +1615,58 @@ namespace SmartOffice
             Disburse,
 
         }
+        /// <summary>
+        /// 函数类型
+        /// </summary>
+        public enum emFxType
+        {
+
+            [Value("Am")]
+            [Description("金额公式")]
+            Amount,
+
+            [Value("Qt")]
+            [Description("数量公式")]
+            Quantity,
+
+            [Value("Dp")]
+            [Description("部门公式")]
+            Department,
+
+            [Value("Pj")]
+            [Description("辅助项公式")]
+            Prj,
+
+            [Value("Ct")]
+            [Description("客户公式")]
+            Customer,
+
+            [Value("Vd")]
+            [Description("供应商公式")]
+            Vendor,
+
+            [Value("Id")]
+            [Description("个人公式")]
+            Indivi,
+
+            [Value("Ac")]
+            [Description("科目公式")]
+            Account,
+
+            [Value("Dt")]
+            [Description("日期公式")]
+            Date,
+
+            [Value("FC")]
+            [Description("外币公式")]
+            ForeignCurrency,
+
+            [Value("Pb")]
+            [Description("公用公式")]
+            Public,
+
+        }
+
     }
 }
 

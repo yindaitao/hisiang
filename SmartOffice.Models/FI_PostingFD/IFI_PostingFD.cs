@@ -22,6 +22,16 @@ namespace SmartOffice.Models
         System.String  Updator { get; set; }
         
         /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
+        
+        /// <summary>
         /// 排序号
         /// </summary>
         System.Decimal?  OrderId { get; set; }
@@ -30,6 +40,11 @@ namespace SmartOffice.Models
         /// 原单据类型
         /// </summary>
         System.String  BaseType { get; set; }
+        
+        /// <summary>
+        /// 单据类型名称
+        /// </summary>
+        System.String  BaseTypeName { get; set; }
         
         /// <summary>
         /// 函数类型

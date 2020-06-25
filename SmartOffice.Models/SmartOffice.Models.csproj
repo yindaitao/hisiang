@@ -124,6 +124,8 @@
     <Compile Include="FI_FinModel\IFI_FinModel_Postings.cs" />
     <Compile Include="FI_JeType\FI_JeType.cs" />
     <Compile Include="FI_JeType\IFI_JeType.cs" />
+    <Compile Include="FI_PostingFD\FI_PostingFD.cs" />
+    <Compile Include="FI_PostingFD\IFI_PostingFD.cs" />
     <Compile Include="InvoiceNoCheck\InvoiceCodeQuery.cs" />
     <Compile Include="InvoiceNoCheck\IInvoiceCodeQuery.cs" />
     <Compile Include="Backlog\Backlog.cs" />

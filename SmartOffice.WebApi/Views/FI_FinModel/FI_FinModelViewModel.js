@@ -11,7 +11,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
     function (Enumerator, FI_FinModelModel, ContractViewModel) {
         var FI_FinModelViewModel = function (app, options) {
             var self = this;
-
+            console.log(1)
             //对象名称
             self.myName = "FI_FinModelInfo";
 
@@ -25,9 +25,9 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
             self.isSave = myModel.Status;
 
             //单据是否可编辑
-            self.OrderEdit = ko.observable(false);
+            self.OrderEdit = ko.observable(true);
 
-            //收款核销
+            //财务类型
             self.FI_FinModel = new myModel.FI_FinModel({});
 
             //列表
@@ -140,7 +140,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                bindUIModel.Activated("Yes");
+                self.getNewCodeEvent();
             };
 
             //事件处理
@@ -269,6 +269,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                     try {
                         var newCcde = Common.Utilities.ajaxAsync("api/FI_FinModel/GetMaxDocEntry", null);
                         self.FI_FinModel.DocEntry(newCcde);
+                        self.FI_FinModel.DocNum(newCcde);
                     } catch (e) {
                         app.message(e);
                     }
@@ -359,7 +360,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 if (response.RecordCount === 1) {
                                     obj.PostingBy(response.data[0].Field);
                                 } else {
-                                    self.selectCostTypeNameEvent(obj, conditions);
+                                    self.selectDateFieldEvent(obj, conditions);
                                 }
                             } else {
                                 obj.PostingBy(null);
@@ -463,6 +464,400 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                         } finally {
                             app.loading(false);
                         }
+                    }
+                }
+                /////////////摘要///////////////////////////////////////////////////////
+                {
+                    //摘要
+                    self.selectAbstractEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
+                                { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "AND" },
+                                //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "OR", BracketOpenNum: 1 },
+                                //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: self.BaseType(), Relationship: "AND", BracketCloseNum: 1 },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/FI_PostingFD/GetRecords",
+                                isSingle: true,
+                                title: "过账函数",
+                                searchField: "函数名称",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "FxCode", description: "函数标识", width: 80 },
+                                        { name: "FxName", description: "函数名称", width: 250 },
+                                        { name: "FxDesc", description: "逻辑说明", width: 250 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.FxCode = ko.observable(entity.FxCode);
+                                    myself.FxName = ko.observable(entity.FxName);
+                                    myself.FxDesc = ko.observable(entity.FxDesc);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds,
+                                    Sorts: [
+                                        { FieldName: "OrderId", type: "Ascending" }
+                                    ]
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.AbstractView(selectedData.FxCode);
+                                    obj.AbstractForm(selectedData.FxCode);
+                                    obj.Abstract('f(x)');
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.AbstractView(null);
+                                        obj.AbstractForm(null);
+                                        obj.Abstract(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeAbstractEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.AbstractView(null);
+                                obj.AbstractForm(null);
+                                obj.Abstract(null);
+                                return;
+                            }
+                            obj.AbstractView(value);
+                            obj.AbstractForm(null);
+                            obj.Abstract(value);
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } 
+                    }
+                }
+                /////////////附件数///////////////////////////////////////////////////////
+                {
+                    //附件数
+                    self.selectJeBillsEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
+                                { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "AND" },
+                                //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "OR", BracketOpenNum: 1 },
+                                //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: self.BaseType(), Relationship: "AND", BracketCloseNum: 1 },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/FI_PostingFD/GetRecords",
+                                isSingle: true,
+                                title: "过账函数",
+                                searchField: "函数名称",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "FxCode", description: "函数标识", width: 80 },
+                                        { name: "FxName", description: "函数名称", width: 250 },
+                                        { name: "FxDesc", description: "逻辑说明", width: 250 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.FxCode = ko.observable(entity.FxCode);
+                                    myself.FxName = ko.observable(entity.FxName);
+                                    myself.FxDesc = ko.observable(entity.FxDesc);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds,
+                                    Sorts: [
+                                        { FieldName: "OrderId", type: "Ascending" }
+                                    ]
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.JeBillsView(selectedData.FxCode);
+                                    obj.JeBillsForm(selectedData.FxCode);
+                                    obj.JeBills('f(x)');
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.JeBillsView(null);
+                                        obj.JeBillsForm(null);
+                                        obj.JeBills(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeJeBillsEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.JeBillsView(null);
+                                obj.JeBillsForm(null);
+                                obj.JeBills(null);
+                                return;
+                            }
+                            obj.JeBillsView(value);
+                            obj.JeBillsForm(null);
+                            obj.JeBills(value);
+                        }
+                        catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+                /////////////////行/////////////////
+                {
+
+                    /////////////行 摘要///////////////////////////////////////////////////////
+                    {
+                        //摘要
+                        self.selectLineAbstractEvent = function (line, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
+                                    { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "AND" },
+                                    //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "OR", BracketOpenNum: 1 },
+                                    //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: self.BaseType(), Relationship: "AND", BracketCloseNum: 1 },
+                                ];
+                                if (conditions) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/FI_PostingFD/GetRecords",
+                                    isSingle: true,
+                                    title: "过账函数",
+                                    searchField: "函数名称",
+                                    primaryKey: "Name",
+                                    init: {
+                                        fields: [
+                                            { name: "FxCode", description: "函数标识", width: 80 },
+                                            { name: "FxName", description: "函数名称", width: 250 },
+                                            { name: "FxDesc", description: "逻辑说明", width: 250 },
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.FxCode = ko.observable(entity.FxCode);
+                                        myself.FxName = ko.observable(entity.FxName);
+                                        myself.FxDesc = ko.observable(entity.FxDesc);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds,
+                                        Sorts: [
+                                            { FieldName: "OrderId", type: "Ascending" }
+                                        ]
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        line.AbstractView(selectedData.FxCode);
+                                        line.AbstractForm(selectedData.FxCode);
+                                        line.Abstract('f(x)');
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            line.AbstractView(null);
+                                            line.AbstractForm(null);
+                                            olinebj.Abstract(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //值改变时触发
+                        self.changeLineAbstractEvent = function (line, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    line.AbstractView(null);
+                                    line.AbstractForm(null);
+                                    line.Abstract(null);
+                                    return;
+                                }
+                                line.AbstractView(value);
+                                line.AbstractForm(null);
+                                line.Abstract(value);
+                            }
+                            catch (e) {
+                                app.message(e);
+                            }
+                        }
+                    }
+                    /////////////行 科目///////////////////////////////////////////////////////
+                    {
+                        //科目
+                        self.selectLineActEvent = function (line, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                ];
+                                if (conditions) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/FI_Acco/GetRecords",
+                                    isSingle: true,
+                                    title: "科目",
+                                    searchField: "名称",
+                                    primaryKey: "Name",
+                                    init: {
+                                        fields: [
+                                            { name: "Code", description: "代码", width: 80 },
+                                            { name: "Name", description: "名称", width: 250 },
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.Code = ko.observable(entity.Code);
+                                        myself.Name = ko.observable(entity.Name);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        line.ActCode(selectedData.Code);
+                                        line.ActName(selectedData.Name);
+                                        line.ActView(selectedData.Name);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            line.ActCode(null);
+                                            line.ActName(null);
+                                            line.ActView(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+
+                        //值改变时触发
+                        self.changeLineActEvent = function (line, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    line.ActCode(null);
+                                    line.ActName(null);
+                                    line.ActView(null);
+                                    return;
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions,
+                                    },
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/FI_Acco/GetRecords", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        line.ActCode(response.data[0].Code);
+                                        line.ActName(response.data[0].Name);
+                                        line.ActView(response.data[0].Name);
+                                    } else {
+                                        self.selectLineActEvent(obj, conditions);
+                                    }
+                                } else {
+                                    line.ActCode(null);
+                                    line.ActName(null);
+                                    line.ActView(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        }
+
+                        //科目公式
+                        self.selectActFromEvent = function () {
+                            try {
+                                var line = self.FI_FinModel_PostingGridView.selectedRow;
+                                if (Common.Utilities.isEmpty(line)) {
+                                    app.message('请选择行！');
+                                    return;
+                                }
+                                var conds = [
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },                                    
+                                    { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "OR", BracketOpenNum: 1 },
+                                    { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Ac', Relationship: "AND", BracketCloseNum: 1 },//科目
+                                ];
+                                var args = {
+                                    url: "api/FI_PostingFD/GetRecords",
+                                    isSingle: true,
+                                    title: "过账函数",
+                                    searchField: "函数名称",
+                                    primaryKey: "Name",
+                                    init: {
+                                        fields: [
+                                            { name: "FxCode", description: "函数标识", width: 80 },
+                                            { name: "FxName", description: "函数名称", width: 250 },
+                                            { name: "FxDesc", description: "逻辑说明", width: 250 },
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.FxCode = ko.observable(entity.FxCode);
+                                        myself.FxName = ko.observable(entity.FxName);
+                                        myself.FxDesc = ko.observable(entity.FxDesc);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds,
+                                        Sorts: [
+                                            { FieldName: "OrderId", type: "Ascending" }
+                                        ]
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        line.ActView(selectedData.FxCode);
+                                        line.ActCodeForm(selectedData.FxCode);
+                                        line.ActCode('f(x)');
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            line.ActView(null);
+                                            line.Actorm(null);
+                                            line.ActCode(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
                     }
                 }
             }

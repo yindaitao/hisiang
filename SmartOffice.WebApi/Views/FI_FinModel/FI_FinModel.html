@@ -19,6 +19,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:selectActFromEvent">科目公式</button>
                             </div>
                         </div>
                         <hr>
@@ -47,7 +48,7 @@
                                             <label class="control-label">模板编号</label>
                                         </div>
                                         <div class="col-md-4">
-                                            <input class="form-control input-xs" type="text" disabled placeholder="模板编号" data-bind="value:FI_FinModel.TempId,disable:true">
+                                            <input class="form-control input-xs" type="text" placeholder="模板编号" data-bind="value:FI_FinModel.TempId">
                                         </div>
                                     </div>
                                     <div class="col-md-4">
@@ -55,7 +56,7 @@
                                             <label class="control-label">模板名称</label>
                                         </div>
                                         <div class="col-md-4">
-                                            <input class="form-control input-xs" type="text" disabled placeholder="模板名称" data-bind="value:FI_FinModel.TempName  ,disable:true">
+                                            <input class="form-control input-xs" type="text" placeholder="模板名称" data-bind="value:FI_FinModel.TempName">
                                         </div>
                                     </div>
                                 </div>
@@ -129,6 +130,38 @@
                                 </div>
 
                             </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-md-3">
+                                        <label class="control-label">摘要</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(FI_FinModel.AbstractView())}">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:FI_FinModel.AbstractView
+                                                                   ,bindTitle:'摘要'
+                                                                   ,selectEvent:selectAbstractEvent.bind(FI_FinModel,FI_FinModel,null)
+                                                                   ,changedEvent:changeAbstractEvent.bind(FI_FinModel,FI_FinModel)">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-md-3">
+                                        <label class="control-label">附件数</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(FI_FinModel.JeBillsView())}">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:FI_FinModel.JeBillsView
+                                                                   ,bindTitle:'附件数'
+                                                                   ,selectEvent:selectJeBillsEvent.bind(FI_FinModel,FI_FinModel,null)
+                                                                   ,changedEvent:changeJeBillsEvent.bind(FI_FinModel,FI_FinModel)">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
                             <div class="row">
 
@@ -155,7 +188,7 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th width="30">#</th>
-                                                                        <th width="100">摘要</th>
+                                                                        <th width="120">摘要</th>
                                                                         <th width="100">科目代码</th>
                                                                         <th width="80">借贷方向</th>
                                                                         <th width="100">金额</th>
@@ -169,15 +202,36 @@
                                                                 <tbody id="_tbody" data-bind="foreach:FI_FinModel.FI_FinModel_Postings">
                                                                     <tr>
                                                                         <th width="30" data-bind="text:$index()+1"></th>
-
-                                                                        <td width="100">
-                                                                            <input type="text" class="input-xs" data-bind="value:AbstractForm,valueUpdate:'afterkeydown'" />
+                                                                        <td width="120">
+                                                                            <div data-bind="visible:($index()+1)===1">
+                                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AbstractView-'+($index()+1)
+                                                                                   ,bindField:AbstractView
+                                                                                   ,bindTitle:'摘要'
+                                                                                   ,selectEvent:$parent.selectLineAbstractEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeLineAbstractEvent.bind($data,$data)
+                                                                                   ,enable: $parent.OrderEdit()">
+                                                                                </my-inputselectbox>
+                                                                            </div>
+                                                                            <div data-bind="visible:($index()+1)>1">
+                                                                                <input type="text" class="input-xs" data-bind="value:AbstractView" disabled />
+                                                                            </div>
                                                                         </td>
-                                                                        <td width="100">
-                                                                            <input type="text" class="input-xs" data-bind="value:ActCodeForm,valueUpdate:'afterkeydown'" />
+                                                                        <td width="120">
+                                                                            <div data-bind="visible:($index()+1)===1">
+                                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ActView-'+($index()+1)
+                                                                                   ,bindField:ActView
+                                                                                   ,bindTitle:'科目'
+                                                                                   ,selectEvent:$parent.selectLineActEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeLineActEvent.bind($data,$data)
+                                                                                   ,enable: $parent.OrderEdit()">
+                                                                                </my-inputselectbox>
+                                                                            </div>
+                                                                            <div data-bind="visible:($index()+1)>1">
+                                                                                <input type="text" class="input-xs" data-bind="value:ActView" disabled />
+                                                                            </div>
                                                                         </td>
                                                                         <td width="80">
-                                                                            <select disabled class="form-control input-xs"
+                                                                            <select class="form-control input-xs"
                                                                                     data-bind="options:Enumerator.emDeCr,optionsText:'Name',optionsValue:'Code',value:DeCr" />
                                                                         </td>
                                                                         <td width="100">

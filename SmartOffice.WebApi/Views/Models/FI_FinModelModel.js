@@ -188,6 +188,28 @@ define([], function () {
 					}
 				}
 			}, self.AbstractForm);
+
+			//摘要显示的样子
+			self.AbstractView = ko.observable();
+			if (self.Abstract() === 'f(x)' && !Common.Utilities.isEmpty(self.AbstractForm)) {
+				self.AbstractView(self.AbstractForm());
+			}
+			else {
+				self.AbstractView(self.Abstract());
+			}
+
+			self.AbstractView.subscribe(function (oldValue) {
+				//todo
+			}, self.AbstractView, "beforeChange");
+			self.AbstractView.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AbstractView);
 			
 			//科目代码
 			self.ActCode = ko.observable(entity.ActCode);
@@ -218,6 +240,28 @@ define([], function () {
 					}
 				}
 			}, self.ActName);
+
+			//科目显示的样子
+			self.ActView = ko.observable();
+			if (self.ActCode() === 'f(x)' && !Common.Utilities.isEmpty(self.ActCodeForm)) {
+				self.ActView(self.ActCodeForm());
+			}
+			else {
+				self.ActView(self.ActCode());
+			}
+
+			self.ActView.subscribe(function (oldValue) {
+				//todo
+			}, self.ActView, "beforeChange");
+			self.ActView.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ActView);
 			
 			//科目取数公式
 			self.ActCodeForm = ko.observable(entity.ActCodeForm);
@@ -1102,7 +1146,29 @@ define([], function () {
 					}
 				}
 			}, self.AbstractForm);
+
+			//摘要显示的样子
+			self.AbstractView = ko.observable();
+			if (self.Abstract() === 'f(x)' && !Common.Utilities.isEmpty(self.AbstractForm)) {
+				self.AbstractView(self.AbstractForm());
+			}
+            else {
+				self.AbstractView(self.Abstract());
+            }
 			
+			self.AbstractView.subscribe(function (oldValue) {
+				//todo
+			}, self.AbstractView, "beforeChange");
+			self.AbstractView.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AbstractView);
+
 			//附件数
 			self.JeBills = ko.observable(entity.JeBills);
 			self.JeBills.subscribe(function (oldValue) {
@@ -1132,7 +1198,29 @@ define([], function () {
 					}
 				}
 			}, self.JeBillsForm);
-			
+
+			//附件数显示的
+			self.JeBillsView = ko.observable();
+			if (self.JeBills() === 'f(x)' && !Common.Utilities.isEmpty(self.JeBillsForm)) {
+				self.JeBillsView(self.JeBillsForm());
+			}
+			else {
+				self.JeBillsView(self.JeBills());
+			}
+
+			self.JeBillsView.subscribe(function (oldValue) {
+				//todo
+			}, self.JeBillsView, "beforeChange");
+			self.JeBillsView.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.JeBillsView);
+
 			//科目编码
 			self.ActCode = ko.observable(entity.ActCode);
 			self.ActCode.subscribe(function (oldValue) {
