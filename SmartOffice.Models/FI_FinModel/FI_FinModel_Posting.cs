@@ -278,6 +278,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 客户名称
+        /// </summary>
+        [PropertyMapping(FieldName = "CustomName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "Custom", RightField = "BPCode")]
+        public System.String CustomName
+        {
+            get { return this.GetPropertyValue<System.String>("CustomName"); }
+            set { this.SetPropertyValue<System.String>("CustomName", value); }
+        }
+        
+        /// <summary>
         /// 客户代码公式
         /// </summary>
         [PropertyMapping(FieldName = "CustomFrom", DbType = typeof(String))]
@@ -295,6 +305,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("Vendor"); }
             set { this.SetPropertyValue<System.String>("Vendor", value); }
+        }
+        
+        /// <summary>
+        /// 客户名称
+        /// </summary>
+        [PropertyMapping(FieldName = "VendorName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "Vendor", RightField = "BPCode")]
+        public System.String VendorName
+        {
+            get { return this.GetPropertyValue<System.String>("VendorName"); }
+            set { this.SetPropertyValue<System.String>("VendorName", value); }
         }
         
         /// <summary>

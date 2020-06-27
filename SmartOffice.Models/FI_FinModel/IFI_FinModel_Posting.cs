@@ -92,6 +92,11 @@ namespace SmartOffice.Models
         System.String  Custom { get; set; }
         
         /// <summary>
+        /// 客户名称
+        /// </summary>
+        System.String  CustomName { get; set; }
+        
+        /// <summary>
         /// 客户代码公式
         /// </summary>
         System.String  CustomFrom { get; set; }
@@ -100,6 +105,11 @@ namespace SmartOffice.Models
         /// 供应商代码
         /// </summary>
         System.String  Vendor { get; set; }
+        
+        /// <summary>
+        /// 客户名称
+        /// </summary>
+        System.String  VendorName { get; set; }
         
         /// <summary>
         /// 供应商代码公式

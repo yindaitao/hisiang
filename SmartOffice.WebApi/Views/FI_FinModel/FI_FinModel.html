@@ -14,12 +14,17 @@
                 <div class="viewform-body small">
                     <div class="FI_FinModel-frame">
                         <div class="row">
-                            <div class="col-sm-6">
+                            <div class="col-sm-12">
 
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:selectActFromEvent">科目公式</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:selectActFromEvent,enable:ActFromEdit()">科目公式</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:selectAmountFromEvent,enable:AmountFromEdit()">金额公式</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:selectPrjFromEvent,enable:PrjFromEdit()">辅助项公式</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:selectCustomFromEvent,enable:CustomFromEdit()">客户公式</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:selectVendorFromEvent,enable:VendorFromEdit()">供应商公式</button>
+                                <input class="form-control input-xs" type="text" placeholder="模板编号" data-bind="value:CustomFromEdit()">
                             </div>
                         </div>
                         <hr>
@@ -48,7 +53,7 @@
                                             <label class="control-label">模板编号</label>
                                         </div>
                                         <div class="col-md-4">
-                                            <input class="form-control input-xs" type="text" placeholder="模板编号" data-bind="value:FI_FinModel.TempId">
+                                            <input class="form-control input-xs" type="text" placeholder="模板编号" data-bind="value:FI_FinModel.TempId,css:{requireVerification:Common.Utilities.isEmpty(FI_FinModel.TempId())}">
                                         </div>
                                     </div>
                                     <div class="col-md-4">
@@ -56,7 +61,7 @@
                                             <label class="control-label">模板名称</label>
                                         </div>
                                         <div class="col-md-4">
-                                            <input class="form-control input-xs" type="text" placeholder="模板名称" data-bind="value:FI_FinModel.TempName">
+                                            <input class="form-control input-xs" type="text" placeholder="模板名称" data-bind="value:FI_FinModel.TempName,css:{requireVerification:Common.Utilities.isEmpty(FI_FinModel.TempName())}">
                                         </div>
                                     </div>
                                 </div>
@@ -86,7 +91,7 @@
                                     <div class="col-md-7">
                                         <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(FI_FinModel.PostingBy())}">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                   ,bindField:FI_FinModel.PostingBy
+                                                                   ,bindField:FI_FinModel.PostingByName
                                                                    ,bindTitle:'入账期依据'
                                                                    ,selectEvent:selectDateFieldEvent.bind(FI_FinModel,FI_FinModel,null)
                                                                    ,changedEvent:changeDateFieldEvent.bind(FI_FinModel,FI_FinModel)">
@@ -132,6 +137,34 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">记账公司</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:FI_FinModel.InvCompanyName
+                                                               ,bindTitle:'记账公司'
+                                                               ,selectEvent:selectCompanyEvent.bind(FI_FinModel,FI_FinModel,null)
+                                                               ,changedEvent:changeCompanyEvent.bind(FI_FinModel,FI_FinModel)">
+                                        </my-inputselectbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">所属部门</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:FI_FinModel.InvOrganizationName
+                                                               ,bindTitle:'所属部门'
+                                                               ,selectEvent:selectDepartmentEvent.bind(FI_FinModel,FI_FinModel,null)
+                                                               ,changedEvent:changeDepartmentEvent.bind(FI_FinModel,FI_FinModel)">
+                                        </my-inputselectbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
                                     <div class="col-md-3">
                                         <label class="control-label">摘要</label>
                                     </div>
@@ -146,7 +179,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="col-md-3">
                                         <label class="control-label">附件数</label>
                                     </div>
@@ -157,6 +190,21 @@
                                                                    ,bindTitle:'附件数'
                                                                    ,selectEvent:selectJeBillsEvent.bind(FI_FinModel,FI_FinModel,null)
                                                                    ,changedEvent:changeJeBillsEvent.bind(FI_FinModel,FI_FinModel)">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="col-md-3">
+                                        <label class="control-label">科目</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(FI_FinModel.ActName())}">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:FI_FinModel.ActName
+                                                                   ,bindTitle:'科目'
+                                                                   ,selectEvent:selectActCodeEvent.bind(FI_FinModel,FI_FinModel,null)
+                                                                   ,changedEvent:changeActCodeEvent.bind(FI_FinModel,FI_FinModel)">
                                             </my-inputselectbox>
                                         </div>
                                     </div>
@@ -235,16 +283,40 @@
                                                                                     data-bind="options:Enumerator.emDeCr,optionsText:'Name',optionsValue:'Code',value:DeCr" />
                                                                         </td>
                                                                         <td width="100">
-                                                                            <input type="text" class="input-xs" data-bind="value:AmountForm,valueUpdate:'afterkeydown'" />
+                                                                            <input type="text" class="input-xs" data-bind="value:AmountView,valueUpdate:'afterkeydown',event:{blur:$parent.AmountViewBlur}" />
                                                                         </td>
                                                                         <td width="100">
                                                                             <input type="text" class="input-xs" data-bind="value:PrjCodeFrom,valueUpdate:'afterkeydown'" />
                                                                         </td>
-                                                                        <td width="100">
-                                                                            <input type="text" class="input-xs" data-bind="value:CustomFrom,valueUpdate:'afterkeydown'" />
+                                                                        <td width="120">
+                                                                            <div data-bind="visible:($index()+1)===1">
+                                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CustomView-'+($index()+1)
+                                                                                   ,bindField:CustomView
+                                                                                   ,bindTitle:'客户'
+                                                                                   ,selectEvent:$parent.selectCustomEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeCustomEvent.bind($data,$data)
+                                                                                   ,focus:$parent.FromFocus.bind('CustomFromEdit','CustomFromEdit')
+                                                                                   ,focusout:$parent.FromFocusOut.bind('CustomFromEdit','CustomFromEdit')
+                                                                                   ,enable: $parent.OrderEdit()">
+                                                                                </my-inputselectbox>
+                                                                            </div>
+                                                                            <div data-bind="visible:($index()+1)>1">
+                                                                                <input type="text" class="input-xs" data-bind="value:CustomView" disabled />
+                                                                            </div>
                                                                         </td>
-                                                                        <td width="100">
-                                                                            <input type="text" class="input-xs" data-bind="value:VendorFrom,valueUpdate:'afterkeydown'" />
+                                                                        <td width="120">
+                                                                            <div data-bind="visible:($index()+1)===1">
+                                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VendorView-'+($index()+1)
+                                                                                   ,bindField:VendorView
+                                                                                   ,bindTitle:'供应商'
+                                                                                   ,selectEvent:$parent.selectVendorEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeVendorEvent.bind($data,$data)
+                                                                                   ,enable: $parent.OrderEdit()">
+                                                                                </my-inputselectbox>
+                                                                            </div>
+                                                                            <div data-bind="visible:($index()+1)>1">
+                                                                                <input type="text" class="input-xs" data-bind="value:VendorView" disabled />
+                                                                            </div>
                                                                         </td>
                                                                         <td width="100">
                                                                             <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />

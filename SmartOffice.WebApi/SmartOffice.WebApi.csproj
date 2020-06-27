@@ -1095,6 +1095,7 @@
     <Compile Include="Controllers\PerformanceController.cs" />
     <Compile Include="Controllers\SystemLogController.cs" />
     <Compile Include="Controllers\UsersSystemSettingsController.cs" />
+    <Compile Include="Controllers\V_FI_FinModelController.cs" />
     <Compile Include="Controllers\WorkReportController.cs" />
     <Compile Include="Controllers\SalaryBaseItemController.cs" />
     <Compile Include="Controllers\SalaryItemController.cs" />

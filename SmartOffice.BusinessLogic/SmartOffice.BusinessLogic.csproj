@@ -126,6 +126,7 @@
     <Compile Include="PerformanceManager.cs" />
     <Compile Include="SystemLogManager.cs" />
     <Compile Include="UsersSystemSettingsManager.cs" />
+    <Compile Include="V_FI_FinModelManager.cs" />
     <Compile Include="WorkReportManager.cs" />
     <Compile Include="SalaryBaseItemManager.cs" />
     <Compile Include="SalaryItemManager.cs" />

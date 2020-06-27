@@ -303,12 +303,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 入账期依据
         /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "PostingBy", DbType = typeof(String), DefaultValue = "B")]
-        public Enumerator.emPostingBy PostingBy
+        [PropertyMapping(FieldName = "PostingBy", DbType = typeof(String))]
+        public System.String PostingBy
         {
-            get { return this.GetPropertyValue<Enumerator.emPostingBy>("PostingBy"); }
-            set { this.SetPropertyValue<Enumerator.emPostingBy>("PostingBy", value); }
+            get { return this.GetPropertyValue<System.String>("PostingBy"); }
+            set { this.SetPropertyValue<System.String>("PostingBy", value); }
         }
         
         /// <summary>
@@ -359,6 +358,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("ActCode"); }
             set { this.SetPropertyValue<System.String>("ActCode", value); }
+        }
+        
+        /// <summary>
+        /// 科目名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ActName", DbType = typeof(String), IsLink = true, LinkTable = "FI_Acco", ShowField = "Name", LeftField = "ActCode", RightField = "Code")]
+        public System.String ActName
+        {
+            get { return this.GetPropertyValue<System.String>("ActName"); }
+            set { this.SetPropertyValue<System.String>("ActName", value); }
         }
         
         /// <summary>

@@ -89,7 +89,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 入账期依据
         /// </summary>
-        Enumerator.emPostingBy  PostingBy { get; set; }
+        System.String  PostingBy { get; set; }
         
         /// <summary>
         /// 摘要
@@ -115,6 +115,11 @@ namespace SmartOffice.Models
         /// 科目编码
         /// </summary>
         System.String  ActCode { get; set; }
+        
+        /// <summary>
+        /// 科目名称
+        /// </summary>
+        System.String  ActName { get; set; }
         
         /// <summary>
         /// 参考1

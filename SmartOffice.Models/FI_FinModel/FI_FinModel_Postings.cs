@@ -36,9 +36,9 @@ namespace SmartOffice.Models
             get
             {
                 var ralation = new Dictionary<string, string>();
-				
+
                 ralation.Add("DocEntry", "DocEntry");
-				
+
                 return ralation;
             }
         }
