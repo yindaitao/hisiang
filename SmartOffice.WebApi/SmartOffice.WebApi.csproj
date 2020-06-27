@@ -401,6 +401,13 @@
     <Content Include="Views\FI_FinModel\FI_FinModelList.html" />
     <Content Include="Views\FI_FinModel\FI_FinModelListViewModel.js" />
     <Content Include="Views\FI_FinModel\FI_FinModelViewModel.js" />
+    <Content Include="Views\FI_JournalEntry\FI_FinModel_View.html" />
+    <Content Include="Views\FI_JournalEntry\FI_FinModel_ViewViewModel.js" />
+    <Content Include="Views\FI_JournalEntry\FI_JournalEntry.css" />
+    <Content Include="Views\FI_JournalEntry\FI_JournalEntry.html" />
+    <Content Include="Views\FI_JournalEntry\FI_JournalEntryList.html" />
+    <Content Include="Views\FI_JournalEntry\FI_JournalEntryListViewModel.js" />
+    <Content Include="Views\FI_JournalEntry\FI_JournalEntryViewModel.js" />
     <Content Include="Views\Knowladge\Knowladge.css" />
     <Content Include="Views\Knowladge\Knowladge.html" />
     <Content Include="Views\Knowladge\KnowladgeList.html" />
@@ -449,6 +456,7 @@
     <Content Include="Views\Models\EveryUserDayScheduleLogModel.js" />
     <Content Include="Views\Models\FI_AccoModel.js" />
     <Content Include="Views\Models\FI_FinModelModel.js" />
+    <Content Include="Views\Models\FI_JournalEntryModel.js" />
     <Content Include="Views\Models\FI_PostingFDModel.js" />
     <Content Include="Views\Models\JESettingCashFlowModel.js" />
     <Content Include="Views\Models\JESettingModel.js" />
@@ -1062,6 +1070,7 @@
     <Compile Include="Controllers\EveryUserDayScheduleLogController.cs" />
     <Compile Include="Controllers\FI_FinModelController.cs" />
     <Compile Include="Controllers\FI_JeTypeController.cs" />
+    <Compile Include="Controllers\FI_JournalEntryController.cs" />
     <Compile Include="Controllers\FI_PostingFDController.cs" />
     <Compile Include="Controllers\JESettingCashFlowController.cs" />
     <Compile Include="Controllers\JESettingController.cs" />

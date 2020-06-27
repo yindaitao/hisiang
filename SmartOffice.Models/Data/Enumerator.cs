@@ -1666,7 +1666,67 @@ namespace SmartOffice
             Public,
 
         }
+        /// <summary>
+        /// 数据源
+        /// </summary>
+        public enum emDataSource
+        {
 
+            [Value("I")]
+            [Description("内部")]
+            In,
+
+            [Value("O")]
+            [Description("外部")]
+            Out,
+
+        }
+        /// <summary>
+        /// 凭证冲销类型
+        /// </summary>
+        public enum emJeRecType
+        {
+
+            [Value("G")]
+            [Description("普通凭证")]
+            General,
+
+            [Value("A")]
+            [Description("冲销凭证")]
+            Against,
+
+            [Value("V")]
+            [Description("核销凭证")]
+            Verification,
+
+        }
+        /// <summary>
+        /// 发票类型
+        /// </summary>
+        public enum emInvType
+        {
+
+            [Value("S")]
+            [Description("增值税专用发票")]
+            Special,
+
+            [Value("N")]
+            [Description("增值税普通发票")]
+            Normal,
+
+            [Value("M")]
+            [Description("结算单")]
+            Statement,
+
+            [Value("T")]
+            [Description("代垫、暂支单")]
+            Temporary,
+
+            [Value("O")]
+            [Description("其他")]
+            Other,
+
+        }
     }
 }
 

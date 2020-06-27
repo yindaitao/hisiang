@@ -708,5 +708,24 @@ var Enumerator = {
         { Code: "PettyCash", Value: "PettyCash", Name: "备用金", },
         { Code: "Repayment", Value: "Repayment", Name: "还款单", },
     ]),
+    //凭证冲销类型
+    emJeRecType: ko.observableArray([
+        { Code: "General", Value: "G", Name: "普通凭证", },
+        { Code: "Against", Value: "A", Name: "冲销凭证", },
+        { Code: "Verification", Value: "V", Name: "核销凭证", },
+    ]),
+    //数据源
+    emDataSource: ko.observableArray([
+        { Code: "In", Value: "I", Name: "内部", },
+        { Code: "Out", Value: "O", Name: "外部", },
+    ]),
+    //发票类型
+    emInvType: ko.observableArray([
+        { Code: "Special", Value: "S", Name: "增值税专用发票", },
+        { Code: "Normal", Value: "N", Name: "增值税普通发票", },
+        { Code: "Statement", Value: "M", Name: "结算单", },
+        { Code: "Temporary", Value: "T", Name: "代垫、暂支单", },
+        { Code: "Other", Value: "O", Name: "其他", },
+    ]),
 };
 

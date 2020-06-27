@@ -105,6 +105,10 @@ namespace SmartOffice.Models
         /// 摘要取数公式
         /// </summary>
         System.String  AbstractForm { get; set; }
+        /// <summary>
+        /// 摘要展示
+        /// </summary>
+        System.String AbstractView { get; set; }
         
         /// <summary>
         /// 附件数

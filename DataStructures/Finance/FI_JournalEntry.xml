@@ -390,15 +390,19 @@
         <ChildTable ParentTableName="FI_JournalEntry" ChildTableName="FI_JournalEntry_Line">
           <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>
         </ChildTable>
-        <ChildTable ParentTableName="FI_JournalEntry" ChildTableName="FI_JournalEntry_Prj">
+        <ChildTable ParentTableName="FI_JournalEntry_Line" ChildTableName="FI_JournalEntry_Prj">
           <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>
+          <RelationMapping ParentFieldName="LineNum" ChildFieldName="JeLineId"/>
         </ChildTable>
-        <ChildTable ParentTableName="FI_JournalEntry" ChildTableName="FI_JournalEntry_CuBill">
+        <ChildTable ParentTableName="FI_JournalEntry_Line" ChildTableName="FI_JournalEntry_CuBill">
           <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>
+          <RelationMapping ParentFieldName="LineNum" ChildFieldName="JeLineId"/>
         </ChildTable>
-        <ChildTable ParentTableName="FI_JournalEntry" ChildTableName="FI_JournalEntry_VeBill">
+        <ChildTable ParentTableName="FI_JournalEntry_Line" ChildTableName="FI_JournalEntry_VeBill">
           <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>
+          <RelationMapping ParentFieldName="LineNum" ChildFieldName="JeLineId"/>
         </ChildTable>
+        
       </ChildTables>
     </Object>
   </ObjectStructure>

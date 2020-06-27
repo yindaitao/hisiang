@@ -339,7 +339,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("AbstractForm"); }
             set { this.SetPropertyValue<System.String>("AbstractForm", value); }
         }
-        
+
+        /// <summary>
+        /// 摘要展示
+        /// </summary>
+        [PropertyMapping(FieldName = "AbstractView", DbType = typeof(String))]
+        public System.String AbstractView
+        {
+            get { return this.GetPropertyValue<System.String>("AbstractView"); }
+            set { this.SetPropertyValue<System.String>("AbstractView", value); }
+        }
+
         /// <summary>
         /// 附件数
         /// </summary>
