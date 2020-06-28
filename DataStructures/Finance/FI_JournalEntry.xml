@@ -141,7 +141,7 @@
       <Field Name="BillDate" Description="业务日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="BillNum" Description="票据号" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="SettType" Description="结算方式" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="InvType" Description="发票类型" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+      <Field Name="InvType" Description="发票类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emInvType" Description="发票类型">
           <ValidValue Name="Special" Value="S" Description="增值税专用发票"/>
           <ValidValue Name="Normal" Value="N" Description="增值税普通发票"/>
@@ -218,7 +218,7 @@
       <Field Name="BillDate" Description="业务日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="BillNum" Description="票据号" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="SettType" Description="结算方式" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="InvType" Description="发票类型" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+      <Field Name="InvType" Description="发票类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emInvType" Description="发票类型">
           <ValidValue Name="Special" Value="S" Description="增值税专用发票"/>
           <ValidValue Name="Normal" Value="N" Description="增值税普通发票"/>
@@ -287,7 +287,7 @@
       <Field Name="BillDate" Description="业务日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="BillNum" Description="票据号" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="SettType" Description="结算方式" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="InvType" Description="发票类型" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+      <Field Name="InvType" Description="发票类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emInvType" Description="发票类型">
           <ValidValue Name="Special" Value="S" Description="增值税专用发票"/>
           <ValidValue Name="Normal" Value="N" Description="增值税普通发票"/>
@@ -359,7 +359,7 @@
       <Field Name="BillDate" Description="业务日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="BillNum" Description="票据号" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="SettType" Description="结算方式" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="InvType" Description="发票类型" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+      <Field Name="InvType" Description="发票类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emInvType" Description="发票类型">
           <ValidValue Name="Special" Value="S" Description="增值税专用发票"/>
           <ValidValue Name="Normal" Value="N" Description="增值税普通发票"/>

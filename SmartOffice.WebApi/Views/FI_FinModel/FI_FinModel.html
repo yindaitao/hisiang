@@ -24,7 +24,6 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:selectPrjFromEvent,enable:PrjFromEdit()">辅助项公式</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:selectCustomFromEvent,enable:CustomFromEdit()">客户公式</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:selectVendorFromEvent,enable:VendorFromEdit()">供应商公式</button>
-                                <input class="form-control input-xs" type="text" placeholder="模板编号" data-bind="value:CustomFromEdit()">
                             </div>
                         </div>
                         <hr>
@@ -271,6 +270,7 @@
                                                                                    ,bindTitle:'科目'
                                                                                    ,selectEvent:$parent.selectLineActEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeLineActEvent.bind($data,$data)
+                                                                                    ,focus:$parent.FromFocus.bind('ActFromEdit','ActFromEdit')
                                                                                    ,enable: $parent.OrderEdit()">
                                                                                 </my-inputselectbox>
                                                                             </div>
@@ -283,10 +283,10 @@
                                                                                     data-bind="options:Enumerator.emDeCr,optionsText:'Name',optionsValue:'Code',value:DeCr" />
                                                                         </td>
                                                                         <td width="100">
-                                                                            <input type="text" class="input-xs" data-bind="value:AmountView,valueUpdate:'afterkeydown',event:{blur:$parent.AmountViewBlur}" />
+                                                                            <input type="text" class="input-xs" data-bind="value:AmountView,valueUpdate:'afterkeydown',event:{blur:$parent.AmountViewBlur,focus:$parent.FromFocus.bind('AmountFromEdit','AmountFromEdit')}" />
                                                                         </td>
                                                                         <td width="100">
-                                                                            <input type="text" class="input-xs" data-bind="value:PrjCodeFrom,valueUpdate:'afterkeydown'" />
+                                                                            <input type="text" class="input-xs" data-bind="value:PrjCodeFrom,valueUpdate:'afterkeydown',event:{focus:$parent.FromFocus.bind('PrjFromEdit','PrjFromEdit')}" />
                                                                         </td>
                                                                         <td width="120">
                                                                             <div data-bind="visible:($index()+1)===1">
@@ -296,7 +296,6 @@
                                                                                    ,selectEvent:$parent.selectCustomEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeCustomEvent.bind($data,$data)
                                                                                    ,focus:$parent.FromFocus.bind('CustomFromEdit','CustomFromEdit')
-                                                                                   ,focusout:$parent.FromFocusOut.bind('CustomFromEdit','CustomFromEdit')
                                                                                    ,enable: $parent.OrderEdit()">
                                                                                 </my-inputselectbox>
                                                                             </div>
@@ -311,6 +310,7 @@
                                                                                    ,bindTitle:'供应商'
                                                                                    ,selectEvent:$parent.selectVendorEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeVendorEvent.bind($data,$data)
+                                                                                    ,focus:$parent.FromFocus.bind('VendorFromEdit','VendorFromEdit')
                                                                                    ,enable: $parent.OrderEdit()">
                                                                                 </my-inputselectbox>
                                                                             </div>

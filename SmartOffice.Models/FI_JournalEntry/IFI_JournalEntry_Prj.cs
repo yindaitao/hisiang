@@ -154,7 +154,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 发票类型
         /// </summary>
-        Enumerator.emInvType  InvType { get; set; }
+        Enumerator.emInvType?  InvType { get; set; }
         
         /// <summary>
         /// 发票号码

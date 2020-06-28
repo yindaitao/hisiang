@@ -43,10 +43,11 @@ namespace SmartOffice.BusinessLogic
                     }
                     journalEntry.FI_JournalEntry_Lines.Add(line);
                 }
-                
+                List<FI_JournalEntry> list = new List<FI_JournalEntry>();
+                list.Add(journalEntry);
                 return new WebApiResponse {
                     RecordCount = 1,
-                    data = journalEntry
+                    data = list
                 };
 
 

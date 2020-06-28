@@ -42,11 +42,11 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
 
             self.FromFocus = function (objName) {
                 try {
-                    self.ActFromEdit = ko.observable(false);
-                    self.AmountFromEdit = ko.observable(false);
-                    self.PrjFromEdit = ko.observable(false);
-                    self.CustomFromEdit = ko.observable(false);
-                    self.VendorFromEdit = ko.observable(false);
+                    self.ActFromEdit(false);
+                    self.AmountFromEdit(false);
+                    self.PrjFromEdit(false);
+                    self.CustomFromEdit(false);
+                    self.VendorFromEdit(false);
                     self[objName](true);
                     console.log(self.CustomFromEdit())
                 } catch (e) {
@@ -55,11 +55,11 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
             }
             self.FromFocusOut = function (objName) {
                 try {
-                    self.ActFromEdit = ko.observable(false);
-                    self.AmountFromEdit = ko.observable(false);
-                    self.PrjFromEdit = ko.observable(false);
-                    self.CustomFromEdit = ko.observable(false);
-                    self.VendorFromEdit = ko.observable(false);
+                    self.ActFromEdit(false);
+                    self.AmountFromEdit(false);
+                    self.PrjFromEdit(false);
+                    self.CustomFromEdit(false);
+                    self.VendorFromEdit(false);
                     console.log(self.CustomFromEdit())
                 } catch (e) {
                     app.message(e);

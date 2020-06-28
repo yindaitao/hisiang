@@ -402,11 +402,11 @@ namespace SmartOffice.Models
         /// 发票类型
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "InvType", DbType = typeof(String), DefaultValue = "O")]
-        public Enumerator.emInvType InvType
+        [PropertyMapping(FieldName = "InvType", DbType = typeof(String))]
+        public Enumerator.emInvType? InvType
         {
-            get { return this.GetPropertyValue<Enumerator.emInvType>("InvType"); }
-            set { this.SetPropertyValue<Enumerator.emInvType>("InvType", value); }
+            get { return this.GetPropertyValue<Enumerator.emInvType?>("InvType"); }
+            set { this.SetPropertyValue<Enumerator.emInvType?>("InvType", value); }
         }
         
         /// <summary>

@@ -5,10 +5,11 @@
         Enumerator: "Common/Enumerator",
         ReimbursementModel: "Views/Models/ReimbursementModel",
         JournalEntryViewModel: "Views/JournalEntry/JournalEntryViewModel",
+        FI_JournalEntry_ViewViewModel: "Views/FI_JournalEntry/FI_JournalEntry_ViewViewModel",
     },
 });
-define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
-    function (Enumerator, ReimbursementModel, JournalEntryViewModel) {
+define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalEntry_ViewViewModel'],
+    function (Enumerator, ReimbursementModel, JournalEntryViewModel, FI_JournalEntry_ViewViewModel) {
         var ReimbursementViewModel = function (app, options) {
             var self = this;
 
@@ -943,9 +944,22 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                 Conditions: conds,
                             },
                             selectedCallBack: function (selectedData) {
-                                //line.VendorView(selectedData.FxCode);
-                                //line.VendorFrom(selectedData.FxCode);
-                                //line.Vendor('f(x)');
+                                app.loading(true);
+                                var args = {
+                                    modelForm: true,
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "FI_JournalEntry",
+                                    BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                                    html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                                    Models: null,
+                                    baseOrder: self.Reimbursement,
+                                    baseTemplate: selectedData,
+                                    callback: function (value) {
+                                        dataloading(value);
+                                    }
+                                };
+                                Common.Utilities.show(args);
                             },
                             noSelectedValueCallBack: function () {
                                 //line.VendorView(null);

@@ -401,8 +401,10 @@
     <Content Include="Views\FI_FinModel\FI_FinModelList.html" />
     <Content Include="Views\FI_FinModel\FI_FinModelListViewModel.js" />
     <Content Include="Views\FI_FinModel\FI_FinModelViewModel.js" />
-    <Content Include="Views\FI_JournalEntry\FI_FinModel_View.html" />
-    <Content Include="Views\FI_JournalEntry\FI_FinModel_ViewViewModel.js" />
+    <Content Include="Views\FI_JournalEntry\FI_JournalEntry_Prj.html" />
+    <Content Include="Views\FI_JournalEntry\FI_JournalEntry_PrjViewModel.js" />
+    <Content Include="Views\FI_JournalEntry\FI_JournalEntry_View.html" />
+    <Content Include="Views\FI_JournalEntry\FI_JournalEntry_ViewViewModel.js" />
     <Content Include="Views\FI_JournalEntry\FI_JournalEntry.css" />
     <Content Include="Views\FI_JournalEntry\FI_JournalEntry.html" />
     <Content Include="Views\FI_JournalEntry\FI_JournalEntryList.html" />
