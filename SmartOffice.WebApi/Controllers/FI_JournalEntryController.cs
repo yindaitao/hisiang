@@ -42,12 +42,12 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/FI_JournalEntry/CreateJournalEntry")]
-        public WebApiResponse CreateJournalEntry()
+        public WebApiResponse CreateJournalEntry(CreateJEParaModel para)
         {
             try
             {
                 var manager = new FI_JournalEntryManager();
-                return manager.CreateJournalEntry();
+                return manager.CreateJournalEntry(para);
             }
             catch (Exception ex)
             {

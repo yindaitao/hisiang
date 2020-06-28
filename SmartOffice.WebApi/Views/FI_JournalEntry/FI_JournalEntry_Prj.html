@@ -13,9 +13,14 @@
                 </div>
                 <div class="viewform-body">
                     <div class="FI_JournalEntry_Prj-frame">
-                        
                         <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="JESettingCashFlow-gridview">
+                            <div class="col-sm-3" data-bind="visible:isSave()==='New'">
+                                <button class="btn btn-default btn-xs" data-bind="click:newEvent">添加</button>
+                                <button class="btn btn-default btn-xs" data-bind="click:deleteEvent">删除</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="JEPrj-gridview">
                                 <table>
                                     <thead>
                                         <tr>

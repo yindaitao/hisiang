@@ -144,6 +144,8 @@
     <Compile Include="FI_JournalEntry\IFI_JournalEntry_VeBills.cs" />
     <Compile Include="FI_PostingFD\FI_PostingFD.cs" />
     <Compile Include="FI_PostingFD\IFI_PostingFD.cs" />
+    <Compile Include="FI_PrjItem\FI_PrjItem.cs" />
+    <Compile Include="FI_PrjItem\IFI_PrjItem.cs" />
     <Compile Include="InvoiceNoCheck\InvoiceCodeQuery.cs" />
     <Compile Include="InvoiceNoCheck\IInvoiceCodeQuery.cs" />
     <Compile Include="Backlog\Backlog.cs" />

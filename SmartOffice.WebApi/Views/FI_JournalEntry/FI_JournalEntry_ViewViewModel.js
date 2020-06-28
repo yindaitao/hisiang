@@ -4,11 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         FI_JournalEntryModel: "Views/Models/FI_JournalEntryModel",
-
+        FI_JournalEntry_PrjViewModel: "Views/FI_JournalEntry/FI_JournalEntry_PrjViewModel",
     },
 });
-define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel'],
-    function (Enumerator, FI_JournalEntryModel, ContractViewModel) {
+define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEntry_PrjViewModel'],
+    function (Enumerator, FI_JournalEntryModel, ContractViewModel, FI_JournalEntry_PrjViewModel) {
         var FI_JournalEntryViewModel = function (app, options) {
             var self = this;
             console.log(1)
@@ -68,10 +68,17 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel'],
                                             ]
                                         }
                                     };
-                                    Common.Utilities.ajax("api/FI_JournalEntry/CreateJournalEntry", JSON.stringify(criteria), function (response) {
+                                    var para = {
+                                        DocEntry: options.baseOrder.DocEntry(),
+                                        TemplateDocEntry: options.baseTemplate.DocEntry
+                                    }
+                                    Common.Utilities.ajax("api/FI_JournalEntry/CreateJournalEntry", JSON.stringify(para), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.FI_JournalEntry, response.data[0], self.FI_JournalEntry);
 
+                                        }
+                                        else {
+                                            app.message(response.data);
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -273,7 +280,31 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel'],
                         }
                     }
                 }
-
+                //显示辅助项
+                self.showPrjEvent = function () {
+                    try {
+                        app.loading(true);
+                        var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                        if (Common.Utilities.isEmpty(line)) {
+                            app.message('请选择行！');
+                            return;
+                        }
+                        var args = {
+                            app: app,
+                            modelForm: true,
+                            Method: "Search",
+                            BusinessObjectName: "FI_JournalEntry_Prj",
+                            BusinessObjectType: FI_JournalEntry_PrjViewModel,
+                            html: "Views/FI_JournalEntry/FI_JournalEntry_Prj.html",
+                            Models: line.FI_JournalEntry_Prjs,
+                            baseObject: line,
+                            //UIStatus: self.JournalEntry.UIStatus
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
             }
 
 

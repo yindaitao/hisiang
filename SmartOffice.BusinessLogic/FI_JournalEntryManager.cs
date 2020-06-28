@@ -16,12 +16,19 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class FI_JournalEntryManager : DocumentData<FI_JournalEntry>
     {
-        public WebApiResponse CreateJournalEntry()
+        public WebApiResponse CreateJournalEntry(CreateJEParaModel para)
         {
             try
             {
                 var parser = new BusinessObjectParser();
-                DataSet ds = parser.ExecuteDataSet("EXEC [P_CreateJE] 1");
+                DataSet ds = parser.ExecuteDataSet("EXEC [P_CreateJE] "+ para.DocEntry + "," + para.TemplateDocEntry);
+                if (int.Parse(ds.Tables[3].Rows[0]["MsgCode"].ToString()) != 0)//有错误信息
+                {
+                    return new WebApiResponse {
+                        RecordCount = 0,
+                        data = ds.Tables[3].Rows[0]["ErrMsg"]
+                    };
+                }
                 ds.Tables[0].TableName = "FI_JournalEntry";
                 ds.Tables[1].TableName = "FI_JournalEntry_Lines";
                 ds.Tables[2].TableName = "FI_JournalEntry_Prjs";
@@ -59,5 +66,13 @@ namespace SmartOffice.BusinessLogic
             }
 
         }
+    }
+    //存储过程需要的参数
+    public class CreateJEParaModel
+    {
+        //单据
+        public int DocEntry { get; set; }
+        //模板
+        public int TemplateDocEntry { get; set; }
     }
 }

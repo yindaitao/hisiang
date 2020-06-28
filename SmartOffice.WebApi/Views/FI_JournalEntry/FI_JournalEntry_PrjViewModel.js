@@ -3,32 +3,32 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        JournalEntryModel: "Views/Models/JournalEntryModel",
+        FI_JournalEntryModel: "Views/Models/FI_JournalEntryModel",
     },
 });
-define(['Enumerator', 'JournalEntryModel'],
-    function (Enumerator, JournalEntryModel) {
-        var JournalEntryCashFlowViewModel = function (app, options) {
+define(['Enumerator', 'FI_JournalEntryModel'],
+    function (Enumerator, FI_JournalEntryModel) {
+        var FI_JournalEntry_PrjViewModel = function (app, options) {
             var self = this;
-            console.log("JournalEntryCashFlowInfo");
+            console.log("FI_JournalEntry_PrjInfo");
             //模块信息
-            self.myName = "JournalEntryCashFlowInfo";
+            self.myName = "FI_JournalEntry_PrjInfo";
 
             //模块Id
             self.modelId = options.modelId;
 
             //Model
-            var myJournalEntryModel = new JournalEntryModel();
+            var myFI_JournalEntryModel = new FI_JournalEntryModel();
 
             //列表
-            self.JournalEntryCashFlowGridView = new MagicBox.GridView();
+            self.FI_JournalEntry_PrjGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.JournalEntryCashFlow = options.Models;
+            self.FI_JournalEntry_Prj = options.Models;
 
-            self.AcctCode = options.baseObject.AcctCode;
-            self.AcctName = options.baseObject.AcctName;
-            self.Amount = parseFloat(options.baseObject.Cridit) === 0.0 ? options.baseObject.Credit : options.baseObject.Debit;
+            //self.AcctCode = options.baseObject.AcctCode;
+            //self.AcctName = options.baseObject.AcctName;
+            //self.Amount = parseFloat(options.baseObject.Cridit) === 0.0 ? options.baseObject.Credit : options.baseObject.Debit;
 
             ////有需要保存的数据
             self.isSave = options.UIStatus;
@@ -36,18 +36,19 @@ define(['Enumerator', 'JournalEntryModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
+                    console.log(1)
                     //gridView 初始化
-                    self.JournalEntryCashFlowGridView.initializer({
+                    self.FI_JournalEntry_PrjGridView.initializer({
                         isNavigator: false,
-                        objectName: "JournalEntryCashFlowGridView",
+                        objectName: "FI_JournalEntry_PrjGridView",
                         tableId: self.modelId + "-gridview",
-                        model: myJournalEntryModel.JournalEntryLineCashFlow,
-                        models: self.JournalEntryCashFlow,
+                        model: myFI_JournalEntryModel.FI_JournalEntry_Prj,
+                        models: self.FI_JournalEntry_Prj,
                     });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.JournalEntryCashFlowGridView.loading();
+                        var State = self.FI_JournalEntry_PrjGridView.loading();
                         if (State === false)
                             app.loading(false);
                         else
@@ -71,20 +72,20 @@ define(['Enumerator', 'JournalEntryModel'],
                 //添加行
                 self.newEvent = function () {
                     try {
-                        if (Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)) <= 1) {
-                            self.JournalEntryCashFlowGridView.addRow({
+                        if (Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)) <= 1) {
+                            self.FI_JournalEntry_PrjGridView.addRow({
                                 DocEntry: options.baseObject.DocEntry(),
                                 ParentLineNum: options.baseObject.LineNum(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
+                                LineNum: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
-                        } else if (Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)) > 1) {
-                            self.JournalEntryCashFlowGridView.addRow({
+                        } else if (Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)) > 1) {
+                            self.FI_JournalEntry_PrjGridView.addRow({
                                 DocEntry: options.baseObject.DocEntry(),
                                 ParentLineNum: options.baseObject.LineNum(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
+                                LineNum: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         }
@@ -96,7 +97,7 @@ define(['Enumerator', 'JournalEntryModel'],
                 //删除行
                 self.deleteEvent = function () {
                     try {
-                        var line = self.JournalEntryCashFlowGridView.selectedRow;
+                        var line = self.FI_JournalEntry_PrjGridView.selectedRow;
                         if (Common.Utilities.isEmpty(line)) {
                             app.message("未选中任何行");
                             return;
@@ -107,7 +108,7 @@ define(['Enumerator', 'JournalEntryModel'],
                             DeleteDataList.push(line);
                             self.ReimbursementRequest.UIStatus("Modify");
                         }
-                        self.JournalEntryCashFlowGridView.deleteRow();
+                        self.FI_JournalEntry_PrjGridView.deleteRow();
                     } catch (e) {
                         app.message(e);
                     }
@@ -119,9 +120,9 @@ define(['Enumerator', 'JournalEntryModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                app.JournalEntryCashFlowClose(args);
+                app.FI_JournalEntry_PrjClose(args);
             }
 
         }
-        return JournalEntryCashFlowViewModel;
+        return FI_JournalEntry_PrjViewModel;
     });

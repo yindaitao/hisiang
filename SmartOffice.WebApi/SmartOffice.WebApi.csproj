@@ -1074,6 +1074,7 @@
     <Compile Include="Controllers\FI_JeTypeController.cs" />
     <Compile Include="Controllers\FI_JournalEntryController.cs" />
     <Compile Include="Controllers\FI_PostingFDController.cs" />
+    <Compile Include="Controllers\FI_PrjItemController.cs" />
     <Compile Include="Controllers\JESettingCashFlowController.cs" />
     <Compile Include="Controllers\JESettingController.cs" />
     <Compile Include="Controllers\CityController.cs" />

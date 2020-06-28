@@ -934,6 +934,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                             model: function (entity) {
                                 var myself = this;
                                 myself.Choosed = ko.observable(false);
+                                myself.DocEntry = ko.observable(entity.DocEntry);
                                 myself.TempName = ko.observable(entity.TempName);
                                 myself.PostingByName = ko.observable(entity.PostingByName);
                                 myself.AbstractView = ko.observable(entity.AbstractView);
