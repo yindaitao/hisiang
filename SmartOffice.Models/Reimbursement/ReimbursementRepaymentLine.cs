@@ -135,7 +135,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BaseEntry"); }
             set { this.SetPropertyValue<System.String>("BaseEntry", value); }
         }
-        
+
+        /// <summary>
+        ///上次余额（是指的本次冲销之前这笔借款的余额）
+        /// </summary>
+        [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal), IsLink = true, LinkTable = "Borrow", ShowField = "OpenAmount", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.Decimal OpenAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("OpenAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("OpenAmount", value); }
+        }
+
         /// <summary>
         /// 还款金额
         /// </summary>

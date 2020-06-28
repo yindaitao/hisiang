@@ -512,6 +512,8 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                 self.BusinessTravel.Canceled("No");
                                 self.BusinessTravel.Closed("Yes");
                                 self.BusinessTravel.DocStatus("Close");
+                                self.BusinessTravel.UpdatorId(app.user.userId());
+                                self.BusinessTravel.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.BusinessTravel.FinalState("Finish");
                                 self.BusinessTravel.UIStatus("Modify");
                                 self.saveEvent();

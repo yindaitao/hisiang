@@ -117,7 +117,8 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse ApproveingSave(ReimbursementRequest Entity, int currentUserId)
         {
             checkEntityInfo(new BusinessObjectParser(), Entity);
-            return ApproveingSave(Entity, currentUserId, approveContent);
+            var amount = Entity.ReimbursementAmount.ToString();
+            return ApproveingSave(Entity, currentUserId, approveContent, amount);
         }
 
         /// <summary>

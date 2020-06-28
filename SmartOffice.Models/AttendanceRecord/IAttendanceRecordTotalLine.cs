@@ -87,6 +87,11 @@ namespace SmartOffice.Models
         System.Decimal?  PersonalLeave { get; set; }
         
         /// <summary>
+        /// 带薪假
+        /// </summary>
+        System.Decimal?  SalaryLeave { get; set; }
+        
+        /// <summary>
         /// 旷工
         /// </summary>
         System.Decimal?  Absence { get; set; }

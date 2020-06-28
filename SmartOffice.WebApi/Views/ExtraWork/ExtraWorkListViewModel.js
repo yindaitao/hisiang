@@ -151,11 +151,48 @@ define(['Enumerator', 'ExtraWorkModel', 'ExtraWorkViewModel'],
             //导出
             self.exportEvent = function () {
                 try {
+                    var conds = [];
+                    var args = {
+                        isSingle: false,
+                        title: "请选择导出列",
+                        parentModelId: self.modelId,
+                        primaryKey: "DocEntry",
+                        init: {
+                            fields: [
+                                { name: "ColumnName", description: "列名", width: 100 },
+                                { name: "FieldName", description: "字段名", width: 80 }
+                            ]
+                        },
+                        model: function (entity) {
+                            var myself = this;
+                            myself.Choosed = ko.observable(false);
+                            myself.ColumnName = ko.observable(entity.Code);
+                            myself.FieldName = ko.observable(entity.Name);
+                        },
+                        searchCriteria: {
+                            LoadChildren: "NoLoad",
+                            Conditions: []
+                        },
+                        selectedCallBack: function (selectedDatas) {
+                            //选中执行
+                            console.log("选中数据");
+                            console.log(selectedDatas);
+                        },
+                        noSelectedValueCallBack: function () {
+                            //未选中
+                        }
+                    };
+                    Common.ExportExcelForm.show(app, args);
+                } catch (e) {
+                    app.message(e);
+                }
+
+                /*try {
                     var data = ko.toJS(self.ExtraWorkList());
                     Common.Utilities.downloadForJS(data);
                 } catch (e) {
                     app.message(e);
-                }
+                }*/
             };
 
             //打开订单详情模块

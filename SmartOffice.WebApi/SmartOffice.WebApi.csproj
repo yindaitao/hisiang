@@ -155,6 +155,10 @@
     <Content Include="components\ChooseFormList\ChooseFormList.js" />
     <Content Include="components\ChooseFormList\ChooseFormListManager.js" />
     <Content Include="components\DataTime\GridViewDataTime.html" />
+    <Content Include="components\ExportExcelForm\ExportExcelForm.css" />
+    <Content Include="components\ExportExcelForm\ExportExcelForm.html" />
+    <Content Include="components\ExportExcelForm\ExportExcelForm.js" />
+    <Content Include="components\ExportExcelForm\ExportExcelFormManager.js" />
     <Content Include="components\fileUpload\myUpload.html" />
     <Content Include="components\fileUpload\myUpload.js" />
     <Content Include="components\GetPositionLatLng\GetPositionLatLng.css" />
