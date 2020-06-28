@@ -87,6 +87,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\Finance\AccountingCompany.xml = DataStructures\Finance\AccountingCompany.xml
 		DataStructures\Finance\Bank.xml = DataStructures\Finance\Bank.xml
+		DataStructures\Finance\BankAccount.xml = DataStructures\Finance\BankAccount.xml
 		DataStructures\Finance\Borrow.xml = DataStructures\Finance\Borrow.xml
 		DataStructures\Finance\BusinessTravel.xml = DataStructures\Finance\BusinessTravel.xml
 		DataStructures\Finance\Collection.xml = DataStructures\Finance\Collection.xml
@@ -163,14 +164,15 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Staff", "Staff", "{69AA744B
 		DataStructures\Staff\Employee.xml = DataStructures\Staff\Employee.xml
 		DataStructures\Staff\LeaveJobRequest.xml = DataStructures\Staff\LeaveJobRequest.xml
 		DataStructures\Staff\Punish.xml = DataStructures\Staff\Punish.xml
-		Question.xml = Question.xml
+		DataStructures\Staff\Question.xml = DataStructures\Staff\Question.xml
+		DataStructures\Staff\Recruit.xml = DataStructures\Staff\Recruit.xml
 		DataStructures\Staff\RecruitRequest.xml = DataStructures\Staff\RecruitRequest.xml
 		DataStructures\Staff\Reward.xml = DataStructures\Staff\Reward.xml
 		DataStructures\Staff\SalaryAdjust.xml = DataStructures\Staff\SalaryAdjust.xml
 		DataStructures\Staff\StaffContract.xml = DataStructures\Staff\StaffContract.xml
 		DataStructures\Staff\Transfer.xml = DataStructures\Staff\Transfer.xml
 		DataStructures\Staff\UsersSystemSettings.xml = DataStructures\Staff\UsersSystemSettings.xml
-		WorkReport.xml = WorkReport.xml
+		DataStructures\Staff\WorkReport.xml = DataStructures\Staff\WorkReport.xml
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.WindowsServices.Alert", "SmartOffice.WindowsServices.Alert\SmartOffice.WindowsServices.Alert.csproj", "{481F03FF-2A81-4386-9251-9DBAF2E8F938}"

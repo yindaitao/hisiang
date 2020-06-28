@@ -630,6 +630,9 @@
     <Content Include="Views\Notice\MesNotice.html" />
     <Content Include="Views\Notice\checkNotice.html" />
     <Content Include="Views\Notice\checkNoticeViewModel.js" />
+    <Content Include="Views\BankAccount\BankAccount.css" />
+    <Content Include="Views\BankAccount\BankAccount.html" />
+    <Content Include="Views\BankAccount\BankAccount.js" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequest.css" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequest.html" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestList.html" />
