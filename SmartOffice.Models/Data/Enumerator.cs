@@ -1427,6 +1427,29 @@ namespace SmartOffice
             Day,
 
         }
+
+        /// <summary>
+        /// 银行及科目
+        /// </summary>
+        public enum emBankAccount
+        {
+
+            [Value("H")]
+            [Description("小时")]
+            Hour,
+
+            [Value("D")]
+            [Description("天")]
+            Day,
+
+            [Value("W")]
+            [Description("周")]
+            Week,
+
+            [Value("M")]
+            [Description("月")]
+            Month
+        }
     }
 }
 

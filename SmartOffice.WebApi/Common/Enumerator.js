@@ -656,5 +656,13 @@ var Enumerator = {
         { Code: "Hour", Value: "H", Name: "小时", },
         { Code: "Day", Value: "D", Name: "天", },
     ]),
+
+    //银行及科目
+    emBankAccount: ko.observableArray([
+        { Code: "Hour", Value: "H", Name: "小时", },
+        { Code: "Day", Value: "D", Name: "天", },
+        { Code: "Week", Value: "W", Name: "周", },
+        { Code: "Month", Value: "M", Name: "月", },
+    ]),
 };
 

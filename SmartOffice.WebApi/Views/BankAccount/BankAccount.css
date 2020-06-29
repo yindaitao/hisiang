@@ -1,3 +1,7 @@
-﻿.BankAccount-frame {
-    width: 700px;
+﻿.BankAccount {
+    width: 1000px;
+}
+
+.BankAccount-gridview {
+    height: 500px;
 }

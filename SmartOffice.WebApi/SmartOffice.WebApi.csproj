@@ -606,6 +606,7 @@
     <Content Include="Views\LeaveJobRequest\LeaveJobRequestListViewModel.js" />
     <Content Include="Views\LeaveJobRequest\LeaveJobRequestViewModel.js" />
     <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
+    <Content Include="Views\Models\BankAccountModel.js" />
     <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\EveryUserDayScheduleLogModel.js" />
     <Content Include="Views\Models\JESettingCashFlowModel.js" />
@@ -1224,6 +1225,7 @@
     <Compile Include="Controllers\AvailableRemainHolidayController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\AreaController.cs" />
+    <Compile Include="Controllers\BankAccountController.cs" />
     <Compile Include="Controllers\CollectionRequestController.cs" />
     <Compile Include="Controllers\EveryUserDayScheduleLogController.cs" />
     <Compile Include="Controllers\JESettingCashFlowController.cs" />

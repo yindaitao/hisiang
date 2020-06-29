@@ -75,6 +75,7 @@
         RewardListViewModel: "Views/Reward/RewardListViewModel",
         LeaveJobRequestListViewModel: "Views/LeaveJobRequest/LeaveJobRequestListViewModel",
         EveryUserDayScheduleLogListViewModel: "Views/EveryUserDayScheduleLog/EveryUserDayScheduleLogListViewModel",
+        BankAccount: "Views/BankAccount/BankAccount",
     }
 });
 define([
@@ -151,6 +152,7 @@ define([
     'RewardListViewModel',
     'LeaveJobRequestListViewModel',
     'EveryUserDayScheduleLogListViewModel',
+    'BankAccount',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -225,7 +227,8 @@ define([
     KnowladgeListViewModel,
     RewardListViewModel,
     LeaveJobRequestListViewModel,
-    EveryUserDayScheduleLogListViewModel
+    EveryUserDayScheduleLogListViewModel,
+    BankAccount
 ) {
     return new function () {
         var self = this;
@@ -1157,6 +1160,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/EveryUserDayScheduleLog/EveryUserDayScheduleLogList.html",
                         factory: EveryUserDayScheduleLogListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "BankAccount":
+                    //银行对账表
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/BankAccount/BankAccount.html",
+                        factory: BankAccount,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
