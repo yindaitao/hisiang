@@ -33,38 +33,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
             //列表
             self.FI_FinModel_PostingGridView = new MagicBox.GridView();
 
-            //科目公式按钮是否可用
-            self.ActFromEdit = ko.observable(false);
-            self.AmountFromEdit = ko.observable(false);
-            self.PrjFromEdit = ko.observable(false);
-            self.CustomFromEdit = ko.observable(false);
-            self.VendorFromEdit = ko.observable(false);
-
-            self.FromFocus = function (objName) {
-                try {
-                    self.ActFromEdit(false);
-                    self.AmountFromEdit(false);
-                    self.PrjFromEdit(false);
-                    self.CustomFromEdit(false);
-                    self.VendorFromEdit(false);
-                    self[objName](true);
-                    console.log(self.CustomFromEdit())
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-            self.FromFocusOut = function (objName) {
-                try {
-                    self.ActFromEdit(false);
-                    self.AmountFromEdit(false);
-                    self.PrjFromEdit(false);
-                    self.CustomFromEdit(false);
-                    self.VendorFromEdit(false);
-                    console.log(self.CustomFromEdit())
-                } catch (e) {
-                    app.message(e);
-                }
-            }
+            
             //合同列表绑定ko
             self.ContractList = ko.observableArray([]);
 
@@ -240,8 +209,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    //Common.Utilities.InitNewObject(myModel.FI_FinModel, response.data, self.FI_FinModel);
-                                    self.FI_FinModel.UIStatus("Modify");
+                                    Common.Utilities.InitNewObject(myModel.FI_FinModel, response.data, self.FI_FinModel);
                                     if (options.Method === "Search") {
                                         self.isSave(false);
                                         app.loading(false);
@@ -334,17 +302,60 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
 
             }
             //键盘输入
-            //金额
+            
             {
+                
+            }
+            //焦点事件
+            {                
+                //科目公式按钮是否可用
+                self.ActFromEdit = ko.observable(false);
+                self.AmountFromEdit = ko.observable(false);
+                self.PrjFromEdit = ko.observable(false);
+                self.CustomFromEdit = ko.observable(false);
+                self.VendorFromEdit = ko.observable(false);
+                self.OldValue = ko.observable();//金额是否变化
+                self.NewValue = ko.observable();
+
+                self.FromFocus = function (objName) {
+                    try {
+                        self.ActFromEdit(false);
+                        self.AmountFromEdit(false);
+                        self.PrjFromEdit(false);
+                        self.CustomFromEdit(false);
+                        self.VendorFromEdit(false);
+                        self[objName](true);
+                        if (objName === 'AmountFromEdit') {//手动输入金额时看看值是否变化
+                            self.OldValue = self.FI_FinModel.AmountView;
+                        }
+                        console.log(self.CustomFromEdit())
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+                self.FromFocusOut = function (objName) {
+                    try {
+                        self.ActFromEdit(false);
+                        self.AmountFromEdit(false);
+                        self.PrjFromEdit(false);
+                        self.CustomFromEdit(false);
+                        self.VendorFromEdit(false);
+                        console.log(self.CustomFromEdit())
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+                //金额
                 self.AmountViewBlur = function (data, e) {
                     console.log(1111111111)
                     var line = self.FI_FinModel_PostingGridView.selectedRow;
-                    line.Amount(line.AmountView());
+                    if (line.AmountView() !== self.OldValue()) {//值有变化时
+
+                        line.Amount(line.AmountView());
+                    }
                     return true;
                 }
             }
-
-
 
 
             //漏斗事件
@@ -356,7 +367,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-
+                                { FieldName: "BusinessObject", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;

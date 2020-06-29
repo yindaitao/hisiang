@@ -247,7 +247,7 @@ define([], function () {
 				self.ActView(self.ActCodeForm());
 			}
 			else {
-				self.ActView(self.ActCode());
+				self.ActView(self.ActName());
 			}
 
 			self.ActView.subscribe(function (oldValue) {
@@ -323,7 +323,7 @@ define([], function () {
 				}
 			}, self.AmountForm);
 
-            //摘要显示的样子
+            //金额显示的样子
             self.AmountView = ko.observable();
             if (self.Amount() === 'f(x)' && !Common.Utilities.isEmpty(self.AmountForm)) {
                 self.AmountView(self.AmountForm());
@@ -501,7 +501,7 @@ define([], function () {
                 self.CustomView(self.CustomFrom());
             }
             else {
-                self.CustomView(self.Custom());
+				self.CustomView(self.CustomName());
             }
 
             self.CustomView.subscribe(function (oldValue) {
@@ -568,7 +568,7 @@ define([], function () {
                 self.VendorView(self.VendorFrom());
             }
             else {
-                self.VendorView(self.Vendor());
+				self.VendorView(self.VendorName());
             }
 
             self.VendorView.subscribe(function (oldValue) {

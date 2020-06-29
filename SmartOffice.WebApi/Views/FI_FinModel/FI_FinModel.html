@@ -273,7 +273,7 @@
                                                                                     data-bind="options:Enumerator.emDeCr,optionsText:'Name',optionsValue:'Code',value:DeCr" />
                                                                         </td>
                                                                         <td width="100">
-                                                                            <input type="text" class="input-xs" data-bind="value:AmountView,valueUpdate:'afterkeydown',event:{blur:$parent.AmountViewBlur,focus:$parent.FromFocus.bind('AmountFromEdit','AmountFromEdit')}" />
+                                                                            <input type="text" class="input-xs" data-bind="value:AmountView,valueUpdate:'afterkeydown',event:{blur:$parent.AmountViewBlur.bind($data,$data,null),focus:$parent.FromFocus.bind('AmountFromEdit','AmountFromEdit')}" />
                                                                         </td>
                                                                         <td width="100">
                                                                             <input type="text" class="input-xs" data-bind="value:PrjCodeFrom,valueUpdate:'afterkeydown',event:{focus:$parent.FromFocus.bind('PrjFromEdit','PrjFromEdit')}" />
