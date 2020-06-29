@@ -250,7 +250,6 @@
                                                                     <tr>
                                                                         <th width="30" data-bind="text:$index()+1"></th>
                                                                         <td width="120">
-                                                                            <div data-bind="visible:($index()+1)===1">
                                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AbstractView-'+($index()+1)
                                                                                    ,bindField:AbstractView
                                                                                    ,bindTitle:'摘要'
@@ -258,13 +257,8 @@
                                                                                    ,changedEvent:$parent.changeLineAbstractEvent.bind($data,$data)
                                                                                    ,enable: $parent.OrderEdit()">
                                                                                 </my-inputselectbox>
-                                                                            </div>
-                                                                            <div data-bind="visible:($index()+1)>1">
-                                                                                <input type="text" class="input-xs" data-bind="value:AbstractView" disabled />
-                                                                            </div>
                                                                         </td>
                                                                         <td width="120">
-                                                                            <div data-bind="visible:($index()+1)===1">
                                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ActView-'+($index()+1)
                                                                                    ,bindField:ActView
                                                                                    ,bindTitle:'科目'
@@ -273,10 +267,6 @@
                                                                                     ,focus:$parent.FromFocus.bind('ActFromEdit','ActFromEdit')
                                                                                    ,enable: $parent.OrderEdit()">
                                                                                 </my-inputselectbox>
-                                                                            </div>
-                                                                            <div data-bind="visible:($index()+1)>1">
-                                                                                <input type="text" class="input-xs" data-bind="value:ActView" disabled />
-                                                                            </div>
                                                                         </td>
                                                                         <td width="80">
                                                                             <select class="form-control input-xs"
@@ -289,7 +279,6 @@
                                                                             <input type="text" class="input-xs" data-bind="value:PrjCodeFrom,valueUpdate:'afterkeydown',event:{focus:$parent.FromFocus.bind('PrjFromEdit','PrjFromEdit')}" />
                                                                         </td>
                                                                         <td width="120">
-                                                                            <div data-bind="visible:($index()+1)===1">
                                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CustomView-'+($index()+1)
                                                                                    ,bindField:CustomView
                                                                                    ,bindTitle:'客户'
@@ -298,13 +287,8 @@
                                                                                    ,focus:$parent.FromFocus.bind('CustomFromEdit','CustomFromEdit')
                                                                                    ,enable: $parent.OrderEdit()">
                                                                                 </my-inputselectbox>
-                                                                            </div>
-                                                                            <div data-bind="visible:($index()+1)>1">
-                                                                                <input type="text" class="input-xs" data-bind="value:CustomView" disabled />
-                                                                            </div>
                                                                         </td>
                                                                         <td width="120">
-                                                                            <div data-bind="visible:($index()+1)===1">
                                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VendorView-'+($index()+1)
                                                                                    ,bindField:VendorView
                                                                                    ,bindTitle:'供应商'
@@ -313,10 +297,6 @@
                                                                                     ,focus:$parent.FromFocus.bind('VendorFromEdit','VendorFromEdit')
                                                                                    ,enable: $parent.OrderEdit()">
                                                                                 </my-inputselectbox>
-                                                                            </div>
-                                                                            <div data-bind="visible:($index()+1)>1">
-                                                                                <input type="text" class="input-xs" data-bind="value:VendorView" disabled />
-                                                                            </div>
                                                                         </td>
                                                                         <td width="100">
                                                                             <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />

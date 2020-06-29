@@ -31,7 +31,7 @@ define(['Enumerator', 'FI_JournalEntryModel'],
             //self.Amount = parseFloat(options.baseObject.Cridit) === 0.0 ? options.baseObject.Credit : options.baseObject.Debit;
 
             ////有需要保存的数据
-            self.isSave = options.UIStatus;
+            self.isSave = options.baseObject.UIStatus;
 
             //ViewModel初始化
             self.initialize = function () {
@@ -106,7 +106,7 @@ define(['Enumerator', 'FI_JournalEntryModel'],
                         if (line.UIStatus() !== "New") {
                             line.UIStatus("Delete");
                             DeleteDataList.push(line);
-                            self.ReimbursementRequest.UIStatus("Modify");
+                            options.baseObject.UIStatus("Modify");
                         }
                         self.FI_JournalEntry_PrjGridView.deleteRow();
                     } catch (e) {

@@ -189,7 +189,11 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
-                        app.loading(true);                        
+                        app.loading(true);  
+                        if (self.sum.DebitTotal() !== self.sum.CreditTotal()) {
+                            app.message("借贷金额不相等");
+                            return false;
+                        }
                         //子对象删除行处理
                         DeleteDataList.forEach(function (line) {
                             self.FI_JournalEntry.FI_JournalEntry_Lines().push(line);
