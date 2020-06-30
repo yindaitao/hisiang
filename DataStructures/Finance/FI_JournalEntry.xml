@@ -88,7 +88,7 @@
         </ValidDataType>
       </Field>
       <Field Name="PrintedCount" Description="打印次数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>      
-      <Field Name="Approver" Description="审批人ID" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="ApprovalNote" ShowField="Approver" LeftField="DocEntry"  RightField="ApproveNoteEntry"/>
+      <Field Name="Approver" Description="审批人ID" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="ApprovalNote" ShowField="Approver" LeftField="ApproveNoteEntry"  RightField="DocEntry"/>
       <Field Name="ApproverName" Description="当前审批人" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="Approver"  RightField="UserId"/>
       <Field Name="Tallyer" Description="记账人" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="TallyerName" Description="记账人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="Tallyer"  RightField="UserId"/>
@@ -199,7 +199,7 @@
 
       <Field Name="BaseType" Description="源单据类型" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="JeType" Description="凭证类型" DbType="nvarchar" PSize="6" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="JeTypeName" Description="凭证类型名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="FI_JeType" ShowField="Name" LeftField="Code"  RightField="JeType"/>
+      <Field Name="JeTypeName" Description="凭证类型名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="FI_JeType" ShowField="Name" LeftField="JeType"  RightField="Code"/>
       <Field Name="JeNo" Description="凭证编号" DbType="nvarchar" PSize="10" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="JeDate" Description="凭证日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="AcctYear" Description="会计年度" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>

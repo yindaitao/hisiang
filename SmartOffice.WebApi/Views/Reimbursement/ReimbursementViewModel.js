@@ -913,6 +913,24 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                 //财务记账
                 self.jouranlAccountEvent = function () {
                     try {
+                        if (self.Reimbursement.IsJE() === 'Yes') {
+                            var args = {
+                                modelForm: true,
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "FI_JournalEntry",
+                                BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                                html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                                Models: null,
+                                baseOrder: self.Reimbursement,
+                                baseTemplate: null,
+                                callback: function (value) {
+                                    dataloading(value);
+                                }
+                            };
+                            Common.Utilities.show(args);
+                            return;
+                        }
                         var conds = [
                             { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'Reimbursement', Relationship: "AND" },
                             { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Reimbursement.InvCompanyId(), Relationship: "AND" },//记账公司

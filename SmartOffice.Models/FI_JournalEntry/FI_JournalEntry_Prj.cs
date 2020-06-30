@@ -149,7 +149,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 凭证类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "JeTypeName", DbType = typeof(String), IsLink = true, LinkTable = "FI_JeType", ShowField = "Name", LeftField = "Code", RightField = "JeType")]
+        [PropertyMapping(FieldName = "JeTypeName", DbType = typeof(String), IsLink = true, LinkTable = "FI_JeType", ShowField = "Name", LeftField = "JeType", RightField = "Code")]
         public System.String JeTypeName
         {
             get { return this.GetPropertyValue<System.String>("JeTypeName"); }

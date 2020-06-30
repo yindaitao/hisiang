@@ -21,11 +21,13 @@ namespace SmartOffice.BusinessLogic
             try
             {
                 var parser = new BusinessObjectParser();
-                List<FI_JournalEntry> list = new List<FI_JournalEntry>();//为了前端代码不改，返回给list
-                FI_JournalEntry journalEntry = new FI_JournalEntry();//凭证
+                
+                
                 object obj = parser.ExecuteScalar($"SELECT 1 FROM dbo.FI_JournalEntry WHERE BaseEntry = '{para.DocEntry}' AND BaseType = '{para.ObjType}'");
                 if (obj==null)//没有生成过凭证,存储过程创建一个
                 {
+                    List<FI_JournalEntry> list = new List<FI_JournalEntry>();//为了前端代码不改，返回给list
+                    FI_JournalEntry journalEntry = new FI_JournalEntry();//凭证
                     DataSet ds = parser.ExecuteDataSet("EXEC [P_CreateJE] " + para.DocEntry + "," + para.TemplateDocEntry);
                     if (int.Parse(ds.Tables[3].Rows[0]["MsgCode"].ToString()) != 0)//有错误信息
                     {
@@ -58,6 +60,11 @@ namespace SmartOffice.BusinessLogic
                     }
 
                     list.Add(journalEntry);
+                    return new WebApiResponse
+                    {
+                        RecordCount = 1,
+                        data = list
+                    };
                 }
                 else
                 {
@@ -75,17 +82,20 @@ namespace SmartOffice.BusinessLogic
                     con.ConditionValue = para.ObjType;
                     con.Relationship = Relationship.AND;
 
-                    var result = parser.Search<FI_JournalEntry>();
+                    var result = parser.Search<V_FI_JournalEntry>(cri);
                     if (!result.ResultFlag)
                     {
                         throw new Exception("无此单据！");
                     }
+                    List<V_FI_JournalEntry> list = new List<V_FI_JournalEntry>();
                     list.Add(result.BusinessObjects.FirstOrDefault());
+                    return new WebApiResponse
+                    {
+                        RecordCount = 1,
+                        data = list
+                    };
                 }
-                return new WebApiResponse {
-                    RecordCount = 1,
-                    data = list
-                };
+                
 
 
             }
@@ -166,6 +176,42 @@ namespace SmartOffice.BusinessLogic
                 }
                 var result_JE = parser.Save<JournalEntry>(jeModel);
                 if (!result_JE.ResultFlag) throw new Exception(result_JE.ResultMessage);
+
+
+                var cri = new Criteria();
+
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.BaseEntry;
+                con.Relationship = Relationship.AND;
+
+                switch (entity.BaseType)//会写是否记账
+                {
+                    case "Borrow":
+                        break;
+                    case "Businesstravel":
+                        break;
+                    case "Payment":
+                        break;
+                    case "Reimbursement"://报销
+                        var result_Rei = parser.Search<Reimbursement>(cri);
+                        if (!result_Rei.ResultFlag)
+                        {
+                            throw new Exception("无此单据！");
+                        }
+                        var Rei_Molde = result_Rei.BusinessObjects.FirstOrDefault();
+                        Rei_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        Rei_Molde.JournalEntry = entity.DocEntry.ToString();
+                        var res_Save_Rei = parser.Save<Reimbursement>(Rei_Molde);
+                        if (!res_Save_Rei.ResultFlag) throw new Exception(res_Save_Rei.ResultMessage);
+                        break;
+                    case "Repayment":
+                        break;
+                }
+
+
+
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                 return new WebApiResponse {
                     RecordCount = result.RecordCount,

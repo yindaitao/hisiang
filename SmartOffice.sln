@@ -163,6 +163,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF
 		DataStructures\Views\SalaryComputeView.xml = DataStructures\Views\SalaryComputeView.xml
 		DataStructures\Views\sql.sql = DataStructures\Views\sql.sql
 		DataStructures\Views\V_FI_FinModel.xml = DataStructures\Views\V_FI_FinModel.xml
+		DataStructures\Finance\V_FI_JournalEntry.xml = DataStructures\Finance\V_FI_JournalEntry.xml
 		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
 		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
 		DataStructures\Views\WriteOffForBorrow.sql = DataStructures\Views\WriteOffForBorrow.sql

@@ -417,7 +417,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 审批人ID
         /// </summary>
-        [PropertyMapping(FieldName = "Approver", DbType = typeof(Int32), IsLink = true, LinkTable = "ApprovalNote", ShowField = "Approver", LeftField = "DocEntry", RightField = "ApproveNoteEntry")]
+        [PropertyMapping(FieldName = "Approver", DbType = typeof(Int32), IsLink = true, LinkTable = "ApprovalNote", ShowField = "Approver", LeftField = "ApproveNoteEntry", RightField = "DocEntry")]
         public System.Int32? Approver
         {
             get { return this.GetPropertyValue<System.Int32?>("Approver"); }

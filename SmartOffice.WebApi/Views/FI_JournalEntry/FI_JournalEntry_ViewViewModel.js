@@ -68,9 +68,13 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                             ]
                                         }
                                     };
+                                    var TempDocEntry = 0;//已记账的单据直接显示凭证
+                                    if (!Common.Utilities.isEmpty(options.baseTemplate)) {
+                                        TempDocEntry = options.baseTemplate.DocEntry;
+                                    }
                                     var para = {
                                         DocEntry: options.baseOrder.DocEntry(),
-                                        TemplateDocEntry: options.baseTemplate.DocEntry,
+                                        TemplateDocEntry: TempDocEntry,
                                         ObjType: options.baseOrder.ObjectType()
                                     }
                                     Common.Utilities.ajax("api/FI_JournalEntry/CreateJournalEntry", JSON.stringify(para), function (response) {
@@ -145,16 +149,17 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                 var args = {
                     modelId: self.modelId,
                 };
-                if (self.isSave()) {
-                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
-                        if (result) {
-                            app.FI_JournalEntryClose(args);
-                        }
-                    });
-                }
-                else {
-                    app.FI_JournalEntryClose(args);
-                }
+                app.FI_JournalEntryClose(args);
+                //if (self.isSave()) {
+                //    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
+                //        if (result) {
+                            
+                //        }
+                //    });
+                //}
+                //else {
+                //    app.FI_JournalEntryClose(args);
+                //}
             };
             /*==============================================================================*/
 
@@ -219,6 +224,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         options.Models.splice(0, 0, new myModel.FI_JournalEntry(response.data));
                                         self.isSave(false);
                                     }
+                                    options.callback();
                                     toastr.success('保存成功!');
                                     app.loading(false);
                                     if (options.callback) {
