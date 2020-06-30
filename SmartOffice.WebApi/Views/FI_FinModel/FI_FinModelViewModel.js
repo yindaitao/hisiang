@@ -345,8 +345,11 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                 self.AmountViewBlur = function (data, e) {
                     console.log(1111111111)
                     if (data.AmountView() !== self.OldValue()) {//值有变化时
-
-                        data.Amount(data.AmountView());
+                        data.AmountForm(data.AmountView());
+                        data.Amount('f(x)');
+                    }
+                    if (Common.Utilities.isEmpty(data.AmountView())) {
+                        data.AmountForm("");
                     }
                     return true;
                 }
