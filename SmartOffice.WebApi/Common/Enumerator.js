@@ -703,7 +703,6 @@ var Enumerator = {
         { Code: "Borrow", Value: "Borrow", Name: "借款单", },
         { Code: "BusinessTravel", Value: "BusinessTravel", Name: "差旅报销", },
         { Code: "Reimbursement", Value: "Reimbursement", Name: "费用报销", },
-        { Code: "Deplete", Value: "Deplete", Name: "消耗单", },
         { Code: "Payment", Value: "Payment", Name: "付款单", },
         { Code: "PettyCash", Value: "PettyCash", Name: "备用金", },
         { Code: "Repayment", Value: "Repayment", Name: "还款单", },

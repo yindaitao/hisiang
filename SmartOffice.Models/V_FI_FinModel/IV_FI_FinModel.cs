@@ -54,12 +54,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 原单据类型
         /// </summary>
-        Enumerator.emBusinessObject  BaseType { get; set; }
-        
-        /// <summary>
-        /// 模板编号
-        /// </summary>
-        System.Int32  TempId { get; set; }
+        Enumerator.emBusinessObject  BaseType { get; set; }      
         
         /// <summary>
         /// 模板名称

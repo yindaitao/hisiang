@@ -37,6 +37,26 @@ namespace SmartOffice.Models
         System.String  CompanyName { get; set; }
         
         /// <summary>
+        /// 所属公司Id
+        /// </summary>
+        System.String  InvCompanyId { get; set; }
+        
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
+        /// 所属部门Id
+        /// </summary>
+        System.String  InvOrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 所属部门名称
+        /// </summary>
+        System.String  InvOrganizationName { get; set; }
+        
+        /// <summary>
         /// 数据源
         /// </summary>
         Enumerator.emDataSource  DataSource { get; set; }

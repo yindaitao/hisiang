@@ -239,15 +239,6 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<Enumerator.emBusinessObject>("BaseType", value); }
         }
         
-        /// <summary>
-        /// 模板编号
-        /// </summary>
-        [PropertyMapping(FieldName = "TempId", DbType = typeof(Int32))]
-        public System.Int32 TempId
-        {
-            get { return this.GetPropertyValue<System.Int32>("TempId"); }
-            set { this.SetPropertyValue<System.Int32>("TempId", value); }
-        }
         
         /// <summary>
         /// 模板名称

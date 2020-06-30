@@ -241,6 +241,23 @@ define([], function () {
 				}
 			}, self.ActName);
 
+			
+			
+			//科目取数公式
+			self.ActCodeForm = ko.observable(entity.ActCodeForm);
+			self.ActCodeForm.subscribe(function (oldValue) {
+				//todo
+			}, self.ActCodeForm, "beforeChange");
+			self.ActCodeForm.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ActCodeForm);
+
 			//科目显示的样子
 			self.ActView = ko.observable();
 			if (self.ActCode() === 'f(x)' && !Common.Utilities.isEmpty(self.ActCodeForm)) {
@@ -262,22 +279,7 @@ define([], function () {
 					}
 				}
 			}, self.ActView);
-			
-			//科目取数公式
-			self.ActCodeForm = ko.observable(entity.ActCodeForm);
-			self.ActCodeForm.subscribe(function (oldValue) {
-				//todo
-			}, self.ActCodeForm, "beforeChange");
-			self.ActCodeForm.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.ActCodeForm);
-			
+
 			//借贷方向
 			self.DeCr = ko.observable(entity.DeCr);
 			self.DeCr.subscribe(function (oldValue) {
@@ -1128,22 +1130,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BaseType);
-			
-			//模板编号
-			self.TempId = ko.observable(entity.TempId);
-			self.TempId.subscribe(function (oldValue) {
-				//todo
-			}, self.TempId, "beforeChange");
-			self.TempId.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.TempId);
+			}, self.BaseType);			
 			
 			//模板名称
 			self.TempName = ko.observable(entity.TempName);

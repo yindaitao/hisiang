@@ -16,10 +16,10 @@ namespace SmartOffice.Models
         /// 财务类型-过账规则
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "FI_FinModel_Posting")]
+		[PropertyMapping(PropertyType = true, TableName = "V_FI_FinModel_Posting")]
         public override string TableName
         {
-            get { return "FI_FinModel_Posting"; }
+            get { return "V_FI_FinModel_Posting"; }
         }
         #region properties
         
@@ -149,7 +149,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 科目名称
         /// </summary>
-        [PropertyMapping(FieldName = "ActName", DbType = typeof(String), IsLink = true, LinkTable = "FI_Acco", ShowField = "Name", LeftField = "ActCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "ActName", DbType = typeof(String))]
         public System.String ActName
         {
             get { return this.GetPropertyValue<System.String>("ActName"); }

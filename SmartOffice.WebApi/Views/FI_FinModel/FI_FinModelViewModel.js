@@ -191,10 +191,6 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.FI_FinModel.TempId())) {
-                            app.message("请输入模板编号");
-                            return false;
-                        }
                         if (Common.Utilities.isEmpty(self.FI_FinModel.TempName())) {
                             app.message("请输入模板名称");
                             return false;
@@ -317,8 +313,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                 self.OldValue = ko.observable();//金额是否变化
                 self.NewValue = ko.observable();
 
-                self.FromFocus = function (objName) {
-                    try {
+                self.FromFocus = function (objName,line) {
+                    try {                        
                         self.ActFromEdit(false);
                         self.AmountFromEdit(false);
                         self.PrjFromEdit(false);
@@ -326,7 +322,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                         self.VendorFromEdit(false);
                         self[objName](true);
                         if (objName === 'AmountFromEdit') {//手动输入金额时看看值是否变化
-                            self.OldValue = self.FI_FinModel.AmountView;
+                            self.OldValue(line.AmountView());
                         }
                         console.log(self.CustomFromEdit())
                     } catch (e) {
@@ -348,10 +344,9 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                 //金额
                 self.AmountViewBlur = function (data, e) {
                     console.log(1111111111)
-                    var line = self.FI_FinModel_PostingGridView.selectedRow;
-                    if (line.AmountView() !== self.OldValue()) {//值有变化时
+                    if (data.AmountView() !== self.OldValue()) {//值有变化时
 
-                        line.Amount(line.AmountView());
+                        data.Amount(data.AmountView());
                     }
                     return true;
                 }
@@ -964,8 +959,6 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
 
 
 
-
-
                 /////////////////行/////////////////
                 {
 
@@ -1128,7 +1121,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                         line.ActName(response.data[0].Name);
                                         line.ActView(response.data[0].Name);
                                     } else {
-                                        self.selectLineActEvent(obj, conditions);
+                                        self.selectLineActEvent(line, conditions);
                                     }
                                 } else {
                                     line.ActCode(null);

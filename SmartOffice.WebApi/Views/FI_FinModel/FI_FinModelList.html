@@ -9,7 +9,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">业务伙伴列表</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">财务类型列表</h4>
                 </div>
                 <div class="viewform-body">
                     <div class="FI_FinModelList">
@@ -27,7 +27,6 @@
                                         <tr>
                                             <th width="30">#</th>
                                             <th width="70" data-field="DocEntry">编号</th>
-                                            <th width="100" data-field="TempId">模板编号</th>
                                             <th width="200" data-field="TempName">模板名称</th>
                                             <th width="100" data-field="JeExtType" data-emtype="Yes" data-emname="emJeExtType">凭证扩展分类</th>
                                             <th width="120" data-field="PostingBy" data-emtype="Yes" data-emname="emPostingBy">入账期依据</th>
@@ -46,8 +45,7 @@
                                             <td width="70">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
                                             </td>
-                                            <td width="80" data-bind="text:TempId"></td>
-                                            <td width="80" data-bind="text:TempName"></td>
+                                            <td width="200" data-bind="text:TempName,click:$parent.showDetail"></td>
                                             <td width="100">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emJeExtType,optionsText:'Name',optionsValue:'Code',value:JeExtType" />

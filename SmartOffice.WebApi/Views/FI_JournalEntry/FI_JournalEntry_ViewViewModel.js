@@ -116,11 +116,13 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                     //监听
                     //行数据计算
                     ko.computed(function () {
+                        self.sum.DebitTotal(0);
+                        self.sum.CreditTotal(0);
                         self.FI_JournalEntry.FI_JournalEntry_Lines().forEach(function (line) {
                             if (line.UIStatus() !== "Delete") {
                                 //借贷金额
-                                self.sum.DebitTotal((self.sum.DebitTotal() + Common.Convert.ToDouble(line.Debit())).Digits2());
-                                self.sum.CreditTotal((self.sum.CreditTotal() + Common.Convert.ToDouble(line.Credit())).Digits2());               
+                                self.sum.DebitTotal((Number(self.sum.DebitTotal()) + Common.Convert.ToDouble(line.Debit())).Digits2());
+                                self.sum.CreditTotal((Number(self.sum.CreditTotal()) + Common.Convert.ToDouble(line.Credit())).Digits2());               
                             }
                         });
                     });

@@ -57,11 +57,6 @@ namespace SmartOffice.Models
         Enumerator.emBusinessObject  BaseType { get; set; }
         
         /// <summary>
-        /// 模板编号
-        /// </summary>
-        System.Int32  TempId { get; set; }
-        
-        /// <summary>
         /// 模板名称
         /// </summary>
         System.String  TempName { get; set; }

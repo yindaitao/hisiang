@@ -1579,10 +1579,6 @@ namespace SmartOffice
             [Description("费用报销")]
             Reimbursement,
 
-            [Value("Deplete")]
-            [Description("消耗单")]
-            Deplete,
-
             [Value("Payment")]
             [Description("付款单")]
             Payment,

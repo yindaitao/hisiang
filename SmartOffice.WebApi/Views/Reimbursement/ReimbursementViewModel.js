@@ -925,10 +925,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                             primaryKey: "TempName",
                             init: {
                                 fields: [
-                                    { name: "TempName", description: "模板名称", width: 80 },
-                                    { name: "PostingByName", description: "入账期依据", width: 80 },
-                                    { name: "AbstractView", description: "摘要", width: 120 },
-                                    { name: "ActName", description: "科目", width: 120 },
+                                    { name: "DocEntry", description: "模板编号", width: 100 },
+                                    { name: "TempName", description: "模板名称", width: 250 },
                                 ]
                             },
                             model: function (entity) {

@@ -66,6 +66,37 @@ namespace SmartOffice.BusinessLogic
             }
 
         }
+        public WebApiResponse Save(FI_JournalEntry entity, int CurrentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                var companyId = UserManager.GetUser(CurrentUserId, parser).CompanyId;
+                entity.CompanyId = companyId;
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                var result = Save(entity, CurrentUserId, parser);//FI_JE
+                if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
+
+                JournalEntry jeModel = new JournalEntry();
+                jeModel.BaseEntry = entity.BaseEntry.ToString();
+                jeModel.BaseType = entity.BaseType;
+                jeModel.CompanyId = companyId;
+                jeModel.CreateDate = entity.CreateDate;
+                jeModel.CreatorId = entity.CreatorId;
+                jeModel.DocDate = entity.JeDate;
+                jeModel.DocNum = entity.JeNo;
+                jeModel.Enter = entity.TallyerName;
+                jeModel.InvCompanyId = "";
+                return new WebApiResponse { };
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+            
+        }
     }
     //存储过程需要的参数
     public class CreateJEParaModel

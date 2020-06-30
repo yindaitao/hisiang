@@ -46,15 +46,7 @@
                                             </div>
 
                                         </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-md-4 text-right">
-                                            <label class="control-label">模板编号</label>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <input class="form-control input-xs" type="text" placeholder="模板编号" data-bind="value:FI_FinModel.TempId,css:{requireVerification:Common.Utilities.isEmpty(FI_FinModel.TempId())}">
-                                        </div>
-                                    </div>
+                                    </div>                                    
                                     <div class="col-md-4">
                                         <div class="col-md-4 text-right">
                                             <label class="control-label">模板名称</label>
@@ -163,7 +155,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-4">
+                                <div class="col-md-6">
                                     <div class="col-md-3">
                                         <label class="control-label">摘要</label>
                                     </div>
@@ -178,7 +170,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-6">
                                     <div class="col-md-3">
                                         <label class="control-label">附件数</label>
                                     </div>
@@ -193,7 +185,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <!--<div class="col-md-4">
                                     <div class="col-md-3">
                                         <label class="control-label">科目</label>
                                     </div>
@@ -207,7 +199,7 @@
                                             </my-inputselectbox>
                                         </div>
                                     </div>
-                                </div>
+                                </div>-->
                             </div>
 
                             <div class="row">
@@ -235,8 +227,8 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th width="30">#</th>
-                                                                        <th width="120">摘要</th>
-                                                                        <th width="100">科目代码</th>
+                                                                        <th width="160">摘要</th>
+                                                                        <th width="120">科目代码</th>
                                                                         <th width="80">借贷方向</th>
                                                                         <th width="100">金额</th>
                                                                         <th width="100">辅助项</th>
@@ -249,7 +241,7 @@
                                                                 <tbody id="_tbody" data-bind="foreach:FI_FinModel.FI_FinModel_Postings">
                                                                     <tr>
                                                                         <th width="30" data-bind="text:$index()+1"></th>
-                                                                        <td width="120">
+                                                                        <td width="160">
                                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AbstractView-'+($index()+1)
                                                                                    ,bindField:AbstractView
                                                                                    ,bindTitle:'摘要'
@@ -273,7 +265,7 @@
                                                                                     data-bind="options:Enumerator.emDeCr,optionsText:'Name',optionsValue:'Code',value:DeCr" />
                                                                         </td>
                                                                         <td width="100">
-                                                                            <input type="text" class="input-xs" data-bind="value:AmountView,valueUpdate:'afterkeydown',event:{blur:$parent.AmountViewBlur.bind($data,$data,null),focus:$parent.FromFocus.bind('AmountFromEdit','AmountFromEdit')}" />
+                                                                            <input type="text" class="input-xs" data-bind="value:AmountView,valueUpdate:'afterkeydown',event:{blur:$parent.AmountViewBlur.bind($data,$data,null),focus:$parent.FromFocus.bind('AmountFromEdit','AmountFromEdit',$data)}" />
                                                                         </td>
                                                                         <td width="100">
                                                                             <input type="text" class="input-xs" data-bind="value:PrjCodeFrom,valueUpdate:'afterkeydown',event:{focus:$parent.FromFocus.bind('PrjFromEdit','PrjFromEdit')}" />
