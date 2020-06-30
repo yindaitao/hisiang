@@ -115,6 +115,7 @@
                                                                         <th width="120">科目代码</th>
                                                                         <th width="80">借方金额</th>
                                                                         <th width="80">贷方金额</th>
+                                                                        <th width="80" data-field="CashFlow">现金流</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody id="_tbody" data-bind="foreach:FI_JournalEntry.FI_JournalEntry_Lines">
@@ -131,6 +132,10 @@
                                                                         </td>
                                                                         <td width="80">
                                                                             <input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown'" />
+                                                                        </td>
+                                                                        <td width="80">
+                                                                            <!--<a data-bind="text:CashFlow()==='Yes'?'现金流':'',click:$parent.showPrjEvent.bind($data,$data,null)"></a>-->
+                                                                            <a data-bind="text:'现金流',click:$parent.showPrjEvent.bind($data,$data,null)"></a>
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -157,7 +162,14 @@
                                             <textarea class="form-control input-xs" rows="4" data-bind="value:FI_JournalEntry.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                         </div>
                                     </div>
-
+                                    <div class="row">
+                                        <div class="col-sm-1">
+                                            <label class="control-label">制单人</label>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <input class="form-control input-text input-xs" placeholder="制单人" data-bind="value:FI_JournalEntry.TallyerName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <!--<div class="row">

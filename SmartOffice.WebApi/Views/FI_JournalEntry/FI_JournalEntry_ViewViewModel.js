@@ -70,12 +70,15 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     };
                                     var para = {
                                         DocEntry: options.baseOrder.DocEntry(),
-                                        TemplateDocEntry: options.baseTemplate.DocEntry
+                                        TemplateDocEntry: options.baseTemplate.DocEntry,
+                                        ObjType: options.baseOrder.ObjectType()
                                     }
                                     Common.Utilities.ajax("api/FI_JournalEntry/CreateJournalEntry", JSON.stringify(para), function (response) {
                                         if (response.RecordCount >= 1) {
+                                            
                                             Common.Utilities.InitNewObject(myModel.FI_JournalEntry, response.data[0], self.FI_JournalEntry);
-
+                                            self.FI_JournalEntry.Tallyer(app.user.userId());
+                                            self.FI_JournalEntry.TallyerName(app.user.userName());
                                         }
                                         else {
                                             app.message(response.data);
@@ -287,10 +290,10 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                     }
                 }
                 //显示辅助项
-                self.showPrjEvent = function () {
+                self.showPrjEvent = function (line) {
                     try {
                         app.loading(true);
-                        var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                        //var line = self.FI_JournalEntry_LineGridView.selectedRow;
                         if (Common.Utilities.isEmpty(line)) {
                             app.message('请选择行！');
                             return;

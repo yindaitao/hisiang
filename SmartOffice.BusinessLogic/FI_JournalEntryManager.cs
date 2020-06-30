@@ -21,37 +21,67 @@ namespace SmartOffice.BusinessLogic
             try
             {
                 var parser = new BusinessObjectParser();
-                DataSet ds = parser.ExecuteDataSet("EXEC [P_CreateJE] "+ para.DocEntry + "," + para.TemplateDocEntry);
-                if (int.Parse(ds.Tables[3].Rows[0]["MsgCode"].ToString()) != 0)//有错误信息
+                List<FI_JournalEntry> list = new List<FI_JournalEntry>();//为了前端代码不改，返回给list
+                FI_JournalEntry journalEntry = new FI_JournalEntry();//凭证
+                object obj = parser.ExecuteScalar($"SELECT 1 FROM dbo.FI_JournalEntry WHERE BaseEntry = '{para.DocEntry}' AND BaseType = '{para.ObjType}'");
+                if (obj==null)//没有生成过凭证,存储过程创建一个
                 {
-                    return new WebApiResponse {
-                        RecordCount = 0,
-                        data = ds.Tables[3].Rows[0]["ErrMsg"]
-                    };
-                }
-                ds.Tables[0].TableName = "FI_JournalEntry";
-                ds.Tables[1].TableName = "FI_JournalEntry_Lines";
-                ds.Tables[2].TableName = "FI_JournalEntry_Prjs";
-                string jeStr = Newtonsoft.Json.JsonConvert.SerializeObject(ds.Tables[0]);
-                FI_JournalEntry journalEntry = Newtonsoft.Json.JsonConvert.DeserializeObject<List<FI_JournalEntry>>(jeStr)[0];
-                string jelineStr = Newtonsoft.Json.JsonConvert.SerializeObject(ds.Tables[1]);
-                List<FI_JournalEntry_Line> jeLines = Newtonsoft.Json.JsonConvert.DeserializeObject<List<FI_JournalEntry_Line>>(jelineStr);
-                string jePrjStr = Newtonsoft.Json.JsonConvert.SerializeObject(ds.Tables[2]);
-                List<FI_JournalEntry_Prj> jePrjs = Newtonsoft.Json.JsonConvert.DeserializeObject<List<FI_JournalEntry_Prj>>(jePrjStr);
-
-                foreach (FI_JournalEntry_Line line in jeLines)
-                {
-                    foreach (FI_JournalEntry_Prj prj in jePrjs)
+                    DataSet ds = parser.ExecuteDataSet("EXEC [P_CreateJE] " + para.DocEntry + "," + para.TemplateDocEntry);
+                    if (int.Parse(ds.Tables[3].Rows[0]["MsgCode"].ToString()) != 0)//有错误信息
                     {
-                        if (line.LineNum == prj.JeLineId)//关联关系
+                        return new WebApiResponse
                         {
-                            line.FI_JournalEntry_Prjs.Add(prj);
-                        }
+                            RecordCount = 0,
+                            data = ds.Tables[3].Rows[0]["ErrMsg"]
+                        };
                     }
-                    journalEntry.FI_JournalEntry_Lines.Add(line);
+                    ds.Tables[0].TableName = "FI_JournalEntry";
+                    ds.Tables[1].TableName = "FI_JournalEntry_Lines";
+                    ds.Tables[2].TableName = "FI_JournalEntry_Prjs";
+                    string jeStr = Newtonsoft.Json.JsonConvert.SerializeObject(ds.Tables[0]);
+                    journalEntry = Newtonsoft.Json.JsonConvert.DeserializeObject<List<FI_JournalEntry>>(jeStr)[0];
+                    string jelineStr = Newtonsoft.Json.JsonConvert.SerializeObject(ds.Tables[1]);
+                    List<FI_JournalEntry_Line> jeLines = Newtonsoft.Json.JsonConvert.DeserializeObject<List<FI_JournalEntry_Line>>(jelineStr);
+                    string jePrjStr = Newtonsoft.Json.JsonConvert.SerializeObject(ds.Tables[2]);
+                    List<FI_JournalEntry_Prj> jePrjs = Newtonsoft.Json.JsonConvert.DeserializeObject<List<FI_JournalEntry_Prj>>(jePrjStr);
+
+                    foreach (FI_JournalEntry_Line line in jeLines)
+                    {
+                        foreach (FI_JournalEntry_Prj prj in jePrjs)
+                        {
+                            if (line.LineNum == prj.JeLineId)//关联关系
+                            {
+                                line.FI_JournalEntry_Prjs.Add(prj);
+                            }
+                        }
+                        journalEntry.FI_JournalEntry_Lines.Add(line);
+                    }
+
+                    list.Add(journalEntry);
                 }
-                List<FI_JournalEntry> list = new List<FI_JournalEntry>();
-                list.Add(journalEntry);
+                else
+                {
+                    var cri = new Criteria();
+
+                    var con = cri.Conditions.New();
+                    con.FieldName = "BaseEntry";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = para.DocEntry;
+                    con.Relationship = Relationship.AND;
+
+                    con = cri.Conditions.New();
+                    con.FieldName = "BaseType";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = para.ObjType;
+                    con.Relationship = Relationship.AND;
+
+                    var result = parser.Search<FI_JournalEntry>();
+                    if (!result.ResultFlag)
+                    {
+                        throw new Exception("无此单据！");
+                    }
+                    list.Add(result.BusinessObjects.FirstOrDefault());
+                }
                 return new WebApiResponse {
                     RecordCount = 1,
                     data = list
@@ -74,10 +104,10 @@ namespace SmartOffice.BusinessLogic
                 parser.BeginTransaction();
                 var companyId = UserManager.GetUser(CurrentUserId, parser).CompanyId;
                 entity.CompanyId = companyId;
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
-                var result = Save(entity, CurrentUserId, parser);//FI_JE
+                var result = Save(entity, CurrentUserId, parser);//FI_JE 新表
                 if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
 
+                //je 老表 同步用友用
                 JournalEntry jeModel = new JournalEntry();
                 jeModel.BaseEntry = entity.BaseEntry.ToString();
                 jeModel.BaseType = entity.BaseType;
@@ -87,12 +117,64 @@ namespace SmartOffice.BusinessLogic
                 jeModel.DocDate = entity.JeDate;
                 jeModel.DocNum = entity.JeNo;
                 jeModel.Enter = entity.TallyerName;
-                jeModel.InvCompanyId = "";
-                return new WebApiResponse { };
+                jeModel.InvCompanyId = entity.InvCompanyId;
+                jeModel.Period = entity.AcctPeriod.ToString();
+                jeModel.Year = entity.AcctYear.ToString();
+                jeModel.Remarks = entity.Remarks;
+                jeModel.VoucherNo = entity.JeNo;
+                foreach (FI_JournalEntry_Line line in entity.FI_JournalEntry_Lines)
+                {
+                    //行
+                    JournalEntryLine jeLine = new JournalEntryLine();
+                    jeLine.AbstractContent = line.Abstract;
+                    jeLine.AcctCode = line.ActCode;
+                    var prjs = line.FI_JournalEntry_Prjs;
+                    if (prjs.Count() > 0)
+                    {
+                        jeLine.CashFlow = line.FI_JournalEntry_Prjs.FirstOrDefault().PrjClass == "CashFlow" ? MagicBox.Core.Data.Enumerator.emYesOrNo.Yes : MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    }
+                    
+                    jeLine.ccus_id = line.Custom;
+                    jeLine.cperson_id = line.Indivi;
+                    jeLine.Credit = line.Credit;
+                    jeLine.csup_id = line.Vendor;
+                    jeLine.Currency = line.Currency;
+                    jeLine.Debit = line.Debit;
+                    jeLine.dept_id = line.OrganizationCode;
+                    //jeLine.DocumentDate = line.BillDate;
+                    //jeLine.DocumentNo
+                    jeLine.InvCompanyId = entity.InvCompanyId;
+                    jeLine.LineNum = line.LineNum;
+                    jeLine.Price = line.UnitPrice;
+                    jeLine.Quantity = line.Quantity;
+                    jeLine.Remarks = line.Remarks;
+                    jeLine.SaleName = entity.TallyerName;
+                    jeLine.VisibleOrder = line.LineNum;
+                    foreach (FI_JournalEntry_Prj prj in line.FI_JournalEntry_Prjs)
+                    {
+                        //现金流
+                        JournalEntryLineCashFlow cashFlow = new JournalEntryLineCashFlow();
+                        cashFlow.CashItem = prj.PrjCode;
+                        cashFlow.CashConten= prj.PrjName;
+                        cashFlow.LineNum = prj.LineNum;
+                        cashFlow.ParentLineNum = prj.JeLineId;
+                        cashFlow.VisibleOrder = prj.LineNum;
+                        cashFlow.Remarks = prj.Remarks;
+                        jeLine.JournalEntryLineCashFlows.Add(cashFlow);
+                    }
+                    jeModel.JournalEntryLines.Add(jeLine);
+                }
+                var result_JE = parser.Save<JournalEntry>(jeModel);
+                if (!result_JE.ResultFlag) throw new Exception(result_JE.ResultMessage);
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse {
+                    RecordCount = result.RecordCount,
+                    data = entity
+                };
             }
             catch (Exception ex)
             {
-
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
                 throw ex;
             }
             
@@ -105,5 +187,7 @@ namespace SmartOffice.BusinessLogic
         public int DocEntry { get; set; }
         //模板
         public int TemplateDocEntry { get; set; }
+        //业务单据类型
+        public string ObjType { get; set; }
     }
 }
