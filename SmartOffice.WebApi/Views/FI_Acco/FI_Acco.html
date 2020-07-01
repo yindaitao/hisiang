@@ -69,6 +69,34 @@
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">记账公司</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:FI_Acco.InvCompanyName
+                                                               ,bindTitle:'记账公司'
+                                                               ,selectEvent:selectCompanyEvent.bind(FI_Acco,FI_Acco,null)
+                                                               ,changedEvent:changeCompanyEvent.bind(FI_Acco,FI_Acco)">
+                                        </my-inputselectbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">所属部门</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:FI_Acco.InvOrganizationName
+                                                               ,bindTitle:'所属部门'
+                                                               ,selectEvent:selectDepartmentEvent.bind(FI_Acco,FI_Acco,null)
+                                                               ,changedEvent:changeDepartmentEvent.bind(FI_Acco,FI_Acco)">
+                                        </my-inputselectbox>
+                                    </div>
+                                </div>
 
                             </div>
                             <div class="row">

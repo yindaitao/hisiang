@@ -122,13 +122,13 @@ namespace SmartOffice.WindowsServices.U8
                             foreach (var cashFlow in line.JournalEntryLineCashFlows)
                             {
                                 var newCashFlowXml = new XmlDocument();
-                                newCashFlowXml.Load(oldCashFlowNodeString);
-                                newCashFlowXml.SelectSingleNode("cash_flow").Attributes["cash_item"].Value = cashFlow.CashItem;
-                                newCashFlowXml.SelectSingleNode("cash_flow").Attributes["natural_debit_currency"].Value = getValue(line.Debit);
-                                newCashFlowXml.SelectSingleNode("cash_flow").Attributes["natural_credit_currency"].Value = getValue(line.Credit);
+                                newCashFlowXml.LoadXml(oldCashFlowNodeString);
+                                newCashFlowXml.SelectSingleNode("//cash_flow").Attributes["cash_item"].Value = cashFlow.CashItem;
+                                newCashFlowXml.SelectSingleNode("//cash_flow").Attributes["natural_debit_currency"].Value = getValue(line.Debit);
+                                newCashFlowXml.SelectSingleNode("//cash_flow").Attributes["natural_credit_currency"].Value = getValue(line.Credit);
 
-                                var newCashFlowNode = newNode.SelectSingleNode("detail/cash_flow_statement").OwnerDocument.ImportNode(newCashFlowXml.LastChild, true);
-                                newNode.SelectSingleNode("detail/cash_flow_statement").AppendChild(newCashFlowNode);
+                                var newCashFlowNode = newNode.SelectSingleNode("//detail/code_remark_statement").OwnerDocument.ImportNode(newCashFlowXml.LastChild, true);
+                                newNode.SelectSingleNode("//detail").AppendChild(newCashFlowNode);
                             }
                             #endregion
 
