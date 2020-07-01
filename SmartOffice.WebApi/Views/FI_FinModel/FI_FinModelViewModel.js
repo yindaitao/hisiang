@@ -1050,7 +1050,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "AND" },
+                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "OR", BracketOpenNum : 1 },
+                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketCloseNum : 1},
                                     
                                 ];
                                 if (conditions) {
@@ -1210,8 +1211,10 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     return;
                                 }
                                 var conds = [
-                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
                                     { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Am', Relationship: "AND" },//金额
+                                    
                                 ];
                                 var args = {
                                     url: "api/FI_PostingFD/GetRecords",
