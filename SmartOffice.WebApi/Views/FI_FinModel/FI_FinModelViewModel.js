@@ -1050,6 +1050,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "AND" },
+                                    
                                 ];
                                 if (conditions) {
                                     conds = conditions;

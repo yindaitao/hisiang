@@ -14,16 +14,16 @@
                 <div class="viewform-body small">
                     <div class="FI_JournalEntry-frame">
                         <div class="row">
-                            <div class="row">
+                            <!--<div class="row">
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:showPrjEvent">辅助项</button>
-                            </div>
+                            </div>-->
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="col-md-6">
                                         <div class="col-md-3">
                                             <label class="control-label">凭证编号</label>
                                         </div>
-                                        <div class="col-md-8">
+                                        <div class="col-md-7">
                                             <input class="form-control input-xs" type="text" disabled placeholder="凭证编号" data-bind="value:FI_JournalEntry.DocEntry">
                                         </div>
                                     </div>
@@ -31,8 +31,8 @@
                                         <div class="col-md-3">
                                             <label class="control-label">凭证日期</label>
                                         </div>
-                                        <div class="col-md-8">
-                                            <input class="form-control input-xs" type="text" disabled placeholder="凭证日期" data-bind="value:FI_JournalEntry.JeDate">
+                                        <div class="col-md-7">
+                                            <input class="form-control input-xs" type="text" disabled placeholder="凭证日期" data-bind="value:FI_JournalEntry.JeDateView">
                                         </div>
                                     </div>
 
@@ -134,8 +134,8 @@
                                                                             <input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown'" />
                                                                         </td>
                                                                         <td width="80">
-                                                                            <!--<a data-bind="text:CashFlow()==='Yes'?'现金流':'',click:$parent.showPrjEvent.bind($data,$data,null)"></a>-->
-                                                                            <a data-bind="text:'现金流',click:$parent.showPrjEvent.bind($data,$data,null)"></a>
+                                                                            <a data-bind="text:FI_JournalEntry_Prjs().length > 0 ?'现金流':'',click:$parent.showPrjEvent.bind($data,$data,null)"></a>
+                                                                            <!--<a data-bind="text:'现金流',click:$parent.showPrjEvent.bind($data,$data,null)"></a>-->
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>

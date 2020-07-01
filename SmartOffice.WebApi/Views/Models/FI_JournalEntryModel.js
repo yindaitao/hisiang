@@ -3286,7 +3286,10 @@ define([], function () {
 					}
 				}
 			}, self.JeDate);
-			
+
+			//凭证日期 显示年月日
+			self.JeDateView = ko.observable(new Date(entity.JeDate).format("yyyy-MM-dd"));
+
 			//会计年度
 			self.AcctYear = ko.observable(entity.AcctYear);
 			self.AcctYear.subscribe(function (oldValue) {
