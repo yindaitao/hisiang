@@ -1434,8 +1434,8 @@ namespace SmartOffice
         public enum emBankAccount
         {
 
-            [Value("H")]
-            [Description("小时")]
+            [Value("111")]
+            [Description("宁波银行")]
             Hour,
 
             [Value("D")]

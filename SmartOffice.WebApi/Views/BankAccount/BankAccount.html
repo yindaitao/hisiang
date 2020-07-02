@@ -5,39 +5,41 @@
             <div class="viewform-content">
                 <div class="viewform-header">
                     <button type="button" class="close" aria-hidden="true" data-bind="click: closing">&times;</button>
-                    <h4 class="viewform-title">银行对账单 - 海翔</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">银行对账单 - 海翔</h4>
                 </div>
                 <div class="viewform-body">
-
-                    <div class="row">
-                        <div class="col-sm-2">
-                            <label class="control-label">记账公司</label>
-                        </div>
-                        <div class="col-sm-10">
-                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                    <div class="BankAccount-frame">
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <label class="control-label">记账公司</label>
+                            </div>
+                            <div class="col-sm-6">
+                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                    ,bindField:BankAccount.InvCompanyName,bindTitle:'记账公司'
                                                                    ,selectEvent:selectCompanyEvent.bind(BankAccount,BankAccount,null)
                                                                     ,changedEvent:changeCompanyEvent.bind(BankAccount,BankAccount)"></my-inputselectbox>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-2">
-                            <label class="control-label">银行及科目</label>
-                        </div>
-                        <div class="col-sm-10">
-                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BankAccount.AccountCode())}">
-                                <select class="form-control input-xs"
-                                        data-bind="options:Enumerator.emBankAccount,optionsText:'Name',optionsValue:'Code'
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <label class="control-label">银行及科目</label>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BankAccount.AccountCode())}">
+                                    <select class="form-control input-xs"
+                                            data-bind="options:Enumerator.emBankAccount,optionsText:'Name',optionsValue:'Code'
                                                         ,value:BankAccount.AccountCode
                                                         ,optionsCaption:'请选择'" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-8 col-md-1">
+                                <button type="button" class="btn btn-default" data-bind="click: ImportEXCEL">上传EXCEL版银行对账单</button>
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-sm-8">
-                            <button type="button" class="btn btn-default" data-bind="click: ImportEXCEL">上传EXCEL版银行对账单</button>
-                        </div>
-                    </div>
+
                 </div>
                 <div class="viewform-footer">
                     <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>

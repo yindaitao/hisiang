@@ -39,7 +39,7 @@
 
       <Field Name="VoucherNo" Description="银行及科目" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emDocStatus" Description="银行及科目">
-          <ValidValue Name="Open" Value="O" Description="未清"/>
+          <ValidValue Name="宁波银行" Value="111" Description="宁波银行"/>
           <ValidValue Name="Close" Value="C" Description="已清"/>
         </ValidDataType>
       </Field>

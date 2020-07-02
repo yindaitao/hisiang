@@ -50,7 +50,7 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("api/BankAccount/ImportEXCEL")]
-        public async Task<WebApiResponse> ImportEXCEL()
+        public async Task<WebApiResponse> ImportEXCEL(BankAccount bankAccount)
         {
             #region check
             // Check if the request contains multipart/form-data.
@@ -86,12 +86,12 @@ namespace SmartOffice.Controllers
                         newFileName = fileInfo.Name
                     });
                     var manager = new BankAccountManager();
-                    //var list = manager.ParserExcelData(fileInfo.FullName, CurrentUserId);// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
-                    //return new WebApiResponse()
-                    //{
-                    //    RecordCount = 1,
-                    //    data = list
-                    //};
+                    var list = manager.ParserExcelData(fileInfo.FullName, CurrentUserId, bankAccount);// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
+                    return new WebApiResponse()
+                    {
+                        RecordCount = 1,
+                        data = list
+                    };
 
                 }
                 return new WebApiResponse()

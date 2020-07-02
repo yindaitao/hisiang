@@ -73,7 +73,7 @@ define(['Enumerator', 'BankAccountModel'],
             };
 
 
-            
+
             {
                 //导入成功事件
                 self.ImportSuccessEvent = function (file, value) {
@@ -97,13 +97,14 @@ define(['Enumerator', 'BankAccountModel'],
                             if (response.RecordCount >= 1) {
                                 Common.Utilities.ajax("/api/BankAccount/ImportEXCEL", ko.toJSON(response.data), function (response) {
                                     if (res.RecordCount >= 1) {
-
+                                        console.log("239456504321");
                                     }
                                     else {
                                         throw res.data;
-                                    }, function (e) {
-                                        app.message(e);
-                                    });
+                                    }
+                                }, function (e) {
+                                    app.message(e);
+                                });
                             }
                             else {
                                 throw response.data;
@@ -118,7 +119,7 @@ define(['Enumerator', 'BankAccountModel'],
                     }
                 }
             }
-            
+
             //漏斗选择器
             {
                 /////////////记账公司/////////////////////////////////////////////////////////
