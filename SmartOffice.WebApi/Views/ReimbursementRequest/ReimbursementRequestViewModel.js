@@ -241,7 +241,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         if (flagData() === true && borrowBalanceflagData() === true && State === false && State2 === false && State3 === false) {
                             if ((self.ReimbursementRequest.Canceled() === "Yes"//单据已取消
                                 || self.ReimbursementRequest.DocStatus() === "Close"//单据已关闭
-                                || self.ReimbursementRequest.FinalState() === 'Finish'//单据审批完成
+                                //|| self.ReimbursementRequest.FinalState() === 'Finish'//单据完结
                                 || (self.ReimbursementRequest.DocStatus() === "Open"
                                     && self.ReimbursementRequest.Approve() === "Yes"
                                     && self.ReimbursementRequest.ApproveStatus() !== 'Rejected')
@@ -250,7 +250,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             ) && self.baseFrom() !== "approveNote"
                             ) {
                                 self.OrderDisable(true);
-                            } else {
+                            }
+                            //只要单据完结，都不可以修改
+                            else if (self.ReimbursementRequest.FinalState() === 'Finish') {
+                                self.OrderDisable(true);
+                            }
+                            else {
                                 self.OrderDisable(false);
 
                             }
