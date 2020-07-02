@@ -20,8 +20,73 @@ namespace SmartOffice.BusinessLogic
     /// <summary>
     /// 银行信息
     /// </summary>
-    public class BankAccountManager : MasterData<IBankAccount>
+    public class BankAccountManager : DocumentData<BankAccount>
     {
+
+        /// <summary>
+        /// EXCEL导入保存
+        /// </summary>
+        /// <returns></returns>
+        //public async Task<WebApiResponse> ImportEXCEL()
+        //{
+        //    #region check
+        //    // Check if the request contains multipart/form-data.
+        //    if (Request.Content.IsMimeMultipartContent() == false)
+        //    {
+        //        throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+        //    }
+        //    #endregion
+        //    //文件存放的地址
+        //    string filePath = ConfigurationManager.AppSettings["files"].ToString();
+        //    filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
+        //    var provider = new MyStreamProvider(filePath);
+        //    try
+        //    {
+        //        // Read the form data and return an async task.
+        //        await Request.Content.ReadAsMultipartAsync(provider);
+
+        //        var uploadFiles = new List<uploadFile>();
+
+        //        // This illustrates how to get the file names for uploaded files.
+        //        for (int i = 0; i < provider.FileData.Count; i++)
+        //        {
+        //            var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
+        //            string fileName = file.LocalFileName;
+
+        //            var fileInfo = new FileInfo(file.LocalFileName);
+        //            var varPath = urlconvertor(fileInfo.FullName);
+        //            uploadFiles.Add(new uploadFile
+        //            {
+        //                filePath = varPath,//fileInfo.FullName,
+        //                fileSize = fileInfo.Length,
+        //                rawFileName = file.OldFileName,
+        //                newFileName = fileInfo.Name
+        //            });
+        //            var manager = new BankAccountManager();
+        //            var list = manager.ParserExcelData(fileInfo.FullName, CurrentUserId);// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
+        //            return new WebApiResponse()
+        //            {
+        //                RecordCount = 1,
+        //                data = list
+        //            };
+
+        //        }
+        //        return new WebApiResponse()
+        //        {
+        //            RecordCount = 0,
+        //            data = null
+        //        };
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        //throw new MyHttpException(e);
+        //        return new WebApiResponse()
+        //        {
+        //            RecordCount = 0,
+        //            data = e.Message
+        //        };
+        //    }
+        //}
 
         #region 解析Excel
         /// <summary>
@@ -30,7 +95,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="strFileName"></param>
         /// <param name="CurrentUserId"></param>
         /// <returns></returns>
-        public List<BankAccountLine> ParserExcelData(String strFileName, int CurrentUserId)
+        public List<BankAccountLine> ParserExcelData(String strFileName, int CurrentUserId,BankAccount entity)
         {
             var parser = new BusinessObjectParser();
             var cri = new Criteria();
@@ -146,8 +211,12 @@ namespace SmartOffice.BusinessLogic
             parser.BeginTransaction();
             try
             {
+                var num = 0;
                 foreach (var item in _tab)
                 {
+                    
+                    item.DocEntry = entity.DocEntry;
+                    item.LineNum = num++;
                     var retinfo = parser.Save<BankAccountLine>(item);
                     if (!retinfo.ResultFlag)
                     {
@@ -173,29 +242,22 @@ namespace SmartOffice.BusinessLogic
         /// <param name="EntityList"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse Save(IList<BankAccount> EntityList, int currentUserId)
+        public WebApiResponse Save(BankAccount bankAccount, int currentUserId)
         {
             var parser = new BusinessObjectParser();
             try
             {
-                var companyId = UserManager.GetUser(currentUserId, parser).CompanyId;
-                parser.BeginTransaction();
-                foreach (var entity in EntityList)
-                {
-                    entity.CompanyId = companyId;
-                    var result = Save(entity, currentUserId, parser);
-                    if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
-                }
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                var result = Save(bankAccount, currentUserId, parser);
+                if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
                 return new WebApiResponse
                 {
-                    RecordCount = EntityList.Count,
-                    data = EntityList
+                    RecordCount = 1,
+                    data = bankAccount
                 };
             }
             catch (Exception ex)
             {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+
                 throw ex;
             }
 

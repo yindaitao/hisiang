@@ -35,15 +35,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-8">
-                            <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2'}"
-                                       params="element:'HtmlStringTemplate-upload2'
-                                                                           ,title:'上传EXCEL版银行对账单'
-                                                                           ,autoClosedUploadForm:true
-                                                                           ,btnClass:'btn-sm'
-                                                                           ,uploadPath:'api/BankAccount/ImportEXCEL'
-                                                                           ,allwaysShow:true
-                                                                           ,successCallback:ImportSuccessEvent">
-                            </my-upload>
+                            <button type="button" class="btn btn-default" data-bind="click: ImportEXCEL">上传EXCEL版银行对账单</button>
                         </div>
                     </div>
                 </div>

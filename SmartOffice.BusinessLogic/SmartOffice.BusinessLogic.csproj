@@ -87,6 +87,7 @@
     <Compile Include="AuthorityManager.cs" />
     <Compile Include="BankAccountManager.cs" />
     <Compile Include="CollectionRequestManager.cs" />
+    <Compile Include="Common\OpenXMl\Account.cs" />
     <Compile Include="EveryUserDayScheduleLogManager.cs" />
     <Compile Include="JESettingCashFlowManager.cs" />
     <Compile Include="KnowladgeManager.cs" />

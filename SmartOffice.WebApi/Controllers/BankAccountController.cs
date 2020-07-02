@@ -36,29 +36,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new BankAccountManager();
-                //return manager.GetMaxDocEntry();
-                return 1;
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
-        /// 获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/BankAccount/GetRecords")]
-        public WebApiResponse GetRecordList(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new BankManager();
-                return manager.GetRecordsForCompany(request, CurrentUserId);
+                return manager.GetMaxDocEntry();
             }
             catch (Exception ex)
             {
@@ -108,12 +86,12 @@ namespace SmartOffice.Controllers
                         newFileName = fileInfo.Name
                     });
                     var manager = new BankAccountManager();
-                    var list = manager.ParserExcelData(fileInfo.FullName, CurrentUserId);// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
-                    return new WebApiResponse()
-                    {
-                        RecordCount = 1,
-                        data = list
-                    };
+                    //var list = manager.ParserExcelData(fileInfo.FullName, CurrentUserId);// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
+                    //return new WebApiResponse()
+                    //{
+                    //    RecordCount = 1,
+                    //    data = list
+                    //};
 
                 }
                 return new WebApiResponse()
@@ -134,23 +112,46 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
-        /// 保存
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/BankAccount/GetRecords")]
+        public WebApiResponse GetRecordList(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new BankManager();
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
+        /// <summary>
+        /// 保存(先保存主单，再解析EXCEL，保存EXCEL内容)
         /// </summary>
         /// <param name="Entity"></param>
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
         [Route("api/BankAccount/Save")]
-        public WebApiResponse Save(IList<BankAccount> EntityList)
+        public WebApiResponse Save(BankAccount bankAccount)
         {
             try
             {
                 var manager = new BankAccountManager();
-                return manager.Save(EntityList, CurrentUserId);
+                return manager.Save(bankAccount, CurrentUserId);
             }
             catch (Exception ex)
             {
                 throw new MyHttpException(ex);
+               
             }
         }
 

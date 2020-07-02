@@ -35,6 +35,8 @@ define(['Enumerator', 'BankAccountModel'],
                 AccountCode: ko.observable(),
             };
 
+            self.BankAccountModel = new myBankAccountModel.BankAccount({});
+
             self.initialize = function () {
                 try {
 
@@ -52,9 +54,28 @@ define(['Enumerator', 'BankAccountModel'],
                 app.BankAccountClose(args);
             };
 
+            var CreateNewObject = function (jsModel, data, bindUIModel) {
+                Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
+                bindUIModel.UIStatus("New");
+                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("BankAccount"));
+                bindUIModel.CreatorId(app.user.userId());
+                bindUIModel.Creator(app.user.userName());
+                bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
 
-            //导入成功事件
+                bindUIModel.CompanyId(app.user.company());
+                bindUIModel.CompanyName(app.user.companyname());
+
+                bindUIModel.InvCompanyId(self.BankAccount.InvCompanyId());
+                bindUIModel.InvCompanyName(self.BankAccount.InvCompanyName());
+                bindUIModel.VoucherNo(self.BankAccount.AccountCode());
+
+            };
+
+
+            
             {
+                //导入成功事件
                 self.ImportSuccessEvent = function (file, value) {
                     if (file.RecordCount > 0) {
                         toastr.success("导入成功");
@@ -62,7 +83,42 @@ define(['Enumerator', 'BankAccountModel'],
                         toastr.error(file.data);
                     }
                 };
+                //先保存BankAccount主表
+                self.ImportEXCEL = function () {
+                    try {
+                        app.loading(true);
+                        if (Common.Utilities.isEmpty(self.BankAccount.InvCompanyId()) || Common.Utilities.isEmpty(self.BankAccount.AccountCode())) {
+                            app.message("请确认已选择记账公司和银行科目");
+                            app.loading(false);
+                            return;
+                        }
+                        CreateNewObject(myBankAccountModel.BankAccount, "", self.BankAccountModel);
+                        Common.Utilities.ajax("/api/BankAccount/Save", ko.toJSON(self.BankAccountModel), function (response) {
+                            if (response.RecordCount >= 1) {
+                                Common.Utilities.ajax("/api/BankAccount/ImportEXCEL", ko.toJSON(response.data), function (response) {
+                                    if (res.RecordCount >= 1) {
+
+                                    }
+                                    else {
+                                        throw res.data;
+                                    }, function (e) {
+                                        app.message(e);
+                                    });
+                            }
+                            else {
+                                throw response.data;
+                            }
+                        }, function (e) {
+                            app.message(e);
+                        });
+                        app.loading(true);
+                    } catch (e) {
+                        app.loading(false);
+                        app.message(e);
+                    }
+                }
             }
+            
             //漏斗选择器
             {
                 /////////////记账公司/////////////////////////////////////////////////////////
