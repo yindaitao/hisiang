@@ -298,9 +298,9 @@ define(['Enumerator', 'JESettingCashFlowModel'],
                 }
             }
 
-            /////////////科目///////////////////////////////////////////////////////
+            /////////////现金流////////////////////////////////////////////
             {
-                //科目
+                //现金流
                 self.selectCashItemEvent = function (line, conditions) {
                     try {
                         var conds = [
@@ -313,7 +313,7 @@ define(['Enumerator', 'JESettingCashFlowModel'],
                         var args = {
                             url: "api/FI_PrjItem/GetRecords",
                             isSingle: true,
-                            title: "科目",
+                            title: "现金流",
                             searchField: "名称",
                             primaryKey: "Name",
                             init: {
@@ -354,7 +354,7 @@ define(['Enumerator', 'JESettingCashFlowModel'],
                 };
 
                 //值改变时触发
-                self.changeActCodeEvent = function (line, value) {
+                self.changeCashItemEvent = function (line, value) {
                     try {
                         if (Common.Utilities.isEmpty(value)) {
                             line.CashItem(null);

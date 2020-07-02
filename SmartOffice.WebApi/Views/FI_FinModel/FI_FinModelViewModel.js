@@ -773,7 +773,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/BusinessObjectDateField/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/FI_Acco/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     obj.ActCode(response.data[0].Code);
