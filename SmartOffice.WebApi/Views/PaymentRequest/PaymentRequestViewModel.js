@@ -115,7 +115,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         if (flagData() === true && borrowBalanceflagData() === true && State === false) {
                             if ((self.PaymentRequest.Canceled() === "Yes"//单据已取消
                                 || self.PaymentRequest.DocStatus() === "Close"//单据已关闭
-                                || self.PaymentRequest.FinalState() === 'Finish'//单据审批完成
+                                //|| self.PaymentRequest.FinalState() === 'Finish'//单据审批完成
                                 || (self.PaymentRequest.DocStatus() === "Open"
                                     && self.PaymentRequest.Approve() === "Yes"
                                     && self.PaymentRequest.ApproveStatus() !== 'Rejected')
@@ -124,7 +124,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                             ) && self.baseFrom() !== "approveNote"
                             ) {
                                 self.OrderDisable(true);
-                            } else {
+                            }
+                            //只要单据完结，都不可以修改
+                            else if (self.PaymentRequest.FinalState() === 'Finish') {
+                                self.OrderDisable(true);
+                            }
+                            else {
                                 self.OrderDisable(false);
 
                             }
