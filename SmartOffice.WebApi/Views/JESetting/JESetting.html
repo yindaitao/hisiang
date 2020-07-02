@@ -93,7 +93,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row">
+                            <!--<div class="row">
                                 <div class="col-sm-5">
                                     <div class="row">
                                         <div class="col-sm-3">
@@ -305,7 +305,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div>-->
                             <div class="row">
                                 <div class="row">
                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
@@ -346,10 +346,24 @@
                                                             data-bind="options:Enumerator.emJEType,optionsText:'Name',optionsValue:'Code',value:JEType" />
                                                 </td>
                                                 <td width="80">
-                                                    <input type="text" class="input-xs" data-bind="value:AcctCode,valueUpdate:'afterkeydown'">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AcctName-'+($index()+1)
+                                                                                   ,bindField:AcctCode
+                                                                                   ,bindTitle:'科目'
+                                                                                   ,selectEvent:$parent.selectActCodeEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeActCodeEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false">
+                                                    </my-inputselectbox>
+                                                    <!--<input type="text" class="input-xs" data-bind="value:AcctCode,valueUpdate:'afterkeydown'">-->
                                                 </td>
                                                 <td width="280">
-                                                    <input type="text" class="input-xs" data-bind="value:AcctName,valueUpdate:'afterkeydown'">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AcctName-'+($index()+1)
+                                                                                   ,bindField:AcctName
+                                                                                   ,bindTitle:'科目'
+                                                                                   ,selectEvent:$parent.selectActCodeEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeActCodeEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false">
+                                                    </my-inputselectbox>
+                                                    <!--<input type="text" class="input-xs" data-bind="value:AcctName,valueUpdate:'afterkeydown'">-->
                                                 </td>
                                                 <td width="90">
                                                     <div class="row">

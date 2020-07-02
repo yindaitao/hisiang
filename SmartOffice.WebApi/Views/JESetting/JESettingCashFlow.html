@@ -41,12 +41,26 @@
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
                                             <td width="40">
-                                                <input type="text" placeholder="代码" class="form-control input-sm"
-                                                       data-bind="value:CashItem,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CashItem-'+($index()+1)
+                                                                                   ,bindField:CashItem
+                                                                                   ,bindTitle:'代码'
+                                                                                   ,selectEvent:$parent.selectCashItemEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeActCodeEvent.bind($data,$data)
+                                                                                   ">
+                                                </my-inputselectbox>
+                                                <!--<input type="text" placeholder="代码" class="form-control input-sm"
+                                                       data-bind="value:CashItem,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">-->
                                             </td>
                                             <td width="300">
-                                                <input type="text" placeholder="描述" class="form-control input-sm"
-                                                       data-bind="value:CashConten,valueUpdate: 'afterkeydown'">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CashItem-'+($index()+1)
+                                                                                   ,bindField:CashConten
+                                                                                   ,bindTitle:'代码'
+                                                                                   ,selectEvent:$parent.selectCashItemEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeActCodeEvent.bind($data,$data)
+                                                                                   ">
+                                                </my-inputselectbox>
+                                                <!--<input type="text" placeholder="描述" class="form-control input-sm"
+                                                       data-bind="value:CashConten,valueUpdate: 'afterkeydown'">-->
                                             </td>
                                             <td width="120">
                                                 <input type="text" placeholder="备注" class="form-control input-sm"

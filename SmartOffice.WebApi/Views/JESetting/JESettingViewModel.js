@@ -559,7 +559,105 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                         }
                     }
                 }
+                /////////////科目///////////////////////////////////////////////////////
+                {
+                    //科目
+                    self.selectActCodeEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.JESetting.InvCompanyId(), Relationship: "AND", },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/FI_Acco/GetRecords",
+                                isSingle: true,
+                                title: "科目",
+                                searchField: "名称",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "代码", width: 80 },
+                                        { name: "Name", description: "名称", width: 250 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                    myself.ActProj = ko.observable(entity.ActProj);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.AcctCode(selectedData.Code);
+                                    line.AcctName(selectedData.Name);
+                                    line.isCashFlow(selectedData.ActProj);
+                                    //if (line.isCashFlow() === 'Yes') {
+                                    //    self.showCashFlowEvent(line);
+                                    //}
+                                    
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        line.AcctCode(null);
+                                        line.AcctName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
 
+                    //值改变时触发
+                    self.changeActCodeEvent = function (line, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                line.AcctCode(null);
+                                line.AcctName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/BusinessObjectDateField/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.AcctCode(response.data[0].Code);
+                                    line.AcctName(response.data[0].Name);
+                                } else {
+                                    self.selectActCodeEvent(obj, conditions);
+                                }
+                            } else {
+                                line.AcctCode(null);
+                                line.AcctName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
             }
         };
         return JESettingViewModel;
