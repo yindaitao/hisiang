@@ -200,11 +200,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 父级编码
         /// </summary>
-        [PropertyMapping(FieldName = "FatherCode", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "FatherCode", DbType = typeof(String))]
         public System.String FatherCode
         {
             get { return this.GetPropertyValue<System.String>("FatherCode"); }
             set { this.SetPropertyValue<System.String>("FatherCode", value); }
+        }
+        
+        /// <summary>
+        /// 父级名称
+        /// </summary>
+        [PropertyMapping(FieldName = "FatherName", DbType = typeof(String), IsLink = true, LinkTable = "FI_PrjItem", ShowField = "Name", LeftField = "FatherCode", RightField = "Code")]
+        public System.String FatherName
+        {
+            get { return this.GetPropertyValue<System.String>("FatherName"); }
+            set { this.SetPropertyValue<System.String>("FatherName", value); }
         }
         
         /// <summary>

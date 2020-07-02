@@ -31,7 +31,10 @@
           <ValidValue Name="Credit" Value="C" Description="贷方"/>
         </ValidDataType>
       </Field>
-      <Field Name="FatherCode" Description="父级编码" DbType="nvarchar" PSize="60" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+
+
+      <Field Name="FatherCode" Description="父级编码" DbType="nvarchar" PSize="60" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="FatherName" Description="父级名称" DbType="nvarchar" PSize="60" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="FI_PrjItem" ShowField="Name" LeftField="FatherCode"  RightField="Code"/>
       <Field Name="PrjLevel" Description="项目层级" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Final" Description="是否末级" DbType="Char(1)" PSize="" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emYesOrNo" Description="">

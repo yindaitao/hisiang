@@ -62,6 +62,11 @@ namespace SmartOffice.Models
         System.String  FatherCode { get; set; }
         
         /// <summary>
+        /// 父级名称
+        /// </summary>
+        System.String  FatherName { get; set; }
+        
+        /// <summary>
         /// 项目层级
         /// </summary>
         System.Int32  PrjLevel { get; set; }

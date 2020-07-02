@@ -74,7 +74,7 @@ define(['Enumerator', 'FI_FinModelModel', 'FI_FinModelViewModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                app.FI_FinModelClose(args);
+                app.FI_FinModelListClose(args);
             };
 
 
