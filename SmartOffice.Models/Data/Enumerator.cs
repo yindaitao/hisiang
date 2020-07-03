@@ -16,13 +16,16 @@ namespace SmartOffice
         {
 
             [Value("100210")]
-            [Description("宁波银行人民币账户")]
+            [Description("宁波银行（人民币）(100210)")]
             NBCNY,
 
             [Value("100211")]
-            [Description("宁波银行美元账户")]
+            [Description("宁波银行（美元）(100211)")]
             NBUSD,
 
+            [Value("100213")]
+            [Description("宁波银行（欧元）(100213)")]
+            NBEUR,
         }
 
 
