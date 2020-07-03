@@ -105,8 +105,10 @@ namespace MagicBox.BusinessLogic
             try
             {
                 //把JSON字符串转换成报表参数
-                var reportParameter = JsonConvert.DeserializeObject<ExportColumns>(request.Parameter.ToString());
-                var cri = new Criteria();
+                var paramExtra = JsonConvert.DeserializeObject<RequestExtraEntity>(request.Parameter.ToString());
+                var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                cri.PageIndex = 1;
+                cri.RowsPerPage = 99999999;
                 //数据
                 var parser = new BusinessObjectParser();
                 var ret = parser.Search<IDI>(cri);
@@ -114,99 +116,37 @@ namespace MagicBox.BusinessLogic
                 {
                     throw new Exception("异常:" + ret.ResultMessage.ToString());
                 }
-                MemoryStream stream = null;
-                //if (string.IsNullOrEmpty(report.TemplateFilePath))
-                //{
-                //    //生成Excel
-                //    stream = MagicBox.Common.Export.Excel.ExportToStream(table);
-                //}
-                //else
-                //{
-                //    var filePath = urlconvertor(report.TemplateFilePath);
-                //    var fi = new FileInfo(filePath);
+                if (ret.BusinessObjects == null || ret.BusinessObjects.Count <= 0)
+                {
+                    throw new Exception("数据异常:查无数据");
+                }
+                var jsonStr = ret.BusinessObjects.ToJson();
+                var table = JsonHelper.JsonToDataTable(jsonStr);
 
-                //    var tempPath = AppDomain.CurrentDomain.BaseDirectory + "InternetCache";
-                //    if (Directory.Exists(tempPath) == false) Directory.CreateDirectory(tempPath);
-                //    var newFile = tempPath + "\\tempFile" + Guid.NewGuid().ToString("N") + fi.Extension;
-                //    File.Copy(filePath, newFile);
+                #region 重新替换表头
+                var nTable = new DataTable();
+                /*第一步：创建表头*/
+                foreach (var itemPCol in paramExtra.ExtraParamter)
+                {
+                    nTable.Columns.Add(new DataColumn() { ColumnName = itemPCol.Name });
+                }
+                foreach (DataRow item in table.Rows)
+                {
+                    var nDatarow = nTable.NewRow();
+                    foreach (DataColumn itemCol in table.Columns)
+                    {
+                        foreach (var itemPCol in paramExtra.ExtraParamter)
+                        {
+                            if (itemCol.ColumnName == itemPCol.Code)
+                            {
+                                nDatarow[itemPCol.Name] = item[itemPCol.Name];
+                            }
+                        }
+                    }
+                }
+                #endregion
 
-                //    //按模板格式导出
-                //    using (var excelDoc = SpreadsheetDocument.Open(newFile, true))
-                //    {
-                //        #region 文本类型
-                //        // Get the SharedStringTablePart. If it does not exist, create a new one.
-                //        SharedStringTablePart shareStringPart;
-                //        if (excelDoc.WorkbookPart.GetPartsOfType<SharedStringTablePart>().Count() > 0)
-                //        {
-                //            shareStringPart = excelDoc.WorkbookPart.GetPartsOfType<SharedStringTablePart>().First();
-                //        }
-                //        else
-                //        {
-                //            shareStringPart = excelDoc.WorkbookPart.AddNewPart<SharedStringTablePart>();
-                //        }
-                //        #endregion
-
-                //        var sheets = excelDoc.WorkbookPart.Workbook.Descendants<Sheet>().ToList();
-                //        UInt32 rowIndex = 1;
-                //        foreach (var sheet in sheets)
-                //        {
-                //            var cols = new Dictionary<string, string>();
-                //            var wsp = (WorksheetPart)excelDoc.WorkbookPart.GetPartById(sheet.Id);
-                //            var wsheet = wsp.Worksheet;
-                //            var sheetData = wsheet.GetFirstChild<SheetData>();
-
-                //            #region 判断标题行是第几行
-                //            foreach (var row in wsheet.Descendants<Row>())
-                //            {
-                //                rowIndex = row.RowIndex;
-                //                int colIndex = 1;
-                //                foreach (DataColumn col in table.Columns)
-                //                {
-                //                    var colName = IntToMoreChar(colIndex);
-                //                    var cell = row.Descendants<Cell>().Where(c => c.CellReference == colName + row.RowIndex).FirstOrDefault();
-                //                    var cellValue = GetCellValue(excelDoc.WorkbookPart, cell);
-                //                    if (col.ColumnName != cellValue) continue;
-                //                    cols.Add(colName, cellValue);
-                //                    colIndex++;
-                //                }
-                //                if (cols.ContainsValue(null) == false && cols.Count == table.Columns.Count) break;
-                //            }
-                //            #endregion
-                //            foreach (DataRow row in table.Rows)
-                //            {
-                //                var newrow = new Row() { RowIndex = (UInt32)rowIndex + 1 };
-                //                sheetData.AppendChild(newrow);
-
-                //                foreach (var col in cols)
-                //                {
-                //                    var cell = new Cell();
-                //                    var value = row[col.Value];
-                //                    if (value != null)
-                //                    {
-                //                        if (table.Columns[col.Value].DataType == typeof(decimal) || table.Columns[col.Value].DataType == typeof(DateTime))
-                //                        {
-                //                            SetCellValue(cell, value);
-                //                        }
-                //                        else
-                //                        {
-                //                            SetCellValue(cell, value, shareStringPart);
-                //                        }
-                //                    }
-                //                    newrow.AppendChild(cell);
-                //                }
-                //                rowIndex++;
-                //            }
-                //        }
-                //        excelDoc.WorkbookPart.Workbook.Save();
-                //        excelDoc.Close();
-                //    }
-
-                //    //把压缩好的文件转换到内存流中
-                //    byte[] data = File.ReadAllBytes(newFile);
-                //    stream = new MemoryStream(data);
-
-                //    File.Delete(newFile);
-                //}
+                MemoryStream stream = stream = MagicBox.Common.Export.Excel.ExportToStream(table);
                 return stream;
             }
             catch (Exception ex)
@@ -215,6 +155,11 @@ namespace MagicBox.BusinessLogic
             }
         }
     }
+    public class RequestExtraEntity : UICriteria
+    {
+        public IList<ExportColumns> ExtraParamter { get; set; }
+    }
+
     public class ExportColumns
     {
         public string Code { get; set; }
