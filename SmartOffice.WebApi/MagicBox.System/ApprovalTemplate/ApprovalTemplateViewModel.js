@@ -146,6 +146,10 @@ define(['Enumerator', 'ApprovalTemplateModel'],
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
+                //直接给Code赋值，因为如果Code是空，到后端接口会报错
+                var date = (new Date()).format("yyyy-MM-dd-HH-mm-ss-fff");
+                date = date.replace(/-/g, "");
+                bindUIModel.Code(date);
                 bindUIModel.UIStatus("New");
                 bindUIModel.Activated("Yes");
                 bindUIModel.DocType("Interal");
