@@ -1563,6 +1563,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     //费用类型
                     self.selectCostTypeNameEvent = function (obj, conditions) {
                         try {
+                            //先清空一下
+                            obj.ReimbursementType(null);
+                            obj.ShareType(null);
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 
@@ -1588,6 +1591,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.Code = ko.observable(entity.Code);
                                     myself.Name = ko.observable(entity.Name);
                                     myself.Type = ko.observable(entity.Type);
+                                    myself.ShareType = ko.observable(entity.ShareType);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1597,12 +1601,20 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     obj.CostTypeCode(selectedData.Code);
                                     obj.CostTypeName(selectedData.Name);
                                     obj.CostTypeType(selectedData.Type);
+                                    if (selectedData.Type === 'Share' || selectedData.Type === 'Other') {
+                                        obj.ReimbursementType(selectedData.Type);
+                                    }
+                                    if (!Common.Utilities.isEmpty(selectedData.ShareType)) {
+                                        obj.ShareType(selectedData.ShareType);
+                                    }
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.CostTypeCode(null);
                                         obj.CostTypeName(null);
                                         obj.CostTypeType(null);
+                                        obj.ReimbursementType(null);
+                                        obj.ShareType(null);
                                     }
                                 }
                             };
@@ -1615,10 +1627,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     //值改变时触发
                     self.changeCostTypeNameEvent = function (obj, value) {
                         try {
+                            //重新选择时清空一下之前的值
+                            obj.ReimbursementType(null);
+                            obj.ShareType(null);
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.CostTypeCode(null);
                                 obj.CostTypeName(null);
                                 obj.CostTypeType(null);
+                                obj.ReimbursementType(null);
+                                obj.ShareType(null);
                                 return;
                             }
                             app.loading(true);
@@ -1640,6 +1657,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     obj.CostTypeCode(response.data[0].Code);
                                     obj.CostTypeName(response.data[0].Name);
                                     obj.CostTypeType(response.data[0].Type);
+                                    if (response.data[0].Type === 'Share' || response.data[0].Type === 'Other') {
+                                        obj.ReimbursementType(response.data[0].Type);
+                                    }
+                                    if (!Common.Utilities.isEmpty(response.data[0].ShareType)) {
+                                        obj.ShareType(response.data[0].ShareType);
+                                    }
                                 } else {
                                     self.selectCostTypeNameEvent(obj, conditions);
                                 }
@@ -1647,6 +1670,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 obj.CostTypeCode(null);
                                 obj.CostTypeName(null);
                                 obj.CostTypeType(null);
+                                obj.ReimbursementType(null);
+                                obj.ShareType(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
