@@ -112,6 +112,27 @@ namespace SmartOffice.BusinessLogic
             try
             {
                 parser.BeginTransaction();
+
+                foreach (FI_JournalEntry_Line line in entity.FI_JournalEntry_Lines)
+                {
+                    var cri_line = new Criteria();
+                    var con_line = cri_line.Conditions.New();
+                    con_line.FieldName = "Code";
+                    con_line.Operation = emOperateSymbol.EQUAL;
+                    con_line.ConditionValue = line.ActCode;
+                    var result_Act = parser.Search<FI_Acco>(cri_line);
+                    if (!result_Act.ResultFlag)
+                    {
+                        throw new Exception("无此单据！");
+                    }
+                    FI_Acco act = result_Act.BusinessObjects.FirstOrDefault();
+                    if (act.Final == MagicBox.Core.Data.Enumerator.emYesOrNo.No)
+                    {
+                        throw new Exception($"第【{entity.FI_JournalEntry_Lines.IndexOf(line)+1}】行，不是末级科目");
+                    }
+
+                }
+
                 var companyId = UserManager.GetUser(CurrentUserId, parser).CompanyId;
                 entity.CompanyId = companyId;
                 var result = Save(entity, CurrentUserId, parser);//FI_JE 新表
@@ -186,7 +207,7 @@ namespace SmartOffice.BusinessLogic
                 con.ConditionValue = entity.BaseEntry;
                 con.Relationship = Relationship.AND;
 
-                switch (entity.BaseType)//会写是否记账
+                switch (entity.BaseType)//回写是否记账
                 {
                     case "Borrow":
                         break;

@@ -146,18 +146,18 @@ define(['Enumerator', 'FI_AccoModel'],
                             app.message("请输入名称");
                             return false;
                         }
-                        Common.Utilities.ajax("api/FI_Acco/Save", ko.toJSON(self.AccountingCompany),
+                        Common.Utilities.ajax("api/FI_Acco/Save", ko.toJSON(self.FI_Acco),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
 
-                                    Common.Utilities.InitNewObject(myModel.AccountingCompany, response.data, self.AccountingCompany);
+                                    Common.Utilities.InitNewObject(myModel.FI_Acco, response.data, self.FI_Acco);
                                     if (options.Method === "Search") {
                                         app.loading(false);
                                         self.isSave(false);
                                     }
                                     else {
-                                        options.Models.splice(0, 0, new myModel.AccountingCompany(response.data));
+                                        options.Models.splice(0, 0, new myModel.FI_Acco(response.data));
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');

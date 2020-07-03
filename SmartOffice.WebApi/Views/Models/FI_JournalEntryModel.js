@@ -203,6 +203,11 @@ define([], function () {
 					}
 				}
 			}, self.ActName);
+
+			//父级科目代码
+			self.ActCode_Father = ko.observable(entity.ActCode_Father);
+			
+		
 			
 			//借方金额
 			self.Debit = ko.observable(entity.Debit);

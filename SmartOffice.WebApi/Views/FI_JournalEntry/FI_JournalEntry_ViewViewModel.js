@@ -27,9 +27,10 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
             //单据是否可编辑
             self.OrderEdit = ko.observable(true);
 
-            //财务类型
+            //财务凭证
             self.FI_JournalEntry = new myModel.FI_JournalEntry({});
-
+            //凭证行选中时显示的辅助项
+            self.FI_JournalEntry.Prjs = ko.observable('');
             //列表
             self.FI_JournalEntry_LineGridView = new MagicBox.GridView();
 
@@ -320,6 +321,14 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                         app.message(e);
                     }
                 }
+                self.rowSelectEvent = function (line) {//合并显示辅助项
+                    self.FI_JournalEntry.Prjs('');
+                    for (var i = 0; i < line.FI_JournalEntry_Prjs().length; i++) {
+                        self.FI_JournalEntry.Prjs(self.FI_JournalEntry.Prjs() + ',' + line.FI_JournalEntry_Prjs()[i].PrjName());
+                    }
+                    //去掉逗号
+                    self.FI_JournalEntry.Prjs(self.FI_JournalEntry.Prjs().substring(1, self.FI_JournalEntry.Prjs().length));
+                }
             }
 
 
@@ -476,6 +485,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         line.AbstractView(selectedData.FxCode);
                                         line.AbstractForm(selectedData.FxCode);
                                         line.Abstract('f(x)');
+                                        
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -509,7 +519,123 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                             }
                         }
                     }
+                    /////////////科目///////////////////////////////////////////////////////
+                    {
+                        //科目
+                        self.selectActCodeEvent = function (line, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_JournalEntry.InvCompanyId(), Relationship: "AND", },
+                                    
+                                    
+                                ];
+                                if (line.ActCode_Father() === "-1") {//顶级科目
+                                    conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: line.ActCode(), Relationship: "AND" })
+                                }
+                                else {
+                                    conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: line.ActCode_Father(), Relationship: "AND" })
+                                }
+                                if (conditions) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/FI_Acco/GetRecords",
+                                    isSingle: true,
+                                    title: "科目",
+                                    searchField: "名称",
+                                    primaryKey: "Name",
+                                    init: {
+                                        fields: [
+                                            { name: "Code", description: "代码", width: 80 },
+                                            { name: "Name", description: "名称", width: 250 },
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.Code = ko.observable(entity.Code);
+                                        myself.Name = ko.observable(entity.Name);
+                                        myself.ActProj = ko.observable(entity.ActProj);
+                                        myself.Final = ko.observable(entity.Final);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {                                        
+                                        if (selectedData.Final !== 'Yes') {
+                                            app.message("请选择末级科目！");
+                                            return false;
+                                        }
+                                        line.ActCode(selectedData.Code);
+                                        line.ActName(selectedData.Name);
+                                        if (selectedData.ActProj === 'Yes') {
+                                            self.showPrjEvent(line);
+                                        }
 
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            line.ActCode(null);
+                                            line.ActName(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //值改变时触发
+                        self.changeActCodeEvent = function (line, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    line.ActCode(null);
+                                    line.ActName(null);
+                                    return;
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_JournalEntry.InvCompanyId(), Relationship: "AND", },
+                                    { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: 1 },
+                                    { FieldName: "Code", Operation: "EQUAL", ConditionValue: value, Relationship: "AND", BracketCloseNum: 1 },
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions,
+                                    },
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/FI_Acco/GetRecords", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        if (response.data[0].Final !== 'Yes') {
+                                            app.message("请选择末级科目！");
+                                            return false;
+                                        }
+                                        line.ActCode(response.data[0].Code);
+                                        line.ActName(response.data[0].Name);
+                                    } else {
+                                        self.selectActCodeEvent(line, conditions);
+                                    }
+                                } else {
+                                    line.ActCode(null);
+                                    line.ActName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        }
+                    }
                 }
             }
 

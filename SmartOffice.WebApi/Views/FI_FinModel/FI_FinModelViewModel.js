@@ -615,8 +615,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 return;
                             }
                             obj.AbstractView(value);
-                            obj.AbstractForm(null);
-                            obj.Abstract(value);
+                            obj.AbstractForm(value);
+                            obj.Abstract('f(x)');
                         }
                         catch (e) {
                             app.message(e);
