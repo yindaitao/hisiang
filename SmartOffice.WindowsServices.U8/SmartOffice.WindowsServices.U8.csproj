@@ -64,7 +64,9 @@
     <Compile Include="Voucher.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Template\BankAccount.xml" />
+    <Content Include="Template\BankAccount.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Template\Voucher.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

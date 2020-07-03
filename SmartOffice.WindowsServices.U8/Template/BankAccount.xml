@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!--银行对账单roottag:类型 billtype:系统用 docid:唯一编号 receiver:接收方 sender:发送方编码 proc:操作码 codeexcanged:导入时编码是否转换  exportneedexch导出时是否要根据对照表替换-->
-<ufinterface roottag="bankaccount" billtype="" docid="" receiver="" sender="" proc="" codeexchanged="" exportneedexch="" version="2.0">
+<ufinterface roottag="bankaccount" billtype="" docid="" receiver="" sender="" proc="Add" codeexchanged="N" exportneedexch="N" version="2.0">
   <bankaccount>
     <date />
     <subjectcode />

@@ -37,7 +37,7 @@ namespace SmartOffice.WindowsServices.U8
                 con = cri.Conditions.New();
                 con.FieldName = "BusinessType";
                 con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = "BusinessPartner";
+                con.ConditionValue = "BankAccount";
                 con.Relationship = Relationship.AND;
                 con = cri.Conditions.New();
                 con.FieldName = "IsHandle";
@@ -47,71 +47,86 @@ namespace SmartOffice.WindowsServices.U8
                 var resultSearch = parser.Search<ITasks>(cri);
                 if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
                 #endregion
-                var usslist = new List<U8SysSetting>();
-                #region 获取用友账套配置数据
-                cri = new Criteria();
-                con = cri.Conditions.New();
-                con.FieldName = "Activated";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = "Y";
-                con.Relationship = Relationship.AND;
-                con = cri.Conditions.New();
-                con.FieldName = "CompanyId";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = @const.company;
-                var resultSearchAC = parser.Search<IAccountingCompany>(cri);
-                if (resultSearchAC.ResultFlag == false) throw new Exception(resultSearchAC.ResultMessage);
-                foreach (var ac in resultSearchAC.BusinessObjects)
-                {
-                    if (string.IsNullOrEmpty(ac.FSInterfase)) continue;
 
-                    usslist.Add(new U8SysSetting
-                    {
-                        URL = ac.FSInterfase,
-                        User = ac.FSUserId
-                    });
-
-                }
-                #endregion
 
                 foreach (var task in resultSearch.BusinessObjects)
                 {
                     cri = new Criteria();
                     con = cri.Conditions.New();
-                    con.FieldName = "BPCode";
+                    con.FieldName = "DocEntry";
                     con.Operation = emOperateSymbol.EQUAL;
                     con.ConditionValue = task.BusinessOrderNo;
-                    var resultSearchBP = parser.Search<IBusinessPartner>(cri);
-                    if (resultSearchBP.ResultFlag == false) throw new Exception(resultSearchBP.ResultMessage);
-                    var BP = resultSearchBP.BusinessObjects.FirstOrDefault();
-                    if (BP == null) throw new Exception($"【{task.BusinessOrderNo}】业务伙伴不存在");
+                    var resultSearchba = parser.Search<IBankAccount>(cri);
+                    if (resultSearchba.ResultFlag == false) throw new Exception(resultSearchba.ResultMessage);
+                    var ba = resultSearchba.BusinessObjects.FirstOrDefault();
+                    if (ba == null) throw new Exception($"【{task.BusinessOrderNo}】银行对账单不存在");
 
+                    #region 用友账套数据 ac
+                    cri = new Criteria();
+                    con = cri.Conditions.New();
+                    con.FieldName = "ACCode";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = ba.InvCompanyId;
+                    var resultSearchAC = parser.Search<IAccountingCompany>(cri);
+                    if (resultSearchAC.ResultFlag == false) throw new Exception(resultSearchAC.ResultMessage);
+                    var ac = resultSearchAC.BusinessObjects.FirstOrDefault();
+                    if (ac == null) throw new Exception($"【{ba.InvCompanyId}】记账公司不存在");
+                    if (string.IsNullOrEmpty(ac.FSInterfase) || string.IsNullOrEmpty(ac.FSUserId)) throw new Exception("记账公司的财务系统接口不存在。");
+                    #endregion
                     #region run
-                    foreach (var uss in usslist)
+                    #region 供应商 
+
+                    //读取模板
+                    var xml = new XmlDocument();
+                    xml.Load(AppDomain.CurrentDomain.BaseDirectory + @"/template/BankAccount.xml");
+                    xml.SelectSingleNode("//ufinterface").Attributes["sender"].Value = ac.FSUserId;//发送方,在用户EAI里进行设置
+                    xml.SelectSingleNode("//ufinterface").Attributes["receiver"].Value = ac.FSUserId;//接收方,在用户EAI里进行设置
+                    xml.SelectSingleNode("//ufinterface").Attributes["proc"].Value = "Add";//Add,Delete,Edit
+
+                    #region body
+                    var oldNodeString = xml.SelectSingleNode("//ufinterface/bankaccount").OuterXml;
+                    var deleteNode = xml.SelectSingleNode("//ufinterface/bankaccount");
+                    deleteNode.ParentNode.RemoveChild(deleteNode);
+                    foreach (var line in ba.BankAccountLines)
                     {
-                        #region 供应商 
+                        var newNode = new XmlDocument();
+                        newNode.LoadXml(oldNodeString);
 
-                        //读取模板
-                        var xml = new XmlDocument();
-                        xml.Load(AppDomain.CurrentDomain.BaseDirectory + @"/template/Vendor.xml");
-                        xml.SelectSingleNode("//ufinterface").Attributes["sender"].Value = uss.User;//发送方,在用户EAI里进行设置
-                        xml.SelectSingleNode("//ufinterface").Attributes["receiver"].Value = uss.User;//接收方,在用户EAI里进行设置
-                        xml.SelectSingleNode("//ufinterface").Attributes["proc"].Value = "Add";//Add,Delete,Edit
-                        xml.SelectSingleNode("//vendor/code").InnerText = BP.BPCode;//编码
-                        xml.SelectSingleNode("//vendor/name").InnerText = "OA" + BP.BPName;//名称
-                        xml.SelectSingleNode("//vendor/abbrname").InnerText = BP.ShortName;//简称
-
-                        var resultXml = WebApiMethod.PostMethod(uss.URL, xml.OuterXml, "application/xml");
-                        xml = new XmlDocument();
-                        xml.LoadXml(resultXml);
-                        var rntCode = xml.SelectSingleNode("//ufinterface/item").Attributes["succeed"].Value;
-                        if (rntCode != "0" && rntCode != "101")//101表示此数据已添加过
+                        newNode.SelectSingleNode("//date").InnerText = getValue(ba.DocDate);
+                        newNode.SelectSingleNode("//subjectcode").InnerText = MagicBox.Common.ConvertEx.GetEnumValue(ba.AccountCode);
+                        newNode.SelectSingleNode("//balancetype").InnerText = null;
+                        newNode.SelectSingleNode("//balanceno").InnerText = line.SerialNum;
+                        if (line.Debit == 0)
                         {
-                            Logger.Writer(resultXml);
+                            newNode.SelectSingleNode("//debitorcredit").InnerText = "借";//方向            填写“借”或“贷”	
+                            newNode.SelectSingleNode("//money").InnerText = getValue(line.Credit);
+                        }
+                        else
+                        {
+                            newNode.SelectSingleNode("//debitorcredit").InnerText = "贷";//方向            填写“借”或“贷”	
+                            newNode.SelectSingleNode("//money").InnerText = getValue(line.Debit);
                         }
 
-                        #endregion
+                        newNode.SelectSingleNode("//balance").InnerText = null;
+                        newNode.SelectSingleNode("//flag").InnerText = null;//对账标志
+                        newNode.SelectSingleNode("//beginflag").InnerText = null;
+                        newNode.SelectSingleNode("//bdelete").InnerText = null;
+
+                        var node = xml.SelectSingleNode("//ufinterface").OwnerDocument.ImportNode(newNode.LastChild, true);
+                        xml.SelectSingleNode("//ufinterface").AppendChild(node);
                     }
+                    #endregion
+
+                    var resultXml = WebApiMethod.PostMethod(ac.FSInterfase, xml.OuterXml, "application/xml");
+                    xml = new XmlDocument();
+                    xml.LoadXml(resultXml);
+                    var rntCode = xml.SelectSingleNode("//ufinterface/item").Attributes["succeed"].Value;
+                    if (rntCode != "0" && rntCode != "101")//101表示此数据已添加过
+                    {
+                        Logger.Writer(resultXml);
+                    }
+
+                    #endregion
                     #endregion
 
                     task.IsHandle = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
@@ -132,5 +147,23 @@ namespace SmartOffice.WindowsServices.U8
         {
 
         }
+
+
+        private string getValue(DateTime? value)
+        {
+            if (value == null)
+                return null;
+            else
+                return value.Value.ToString("yyyy-MM-dd");
+        }
+
+        private string getValue(decimal? value)
+        {
+            if (value == null)
+                return null;
+            else
+                return value.Value.ToString();
+        }
+
     }
 }
