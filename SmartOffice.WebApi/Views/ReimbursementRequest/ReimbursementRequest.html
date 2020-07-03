@@ -105,17 +105,16 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="col-sm-4">
-                                                <label class="control-label">报销类型</label>
+                                                <label class="control-label">费用类型</label>
                                             </div>
                                             <div class="col-sm-8">
-                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReimbursementRequest.ReimbursementType())}">
-                                                    <select class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
-                                                                optionsValue:'Code',
-                                                                value:ReimbursementRequest.ReimbursementType,
-                                                                optionsCaption:'请选择',
-                                                                event: {change: selectChange.bind(ReimbursementRequest.ReimbursementType(),ReimbursementRequest.ReimbursementType())},
-                                                                enable:OrderDisable()===false" />
+                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReimbursementRequest.CostTypeCode())}">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:ReimbursementRequest.CostTypeName
+                                                                   ,bindTitle:'费用类型'
+                                                                   ,selectEvent:selectCostTypeNameEvent.bind(ReimbursementRequest,ReimbursementRequest,null)
+                                                                   ,changedEvent:changeCostTypeNameEvent.bind(ReimbursementRequest,ReimbursementRequest)">
+                                                    </my-inputselectbox>
                                                 </div>
                                             </div>
                                         </div>
@@ -159,16 +158,17 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="col-sm-4">
-                                                <label class="control-label">费用类型</label>
+                                                <label class="control-label">报销类型</label>
                                             </div>
                                             <div class="col-sm-8">
-                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReimbursementRequest.CostTypeCode())}">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                   ,bindField:ReimbursementRequest.CostTypeName
-                                                                   ,bindTitle:'费用类型'
-                                                                   ,selectEvent:selectCostTypeNameEvent.bind(ReimbursementRequest,ReimbursementRequest,null)
-                                                                   ,changedEvent:changeCostTypeNameEvent.bind(ReimbursementRequest,ReimbursementRequest)">
-                                                    </my-inputselectbox>
+                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReimbursementRequest.ReimbursementType())}">
+                                                    <select class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:ReimbursementRequest.ReimbursementType,
+                                                                optionsCaption:'请选择',
+                                                                event: {change: selectChange.bind(ReimbursementRequest.ReimbursementType(),ReimbursementRequest.ReimbursementType())},
+                                                                enable:OrderDisable()===false" />
                                                 </div>
                                             </div>
                                         </div>
