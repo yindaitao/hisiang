@@ -217,7 +217,7 @@
                                                 <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-Invoice'
                                                       ,bindTrueValue:'Yes'
                                                       ,bindField:Collection.Invoice
-                                                      ,bindTitle:'是否需要开票'
+                                                      ,bindTitle:'是否记销项税'
                                                       ,enable:OrderDisable()===false">
                                                 </my-inputcheckbox>
                                             </div>
@@ -404,7 +404,7 @@
                             <div class="row" data-bind="visible:Collection.Invoice()==='Yes'">
                                 <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
                                     <li class="active">
-                                        <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">发票信息</a>
+                                        <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">收款开票信息</a>
                                     </li>
                                 </ul>
                                 <div class="tab-content">

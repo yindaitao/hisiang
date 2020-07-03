@@ -34,6 +34,12 @@
           <ValidValue Name="Salary" Value="A" Description="薪资费用"/>
         </ValidDataType>
       </Field>
+      <Field Name="ShareType" Description="分摊类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emShareType" Description="分摊类型">
+          <ValidValue Name="All" Value="A" Description="全员分摊"/>
+          <ValidValue Name="Part" Value="G" Description="指定分摊"/>
+        </ValidDataType>
+      </Field>
       <Field Name="DirectDataFromType" Description="直接数据来源类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emDirectDataFromType" Description="直接数据来源类型">
           <ValidValue Name="Personal" Value="P" Description="代缴个税"/>

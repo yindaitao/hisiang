@@ -74,7 +74,8 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse ApproveingSave(ReceiptInvoiceRequest Entity, int currentUserId)
         {
-            return ApproveingSave(Entity, currentUserId, approveContent);
+            var amount = Entity.Amount.ToString();
+            return ApproveingSave(Entity, currentUserId, approveContent,amount);
         }
 
         /// <summary>
