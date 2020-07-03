@@ -653,6 +653,47 @@ Common.Utilities = new function () {
     }
 
 
+    //上传
+    self.upload = function (postURL, obj, entityName, entity, successCallback, errorCallback) {
+        try {
+            var fd = new FormData();
+            fd.append("data", obj, obj.name);
+            fd.append("name", obj.name);
+            fd.append(entityName, entity);
+
+            $.ajax({
+                url: postURL,
+                type: "POST",
+                data: fd,
+                processData: false,  // 告诉jQuery不要去处理发送的数据
+                contentType: false,  // 告诉jQuery不要去设置Content-Type请求头
+                xhr: function () {
+
+                    obj.xhr = $.ajaxSettings.xhr();
+
+                    ////上传过程
+                    //obj.xhr.upload.onprogress = function (result) {
+                    //    obj.uploadSize(getSize(result.loaded));
+                    //    obj.rate(Math.round(result.loaded * 100 / result.total));
+                    //    obj.progressbarValue(Math.round(result.loaded * 100 / result.total).toString() + "%");
+                    //}
+
+                    return obj.xhr;
+                },
+            }).done(function (response) {
+                obj.complated = true;
+
+                if (successCallback) successCallback(response);
+
+            }).fail(function (error) {
+                if (errorCallback) errorCallback(error);
+            });
+        }
+        catch (e) {
+            if (errorCallback) errorCallback(e);
+        }
+    }
+
 
     //获取集合对象
     self.getCollectionObj = function (itemLine) {

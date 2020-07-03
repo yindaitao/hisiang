@@ -27,7 +27,7 @@
                             <div class="col-sm-6">
                                 <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BankAccount.AccountCode())}">
                                     <select class="form-control input-xs"
-                                            data-bind="options:Enumerator.emBankAccount,optionsText:'Name',optionsValue:'Code'
+                                            data-bind="options:Enumerator.emAccountCode,optionsText:'Name',optionsValue:'Code'
                                                         ,value:BankAccount.AccountCode
                                                         ,optionsCaption:'请选择'" />
                                 </div>
@@ -35,7 +35,15 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-8 col-md-1">
-                                <button type="button" class="btn btn-default" data-bind="click: ImportEXCEL">上传EXCEL版银行对账单</button>
+
+                                <my-buttonfile id="HtmlStringTemplate-upload"
+                                               params="element:'HtmlStringTemplate-upload'
+                                                                           ,title:'上传EXCEL版银行对账单'
+                                                                           ,gridViewId:'HtmlStringTemplate-gridview3'
+                                                                           ,successCallback:ImportEXCEL" style="display:inline-block">
+                                    上传EXCEL版银行对账单
+                                </my-buttonfile>
+
                             </div>
                         </div>
                     </div>

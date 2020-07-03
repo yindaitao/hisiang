@@ -44,7 +44,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 银行及科目
         /// </summary>
-        Enumerator.emDocStatus?  VoucherNo { get; set; }
+        Enumerator.emAccountCode? AccountCode { get; set; }
         
         /// <summary>
         /// 单据日期

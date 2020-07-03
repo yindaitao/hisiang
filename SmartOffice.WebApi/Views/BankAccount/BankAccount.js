@@ -21,25 +21,14 @@ define(['Enumerator', 'BankAccountModel'],
             //Model
             var myBankAccountModel = new BankAccountModel();
 
-            //通用查询条件
-            self.Conditions = [
-                //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
-            ];
-
             ////有需要保存的数据
             self.isSave = true;
 
-            self.BankAccount = {
-                InvCompanyId: ko.observable(),
-                InvCompanyName: ko.observable(),
-                AccountCode: ko.observable(),
-            };
-
-            self.BankAccountModel = new myBankAccountModel.BankAccount({});
+            self.BankAccount = new myBankAccountModel.BankAccount({});
 
             self.initialize = function () {
                 try {
-
+                    CreateNewObject(myBankAccountModel.BankAccount, "", self.BankAccount);
                     app.loading(false);
                 } catch (e) {
                     app.message(e);
@@ -54,24 +43,20 @@ define(['Enumerator', 'BankAccountModel'],
                 app.BankAccountClose(args);
             };
 
+
+            //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
-                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("BankAccount"));
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
 
-                bindUIModel.InvCompanyId(self.BankAccount.InvCompanyId());
-                bindUIModel.InvCompanyName(self.BankAccount.InvCompanyName());
-                bindUIModel.VoucherNo(self.BankAccount.AccountCode());
-
+                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.Enter(app.user.userName());
             };
-
 
 
             {
@@ -84,7 +69,7 @@ define(['Enumerator', 'BankAccountModel'],
                     }
                 };
                 //先保存BankAccount主表
-                self.ImportEXCEL = function () {
+                self.ImportEXCEL = function (files, arg2, arg3, arg4) {
                     try {
                         app.loading(true);
                         if (Common.Utilities.isEmpty(self.BankAccount.InvCompanyId()) || Common.Utilities.isEmpty(self.BankAccount.AccountCode())) {
@@ -92,27 +77,16 @@ define(['Enumerator', 'BankAccountModel'],
                             app.loading(false);
                             return;
                         }
-                        CreateNewObject(myBankAccountModel.BankAccount, "", self.BankAccountModel);
-                        Common.Utilities.ajax("/api/BankAccount/Save", ko.toJSON(self.BankAccountModel), function (response) {
-                            if (response.RecordCount >= 1) {
-                                Common.Utilities.ajax("/api/BankAccount/ImportEXCEL", ko.toJSON(response.data), function (response) {
-                                    if (res.RecordCount >= 1) {
-                                        console.log("239456504321");
-                                    }
-                                    else {
-                                        throw res.data;
-                                    }
-                                }, function (e) {
-                                    app.message(e);
-                                });
+                        Common.Utilities.upload("/api/BankAccount/ImportEXCEL", files[0], "bankEntity", ko.toJSON(self.BankAccount), function (res) {
+                            if (res.RecordCount >= 1) {
+                                app.message("导入成功，请5分钟后查看用友系统，检查数据是否同步");
                             }
                             else {
-                                throw response.data;
+                                app.message(res);
                             }
                         }, function (e) {
                             app.message(e);
                         });
-                        app.loading(true);
                     } catch (e) {
                         app.loading(false);
                         app.message(e);

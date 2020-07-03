@@ -212,11 +212,11 @@ namespace SmartOffice.Models
         /// 银行及科目
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "VoucherNo", DbType = typeof(String))]
-        public Enumerator.emDocStatus? VoucherNo
+        [PropertyMapping(FieldName = "AccountCode", DbType = typeof(String))]
+        public Enumerator.emAccountCode? AccountCode
         {
-            get { return this.GetPropertyValue<Enumerator.emDocStatus?>("VoucherNo"); }
-            set { this.SetPropertyValue<Enumerator.emDocStatus?>("VoucherNo", value); }
+            get { return this.GetPropertyValue<Enumerator.emAccountCode?>("AccountCode"); }
+            set { this.SetPropertyValue<Enumerator.emAccountCode?>("AccountCode", value); }
         }
         
         /// <summary>

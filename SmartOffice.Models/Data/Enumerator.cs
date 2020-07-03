@@ -10,6 +10,23 @@ namespace SmartOffice
     {
 
         /// <summary>
+        /// 银行及科目
+        /// </summary>
+        public enum emAccountCode
+        {
+
+            [Value("100210")]
+            [Description("宁波银行人民币账户")]
+            NBCNY,
+
+            [Value("100211")]
+            [Description("宁波银行美元账户")]
+            NBUSD,
+
+        }
+
+
+        /// <summary>
         /// 权限类型
         /// </summary>
         public enum emAuthType

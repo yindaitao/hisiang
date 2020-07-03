@@ -30,13 +30,8 @@ namespace SmartOffice.BusinessLogic
         /// <param name="strFileName"></param>
         /// <param name="CurrentUserId"></param>
         /// <returns></returns>
-        public List<BankAccountLine> ParserExcelData(String strFileName, int CurrentUserId,BankAccount entity)
+        public BankAccount ParserExcelData(String strFileName, BankAccount entity)
         {
-            var parser = new BusinessObjectParser();
-            var cri = new Criteria();
-            var con = cri.Conditions.New();
-            var _tab = new List<BankAccountLine>();
-            var user = UserManager.GetUser(CurrentUserId);
             #region 解析
             using (SpreadsheetDocument doc = SpreadsheetDocument.Open(strFileName, false))
             {
@@ -52,7 +47,8 @@ namespace SmartOffice.BusinessLogic
                         //前五行不解析，直接跳过
                         if (row.RowIndex <= 5) continue;
                         #region 解析列数据
-                        var impo = new BankAccountLine();
+                        var impo = entity.BankAccountLines.New();
+                        impo.LineNum = entity.BankAccountLines.Count();
                         var rowNum = row.RowIndex.InnerText;
                         #region 流水号:Col-A
                         var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
@@ -66,25 +62,24 @@ namespace SmartOffice.BusinessLogic
                         {
                             throw new Exception("【交易日期】不能为空！行号：" + rowNum);
                         }
-                        DateTime _ARDate;
+                        string BusDate;
                         try
                         {
                             var month = BaseCode.Remove(0, 4);
-                            month = month.Remove(2,2);
-                            var BusDate = BaseCode.Remove(4, 4)+"-"+ month + "-"+BaseCode.Remove(0,6);
-                            _ARDate = Convert.ToDateTime(BusDate);
+                            month = month.Remove(2, 2);
+                            BusDate = BaseCode.Remove(4, 4) + "-" + month + "-" + BaseCode.Remove(0, 6);
                         }
                         catch (Exception)
                         {
                             throw new Exception("【交易日期格式不对】要求Excel中日期格式如：20200601！行号：" + rowNum);
                         }
-                        impo.BusinessDate = _ARDate;
-                        #endregion
+
                         #region 交易时间:Col-D
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "D" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
 
-                        impo.BusinessTime = BaseCode;
+                        #endregion
+                        impo.BusinessDate = Convert.ToDateTime(BusDate + " " + BaseCode);
                         #endregion
                         #region 借方金额:Col-F
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "F" + row.RowIndex).FirstOrDefault();
@@ -100,7 +95,7 @@ namespace SmartOffice.BusinessLogic
                         #region 余额:Col-H
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "H" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        
+
                         impo.Balance = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
                         #endregion
                         #region 对方账号:Col-I
@@ -129,8 +124,6 @@ namespace SmartOffice.BusinessLogic
                         #endregion
 
                         #endregion
-
-                        _tab.Add(impo);
                     }
                 }
                 catch (Exception ex)
@@ -143,30 +136,19 @@ namespace SmartOffice.BusinessLogic
             #endregion
 
             #region 存储
-            parser.BeginTransaction();
-            try
-            {
-                var num = 0;
-                foreach (var item in _tab)
-                {
-                    
-                    item.DocEntry = entity.DocEntry;
-                    item.LineNum = num++;
-                    var retinfo = parser.Save<BankAccountLine>(item);
-                    if (!retinfo.ResultFlag)
-                    {
-                        throw new Exception("异常:" + retinfo.ResultMessage.ToString());
-                    }
-                }
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
-            }
-            catch (Exception ex)
-            {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                throw new Exception("存储数据时发生异常," + ex.Message.ToString());
-            }
+            var parser = new BusinessObjectParser();
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "SerialNum";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.BankAccountLines.FirstOrDefault().SerialNum;
+            var resultSearch = parser.Search<BankAccountLine>(cri);
+            if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
+            if (resultSearch.BusinessObjects.Count() > 0) throw new Exception("EXCEL的数据已导入系统中，无需重复导入");
+            var result = parser.Save<BankAccount>(entity);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             #endregion
-            return _tab;
+            return entity;
         }
 
         #endregion

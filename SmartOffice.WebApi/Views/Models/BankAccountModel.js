@@ -609,11 +609,11 @@ define([], function () {
 			}, self.InvCompanyName);
 			
 			//银行及科目
-			self.VoucherNo = ko.observable(entity.VoucherNo);
-			self.VoucherNo.subscribe(function (oldValue) {
+			self.AccountCode = ko.observable(entity.AccountCode);
+			self.AccountCode.subscribe(function (oldValue) {
 				//todo
-			}, self.VoucherNo, "beforeChange");
-			self.VoucherNo.subscribe(function (newValue) {
+			}, self.AccountCode, "beforeChange");
+			self.AccountCode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -621,7 +621,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.VoucherNo);
+			}, self.AccountCode);
 			
 			//单据日期
 			self.DocDate = ko.observable(entity.DocDate);

@@ -2,6 +2,12 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //银行及科目
+    emAccountCode: ko.observableArray([
+        { Code: "NBCNY", Value: "100210", Name: "宁波银行人民币账户", },
+        { Code: "NBUSD", Value: "100211", Name: "宁波银行美元账户", },
+    ]),
+
     //执行方式
     emExecuteMonthd: ko.observableArray([
         { Code: "ONCE", Value: "1", Name: "一次罚", },
@@ -657,12 +663,5 @@ var Enumerator = {
         { Code: "Day", Value: "D", Name: "天", },
     ]),
 
-    //银行及科目
-    emBankAccount: ko.observableArray([
-        { Code: "NB", Value: "111", Name: "宁波银行", },
-        { Code: "Day", Value: "D", Name: "天", },
-        { Code: "Week", Value: "W", Name: "周", },
-        { Code: "Month", Value: "M", Name: "月", },
-    ]),
 };
 

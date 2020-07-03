@@ -11,10 +11,8 @@ using System.Net;
 using System.Configuration;
 using System.Web;
 using MagicBox.Controllers;
-using static MagicBox.Controllers.UploadController;
 using System.IO;
-using MagicBox.BusinessLogic;
-
+using System.Linq;
 
 namespace SmartOffice.Controllers
 {
@@ -50,7 +48,7 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("api/BankAccount/ImportEXCEL")]
-        public async Task<WebApiResponse> ImportEXCEL(BankAccount bankAccount)
+        public async Task<WebApiResponse> ImportEXCEL()
         {
             #region check
             // Check if the request contains multipart/form-data.
@@ -59,55 +57,47 @@ namespace SmartOffice.Controllers
                 throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
             }
             #endregion
+
             //文件存放的地址
-            string filePath = ConfigurationManager.AppSettings["files"].ToString();
-            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
-            var provider = new MyStreamProvider(filePath);
+            var myfp = UploadController.GetFilePath();
+            var provider = new MyStreamProvider(myfp.filePath);
             try
             {
                 // Read the form data and return an async task.
                 await Request.Content.ReadAsMultipartAsync(provider);
 
-                var uploadFiles = new List<uploadFile>();
+                BankAccount bankAccount = null;
+                var bankEntityJSONString = string.Empty;
 
-                // This illustrates how to get the file names for uploaded files.
-                for (int i = 0; i < provider.FileData.Count; i++)
+                // Show all the key-value pairs.
+                // 显示所有“键-值”对
+                foreach (var key in provider.FormData.AllKeys)
                 {
-                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
-                    string fileName = file.LocalFileName;
-
-                    var fileInfo = new FileInfo(file.LocalFileName);
-                    var varPath = urlconvertor(fileInfo.FullName);
-                    uploadFiles.Add(new uploadFile
+                    if (key == "bankEntity")
                     {
-                        filePath = varPath,//fileInfo.FullName,
-                        fileSize = fileInfo.Length,
-                        rawFileName = file.OldFileName,
-                        newFileName = fileInfo.Name
-                    });
-                    var manager = new BankAccountManager();
-                    var list = manager.ParserExcelData(fileInfo.FullName, CurrentUserId, bankAccount);// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
-                    return new WebApiResponse()
-                    {
-                        RecordCount = 1,
-                        data = list
-                    };
-
+                        bankEntityJSONString = provider.FormData.GetValues(key).FirstOrDefault();
+                    }
                 }
+                if (string.IsNullOrEmpty(bankEntityJSONString) == false)
+                {
+                    bankAccount = Newtonsoft.Json.JsonConvert.DeserializeObject<BankAccount>(bankEntityJSONString);
+                }
+
+                var file = new MyMultipartFileData(provider.FileData[0].Headers, provider.FileData[0].LocalFileName);
+
+                string fileName = UploadController.urlconvertor(file.LocalFileName);
+
+                var manager = new BankAccountManager();
+                var result = manager.ParserExcelData(file.LocalFileName, bankAccount);
                 return new WebApiResponse()
                 {
-                    RecordCount = 0,
-                    data = null
+                    RecordCount = 1,
+                    data = result
                 };
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
-                //throw new MyHttpException(e);
-                return new WebApiResponse()
-                {
-                    RecordCount = 0,
-                    data = e.Message
-                };
+                throw new MyHttpException(ex);
             }
         }
 
@@ -151,7 +141,7 @@ namespace SmartOffice.Controllers
             catch (Exception ex)
             {
                 throw new MyHttpException(ex);
-               
+
             }
         }
 
