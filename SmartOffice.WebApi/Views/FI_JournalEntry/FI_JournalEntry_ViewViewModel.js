@@ -571,9 +571,20 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         line.ActCode(selectedData.Code);
                                         line.ActName(selectedData.Name);
                                         if (selectedData.ActProj === 'Yes') {
-                                            self.showPrjEvent(line);
+                                            app.message("是否清空辅助项？", "YesNo", function (result) {
+                                                if (result) {
+                                                    line.FI_JournalEntry_Prjs([]);
+                                                    self.showPrjEvent(line);
+                                                }
+                                                else {
+                                                    self.showPrjEvent(line);
+                                                }
+                                                
+                                            });
                                         }
-
+                                        else {//不是辅助项核算直接清空
+                                            line.FI_JournalEntry_Prjs([]);
+                                        }
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
