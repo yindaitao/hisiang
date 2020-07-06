@@ -1035,8 +1035,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     return;
                                 }
                                 line.AbstractView(value);
-                                line.AbstractForm(null);
-                                line.Abstract(value);
+                                line.AbstractForm(value);
+                                line.Abstract('f(x)');
                             }
                             catch (e) {
                                 app.message(e);
@@ -1061,8 +1061,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     url: "api/FI_Acco/GetRecords",
                                     isSingle: true,
                                     title: "科目",
-                                    searchField: "名称",
-                                    primaryKey: "Name",
+                                    searchField: "代码",
+                                    primaryKey: "Code",
                                     init: {
                                         fields: [
                                             { name: "Code", description: "代码", width: 80 },
