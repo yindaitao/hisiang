@@ -301,8 +301,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                     //如果税率和金额不为空，计算不含税金额和税额
                                     if (!Common.Utilities.isEmpty(line.Amount()) && !Common.Utilities.isEmpty(line.VatRate())) {
-                                        line.AmountVat(Common.Convert.ToDouble(line.Amount() * line.VatRate()).Digits2());
-                                        line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() * (1 - line.VatRate())).Digits2());
+                                        line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                        line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
                                     }
                                 }
                             }
@@ -2301,8 +2301,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         line.VatName(selectedData.Name);
                                         line.VatRate(selectedData.Rate);
                                         if (!Common.Utilities.isEmpty(line.Amount())) {
-                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() * line.VatRate()).Digits2());
-                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() * (1 - line.VatRate())).Digits2());
+                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
                                         }
                                     },
                                     noSelectedValueCallBack: function () {
