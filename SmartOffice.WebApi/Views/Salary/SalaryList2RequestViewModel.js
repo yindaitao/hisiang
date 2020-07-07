@@ -1763,8 +1763,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 self.selectInvCompanyNew = function (obj, AimArrData, AimArrData1, RemarksText, RemarksText1, CTCode, CTName, RTCode, RTName, Type, IsRemarkDetail, FieldCode) {
                     try {
                         var RequestRemark = ""; var Arr = [];
-                        RequestRemark = "";
-                        //RequestRemark = '【' + self.currentInvCompanyName() + '】,' + RemarksText;
+                        //RequestRemark = "";
+                        RequestRemark = '【' + self.currentInvCompanyName() + '】,' + RemarksText;
                         Arr = [];
                         if (AimArrData.length >= 1) {
                             ko.utils.arrayForEach(AimArrData, function (_item, _index) {
