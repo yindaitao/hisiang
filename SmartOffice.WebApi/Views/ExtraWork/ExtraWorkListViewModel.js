@@ -148,6 +148,37 @@ define(['Enumerator', 'ExtraWorkModel', 'ExtraWorkViewModel'],
                 }
             };
 
+            var ajax = function (options) {
+                if (options === undefined) {
+                    throw ("AJAX请求，请指定请求参数！");
+                    return;
+                }
+                var xhr = new XMLHttpRequest();
+                if (options.async === undefined)
+                    options.async = true;
+                xhr.open(options.type, options.url, options.async);
+                xhr.responseType = "blob";// "ms-stream";
+                xhr.setRequestHeader("Accept", options.dataType);
+                xhr.setRequestHeader("Content-Type", options.contentType);
+                xhr.withCredentials = true;
+
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState === xhr.DONE) {
+                        if (xhr.status === 200) {
+                            options.done(this);
+                        }
+                        else {
+                            options.fail(this);
+                        }
+                    }
+                };
+                xhr.onerror = function (error) {
+                    options.fail(error);
+                };
+                xhr.send(options.data);
+
+            };
+
             //导出
             self.exportEvent = function () {
                 try {
@@ -177,6 +208,58 @@ define(['Enumerator', 'ExtraWorkModel', 'ExtraWorkViewModel'],
                             //选中执行
                             console.log("选中数据");
                             console.log(selectedDatas);
+
+                            var criteria = {
+                                type: "Download",
+                                Parameter: {
+                                    Conditions: self.Conditions,
+                                    ExtraParamter: selectedDatas
+                                }
+                            };
+                            //向服务器提交请求
+                            ajax({
+                                url: "api/ExtraWork/DownLoad",
+                                type: "POST",
+                                data: JSON.stringify(criteria),
+                                dataType: "json",
+                                contentType: "application/json",
+                                async: true,
+                                done: function (result) {
+                                    app.loading(false);
+                                    //文件名称
+                                    var fileName = "加班数据" + ".xlsx";
+                                    //二进制大数据类型
+                                    var blob = result.response;
+                                    if (window.navigator.msSaveOrOpenBlob) {
+                                        //IE浏览器的方法
+                                        window.navigator.msSaveOrOpenBlob(blob, fileName);
+                                    } else {
+                                        //创建下载地址
+                                        var url = URL.createObjectURL(blob);
+                                        if (url === undefined) {
+                                            app.message("下载失败……");
+                                            return;
+                                        }
+                                        //在UI中插入一下UI元素
+                                        var link = document.createElement("a");
+                                        link.id = self.modelId + "-download";
+                                        link.href = url;
+                                        link.download = fileName;
+
+                                        var event = document.createEvent('MouseEvents');
+                                        event.initMouseEvent("click", true, false, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null);
+                                        link.dispatchEvent(event);
+                                        URL.revokeObjectURL(url);
+
+                                        $("#" + self.modelId + "-download").remove("#" + self.modelId + "-download");
+
+                                    }
+                                },
+                                fail: function (error) {
+                                    app.loading(false);
+                                    app.message(error);
+                                }
+                            });
                         },
                         noSelectedValueCallBack: function () {
                             //未选中

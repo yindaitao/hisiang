@@ -92,7 +92,7 @@ namespace SmartOffice.WindowsServices.U8
                         var newNode = new XmlDocument();
                         newNode.LoadXml(oldNodeString);
 
-                        newNode.SelectSingleNode("//date").InnerText = getValue(ba.DocDate);
+                        newNode.SelectSingleNode("//date").InnerText = line.BusinessDate.Value.ToString("yyyy-MM-dd");
                         newNode.SelectSingleNode("//subjectcode").InnerText = MagicBox.Common.ConvertEx.GetEnumValue(ba.AccountCode);
                         newNode.SelectSingleNode("//balancetype").InnerText = null;
                         newNode.SelectSingleNode("//balanceno").InnerText = line.SerialNum;
