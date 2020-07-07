@@ -28,6 +28,9 @@ var myInputSelectBoxViewModel = function (params) {
     //获取焦点
     self.myFocusIn = function () {
         oldValue = self.myBindFieldValue();
+        if (params.focus) {
+            params.focus();
+        }
         //params.changedEvent(false, oldValue);
     }
 
@@ -36,6 +39,9 @@ var myInputSelectBoxViewModel = function (params) {
         var newValue = self.myBindFieldValue();
         if (oldValue !== newValue) {
             params.changedEvent(newValue);
+        }
+        if (params.focusout) {
+            params.focusout();
         }
     }
 }

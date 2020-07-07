@@ -5,10 +5,11 @@
         Enumerator: "Common/Enumerator",
         ReimbursementModel: "Views/Models/ReimbursementModel",
         JournalEntryViewModel: "Views/JournalEntry/JournalEntryViewModel",
+        FI_JournalEntry_ViewViewModel: "Views/FI_JournalEntry/FI_JournalEntry_ViewViewModel",
     },
 });
-define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
-    function (Enumerator, ReimbursementModel, JournalEntryViewModel) {
+define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalEntry_ViewViewModel'],
+    function (Enumerator, ReimbursementModel, JournalEntryViewModel, FI_JournalEntry_ViewViewModel) {
         var ReimbursementViewModel = function (app, options) {
             var self = this;
 
@@ -890,7 +891,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                 }
 
                 //财务记账
-                self.jouranlAccountEvent = function () {
+                self.jouranlAccountEvent_bak = function () {
                     try {
                         app.loading(true);
                         var args = {
@@ -910,8 +911,86 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
-
+                };
+                //财务记账
+                self.jouranlAccountEvent = function () {
+                    try {
+                        if (self.Reimbursement.IsJE() === 'Yes') {
+                            var args = {
+                                modelForm: true,
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "FI_JournalEntry",
+                                BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                                html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                                Models: null,
+                                baseOrder: self.Reimbursement,
+                                baseTemplate: null,
+                                callback: function (value) {
+                                    dataloading(value);
+                                }
+                            };
+                            Common.Utilities.show(args);
+                            return;
+                        }
+                        var conds = [
+                            { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'Reimbursement', Relationship: "AND" },
+                            { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Reimbursement.InvCompanyId(), Relationship: "AND" },//记账公司
+                        ];
+                        var args = {
+                            url: "api/V_FI_FinModel/GetRecords",
+                            isSingle: true,
+                            title: "财务类型",
+                            searchField: "模板名称",
+                            primaryKey: "TempName",
+                            init: {
+                                fields: [
+                                    { name: "DocEntry", description: "模板编号", width: 100 },
+                                    { name: "TempName", description: "模板名称", width: 250 },
+                                ]
+                            },
+                            model: function (entity) {
+                                var myself = this;
+                                myself.Choosed = ko.observable(false);
+                                myself.DocEntry = ko.observable(entity.DocEntry);
+                                myself.TempName = ko.observable(entity.TempName);
+                                myself.PostingByName = ko.observable(entity.PostingByName);
+                                myself.AbstractView = ko.observable(entity.AbstractView);
+                                myself.ActName = ko.observable(entity.ActName);
+                            },
+                            searchCriteria: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds,
+                            },
+                            selectedCallBack: function (selectedData) {
+                                app.loading(true);
+                                var args = {
+                                    modelForm: true,
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "FI_JournalEntry",
+                                    BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                                    html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                                    Models: null,
+                                    baseOrder: self.Reimbursement,
+                                    baseTemplate: selectedData,
+                                    callback: function (value) {
+                                        dataloading(value);
+                                    }
+                                };
+                                Common.Utilities.show(args);
+                            },
+                            noSelectedValueCallBack: function () {
+                                //line.VendorView(null);
+                                //line.VendorFrom(null);
+                                //line.Vendor(null);
+                            }
+                        };
+                        Common.ChooseFormList.show(app, args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
                 //保存发票信息
                 self.InvoiceUploaderEvent = function () {
                     try {

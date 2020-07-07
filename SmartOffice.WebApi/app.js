@@ -471,6 +471,10 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                 self.socketStatus = ko.observable(false);
                 //连接服务器
                 self.ConnectWebSocketServer = function (userId, userName) {
+                    if (window.location.hostname === 'localhost') {//本机调试 不走websocket 如有需要去掉这行
+                        console.log('本机调试 不走websocket 如有需要去掉这行');
+                        return;
+                    }
                     var query = userId + guid() + "-" + userId + "-" + encodeURI(userName);
                     try {
                         var protocal = "ws://";

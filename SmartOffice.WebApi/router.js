@@ -75,6 +75,10 @@
         RewardListViewModel: "Views/Reward/RewardListViewModel",
         LeaveJobRequestListViewModel: "Views/LeaveJobRequest/LeaveJobRequestListViewModel",
         EveryUserDayScheduleLogListViewModel: "Views/EveryUserDayScheduleLog/EveryUserDayScheduleLogListViewModel",
+        BD_AcctPeriodListViewModel: "Views/BD_AcctPeriod/BD_AcctPeriodListViewModel",
+        FI_AccoListViewModel: "Views/FI_Acco/FI_AccoListViewModel",
+        FI_FinModelListViewModel: "Views/FI_FinModel/FI_FinModelListViewModel",
+        FI_PrjItemListViewModel: "Views/FI_PrjItem/FI_PrjItemListViewModel",
     }
 });
 define([
@@ -151,6 +155,10 @@ define([
     'RewardListViewModel',
     'LeaveJobRequestListViewModel',
     'EveryUserDayScheduleLogListViewModel',
+    'BD_AcctPeriodListViewModel',
+    'FI_AccoListViewModel',    
+    'FI_FinModelListViewModel',
+    'FI_PrjItemListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -225,7 +233,11 @@ define([
     KnowladgeListViewModel,
     RewardListViewModel,
     LeaveJobRequestListViewModel,
-    EveryUserDayScheduleLogListViewModel
+    EveryUserDayScheduleLogListViewModel,
+    BD_AcctPeriodListViewModel,
+    FI_AccoListViewModel,
+    FI_FinModelListViewModel,
+    FI_PrjItemListViewModel
 ) {
     return new function () {
         var self = this;
@@ -1162,6 +1174,55 @@ define([
                         }
                     });
                     break;
+                case "BD_AcctPeriodList":
+                    //会计期间
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/BD_AcctPeriod/BD_AcctPeriodList.html",
+                        factory: BD_AcctPeriodListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                    
+                case "FI_AccoList":
+                    //会计科目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/FI_Acco/FI_AccoList.html",
+                        factory: FI_AccoListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break; 
+                case "FI_FinModelList":
+                    //会计科目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/FI_FinModel/FI_FinModelList.html",
+                        factory: FI_FinModelListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break; 
+                case "FI_PrjItemList":
+                    //会计科目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/FI_PrjItem/FI_PrjItemList.html",
+                        factory: FI_PrjItemListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break; 
                 default:
                     app.message("正在建设中……");
                     return;

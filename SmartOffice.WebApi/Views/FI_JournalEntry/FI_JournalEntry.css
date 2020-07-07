@@ -1,0 +1,26 @@
+﻿
+.FI_JournalEntryList {
+    width: 700px;
+}
+
+.FI_JournalEntryList-gridview {
+    height: 460px;
+}
+
+.FI_JournalEntry-frame {
+    width: 800px;
+}
+
+.FI_JournalEntry_Line-gridview {
+    height: 200px;
+}
+
+
+.FI_JournalEntryImage {
+    height: 92px !important;
+    width: 92px !important;
+}
+.JEPrj-gridview {
+    height: 300px;
+    width: 500px;
+}

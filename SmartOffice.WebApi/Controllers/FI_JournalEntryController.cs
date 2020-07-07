@@ -1,0 +1,79 @@
+﻿using SmartOffice.BusinessLogic;
+using SmartOffice.Models;
+using MagicBox.Common.WebApi;
+using MagicBox.WebApi;
+using System;
+using System.Collections.Generic;
+using System.Web.Http;
+
+namespace SmartOffice.Controllers
+{
+    /// <summary>
+    /// 财务凭证
+    /// </summary>
+    [Authorize]
+    public class FI_JournalEntryController : ApiControllerManager
+    {
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/FI_JournalEntry/GetRecords")]
+        public WebApiResponse GetRecordList(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new FI_JournalEntryManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+        /// <summary>
+        /// 生成凭证
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/FI_JournalEntry/CreateJournalEntry")]
+        public WebApiResponse CreateJournalEntry(CreateJEParaModel para)
+        {
+            try
+            {
+                var manager = new FI_JournalEntryManager();
+                return manager.CreateJournalEntry(para);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/FI_JournalEntry/Save")]
+        public WebApiResponse Save(FI_JournalEntry Entity)
+        {
+            try
+            {
+                var manager = new FI_JournalEntryManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+    }
+}
