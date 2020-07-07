@@ -575,8 +575,8 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                                 url: "api/FI_Acco/GetRecords",
                                 isSingle: true,
                                 title: "科目",
-                                searchField: "名称",
-                                primaryKey: "Name",
+                                searchField: "代码",
+                                primaryKey: "Code",
                                 init: {
                                     fields: [
                                         { name: "Code", description: "代码", width: 80 },

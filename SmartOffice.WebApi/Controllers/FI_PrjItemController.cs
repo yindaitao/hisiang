@@ -43,7 +43,7 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/FI_PrjItem/Save")]
-        public WebApiResponse Save(FI_PrjItem Entity)
+        public WebApiResponse Save(IList<FI_PrjItem> Entity)
         {
             try
             {

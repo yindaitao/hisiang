@@ -233,6 +233,12 @@ define(function () {
                         filterConditions.push(searchCondition);
                     }
                     chooseListCriteria.Conditions = ConcatConditions(baseConditions, filterConditions);
+                    if (options.uniteCondtion) {//联合查询
+                        var conUnite = baseConditions[baseConditions.length - 1];
+                        conUnite.FieldName = self.currentSearchFieldName();
+                        conUnite.ConditionValue = self.currentFieldValue();
+                        chooseListCriteria.Conditions = baseConditions;
+                    }
                 }
 
 

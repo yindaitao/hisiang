@@ -157,6 +157,9 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
+                bindUIModel.JeExtType("GeneralJE");
+                bindUIModel.JeType("JZPZ");
+                bindUIModel.JeTypeName("记账凭证");
                 bindUIModel.UIStatus("New");
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
@@ -363,6 +366,10 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                     //单据日期字段
                     self.selectDateFieldEvent = function (obj, conditions) {
                         try {
+                            if (Common.Utilities.isEmpty(self.FI_FinModel.BaseType())) {
+                                app.message('请先选择原单据类型');
+                                return;
+                            }
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "BusinessObject", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
@@ -550,11 +557,14 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                     //摘要
                     self.selectAbstractEvent = function (obj, conditions) {
                         try {
+                            if (Common.Utilities.isEmpty(self.FI_FinModel.BaseType())) {
+                                app.message('请先选择原单据类型');
+                                return;
+                            }
                             var conds = [
-                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
-                                { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "AND" },
-                                //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "OR", BracketOpenNum: 1 },
-                                //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: self.BaseType(), Relationship: "AND", BracketCloseNum: 1 },
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1},
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
+                                { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "OR" },
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -629,7 +639,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                     self.selectJeBillsEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
                                 { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "AND" },
                                 //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "OR", BracketOpenNum: 1 },
                                 //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: self.BaseType(), Relationship: "AND", BracketCloseNum: 1 },
@@ -971,7 +982,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                         self.selectLineAbstractEvent = function (line, conditions) {
                             try {
                                 var conds = [
-                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
                                     { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "AND" },
                                     //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "OR", BracketOpenNum: 1 },
                                     //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: self.BaseType(), Relationship: "AND", BracketCloseNum: 1 },
@@ -1035,8 +1047,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     return;
                                 }
                                 line.AbstractView(value);
-                                line.AbstractForm(null);
-                                line.Abstract(value);
+                                line.AbstractForm(value);
+                                line.Abstract('f(x)');
                             }
                             catch (e) {
                                 app.message(e);
@@ -1061,8 +1073,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     url: "api/FI_Acco/GetRecords",
                                     isSingle: true,
                                     title: "科目",
-                                    searchField: "名称",
-                                    primaryKey: "Name",
+                                    searchField: "代码",
+                                    primaryKey: "Code",
                                     init: {
                                         fields: [
                                             { name: "Code", description: "代码", width: 80 },
@@ -1152,7 +1164,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     return;
                                 }
                                 var conds = [
-                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
                                     { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Ac', Relationship: "AND"},//科目
                                 ];
                                 var args = {
@@ -1270,13 +1283,14 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     return;
                                 }
                                 var conds = [
-                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
                                     { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pj', Relationship: "AND"},//辅助项
                                 ];
                                 var args = {
                                     url: "api/FI_PostingFD/GetRecords",
                                     isSingle: true,
-                                    title: "供应商过账函数",
+                                    title: "辅助项过账函数",
                                     searchField: "函数名称",
                                     primaryKey: "Name",
                                     init: {
@@ -1426,7 +1440,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     return;
                                 }
                                 var conds = [
-                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
                                     { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Ct', Relationship: "AND" },//客户
                                 ];
                                 var args = {
@@ -1582,7 +1597,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     return;
                                 }
                                 var conds = [
-                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "AND" },
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
+                                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
                                     { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Vd', Relationship: "AND" },//供应商
                                 ];
                                 var args = {

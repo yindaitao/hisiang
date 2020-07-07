@@ -26,8 +26,8 @@ namespace SmartOffice.BusinessLogic
                 object obj = parser.ExecuteScalar($"SELECT 1 FROM dbo.FI_JournalEntry WHERE BaseEntry = '{para.DocEntry}' AND BaseType = '{para.ObjType}'");
                 if (obj==null)//没有生成过凭证,存储过程创建一个
                 {
-                    List<FI_JournalEntry> list = new List<FI_JournalEntry>();//为了前端代码不改，返回给list
-                    FI_JournalEntry journalEntry = new FI_JournalEntry();//凭证
+                    List<V_FI_JournalEntry> list = new List<V_FI_JournalEntry>();//为了前端代码不改，返回给list
+                    V_FI_JournalEntry journalEntry = new V_FI_JournalEntry();//凭证
                     DataSet ds = parser.ExecuteDataSet("EXEC [P_CreateJE] " + para.DocEntry + "," + para.TemplateDocEntry);
                     if (int.Parse(ds.Tables[3].Rows[0]["MsgCode"].ToString()) != 0)//有错误信息
                     {
@@ -41,15 +41,15 @@ namespace SmartOffice.BusinessLogic
                     ds.Tables[1].TableName = "FI_JournalEntry_Lines";
                     ds.Tables[2].TableName = "FI_JournalEntry_Prjs";
                     string jeStr = Newtonsoft.Json.JsonConvert.SerializeObject(ds.Tables[0]);
-                    journalEntry = Newtonsoft.Json.JsonConvert.DeserializeObject<List<FI_JournalEntry>>(jeStr)[0];
+                    journalEntry = Newtonsoft.Json.JsonConvert.DeserializeObject<List<V_FI_JournalEntry>>(jeStr)[0];
                     string jelineStr = Newtonsoft.Json.JsonConvert.SerializeObject(ds.Tables[1]);
-                    List<FI_JournalEntry_Line> jeLines = Newtonsoft.Json.JsonConvert.DeserializeObject<List<FI_JournalEntry_Line>>(jelineStr);
+                    List<V_FI_JournalEntry_Line> jeLines = Newtonsoft.Json.JsonConvert.DeserializeObject<List<V_FI_JournalEntry_Line>>(jelineStr);
                     string jePrjStr = Newtonsoft.Json.JsonConvert.SerializeObject(ds.Tables[2]);
-                    List<FI_JournalEntry_Prj> jePrjs = Newtonsoft.Json.JsonConvert.DeserializeObject<List<FI_JournalEntry_Prj>>(jePrjStr);
+                    List<V_FI_JournalEntry_Prj> jePrjs = Newtonsoft.Json.JsonConvert.DeserializeObject<List<V_FI_JournalEntry_Prj>>(jePrjStr);
 
-                    foreach (FI_JournalEntry_Line line in jeLines)
+                    foreach (V_FI_JournalEntry_Line line in jeLines)
                     {
-                        foreach (FI_JournalEntry_Prj prj in jePrjs)
+                        foreach (V_FI_JournalEntry_Prj prj in jePrjs)
                         {
                             if (line.LineNum == prj.JeLineId)//关联关系
                             {

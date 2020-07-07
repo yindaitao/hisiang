@@ -1,11 +1,12 @@
-﻿.FI_PrjItemList {
-    width: 800px;
+﻿
+.FI_PrjItemList {
+    width: 700px;
 }
 
 .FI_PrjItemList-gridview {
-    height: 400px;
+    height: 500px;
 }
 
-.FI_PrjItemList-frame {
-    width: 650px;
+.FI_PrjItem-frame {
+    width: 800px;
 }

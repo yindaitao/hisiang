@@ -145,7 +145,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ActName"); }
             set { this.SetPropertyValue<System.String>("ActName", value); }
         }
-        
+
+        /// <summary>
+        /// 科目父级编码
+        /// </summary>
+        [PropertyMapping(FieldName = "ActCode_Father", DbType = typeof(String))]
+        public System.String ActCode_Father
+        {
+            get { return this.GetPropertyValue<System.String>("ActCode_Father"); }
+            set { this.SetPropertyValue<System.String>("ActCode_Father", value); }
+        }
+
         /// <summary>
         /// 借方金额
         /// </summary>

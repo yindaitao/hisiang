@@ -155,6 +155,8 @@ define(['Enumerator', 'FI_JournalEntryModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.Code = ko.observable(entity.Code);
                                     myself.Name = ko.observable(entity.Name);
+                                    myself.PrjClass = ko.observable(entity.PrjClass);
+                                    myself.PrjClassName = ko.observable(entity.PrjClassName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -163,7 +165,8 @@ define(['Enumerator', 'FI_JournalEntryModel'],
                                 selectedCallBack: function (selectedData) {
                                     line.PrjCode(selectedData.Code);
                                     line.PrjName(selectedData.Name);
-                                    line.PrjClass(selectedData.PrjClassName)
+                                    line.PrjClass(selectedData.PrjClass);
+                                    line.PrjClassName(selectedData.PrjClassName);
                                     //if (line.isCashFlow() === 'Yes') {
                                     //    self.showCashFlowEvent(line);
                                     //}
@@ -173,7 +176,8 @@ define(['Enumerator', 'FI_JournalEntryModel'],
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         line.PrjCode(null);
                                         line.PrjName(null);
-                                        line.PrjClass(null)
+                                        line.PrjClass(null);
+                                        line.PrjClassName(null);
                                     }
                                 }
                             };
@@ -189,7 +193,8 @@ define(['Enumerator', 'FI_JournalEntryModel'],
                             if (Common.Utilities.isEmpty(value)) {
                                 line.PrjCode(null);
                                 line.PrjName(null);
-                                line.PrjClass(null)
+                                line.PrjClass(null);
+                                line.PrjClassName(null)
                                 return;
                             }
                             app.loading(true);
@@ -210,14 +215,16 @@ define(['Enumerator', 'FI_JournalEntryModel'],
                                 if (response.RecordCount === 1) {
                                     line.PrjCode(response.data[0].Code);
                                     line.PrjName(response.data[0].Name);
-                                    line.PrjClass(response.data[0].PrjClassName)
+                                    line.PrjClass(selectedData.PrjClass);
+                                    line.PrjClassName(selectedData.PrjClassName);
                                 } else {
                                     self.selectActCodeEvent(obj, conditions);
                                 }
                             } else {
                                 line.PrjCode(null);
                                 line.PrjName(null);
-                                line.PrjClass(null)
+                                line.PrjClass(null);
+                                line.PrjClassName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

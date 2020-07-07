@@ -13,7 +13,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
             var self = this;
             console.log(1)
             //对象名称
-            self.myName = "FI_JournalEntryInfo";
+            self.myName = "FI_JournalEntry_ViewInfo";
 
             //对象的唯一Id
             self.modelId = options.modelId;
@@ -150,7 +150,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                 var args = {
                     modelId: self.modelId,
                 };
-                app.FI_JournalEntryClose(args);
+                app.FI_JournalEntry_ViewClose(args);
                 //if (self.isSave()) {
                 //    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
                 //        if (result) {
@@ -526,16 +526,19 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_JournalEntry.InvCompanyId(), Relationship: "AND", },
-                                    
-                                    
+                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_JournalEntry.InvCompanyId(), Relationship: "OR", BracketOpenNum: 1 },
+                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketCloseNum: 1 },
                                 ];
                                 if (line.ActCode_Father() === "-1") {//顶级科目
-                                    conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: line.ActCode(), Relationship: "AND" })
+                                    conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: line.ActCode(), Relationship: "OR", BracketOpenNum: 1 });
+                                    conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: "不存在的值", Relationship: "OR", BracketCloseNum: 1 });//联合查询，最后一条要写成想要的判断符号和不存在的条件
                                 }
                                 else {
-                                    conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: line.ActCode_Father(), Relationship: "AND" })
+                                    conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: line.ActCode_Father(), Relationship: "OR" });
+                                    conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: "不存在的值", Relationship: "OR", BracketCloseNum: 1 });
                                 }
+                                var conds_Link = { FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: "ChooseFormList查询框输入的值，自动替换", Relationship: "OR" };
+
                                 if (conditions) {
                                     conds = conditions;
                                 }
@@ -543,8 +546,8 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     url: "api/FI_Acco/GetRecords",
                                     isSingle: true,
                                     title: "科目",
-                                    searchField: "名称",
-                                    primaryKey: "Name",
+                                    searchField: "代码",
+                                    primaryKey: "Code",
                                     init: {
                                         fields: [
                                             { name: "Code", description: "代码", width: 80 },
@@ -563,6 +566,8 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         LoadChildren: "NoLoad",
                                         Conditions: conds
                                     },
+                                    defaultCondtion: conds_Link,
+                                    uniteCondtion:true,
                                     selectedCallBack: function (selectedData) {                                        
                                         if (selectedData.Final !== 'Yes') {
                                             app.message("请选择末级科目！");
@@ -571,9 +576,20 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         line.ActCode(selectedData.Code);
                                         line.ActName(selectedData.Name);
                                         if (selectedData.ActProj === 'Yes') {
-                                            self.showPrjEvent(line);
+                                            app.message("是否清空辅助项？", "YesNo", function (result) {
+                                                if (result) {
+                                                    line.FI_JournalEntry_Prjs([]);
+                                                    self.showPrjEvent(line);
+                                                }
+                                                else {
+                                                    self.showPrjEvent(line);
+                                                }
+                                                
+                                            });
                                         }
-
+                                        else {//不是辅助项核算直接清空
+                                            line.FI_JournalEntry_Prjs([]);
+                                        }
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
