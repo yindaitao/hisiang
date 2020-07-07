@@ -152,7 +152,7 @@
                                                                             <input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown'" />
                                                                         </td>
                                                                         <td width="80">
-                                                                            <a data-bind="text:FI_JournalEntry_Prjs().length > 0 ?'现金流':'',click:$parent.showPrjEvent.bind($data,$data,null)"></a>
+                                                                            <a data-bind="text:FI_JournalEntry_Prjs().length > 0 || IsPrj() === 'Yes'?'现金流':'',click:$parent.showPrjEvent.bind($data,$data,null)"></a>
                                                                             <!--<a data-bind="text:'现金流',click:$parent.showPrjEvent.bind($data,$data,null)"></a>-->
                                                                         </td>
                                                                     </tr>

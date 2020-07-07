@@ -530,11 +530,11 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketCloseNum: 1 },
                                 ];
                                 if (line.ActCode_Father() === "-1") {//顶级科目
-                                    conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: line.ActCode(), Relationship: "OR", BracketOpenNum: 1 });
+                                    conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: line.ActCode_Init(), Relationship: "OR", BracketOpenNum: 1 });
                                     conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: "不存在的值", Relationship: "OR", BracketCloseNum: 1 });//联合查询，最后一条要写成想要的判断符号和不存在的条件
                                 }
                                 else {
-                                    conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: line.ActCode_Father(), Relationship: "OR" });
+                                    conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: line.ActCode_Father(), Relationship: "OR", BracketOpenNum: 1 });
                                     conds.push({ FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: "不存在的值", Relationship: "OR", BracketCloseNum: 1 });
                                 }
                                 var conds_Link = { FieldName: "Code", Operation: "CONTAIN_END", ConditionValue: "ChooseFormList查询框输入的值，自动替换", Relationship: "OR" };
@@ -575,6 +575,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         }
                                         line.ActCode(selectedData.Code);
                                         line.ActName(selectedData.Name);
+                                        line.IsPrj(selectedData.ActProj);
                                         if (selectedData.ActProj === 'Yes') {
                                             app.message("是否清空辅助项？", "YesNo", function (result) {
                                                 if (result) {
@@ -617,7 +618,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                     { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_JournalEntry.InvCompanyId(), Relationship: "AND", },
                                     { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: 1 },
-                                    { FieldName: "Code", Operation: "EQUAL", ConditionValue: value, Relationship: "AND", BracketCloseNum: 1 },
+                                    { FieldName: "Code", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND", BracketCloseNum: 1 },
                                 ];
                                 //获取执行人
                                 var criteria = {

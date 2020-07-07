@@ -627,7 +627,9 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.JESetting.InvCompanyId(), Relationship: "AND", },
+                                { FieldName: "Code", Operation: "EQUAL", ConditionValue: value, Relationship: "OR", BracketOpenNum: 1 },
+                                { FieldName: "Name", Operation: "EQUAL", ConditionValue: value, Relationship: "AND", BracketCloseNum: 1 }
                             ];
                             //获取执行人
                             var criteria = {
@@ -637,13 +639,13 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/BusinessObjectDateField/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/FI_Acco/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     line.AcctCode(response.data[0].Code);
                                     line.AcctName(response.data[0].Name);
                                 } else {
-                                    self.selectActCodeEvent(obj, conditions);
+                                    self.selectActCodeEvent(line, conditions);
                                 }
                             } else {
                                 line.AcctCode(null);
