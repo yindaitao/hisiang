@@ -586,10 +586,8 @@
     <Content Include="Views\FI_JournalEntry\FI_JournalEntryListViewModel.js" />
     <Content Include="Views\FI_JournalEntry\FI_JournalEntryViewModel.js" />
     <Content Include="Views\FI_PrjItem\FI_PrjItem.css" />
-    <Content Include="Views\FI_PrjItem\FI_PrjItem.html" />
     <Content Include="Views\FI_PrjItem\FI_PrjItemList.html" />
     <Content Include="Views\FI_PrjItem\FI_PrjItemListViewModel.js" />
-    <Content Include="Views\FI_PrjItem\FI_PrjItemViewModel.js" />
     <Content Include="Views\Knowladge\Knowladge.css" />
     <Content Include="Views\Knowladge\Knowladge.html" />
     <Content Include="Views\Knowladge\KnowladgeList.html" />
