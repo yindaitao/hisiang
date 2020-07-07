@@ -63,6 +63,14 @@
       
       <Field Name="Cause" Description="出差事由" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Attachment" Description="附件" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+      <Field Name="ISHRCancel" Description="是否HR作废" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="ISHRCancel" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="HRCancelReason" Description="HR作废理由" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
     </Table>
       <Table Name="TripCompanion" Description="出差同行人" Type="DocumentLine"  ClassName="TripCompanion" CollectionClassName="TripCompanions">
         <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>

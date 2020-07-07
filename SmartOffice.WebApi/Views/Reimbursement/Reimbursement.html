@@ -366,10 +366,11 @@
                                                     <label class="control-label">水单</label>
                                                 </div>
                                                 <div class="col-sm-5 Bankreceipt">
-                                                    <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'},visible:Common.Utilities.isEmpty(Reimbursement.Attachments())===false"
-                                                                  params="element:'HtmlStringTemplate-imgshow'
-                                                                ,bindField:Reimbursement.Attachments">
-                                                    </my-imageshow>
+                                                    <my-fileuri data-bind="visible:Common.Utilities.isEmpty(Reimbursement.Attachments())===false"
+                                                                params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:'查看水单',
+                                                                                                bindFilePath:Reimbursement.Attachments">
+                                                    </my-fileuri>
                                                 </div>
                                             </div>
                                             <div class="col-sm-4">
@@ -546,6 +547,7 @@
                                                             <th width="100">借款日期</th>
                                                             <th width="70">借款单号</th>
                                                             <th width="80">借款总额</th>
+                                                            <th width="100">上次余额</th>
                                                             <th width="120">本次还款销</th>
                                                             <th width="150">借款备注</th>
                                                         </tr>
@@ -556,6 +558,7 @@
                                                             <td width="100" data-bind="text:BorrowDate"></td>
                                                             <td width="70" data-bind="text:BaseEntry"></td>
                                                             <td width="80" data-bind="text:TotalAmount"></td>
+                                                            <td width="100" data-bind="text:OpenAmount"></td>
                                                             <td width="120">
                                                                 <input type="text" class="input-xs isnumber" data-bind="value:Amount">
                                                             </td>
@@ -566,6 +569,7 @@
                                                         <tr>
                                                             <td colspan="3"></td>
                                                             <td data-bind="text:sum.writeOffReimbursementTotal"></td>
+                                                            <td></td>
                                                             <td data-bind="text:sum.writeOffAmountTotal"></td>
                                                             <td></td>
                                                         </tr>
@@ -652,24 +656,24 @@
                                     <div class="col-sm-6">
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <label class="control-label">备注</label>
+                                                <label class="control-label">凭单备注</label>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <textarea class="form-control input-xs" rows="3" data-bind="value:Reimbursement.Remarks,valueUpdate:'afterkeydown'" placeholder="支出凭单备注"></textarea>
+                                                <textarea class="form-control input-xs" rows="3" data-bind="value:Reimbursement.Remarks,valueUpdate:'afterkeydown'" placeholder="凭单备注"></textarea>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <label class="control-label">发票操作流程备注</label>
+                                                <label class="control-label">其他提示</label>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <textarea class="form-control input-xs" rows="3" data-bind="value:Reimbursement.OperatingRemarks,valueUpdate:'afterkeydown'" placeholder="发票操作流程备注"></textarea>
+                                                <textarea class="form-control input-xs" rows="3" data-bind="value:Reimbursement.OperatingRemarks,valueUpdate:'afterkeydown'" placeholder="其他提示"></textarea>
                                             </div>
                                         </div>
                                     </div>

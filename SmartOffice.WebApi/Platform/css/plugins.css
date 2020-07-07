@@ -1,4 +1,4 @@
-@charset "UTF-8";
+﻿@charset "UTF-8";
 /******************************
  3RD PARTY PLUGIN CUSTOMIZATION 
 ******************************/
@@ -1889,8 +1889,8 @@ Google reCaptcha
   border: 1px solid #e5e5e5;
   padding: 5px; }
 
-iframe[src="about:blank"] {
-  display: none; }
+/*iframe[src="about:blank"] {
+  display: none; }*/
 
 .select2-container--bootstrap .select2-search--dropdown .select2-search__field,
 .select2-container--bootstrap .select2-selection,

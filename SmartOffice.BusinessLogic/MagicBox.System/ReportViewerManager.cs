@@ -851,6 +851,8 @@ namespace MagicBox.BusinessLogic
                 var field = new Field();
                 field.Name = col.ToString();
                 field.index = index;
+                field.issum = false;
+                field.IsEdit = false;
                 fields.Add(field);
                 index++;
             }

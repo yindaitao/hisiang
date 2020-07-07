@@ -307,6 +307,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                                 self.Reimbursement.DocStatus("Close");
                                 self.Reimbursement.FinalState("Finish");
                                 self.Reimbursement.UIStatus("Modify");
+                                self.Reimbursement.UpdatorId(app.user.userId());
+                                self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.saveEvent();
                             }
                         });

@@ -309,10 +309,11 @@
                                                 <label class="control-label">水单</label>
                                             </div>
                                             <div class="col-sm-5 Bankreceipt">
-                                                <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'},visible:Common.Utilities.isEmpty(BusinessTravel.Attachments())===false"
-                                                              params="element:'HtmlStringTemplate-imgshow'
-                                                                ,bindField:BusinessTravel.Attachments">
-                                                </my-imageshow>
+                                                <my-fileuri data-bind="visible:Common.Utilities.isEmpty(BusinessTravel.Attachments())===false"
+                                                            params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:'查看水单',
+                                                                                                bindFilePath:BusinessTravel.Attachments">
+                                                </my-fileuri>
                                             </div>
                                         </div>
                                     </div>

@@ -114,6 +114,8 @@ define([], function() {
                 }
             }, self.Remarks);
 
+            
+
             //行状态
             self.LineStatus = ko.observable(entity.LineStatus);
             self.LineStatus.subscribe(function(oldValue) {
@@ -1161,7 +1163,20 @@ define([], function() {
                     }
                 }
             }, self.IsWaitInvoice);
-
+            //其他提示
+            self.OtherTip = ko.observable(entity.OtherTip);
+            self.OtherTip.subscribe(function (oldValue) {
+                //todo
+            }, self.OtherTip, "beforeChange");
+            self.OtherTip.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.OtherTip);
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function(oldValue) {

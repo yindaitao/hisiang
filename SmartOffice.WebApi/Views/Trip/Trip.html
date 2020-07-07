@@ -198,6 +198,20 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- ko if:DataAuthorization.DataButtonAuthorizations().length>0-->
+                        <div class="row">
+                            <hr />
+                            <div class="col-sm-2">
+                                <label class="control-label">HR作废原因</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <div class="input-class">
+                                    <textarea class="form-control input-xs" rows="4" data-bind="value:Trip.HRCancelReason,valueUpdate:'afterkeydown'" placeholder="HR作废原因"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /ko -->
                     </div>
                 </div>
 

@@ -233,7 +233,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Type);
+            }, self.Type);
+
+            //分摊类型
+            self.ShareType = ko.observable(entity.ShareType);
+            self.ShareType.subscribe(function (oldValue) {
+                //todo
+            }, self.ShareType, "beforeChange");
+            self.ShareType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ShareType);
 			
 			//直接数据来源类型
 			self.DirectDataFromType = ko.observable(entity.DirectDataFromType);

@@ -217,7 +217,7 @@
                                                 <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-Invoice'
                                                       ,bindTrueValue:'Yes'
                                                       ,bindField:Collection.Invoice
-                                                      ,bindTitle:'是否需要开票'
+                                                      ,bindTitle:'是否记销项税'
                                                       ,enable:OrderDisable()===false">
                                                 </my-inputcheckbox>
                                             </div>
@@ -287,19 +287,19 @@
                                                 <div class="col-sm-4 text-right">
                                                     <label class="control-label">凭证号</label>
                                                 </div>
-                                                <div class="col-sm-4">
+                                                <div class="col-sm-8">
                                                     <div class="input-class">
                                                         <input class="form-control input-text input-xs" type="text" placeholder="凭证号" disabled
                                                                data-bind="value:Collection.VoucherNo,valueUpdate:'afterkeydown',css:{requireVerification:Common.Utilities.isEmpty(Collection.VoucherNo())}" />
                                                     </div>
                                                 </div>
                                                 <!-- /ko -->
-                                                <!-- ko if:Collection.Amount() === 0 || Collection.CollectionType() === 'NoNeedPay'-->
+                                            </div>
+                                            <div class="row">
                                                 <div class="col-sm-4 text-right">
                                                     <label class="control-label">处理日期</label>
                                                 </div>
-                                                <!-- /ko -->
-                                                <div class="col-sm-4">
+                                                <div class="col-sm-8">
                                                     <div>
                                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
                                                        bindField:Collection.PayDate,bindTitle:'处理日期'">
@@ -404,7 +404,7 @@
                             <div class="row" data-bind="visible:Collection.Invoice()==='Yes'">
                                 <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
                                     <li class="active">
-                                        <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">发票信息</a>
+                                        <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">收款开票信息</a>
                                     </li>
                                 </ul>
                                 <div class="tab-content">
@@ -453,17 +453,13 @@
                                 <hr />
                             </div>
                             <div class="row">
-                                <div class="col-sm-5">
-                                    <div class="col-sm-10">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <label class="control-label">备注</label>
-                                            </div>
+                                <div class="col-sm-6">
+                                    <div class="col-sm-12">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">凭单备注</label>
                                         </div>
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <textarea class="form-control input-xs" rows="3" data-bind="value:Collection.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
-                                            </div>
+                                        <div class="col-sm-10">
+                                            <textarea class="form-control input-xs" rows="3" data-bind="value:Collection.Remarks,valueUpdate:'afterkeydown'" placeholder="凭单备注"></textarea>
                                         </div>
                                     </div>
 
@@ -482,12 +478,26 @@
                                             <label class="control-label">水单</label>
                                         </div>
                                         <div class="col-sm-5 Bankreceipt">
-                                            <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'},visible:Common.Utilities.isEmpty(Collection.Attachments())===false"
-                                                          params="element:'HtmlStringTemplate-imgshow'
-                                                                ,bindField:Collection.Attachments">
-                                            </my-imageshow>
+                                            <my-fileuri data-bind="visible:Common.Utilities.isEmpty(Collection.Attachments())===false"
+                                                        params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:'查看水单',
+                                                                                                bindFilePath:Collection.Attachments">
+                                            </my-fileuri>
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="col-sm-12">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">其他提示</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <textarea class="form-control input-xs" rows="3" data-bind="value:Collection.OtherTip,valueUpdate:'afterkeydown'" placeholder="其他提示"></textarea>
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
                             <div class="row">

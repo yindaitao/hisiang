@@ -520,6 +520,10 @@
     <Compile Include="Salary\SalaryLines.cs" />
     <Compile Include="ScheduleChangingPlan\IScheduleChangingPlan.cs" />
     <Compile Include="ScheduleChangingPlan\ScheduleChangingPlan.cs" />
+    <Compile Include="Schedule\ExtraLongLatLine.cs" />
+    <Compile Include="Schedule\ExtraLongLatLines.cs" />
+    <Compile Include="Schedule\IExtraLongLatLine.cs" />
+    <Compile Include="Schedule\IExtraLongLatLines.cs" />
     <Compile Include="Schedule\ISchedule.cs" />
     <Compile Include="Schedule\IScheduleLine.cs" />
     <Compile Include="Schedule\IScheduleLines.cs" />

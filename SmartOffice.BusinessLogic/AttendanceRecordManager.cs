@@ -220,6 +220,10 @@ namespace SmartOffice.BusinessLogic
                 string allUserId = string.Empty;
                 foreach (var item in listUser)
                 {
+                    if (item.UserId <= 0)
+                    {
+                        continue;
+                    }
                     allUserId += item.UserId.ToString() + ",";
                 }
                 if (allUserId.Contains(','))
@@ -227,7 +231,6 @@ namespace SmartOffice.BusinessLogic
                     allUserId = allUserId.Substring(0, allUserId.Length - 1);
                 }
                 #endregion
-
 
                 #region 执行存储过程
                 string strSql = @"exec SP_AttendanceRecordTotalLine '" + UEntity.CompanyId + "','" + allUserId + "','M','" + Convert.ToDateTime(ARDate + "-01").ToString("yyyy-MM") + "'," + currentUserId + "";

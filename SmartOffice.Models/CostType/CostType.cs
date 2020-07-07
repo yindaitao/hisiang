@@ -156,7 +156,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emCostType>("Type"); }
             set { this.SetPropertyValue<Enumerator.emCostType>("Type", value); }
         }
-        
+
+        /// <summary>
+        /// 分摊类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ShareType", DbType = typeof(String))]
+        public Enumerator.emShareType? ShareType
+        {
+            get { return this.GetPropertyValue<Enumerator.emShareType?>("ShareType"); }
+            set { this.SetPropertyValue<Enumerator.emShareType?>("ShareType", value); }
+        }
+
         /// <summary>
         /// 直接数据来源类型
         /// </summary>

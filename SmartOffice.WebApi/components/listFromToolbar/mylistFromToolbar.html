@@ -19,20 +19,20 @@
                 <select class="form-control input-sm" style="width:auto;"
                         data-bind="options:searchFields,optionsText:'Name',value:currentSearchField,event:{change:FieldNameChange},attr:{id:'selectBox'+FormUuid()}"></select>
             </div>
-
             <input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
                    data-bind="value:currentFieldValue
                         ,event:{keypress:enterKey}, valueUpdate: 'afterkeydown'
-                        ,visible:DropOrInput()==='Input'">
+                        ,visible:DropOrInput()==='Input'&&!IsStartEndDateTime()">
             <select class="form-control input-sm"
-                    data-bind="visible:!(DropOrInput()==='Input')
+                    data-bind="visible:!(DropOrInput()==='Input')&&!IsStartEndDateTime()
                     ,options:DropDownOptions,optionsText:'Name',optionsValue:'Value'
                     ,value:emSelectedValue
                     ,event:{change:emSelectChange.bind($context,$context,$context)}
                     ,attr:{id:'emSelectBox'+FormUuid()}"></select>
             <span class="input-group-btn">
-                <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySearchEvent,visible:mySearchEvent">查找</button>
+                <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySearchEvent,visible:mySearchEvent&&!IsStartEndDateTime()">查找</button>
             </span>
+            <div data-bind="visible:IsStartEndDateTime(),attr:{'id':modelKey()}"></div>
         </div>
 
     </div>

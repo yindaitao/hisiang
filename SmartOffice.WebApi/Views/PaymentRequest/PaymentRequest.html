@@ -94,7 +94,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-4">
-                                            <label class="control-label">类型</label>
+                                            <label class="control-label">报销类型</label>
                                         </div>
                                         <div class="col-sm-7">
                                             <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(PaymentRequest.ReimbursementType())}">
@@ -485,12 +485,12 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-sm-1">
-                                    <label class="control-label">备注</label>
+                                <div class="col-sm-2">
+                                    <label class="control-label">凭单备注</label>
                                 </div>
-                                <div class="col-sm-7">
+                                <div class="col-sm-6">
                                     <div class="col-sm-12">
-                                        <textarea class="form-control input-xs" rows="4" placeholder="备注" data-bind="value:PaymentRequest.Remarks"></textarea>
+                                        <textarea class="form-control input-xs" rows="4" placeholder="凭单备注" data-bind="value:PaymentRequest.Remarks"></textarea>
                                     </div>
                                 </div>
                                 <div class="col-sm-2">
@@ -517,6 +517,16 @@
                                                                 ,bindField:PaymentRequest.Attachments">
                                             </my-imageshow>
                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">其他提示</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="col-sm-12">
+                                        <textarea class="form-control input-xs" rows="3" placeholder="其他提示" data-bind="value:PaymentRequest.OtherTip"></textarea>
                                     </div>
                                 </div>
                             </div>

@@ -144,6 +144,9 @@ define(['Enumerator', 'ExtraWorkModel','DataAuthorizationModel'],
                     {
                         //计算时长
                         ko.computed(function () {
+                            if ((self.ExtraWork.ISHRCancel() === "Yes" || self.ExtraWork.Canceled() === "Yes") && self.ExtraWork.UIStatus() === "Modify") {
+                                return;
+                            }
                             if (!Common.Utilities.isEmpty(self.ExtraWork.EndDate()) && !Common.Utilities.isEmpty(self.ExtraWork.BeginDate()) && flagData() === true && (self.ExtraWork.UIStatus() === 'New' || self.ExtraWork.UIStatus() === 'Modify')) {
                                 self.CalcTimeLength();
                                 /*var endTime = self.ExtraWork.EndDate();
@@ -358,6 +361,7 @@ define(['Enumerator', 'ExtraWorkModel','DataAuthorizationModel'],
                     self[obj()]();
                 };
                 self.HRCancel = function () {
+                    self.ExtraWork.ISHRCancel("Yes");
                     self.cancelEvent();
                 };
             }
@@ -379,6 +383,9 @@ define(['Enumerator', 'ExtraWorkModel','DataAuthorizationModel'],
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.ExtraWork, response.data, self.ExtraWork);
                                             toastr.success('作废成功!');
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
                                             self.closing();
                                         }
                                         else {

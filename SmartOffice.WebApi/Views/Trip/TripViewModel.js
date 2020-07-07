@@ -116,6 +116,9 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
                     {
                         //计算时长
                         ko.computed(function () {
+                            if ((self.Trip.ISHRCancel() === "Yes" || self.Trip.Canceled() === "Yes") && self.Trip.UIStatus() === "Modify") {
+                                return;
+                            }
                             if (!Common.Utilities.isEmpty(self.Trip.EndDate()) && !Common.Utilities.isEmpty(self.Trip.BeginDate()) && (self.Trip.UIStatus() === 'New' || self.Trip.UIStatus() === 'Modify')) {
                                 self.CalcTimeLength();
                                 var endTime = self.Trip.EndDate();
@@ -208,6 +211,7 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
                     self[obj()]();
                 };
                 self.HRCancel = function () {
+                    self.Trip.ISHRCancel("Yes");
                     self.cancelEvent();
                 };
             }
@@ -272,6 +276,9 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Trip, response.data, self.Trip);
                                             toastr.success('作废成功!');
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
                                             self.closing();
                                         }
                                         else {

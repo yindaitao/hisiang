@@ -85,12 +85,19 @@ namespace SmartOffice.BusinessLogic
                 PersonName = "";
             }
             #endregion
+            var PayTypeName = "";
+            foreach (var item in entity.ReimbursementRequestLines)
+            {
+                PayTypeName = "";
+                PayTypeName = item.ReimbursementTypeName;
+            }
             //审核内容
             var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
 报销类型：{ReimbursementType}+{PersonName}
-费用明细：{entity.CostTypeName}{vehicaleInfo}
+费用类型：{entity.CostTypeName}{vehicaleInfo}
 {amountString}
+费用明细：{PayTypeName}
 备注：{entity.Remarks} - {entity.OperatingRemarks}
 申请人：{creator}
 所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
@@ -110,7 +117,8 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse ApproveingSave(ReimbursementRequest Entity, int currentUserId)
         {
             checkEntityInfo(new BusinessObjectParser(), Entity);
-            return ApproveingSave(Entity, currentUserId, approveContent);
+            var amount = Entity.ReimbursementAmount.ToString();
+            return ApproveingSave(Entity, currentUserId, approveContent, amount);
         }
 
         /// <summary>

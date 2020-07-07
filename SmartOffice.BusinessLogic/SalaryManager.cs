@@ -2,6 +2,7 @@
 using MagicBox.Common.WebApi;
 using MagicBox.Core;
 using MagicBox.Log;
+using MagicBox.Models;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
@@ -786,7 +787,46 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             var user = UserManager.GetUser(CurrentUserId);
             var dt = parser.ExecuteDataTable($"EXEC P_GetEveryEmployeeBaseSalaryItem  '{user.CompanyId}','{UserName}','{Organization}','{SalaryType}','{CurrentUserId}'");
-            return ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
+            var rrEntity = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
+            try
+            {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                foreach (var item in rrEntity.fields)
+                {
+                    cri = new Criteria();
+                    cri.LoadChildren = emLoadChildren.Load;
+                    con = cri.Conditions.New();
+                    con.FieldName = "UserId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = CurrentUserId;
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "ModulCode";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = "EmpBaseSalary";
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = user.CompanyId;
+                    var ret = parser.Search<DataAuthorization>(cri);
+                    if (ret.ResultFlag && ret.BusinessObjects.FirstOrDefault() != null && !string.IsNullOrEmpty(ret.BusinessObjects.FirstOrDefault().ModulCode))
+                    {
+                        foreach (var _item in ret.BusinessObjects.FirstOrDefault().DataButtonAuthorizations)
+                        {
+                            if (item.Name == _item.BtnName)
+                            {
+                                item.IsEdit = true;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+            }
+            return rrEntity;
         }
 
         /// <summary>

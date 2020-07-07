@@ -47,7 +47,7 @@ define(['Enumerator'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    app.loading(true);
+
                     //gridView 初始化
                     self.EmpBaseSalaryGridView.initializer({
                         objectName: "EmpBaseSalaryGridView",
@@ -72,13 +72,21 @@ define(['Enumerator'],
                         type: "POST",
                         dataType: "json",
                         contentType: "application/json",
-                        data: JSON.stringify(obj)
+                        data: JSON.stringify(obj),
+                        isSynchronize: true,
+                        dataLoadCompleted: {
+                            state: "",
+                            Callback: function (state, module) {
+                                app.loading(false);
+                                self.EditOptions([]);
+                            }
+                        }
                     };
-                    self.EmpBaseSalaryGridView.dataLoading(args);
+
+                    //self.EmpBaseSalaryGridView.dataLoading(args);
                 } catch (e) {
                     app.message(e);
                 }
-                app.loading(false);
             };
             //事件处理
             {
@@ -128,6 +136,7 @@ define(['Enumerator'],
                                 toastr.success('保存成功!');
                             }
                         }, function (error) {
+                            self.EditOptions([]);
                             app.message(error.responseJSON.ExceptionMessage);
                         });
                     } catch (e) {
@@ -168,11 +177,20 @@ define(['Enumerator'],
                         type: "POST",
                         dataType: "json",
                         contentType: "application/json",
-                        data: JSON.stringify(obj)
+                        data: JSON.stringify(obj),
+                        dataLoadCompleted: {
+                            state: "",
+                            Callback: function (state, module) {
+                                app.loading(false);
+                                self.EditOptions([]);
+                            }
+                        }
                     };
+                    app.loading(true);
                     self.EmpBaseSalaryGridView.dataLoading(args);
                     self.isEnable(false);
-                    app.loading(false);
+                    //app.loading(false);
+                    self.EditOptions([]);
                 };
 
                 //刷新按钮
@@ -184,7 +202,6 @@ define(['Enumerator'],
                         Organization: "",
                         SalaryType: self.selectedSalaryItemTypeValue()
                     };
-                    app.loading(true);
                     self.fields([]);
                     self.results([]);
                     //报表没有参数
@@ -193,11 +210,19 @@ define(['Enumerator'],
                         type: "POST",
                         dataType: "json",
                         contentType: "application/json",
-                        data: JSON.stringify(obj)
+                        data: JSON.stringify(obj),
+                        dataLoadCompleted: {
+                            state: "",
+                            Callback: function (state, module) {
+                                app.loading(false);
+                                self.EditOptions([]);
+                            }
+                        }
                     };
                     self.EmpBaseSalaryGridView.dataLoading(args);
+                    app.loading(true);
                     self.isEnable(false);
-                    app.loading(false);
+                    self.EditOptions([]);
                 };
             }
             //薪资类型选择改变
@@ -225,11 +250,19 @@ define(['Enumerator'],
                     type: "POST",
                     dataType: "json",
                     contentType: "application/json",
-                    data: JSON.stringify(obj)
+                    data: JSON.stringify(obj),
+                    dataLoadCompleted: {
+                        state: "",
+                        Callback: function (state, module) {
+                            app.loading(false);
+                            self.EditOptions([]);
+                        }
+                    }
                 };
                 self.EmpBaseSalaryGridView.dataLoading(args);
+                app.loading(true);
                 self.isEnable(false);
-                app.loading(false);
+                self.EditOptions([]);
             };
             //关闭
             self.closing = function (data, event) {

@@ -25,7 +25,12 @@ namespace SmartOffice.Models
         /// 还款金额
         /// </summary>
         System.Decimal  Amount { get; set; }
-        
+
+        /// <summary>
+        /// 上次余额（是指的本次冲销之前这笔借款的余额）
+        /// </summary>
+        System.Decimal OpenAmount { get; set; }
+
         /// <summary>
         /// 借款总额
         /// </summary>

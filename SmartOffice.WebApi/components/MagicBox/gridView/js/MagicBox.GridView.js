@@ -49,7 +49,7 @@ MagicBox.GridView = function () {
     /*----------------------------------------------------------------*/
     //表格对象
     /*----------------------------------------------------------------*/
-    var columnhead = function (visOrder, title, width, databind, colType, comment, isVisible, field, fieldtype, fieldemname) {
+    var columnhead = function (visOrder, title, width, databind, colType, comment, isVisible, field, fieldtype, fieldemname, flag) {
         this.visOrder = visOrder;
         this.title = title;
         this.width = width;
@@ -60,6 +60,7 @@ MagicBox.GridView = function () {
         this.field = field;//绑定字段
         this.fieldtype = fieldtype;//是否是枚举字段
         this.fieldemname = fieldemname;//查询时枚举的对象名称
+        this.flag = flag;           //是否是区间查询
     };
     var columnbody = function (visOrder, databind, element, width, controlType, isCounter, fieldType, comment, isValid, isVisible) {
         this.visOrder = visOrder;
@@ -126,7 +127,12 @@ MagicBox.GridView = function () {
                 if (Common.Utilities.isEmpty(obj.attr("data-emname")) === false) {
                     emname = obj.attr("data-emname");
                 }
-                col = new columnhead(n, obj.html(), obj.attr("width"), obj.attr("data-bind"), colType, null, enable, field, emtype, emname);
+
+                var flag = null;
+                if (Common.Utilities.isEmpty(obj.attr("data-flag")) === false) {
+                    flag = obj.attr("data-flag");
+                }
+                col = new columnhead(n, obj.html(), obj.attr("width"), obj.attr("data-bind"), colType, null, enable, field, emtype, emname, flag);
             }
             //注释内容
             if (colheads[0].childNodes[i].nodeType === 8) {
@@ -134,7 +140,7 @@ MagicBox.GridView = function () {
                 //Chrome、FireFox、safair都无法取到Text的值。
                 if (content === undefined)
                     content = "<!-- " + colheads[0].childNodes[i].textContent + " -->";//注释内容
-                col = new columnhead(n, null, null, null, "Comment", content, null, '', '');
+                col = new columnhead(n, null, null, null, "Comment", content, null, '', '', '');
                 isComment = true;
             }
             columnheads.push(col);
@@ -282,7 +288,7 @@ MagicBox.GridView = function () {
                     thbind = " data-bind=\"style:{display: " + column.isVisible + " ? 'none' : 'block'}\"";
                 }
                 var htmlString = "<th" + thbind + ">"
-                    + "<div data-field='" + column.field + "' data-emtype='" + column.fieldtype + "' data-emname='" + column.fieldemname + "' style='width:" + parameters.gridObject.columnheads[col].width + "px;' "
+                    + "<div data-field='" + column.field + "' data-emtype='" + column.fieldtype + "' data-emname='" + column.fieldemname + "'  data-flag='" + column.flag + "'' style='width:" + parameters.gridObject.columnheads[col].width + "px;' "
                     + databind + " class='cell-nowrap'>"
                     + parameters.gridObject.columnheads[col].title
                     + "</div>"

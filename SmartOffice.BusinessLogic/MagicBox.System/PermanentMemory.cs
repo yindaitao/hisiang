@@ -118,6 +118,7 @@ namespace MagicBox.BusinessLogic
                                         newItem.LineNum = item.LineNum;
                                         newItem.Remarks = item.Remarks;
                                         newItem.Amount = item.Amount;
+                                        newItem.OpenAmount = item.OpenAmount;
                                         newItem.BaseType = item.BaseType;
                                         newItem.BaseEntry = item.BaseEntry;
                                     }
@@ -485,6 +486,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.Enclosure = request.Enclosure;
                                     newObj.EnclosureName = request.EnclosureName;
                                     newObj.IsWaitInvoice = request.IsWaitInvoice;
+                                    newObj.OtherTip = request.OtherTip;
 
                                     foreach (var item in request.PaymentRequestDividingLines)//分摊明细
                                     {
@@ -519,6 +521,34 @@ namespace MagicBox.BusinessLogic
                             {
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
                                     var request = (bo as ILeave);
+                                    #region 如果已经作废就不用再审批
+                                    if (request.Canceled == Core.Data.Enumerator.emYesOrNo.Yes || request.ISHRCancel == Core.Data.Enumerator.emYesOrNo.Yes)
+                                    {
+                                        var _criAPN = new Criteria();
+                                        var _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "DocEntry";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.ApproveNoteEntry;
+                                        _conAPN.Relationship = Relationship.AND;
+                                        _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "BusinessOrderNo";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.DocEntry;
+                                        var _retAPN = parser.Search<ApprovalOrder>(_criAPN);
+                                        if (_retAPN.ResultFlag)
+                                        {
+                                            var etyAPN = _retAPN.BusinessObjects.FirstOrDefault();
+                                            if (!string.IsNullOrEmpty(etyAPN.DocEntry.ToString()))
+                                            {
+                                                etyAPN.UIStatus = MagicBoxEnumerator.emUIStatus.Modify;
+                                                etyAPN.Canceled = Core.Data.Enumerator.emYesOrNo.Yes;
+                                                parser.Save<ApprovalOrder>(etyAPN);
+                                            }
+                                        }
+                                        throw new Exception("已作废无需审批,请刷新列表继续其他审批");
+                                    }
+                                    #endregion
+
                                     #region 存休减量处理
                                     if (request.IsChangeShifts == Core.Data.Enumerator.emYesOrNo.Yes)
                                     {
@@ -597,76 +627,106 @@ namespace MagicBox.BusinessLogic
                                     }
                                     #endregion
 
-                                    #region 剩余假期计算(剩余量减去本次请假总量)
-                                    var cri2 = new Criteria();
-                                    var con2 = cri2.Conditions.New();
-                                    con2.FieldName = "UserId";
-                                    con2.Operation = emOperateSymbol.EQUAL;
-                                    con2.ConditionValue = request.CreatorId;
-                                    con2.Relationship = Relationship.AND;
-                                    con2 = cri2.Conditions.New();
-                                    con2.FieldName = "Year";
-                                    con2.Operation = emOperateSymbol.EQUAL;
-                                    con2.ConditionValue = DateTime.Now.Year.ToString();
-                                    con2.Relationship = Relationship.AND;
-                                    con2 = cri2.Conditions.New();
-                                    con2.FieldName = "HolidayType";
-                                    con2.Operation = emOperateSymbol.EQUAL;
-                                    con2.ConditionValue = request.HolidayType;
-                                    con2.Relationship = Relationship.AND;
-                                    con2 = cri2.Conditions.New();
-                                    con2.FieldName = "CompanyId";
-                                    con2.Operation = emOperateSymbol.EQUAL;
-                                    con2.ConditionValue = request.CompanyId;
-                                    var arhRet2 = parser.Search<RemainSalaryHolidayLog>(cri2);
-                                    if (!arhRet2.ResultFlag)
+                                    #region 只有带薪假才进行计算，存量减少
+                                    var criHT = new Criteria();
+                                    var conHT = criHT.Conditions.New();
+                                    conHT.FieldName = "Activated";
+                                    conHT.Operation = emOperateSymbol.EQUAL;
+                                    conHT.ConditionValue = "Y";
+                                    conHT.Relationship = Relationship.AND;
+                                    conHT = criHT.Conditions.New();
+                                    conHT.FieldName = "Code";
+                                    conHT.Operation = emOperateSymbol.EQUAL;
+                                    conHT.ConditionValue = request.HolidayType;
+                                    conHT.Relationship = Relationship.AND;
+                                    conHT = criHT.Conditions.New();
+                                    conHT.FieldName = "CompanyId";
+                                    conHT.Operation = emOperateSymbol.EQUAL;
+                                    conHT.ConditionValue = request.CompanyId;
+                                    var retHT = parser.Search<HolidayType>(criHT);
+                                    if (!retHT.ResultFlag)
                                     {
-                                        throw new Exception("假期剩余表查询时异常," + arhRet2.ResultMessage.ToString());
+                                        throw new Exception("查询假期类型异常," + retHT.ResultMessage.ToString());
                                     }
-                                    if (arhRet2.BusinessObjects.FirstOrDefault() == null)
+                                    var entityHT = retHT.BusinessObjects.FirstOrDefault();
+                                    if (entityHT == null || string.IsNullOrEmpty(entityHT.Code))
                                     {
-                                        //创建一条记录
-                                        throw new Exception("无法通过审批,原因:当前申请人【" + request.Creator + "】无剩余假期。或者请先维护假期剩余,或者联系HR");
+                                        throw new Exception(request.HolidayTypeName + "对象为空");
                                     }
-                                    if (arhRet2.BusinessObjects.FirstOrDefault() != null)
+                                    if (entityHT.isSalary == Core.Data.Enumerator.emYesOrNo.Yes)
                                     {
-                                        //更新一条记录
-                                        var arhEntity2 = arhRet2.BusinessObjects.FirstOrDefault();
+                                        #region 剩余假期计算(剩余量减去本次请假总量)
+                                        var cri2 = new Criteria();
+                                        var con2 = cri2.Conditions.New();
+                                        con2.FieldName = "UserId";
+                                        con2.Operation = emOperateSymbol.EQUAL;
+                                        con2.ConditionValue = request.CreatorId;
+                                        con2.Relationship = Relationship.AND;
+                                        con2 = cri2.Conditions.New();
+                                        con2.FieldName = "Year";
+                                        con2.Operation = emOperateSymbol.EQUAL;
+                                        con2.ConditionValue = DateTime.Now.Year.ToString();
+                                        con2.Relationship = Relationship.AND;
+                                        con2 = cri2.Conditions.New();
+                                        con2.FieldName = "HolidayType";
+                                        con2.Operation = emOperateSymbol.EQUAL;
+                                        con2.ConditionValue = request.HolidayType;
+                                        con2.Relationship = Relationship.AND;
+                                        con2 = cri2.Conditions.New();
+                                        con2.FieldName = "CompanyId";
+                                        con2.Operation = emOperateSymbol.EQUAL;
+                                        con2.ConditionValue = request.CompanyId;
+                                        var arhRet2 = parser.Search<RemainSalaryHolidayLog>(cri2);
+                                        if (!arhRet2.ResultFlag)
+                                        {
+                                            throw new Exception("假期剩余表查询时异常," + arhRet2.ResultMessage.ToString());
+                                        }
+                                        if (arhRet2.BusinessObjects.FirstOrDefault() == null)
+                                        {
+                                            //创建一条记录
+                                            throw new Exception("无法通过审批,原因:当前申请人【" + request.Creator + "】无剩余假期。或者请先维护假期剩余,或者联系HR");
+                                        }
+                                        if (arhRet2.BusinessObjects.FirstOrDefault() != null)
+                                        {
+                                            //更新一条记录
+                                            var arhEntity2 = arhRet2.BusinessObjects.FirstOrDefault();
 
-                                        //换算成统一单位进行比较、增减
-                                        #region 单位换算
-                                        var clRemain = arhEntity2.RemainNum;
-                                        var rqRemain = 0.0m;
-                                        if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Hour && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Hour)
-                                        {
-                                            rqRemain = request.LeaveHours;
-                                        }
-                                        if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Hour && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Day)
-                                        {
-                                            rqRemain = request.LeaveHours * initEntity.Day;
-                                        }
-                                        if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Day && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Hour)
-                                        {
-                                            rqRemain = request.LeaveHours / initEntity.Day;
-                                        }
-                                        if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Day && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Day)
-                                        {
-                                            rqRemain = request.LeaveHours;
+                                            //换算成统一单位进行比较、增减
+                                            #region 单位换算
+                                            var clRemain = arhEntity2.RemainNum;
+                                            var rqRemain = 0.0m;
+                                            if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Hour && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Hour)
+                                            {
+                                                rqRemain = request.LeaveHours;
+                                            }
+                                            if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Hour && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Day)
+                                            {
+                                                rqRemain = request.LeaveHours * initEntity.Day;
+                                            }
+                                            if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Day && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Hour)
+                                            {
+                                                rqRemain = request.LeaveHours / initEntity.Day;
+                                            }
+                                            if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Day && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Day)
+                                            {
+                                                rqRemain = request.LeaveHours;
+                                            }
+                                            #endregion
+
+                                            if (rqRemain > clRemain)
+                                            {
+                                                throw new Exception("请假时长大于剩余可用时长,不允许通过审核");
+                                            }
+                                            arhEntity2.RemainNum = clRemain - rqRemain;                         /*存量-申请量*/
+                                            arhEntity2.UpdatorId = request.UpdatorId;
+                                            arhEntity2.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                                            var arhUpdateRet2 = parser.Save<RemainSalaryHolidayLog>(arhEntity2);
+                                            if (!arhUpdateRet2.ResultFlag)
+                                            {
+                                                throw new Exception("更新存量表时异常,信息:" + arhUpdateRet2.ResultMessage.ToString());
+                                            }
                                         }
                                         #endregion
-
-                                        if (rqRemain > clRemain)
-                                        {
-                                            throw new Exception("请假时长大于剩余可用时长,不允许通过审核");
-                                        }
-                                        arhEntity2.RemainNum = clRemain - rqRemain;                         /*存量-申请量*/
-                                        arhEntity2.UpdatorId = request.UpdatorId;
-                                        arhEntity2.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
-                                        var arhUpdateRet2 = parser.Save<RemainSalaryHolidayLog>(arhEntity2);
-                                        if (!arhUpdateRet2.ResultFlag)
-                                        {
-                                            throw new Exception("更新存量表时异常,信息:" + arhUpdateRet2.ResultMessage.ToString());
-                                        }
                                     }
                                     #endregion
                                     break;
@@ -773,6 +833,35 @@ namespace MagicBox.BusinessLogic
                             {
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
                                     var request = (bo as IGoout);
+                                    #region 如果已经作废就不用再审批
+                                    if (request.Canceled == Core.Data.Enumerator.emYesOrNo.Yes || request.ISHRCancel == Core.Data.Enumerator.emYesOrNo.Yes)
+                                    {
+                                        var _criAPN = new Criteria();
+                                        var _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "DocEntry";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.ApproveNoteEntry;
+                                        _conAPN.Relationship = Relationship.AND;
+                                        _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "BusinessOrderNo";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.DocEntry;
+                                        var _retAPN = parser.Search<ApprovalOrder>(_criAPN);
+                                        if (_retAPN.ResultFlag)
+                                        {
+                                            var etyAPN = _retAPN.BusinessObjects.FirstOrDefault();
+                                            if (!string.IsNullOrEmpty(etyAPN.DocEntry.ToString()))
+                                            {
+                                                etyAPN.UIStatus = MagicBoxEnumerator.emUIStatus.Modify;
+                                                etyAPN.Canceled = Core.Data.Enumerator.emYesOrNo.Yes;
+                                                parser.Save<ApprovalOrder>(etyAPN);
+                                            }
+                                        }
+                                        throw new Exception("已作废无需审批,请刷新列表继续其他审批");
+                                    }
+                                    #endregion
+
+
                                     request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
                                     request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
                                     var ret = parser.Save<IGoout>(request);
@@ -787,6 +876,34 @@ namespace MagicBox.BusinessLogic
                             {
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
                                     var request = (bo as ITrip);
+                                    #region 如果已经作废就不用再审批
+                                    if (request.Canceled == Core.Data.Enumerator.emYesOrNo.Yes || request.ISHRCancel == Core.Data.Enumerator.emYesOrNo.Yes)
+                                    {
+                                        var _criAPN = new Criteria();
+                                        var _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "DocEntry";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.ApproveNoteEntry;
+                                        _conAPN.Relationship = Relationship.AND;
+                                        _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "BusinessOrderNo";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.DocEntry;
+                                        var _retAPN = parser.Search<ApprovalOrder>(_criAPN);
+                                        if (_retAPN.ResultFlag)
+                                        {
+                                            var etyAPN = _retAPN.BusinessObjects.FirstOrDefault();
+                                            if (!string.IsNullOrEmpty(etyAPN.DocEntry.ToString()))
+                                            {
+                                                etyAPN.UIStatus = MagicBoxEnumerator.emUIStatus.Modify;
+                                                etyAPN.Canceled = Core.Data.Enumerator.emYesOrNo.Yes;
+                                                parser.Save<ApprovalOrder>(etyAPN);
+                                            }
+                                        }
+                                        throw new Exception("已作废无需审批,请刷新列表继续其他审批");
+                                    }
+                                    #endregion
+                                    
                                     request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
                                     request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
                                     var ret = parser.Save<ITrip>(request);
@@ -801,6 +918,33 @@ namespace MagicBox.BusinessLogic
                             {
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
                                     var request = (bo as IExtraWork);
+                                    #region 如果已经作废就不用再审批
+                                    if (request.Canceled == Core.Data.Enumerator.emYesOrNo.Yes || request.ISHRCancel == Core.Data.Enumerator.emYesOrNo.Yes)
+                                    {
+                                        var _criAPN = new Criteria();
+                                        var _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "DocEntry";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.ApproveNoteEntry;
+                                        _conAPN.Relationship = Relationship.AND;
+                                        _conAPN = _criAPN.Conditions.New();
+                                        _conAPN.FieldName = "BusinessOrderNo";
+                                        _conAPN.Operation = emOperateSymbol.EQUAL;
+                                        _conAPN.ConditionValue = request.DocEntry;
+                                        var _retAPN = parser.Search<ApprovalOrder>(_criAPN);
+                                        if (_retAPN.ResultFlag)
+                                        {
+                                            var etyAPN = _retAPN.BusinessObjects.FirstOrDefault();
+                                            if (!string.IsNullOrEmpty(etyAPN.DocEntry.ToString()))
+                                            {
+                                                etyAPN.UIStatus = MagicBoxEnumerator.emUIStatus.Modify;
+                                                etyAPN.Canceled = Core.Data.Enumerator.emYesOrNo.Yes;
+                                                parser.Save<ApprovalOrder>(etyAPN);
+                                            }
+                                        }
+                                        throw new Exception("已作废无需审批,请刷新列表继续其他审批");
+                                    }
+                                    #endregion
                                     #region 存休增量处理
                                     if (request.Compensate == SmartOffice.Enumerator.emCompensate.Rest)
                                     {

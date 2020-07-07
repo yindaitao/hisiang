@@ -39,6 +39,7 @@
       <Field Name="EmployeeName" Description="同行人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Employee" ShowField="EmployeeName" LeftField="EmployeeId"  RightField="EmployeeId"/>
       <Field Name="SolutionId" Description="方案编码" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="SolutionName" Description="方案名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="SalarySolution" ShowField="SolutionName" LeftField="SolutionId"  RightField="DocEntry"/>
+      <Field Name="SalaryType" Description="薪资类型" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="SalarySolution" ShowField="SalaryType" LeftField="SolutionId"  RightField="DocEntry"/>
       <!--工资条相关字段-->
       <Field Name="IsSendSS" Description="是否发送工资条" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsSendSS" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emYesOrNo" Description="">

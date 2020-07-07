@@ -1,4 +1,5 @@
-﻿require.config({
+﻿
+require.config({
     //版本号 => 日期
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
@@ -123,11 +124,13 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     if (options.baseObject.FromType === "Common") {
                                         self.ReimbursementRequest.ReimbursementType("Share");
                                         self.ReimbursementRequest.ShareType("Part");
+
                                     }
                                     if (options.baseObject.FromType === "Private") {
                                         self.ReimbursementRequest.ReimbursementType("Person");
                                         self.ReimbursementRequest.EmployeePersonId(options.baseObject.BelongUsers.EmployeeId);
                                         self.ReimbursementRequest.EmployeePersonName(options.baseObject.BelongUsers.EmployeeName);
+                                        //self.ReimbursementRequest.OperatingRemarks(options.baseObject.RemarksText);
                                     }
                                     self.ReimbursementRequest.CostTypeCode(options.baseObject.Data[0].CostTypeCode);
                                     self.ReimbursementRequest.CostTypeName(options.baseObject.Data[0].CostTypeName);
@@ -175,8 +178,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             });
                                         }
                                         if (options.baseObject.FromType === "Private") {
-                                            let strRemark = "," + item["员工"] + ":" + totalAmount;
-                                            strRemark = self.ReimbursementRequest.Remarks() + strRemark;
+                                            let strRemark = item["员工"] + ":" + totalAmount + "   ,";
+                                            strRemark = strRemark.toString().substr(0, strRemark.length - 1);
+                                            strRemark = self.ReimbursementRequest.Remarks() + "   " + strRemark;
                                             self.ReimbursementRequest.Remarks(strRemark);
                                         }
                                     });
@@ -237,7 +241,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         if (flagData() === true && borrowBalanceflagData() === true && State === false && State2 === false && State3 === false) {
                             if ((self.ReimbursementRequest.Canceled() === "Yes"//单据已取消
                                 || self.ReimbursementRequest.DocStatus() === "Close"//单据已关闭
-                                || self.ReimbursementRequest.FinalState() === 'Finish'//单据审批完成
+                                //|| self.ReimbursementRequest.FinalState() === 'Finish'//单据完结
                                 || (self.ReimbursementRequest.DocStatus() === "Open"
                                     && self.ReimbursementRequest.Approve() === "Yes"
                                     && self.ReimbursementRequest.ApproveStatus() !== 'Rejected')
@@ -246,7 +250,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             ) && self.baseFrom() !== "approveNote"
                             ) {
                                 self.OrderDisable(true);
-                            } else {
+                            }
+                            //只要单据完结，都不可以修改
+                            else if (self.ReimbursementRequest.FinalState() === 'Finish') {
+                                self.OrderDisable(true);
+                            }
+                            else {
                                 self.OrderDisable(false);
 
                             }
@@ -290,6 +299,11 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
+                                    //如果税率和金额不为空，计算不含税金额和税额
+                                    if (!Common.Utilities.isEmpty(line.Amount()) && !Common.Utilities.isEmpty(line.VatRate())) {
+                                        line.AmountVat(Common.Convert.ToDouble(line.Amount() * line.VatRate()).Digits2());
+                                        line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() * (1 - line.VatRate())).Digits2());
+                                    }
                                 }
                             }
 
@@ -763,8 +777,16 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
 
-                                        var amount = self.ReimbursementRequest.ReimbursementAmount() <= selectedData.OpenAmount ? self.ReimbursementRequest.ReimbursementAmount() : selectedData.OpenAmount;
-
+                                        var amount = 0;
+                                        if (self.ReimbursementRequest.ReimbursementAmount() <= selectedData.OpenAmount && self.ReimbursementRequest.ReimbursementRequestLines().length === 0) {
+                                            amount = self.ReimbursementRequest.ReimbursementAmount();
+                                        } else {
+                                            if (self.sum.costAmountTotal() - self.sum.writeOffAmountTotal() > selectedData.OpenAmount) {
+                                                amount = selectedData.OpenAmount;
+                                            } else if (self.sum.costAmountTotal() - self.sum.writeOffAmountTotal() <= selectedData.OpenAmount) {
+                                                amount = (self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2();
+                                            }
+                                        }
                                         self.ReimbursementRequestLineGridView2.addRow({
                                             DocEntry: self.ReimbursementRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestRepaymentLines().concat(DeleteDataList)),
@@ -1280,6 +1302,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         self.ReimbursementRequest.Creator(app.user.userName());
                         self.ReimbursementRequest.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                         self.ReimbursementRequest.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                        //如果不清除这三个字段，复制出来的单据会获取到被复制的单据的修改时间，修改人
+                        self.ReimbursementRequest.Updator("");
+                        self.ReimbursementRequest.UpdatorId("");
+                        self.ReimbursementRequest.UpdateDate("");
 
                         self.ReimbursementRequest.CompanyId(app.user.company());
                         self.ReimbursementRequest.CompanyName(app.user.companyname());
@@ -1537,6 +1563,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     //费用类型
                     self.selectCostTypeNameEvent = function (obj, conditions) {
                         try {
+                            //先清空一下
+                            obj.ReimbursementType(null);
+                            obj.ShareType(null);
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 
@@ -1562,6 +1591,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.Code = ko.observable(entity.Code);
                                     myself.Name = ko.observable(entity.Name);
                                     myself.Type = ko.observable(entity.Type);
+                                    myself.ShareType = ko.observable(entity.ShareType);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1571,12 +1601,20 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     obj.CostTypeCode(selectedData.Code);
                                     obj.CostTypeName(selectedData.Name);
                                     obj.CostTypeType(selectedData.Type);
+                                    if (selectedData.Type === 'Share' || selectedData.Type === 'Other') {
+                                        obj.ReimbursementType(selectedData.Type);
+                                    }
+                                    if (!Common.Utilities.isEmpty(selectedData.ShareType)) {
+                                        obj.ShareType(selectedData.ShareType);
+                                    }
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.CostTypeCode(null);
                                         obj.CostTypeName(null);
                                         obj.CostTypeType(null);
+                                        obj.ReimbursementType(null);
+                                        obj.ShareType(null);
                                     }
                                 }
                             };
@@ -1589,10 +1627,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     //值改变时触发
                     self.changeCostTypeNameEvent = function (obj, value) {
                         try {
+                            //重新选择时清空一下之前的值
+                            obj.ReimbursementType(null);
+                            obj.ShareType(null);
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.CostTypeCode(null);
                                 obj.CostTypeName(null);
                                 obj.CostTypeType(null);
+                                obj.ReimbursementType(null);
+                                obj.ShareType(null);
                                 return;
                             }
                             app.loading(true);
@@ -1614,6 +1657,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     obj.CostTypeCode(response.data[0].Code);
                                     obj.CostTypeName(response.data[0].Name);
                                     obj.CostTypeType(response.data[0].Type);
+                                    if (response.data[0].Type === 'Share' || response.data[0].Type === 'Other') {
+                                        obj.ReimbursementType(response.data[0].Type);
+                                    }
+                                    if (!Common.Utilities.isEmpty(response.data[0].ShareType)) {
+                                        obj.ShareType(response.data[0].ShareType);
+                                    }
                                 } else {
                                     self.selectCostTypeNameEvent(obj, conditions);
                                 }
@@ -1621,6 +1670,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 obj.CostTypeCode(null);
                                 obj.CostTypeName(null);
                                 obj.CostTypeType(null);
+                                obj.ReimbursementType(null);
+                                obj.ShareType(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -2249,12 +2300,18 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         line.VatCode(selectedData.Code);
                                         line.VatName(selectedData.Name);
                                         line.VatRate(selectedData.Rate);
+                                        if (!Common.Utilities.isEmpty(line.Amount())) {
+                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() * line.VatRate()).Digits2());
+                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() * (1 - line.VatRate())).Digits2());
+                                        }
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                             line.VatCode(null);
                                             line.VatName(null);
                                             line.VatRate(null);
+                                            line.AmountVat(null);
+                                            line.AmountBeforeVat(null);
                                         }
                                     }
                                 };
@@ -2271,6 +2328,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     line.VatCode(null);
                                     line.VatName(null);
                                     line.VatRate(null);
+                                    line.AmountVat(null);
+                                    line.AmountBeforeVat(null);
                                     return;
                                 }
                                 app.loading(true);
@@ -2292,6 +2351,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         line.VatCode(response.data[0].Code);
                                         line.VatName(response.data[0].Name);
                                         line.VatRate(response.data[0].Rate);
+                                        if (!Common.Utilities.isEmpty(line.Amount())) {
+                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() * line.VatRate()).Digits2());
+                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() * (1 - line.VatRate())).Digits2());
+                                        }
                                     } else {
                                         self.selectedVatEvent(line, conditions);
                                     }
@@ -2299,6 +2362,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     line.VatCode(null);
                                     line.VatName(null);
                                     line.VatRate(null);
+                                    line.AmountVat(null);
+                                    line.AmountBeforeVat(null);
                                     app.message("您输入的值不存在，请重新输入");
                                 }
                             }

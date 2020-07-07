@@ -1,4 +1,5 @@
 ﻿using MagicBox.Common.WebApi;
+using MagicBox.Download;
 using MagicBox.WebApi;
 using SmartOffice.BusinessLogic;
 using SmartOffice.Models;
@@ -70,6 +71,29 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new ExtraWorkManager();
                 return manager.GetMaxDocEntry();
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 导出功能
+        /// </summary>
+        /// <param name="ReportId"></param>
+        /// <param name="pars"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/ExtraWork/DownLoad")]
+        public DownloadResult DownLoad(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ExtraWorkManager();
+                var stream = manager.DownLoad(request, CurrentUserId, Organization);
+                var result = new DownloadResult(stream);
+                return result;
             }
             catch (Exception ex)
             {

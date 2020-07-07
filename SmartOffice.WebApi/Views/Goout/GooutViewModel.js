@@ -137,6 +137,9 @@ define(['Enumerator', 'GooutModel','DataAuthorizationModel'],
                     {
                         //计算外出时长
                         ko.computed(function () {
+                            if ((self.Goout.ISHRCancel() === "Yes" || self.Goout.Canceled() === "Yes") && self.Goout.UIStatus() === "Modify") {
+                                return;
+                            }
                             if (!Common.Utilities.isEmpty(self.Goout.EndDate()) && !Common.Utilities.isEmpty(self.Goout.BeginDate()) && (self.Goout.UIStatus() === 'New' || self.Goout.UIStatus() === 'Modify')) {
                                 self.CalcTimeLength();
                                 var endTime = self.Goout.EndDate();
@@ -256,6 +259,7 @@ define(['Enumerator', 'GooutModel','DataAuthorizationModel'],
                     self[obj()]();
                 };
                 self.HRCancel = function () {
+                    self.Goout.ISHRCancel("Yes");
                     self.cancelEvent();
                 };
             }
@@ -533,6 +537,9 @@ define(['Enumerator', 'GooutModel','DataAuthorizationModel'],
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Goout, response.data, self.Goout);
                                             toastr.success('作废成功!');
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
                                             self.closing();
                                         }
                                         else {

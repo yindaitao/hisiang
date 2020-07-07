@@ -69,6 +69,9 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
             //是否显示提示信息
             self.IsShowToast = ko.observable(false);
 
+            //标记
+            self.IsChangeShifts = ko.observable('No');
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -120,7 +123,7 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
                         var param = {
                             StartDateTime: self.Leave.BeginDate(),
                             EndDateTime: self.Leave.EndDate(),
-                            OperatorId: app.user.userId(),
+                            OperatorId: self.Leave.CreatorId(),
                             HolidayType: self.Leave.HolidayType()
                         };
                         Common.Utilities.ajax("api/Leave/CalcDateDiffByStartEndDateTime", JSON.stringify(param), function (response) {
@@ -191,6 +194,9 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
                     {
                         //计算请假时长
                         ko.computed(function () {
+                            if ((self.Leave.ISHRCancel() === "Yes" || self.Leave.Canceled() === "Yes") && self.Leave.UIStatus() === "Modify") {
+                                return;
+                            }
                             if (!Common.Utilities.isEmpty(self.Leave.EndDate()) && !Common.Utilities.isEmpty(self.Leave.BeginDate()) && (self.Leave.UIStatus() === 'New' || self.Leave.UIStatus() === 'Modify')) {
                                 self.CalcTimeLength();
                             }
@@ -228,6 +234,7 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
                     self[obj()]();
                 };
                 self.HRCancel = function () {
+                    self.Leave.ISHRCancel("Yes");
                     self.cancelEvent();
                 };
             }
@@ -356,6 +363,9 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Leave, response.data, self.Leave);
                                             toastr.success('作废成功!');
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
                                             self.closing();
                                         }
                                         else {
@@ -387,10 +397,10 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
                         app.message("请选择结束日期");
                         return false;
                     }
-                    if (Common.Utilities.isEmpty(self.Leave.Cause())) {
-                        app.message("请输入请假事由");
-                        return false;
-                    }
+                    //if (Common.Utilities.isEmpty(self.Leave.Cause())) {
+                    //    app.message("请输入请假事由");
+                    //    return false;
+                    //}
                     if (self.Leave.LeaveHours() <= 0) {
                         app.message("请假时长不得小于等于0");
                         return false;

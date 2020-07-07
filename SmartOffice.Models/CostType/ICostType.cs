@@ -35,7 +35,12 @@ namespace SmartOffice.Models
         /// 费用类型
         /// </summary>
         Enumerator.emCostType  Type { get; set; }
-        
+
+        /// <summary>
+        /// 分摊类型
+        /// </summary>
+        Enumerator.emShareType? ShareType { get; set; }
+
         /// <summary>
         /// 直接数据来源类型
         /// </summary>

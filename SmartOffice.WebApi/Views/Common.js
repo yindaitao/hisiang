@@ -5,7 +5,7 @@ Common.BusinessLogic = new function () {
 
     //获取发票税率
     var getVatRate = function (line, vatname, vatrate, type) {
-        if (vatrate === "") {
+        if (vatrate === "" || vatrate === "*") {
             vatrate = 0;
         } else {
 
@@ -112,6 +112,9 @@ Common.BusinessLogic = new function () {
     //上传文件
     self.uploadComplatedEvent = function (line, fileObject) {
         try {
+            console.log("上传文件   uploadComplatedEvent");
+            console.log(line);
+            console.log(fileObject);
             invoiceInfoSetValue(line, fileObject);
         } catch (e) {
             app.message(e);

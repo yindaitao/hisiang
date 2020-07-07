@@ -1,0 +1,56 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <button type="button" class="viewform-header-btn-close" aria-hidden="true" data-bind="click: closing"><i class="glyphicon glyphicon-remove"></i></button>
+                    <h4 class="viewform-title" id="HtmlStringTemplateFormTitle" data-bind="text: title"></h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="ExportExcelForm-frame">
+                        <div class="row">
+                            <div id="HtmlStringTemplate-ExportExcelForm-gridview" class="ExportExcelForm-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="20">#</th>
+                                            <th width="20">
+                                                <input type="checkbox" data-bind="checked:selectedAll,click:selectedAllEvent">
+                                            </th>
+                                            <th width="100">
+                                                <span data-field="ColumnName">列名</span>
+                                            </th>
+                                            <th width="100">
+                                                <span data-field="FieldName">字段名</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach: dataList">
+                                        <tr data-bind="event: {dblclick: $parent.selectedLineEvent }">
+                                            <td width="20" data-bind="text: $index() + 1"></td>
+                                            <td width="20">
+                                                <input type="checkbox" data-bind="checked: Choosed,click:$parent.selectedLineCheckboxChangedEvent" />
+                                            </td>
+                                            <td width="100">
+                                                <span data-bind="text:Name"></span>
+                                            </td>
+                                            <td width="100">
+                                                <span data-bind="text:Code"></span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: Selected,text:'已选中(' + selectedCounter() + ')行', enable: selectedCounter() > 0,css:{'btn-success': selectedCounter() > 0}">导出</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" data-bind="click: closing">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
