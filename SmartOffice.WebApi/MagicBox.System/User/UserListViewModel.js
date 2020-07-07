@@ -47,6 +47,7 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "UserId", Operation: "GRATER_THAN", ConditionValue: 1, Relationship: "AND" },
                             ]
                         }
@@ -188,7 +189,7 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                     }
 
                     var con = [{ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }];
-                 
+
                     //gridView 加载数据
                     self.UserListGridView.dataLoading({
                         url: "/api/User/GetUsers",
