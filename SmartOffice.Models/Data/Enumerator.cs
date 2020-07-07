@@ -16,16 +16,80 @@ namespace SmartOffice
         {
 
             [Value("100210")]
-            [Description("宁波银行（人民币）(100210)")]
+            [Description("海翔 宁波银行（人民币）(100210)")]
             NBCNY,
 
+            [Value("100202")]
+            [Description("嘉恒翔 宁波银行（人民币）(100202)")]
+            NBCNYJHX,
+
+            [Value("100206")]
+            [Description("思捷 宁波银行（人民币）(100206)")]
+            NBCNYSJ,
+
             [Value("100211")]
-            [Description("宁波银行（美元）(100211)")]
+            [Description("海翔 宁波银行（美元）(100211)")]
             NBUSD,
 
+            [Value("100203")]
+            [Description("嘉恒翔 宁波银行（美元）(100203)")]
+            NBUSDJHX,
+
+            [Value("100207")]
+            [Description("思捷 宁波银行（美元）(100207)")]
+            NBUSDSJ,
+
             [Value("100213")]
-            [Description("宁波银行（欧元）(100213)")]
+            [Description("海翔 宁波银行（欧元）(100213)")]
             NBEUR,
+
+            [Value("100204")]
+            [Description("嘉恒翔 宁波银行（欧元）(100204)")]
+            NBEURJHX,
+
+            [Value("100209")]
+            [Description("思捷 宁波银行（欧元）(100209)")]
+            NBEURSJ,
+
+            [Value("100201")]
+            [Description("交行（人民币）(100201)(除嘉恒翔)")]
+            JTCNY,
+
+            [Value("100202")]
+            [Description("交行（外币）(100202)(海翔,思捷,武汉)")]
+            JTUSD,
+
+            [Value("100205")]
+            [Description("广州 交行（人民币）(100205)")]
+            JTCNYGZ,
+
+            [Value("100206")]
+            [Description("广州 交行（外币）(100206)")]
+            JTUSDGZ,
+
+            [Value("100205")]
+            [Description("海翔 交行（欧元）(100205)")]
+            JTEUR,
+
+            [Value("100204")]
+            [Description("思捷 交通银行（欧元）(100204)")]
+            JTEURSJ,
+
+            [Value("100205")]
+            [Description("思捷 工行（人民币）(100205)")]
+            GSCNYJSJ,
+
+            [Value("100201")]
+            [Description("嘉恒翔 工行（人民币）(100201)")]
+            GSCNYJHX,
+
+            [Value("100202")]
+            [Description("上海 工行人民广场支行(100202)")]
+            GSCNYSH1,
+
+            [Value("100203")]
+            [Description("上海 工行第一支行(100203)")]
+            GSCNYSH2,
         }
 
 

@@ -39,8 +39,21 @@
 
       <Field Name="AccountCode" Description="银行及科目" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emAccountCode" Description="银行及科目">
-          <ValidValue Name="NBCNY" Value="100210" Description="宁波银行人民币账户"/>
-          <ValidValue Name="NBUSD" Value="100211" Description="宁波银行美元账户"/>
+          <ValidValue Name="NBCNY" Value="100210" Description="海翔 宁波银行人民币账户"/>
+          <ValidValue Name="NBCNYJHX" Value="100202" Description="嘉恒翔 宁波银行人民币账户"/>
+          <ValidValue Name="NBCNYSJ" Value="100206" Description="思捷 宁波银行人民币账户"/>
+          <ValidValue Name="NBUSD" Value="100211" Description="海翔 宁波银行美元账户"/>
+          <ValidValue Name="NBUSDJHX" Value="100203" Description="嘉恒翔 宁波银行美元账户"/>
+          <ValidValue Name="NBUSDSJ" Value="100207" Description="思捷 宁波银行美元账户"/>
+          <ValidValue Name="NBEUR" Value="100213" Description="海翔 宁波银行欧元账户"/>
+          <ValidValue Name="NBEURJHX" Value="100204" Description="嘉恒翔 宁波银行欧元账户"/>
+          <ValidValue Name="NBEURSJ" Value="100209" Description="思捷 宁波银行欧元账户"/>
+          <ValidValue Name="JTCNY" Value="100201" Description="交通银行人民币账户(海翔,思捷,武汉，咨询，上海【上海无币种】)"/>
+          <ValidValue Name="JTUSD" Value="100202" Description="交通银行美元账户(海翔,思捷,武汉)"/>
+          <ValidValue Name="JTEUR" Value="100205" Description="海翔 交通银行欧元账户"/>
+          <ValidValue Name="JTEURSJ" Value="100204" Description="思捷 交通银行欧元账户"/>
+          <ValidValue Name="GSCNYJSJ" Value="100205" Description="思捷 工行（人民币）(100205)"/>
+          <ValidValue Name="GSCNYJHX" Value="100201" Description="嘉恒翔 工行（人民币）(100201)"/>
         </ValidDataType>
       </Field>
       <Field Name="DocDate" Description="单据日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
