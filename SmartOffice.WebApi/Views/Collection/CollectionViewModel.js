@@ -296,10 +296,11 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                             self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
                                         }
                                     });
-                                    if (parseInt(self.Collection.Amount()) !== parseInt(self.InvoiceAmount()) && self.Collection.Invoice() === 'Yes') {
-                                        app.message("收款金额和开票金额不符，请检查");
-                                        return false;
-                                    }
+                                     //收款开票模块还没有正式开始使用，所以先注释掉
+                                    //if (parseInt(self.Collection.Amount()) !== parseInt(self.InvoiceAmount()) && self.Collection.Invoice() === 'Yes') {
+                                    //    app.message("收款金额和开票金额不符，请检查");
+                                    //    return false;
+                                    //}
                                 }
 
                                 //if (self.Collection.Amount() > 0 && self.Collection.CollectionType() === 'NoNeedPay') {
@@ -349,20 +350,21 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                 app.message("请选择所属部门");
                                 return false;
                             }
-                            if (self.Collection.Invoice() === 'Yes') {
-                                //发票明细
-                                var InvoiceAmount = ko.observable(0);
-                                for (var i in self.Collection.CollectionSources()) {
-                                    var line = self.Collection.CollectionSources()[i];
-                                    if (line.UIStatus() !== "Delete") {
-                                        InvoiceAmount += line.Amount;
-                                    }
-                                }
-                                if (parseInt(self.Collection.Amount()) !== parseInt(self.InvoiceAmount())) {
-                                    app.message("收款金额和开票金额不符，请检查");
-                                    return false;
-                                }
-                            }
+                             //收款开票模块还没有正式开始使用，所以先注释掉
+                            //if (self.Collection.Invoice() === 'Yes') {
+                            //    //发票明细
+                            //    var InvoiceAmount = ko.observable(0);
+                            //    for (var i in self.Collection.CollectionSources()) {
+                            //        var line = self.Collection.CollectionSources()[i];
+                            //        if (line.UIStatus() !== "Delete") {
+                            //            InvoiceAmount += line.Amount;
+                            //        }
+                            //    }
+                            //    if (parseInt(self.Collection.Amount()) !== parseInt(self.InvoiceAmount())) {
+                            //        app.message("收款金额和开票金额不符，请检查");
+                            //        return false;
+                            //    }
+                            //}
                         }
                         self.DoSave();
                     } catch (e) {
