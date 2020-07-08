@@ -156,11 +156,11 @@ define([
     'RewardListViewModel',
     'LeaveJobRequestListViewModel',
     'EveryUserDayScheduleLogListViewModel',
+    'BankAccount',
     'BD_AcctPeriodListViewModel',
     'FI_AccoListViewModel',    
     'FI_FinModelListViewModel',
     'FI_PrjItemListViewModel',
-    'BankAccount',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
