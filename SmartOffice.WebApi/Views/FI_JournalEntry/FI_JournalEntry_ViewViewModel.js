@@ -314,6 +314,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                             html: "Views/FI_JournalEntry/FI_JournalEntry_Prj.html",
                             Models: line.FI_JournalEntry_Prjs,
                             baseObject: line,
+                            baseOrder: self.FI_JournalEntry,
                             //UIStatus: self.JournalEntry.UIStatus
                         };
                         Common.Utilities.show(args);
