@@ -117,6 +117,36 @@
                                                     </my-inputselectbox>
                                                 </div>
                                             </div>
+
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">月份</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class">
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox8',
+                                                       bindField:ReimbursementRequest.InvDate,bindTitle:'月份',bindSelectType:'Month'"></my-inputdatebox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">报销类型</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReimbursementRequest.ReimbursementType())}">
+                                                    <select class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:ReimbursementRequest.ReimbursementType,
+                                                                optionsCaption:'请选择',
+                                                                event: {change: selectChange.bind(ReimbursementRequest.ReimbursementType(),ReimbursementRequest.ReimbursementType())},
+                                                                enable:OrderDisable()===false" />
+                                                </div>
+                                            </div>
                                         </div>
                                         <!-- ko if:ReimbursementRequest.ReimbursementType()==='Person' -->
                                         <div class="col-md-6">
@@ -138,7 +168,6 @@
                                             </div>
                                         </div>
                                         <!-- /ko -->
-
                                     </div>
                                     <div class="row" data-bind="visible:ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Other'">
                                         <div class="col-sm-2">
@@ -152,35 +181,6 @@
                                                                 ,value:ReimbursementRequest.ShareType
                                                                 ,optionsCaption:'请选择',enable:ReimbursementRequest.ReimbursementType()!=='Other'
                                                                 ,click:changeShareType" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">报销类型</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReimbursementRequest.ReimbursementType())}">
-                                                    <select class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
-                                                                optionsValue:'Code',
-                                                                value:ReimbursementRequest.ReimbursementType,
-                                                                optionsCaption:'请选择',
-                                                                event: {change: selectChange.bind(ReimbursementRequest.ReimbursementType(),ReimbursementRequest.ReimbursementType())},
-                                                                enable:OrderDisable()===false" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">月份</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <div class="input-class">
-                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox8',
-                                                       bindField:ReimbursementRequest.InvDate,bindTitle:'月份',bindSelectType:'Month'"></my-inputdatebox>
-                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -341,7 +341,7 @@
                                 <li data-bind="visible:ReimbursementRequest.IsRepaymentBorrow() === 'Yes'">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo">冲销明细</a>
                                 </li>
-                                <li data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Other')&&isDividing()">
+                                <li data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share')&&isDividing()">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                 </li>
                             </ul>
