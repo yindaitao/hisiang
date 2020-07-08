@@ -1523,6 +1523,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     }
                                 };
                                 var Type = "";//区分是【薪资】还是【社保或公积金】
+                                var FYType = "";
                                 if (obj === 'A' || obj === 'P') {
                                     Type = "Salary";
                                 }
@@ -1531,9 +1532,17 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 }
                                 var RTCode = "";
                                 var RTName = "";
-
-                                //RemarksText = "【" + self.currentYearMonth() + "】" + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
-                                //RemarksText1 = "【" + self.currentYearMonth() + "】" + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
+                                if (selectedData.FieldCode === 'BI') {
+                                    FYType = "个税费用";
+                                } else if (selectedData.FieldCode === 'BL') {
+                                    FYType = "薪资费用";
+                                } else if (selectedData.FieldCode === 'Q' || selectedData.FieldCode === 'R') {
+                                    FYType = "社保费用";
+                                } else if (selectedData.FieldCode === 'O' || selectedData.FieldCode === 'P') {
+                                    FYType = "公积金";
+                                }
+                                RemarksText = "【" + self.currentYearMonth() + FYType + "】" ;//+ RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
+                                RemarksText1 = "【" + self.currentYearMonth() + FYType + "】";// + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
                                 try {
                                     app.loading(true);
                                     self.selectInvCompanyNew(obj, AimArrData, AimArrData1, RemarksText, RemarksText1, CTCode, CTName, RTCode, RTName, Type, selectedData.IsRemarkDetail, selectedData.FieldCode);
@@ -1764,7 +1773,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     try {
                         var RequestRemark = ""; var Arr = [];
                         RequestRemark = "";
-                        //RequestRemark = '【' + self.currentInvCompanyName() + '】,' + RemarksText;
+                        RequestRemark = RemarksText;
                         Arr = [];
                         if (AimArrData.length >= 1) {
                             ko.utils.arrayForEach(AimArrData, function (_item, _index) {
