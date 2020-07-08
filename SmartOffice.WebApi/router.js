@@ -236,7 +236,7 @@ define([
     RewardListViewModel,
     LeaveJobRequestListViewModel,
     EveryUserDayScheduleLogListViewModel,
-    BankAccount
+    BankAccount,
     BD_AcctPeriodListViewModel,
     FI_AccoListViewModel,
     FI_FinModelListViewModel,
