@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.29009.5
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.1000
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.BusinessLogic", "SmartOffice.BusinessLogic\SmartOffice.BusinessLogic.csproj", "{C9C39B16-E192-4894-9392-3EBDCEA99E03}"
 EndProject
@@ -88,11 +88,21 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26
 		DataStructures\Finance\AccountingCompany.xml = DataStructures\Finance\AccountingCompany.xml
 		DataStructures\Finance\Bank.xml = DataStructures\Finance\Bank.xml
 		DataStructures\Finance\BankAccount.xml = DataStructures\Finance\BankAccount.xml
+		DataStructures\Finance\BD_AcctPeriod.xml = DataStructures\Finance\BD_AcctPeriod.xml
 		DataStructures\Finance\Borrow.xml = DataStructures\Finance\Borrow.xml
+		DataStructures\Finance\BusinessObjectDateField.xml = DataStructures\Finance\BusinessObjectDateField.xml
 		DataStructures\Finance\BusinessTravel.xml = DataStructures\Finance\BusinessTravel.xml
 		DataStructures\Finance\Collection.xml = DataStructures\Finance\Collection.xml
 		DataStructures\Finance\Deplete.xml = DataStructures\Finance\Deplete.xml
 		DataStructures\Finance\DepleteDetails.xml = DataStructures\Finance\DepleteDetails.xml
+		DataStructures\Finance\FI_Acco.xml = DataStructures\Finance\FI_Acco.xml
+		DataStructures\Finance\FI_FinModel.xml = DataStructures\Finance\FI_FinModel.xml
+		DataStructures\Finance\FI_JeType.xml = DataStructures\Finance\FI_JeType.xml
+		DataStructures\Finance\FI_JournalEntry.xml = DataStructures\Finance\FI_JournalEntry.xml
+		DataStructures\Finance\FI_Post.xml = DataStructures\Finance\FI_Post.xml
+		DataStructures\Finance\FI_PostingFD.xml = DataStructures\Finance\FI_PostingFD.xml
+		DataStructures\Finance\FI_PrjClass.xml = DataStructures\Finance\FI_PrjClass.xml
+		DataStructures\Finance\FI_PrjItem.xml = DataStructures\Finance\FI_PrjItem.xml
 		DataStructures\Finance\JESetting.xml = DataStructures\Finance\JESetting.xml
 		DataStructures\Finance\JESettingCashFlow.xml = DataStructures\Finance\JESettingCashFlow.xml
 		DataStructures\Finance\JournalEntry.xml = DataStructures\Finance\JournalEntry.xml
@@ -153,6 +163,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF
 		DataStructures\Views\JournalEntryView.xml = DataStructures\Views\JournalEntryView.xml
 		DataStructures\Views\SalaryComputeView.xml = DataStructures\Views\SalaryComputeView.xml
 		DataStructures\Views\sql.sql = DataStructures\Views\sql.sql
+		DataStructures\Views\V_FI_FinModel.xml = DataStructures\Views\V_FI_FinModel.xml
+		DataStructures\Finance\V_FI_JournalEntry.xml = DataStructures\Finance\V_FI_JournalEntry.xml
 		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
 		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
 		DataStructures\Views\WriteOffForBorrow.sql = DataStructures\Views\WriteOffForBorrow.sql

@@ -8,6 +8,18 @@ namespace SmartOffice
 {
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
+        public enum emSex
+        {
+
+            [Value("M")]
+            [Description("男")]
+            Male,
+
+            [Value("F")]
+            [Description("女")]
+            Female,
+
+        }
 
         /// <summary>
         /// 银行及科目
@@ -92,6 +104,114 @@ namespace SmartOffice
             GSCNYSH2,
         }
 
+
+        /// <summary>
+        /// 户口性质
+        /// </summary>
+        public enum emRegistStatus
+        {
+
+            [Value("1")]
+            [Description("本地城镇")]
+            BDCZ,
+
+            [Value("2")]
+            [Description("本地农村")]
+            BDNC,
+
+            [Value("3")]
+            [Description("外埠城镇")]
+            WBCZ,
+
+            [Value("4")]
+            [Description("外埠农业")]
+            WBNY,
+
+            [Value("5")]
+            [Description("本市征地")]
+            BSZD,
+
+            [Value("6")]
+            [Description("港澳台人员")]
+            GATRY,
+
+            [Value("7")]
+            [Description("外籍人员")]
+            WJRY,
+
+        }
+
+        /// <summary>
+        /// 婚姻状况
+        /// </summary>
+        public enum emMaritalStatus
+        {
+
+            [Value("1")]
+            [Description("未婚")]
+            WH,
+
+            [Value("2")]
+            [Description("已婚")]
+            YH,
+
+            [Value("3")]
+            [Description("离异")]
+            LY,
+
+            [Value("4")]
+            [Description("丧偶")]
+            SO,
+
+        }
+
+        /// <summary>
+        /// 员工状态
+        /// </summary>
+        public enum emEmployeeStatus
+        {
+
+            [Value("O")]
+            [Description("未转正")]
+            OnTheJobNoConfirmed,
+
+            [Value("C")]
+            [Description("在职")]
+            OnTheJobConfirmed,
+
+            [Value("L")]
+            [Description("离职")]
+            LeaveJob,
+
+            [Value("E")]
+            [Description("其他")]
+            Else,
+
+        }
+
+        /// <summary>
+        /// 聘用形式
+        /// </summary>
+        public enum emEmployType
+        {
+
+            [Value("1")]
+            [Description("劳动")]
+            LD,
+
+            [Value("2")]
+            [Description("劳务（兼职）")]
+            LWJZ,
+
+            [Value("3")]
+            [Description("劳务（退休）")]
+            LWTX,
+
+            [Value("4")]
+            [Description("实习协议")]
+            SXXY,
+
+        }
 
         /// <summary>
         /// 权限类型
@@ -410,133 +530,6 @@ namespace SmartOffice
 
         }
 
-        public enum emSex
-        {
-
-            [Value("M")]
-            [Description("男")]
-            Male,
-
-            [Value("F")]
-            [Description("女")]
-            Female,
-
-        }
-
-        /// <summary>
-        /// 户口性质
-        /// </summary>
-        public enum emRegistStatus
-        {
-
-            [Value("1")]
-            [Description("本地城镇")]
-            BDCZ,
-
-            [Value("2")]
-            [Description("本地农村")]
-            BDNC,
-
-            [Value("3")]
-            [Description("外埠城镇")]
-            WBCZ,
-
-            [Value("4")]
-            [Description("外埠农业")]
-            WBNY,
-
-            [Value("5")]
-            [Description("本市征地")]
-            BSZD,
-
-            [Value("6")]
-            [Description("港澳台人员")]
-            GATRY,
-
-            [Value("7")]
-            [Description("外籍人员")]
-            WJRY,
-
-        }
-
-        /// <summary>
-        /// 婚姻状况
-        /// </summary>
-        public enum emMaritalStatus
-        {
-
-            [Value("1")]
-            [Description("未婚")]
-            WH,
-
-            [Value("2")]
-            [Description("已婚")]
-            YH,
-
-            [Value("3")]
-            [Description("离异")]
-            LY,
-
-            [Value("4")]
-            [Description("丧偶")]
-            SO,
-
-        }
-
-        /// <summary>
-        /// 员工状态
-        /// </summary>
-        public enum emEmployeeStatus
-        {
-            [Value("N")]
-            [Description("新入职")]
-            NewEntry,
-
-            [Value("O")]
-            [Description("未转正")]
-            OnTheJobNoConfirmed,
-
-            [Value("C")]
-            [Description("在职")]
-            OnTheJobConfirmed,
-
-            [Value("L")]
-            [Description("离职")]
-            LeaveJob,
-
-            [Value("W")]
-            [Description("离职待薪")]
-            LeaveJobWaitSalary,
-
-            [Value("E")]
-            [Description("其他")]
-            Else,
-
-        }
-
-        /// <summary>
-        /// 聘用形式
-        /// </summary>
-        public enum emEmployType
-        {
-
-            [Value("1")]
-            [Description("劳动")]
-            LD,
-
-            [Value("2")]
-            [Description("劳务（兼职）")]
-            LWJZ,
-
-            [Value("3")]
-            [Description("劳务（退休）")]
-            LWTX,
-
-            [Value("4")]
-            [Description("实习协议")]
-            SXXY,
-
-        }
         /// <summary>
         /// 金额数量管理
         /// </summary>
@@ -1533,6 +1526,302 @@ namespace SmartOffice
             [Value("M")]
             [Description("月")]
             Month
+        }
+        /// <summary>
+        /// 科目分类
+        /// </summary>
+        public enum emActType
+        {
+
+            [Value("P")]
+            [Description("资产")]
+            Property,
+
+            [Value("L")]
+            [Description("负债")]
+            Liabilities,
+
+            [Value("C")]
+            [Description("共同类")]
+            Common,
+
+            [Value("O")]
+            [Description("所有者权益")]
+            OwnersEquity,
+
+            [Value("S")]
+            [Description("成本")]
+            Cost,
+
+            [Value("G")]
+            [Description("损益")]
+            GainOrLoss,
+
+            [Value("B")]
+            [Description("表外")]
+            OffBalanceSheet,
+
+        }
+
+        /// <summary>
+        /// 科目特征
+        /// </summary>
+        public enum emActFeat
+        {
+
+            [Value("B")]
+            [Description("现金银行")]
+            CashBank,
+
+            [Value("Q")]
+            [Description("数量")]
+            Quantity,
+
+            [Value("C")]
+            [Description("客户")]
+            Client,
+
+            [Value("S")]
+            [Description("供应商")]
+            Supplier,
+
+            [Value("P")]
+            [Description("个人")]
+            Person,
+
+            [Value("G")]
+            [Description("一般")]
+            General,
+
+        }
+
+        /// <summary>
+        /// 余额方向
+        /// </summary>
+        public enum emBalaDire
+        {
+
+            [Value("B")]
+            [Description("两性")]
+            Both,
+
+            [Value("D")]
+            [Description("借方")]
+            Debit,
+
+            [Value("C")]
+            [Description("贷方")]
+            Credit,
+
+        }
+        /// <summary>
+        /// 凭证扩展分类
+        /// </summary>
+        public enum emJeExtType
+        {
+
+            [Value("G")]
+            [Description("普通凭证")]
+            GeneralJE,
+
+            [Value("L")]
+            [Description("损益结转")]
+            GainOrLoss,
+
+        }
+
+        /// <summary>
+        /// 入账期依据
+        /// </summary>
+        public enum emPostingBy
+        {
+
+            [Value("B")]
+            [Description("业务日期")]
+            Business,
+
+            [Value("F")]
+            [Description("财务日期s")]
+            Finance,
+
+        }
+
+        /// <summary>
+        /// 借贷方向
+        /// </summary>
+        public enum emDeCr
+        {
+
+            [Value("D")]
+            [Description("借方")]
+            Debit,
+
+            [Value("C")]
+            [Description("贷方")]
+            Credit,
+
+        }
+        /// <summary>
+        /// 业务单据类型
+        /// </summary>
+        public enum emBusinessObject
+        {
+
+            [Value("Borrow")]
+            [Description("借款单")]
+            Borrow,
+
+            [Value("BusinessTravel")]
+            [Description("差旅报销")]
+            BusinessTravel,
+
+            [Value("Reimbursement")]
+            [Description("费用报销")]
+            Reimbursement,
+
+            [Value("Payment")]
+            [Description("付款单")]
+            Payment,
+
+            [Value("PettyCash")]
+            [Description("备用金")]
+            PettyCash,
+
+            [Value("Repayment")]
+            [Description("还款单")]
+            Repayment,
+
+        }
+        /// <summary>
+        /// 凭证属性
+        /// </summary>
+        public enum emJE_property
+        {
+
+            [Value("N")]
+            [Description("无")]
+            Nothing,
+
+            [Value("R")]
+            [Description("收款")]
+            Receive,
+
+            [Value("D")]
+            [Description("付款")]
+            Disburse,
+
+        }
+        /// <summary>
+        /// 函数类型
+        /// </summary>
+        public enum emFxType
+        {
+
+            [Value("Am")]
+            [Description("金额公式")]
+            Amount,
+
+            [Value("Qt")]
+            [Description("数量公式")]
+            Quantity,
+
+            [Value("Dp")]
+            [Description("部门公式")]
+            Department,
+
+            [Value("Pj")]
+            [Description("辅助项公式")]
+            Prj,
+
+            [Value("Ct")]
+            [Description("客户公式")]
+            Customer,
+
+            [Value("Vd")]
+            [Description("供应商公式")]
+            Vendor,
+
+            [Value("Id")]
+            [Description("个人公式")]
+            Indivi,
+
+            [Value("Ac")]
+            [Description("科目公式")]
+            Account,
+
+            [Value("Dt")]
+            [Description("日期公式")]
+            Date,
+
+            [Value("FC")]
+            [Description("外币公式")]
+            ForeignCurrency,
+
+            [Value("Pb")]
+            [Description("公用公式")]
+            Public,
+
+        }
+        /// <summary>
+        /// 数据源
+        /// </summary>
+        public enum emDataSource
+        {
+
+            [Value("I")]
+            [Description("内部")]
+            In,
+
+            [Value("O")]
+            [Description("外部")]
+            Out,
+
+        }
+        /// <summary>
+        /// 凭证冲销类型
+        /// </summary>
+        public enum emJeRecType
+        {
+
+            [Value("G")]
+            [Description("普通凭证")]
+            General,
+
+            [Value("A")]
+            [Description("冲销凭证")]
+            Against,
+
+            [Value("V")]
+            [Description("核销凭证")]
+            Verification,
+
+        }
+        /// <summary>
+        /// 发票类型
+        /// </summary>
+        public enum emInvType
+        {
+
+            [Value("S")]
+            [Description("增值税专用发票")]
+            Special,
+
+            [Value("N")]
+            [Description("增值税普通发票")]
+            Normal,
+
+            [Value("M")]
+            [Description("结算单")]
+            Statement,
+
+            [Value("T")]
+            [Description("代垫、暂支单")]
+            Temporary,
+
+            [Value("O")]
+            [Description("其他")]
+            Other,
+
         }
     }
 }

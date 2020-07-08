@@ -233,6 +233,12 @@ define(function () {
                         filterConditions.push(searchCondition);
                     }
                     chooseListCriteria.Conditions = ConcatConditions(baseConditions, filterConditions);
+                    if (options.uniteCondtion) {//联合查询
+                        var conUnite = baseConditions[baseConditions.length - 1];
+                        conUnite.FieldName = self.currentSearchFieldName();
+                        conUnite.ConditionValue = self.currentFieldValue();
+                        chooseListCriteria.Conditions = baseConditions;
+                    }
                 }
 
 
@@ -263,7 +269,6 @@ define(function () {
         //返回已选中的行
         self.selectedLineEvent = function (line) {
             try {
-                self.closing(true);
                 var obj = null;
                 if (self.isSingle() === true) {
                     obj = ko.toJS(line);
@@ -272,7 +277,12 @@ define(function () {
                     arr.push(line);
                     obj = ko.toJS(arr);
                 }
-                options.selectedCallBack(obj);
+                var isClose = options.selectedCallBack(obj);
+                if (Common.Utilities.isEmpty(isClose) || isClose === true) {
+                    self.closing(true);
+                }
+                
+                
             } catch (e) {
                 app.message(e);
             }

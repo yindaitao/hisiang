@@ -679,6 +679,76 @@ var Enumerator = {
         { Code: "Hour", Value: "H", Name: "小时", },
         { Code: "Day", Value: "D", Name: "天", },
     ]),
+    emActType: ko.observableArray([
+        { Code: "Property", Value: "P", Name: "资产", },
+        { Code: "Liabilities", Value: "L", Name: "负债", },
+        { Code: "Common", Value: "C", Name: "共同类", },
+        { Code: "OwnersEquity", Value: "O", Name: "所有者权益", },
+        { Code: "Cost", Value: "S", Name: "成本", },
+        { Code: "GainOrLoss", Value: "G", Name: "损益", },
+        { Code: "OffBalanceSheet", Value: "B", Name: "表外", },
+    ]),
+
+    //科目特征
+    emActFeat: ko.observableArray([
+        { Code: "CashBank", Value: "B", Name: "现金银行", },
+        { Code: "Quantity", Value: "Q", Name: "数量", },
+        { Code: "Client", Value: "C", Name: "客户", },
+        { Code: "Supplier", Value: "S", Name: "供应商", },
+        { Code: "Person", Value: "P", Name: "个人", },
+        { Code: "General", Value: "G", Name: "一般", },
+    ]),
+
+    //余额方向
+    emBalaDire: ko.observableArray([
+        { Code: "Both", Value: "B", Name: "两性", },
+        { Code: "Debit", Value: "D", Name: "借方", },
+        { Code: "Credit", Value: "C", Name: "贷方", },
+    ]),
+    //借贷方向
+    emDeCr: ko.observableArray([
+        { Code: "Debit", Value: "D", Name: "借方", },
+        { Code: "Credit", Value: "C", Name: "贷方", },
+    ]),
+    //凭证扩展分类
+    emJeExtType: ko.observableArray([
+        { Code: "GeneralJE", Value: "G", Name: "普通凭证", },
+        { Code: "GainOrLoss", Value: "L", Name: "损益结转", },
+    ]),
+
+    //入账期依据
+    emPostingBy: ko.observableArray([
+        { Code: "Business", Value: "B", Name: "业务日期", },
+        { Code: "Finance", Value: "F", Name: "财务日期s", },
+    ]),
+    //业务单据类型
+    emBusinessObject: ko.observableArray([
+        { Code: "Borrow", Value: "Borrow", Name: "借款单", },
+        { Code: "BusinessTravel", Value: "BusinessTravel", Name: "差旅报销", },
+        { Code: "Reimbursement", Value: "Reimbursement", Name: "费用报销", },
+        { Code: "Payment", Value: "Payment", Name: "付款单", },
+        { Code: "PettyCash", Value: "PettyCash", Name: "备用金", },
+        { Code: "Repayment", Value: "Repayment", Name: "还款单", },
+    ]),
+    //凭证冲销类型
+    emJeRecType: ko.observableArray([
+        { Code: "General", Value: "G", Name: "普通凭证", },
+        { Code: "Against", Value: "A", Name: "冲销凭证", },
+        { Code: "Verification", Value: "V", Name: "核销凭证", },
+    ]),
+    //数据源
+    emDataSource: ko.observableArray([
+        { Code: "In", Value: "I", Name: "内部", },
+        { Code: "Out", Value: "O", Name: "外部", },
+    ]),
+    //发票类型
+    emInvType: ko.observableArray([
+        { Code: "Special", Value: "S", Name: "增值税专用发票", },
+        { Code: "Normal", Value: "N", Name: "增值税普通发票", },
+        { Code: "Statement", Value: "M", Name: "结算单", },
+        { Code: "Temporary", Value: "T", Name: "代垫、暂支单", },
+        { Code: "Other", Value: "O", Name: "其他", },
+    ]),
 
 };
 

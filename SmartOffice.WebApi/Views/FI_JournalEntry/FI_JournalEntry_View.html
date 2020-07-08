@@ -1,0 +1,249 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">财务凭证</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="FI_JournalEntry-frame">
+                        <div class="row">
+                            <!--<div class="row">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:showPrjEvent">辅助项</button>
+                            </div>-->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="col-md-6">
+                                        <div class="col-md-3">
+                                            <label class="control-label">凭证编号</label>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <input class="form-control input-xs" type="text" disabled placeholder="凭证编号" data-bind="value:FI_JournalEntry.DocEntry">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="col-md-3">
+                                            <label class="control-label">凭证日期</label>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <input class="form-control input-xs" type="text" disabled placeholder="凭证日期" data-bind="value:FI_JournalEntry.JeDateView">
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <!--<div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">扩展分类</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emJeExtType
+                                                        ,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:FI_JournalEntry.JeExtType
+                                                        ,optionsCaption:'请选择'
+                                                        ,enable:false" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">冲销类型</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emJeRecType
+                                                        ,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:FI_JournalEntry.JeRecType
+                                                        ,optionsCaption:'请选择'
+                                                        ,enable:false" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>-->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-md-3">
+                                        <label class="control-label">摘要</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <input class="form-control input-xs" type="text" placeholder="摘要" data-bind="value:FI_JournalEntry.Abstract">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-md-3">
+                                        <label class="control-label">附件数</label>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <input class="form-control input-xs" type="text" placeholder="附件数" data-bind="value:FI_JournalEntry.JeBills">
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+
+                                <div class="row">
+                                    <div class="row">
+                                        <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                            <li class="active">
+                                                <a href="#HtmlStringTemplate-bankinfoes-tabinfo">行</a>
+                                            </li>
+                                        </ul>
+
+                                        <div class="tab-content">
+                                            <div id="HtmlStringTemplate-bankinfoes-tabinfo" class="tab-pane fade in active">
+                                                <div class="panel-tab">
+                                                    <div class="row">
+                                                        <hr />
+                                                        <div id="HtmlStringTemplate-gridview" class="FI_JournalEntry_Line-gridview">
+                                                            <table>
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th width="30">#</th>
+                                                                        <th width="260">摘要</th>
+                                                                        <th width="80">科目代码</th>
+                                                                        <th width="200">科目名称</th>
+                                                                        <th width="80">借方金额</th>
+                                                                        <th width="80">贷方金额</th>
+                                                                        <th width="80" data-field="CashFlow">现金流</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody id="_tbody" data-bind="foreach:FI_JournalEntry.FI_JournalEntry_Lines">
+                                                                    <tr data-bind="event:{click:$parent.rowSelectEvent.bind($data,$data,null)}">
+                                                                        <th width="30" data-bind="text:$index()+1"></th>
+                                                                        <td width="260">
+                                                                            <input type="text" class="input-xs" data-bind="value:Abstract,valueUpdate:'afterkeydown'" />
+                                                                        </td>
+                                                                        <td width="80">
+                                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AcctName-'+($index()+1)
+                                                                                   ,bindField:ActCode
+                                                                                   ,bindTitle:'科目'
+                                                                                   ,selectEvent:$parent.selectActCodeEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeActCodeEvent.bind($data,$data)
+                                                                                   ">
+                                                                            </my-inputselectbox>
+                                                                            <!--<input type="text" class="input-xs" data-bind="value:AcctCode,valueUpdate:'afterkeydown'">-->
+                                                                        </td>
+                                                                        <td width="200">
+                                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AcctName-'+($index()+1)
+                                                                                   ,bindField:ActName
+                                                                                   ,bindTitle:'科目'
+                                                                                   ,selectEvent:$parent.selectActCodeEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeActCodeEvent.bind($data,$data)
+                                                                                   ">
+                                                                            </my-inputselectbox>
+                                                                            <!--<input type="text" class="input-xs" data-bind="value:AcctName,valueUpdate:'afterkeydown'">-->
+                                                                        </td>
+                                                                        <td width="80">
+                                                                            <input type="text" class="input-xs" data-bind="value:Debit,valueUpdate:'afterkeydown'" />
+                                                                        </td>
+                                                                        <td width="80">
+                                                                            <input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown'" />
+                                                                        </td>
+                                                                        <td width="80">
+                                                                            <a data-bind="text:FI_JournalEntry_Prjs().length > 0 || IsPrj() === 'Yes'?'现金流':'',click:$parent.showPrjEvent.bind($data,$data,null)"></a>
+                                                                            <!--<a data-bind="text:'现金流',click:$parent.showPrjEvent.bind($data,$data,null)"></a>-->
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                                <tfoot>
+                                                                    <tr>
+                                                                        <td colspan="4"></td>
+                                                                        <td data-bind="text:sum.DebitTotal"></td>
+                                                                        <td data-bind="text:sum.CreditTotal"></td>
+                                                                    </tr>
+                                                                </tfoot>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-1">
+                                            <label class="control-label">现金流</label>
+                                        </div>
+                                        <div class="col-md-11">
+                                            <input class="form-control input-xs" disabled type="text" placeholder="现金流" data-bind="value:FI_JournalEntry.Prjs">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-1">
+                                            <label class="control-label">备注</label>
+                                        </div>
+                                        <div class="col-sm-11">
+                                            <textarea class="form-control input-xs" rows="4" data-bind="value:FI_JournalEntry.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-1">
+                                            <label class="control-label">制单人</label>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <input class="form-control input-text input-xs" placeholder="制单人" data-bind="value:FI_JournalEntry.TallyerName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            <!--<div class="row">
+
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">创建人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:FI_JournalEntry.Creator,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">创建时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:FI_JournalEntry.CreateDate,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">修改人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:FI_JournalEntry.Updator,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">修改时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:FI_JournalEntry.UpdateDate,disable:true">
+                                    </div>
+                                </div>
+                            </div>-->
+                        </div>
+                    </div>
+                    <div class="viewform-footer">
+                        <!--ko if:Common.Utilities.isEmpty(FI_JournalEntry.Creator()) -->
+                        <button type="button" class="btn btn-success" data-bind="click:saveEvent,visible:isSave">提交到财务系统</button>
+                        <!-- /ko -->
+                        <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

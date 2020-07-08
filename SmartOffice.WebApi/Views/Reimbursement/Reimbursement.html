@@ -22,7 +22,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                                 <!-- ko if:(Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close'&&Reimbursement.Canceled()==='No') -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:jouranlAccountEvent">凭证</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:jouranlAccountEvent">记账</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- /ko -->
                                 <!-- ko if:Reimbursement.IsWaitInvoice()==='Yes'-->
@@ -35,12 +35,16 @@
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
                                 <!-- ko if:Reimbursement.Canceled()==="No" -->
-                                <!-- ko if: (Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open')-->
+                                <!-- ko if: (Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open' && Reimbursement.IsJE() ==='No')-->
                                 <span class="label label-success label-tag-lg">未完结</span>
                                 <!-- /ko -->
-                                <!-- ko if: (Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close')-->
+                                <!-- ko if: (Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close' && Reimbursement.IsJE() ==='No')-->
                                 <span class="label label-success label-tag-lg">已完结</span>
+
                                 <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- ko if: (Reimbursement.IsJE() ==='Yes')-->
+                                <span class="label label-success label-tag-lg">已记账</span>
                                 <!-- /ko -->
                                 <!--ko if:Reimbursement.ApprovalCount()>=2 -->
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:Reimbursement.ApprovalCount()"></span>次审批</span>

@@ -1,0 +1,81 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">现金流项目</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="FI_JournalEntry_Prj-frame">
+                        <div class="row">
+                            <div class="col-sm-3" data-bind="visible:isSave()==='New'">
+                                <button class="btn btn-default btn-xs" data-bind="click:newEvent">添加</button>
+                                <button class="btn btn-default btn-xs" data-bind="click:deleteEvent">删除</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="JEPrj-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="60" data-field="PrjName">辅助项</th>
+                                            <th width="160" data-field="PrjName">辅助项名称</th>
+                                            <th width="160" data-field="PrjClassName">辅助项类别</th>
+
+                                            <th width="120" data-field="Remarks">备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:FI_JournalEntry_Prj">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <td width="60">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CashItem-'+($index()+1)
+                                                                                   ,bindField:PrjCode
+                                                                                   ,bindTitle:'代码'
+                                                                                   ,selectEvent:$parent.selectCashItemEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeCashItemEvent.bind($data,$data)
+                                                                                   ">
+                                                </my-inputselectbox>
+                                                <!--<input type="text" placeholder="辅助项" class="form-control input-sm"
+                                                       data-bind="value:PrjName,valueUpdate: 'afterkeydown'">-->
+                                            </td>
+                                            <td width="160">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CashItem-'+($index()+1)
+                                                                                   ,bindField:PrjName
+                                                                                   ,bindTitle:'名称'
+                                                                                   ,selectEvent:$parent.selectCashItemEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeCashItemEvent.bind($data,$data)
+                                                                                   ">
+                                                </my-inputselectbox>
+                                            </td>
+                                            <td width="160">
+                                                <input type="text" placeholder="辅助项类别" class="form-control input-sm"
+                                                       data-bind="value:PrjClassName,valueUpdate: 'afterkeydown'">
+                                            </td>
+                                            <td width="120">
+                                                <input type="text" placeholder="备注" class="form-control input-sm"
+                                                       data-bind="value:Remarks,valueUpdate: 'afterkeydown'">
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
