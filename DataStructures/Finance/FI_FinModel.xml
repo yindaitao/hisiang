@@ -62,7 +62,7 @@
         </ValidDataType>
       </Field>
       <Field Name="PostingBy" Description="入账期依据" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="PostingBy" Description="入账期依据" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="BusinessObjectDateField" ShowField="Name" LeftField="PostingBy,BusinessObject"  RightField="Field"/>
+      <Field Name="PostingByName" Description="入账期依据" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="BusinessObjectDateField" ShowField="Name" LeftField="PostingBy,BaseType"  RightField="Field,BusinessObject"/>
       <Field Name="Abstract" Description="摘要" DbType="nvarchar" PSize="150" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="AbstractForm" Description="摘要取数公式" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
       

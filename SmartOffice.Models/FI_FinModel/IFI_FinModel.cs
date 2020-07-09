@@ -87,6 +87,11 @@ namespace SmartOffice.Models
         System.String  PostingBy { get; set; }
         
         /// <summary>
+        /// 入账期依据
+        /// </summary>
+        System.String  PostingByName { get; set; }
+        
+        /// <summary>
         /// 摘要
         /// </summary>
         System.String  Abstract { get; set; }

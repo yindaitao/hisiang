@@ -220,7 +220,7 @@
                                                         <div class="row">
                                                             <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
                                                             <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
-
+                                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:insertLineEvent">插入行</button>
                                                         </div>
                                                         <hr />
                                                         <div id="HtmlStringTemplate-gridview" class="FI_FinModel_Posting-gridview">
@@ -229,6 +229,8 @@
                                                                     <tr>
                                                                         <th width="30">#</th>
                                                                         <th width="160">摘要</th>
+                                                                        <th width="40">排序</th>
+                                                                        <th width="80">科目代码</th>
                                                                         <th width="120">科目代码</th>
                                                                         <th width="80">借贷方向</th>
                                                                         <th width="100">金额</th>
@@ -243,23 +245,36 @@
                                                                     <tr>
                                                                         <th width="30" data-bind="text:$index()+1"></th>
                                                                         <td width="160">
-                                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AbstractView-'+($index()+1)
+                                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AbstractView-'+($index()+1)
                                                                                    ,bindField:AbstractView
                                                                                    ,bindTitle:'摘要'
                                                                                    ,selectEvent:$parent.selectLineAbstractEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeLineAbstractEvent.bind($data,$data)
                                                                                    ,enable: $parent.OrderEdit()">
-                                                                                </my-inputselectbox>
+                                                                            </my-inputselectbox>
                                                                         </td>
-                                                                        <td width="120">
-                                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ActView-'+($index()+1)
-                                                                                   ,bindField:ActView
-                                                                                   ,bindTitle:'科目'
+                                                                        <td width="100">
+                                                                            <input type="text" class="input-xs" data-bind="value:VisibleOrder,valueUpdate:'afterkeydown'" />
+                                                                        </td>
+                                                                        <td width="80">
+                                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ActView-'+($index()+1)
+                                                                                   ,bindField:ActCode
+                                                                                   ,bindTitle:'科目代码'
                                                                                    ,selectEvent:$parent.selectLineActEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeLineActEvent.bind($data,$data)
                                                                                     ,focus:$parent.FromFocus.bind('ActFromEdit','ActFromEdit')
                                                                                    ,enable: $parent.OrderEdit()">
-                                                                                </my-inputselectbox>
+                                                                            </my-inputselectbox>
+                                                                        </td>
+                                                                        <td width="120">
+                                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ActView-'+($index()+1)
+                                                                                   ,bindField:ActView
+                                                                                   ,bindTitle:'科目名称'
+                                                                                   ,selectEvent:$parent.selectLineActEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeLineActEvent.bind($data,$data)
+                                                                                    ,focus:$parent.FromFocus.bind('ActFromEdit','ActFromEdit')
+                                                                                   ,enable: $parent.OrderEdit()">
+                                                                            </my-inputselectbox>
                                                                         </td>
                                                                         <td width="80">
                                                                             <select class="form-control input-xs"
@@ -272,24 +287,24 @@
                                                                             <input type="text" class="input-xs" data-bind="value:PrjCodeFrom,valueUpdate:'afterkeydown',event:{focus:$parent.FromFocus.bind('PrjFromEdit','PrjFromEdit')}" />
                                                                         </td>
                                                                         <td width="120">
-                                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CustomView-'+($index()+1)
+                                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CustomView-'+($index()+1)
                                                                                    ,bindField:CustomView
                                                                                    ,bindTitle:'客户'
                                                                                    ,selectEvent:$parent.selectCustomEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeCustomEvent.bind($data,$data)
                                                                                    ,focus:$parent.FromFocus.bind('CustomFromEdit','CustomFromEdit')
                                                                                    ,enable: $parent.OrderEdit()">
-                                                                                </my-inputselectbox>
+                                                                            </my-inputselectbox>
                                                                         </td>
                                                                         <td width="120">
-                                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VendorView-'+($index()+1)
+                                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VendorView-'+($index()+1)
                                                                                    ,bindField:VendorView
                                                                                    ,bindTitle:'供应商'
                                                                                    ,selectEvent:$parent.selectVendorEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeVendorEvent.bind($data,$data)
                                                                                     ,focus:$parent.FromFocus.bind('VendorFromEdit','VendorFromEdit')
                                                                                    ,enable: $parent.OrderEdit()">
-                                                                                </my-inputselectbox>
+                                                                            </my-inputselectbox>
                                                                         </td>
                                                                         <td width="100">
                                                                             <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
