@@ -515,7 +515,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                     self.Reimbursement.UIStatus("Modify");
                     self.Reimbursement.UpdatorId(app.user.userId());
                     self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
-                    Common.Utilities.ajax("api/Reimbursement/Save", ko.toJSON(self.Reimbursement),
+                    Common.Utilities.ajax("api/Reimbursement/SaveRemarks", ko.toJSON(self.Reimbursement),
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {

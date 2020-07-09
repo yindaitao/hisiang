@@ -24,7 +24,7 @@
                                 <!-- ko if:(Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close'&&Reimbursement.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:jouranlAccountEvent">记账</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保存备注</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:Save,enable:isSave">保存备注</button>
                                 <!-- /ko -->
                                 <!-- ko if:Reimbursement.IsWaitInvoice()==='Yes'-->
                                 <button type="button" class="btn btn-warning btn-sm" data-bind="click:InvoiceUploaderEvent">保存发票信息</button>
