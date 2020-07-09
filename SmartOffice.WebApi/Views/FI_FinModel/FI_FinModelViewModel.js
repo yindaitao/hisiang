@@ -270,7 +270,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             self.FI_FinModel_PostingGridView.addRow({
                                 DocEntry: self.FI_FinModel.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.FI_FinModel.FI_FinModel_Postings().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.FI_FinModel.FI_FinModel_Postings().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.FI_FinModel.FI_FinModel_Postings().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
