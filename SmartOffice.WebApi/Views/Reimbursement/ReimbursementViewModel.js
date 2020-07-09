@@ -201,6 +201,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                             var uiStatus = self.Reimbursement.UIStatus();
                             var status = self.Reimbursement.Status();
 
+                            console.log(self.Reimbursement.UIStatus());
+
                             self.Reimbursement.ReimbursementAmount(self.sum.costAmountTotal());
                             self.Reimbursement.WriteOffAmount(self.sum.writeOffAmountTotal());
                             self.Reimbursement.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
@@ -479,6 +481,41 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                     });
 
                     Common.Utilities.ajax("api/Reimbursement/Save", ko.toJSON(self.Reimbursement),
+                        //执行成功
+                        function (response) {
+                            if (response.RecordCount >= 1) {
+                                console.log("保存");
+                                dataloading(response.data.DocEntry);
+                                if (options.Method === "Search") {
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
+                                }
+                                else {
+                                    options.Models.splice(0, 0, new myModel.Borrow(response.data));
+                                    self.isSave(false);
+                                }
+                                toastr.success('保存成功!');
+                                app.loading(false);
+                            }
+                            else {
+                                app.message(response.data);
+                            }
+                        },
+                        //执行错误
+                        function (e) {
+                            app.message(e);
+                        }
+                    );
+
+                }
+
+                //凭单备注，其他提示单独保存
+                self.Save = function () {
+                    self.Reimbursement.UIStatus("Modify");
+                    self.Reimbursement.UpdatorId(app.user.userId());
+                    self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
+                    Common.Utilities.ajax("api/Reimbursement/SaveRemarks", ko.toJSON(self.Reimbursement),
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {

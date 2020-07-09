@@ -99,6 +99,27 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 保存凭单备注，其他提示
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Reimbursement/SaveRemarks")]
+        public WebApiResponse SaveRemarks(Reimbursement Entity)
+        {
+            try
+            {
+                var manager = new ReimbursementManager();
+                return manager.SaveRemarks(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>
