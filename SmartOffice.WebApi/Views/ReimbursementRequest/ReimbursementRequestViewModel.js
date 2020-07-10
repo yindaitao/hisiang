@@ -121,6 +121,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 {
                                     CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
                                     self.ReimbursementRequest.Remarks(options.baseObject.RemarksText);
+                                    self.ReimbursementRequest.OperatingRemarks(options.baseObject.detailRemark);
                                     if (options.baseObject.FromType === "Common") {
                                         self.ReimbursementRequest.ReimbursementType("Share");
                                         self.ReimbursementRequest.ShareType("Part");
@@ -180,8 +181,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         if (options.baseObject.FromType === "Private") {
                                             let strRemark = item["员工"] + ":" + totalAmount + "   ,";
                                             strRemark = strRemark.toString().substr(0, strRemark.length - 1);
-                                            strRemark = self.ReimbursementRequest.Remarks() + "   " + strRemark;
-                                            self.ReimbursementRequest.Remarks(strRemark);
+                                            strRemark = self.ReimbursementRequest.OperatingRemarks() + "   " + strRemark;
+                                            self.ReimbursementRequest.OperatingRemarks(strRemark);
                                         }
                                     });
 
