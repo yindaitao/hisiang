@@ -207,17 +207,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SolutionName"); }
             set { this.SetPropertyValue<System.String>("SolutionName", value); }
         }
-        
+
         /// <summary>
         /// 顺序号
         /// </summary>
         [PropertyMapping(FieldName = "VisOrder", DbType = typeof(Int32))]
-        public System.Int32 VisOrder
+        public System.Int32 VisibleOrder
         {
-            get { return this.GetPropertyValue<System.Int32>("VisOrder"); }
-            set { this.SetPropertyValue<System.Int32>("VisOrder", value); }
+            get { return this.GetPropertyValue<System.Int32>("VisibleOrder"); }
+            set { this.SetPropertyValue<System.Int32>("VisibleOrder", value); }
         }
-        
+
         /// <summary>
         /// 字段名称
         /// </summary>

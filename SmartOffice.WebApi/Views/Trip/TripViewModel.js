@@ -230,7 +230,7 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
                             var obj = {
                                 DocEntry: self.Trip.DocEntry(),
                                 LineNum: lineNum,
-                                VisOrder: lineNum,
+                                VisibleOrder: lineNum,
                                 UIStatus: "New"
                             };
                             self.TripCompanionGridView.addRow(obj);

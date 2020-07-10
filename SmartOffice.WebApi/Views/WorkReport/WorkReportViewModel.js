@@ -273,7 +273,7 @@ define(['Enumerator', 'WorkReportModel'],
                             self.WorkReportLineGridView.addRow({
                                 DocEntry: self.WorkReport.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.WorkReport.WorkReportLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.WorkReport.WorkReportLines().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.WorkReport.WorkReportLines().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {

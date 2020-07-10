@@ -211,7 +211,7 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                             self.JESettingLineGridView.addRow({
                                 JECode: self.JESetting.JECode(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.JESetting.JESettingLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.JESetting.JESettingLines().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.JESetting.JESettingLines().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {

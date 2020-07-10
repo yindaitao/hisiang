@@ -482,7 +482,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
                                         self.CollectionLineGridView.addRow({
                                             DocEntry: self.Collection.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.Collection.CollectionSources().concat(DeleteDataList)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.Collection.CollectionSources().concat(DeleteDataList)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.Collection.CollectionSources().concat(DeleteDataList)),
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
                                             Amount: selectedData.Amount,

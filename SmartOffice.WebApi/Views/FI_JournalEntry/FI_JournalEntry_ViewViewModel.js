@@ -266,7 +266,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                             self.FI_JournalEntry_LineGridView.addRow({
                                 DocEntry: self.FI_JournalEntry.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.FI_JournalEntry.FI_JournalEntry_Lines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.FI_JournalEntry.FI_JournalEntry_Lines().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.FI_JournalEntry.FI_JournalEntry_Lines().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {

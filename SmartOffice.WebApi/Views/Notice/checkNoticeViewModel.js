@@ -377,7 +377,7 @@ define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
                             self.NoticeLineGridView.addRow({
                                 DocEntry: self.Notice.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Notice.NoticeLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Notice.NoticeLines().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Notice.NoticeLines().concat(DeleteDataList)),
                                 isRead: 'N',
                                 UIStatus: "New"
                             });
@@ -619,7 +619,7 @@ define(['Enumerator', 'NoticeModel', 'NoticeListViewModel'],
                                                                             self.NoticeLineGridView.addRow({
                                                                                 DocEntry: self.Notice.DocEntry(),
                                                                                 LineNum: Common.Utilities.GetNextLineNum(self.Notice.NoticeLines().concat(DeleteDataList)),
-                                                                                VisOrder: Common.Utilities.GetNextLineNum(self.Notice.NoticeLines().concat(DeleteDataList)),
+                                                                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Notice.NoticeLines().concat(DeleteDataList)),
                                                                                 UIStatus: "New",
                                                                                 InvCompanyId: item.InvCompanyId,
                                                                                 InvCompanyName: item.InvCompanyName,

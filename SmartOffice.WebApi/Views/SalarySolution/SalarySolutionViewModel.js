@@ -146,7 +146,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                             self.SalaryAuthorGridView.addRow({
                                                 DocEntry: self.SalarySolution.DocEntry(),
                                                 LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
-                                                VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
+                                                VisibleOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
                                                 UIStatus: "New",
                                                 UserId: app.user.userId(),
                                                 UserName: app.user.userName()
@@ -452,7 +452,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                     self.SalaryAuthorGridView.addRow({
                         DocEntry: self.SalarySolution.DocEntry(),
                         LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
-                        VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
+                        VisibleOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
                         UIStatus: "New",
                         UserId: app.user.userId(),
                         UserName: app.user.userName()
@@ -470,7 +470,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                             self.SalarySolutionGridView.addRow({
                                 DocEntry: self.SalarySolution.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -527,7 +527,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                                     self.SalarySolutionGridView.addRow({
                                                         DocEntry: self.SalarySolution.DocEntry(),
                                                         LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
-                                                        VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
+                                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
                                                         InvOrganizationCode: item.OrganizationCode,
                                                         InvOrganizationName: item.OrganizationName,
                                                         EmployeeId: item.EmployeeId,
@@ -654,7 +654,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                         var newLine = self.SalarySolutionGridView.addRow({
                                             DocEntry: self.SalarySolution.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
 
                                             UIStatus: "New"
                                         });
@@ -726,7 +726,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                             self.SalaryAuthorGridView.addRow({
                                 DocEntry: self.SalarySolution.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {

@@ -254,7 +254,7 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                     var obj = {
                         ScheduleCode: self.Schedule.ScheduleCode(),
                         LineNum: lineNum,
-                        VisOrder: lineNum,
+                        VisibleOrder: lineNum,
                         ObjType: "Schedule",
                         Version: 1,
                         Remarks: null,
@@ -272,7 +272,7 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                     var obj = {
                         ScheduleCode: self.Schedule.ScheduleCode(),
                         LineNum: lineNum,
-                        VisOrder: lineNum,
+                        VisibleOrder: lineNum,
                         ObjType: "Schedule",
                         Version: 1,
                         Remarks: null,

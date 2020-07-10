@@ -421,7 +421,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                             self.ReceiptInvoiceRequestLineGridView3.addRow({
                                 DocEntry: self.ReceiptInvoiceRequest.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestInvoiceItems().concat(DeleteDataList3)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestInvoiceItems().concat(DeleteDataList3)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestInvoiceItems().concat(DeleteDataList3)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -598,7 +598,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                                                                     self.ReceiptInvoiceRequestLineGridView3.addRow({
                                                                                         DocEntry: self.ReceiptInvoiceRequest.DocEntry(),
                                                                                         LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestDividingLines().concat(DeleteDataList3)),
-                                                                                        VisOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestDividingLines().concat(DeleteDataList3)),
+                                                                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestDividingLines().concat(DeleteDataList3)),
                                                                                         //InvCompanyCode: item.CompanyId,
                                                                                         //InvCompanyName: item.CompanyName,
                                                                                         InvOrganizationCode: item.OrganizationCode,
@@ -682,7 +682,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                         var newLine = self.ReceiptInvoiceRequestLineGridView3.addRow({
                                             DocEntry: self.ReceiptInvoiceRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestDividingLines().concat(DeleteDataList3)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestDividingLines().concat(DeleteDataList3)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.ReceiptInvoiceRequest.ReceiptInvoiceRequestDividingLines().concat(DeleteDataList3)),
                                             Count: parseFloat(line["数量"]),
                                             Amount: parseFloat(line["金额"].replace(',', '')),
                                             DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
