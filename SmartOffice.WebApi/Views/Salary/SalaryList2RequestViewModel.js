@@ -1541,7 +1541,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 } else if (selectedData.FieldCode === 'O' || selectedData.FieldCode === 'P') {
                                     FYType = "公积金";
                                 }
-                                RemarksText = "【" + self.currentYearMonth() + FYType + "】" ;//+ RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
+                                RemarksText = "【" + self.currentYearMonth() + FYType + "】";//+ RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
                                 RemarksText1 = "【" + self.currentYearMonth() + FYType + "】";// + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
                                 try {
                                     app.loading(true);
@@ -1789,6 +1789,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     var retRD = Common.Utilities.ajaxAsync("api/Salary/GetRemarkDetail", { SolutionId: "", Year: self.currentYearMonth().toString().split('-')[0], Month: self.currentYearMonth().toString().split('-')[1], CompanyId: app.user.company(), InvCompanyId: self.currentInvCompanyId(), FieldCode: FieldCode, SalaryType: self.currentSalaryType() });
                                     if (retRD.RecordCount > 0) {
                                         detailRemark = retRD.data.NormalRemark;
+                                        console.log()
                                     }
                                 }
 
@@ -1807,7 +1808,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 };
                                 var searchRequest = Common.Utilities.ajaxAsync("api/ReimbursementRequest/GetRecords", criteria);
                                 if (searchRequest.RecordCount <= 0) {
-                                    self.OpenRequestForm(obj, Arr, RequestRemark + detailRemark, CTCode, CTName, RTCode, RTName, Type, self.currentInvCompanyId(), self.currentInvCompanyName(), IsRemarkDetail, "Common", null);
+                                    self.OpenRequestForm(obj, Arr, RequestRemark, detailRemark, CTCode, CTName, RTCode, RTName, Type, self.currentInvCompanyId(), self.currentInvCompanyName(), IsRemarkDetail, "Common", null);
                                 } else {
                                     toastr.error(self.currentYearMonth() + "," + Arr[0]["公司"] + "," + Arr[0]["CostTypeName"] + "已添加报销单");
                                 }
@@ -1859,7 +1860,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                         };
                                         var searchRequest1 = Common.Utilities.ajaxAsync("api/ReimbursementRequest/GetRecords", criteria1);
                                         if (searchRequest1.RecordCount <= 0) {
-                                            self.OpenRequestForm(obj, Arr, RequestRemark + detailRemark, CTCode, CTName, RTCode, RTName, Type, self.currentInvCompanyId(), self.currentInvCompanyName(), IsRemarkDetail, "Private", BelongToUsers.data[0]);
+                                            self.OpenRequestForm(obj, Arr, RequestRemark, detailRemark, CTCode, CTName, RTCode, RTName, Type, self.currentInvCompanyId(), self.currentInvCompanyName(), IsRemarkDetail, "Private", BelongToUsers.data[0]);
                                         } else {
                                             toastr.error("【私人记账】" + self.currentYearMonth() + "," + Arr[0]["公司"] + "," + Arr[0]["CostTypeName"] + ",挂账人【" + BelongToUsers.data[0].EmployeeName + "】已添加报销单");
                                         }
@@ -1891,7 +1892,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                             };
                                             var searchRequest1 = Common.Utilities.ajaxAsync("api/ReimbursementRequest/GetRecords", criteria1);
                                             if (searchRequest1.RecordCount <= 0) {
-                                                self.OpenRequestForm(obj, SameBelongUser, RequestRemark+ detailRemark, CTCode, CTName, RTCode, RTName, Type, self.currentInvCompanyId(), self.currentInvCompanyName(), IsRemarkDetail, "Private", itm);
+                                                self.OpenRequestForm(obj, SameBelongUser, RequestRemark, detailRemark, CTCode, CTName, RTCode, RTName, Type, self.currentInvCompanyId(), self.currentInvCompanyName(), IsRemarkDetail, "Private", itm);
                                             } else {
                                                 toastr.error("【私人记账】" + self.currentYearMonth() + "," + Arr[0]["公司"] + "," + Arr[0]["CostTypeName"] + ",挂账人【" + itm.EmployeeName + "】已添加报销单");
                                             }
@@ -1907,7 +1908,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 };
 
                 //打开报销单、填写内容
-                self.OpenRequestForm = function (obj, AimArrData, RemarksText, CTCode, CTName, RTCode, RTName, Type, InvComCode, InvComName, IsRemarkDetail, FromType, BelongUsers) {
+                self.OpenRequestForm = function (obj, AimArrData, RemarksText, detailRemark, CTCode, CTName, RTCode, RTName, Type, InvComCode, InvComName, IsRemarkDetail, FromType, BelongUsers) {
                     try {
                         var args = {
                             app: app,
@@ -1916,7 +1917,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             BusinessObjectType: requirejs('ReimbursementRequestViewModel'),
                             html: 'Views/ReimbursementRequest/ReimbursementRequest.html',
                             Models: ko.observableArray([]),
-                            baseObject: { Data: AimArrData, RemarksText: RemarksText, RqDate: self.currentYearMonth(), CTCode: CTCode, CTName: CTName, RTCode: RTCode, RTName: RTName, Type: Type, InvComCode: InvComCode, InvComName: InvComName, IsRemarkDetail: IsRemarkDetail, FromType: FromType, BelongUsers: BelongUsers },
+                            baseObject: { Data: AimArrData, RemarksText: RemarksText, detailRemark: detailRemark, RqDate: self.currentYearMonth(), CTCode: CTCode, CTName: CTName, RTCode: RTCode, RTName: RTName, Type: Type, InvComCode: InvComCode, InvComName: InvComName, IsRemarkDetail: IsRemarkDetail, FromType: FromType, BelongUsers: BelongUsers },
                             baseFrom: "SalaryList",
                             callback: function (DocEntry) {
                                 self.SaveSalaryStatusEntity.SolutionId(self.currentSolutionId());
