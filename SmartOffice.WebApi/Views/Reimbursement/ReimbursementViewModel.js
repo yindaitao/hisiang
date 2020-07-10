@@ -579,7 +579,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                             self.ReimbursementLineGridView3.addRow({
                                 DocEntry: self.Reimbursement.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
                                 InvCompanyCode: app.user.company(),
                                 InvCompanyName: app.user.companyname(),
                                 DocDate: (new Date()).format("yyyy-MM-dd"),
@@ -784,7 +784,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                                                                                     self.ReimbursementLineGridView3.addRow({
                                                                                         DocEntry: self.Reimbursement.DocEntry(),
                                                                                         LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
-                                                                                        VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
+                                                                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
                                                                                         //InvCompanyCode: item.CompanyId,
                                                                                         //InvCompanyName: item.CompanyName,
                                                                                         InvOrganizationCode: item.OrganizationCode,
@@ -865,7 +865,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                                         var newLine = self.ReimbursementLineGridView3.addRow({
                                             DocEntry: self.Reimbursement.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
                                             Count: parseFloat(line["数量"]),
                                             Amount: parseFloat(line["金额"].replace(',', '')),
                                             DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),

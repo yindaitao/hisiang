@@ -272,7 +272,7 @@ define(['Enumerator', 'PunishModel'],
                             self.PunishLineGridView.addRow({
                                 DocEntry: self.Punish.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Punish.PunishLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Punish.PunishLines().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Punish.PunishLines().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {

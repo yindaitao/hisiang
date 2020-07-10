@@ -243,7 +243,7 @@ define(['Enumerator', 'AuthorityModel'],
                             self.AuthorityLineGridView.addRow({
                                 AuthCode: self.Authority.AuthCode(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Authority.AuthorityUserLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Authority.AuthorityUserLines().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Authority.AuthorityUserLines().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {

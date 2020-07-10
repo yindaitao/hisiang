@@ -590,7 +590,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
 
                         //        self.ContactGridView.addRow({
                         //            CustCode: self.Customer.CustCode(),
-                        //            VisOrder: Common.Utilities.GetNextLineNum(self.ContactList().concat(ContactDeleteDataList)),
+                        //            VisibleOrder: Common.Utilities.GetNextLineNum(self.ContactList().concat(ContactDeleteDataList)),
                         //            UIStatus: "New"
                         //        });
                         //    } catch (e) {
@@ -657,7 +657,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                 var newLine = self.CustomerInvoiceGridView.addRow({
                                     //CustCode: self.Customer.CustCode(),
                                     LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerInvoices().concat(InvoiceDeleteDataList)),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerInvoices().concat(InvoiceDeleteDataList)),
+                                    VisibleOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerInvoices().concat(InvoiceDeleteDataList)),
                                     UIStatus: "New"
                                 });
                                 self.CustomerInvoicesSelectedRowEvent(newLine);
@@ -805,7 +805,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                 var newLine = self.CustomerConsigneeGridView.addRow({
                                     //CustCode: self.Customer.CustCode(),
                                     LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerConsignees().concat(ConsigneeDeleteDataList)),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerConsignees().concat(ConsigneeDeleteDataList)),
+                                    VisibleOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerConsignees().concat(ConsigneeDeleteDataList)),
                                     UIStatus: "New"
                                 });
                                 self.CustomerConsigneesSelectedRowEvent(newLine);
@@ -910,7 +910,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                 self.CustomerPropertyGridView.addRow({
                                     //CustCode: self.Customer.CustCode(),
                                     LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerProperties().concat(PropertyDeleteDataList)),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerProperties().concat(PropertyDeleteDataList)),
+                                    VisibleOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerProperties().concat(PropertyDeleteDataList)),
                                     UIStatus: "New"
                                 });
                             } catch (e) {
@@ -953,7 +953,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                 self.CustomerUploadGridView.addRow({
                                     //CustCode: self.Customer.CustCode(),
                                     LineNum: Common.Utilities.GetNextLineNum(self.Customer.CustomerUploads().concat(UploadDeleteDataList)),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerUploads().concat(UploadDeleteDataList)),
+                                    VisibleOrder: Common.Utilities.GetNextLineNum(self.Customer.CustomerUploads().concat(UploadDeleteDataList)),
                                     UIStatus: "New"
                                 });
                             } catch (e) {

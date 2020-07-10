@@ -356,7 +356,7 @@ define(['Enumerator', 'EmployeeModel'],
                             self.EmployeeLineGridView.addRow({
                                 EmployeeId: self.Employee.EmployeeId(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeEduLines().concat(DeleteDataList1)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeEduLines().concat(DeleteDataList1)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeEduLines().concat(DeleteDataList1)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -408,7 +408,7 @@ define(['Enumerator', 'EmployeeModel'],
                             self.EmployeeLineGridView1.addRow({
                                 EmployeeId: self.Employee.EmployeeId(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList2)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList2)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList2)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -450,7 +450,7 @@ define(['Enumerator', 'EmployeeModel'],
                             self.EmployeeSalaryGridView.addRow({
                                 EmployeeId: self.Employee.EmployeeId(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeSalarys().concat(DeleteDataList3)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeSalarys().concat(DeleteDataList3)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeSalarys().concat(DeleteDataList3)),
                                 UIStatus: "New"
                             });
                         } catch (e) {

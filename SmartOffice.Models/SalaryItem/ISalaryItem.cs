@@ -44,7 +44,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 顺序号
         /// </summary>
-        System.Int32  VisOrder { get; set; }
+        System.Int32 VisibleOrder { get; set; }
         
         /// <summary>
         /// 字段名称

@@ -347,7 +347,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                         self.RepaymentRequestLineGridView.addRow({
                                             DocEntry: self.RepaymentRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
                                             TotalAmount: selectedData.Amount,

@@ -157,7 +157,7 @@ define(['Enumerator', 'HolidayTypeModel'],
                             var obj = {
                                 Code: self.HolidayType.Code(),
                                 LineNum: lineNum,
-                                VisOrder: lineNum,
+                                VisibleOrder: lineNum,
                                 UIStatus: "New"
                             };
                             self.HolidayTypeLinesGridView.addRow(obj);

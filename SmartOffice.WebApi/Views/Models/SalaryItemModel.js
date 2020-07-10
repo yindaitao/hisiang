@@ -311,19 +311,19 @@ define([], function () {
 			}, self.SolutionName);
 			
 			//顺序号
-			self.VisOrder = ko.observable(entity.VisOrder);
-			self.VisOrder.subscribe(function (oldValue) {
+			self.VisibleOrder = ko.observable(entity.VisibleOrder);
+			self.VisibleOrder.subscribe(function (oldValue) {
 				//todo
-			}, self.VisOrder, "beforeChange");
-			self.VisOrder.subscribe(function (newValue) {
+			}, self.VisibleOrder, "beforeChange");
+			self.VisibleOrder.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
+					if (self.UIStatus() === "Original") {
 						self.UIStatus("Modify");
 						self.Status(true);
 						myModel.Status(true);
 					}
 				}
-			}, self.VisOrder);
+			}, self.VisibleOrder);
 			
 			//字段名称
 			self.FieldCode = ko.observable(entity.FieldCode);
