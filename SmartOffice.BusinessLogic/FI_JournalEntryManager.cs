@@ -29,7 +29,7 @@ namespace SmartOffice.BusinessLogic
                     List<V_FI_JournalEntry> list = new List<V_FI_JournalEntry>();//为了前端代码不改，返回给list
                     V_FI_JournalEntry journalEntry = new V_FI_JournalEntry();//凭证
                     DataSet ds = parser.ExecuteDataSet("EXEC [P_CreateJE] " + para.DocEntry + "," + para.TemplateDocEntry);
-                    if (int.Parse(ds.Tables[3].Rows[0]["MsgCode"].ToString()) != 0)//有错误信息
+                    if (int.Parse(ds.Tables[ds.Tables.Count-1].Rows[0]["MsgCode"].ToString()) != 0)//有错误信息
                     {
                         return new WebApiResponse
                         {

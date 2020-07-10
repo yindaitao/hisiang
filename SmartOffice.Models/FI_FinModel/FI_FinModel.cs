@@ -239,7 +239,6 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<Enumerator.emBusinessObject>("BaseType", value); }
         }
         
-        
         /// <summary>
         /// 模板名称
         /// </summary>
@@ -299,6 +298,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("PostingBy"); }
             set { this.SetPropertyValue<System.String>("PostingBy", value); }
+        }
+        
+        /// <summary>
+        /// 入账期依据
+        /// </summary>
+        [PropertyMapping(FieldName = "PostingByName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessObjectDateField", ShowField = "Name", LeftField = "PostingBy,BaseType", RightField = "Field,BusinessObject")]
+        public System.String PostingByName
+        {
+            get { return this.GetPropertyValue<System.String>("PostingByName"); }
+            set { this.SetPropertyValue<System.String>("PostingByName", value); }
         }
         
         /// <summary>

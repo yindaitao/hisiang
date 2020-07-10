@@ -33,7 +33,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
             //列表
             self.FI_FinModel_PostingGridView = new MagicBox.GridView();
 
-            
+
             //合同列表绑定ko
             self.ContractList = ko.observableArray([]);
 
@@ -60,7 +60,20 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                         Parameter: {
                                             Conditions: [
                                                 { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
-                                            ]
+                                            ],
+                                            ChildCriterias: [{
+                                                Sorts: [//子表排序
+                                                    {
+                                                        FieldName: "VisOrder", type: "Ascending"
+                                                    }
+                                                ],
+                                                BusinessObjectSearchType: "Filter",
+                                                BusinessObjectTypeName: "V_FI_FinModel_Posting",
+                                                Conditions: [
+
+                                                ],
+                                            }]
+
                                         }
                                     };
                                     Common.Utilities.ajax("api/V_FI_FinModel/GetRecords", JSON.stringify(criteria), function (response) {
@@ -257,14 +270,68 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             self.FI_FinModel_PostingGridView.addRow({
                                 DocEntry: self.FI_FinModel.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.FI_FinModel.FI_FinModel_Postings().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.FI_FinModel.FI_FinModel_Postings().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.FI_FinModel.FI_FinModel_Postings().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
                             app.message(e);
                         }
                     };
+                    //插入行
+                    self.insertLineEvent = function () {
+                        try {
+                            var line = self.FI_FinModel_PostingGridView.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
 
+                            for (var i = rowIndex + 1; i < parameters.models.length; i++) {
+                                newLines.push(ko.toJS(parameters.models[i]));
+                                parameters.models[i].UIStatus("Delete");
+                            }
+                            newData.LineNum = Common.Utilities.GetNextLineNum(self.FI_FinModel.FI_FinModel_Postings().concat(DeleteDataList));//新行号
+                            parameters.models.splice(rowIndex, 0, newRow);
+
+                            //var rowIndex = self.FI_FinModel_PostingGridView.selectedRowIndex;
+                            ////先把以下的行都删了在插入一遍
+                            //var oldLines = [];
+                            //    //新添加的行可以直接删除，不需要传到后台
+                            //var lineLength = self.FI_FinModel.FI_FinModel_Postings().length;
+                            //var i = self.FI_FinModel_PostingGridView.selectedRowIndex;
+                            //while (true) {
+                            //    //没有行了 跳出
+                            //    if (Common.Utilities.isEmpty(self.FI_FinModel.FI_FinModel_Postings()[i])) {
+                            //        break;
+                            //    }
+                            //    //存一下原有的行
+                            //    oldLines.push(ko.toJS(self.FI_FinModel.FI_FinModel_Postings()[i]));
+                            //    if (self.FI_FinModel.FI_FinModel_Postings()[i].UIStatus() !== "New") {
+                            //        self.FI_FinModel.FI_FinModel_Postings()[i].UIStatus("Delete");
+                            //        DeleteDataList.push(self.FI_FinModel.FI_FinModel_Postings()[i]);
+                            //        self.FI_FinModel.UIStatus("Modify");
+                            //    }
+                            //    self.isSave(true);
+                            //    self.FI_FinModel_PostingGridView.deleteRow();
+                            //}
+
+
+
+                            self.FI_FinModel_PostingGridView.insertRow({
+                                DocEntry: self.FI_FinModel.DocEntry(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.FI_FinModel.FI_FinModel_Postings().concat(DeleteDataList)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.FI_FinModel.FI_FinModel_Postings().concat(DeleteDataList)),
+                                UIStatus: "New"
+                            }, rowIndex);
+
+                            //for (var ol in oldLines) {
+                            //    ol.LineNum = Common.Utilities.GetNextLineNum(self.FI_FinModel.FI_FinModel_Postings().concat(DeleteDataList)),
+                            //    self.FI_FinModel_PostingGridView.addRow(ol);
+                            //}
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
 
                     //删除行-销售订单行
                     self.deleteLineEvent = function () {
@@ -301,12 +368,12 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
 
             }
             //键盘输入
-            
+
             {
-                
+
             }
             //焦点事件
-            {                
+            {
                 //科目公式按钮是否可用
                 self.ActFromEdit = ko.observable(false);
                 self.AmountFromEdit = ko.observable(false);
@@ -316,8 +383,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                 self.OldValue = ko.observable();//金额是否变化
                 self.NewValue = ko.observable();
 
-                self.FromFocus = function (objName,line) {
-                    try {                        
+                self.FromFocus = function (objName, line) {
+                    try {
                         self.ActFromEdit(false);
                         self.AmountFromEdit(false);
                         self.PrjFromEdit(false);
@@ -339,14 +406,14 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                         self.PrjFromEdit(false);
                         self.CustomFromEdit(false);
                         self.VendorFromEdit(false);
-                        console.log(self.CustomFromEdit())
+
                     } catch (e) {
                         app.message(e);
                     }
                 }
                 //金额
                 self.AmountViewBlur = function (data, e) {
-                    console.log(1111111111)
+
                     if (data.AmountView() !== self.OldValue()) {//值有变化时
                         data.AmountForm(data.AmountView());
                         data.Amount('f(x)');
@@ -562,7 +629,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 return;
                             }
                             var conds = [
-                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1},
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
                                 { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
                                 { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "OR" },
                             ];
@@ -720,6 +787,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "OR", BracketOpenNum: 1 },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketCloseNum: 1 },
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -751,10 +820,10 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     obj.ActName(selectedData.Name);
                                 },
                                 noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.ActCode(null);
-                                        obj.ActName(null);
-                                    }
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    obj.ActCode(null);
+                                    //    obj.ActName(null);
+                                    //}
                                 }
                             };
                             Common.ChooseFormList.show(app, args);
@@ -774,7 +843,10 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "OR", BracketOpenNum: 1 },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketCloseNum: 1 },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: 1 },
+                                { FieldName: "Code", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND", BracketCloseNum: 1 },
                             ];
                             //获取执行人
                             var criteria = {
@@ -1062,9 +1134,9 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "OR", BracketOpenNum : 1 },
-                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketCloseNum : 1},
-                                    
+                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "OR", BracketOpenNum: 1 },
+                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketCloseNum: 1 },
+
                                 ];
                                 if (conditions) {
                                     conds = conditions;
@@ -1166,7 +1238,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 var conds = [
                                     { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
                                     { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
-                                    { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Ac', Relationship: "AND"},//科目
+                                    { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Ac', Relationship: "AND" },//科目
                                 ];
                                 var args = {
                                     url: "api/FI_PostingFD/GetRecords",
@@ -1227,7 +1299,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
                                     { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
                                     { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Am', Relationship: "AND" },//金额
-                                    
+
                                 ];
                                 var args = {
                                     url: "api/FI_PostingFD/GetRecords",
@@ -1285,7 +1357,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 var conds = [
                                     { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
                                     { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
-                                    { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pj', Relationship: "AND"},//辅助项
+                                    { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pj', Relationship: "AND" },//辅助项
                                 ];
                                 var args = {
                                     url: "api/FI_PostingFD/GetRecords",
