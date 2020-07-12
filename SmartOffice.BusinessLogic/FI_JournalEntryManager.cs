@@ -28,15 +28,23 @@ namespace SmartOffice.BusinessLogic
                 {
                     List<V_FI_JournalEntry> list = new List<V_FI_JournalEntry>();//为了前端代码不改，返回给list
                     V_FI_JournalEntry journalEntry = new V_FI_JournalEntry();//凭证
-                    string strPName = "[P_CreateJE]";
+                    string strPName = "";
                     switch (para.ObjType)
                     {
-                        case "Reimbursement":
+                        case "Reimbursement"://报销
                             strPName = "[P_CreateJE]";
                             break;
-                        case "Payment":
+                        case "Payment"://付款
                             strPName = "[P_CreateJE_Payment]";
                             break;
+                        case "Collection"://收款
+                            strPName = "[P_CreateJE_Collection]";
+                            break;
+                        case "Borrow"://借款
+                            strPName = "[P_CreateJE_Borrow]";
+                            break;
+                        default:
+                            throw new Exception("单据类型未设置财务模板");
                     }
                     DataSet ds = parser.ExecuteDataSet("EXEC " + strPName + para.DocEntry + "," + para.TemplateDocEntry);
                     if (int.Parse(ds.Tables[ds.Tables.Count-1].Rows[0]["MsgCode"].ToString()) != 0)//有错误信息

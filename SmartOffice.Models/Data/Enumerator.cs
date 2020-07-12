@@ -1584,6 +1584,9 @@ namespace SmartOffice
             [Description("还款单")]
             Repayment,
 
+            [Value("Collection")]
+            [Description("收款单")]
+            Collection,
         }
         /// <summary>
         /// 凭证属性

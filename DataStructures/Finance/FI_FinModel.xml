@@ -48,6 +48,7 @@
           <ValidValue Name="Payment" Value="Payment" Description="付款单"/>
           <ValidValue Name="PettyCash" Value="PettyCash" Description="备用金"/>
           <ValidValue Name="Repayment" Value="Repayment" Description="还款单"/>
+          <ValidValue Name="Collection" Value="Collection" Description="收款单"/>
         </ValidDataType>
       </Field>
 

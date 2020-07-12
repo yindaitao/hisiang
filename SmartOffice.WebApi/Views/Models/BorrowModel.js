@@ -790,6 +790,21 @@ define([], function () {
                 }
             }, self.PayDate);
 
+            //是否记账
+            self.IsJE = ko.observable(entity.IsJE);
+            self.IsJE.subscribe(function (oldValue) {
+                //todo
+            }, self.IsJE, "beforeChange");
+            self.IsJE.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.IsJE);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

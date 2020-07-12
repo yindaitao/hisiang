@@ -5,10 +5,11 @@
         Enumerator: "Common/Enumerator",
         CollectionModel: "Views/Models/CollectionModel",
         JournalEntryViewViewModel: "Views/JournalEntry/JournalEntryViewViewModel",
+        FI_JournalEntry_ViewViewModel: "Views/FI_JournalEntry/FI_JournalEntry_ViewViewModel",
     },
 });
-define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
-    function (Enumerator, CollectionModel, JournalEntryViewViewModel) {
+define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel','FI_JournalEntry_ViewViewModel'],
+    function (Enumerator, CollectionModel, JournalEntryViewViewModel, FI_JournalEntry_ViewViewModel) {
         var CollectionViewModel = function (app, options) {
             var self = this;
 
@@ -554,28 +555,106 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel'],
 
 
                 //财务记账
+                //self.jouranlAccountEvent = function () {
+                //    try {
+                //        app.loading(true);
+                //        var args = {
+                //            modelForm: true,
+                //            app: app,
+                //            Method: "Search",
+                //            BusinessObjectName: "JournalEntryView",
+                //            BusinessObjectType: JournalEntryViewViewModel,
+                //            html: "Views/JournalEntry/JournalEntryView.html",
+                //            Models: null,
+                //            baseObject: self.Collection,
+                //            callback: function (value) {
+                //                dataloading(value);
+                //            }
+                //        };
+                //        Common.Utilities.show(args);
+                //    } catch (e) {
+                //        app.message(e);
+                //    }
+                //}
+                //财务记账
                 self.jouranlAccountEvent = function () {
                     try {
-                        app.loading(true);
+                        if (self.Collection.IsJE() === 'Yes') {
+                            var args = {
+                                modelForm: true,
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "FI_JournalEntry_View",
+                                BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                                html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                                Models: null,
+                                baseOrder: self.Collection,
+                                baseTemplate: null,
+                                callback: function (value) {
+                                    dataloading(value);
+                                }
+                            };
+                            Common.Utilities.show(args);
+                            return;
+                        }
+                        var conds = [
+                            { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'Collection', Relationship: "AND" },
+                            { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Collection.InvCompanyId(), Relationship: "AND" },//记账公司
+                        ];
                         var args = {
-                            modelForm: true,
-                            app: app,
-                            Method: "Search",
-                            BusinessObjectName: "JournalEntryView",
-                            BusinessObjectType: JournalEntryViewViewModel,
-                            html: "Views/JournalEntry/JournalEntryView.html",
-                            Models: null,
-                            baseObject: self.Collection,
-                            callback: function (value) {
-                                dataloading(value);
+                            url: "api/V_FI_FinModel/GetRecords",
+                            isSingle: true,
+                            title: "财务类型",
+                            searchField: "模板名称",
+                            primaryKey: "TempName",
+                            init: {
+                                fields: [
+                                    { name: "DocEntry", description: "模板编号", width: 100 },
+                                    { name: "TempName", description: "模板名称", width: 250 },
+                                ]
+                            },
+                            model: function (entity) {
+                                var myself = this;
+                                myself.Choosed = ko.observable(false);
+                                myself.DocEntry = ko.observable(entity.DocEntry);
+                                myself.TempName = ko.observable(entity.TempName);
+                                myself.PostingByName = ko.observable(entity.PostingByName);
+                                myself.AbstractView = ko.observable(entity.AbstractView);
+                                myself.ActName = ko.observable(entity.ActName);
+                            },
+                            searchCriteria: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds,
+                            },
+                            selectedCallBack: function (selectedData) {
+                                app.loading(true);
+                                var args = {
+                                    modelForm: true,
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "FI_JournalEntry_View",
+                                    BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                                    html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                                    Models: null,
+                                    baseOrder: self.Collection,
+                                    baseTemplate: selectedData,
+                                    callback: function (value) {
+                                        dataloading(value);
+                                    }
+                                };
+                                Common.Utilities.show(args);
+                            },
+                            noSelectedValueCallBack: function () {
+                                //line.VendorView(null);
+                                //line.VendorFrom(null);
+                                //line.Vendor(null);
                             }
                         };
-                        Common.Utilities.show(args);
+                        Common.ChooseFormList.show(app, args);
                     } catch (e) {
                         app.message(e);
                     }
-                }
-
+                };
             }
 
             //漏斗事件
