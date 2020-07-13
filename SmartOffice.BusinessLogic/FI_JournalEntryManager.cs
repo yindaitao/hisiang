@@ -228,10 +228,30 @@ namespace SmartOffice.BusinessLogic
                 switch (entity.BaseType)//回写是否记账
                 {
                     case "Borrow":
+                        var result_Bro = parser.Search<Borrow>(cri);
+                        if (!result_Bro.ResultFlag)
+                        {
+                            throw new Exception("无此单据！");
+                        }
+                        var Bro_Molde = result_Bro.BusinessObjects.FirstOrDefault();
+                        Bro_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        //Bro_Molde. = entity.DocEntry.ToString();
+                        var res_Save_Bro = parser.Save<Borrow>(Bro_Molde);
+                        if (!res_Save_Bro.ResultFlag) throw new Exception(res_Save_Bro.ResultMessage);
                         break;
                     case "Businesstravel":
                         break;
                     case "Payment":
+                        var result_Pay = parser.Search<Payment>(cri);
+                        if (!result_Pay.ResultFlag)
+                        {
+                            throw new Exception("无此单据！");
+                        }
+                        var Pay_Molde = result_Pay.BusinessObjects.FirstOrDefault();
+                        Pay_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        Pay_Molde.JournalEntry = entity.DocEntry.ToString();
+                        var res_Save_Pay = parser.Save<Payment>(Pay_Molde);
+                        if (!res_Save_Pay.ResultFlag) throw new Exception(res_Save_Pay.ResultMessage);
                         break;
                     case "Reimbursement"://报销
                         var result_Rei = parser.Search<Reimbursement>(cri);
@@ -246,6 +266,18 @@ namespace SmartOffice.BusinessLogic
                         if (!res_Save_Rei.ResultFlag) throw new Exception(res_Save_Rei.ResultMessage);
                         break;
                     case "Repayment":
+                        break;
+                    case "Collection"://收款
+                        var result_Col = parser.Search<Collection>(cri);
+                        if (!result_Col.ResultFlag)
+                        {
+                            throw new Exception("无此单据！");
+                        }
+                        var Col_Molde = result_Col.BusinessObjects.FirstOrDefault();
+                        Col_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        Col_Molde.JournalEntry = entity.DocEntry.ToString();
+                        var res_Save_Col = parser.Save<Collection>(Col_Molde);
+                        if (!res_Save_Col.ResultFlag) throw new Exception(res_Save_Col.ResultMessage);
                         break;
                 }
 

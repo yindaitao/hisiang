@@ -19,6 +19,7 @@
                             <div class="col-sm-6">
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave()">保 存</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:copyEvent,enable:isSave()===false&&StaffContract.UIStatus()!=='New'">复制</button>
                                 <!-- ko if:StaffContract.Approve()==='No'||Common.Utilities.isEmpty(StaffContract.Approve())||(StaffContract.Approve()==='Yes'&&StaffContract.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
