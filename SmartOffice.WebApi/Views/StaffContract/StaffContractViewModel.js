@@ -180,6 +180,36 @@ define(['Enumerator', 'StaffContractModel'],
                     }
                 };
 
+                //复制
+                self.copyEvent = function () {
+                    try {
+                        self.StaffContract.UIStatus("New");
+                        self.StaffContract.DocEntry(Common.Utilities.GetMaxDocEntry("StaffContract"));
+                        self.StaffContract.CreatorId(app.user.userId());
+                        self.StaffContract.Creator(app.user.userName());
+                        self.StaffContract.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                        //如果不清除这三个字段，复制出来的单据会获取到被复制的单据的修改时间，修改人
+                        self.StaffContract.Updator("");
+                        self.StaffContract.UpdatorId("");
+                        self.StaffContract.UpdateDate("");
+
+                        self.StaffContract.CompanyId(app.user.company());
+                        self.StaffContract.CompanyName(app.user.companyname());
+                        self.StaffContract.ContractStatus("Draft");
+                        self.StaffContract.Qty(self.StaffContract.Qty()+1);
+
+                        self.StaffContract.Canceled("No");
+                        self.StaffContract.DocStatus("Open");
+                        self.StaffContract.Closed("No");
+                        self.StaffContract.Approve(null);
+                        self.StaffContract.ApproveStatus(null);
+                        self.StaffContract.ApproveNoteEntry(null);
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
                 //提交审批
                 self.submitApproveEvent = function () {
                     try {

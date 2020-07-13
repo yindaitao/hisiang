@@ -19,6 +19,7 @@
                             <div class="col-sm-6">
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave()">保 存</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:copyEvent,enable:isSave()===false&&StaffContract.UIStatus()!=='New'">复制</button>
                                 <!-- ko if:StaffContract.Approve()==='No'||Common.Utilities.isEmpty(StaffContract.Approve())||(StaffContract.Approve()==='Yes'&&StaffContract.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
@@ -191,12 +192,18 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-4">
+                                <div class="col-md-4">
                                     <div class="col-sm-4">
                                         <label class="control-label">合同类型</label>
                                     </div>
                                     <div class="col-sm-7">
-                                        <input class="form-control input-text input-xs" type="text" placeholder="合同类型" data-bind="value:StaffContract.ContractType,valueUpdate:'afterkeydown'" />
+                                        <div class="input-class">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emContractType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:StaffContract.ContractType,
+                                                                optionsCaption:'请选择'" />
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="col-sm-4">

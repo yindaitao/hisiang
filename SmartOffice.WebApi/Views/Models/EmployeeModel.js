@@ -2145,7 +2145,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.WorkingAge);
+            }, self.WorkingAge);
+
+            //工作地
+            self.WorkLocation = ko.observable(entity.WorkLocation);
+            self.WorkLocation.subscribe(function (oldValue) {
+                //todo
+            }, self.WorkLocation, "beforeChange");
+            self.WorkLocation.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.WorkLocation);
 			
 			//所属公司Id
 			self.InvCompanyId = ko.observable(entity.InvCompanyId);

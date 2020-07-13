@@ -197,6 +197,11 @@ namespace SmartOffice.Models
         System.DateTime? PayDate { get; set; }
 
         /// <summary>
+        /// 是否记账
+        /// </summary>
+        Enumerator.emYesOrNo IsJE { get; set; }
+
+        /// <summary>
         /// 单据还款状态
         /// </summary>
         Enumerator.emItemStatus ItemStatus { get; set; }
