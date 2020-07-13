@@ -184,11 +184,12 @@
       <Field Name="EmployType" Description="聘用形式" DbType="Char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emEmployType" Description="聘用形式">
           <ValidValue Name="LD" Value="1" Description="劳动合同"/>
-          <ValidValue Name="LWJZ" Value="2" Description="劳务（兼职）合同"/>
-          <ValidValue Name="LWTX" Value="3" Description="劳务（退休）合同"/>
+          <ValidValue Name="LWJZ" Value="2" Description="劳务合同"/>
+          <ValidValue Name="LWTX" Value="3" Description="项目合同"/>
           <ValidValue Name="SXXY" Value="4" Description="实习协议"/>
           <ValidValue Name="JZXY" Value="5" Description="兼职协议"/>
           <ValidValue Name="PXXY" Value="6" Description="培训协议"/>
+          <ValidValue Name="QTXS" Value="7" Description="其他形式"/>
           
         </ValidDataType>
       </Field>
