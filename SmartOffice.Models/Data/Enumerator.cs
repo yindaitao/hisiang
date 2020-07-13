@@ -112,20 +112,60 @@ namespace SmartOffice
         {
 
             [Value("1")]
-            [Description("劳动")]
+            [Description("劳动合同")]
             LD,
 
             [Value("2")]
-            [Description("劳务（兼职）")]
+            [Description("劳务（兼职）合同")]
             LWJZ,
 
             [Value("3")]
-            [Description("劳务（退休）")]
+            [Description("劳务（退休）合同")]
             LWTX,
 
             [Value("4")]
             [Description("实习协议")]
             SXXY,
+
+            [Value("5")]
+            [Description("兼职协议")]
+            JZXY,
+
+            [Value("6")]
+            [Description("培训协议")]
+            PXXY,
+
+        }
+
+        /// <summary>
+        /// 合同类型
+        /// </summary>
+        public enum emContractType
+        {
+
+            [Value("1")]
+            [Description("劳动合同")]
+            LD,
+
+            [Value("2")]
+            [Description("劳务合同")]
+            LWJZ,
+
+            [Value("3")]
+            [Description("项目合同")]
+            LWTX,
+
+            [Value("4")]
+            [Description("实习协议")]
+            SXXY,
+
+            [Value("5")]
+            [Description("兼职协议")]
+            JZXY,
+
+            [Value("6")]
+            [Description("培训协议")]
+            PXXY,
 
         }
 
