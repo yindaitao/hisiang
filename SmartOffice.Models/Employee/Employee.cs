@@ -870,11 +870,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 司龄
         /// </summary>
-        [PropertyMapping(FieldName = "ComapnyAge", DbType = typeof(Int32))]
-        public System.Int32? ComapnyAge
+        [PropertyMapping(FieldName = "ComapnyAge", DbType = typeof(Decimal))]
+        public System.Decimal ComapnyAge
         {
-            get { return this.GetPropertyValue<System.Int32?>("ComapnyAge"); }
-            set { this.SetPropertyValue<System.Int32?>("ComapnyAge", value); }
+            get { return this.GetPropertyValue<System.Decimal>("ComapnyAge"); }
+            set { this.SetPropertyValue<System.Decimal>("ComapnyAge", value); }
         }
         
         /// <summary>
