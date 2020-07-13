@@ -230,6 +230,50 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 保存凭单备注，其他提示
+        /// </summary>
+        /// <param name="Entity">实体</param>
+        /// <param name="currentUserId">当前用户</param>
+        /// <returns></returns>
+        public WebApiResponse SaveRemarks(Reimbursement Entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            parser.BeginTransaction();
+            try
+            {
+                #region write back request order
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.ConditionType = emConditionType.FieldValue;
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = Entity.DocEntry;
+                con.Relationship = Relationship.AND;
+                var searResult = parser.Search<IReimbursement>(cri);
+                if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
+                #endregion
+                var reimEntity = searResult.BusinessObjects.FirstOrDefault();
+                if (reimEntity == null) throw new Exception("申请单据不存在，请检查");
+                reimEntity.Remarks = Entity.Remarks;
+                reimEntity.OperatingRemarks = Entity.OperatingRemarks;
+                var result = parser.Save(reimEntity);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = Entity
+            };
+        }
+
+
+        /// <summary>
         /// 检查发票是否重复
         /// </summary>
         /// <param name="list"></param>
@@ -239,6 +283,10 @@ namespace SmartOffice.BusinessLogic
             var invDic = new List<invList>();
             foreach (var inv in list)
             {
+                if (String.IsNullOrEmpty(inv.InvoiceCode) && String.IsNullOrEmpty(inv.InvoiceNo))
+                {
+                    continue;
+                }
                 if (invDic.Where(key => key.InvoiceCode == inv.InvoiceCode && key.InvoiceNo == inv.InvoiceNo).Count() <= 0)
                 {
                     invDic.Add(new invList { InvoiceCode = inv.InvoiceCode, InvoiceNo = inv.InvoiceNo });

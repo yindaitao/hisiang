@@ -157,6 +157,17 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 是否允许录入辅助项
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsPrj", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsPrj
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsPrj"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsPrj", value); }
+        }
+
+        /// <summary>
         /// 借方金额
         /// </summary>
         [PropertyMapping(FieldName = "Debit", DbType = typeof(Decimal))]

@@ -165,6 +165,11 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                 }
+                                //如果税率和金额不为空，计算不含税金额和税额
+                                if (!Common.Utilities.isEmpty(line.Amount()) && !Common.Utilities.isEmpty(line.VatRate())) {
+                                    line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                    line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                }
                             }
 
                             //分摊明细
@@ -195,6 +200,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                             //记录状态
                             var uiStatus = self.Reimbursement.UIStatus();
                             var status = self.Reimbursement.Status();
+
+                            console.log(self.Reimbursement.UIStatus());
 
                             self.Reimbursement.ReimbursementAmount(self.sum.costAmountTotal());
                             self.Reimbursement.WriteOffAmount(self.sum.writeOffAmountTotal());
@@ -503,6 +510,41 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
 
                 }
 
+                //凭单备注，其他提示单独保存
+                self.Save = function () {
+                    self.Reimbursement.UIStatus("Modify");
+                    self.Reimbursement.UpdatorId(app.user.userId());
+                    self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
+                    Common.Utilities.ajax("api/Reimbursement/SaveRemarks", ko.toJSON(self.Reimbursement),
+                        //执行成功
+                        function (response) {
+                            if (response.RecordCount >= 1) {
+                                console.log("保存");
+                                dataloading(response.data.DocEntry);
+                                if (options.Method === "Search") {
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
+                                }
+                                else {
+                                    options.Models.splice(0, 0, new myModel.Borrow(response.data));
+                                    self.isSave(false);
+                                }
+                                toastr.success('保存成功!');
+                                app.loading(false);
+                            }
+                            else {
+                                app.message(response.data);
+                            }
+                        },
+                        //执行错误
+                        function (e) {
+                            app.message(e);
+                        }
+                    );
+
+                }
+
                 //打印事件
                 self.printEvent = function () {
                     try {
@@ -537,7 +579,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                             self.ReimbursementLineGridView3.addRow({
                                 DocEntry: self.Reimbursement.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
                                 InvCompanyCode: app.user.company(),
                                 InvCompanyName: app.user.companyname(),
                                 DocDate: (new Date()).format("yyyy-MM-dd"),
@@ -742,7 +784,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                                                                                     self.ReimbursementLineGridView3.addRow({
                                                                                         DocEntry: self.Reimbursement.DocEntry(),
                                                                                         LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
-                                                                                        VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
+                                                                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
                                                                                         //InvCompanyCode: item.CompanyId,
                                                                                         //InvCompanyName: item.CompanyName,
                                                                                         InvOrganizationCode: item.OrganizationCode,
@@ -823,7 +865,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                                         var newLine = self.ReimbursementLineGridView3.addRow({
                                             DocEntry: self.Reimbursement.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
                                             Count: parseFloat(line["数量"]),
                                             Amount: parseFloat(line["金额"].replace(',', '')),
                                             DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
@@ -2060,6 +2102,10 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                                         line.VatCode(selectedData.Code);
                                         line.VatName(selectedData.Name);
                                         line.VatRate(selectedData.Rate);
+                                        if (!Common.Utilities.isEmpty(line.Amount())) {
+                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                        }
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据

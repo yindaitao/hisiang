@@ -121,6 +121,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 {
                                     CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
                                     self.ReimbursementRequest.Remarks(options.baseObject.RemarksText);
+                                    self.ReimbursementRequest.OperatingRemarks(options.baseObject.detailRemark);
                                     if (options.baseObject.FromType === "Common") {
                                         self.ReimbursementRequest.ReimbursementType("Share");
                                         self.ReimbursementRequest.ShareType("Part");
@@ -142,7 +143,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     self.ReimbursementRequestLineGridView.addRow({
                                         DocEntry: self.ReimbursementRequest.DocEntry(),
                                         LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                                        VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                         Currency: "CNY",
                                         Count: 1,
                                         VatCode: 22,
@@ -164,7 +165,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             self.ReimbursementRequestLineGridView3.addRow({
                                                 DocEntry: self.ReimbursementRequest.DocEntry(),
                                                 LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                                VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
                                                 InvCompanyCode: app.user.company(),
                                                 InvCompanyName: app.user.companyname(),
                                                 DocDate: (new Date()).format("yyyy-MM-dd"),
@@ -180,8 +181,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         if (options.baseObject.FromType === "Private") {
                                             let strRemark = item["员工"] + ":" + totalAmount + "   ,";
                                             strRemark = strRemark.toString().substr(0, strRemark.length - 1);
-                                            strRemark = self.ReimbursementRequest.Remarks() + "   " + strRemark;
-                                            self.ReimbursementRequest.Remarks(strRemark);
+                                            strRemark = self.ReimbursementRequest.OperatingRemarks() + "   " + strRemark;
+                                            self.ReimbursementRequest.OperatingRemarks(strRemark);
                                         }
                                     });
 
@@ -301,8 +302,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                     //如果税率和金额不为空，计算不含税金额和税额
                                     if (!Common.Utilities.isEmpty(line.Amount()) && !Common.Utilities.isEmpty(line.VatRate())) {
-                                        line.AmountVat(Common.Convert.ToDouble(line.Amount() * line.VatRate()).Digits2());
-                                        line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() * (1 - line.VatRate())).Digits2());
+                                        line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                        line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
                                     }
                                 }
                             }
@@ -688,7 +689,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 self.ReimbursementRequestLineGridView.addRow({
                                     DocEntry: self.ReimbursementRequest.DocEntry(),
                                     LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                                    VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                     Currency: "CNY",
                                     Count: 1,
                                     UIStatus: "New",
@@ -698,7 +699,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 self.ReimbursementRequestLineGridView.addRow({
                                     DocEntry: self.ReimbursementRequest.DocEntry(),
                                     LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                                    VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                                    VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                     ReimbursementTypeCode: self.ReimbursementRequest.ReimbursementRequestLines()[0].ReimbursementTypeCode(),
                                     ReimbursementTypeName: self.ReimbursementRequest.ReimbursementRequestLines()[0].ReimbursementTypeName(),
                                     Currency: "CNY",
@@ -790,7 +791,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         self.ReimbursementRequestLineGridView2.addRow({
                                             DocEntry: self.ReimbursementRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestRepaymentLines().concat(DeleteDataList)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestRepaymentLines().concat(DeleteDataList)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestRepaymentLines().concat(DeleteDataList)),
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
                                             TotalAmount: selectedData.Amount,
@@ -859,7 +860,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             self.ReimbursementRequestLineGridView3.addRow({
                                 DocEntry: self.ReimbursementRequest.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
                                 InvCompanyCode: app.user.company(),
                                 InvCompanyName: app.user.companyname(),
                                 DocDate: (new Date()).format("yyyy-MM-dd"),
@@ -1143,7 +1144,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                                                     self.ReimbursementRequestLineGridView3.addRow({
                                                                                         DocEntry: self.ReimbursementRequest.DocEntry(),
                                                                                         LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                                                                        VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
                                                                                         //InvCompanyCode: item.CompanyId,
                                                                                         //InvCompanyName: item.CompanyName,
                                                                                         InvOrganizationCode: item.OrganizationCode,
@@ -1227,7 +1228,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         var newLine = self.ReimbursementRequestLineGridView3.addRow({
                                             DocEntry: self.ReimbursementRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
                                             Count: parseFloat(line["数量"]),
                                             Amount: parseFloat(line["金额"].replace(',', '')),
                                             DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
@@ -2301,8 +2302,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         line.VatName(selectedData.Name);
                                         line.VatRate(selectedData.Rate);
                                         if (!Common.Utilities.isEmpty(line.Amount())) {
-                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() * line.VatRate()).Digits2());
-                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() * (1 - line.VatRate())).Digits2());
+                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
                                         }
                                     },
                                     noSelectedValueCallBack: function () {

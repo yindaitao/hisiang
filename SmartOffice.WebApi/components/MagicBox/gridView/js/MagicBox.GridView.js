@@ -700,6 +700,12 @@ MagicBox.GridView = function () {
         }
         return newRow;
     }
+    //插入行
+    self.insertRow = function (newData,rowIndex, callbackObj) {
+        var newRow = new parameters.model(newData, callbackObj);
+        parameters.models.splice(rowIndex, 0, newRow);
+        return newRow;
+    }
 
     //选中行
     self.selectRow = function (index, obj) {

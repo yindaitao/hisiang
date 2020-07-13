@@ -297,7 +297,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                             self.BusinessPartnerLineGridView.addRow({
                                 BPCode: self.BusinessPartner.BPCode(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.BusinessPartner.BusinessPartnerLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.BusinessPartner.BusinessPartnerLines().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.BusinessPartner.BusinessPartnerLines().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {

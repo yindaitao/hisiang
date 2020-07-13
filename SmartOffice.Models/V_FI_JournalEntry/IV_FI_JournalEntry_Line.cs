@@ -25,7 +25,17 @@ namespace SmartOffice.Models
         /// 科目名称
         /// </summary>
         System.String  ActName { get; set; }
-        
+
+        /// <summary>
+        /// 科目父级编码
+        /// </summary>
+        System.String ActCode_Father { get; set; }
+
+        /// <summary>
+        /// 是否允许录入辅助项
+        /// </summary>
+        Enumerator.emYesOrNo IsPrj { get; set; }
+
         /// <summary>
         /// 借方金额
         /// </summary>

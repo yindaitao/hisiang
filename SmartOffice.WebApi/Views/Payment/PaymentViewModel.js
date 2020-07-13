@@ -5,10 +5,11 @@
         Enumerator: "Common/Enumerator",
         PaymentModel: "Views/Models/PaymentModel",
         JournalEntryViewViewModel: "Views/JournalEntry/JournalEntryViewViewModel",
+        FI_JournalEntry_ViewViewModel: "Views/FI_JournalEntry/FI_JournalEntry_ViewViewModel",
     },
 });
-define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel'],
-    function (Enumerator, PaymentModel, JournalEntryViewViewModel) {
+define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEntry_ViewViewModel'],
+    function (Enumerator, PaymentModel, JournalEntryViewViewModel, FI_JournalEntry_ViewViewModel) {
         var PaymentViewModel = function (app, options) {
             var self = this;
 
@@ -443,7 +444,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel'],
                             self.PaymentLineGridView.addRow({
                                 DocEntry: self.Payment.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
                                 InvCompanyCode: app.user.company(),
                                 InvCompanyName: app.user.companyname(),
                                 DocDate: (new Date()).format("yyyy-MM-dd"),
@@ -766,7 +767,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel'],
                                                                                     self.PaymentLineGridView.addRow({
                                                                                         DocEntry: self.Payment.DocEntry(),
                                                                                         LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
-                                                                                        VisOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
+                                                                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
                                                                                         //InvCompanyCode: item.CompanyId,
                                                                                         //InvCompanyName: item.CompanyName,
                                                                                         InvOrganizationCode: item.OrganizationCode,
@@ -847,7 +848,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel'],
                                         var newLine = self.PaymentLineGridView.addRow({
                                             DocEntry: self.Payment.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
                                             Count: parseFloat(line["数量"]),
                                             Amount: parseFloat(line["金额"]),
                                             DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
@@ -915,28 +916,106 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel'],
                 }
 
                 //财务记账
+                //self.jouranlAccountEvent = function () {
+                //    try {
+                //        app.loading(true);
+                //        var args = {
+                //            modelForm: true,
+                //            app: app,
+                //            Method: "Search",
+                //            BusinessObjectName: "JournalEntryView",
+                //            BusinessObjectType: JournalEntryViewViewModel,
+                //            html: "Views/JournalEntry/JournalEntryView.html",
+                //            Models: null,
+                //            baseObject: self.Payment,
+                //            callback: function (value) {
+                //                dataloading(value);
+                //            }
+                //        };
+                //        Common.Utilities.show(args);
+                //    } catch (e) {
+                //        app.message(e);
+                //    }
+                //}
+                //财务记账
                 self.jouranlAccountEvent = function () {
                     try {
-                        app.loading(true);
+                        if (self.Payment.IsJE() === 'Yes') {
+                            var args = {
+                                modelForm: true,
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "FI_JournalEntry_View",
+                                BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                                html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                                Models: null,
+                                baseOrder: self.Payment,
+                                baseTemplate: null,
+                                callback: function (value) {
+                                    dataloading(value);
+                                }
+                            };
+                            Common.Utilities.show(args);
+                            return;
+                        }
+                        var conds = [
+                            { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'Payment', Relationship: "AND" },
+                            { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Payment.InvCompanyId(), Relationship: "AND" },//记账公司
+                        ];
                         var args = {
-                            modelForm: true,
-                            app: app,
-                            Method: "Search",
-                            BusinessObjectName: "JournalEntryView",
-                            BusinessObjectType: JournalEntryViewViewModel,
-                            html: "Views/JournalEntry/JournalEntryView.html",
-                            Models: null,
-                            baseObject: self.Payment,
-                            callback: function (value) {
-                                dataloading(value);
+                            url: "api/V_FI_FinModel/GetRecords",
+                            isSingle: true,
+                            title: "财务类型",
+                            searchField: "模板名称",
+                            primaryKey: "TempName",
+                            init: {
+                                fields: [
+                                    { name: "DocEntry", description: "模板编号", width: 100 },
+                                    { name: "TempName", description: "模板名称", width: 250 },
+                                ]
+                            },
+                            model: function (entity) {
+                                var myself = this;
+                                myself.Choosed = ko.observable(false);
+                                myself.DocEntry = ko.observable(entity.DocEntry);
+                                myself.TempName = ko.observable(entity.TempName);
+                                myself.PostingByName = ko.observable(entity.PostingByName);
+                                myself.AbstractView = ko.observable(entity.AbstractView);
+                                myself.ActName = ko.observable(entity.ActName);
+                            },
+                            searchCriteria: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds,
+                            },
+                            selectedCallBack: function (selectedData) {
+                                app.loading(true);
+                                var args = {
+                                    modelForm: true,
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "FI_JournalEntry_View",
+                                    BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                                    html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                                    Models: null,
+                                    baseOrder: self.Payment,
+                                    baseTemplate: selectedData,
+                                    callback: function (value) {
+                                        dataloading(value);
+                                    }
+                                };
+                                Common.Utilities.show(args);
+                            },
+                            noSelectedValueCallBack: function () {
+                                //line.VendorView(null);
+                                //line.VendorFrom(null);
+                                //line.Vendor(null);
                             }
                         };
-                        Common.Utilities.show(args);
+                        Common.ChooseFormList.show(app, args);
                     } catch (e) {
                         app.message(e);
                     }
-                }
-
+                };
             }
 
             //漏斗事件

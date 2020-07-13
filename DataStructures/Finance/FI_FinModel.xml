@@ -48,6 +48,7 @@
           <ValidValue Name="Payment" Value="Payment" Description="付款单"/>
           <ValidValue Name="PettyCash" Value="PettyCash" Description="备用金"/>
           <ValidValue Name="Repayment" Value="Repayment" Description="还款单"/>
+          <ValidValue Name="Collection" Value="Collection" Description="收款单"/>
         </ValidDataType>
       </Field>
 
@@ -62,6 +63,7 @@
         </ValidDataType>
       </Field>
       <Field Name="PostingBy" Description="入账期依据" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="PostingByName" Description="入账期依据" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="BusinessObjectDateField" ShowField="Name" LeftField="PostingBy,BaseType"  RightField="Field,BusinessObject"/>
       <Field Name="Abstract" Description="摘要" DbType="nvarchar" PSize="150" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="AbstractForm" Description="摘要取数公式" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
       

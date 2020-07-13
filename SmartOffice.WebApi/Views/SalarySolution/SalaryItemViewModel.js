@@ -189,13 +189,13 @@ define(['Enumerator', 'SalaryItemModel'],
                 //上一条
                 self.previousEvent = function () {
                     try {
-                        var VisOrder = self.SalaryItem.VisOrder() - 1;
+                        var VisibleOrder = self.SalaryItem.VisibleOrder() - 1;
                         var criteria = {
                             type: "Search",
                             Parameter: {
                                 Conditions: [
                                     { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalaryItem.SolutionId(), Relationship: "AND" },
-                                    { FieldName: "VisOrder", Operation: "EQUAL", ConditionValue: VisOrder, Relationship: "AND" }
+                                    { FieldName: "VisOrder", Operation: "EQUAL", ConditionValue: VisibleOrder, Relationship: "AND" }
                                 ]
                             }
                         };
@@ -221,13 +221,13 @@ define(['Enumerator', 'SalaryItemModel'],
                 //下一条
                 self.nextEvent = function () {
                     try {
-                        var VisOrder = self.SalaryItem.VisOrder() + 1;
+                        var VisibleOrder = self.SalaryItem.VisibleOrder() + 1;
                         var criteria = {
                             type: "Search",
                             Parameter: {
                                 Conditions: [
                                     { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalaryItem.SolutionId(), Relationship: "AND" },
-                                    { FieldName: "VisOrder", Operation: "EQUAL", ConditionValue: VisOrder, Relationship: "AND" }
+                                    { FieldName: "VisOrder", Operation: "EQUAL", ConditionValue: VisibleOrder, Relationship: "AND" }
                                 ]
                             }
                         };

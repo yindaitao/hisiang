@@ -56,7 +56,10 @@ define(['Enumerator', 'FI_FinModelModel', 'FI_FinModelViewModel'],
                         models: self.FI_FinModelList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.Conditions
+                            Conditions: self.Conditions,
+                            Sorts: [
+                                { FieldName: "CreateDate", type: "Descending" }
+                            ]
                         },
                     });
 
@@ -105,29 +108,31 @@ define(['Enumerator', 'FI_FinModelModel', 'FI_FinModelViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    app.loading(true);
-                    //获取选中行的 DocEntry
-                    var FI_FinModel = self.FI_FinModelListGridView.selectedRow;
-                    FI_FinModel.UIStatus("Delete");
-                    Common.Utilities.ajax("/api/FI_FinModel/Save", ko.toJSON(FI_FinModel), function (response) {
-                        if (response.RecordCount >= 1) {
+                    app.message("确认要作废此数据？", "YesNo", function (result) {
+                        app.loading(true);
+                        //获取选中行的 DocEntry
+                        var FI_FinModel = self.FI_FinModelListGridView.selectedRow;
+                        FI_FinModel.UIStatus("Delete");
+                        Common.Utilities.ajax("/api/FI_FinModel/Save", ko.toJSON(FI_FinModel), function (response) {
+                            if (response.RecordCount >= 1) {
 
-                            //gridView 加载数据
-                            self.FI_FinModelListGridView.dataLoading({
-                                url: "api/FI_FinModel/GetRecords",
-                                model: myFI_FinModelModel.FI_FinModel,
-                                models: self.FI_FinModelList,
-                                data: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: self.Conditions,
-                                },
-                            });
-                        }
-                        else {
-                            throw response.data;
-                        }
-                    }, function (e) {
-                        app.message(e);
+                                //gridView 加载数据
+                                self.FI_FinModelListGridView.dataLoading({
+                                    url: "api/FI_FinModel/GetRecords",
+                                    model: myFI_FinModelModel.FI_FinModel,
+                                    models: self.FI_FinModelList,
+                                    data: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: self.Conditions,
+                                    },
+                                });
+                            }
+                            else {
+                                throw response.data;
+                            }
+                        }, function (e) {
+                            app.message(e);
+                        });
                     });
                 } catch (e) {
                     app.message(e);

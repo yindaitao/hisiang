@@ -206,8 +206,10 @@ define([], function () {
 
 			//父级科目代码
 			self.ActCode_Father = ko.observable(entity.ActCode_Father);
-			
-		
+			//配置出来的科目 初始化的时候
+			self.ActCode_Init = ko.observable(entity.ActCode);
+			//是否允许录入辅助项
+			self.IsPrj = ko.observable(entity.IsPrj);
 			
 			//借方金额
 			self.Debit = ko.observable(entity.Debit);

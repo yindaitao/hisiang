@@ -388,7 +388,7 @@ define(['Enumerator', 'CollectionRequestModel'],
                                     self.CollectionRequestLineGridView.addRow({
                                         DocEntry: self.CollectionRequest.DocEntry(),
                                         LineNum: Common.Utilities.GetNextLineNum(self.CollectionRequest.CollectionRequestLines().concat(DeleteDataList)),
-                                        VisOrder: Common.Utilities.GetNextLineNum(self.CollectionRequest.CollectionRequestLines().concat(DeleteDataList)),
+                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.CollectionRequest.CollectionRequestLines().concat(DeleteDataList)),
                                         BaseType: selectedData.ObjType,
                                         BaseEntry: selectedData.DocEntry,
                                         InvoiceDate: selectedData.PayDate,

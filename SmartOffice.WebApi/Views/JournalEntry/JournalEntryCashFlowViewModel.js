@@ -76,7 +76,7 @@ define(['Enumerator', 'JournalEntryModel'],
                                 DocEntry: options.baseObject.DocEntry(),
                                 ParentLineNum: options.baseObject.LineNum(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } else if (Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)) > 1) {
@@ -84,7 +84,7 @@ define(['Enumerator', 'JournalEntryModel'],
                                 DocEntry: options.baseObject.DocEntry(),
                                 ParentLineNum: options.baseObject.LineNum(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.JournalEntryCashFlow().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         }

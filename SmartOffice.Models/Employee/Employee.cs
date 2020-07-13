@@ -870,11 +870,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 司龄
         /// </summary>
-        [PropertyMapping(FieldName = "ComapnyAge", DbType = typeof(Int32))]
-        public System.Int32? ComapnyAge
+        [PropertyMapping(FieldName = "ComapnyAge", DbType = typeof(Decimal))]
+        public System.Decimal ComapnyAge
         {
-            get { return this.GetPropertyValue<System.Int32?>("ComapnyAge"); }
-            set { this.SetPropertyValue<System.Int32?>("ComapnyAge", value); }
+            get { return this.GetPropertyValue<System.Decimal>("ComapnyAge"); }
+            set { this.SetPropertyValue<System.Decimal>("ComapnyAge", value); }
         }
         
         /// <summary>
@@ -896,7 +896,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("WorkingAge"); }
             set { this.SetPropertyValue<System.Int32?>("WorkingAge", value); }
         }
-        
+
+        /// <summary>
+        /// 工作地
+        /// </summary>
+        [PropertyMapping(FieldName = "WorkLocation", DbType = typeof(String))]
+        public System.String WorkLocation
+        {
+            get { return this.GetPropertyValue<System.String>("WorkLocation"); }
+            set { this.SetPropertyValue<System.String>("WorkLocation", value); }
+        }
+
         /// <summary>
         /// 所属公司Id
         /// </summary>

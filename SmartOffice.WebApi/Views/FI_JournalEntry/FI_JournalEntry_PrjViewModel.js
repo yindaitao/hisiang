@@ -75,18 +75,44 @@ define(['Enumerator', 'FI_JournalEntryModel'],
                         if (Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)) <= 1) {
                             self.FI_JournalEntry_PrjGridView.addRow({
                                 DocEntry: options.baseObject.DocEntry(),
-                                ParentLineNum: options.baseObject.LineNum(),
+                                JeLineId: options.baseObject.LineNum(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
-                                UIStatus: "New"
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
+                                UIStatus: "New",
+                                JeType: options.baseOrder.JeType(),
+                                JeNo: options.baseOrder.JeNo(),
+                                JeDate: options.baseOrder.JeDate(),
+                                AcctYear: options.baseOrder.AcctYear(),
+                                AcctPeriod: options.baseOrder.AcctPeriod(),
+                                Debit: 0,
+                                Credit: 0,
+                                Currency: 'RMB',
+                                FcMoney: 0,
+                                ExchRate: 0,
+                                Quantity: 0,
+                                UnitPrice: 0,
+                                BillDate: options.baseOrder.JeDate(),
                             });
                         } else if (Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)) > 1) {
                             self.FI_JournalEntry_PrjGridView.addRow({
                                 DocEntry: options.baseObject.DocEntry(),
-                                ParentLineNum: options.baseObject.LineNum(),
+                                JeLineId: options.baseObject.LineNum(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
-                                UIStatus: "New"
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
+                                UIStatus: "New",
+                                JeType: options.baseOrder.JeType(),
+                                JeNo: options.baseOrder.JeNo(),
+                                JeDate: options.baseOrder.JeDate(),
+                                AcctYear: options.baseOrder.AcctYear(),
+                                AcctPeriod: options.baseOrder.AcctPeriod(),
+                                Debit: 0,
+                                Credit: 0,
+                                Currency: 'RMB',
+                                FcMoney: 0,
+                                ExchRate: 0,
+                                Quantity: 0,
+                                UnitPrice: 0,
+                                BillDate: options.baseOrder.JeDate(),
                             });
                         }
                     } catch (e) {
