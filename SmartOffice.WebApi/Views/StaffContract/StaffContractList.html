@@ -30,7 +30,7 @@
                                             <th width="100" data-field="ContractCode">合同编号</th>
                                             <th width="100" data-field="ContractName">合同名称</th>
                                             <th width="100" data-field="RegDate">签订时间</th>
-                                            <th width="100" data-field="ContractType">合同类型</th>
+                                            <th width="100" data-field="ContractType" data-emtype="Yes" data-emname="emContractType">合同类型</th>
                                             <th width="100" data-field="ContractStatus" data-emtype="Yes" data-emname="emContractStatus">合同状态</th>
                                             <th width="100" data-field="StartDate">开始时间</th>
                                             <th width="100" data-field="EndDate">结束时间</th>
@@ -67,7 +67,10 @@
                                                 <a href="#" data-bind="text:ContractName,click:$parent.showDetail"></a>
                                             </td>
                                             <td width="100" data-bind="text:RegDate"></td>
-                                            <td width="100" data-bind="text:ContractType"></td>
+                                            <td width="100">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emContractType,optionsText:'Name',optionsValue:'Code',value:ContractType" />
+                                            </td>
                                             <td width="100">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emContractStatus,optionsText:'Name',optionsValue:'Code',value:ContractStatus" />
