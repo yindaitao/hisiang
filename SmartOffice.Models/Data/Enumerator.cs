@@ -116,11 +116,11 @@ namespace SmartOffice
             LD,
 
             [Value("2")]
-            [Description("劳务（兼职）合同")]
+            [Description("劳务合同")]
             LWJZ,
 
             [Value("3")]
-            [Description("劳务（退休）合同")]
+            [Description("项目合同")]
             LWTX,
 
             [Value("4")]
@@ -134,6 +134,10 @@ namespace SmartOffice
             [Value("6")]
             [Description("培训协议")]
             PXXY,
+
+            [Value("7")]
+            [Description("其他形式")]
+            QTXS,
 
         }
 
@@ -166,6 +170,10 @@ namespace SmartOffice
             [Value("6")]
             [Description("培训协议")]
             PXXY,
+
+            [Value("7")]
+            [Description("其他形式")]
+            QTXS,
 
         }
 

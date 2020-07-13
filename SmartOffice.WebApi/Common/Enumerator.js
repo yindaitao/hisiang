@@ -342,16 +342,19 @@ var Enumerator = {
         { Code: "SXXY", Value: "4", Name: "实习协议", },
         { Code: "JZXY", Value: "5", Name: "兼职协议", },
         { Code: "PXXY", Value: "6", Name: "培训协议", },
+        { Code: "QTXS", Value: "7", Name: "其他形式", },
+
     ]),
 
     //聘用形式
     emEmployType: ko.observableArray([
         { Code: "LD", Value: "1", Name: "劳动合同", },
-        { Code: "LWJZ", Value: "2", Name: "劳务（兼职）合同", },
-        { Code: "LWTX", Value: "3", Name: "劳务（退休）合同", },
+        { Code: "LWJZ", Value: "2", Name: "劳务合同", },
+        { Code: "LWTX", Value: "3", Name: "项目合同", },
         { Code: "SXXY", Value: "4", Name: "实习协议", },
         { Code: "JZXY", Value: "5", Name: "兼职协议", },
         { Code: "PXXY", Value: "6", Name: "培训协议", },
+        { Code: "QTXS", Value: "7", Name: "其他形式", },
     ]),
 
     //加班类型
