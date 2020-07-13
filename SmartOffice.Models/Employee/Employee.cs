@@ -896,7 +896,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("WorkingAge"); }
             set { this.SetPropertyValue<System.Int32?>("WorkingAge", value); }
         }
-        
+
+        /// <summary>
+        /// 工作地
+        /// </summary>
+        [PropertyMapping(FieldName = "WorkLocation", DbType = typeof(String))]
+        public System.String WorkLocation
+        {
+            get { return this.GetPropertyValue<System.String>("WorkLocation"); }
+            set { this.SetPropertyValue<System.String>("WorkLocation", value); }
+        }
+
         /// <summary>
         /// 所属公司Id
         /// </summary>

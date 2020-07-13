@@ -397,6 +397,11 @@ namespace SmartOffice.Models
         System.Int32? WorkingAge { get; set; }
 
         /// <summary>
+        /// 工作地
+        /// </summary>
+        System.String WorkLocation { get; set; }
+
+        /// <summary>
         /// 所属公司Id
         /// </summary>
         System.String InvCompanyId { get; set; }
