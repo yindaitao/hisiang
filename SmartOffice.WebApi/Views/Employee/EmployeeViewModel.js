@@ -51,7 +51,7 @@ define(['Enumerator', 'EmployeeModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                /*-------------------------------------------------------------*/
+                    /*-------------------------------------------------------------*/
                     if (app.user.userType() === "Manager") {
                         self.superUser = ko.observable(true);
                     }
@@ -123,6 +123,26 @@ define(['Enumerator', 'EmployeeModel'],
                                 app.loading(true);
                             }
                         });
+                        /*=================================================================================*/
+                        //TODO
+                        //监控子表集合，判断是否有删除行的行为
+                        {
+                            //总计金额
+                            ko.computed(function () {
+                                if (Common.Utilities.isEmpty(self.Employee.ComapnyAge()) || self.Employee.UIStatus() === "New") {
+                                    if (!Common.Utilities.isEmpty(self.Employee.StartDate())) {
+                                        var time = new Date().valueOf() - new Date(self.Employee.StartDate()).valueOf();
+                                        self.Employee.ComapnyAge(parseFloat(time / (60 * 60 * 1000 * 24 * 365)).toFixed(1));
+                                        console.log(time + "..." + self.Employee.ComapnyAge());
+                                    }
+
+                                }
+
+                            });
+                        }
+
+                        /*-------------------------------------------------------------*/
+                        //TODO
                     }
 
                     /*-------------------------------------------------------------*/
