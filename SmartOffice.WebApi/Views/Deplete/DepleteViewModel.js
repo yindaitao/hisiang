@@ -339,7 +339,7 @@ define(['Enumerator', 'DepleteModel', 'DepleteDetailsModel'],
                             self.DepleteOriginatorsGridView.addRow({
                                 DocEntry: self.Deplete.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -418,7 +418,7 @@ define(['Enumerator', 'DepleteModel', 'DepleteDetailsModel'],
                                                             self.DepleteOriginatorsGridView.addRow({
                                                                 DocEntry: self.Deplete.DocEntry(),
                                                                 LineNum: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
-                                                                VisOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
+                                                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
                                                                 InvCompanyId: item.CompanyId,
                                                                 InvCompanyName: item.CompanyName,
                                                                 InvOrganizationCode: item.OrganizationCode,
@@ -484,7 +484,7 @@ define(['Enumerator', 'DepleteModel', 'DepleteDetailsModel'],
                                         var newLine = self.DepleteOriginatorsGridView.addRow({
                                             DocEntry: self.Deplete.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
                                             UIStatus: "New"
                                         });
 

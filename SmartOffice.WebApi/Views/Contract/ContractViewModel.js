@@ -342,7 +342,7 @@ define(['Enumerator', 'ContractModel'],
                             self.ContractLineGridView.addRow({
                                 DocEntry: self.Contract.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Contract.ContractPaymentTerms().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Contract.ContractPaymentTerms().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Contract.ContractPaymentTerms().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {

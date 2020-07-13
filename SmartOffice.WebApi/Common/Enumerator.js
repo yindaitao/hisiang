@@ -718,6 +718,7 @@ var Enumerator = {
         { Code: "Payment", Value: "Payment", Name: "付款单", },
         { Code: "PettyCash", Value: "PettyCash", Name: "备用金", },
         { Code: "Repayment", Value: "Repayment", Name: "还款单", },
+        { Code: "Collection", Value: "Collection", Name: "收款单", },
     ]),
     //凭证冲销类型
     emJeRecType: ko.observableArray([

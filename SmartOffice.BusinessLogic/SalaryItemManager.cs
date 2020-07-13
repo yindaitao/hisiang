@@ -48,7 +48,7 @@ namespace SmartOffice.BusinessLogic
                     foreach (var item in resultn)
                     {
                         index = index + 1;
-                        item.VisOrder = index;
+                        item.VisibleOrder = index;
                         item.UIStatus = Enumerator.emUIStatus.Modify;
                         //if (item.Status == emBusinessObjectStatus.Original) continue;
                         var ret = parser.Save<ISalaryItem>(item);
