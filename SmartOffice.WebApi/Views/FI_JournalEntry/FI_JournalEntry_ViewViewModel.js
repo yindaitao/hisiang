@@ -72,6 +72,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     var TempDocEntry = 0;//已记账的单据直接显示凭证
                                     if (!Common.Utilities.isEmpty(options.baseTemplate)) {
                                         TempDocEntry = options.baseTemplate.DocEntry;
+                                        self.OrderEdit(false);
                                     }
                                     var para = {
                                         DocEntry: options.baseOrder.DocEntry(),
