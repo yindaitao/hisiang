@@ -132,7 +132,7 @@ define(['Enumerator', 'EmployeeModel'],
                                 //if (Common.Utilities.isEmpty(self.Employee.ComapnyAge()) || self.Employee.UIStatus() === "New") {
                                     if (!Common.Utilities.isEmpty(self.Employee.StartDate())) {
                                         var time = new Date().valueOf() - new Date(self.Employee.StartDate()).valueOf();
-                                        self.Employee.ComapnyAge(parseFloat(time / (60 * 60 * 1000 * 24 * 365)).toFixed(2));
+                                        self.Employee.ComapnyAge(parseFloat(time / (60 * 60 * 1000 * 24 * 365)).toFixed(1));
                                         console.log(time + "..." + self.Employee.ComapnyAge());
                                     }
 
