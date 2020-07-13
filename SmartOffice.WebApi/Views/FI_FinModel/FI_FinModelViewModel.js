@@ -53,6 +53,17 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     flagData(true);
                                 }
                                 break;
+                            case "Copy"://复制来的
+                                {
+                                    Common.Utilities.InitNewObject(myModel.FI_FinModel, ko.toJS(options.baseObject), self.FI_FinModel);
+                                    self.FI_FinModel.UIStatus("New");
+                                    for (var i = 0; i < self.FI_FinModel.FI_FinModel_Postings().length; i++) {
+                                        self.FI_FinModel.FI_FinModel_Postings()[i].UIStatus("New");
+                                    }
+                                    self.getNewCodeEvent();
+                                    flagData(true);
+                                }
+                                break;
                             case "Search"://根据单据号加载
                                 {
                                     var criteria = {
@@ -258,6 +269,28 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                         app.message(e);
                     }
                 };
+
+                //打开订单详情模块
+                self.copyEvent = function () {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            Method: "Copy",
+                            BusinessObjectName: "FI_FinModel",
+                            BusinessObjectType: FI_FinModelViewModel,
+                            html: "Views/FI_FinModel/FI_FinModel.html",
+                            Models: options.Models,
+                            baseObject: self.FI_FinModel,
+                            callback: function () {
+                                options.callback();
+                            }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
 
                 //gridview添加行删除行处理
                 {
