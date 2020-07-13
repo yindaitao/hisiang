@@ -192,12 +192,18 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-4">
+                                <div class="col-md-4">
                                     <div class="col-sm-4">
                                         <label class="control-label">合同类型</label>
                                     </div>
                                     <div class="col-sm-7">
-                                        <input class="form-control input-text input-xs" type="text" placeholder="合同类型" data-bind="value:StaffContract.ContractType,valueUpdate:'afterkeydown'" />
+                                        <div class="input-class">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emContractType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:StaffContract.ContractType,
+                                                                optionsCaption:'请选择'" />
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
