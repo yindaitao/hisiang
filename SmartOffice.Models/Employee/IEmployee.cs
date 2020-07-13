@@ -384,7 +384,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 司龄
         /// </summary>
-        System.Int32? ComapnyAge { get; set; }
+        System.Decimal ComapnyAge { get; set; }
 
         /// <summary>
         /// 办公地点
