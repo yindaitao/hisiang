@@ -23,7 +23,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                                 <!-- ko if:(Collection.Closed()==='Yes' && Collection.DocStatus()==='Close'&&Collection.Canceled()==='No') -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:jouranlAccountEvent">记账</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="text:Collection.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- /ko -->
                                 <!-- /ko -->
