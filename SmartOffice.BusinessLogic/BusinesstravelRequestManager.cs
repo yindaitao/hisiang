@@ -126,6 +126,10 @@ namespace SmartOffice.BusinessLogic
             var invDic = new List<invList>();
             foreach (var inv in list)
             {
+                if (String.IsNullOrEmpty(inv.InvoiceCode) && String.IsNullOrEmpty(inv.InvoiceNo))
+                {
+                    continue;
+                }
                 if (invDic.Where(key => key.InvoiceCode == inv.InvoiceCode && key.InvoiceNo == inv.InvoiceNo).Count() <= 0)
                 {
                     invDic.Add(new invList { InvoiceCode = inv.InvoiceCode, InvoiceNo = inv.InvoiceNo });
