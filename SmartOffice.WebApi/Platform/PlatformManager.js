@@ -712,8 +712,8 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
 
                 return highestElement;
             }
-            window.addEventListener('keydown', function (event) {
-
+            //移除已经注册的监听。因为用户可能是注销登出，重新登录就注册了两遍
+            window.onkeydown = function (event) {
                 if (event.keyCode === 27) { // Esc
                     let ele = $("input:focus,textarea:focus");//光标所在元素的位置不在文本框内
                     if (ele.length < 1) {//不是在文本框内按得esc
@@ -733,11 +733,44 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
                             app[parentId]().closing();//执行窗体中的关闭事件
 
                             elem = findHighestZIndex("viewform fade in");//重新获取 设置活动窗体
-                            app.currentView(elem.parentNode.id);
+                            if (!Common.Utilities.isEmpty(elem)) {
+                                app.currentView(elem.parentNode.id);
+                            }
+
                         }
 
                     }
                 }
-            }, true);
+            }
+            //window.addEventListener('keydown', function escClose (event) {
+
+            //    if (event.keyCode === 27) { // Esc
+            //        let ele = $("input:focus,textarea:focus");//光标所在元素的位置不在文本框内
+            //        if (ele.length < 1) {//不是在文本框内按得esc
+            //            var elem = findHighestZIndex("datetimepicker");
+            //            if (!Common.Utilities.isEmpty(elem)) {//存在日期控件
+            //                //DatePicker_demo_.Close();
+            //                return;
+            //            }
+            //            elem = findHighestZIndex("viewform fade in");//存在单据窗体
+            //            if (!Common.Utilities.isEmpty(elem)) {
+            //                //console.log(elem.id);
+            //                //console.log(elem.parentNode.id)
+            //                var parentId = elem.parentNode.id;
+            //                if (Common.Utilities.isEmpty(parentId)) {//报表窗体
+            //                    parentId = elem.parentNode.parentNode.id;
+            //                }
+            //                app[parentId]().closing();//执行窗体中的关闭事件
+
+            //                elem = findHighestZIndex("viewform fade in");//重新获取 设置活动窗体
+            //                if (!Common.Utilities.isEmpty(elem)) {
+            //                    app.currentView(elem.parentNode.id);
+            //                }
+                            
+            //            }
+
+            //        }
+            //    }
+            //}, true);
         }
     });
