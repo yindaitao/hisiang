@@ -56,7 +56,10 @@ define(['Enumerator', 'FI_FinModelModel', 'FI_FinModelViewModel'],
                         models: self.FI_FinModelList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.Conditions
+                            Conditions: self.Conditions,
+                            Sorts: [
+                                { FieldName: "CreateDate", type: "Descending" }
+                            ]
                         },
                     });
 
