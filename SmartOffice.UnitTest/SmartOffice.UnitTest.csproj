@@ -42,6 +42,10 @@
     <Reference Include="MagicBox.Common">
       <HintPath>..\Dlls\MagicBox.Common.dll</HintPath>
     </Reference>
+    <Reference Include="MagicBox.Core, Version=3.0.7496.18873, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Dlls\MagicBox.Core.dll</HintPath>
+    </Reference>
     <Reference Include="MagicBox.Database">
       <HintPath>..\Dlls\MagicBox.Database.dll</HintPath>
     </Reference>
@@ -50,6 +54,9 @@
     </Reference>
     <Reference Include="Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\MSTest.TestFramework.1.3.2\lib\net45\Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -79,6 +86,10 @@
     <ProjectReference Include="..\SmartOffice.ExternalApproveServices\SmartOffice.ExternalApproveServices.csproj">
       <Project>{2ca8c652-5ce0-4477-bb86-5f5e261cc1bc}</Project>
       <Name>SmartOffice.ExternalApproveServices</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SmartOffice.Models\SmartOffice.Models.csproj">
+      <Project>{F706A2F5-DE13-4519-ABC5-7C2842CE2252}</Project>
+      <Name>SmartOffice.Models</Name>
     </ProjectReference>
     <ProjectReference Include="..\SmartOffice.WindowsServices.Alert\SmartOffice.WindowsServices.Alert.csproj">
       <Project>{481F03FF-2A81-4386-9251-9DBAF2E8F938}</Project>

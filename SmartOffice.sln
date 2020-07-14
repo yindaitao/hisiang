@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.28307.1000
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30225.117
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.BusinessLogic", "SmartOffice.BusinessLogic\SmartOffice.BusinessLogic.csproj", "{C9C39B16-E192-4894-9392-3EBDCEA99E03}"
 EndProject
@@ -226,6 +226,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.Approve.Gushan"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.WindowsServices.BakEveryUserDaySchedule", "SmartOffice.WindowsServices.BakEveryUserDaySchedule\SmartOffice.WindowsServices.BakEveryUserDaySchedule.csproj", "{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.EDI.U8", "SmartOffice.EDI.U8\SmartOffice.EDI.U8.csproj", "{A1EB03A8-5E88-40B1-A229-248FB83F055F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -276,6 +278,10 @@ Global
 		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

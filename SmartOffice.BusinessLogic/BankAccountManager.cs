@@ -14,6 +14,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using SmartOffice.BusinessLogic.Common.OpenXMl;
 using System.Configuration;
+using System.ComponentModel;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -292,8 +293,20 @@ namespace SmartOffice.BusinessLogic
             var resultSearch = parser.Search<BankAccountLine>(cri);
             if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
             if (resultSearch.BusinessObjects.Count() > 0) throw new Exception("EXCEL的数据已导入系统中，无需重复导入");
+
+            var json = Newtonsoft.Json.JsonConvert.SerializeObject(entity);
+            var ediurl = ConfigurationManager.AppSettings["EDI-U8"];
+            var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(ediurl + "/api/BankAccount/CreateBankAccount", json, "application/json", true);
+            var res = Newtonsoft.Json.JsonConvert.DeserializeObject<WebApiResponse>(resultJson);
+            if (res.RecordCount != 1)
+            {
+                throw new Exception(res.data.ToString());
+            }
+            entity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+            entity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
             var result = parser.Save<BankAccount>(entity);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+
             #endregion
             return entity;
         }
