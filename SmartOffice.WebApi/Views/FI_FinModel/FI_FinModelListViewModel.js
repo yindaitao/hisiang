@@ -51,7 +51,7 @@ define(['Enumerator', 'FI_FinModelModel', 'FI_FinModelViewModel'],
 
                     //gridView 加载数据
                     self.FI_FinModelListGridView.dataLoading({
-                        url: "api/FI_FinModel/GetRecords",
+                        url: "api/V_FI_FinModel/GetRecords",
                         model: myFI_FinModelModel.FI_FinModel,
                         models: self.FI_FinModelList,
                         data: {
@@ -118,7 +118,7 @@ define(['Enumerator', 'FI_FinModelModel', 'FI_FinModelViewModel'],
 
                                 //gridView 加载数据
                                 self.FI_FinModelListGridView.dataLoading({
-                                    url: "api/FI_FinModel/GetRecords",
+                                    url: "api/V_FI_FinModel/GetRecords",
                                     model: myFI_FinModelModel.FI_FinModel,
                                     models: self.FI_FinModelList,
                                     data: {
@@ -175,7 +175,7 @@ define(['Enumerator', 'FI_FinModelModel', 'FI_FinModelViewModel'],
                     self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.FI_FinModelListGridView.dataLoading({
-                        url: "api/FI_FinModel/GetRecords",
+                        url: "api/V_FI_FinModel/GetRecords",
                         model: myFI_FinModelModel.FI_FinModel,
                         models: self.FI_FinModelList,
                         data: {
@@ -194,7 +194,7 @@ define(['Enumerator', 'FI_FinModelModel', 'FI_FinModelViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.FI_FinModelListGridView.dataLoading({
-                        url: "api/FI_FinModel/GetRecords",
+                        url: "api/V_FI_FinModel/GetRecords",
                         model: myFI_FinModelModel.FI_FinModel,
                         models: self.FI_FinModelList,
                         data: {

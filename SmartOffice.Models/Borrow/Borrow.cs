@@ -548,6 +548,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 冲销科目
+        /// </summary>
+        [PropertyMapping(FieldName = "WriteoffAco", DbType = typeof(String))]
+        public System.String WriteoffAco
+        {
+            get { return this.GetPropertyValue<System.String>("WriteoffAco"); }
+            set { this.SetPropertyValue<System.String>("WriteoffAco", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

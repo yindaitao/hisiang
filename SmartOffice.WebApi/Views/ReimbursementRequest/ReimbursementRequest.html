@@ -300,7 +300,7 @@
                             <div class="row">
                                 <div class="col-sm-6">
                                     <!-- ko if:ReimbursementRequest.CostTypeType() !== 'BackupCash' -->
-                                    <!-- ko if:borrowBalance() > 0 && ReimbursementRequest.UIStatus()==='New' -->
+                                    <!-- ko if:borrowBalance() > 0 -->
                                     <span class="text-danger">
                                         当前借款金额
                                         <span class="label label-success label-tag-lg" data-bind="text:borrowBalance"></span>
@@ -312,14 +312,7 @@
                                                           bindTitle:'是否冲借款'">
                                     </my-inputcheckbox>
                                     <!-- /ko -->
-                                    <!-- ko if:ReimbursementRequest.UIStatus()!=='New' && ReimbursementRequest.IsRepaymentBorrow() === 'Yes' -->
-                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:ReimbursementRequest.IsRepaymentBorrow
-                                                      ,bindTitle:'是否冲借款'
-                                                      ,enable:OrderDisable()===false">
-                                    </my-inputcheckbox>
-                                    <!-- /ko -->
+                                    
                                     <!-- /ko -->
                                 </div>
                                 <div class="col-sm-6">

@@ -189,27 +189,27 @@ namespace SmartOffice.Models
         /// <summary>
         /// 参考1
         /// </summary>
-        System.String  Ref1 { get; set; }
+        System.String  LineRef1 { get; set; }
         
         /// <summary>
         /// 参考2
         /// </summary>
-        System.String  Ref2 { get; set; }
+        System.String  LineRef2 { get; set; }
         
         /// <summary>
         /// 参考3
         /// </summary>
-        System.String  Ref3 { get; set; }
+        System.String  LineRef3 { get; set; }
         
         /// <summary>
         /// 参考4
         /// </summary>
-        System.String  Ref4 { get; set; }
+        System.String  LineRef4 { get; set; }
         
         /// <summary>
         /// 参考5
         /// </summary>
-        System.String  Ref5 { get; set; }
+        System.String  LineRef5 { get; set; }
         
         #endregion
         #region Collection

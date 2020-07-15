@@ -383,51 +383,51 @@ namespace SmartOffice.Models
         /// <summary>
         /// 参考1
         /// </summary>
-        [PropertyMapping(FieldName = "Ref1", DbType = typeof(String))]
-        public System.String Ref1
+        [PropertyMapping(FieldName = "LineRef1", DbType = typeof(String))]
+        public System.String LineRef1
         {
-            get { return this.GetPropertyValue<System.String>("Ref1"); }
-            set { this.SetPropertyValue<System.String>("Ref1", value); }
+            get { return this.GetPropertyValue<System.String>("LineRef1"); }
+            set { this.SetPropertyValue<System.String>("LineRef1", value); }
         }
         
         /// <summary>
         /// 参考2
         /// </summary>
-        [PropertyMapping(FieldName = "Ref2", DbType = typeof(String))]
-        public System.String Ref2
+        [PropertyMapping(FieldName = "LineRef2", DbType = typeof(String))]
+        public System.String LineRef2
         {
-            get { return this.GetPropertyValue<System.String>("Ref2"); }
-            set { this.SetPropertyValue<System.String>("Ref2", value); }
+            get { return this.GetPropertyValue<System.String>("LineRef2"); }
+            set { this.SetPropertyValue<System.String>("LineRef2", value); }
         }
         
         /// <summary>
         /// 参考3
         /// </summary>
-        [PropertyMapping(FieldName = "Ref3", DbType = typeof(String))]
-        public System.String Ref3
+        [PropertyMapping(FieldName = "LineRef3", DbType = typeof(String))]
+        public System.String LineRef3
         {
-            get { return this.GetPropertyValue<System.String>("Ref3"); }
-            set { this.SetPropertyValue<System.String>("Ref3", value); }
+            get { return this.GetPropertyValue<System.String>("LineRef3"); }
+            set { this.SetPropertyValue<System.String>("LineRef3", value); }
         }
         
         /// <summary>
         /// 参考4
         /// </summary>
-        [PropertyMapping(FieldName = "Ref4", DbType = typeof(String))]
-        public System.String Ref4
+        [PropertyMapping(FieldName = "LineRef4", DbType = typeof(String))]
+        public System.String LineRef4
         {
-            get { return this.GetPropertyValue<System.String>("Ref4"); }
-            set { this.SetPropertyValue<System.String>("Ref4", value); }
+            get { return this.GetPropertyValue<System.String>("LineRef4"); }
+            set { this.SetPropertyValue<System.String>("LineRef4", value); }
         }
         
         /// <summary>
         /// 参考5
         /// </summary>
-        [PropertyMapping(FieldName = "Ref5", DbType = typeof(String))]
-        public System.String Ref5
+        [PropertyMapping(FieldName = "LineRef5", DbType = typeof(String))]
+        public System.String LineRef5
         {
-            get { return this.GetPropertyValue<System.String>("Ref5"); }
-            set { this.SetPropertyValue<System.String>("Ref5", value); }
+            get { return this.GetPropertyValue<System.String>("LineRef5"); }
+            set { this.SetPropertyValue<System.String>("LineRef5", value); }
         }
         
         /// <summary>
