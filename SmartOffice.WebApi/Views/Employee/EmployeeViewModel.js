@@ -155,7 +155,7 @@ define(['Enumerator', 'EmployeeModel'],
             /*=================================================================================================*/
 
             var dataloading = function (value) {
-                var employee = value ? value : options.baseObject.EmployeeId();
+                var employee = value ? value : options.baseObject.EmployeeId;
                 var criteria = {
                     type: "Search",
                     Parameter: {
