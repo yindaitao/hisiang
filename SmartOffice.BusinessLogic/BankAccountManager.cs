@@ -137,6 +137,9 @@ namespace SmartOffice.BusinessLogic
 
                             impo.Remarks = BaseCode;
                             #endregion
+                            #region 币种
+                            impo.Currency = entity.Currency;
+                            #endregion
 
                             #endregion
                         }
@@ -157,11 +160,9 @@ namespace SmartOffice.BusinessLogic
                             var impo = entity.BankAccountLines.New();
                             impo.LineNum = entity.BankAccountLines.Count();
                             var rowNum = row.RowIndex.InnerText;
-                            //流水号   EXCEL里面没有
                             #region 交易日期:Col-A
                             var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
                             var BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                             if (string.IsNullOrEmpty(BaseCode))
                             {
                                 throw new Exception("【交易日期】不能为空！行号：" + rowNum);
@@ -176,6 +177,16 @@ namespace SmartOffice.BusinessLogic
                                 throw new Exception("【交易日期格式不对】要求Excel中日期格式如：2020-06-01 14:11:06！行号：" + rowNum);
                             }
                             impo.BusinessDate = BusDate;
+                            #endregion
+                            #region 流水号
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            if (string.IsNullOrEmpty(BaseCode))
+                            {
+                                throw new Exception("【交易日期】不能为空！行号：" + rowNum);
+                            }
+                            String DocEntry = Convert.ToDateTime(BaseCode).ToString("yyyy-MM-dd hh:mm:ss").Replace("-","").Replace(":","").Replace(" ","");
+                            impo.SerialNum = DocEntry;
                             #endregion
                             #region 借方金额:Col-F
                             ocell = row.Descendants<Cell>().Where(c => c.CellReference == "F" + row.RowIndex).FirstOrDefault();
@@ -213,6 +224,9 @@ namespace SmartOffice.BusinessLogic
                             impo.AbstractContent = BaseCode;
                             #endregion
                             //备注:Col-M   EXCEL里面没有
+                            #region 币种
+                            impo.Currency = entity.Currency;
+                            #endregion
 
                             #endregion
                         }
@@ -249,6 +263,16 @@ namespace SmartOffice.BusinessLogic
                             }
                             impo.BusinessDate = BusDate;
                             #endregion
+                            #region 流水号
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "C" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            if (string.IsNullOrEmpty(BaseCode))
+                            {
+                                throw new Exception("【交易日期】不能为空！行号：" + rowNum);
+                            }
+                            String DocEntry = Convert.ToDateTime(BaseCode).ToString("yyyy-MM-dd hh:mm:ss").Replace("-", "").Replace(":", "").Replace(" ", "");
+                            impo.SerialNum = DocEntry;
+                            #endregion
                             #region 对方账号:Col-B
                             ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
                             BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
@@ -266,6 +290,9 @@ namespace SmartOffice.BusinessLogic
                             ocell = row.Descendants<Cell>().Where(c => c.CellReference == "J" + row.RowIndex).FirstOrDefault();
                             BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                             impo.Remarks = BaseCode;
+                            #endregion
+                            #region 币种
+                            impo.Currency = entity.Currency;
                             #endregion
 
                             #endregion
@@ -299,6 +326,16 @@ namespace SmartOffice.BusinessLogic
                             }
                             impo.BusinessDate = BusDate;
                             #endregion
+                            #region 流水号
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            if (string.IsNullOrEmpty(BaseCode))
+                            {
+                                throw new Exception("【交易日期】不能为空！行号：" + rowNum);
+                            }
+                            String DocEntry = Convert.ToDateTime(BaseCode).ToString("yyyy-MM-dd hh:mm:ss").Replace("-", "").Replace(":", "").Replace(" ", "");
+                            impo.SerialNum = DocEntry;
+                            #endregion
                             #region 借方金额:Col-G
                             ocell = row.Descendants<Cell>().Where(c => c.CellReference == "G" + row.RowIndex).FirstOrDefault();
                             BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
@@ -328,6 +365,9 @@ namespace SmartOffice.BusinessLogic
                             BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                             impo.Remarks = BaseCode;
                             #endregion
+                            #region 币种
+                            impo.Currency = entity.Currency;
+                            #endregion
 
                             #endregion
                         }
@@ -350,6 +390,11 @@ namespace SmartOffice.BusinessLogic
             con.FieldName = "SerialNum";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = entity.BankAccountLines.FirstOrDefault().SerialNum;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "Currency";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.BankAccountLines.FirstOrDefault().Currency;
             var resultSearch = parser.Search<BankAccountLine>(cri);
             if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
             if (resultSearch.BusinessObjects.Count() > 0) throw new Exception("EXCEL的数据已导入系统中，无需重复导入");

@@ -209,7 +209,7 @@ namespace SmartOffice.BusinessLogic
         {
 
             var borrowList = new List<SmartOffice.Common.RepaymentBorrow>();
-            foreach (var line in entity.ReimbursementRequestRepaymentLines)
+            foreach (var line in entity.ReimbursementRequestRepaymentLines.Where(l => l.UIStatus != Enumerator.emUIStatus.Delete))
             {
                 var rb = new SmartOffice.Common.RepaymentBorrow
                 {

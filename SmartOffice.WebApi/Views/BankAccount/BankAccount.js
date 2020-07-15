@@ -72,6 +72,9 @@ define(['Enumerator', 'BankAccountModel'],
                 self.ImportEXCEL = function (files, arg2, arg3, arg4) {
                     try {
                         app.loading(true);
+                        var curr = self.BankAccount.AccountCode().substring(2,5);
+                        self.BankAccount.Currency(curr);
+                        console.log(self.BankAccount.Currency());
                         if (Common.Utilities.isEmpty(self.BankAccount.InvCompanyId()) || Common.Utilities.isEmpty(self.BankAccount.AccountCode())) {
                             app.message("请确认已选择记账公司和银行科目");
                             app.loading(false);

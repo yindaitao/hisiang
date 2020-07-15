@@ -206,7 +206,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("Balance"); }
             set { this.SetPropertyValue<System.Decimal?>("Balance", value); }
         }
-        
+
+        /// <summary>
+        /// 币种
+        /// </summary>
+        [PropertyMapping(FieldName = "Currency", DbType = typeof(String))]
+        public System.String Currency
+        {
+            get { return this.GetPropertyValue<System.String>("Currency"); }
+            set { this.SetPropertyValue<System.String>("Currency", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

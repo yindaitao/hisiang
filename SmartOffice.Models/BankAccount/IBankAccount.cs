@@ -55,10 +55,15 @@ namespace SmartOffice.Models
         /// 制单人
         /// </summary>
         System.String  Enter { get; set; }
-        
+
+        /// <summary>
+        /// 币种
+        /// </summary>
+        System.String Currency { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 银行对账单行集合
         /// </summary>

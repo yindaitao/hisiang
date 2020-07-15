@@ -55,10 +55,15 @@ namespace SmartOffice.Models
         /// 余额
         /// </summary>
         System.Decimal?  Balance { get; set; }
-        
+
+        /// <summary>
+        /// 币种
+        /// </summary>
+        System.String Currency { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

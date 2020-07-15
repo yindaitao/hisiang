@@ -292,7 +292,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Balance);
+            }, self.Balance);
+
+            //币种
+            self.Currency = ko.observable(entity.Currency);
+            self.Currency.subscribe(function (oldValue) {
+                //todo
+            }, self.Currency, "beforeChange");
+            self.Currency.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Currency);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -651,7 +666,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Enter);
+            }, self.Enter);
+
+            //币种
+            self.Currency = ko.observable(entity.Currency);
+            self.Currency.subscribe(function (oldValue) {
+                //todo
+            }, self.Currency, "beforeChange");
+            self.Currency.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Currency);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
