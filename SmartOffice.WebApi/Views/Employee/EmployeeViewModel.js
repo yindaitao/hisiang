@@ -155,7 +155,12 @@ define(['Enumerator', 'EmployeeModel'],
             /*=================================================================================================*/
 
             var dataloading = function (value) {
-                var employee = value ? value : options.baseObject.EmployeeId;
+                var employee = "";
+                if (Common.Utilities.isEmpty(options.from)) {
+                    employee = value ? value : options.baseObject.EmployeeId();
+                } else if (options.from === "EmployeeList") {
+                    employee = value ? value : options.baseObject.EmployeeId;
+                }
                 var criteria = {
                     type: "Search",
                     Parameter: {

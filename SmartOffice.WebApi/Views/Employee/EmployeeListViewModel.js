@@ -187,9 +187,7 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                                             html: "Views/Employee/Employee.html",
                                             Models: self.EmployeeList,
                                             baseObject: item,
-                                            callback: function () {
-                                                self.EmployeeListGridView.refresh();
-                                            }
+                                            from: "EmployeeList"
                                         };
                                         Common.Utilities.show(args);
                                     } catch (e) {
