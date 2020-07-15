@@ -34,41 +34,192 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
             self.initialize = function () {
                 try {
 
-                    //gridView 初始化
-                    self.EmployeeListGridView.initializer({
-                        objectName: "EmployeeListGridView",
-                        tableId: self.modelId + "-gridview",
-                    });
+                    ////gridView 初始化
+                    //self.EmployeeListGridView.initializer({
+                    //    objectName: "EmployeeListGridView",
+                    //    tableId: self.modelId + "-gridview",
+                    //});
 
-                    //gridView 加载数据状态
-                    ko.computed(function () {
-                        var State = self.EmployeeListGridView.loading();
-                        if (State === false)
-                            app.loading(false);
-                        else
-                            app.loading(true);
-                    });
+                    ////gridView 加载数据状态
+                    //ko.computed(function () {
+                    //    var State = self.EmployeeListGridView.loading();
+                    //    if (State === false)
+                    //        app.loading(false);
+                    //    else
+                    //        app.loading(true);
+                    //});
 
-                    //gridView 加载数据
-                    self.EmployeeListGridView.dataLoading({
-                        url: "api/Employee/GetRecords",
-                        model: myEmployeeModel.Employee,
-                        models: self.EmployeeList,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: [
-                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L" }
-                            ]
-                        },
-                    });
+                    ////gridView 加载数据
+                    //self.EmployeeListGridView.dataLoading({
+                    //    url: "api/Employee/GetRecords",
+                    //    model: myEmployeeModel.Employee,
+                    //    models: self.EmployeeList,
+                    //    data: {
+                    //        LoadChildren: "NoLoad",
+                    //        Conditions: [
+                    //            { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L" }
+                    //        ]
+                    //    },
+                    //});
 
-                    /*-------------------------------------------------------------*/
-                    //TODO
+                    self.jqGridInit();
+
+                    /*监听窗体大小变化*/
+                    $("#" + self.modelId + "Form").resize(function () {
+                        var h1 = $("#" + self.modelId + "-WindowContentPanelRow").height();
+                        var hfooter = $("#" + self.modelId + "-ToolBarPanelRow").height();
+                        $("#" + self.modelId + "-jgridTableBody").setGridHeight(h1 - hfooter - 66);
+                        $("#" + self.modelId + "-jgridTableBody").setGridWidth($("#" + self.modelId + "Form").width() - 22);
+                    });
 
                 } catch (e) {
                     app.message(e);
                 }
             };
+
+            //jqGrid
+            {
+                self.IsSelectRow = ko.observable(false);
+                self.SelectRowItem = {};
+                var cols = function () {
+                    var cols = [
+                        {
+                            label: '  ', name: 'EmployeeId', index: 'EmployeeId', width: 100, frozen: false, align: 'center',
+                            formatter: function (cellvalue, options, rowObject) {
+                                if (Common.Utilities.isEmpty(cellvalue)) {
+                                    return "";
+                                }
+                                var html = "<button id='btn_row_" + rowObject.EmployeeId + "' data-data='" + cellvalue + "' class='btn btn-link btn-xs'>查看</button>";
+                                if (cellvalue.length > 0) return html;
+                                else return "";
+                            }
+                        },
+                        { label: '工号', name: 'EmployeeId', index: 'EmployeeId', width: 100, frozen: false, editable: true, source: { Code: "EmployeeId", Name: "工号", emType: "No", emName: "", IsSEDatetime: 'No' } },
+                        { label: '英文名', name: 'ForeignName', index: 'ForeignName', width: 100, frozen: false, editable: true, source: { Code: "ForeignName", Name: "英文名", emType: "No", emName: "", IsSEDatetime: 'No' } },
+                        { label: '姓名', name: 'EmployeeName', index: 'EmployeeName', width: 90, frozen: false, editable: false, source: { Code: "EmployeeName", Name: "姓名", emType: "No", emName: "", IsSEDatetime: 'No' } },
+                        {
+                            label: '性别', name: 'Sex', index: 'Sex', width: 66, align: 'center',
+                            formatter: function (cellvalue, options, rowObject) {
+                                if (cellvalue === 'Male') { return "男"; }
+                                if (cellvalue === 'Female') { return "女"; }
+                                else { return ""; }
+                            }, source: { Code: "Sex", Name: "性别", emType: "Yes", emName: "emSex", IsSEDatetime: 'No' }
+                        },
+                        { label: '部门', name: 'OrganizationName', index: 'OrganizationName', width: 100, frozen: false, editable: false, hidden: true },
+                        {
+                            label: '状态', name: 'EmployeeStatus', index: 'EmployeeStatus', width: 100, align: 'center',
+                            formatter: function (cellvalue, options, rowObject) {
+                                if (cellvalue === 'NewEntry') { return "新入职"; }
+                                if (cellvalue === 'OnTheJobNoConfirmed') { return "未转正"; }
+                                if (cellvalue === 'OnTheJobConfirmed') { return "在职"; }
+                                if (cellvalue === 'LeaveJob') { return "离职"; }
+                                if (cellvalue === 'LeaveJobWaitSalary') { return "离职待薪"; }
+                                if (cellvalue === 'Else') { return "其他"; }
+                                else { return ""; }
+                            }, source: { Code: "EmployeeStatus", Name: "状态", emType: "Yes", emName: "emEmployeeStatus", IsSEDatetime: 'No' }
+                        },
+                        { label: '入职日期', name: 'StartDate', index: 'StartDate', width: 100, frozen: true, editable: true, source: { Code: "StartDate", Name: "入职日期", emType: "No", emName: "", IsSEDatetime: 'Yes' } },
+                        { label: '离职日期', name: 'TermDate', index: 'TermDate', width: 100, frozen: true, editable: true, source: { Code: "TermDate", Name: "离职日期", emType: "No", emName: "", IsSEDatetime: 'Yes' } },
+                        { label: '岗位', name: 'WriteJobTitle', index: 'WriteJobTitle', width: 80, frozen: false, editable: false, hidden: true },
+                        { label: '移动电话', name: 'Mobile1', index: 'Mobile1', width: 180, frozen: false, editable: false, hidden: true },
+                        { label: '邮箱', name: 'OfficeEmail', index: 'OfficeEmail', width: 187, frozen: false, editable: false, hidden: true },
+                        { label: '办公电话', name: 'Phone', index: 'Phone', width: 187, frozen: false, editable: false, hidden: true },
+                        { label: '办公地址', name: 'OfficeLocation', index: 'OfficeLocation', width: 187, frozen: false, editable: false, hidden: true },
+                        { label: '创建人', name: 'Creator', index: 'Creator', width: 187, frozen: false, editable: false, hidden: true },
+                        { label: '创建日期', name: 'CreateDate', index: 'CreateDate', width: 187, frozen: true, editable: true, source: { Code: "CreateDate", Name: "创建日期", emType: "No", emName: "", IsSEDatetime: 'Yes' } },
+                        { label: '更新人', name: 'OfficeLocation', index: 'OfficeLocation', width: 187, frozen: false, editable: false, hidden: true },
+                        { label: '更新日期', name: 'UpdateDate', index: 'UpdateDate', width: 187, frozen: true, editable: true, source: { Code: "UpdateDate", Name: "更新日期", emType: "No", emName: "", IsSEDatetime: 'Yes' } },
+
+                    ];
+
+                    return cols;
+                };
+                var initParams = function (val) {
+                    var data = {
+                        type: "Initialize",
+                        //rowsPerPage: 15,
+                        //pageIndex: 1,
+                        Parameter: {
+                            LoadChildren: "NoLoad",
+                            Conditions: val
+                            //Sorts: [
+                            //    { FieldName: "CheckDatetime", type: "Descending" }
+                            //]
+                        }
+                    };
+                    return data;
+                };
+                self.jqGridInit = function () {
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid({
+                        url: "api/Employee/GetRecords",
+                        postData: initParams([]),
+                        datatype: "json",
+                        mtype: "POST",
+                        height: $("#" + self.modelId + "-jqGridPanel").height() - 56,
+                        //height: 'auto',
+                        autowidth: true,
+                        colModel: cols(),
+                        viewrecords: true,
+                        rowNum: 15,
+                        rowList: [15, 30, 50, 100, 200],
+                        pager: "#" + self.modelId + "-jgridTablePager",//"#gridTablePager",
+                        sortname: 'EmployeeId',
+                        sortorder: "asc",
+                        rownumbers: true,
+                        shrinkToFit: false,
+                        gridview: true,
+                        multiselect: false,
+                        autoScroll: false,
+                        altRows: true,//隔行换色
+                        altclass: "ui-jqgrid-row-backgroundcolor",
+                        loadComplete: function () {
+                            self.IsSelectRow(false);
+                            self.SelectRowItem = {};
+                            ko.utils.arrayForEach($("#" + self.modelId + "-jgridTableBody").jqGrid('getRowData'), function (item, index) {
+                                $("#btn_row_" + item.EmployeeId).on('click', function () {
+                                    try {
+                                        app.loading(true);
+                                        var args = {
+                                            app: app,
+                                            Method: "Search",
+                                            BusinessObjectName: "Employee",
+                                            BusinessObjectType: EmployeeViewModel,
+                                            html: "Views/Employee/Employee.html",
+                                            Models: self.EmployeeList,
+                                            baseObject: item,
+                                            callback: function () {
+                                                self.EmployeeListGridView.refresh();
+                                            }
+                                        };
+                                        Common.Utilities.show(args);
+                                    } catch (e) {
+                                        app.message(e);
+                                    }
+                                });
+                            });
+                            //myListFromToolbarViewModel({
+                            //    element: self.modelId + "-listfromtoolbar"
+                            //    , TableType: "jqGrid"
+                            //    , searchEvent: self.searchEvent
+                            //    , advancedSearchEvent: self.advancedSearchEvent
+                            //    , seTimeSearchEvent: self.seTimeSearchEvent
+                            //    , resetWidth: true
+                            //});
+                            //self.isSave(false);
+                            app.loading(false);
+                        },
+                        onSelectRow: function (rowId, status, e) {
+                            var rowData = $("#" + self.modelId + "-jgridTableBody").jqGrid("getRowData", rowId);
+                            self.SelectRowItem = rowData;
+                            self.IsSelectRow(true);
+                            //$("#" + self.modelId + "-jgridTableBody").jqGrid('editRow', rowId, true);
+                        }
+                    });
+                };
+                self.jqGridInit();
+                $("#" + self.modelId + "-jgridTableBody").setGridWidth(700);
+                $("#" + self.modelId + "-jgridTableBody").jqGrid('setFrozenColumns');
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -79,66 +230,58 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
             };
 
 
-            //打开订单详情模块
-            self.showDetail = function (value) {
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        Method: "Search",
-                        BusinessObjectName: "Employee",
-                        BusinessObjectType: EmployeeViewModel,
-                        html: "Views/Employee/Employee.html",
-                        Models: self.EmployeeList,
-                        baseObject: value,
-                        callback: function () {
-                            self.EmployeeListGridView.refresh();
-                        }
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
             /*=========================================================*/
 
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    app.message("确定删除该员工信息吗？", "YesNo", function (result) {
+                    if (Common.Utilities.isEmpty(self.SelectRowItem)) {
+                        app.message("未选中行");
+                        return;
+                    }
+                    app.message("是否删除选中的行？", "YesNo", function (result) {
                         if (result) {
+                            var line = self.SelectRowItem;
                             app.loading(true);
-                            //获取选中行的 DocEntry
-                            var Employee = self.EmployeeListGridView.selectedRow;
-                            Employee.UIStatus("Delete");
-                            Common.Utilities.ajax("/api/Employee/Save", ko.toJSON(Employee), function (response) {
+                            var employee = line.EmployeeId;
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    Conditions: [
+                                        { FieldName: "EmployeeId", Operation: "EQUAL", ConditionValue: employee }
+                                    ]
+                                }
+                            };
+                            Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria), function (response) {
                                 if (response.RecordCount >= 1) {
-
-                                    //gridView 加载数据
-                                    self.EmployeeListGridView.dataLoading({
-                                        url: "api/Employee/GetRecords",
-                                        model: myEmployeeModel.Employee,
-                                        models: self.EmployeeList,
-                                        data: {
-                                            LoadChildren: "NoLoad",
-                                            Conditions: self.Conditions,
-                                        },
+                                    response.data[0].UIStatus = "Delete";
+                                    console.log(response.data[0]);
+                                    Common.Utilities.ajax("api/Employee/Save", ko.toJSON(response.data[0]), function (response) {
+                                        $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
+                                            postData: initParams([])
+                                        }).trigger("reloadGrid");
+                                        app.message("删除成功！");
+                                        app.loading(false);
+                                    }, function (error) {
+                                        app.message(error);
                                     });
                                 }
-                                else {
-                                    throw response.data;
-                                }
-                            }, function (e) {
-                                app.message(e);
+                            }, function (error) {
+                                app.message(error);
                             });
                         }
                     });
-
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
+
+            //刷新
+            self.refreshEvent1 = function () {
+                $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
+                    postData: initParams([])
+                }).trigger("reloadGrid");
+            };
 
             //添加事件
             self.newEvent = function () {
@@ -165,49 +308,92 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    var conds = [];
-                    if (!Common.Utilities.isEmpty(fieldValue)) {
-                        if (Common.Utilities.isEmpty(columnName.Code)) {
-                            app.message("请选择查询依据的字段名称");
-                            return;
-                        }
-                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    var fieldName = columnName.Code;
+                    var Conditions = self.Conditions;
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
+                        Conditions;
+                    } else {
+                        var thCond = { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue };
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCond);
                     }
-                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                    //gridView 加载数据
-                    self.EmployeeListGridView.dataLoading({
-                        url: "api/Employee/GetRecords",
-                        model: myEmployeeModel.Employee,
-                        models: self.EmployeeList,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: conds,
-                        }
-                    });
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
+                        postData: initParams(Conditions)
+                    }).trigger("reloadGrid");
+                    //var conds = [];
+                    //if (!Common.Utilities.isEmpty(fieldValue)) {
+                    //    if (Common.Utilities.isEmpty(columnName.Code)) {
+                    //        app.message("请选择查询依据的字段名称");
+                    //        return;
+                    //    }
+                    //    conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    //}
+                    //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    ////gridView 加载数据
+                    //self.EmployeeListGridView.dataLoading({
+                    //    url: "api/Employee/GetRecords",
+                    //    model: myEmployeeModel.Employee,
+                    //    models: self.EmployeeList,
+                    //    data: {
+                    //        LoadChildren: "NoLoad",
+                    //        Conditions: conds,
+                    //    }
+                    //});
                 } catch (e) {
                     app.message(e);
                 }
             };
 
-            //advancedSearchEvent
-            self.advancedSearchEvent = function (cons) {
+            //时间区间查找时间
+            self.seTimeSearchEvent = function (columnName, Stime, Etime) {
                 try {
-                    cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
-                    //gridView 加载数据
-                    self.EmployeeListGridView.dataLoading({
-                        url: "api/Employee/GetEmployees",
-                        model: myEmployeeModel.Employee,
-                        models: self.EmployeeList,
-                        data: {
 
-                            LoadChildren: "NoLoad",
-                            Conditions: cons,
-                        },
-                    });
+                    self.Conditions = [];
+                    var fieldName = columnName.Code;
+                    var Conditions = self.Conditions;
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(Stime) || Common.Utilities.isEmpty(Etime)) {
+                        Conditions;
+                    } else {
+                        var thCondS = { FieldName: fieldName, Operation: "GRATER_EQUAL", ConditionValue: Stime, Relationship: "AND" };
+                        var thCondE = { FieldName: fieldName, Operation: "LESS_EQUAL", ConditionValue: Etime, Relationship: "AND" };
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCondS);
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCondE);
+                        self.Conditions = Common.Utilities.ConnectConditions(self.Conditions, thCondS);
+                        self.Conditions = Common.Utilities.ConnectConditions(self.Conditions, thCondE);
+                    }
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
+                        postData: initParams(Conditions)
+                    }).trigger("reloadGrid");
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
+
+            //高级查询
+            self.advancedSearchEvent = function (cons) {
+                try {
+                    cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
+
+                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
+                        postData: initParams(cons)
+                    }).trigger("reloadGrid");
+
+                    //gridView 加载数据
+                    //self.WorkRecordGridView.dataLoading({
+                    //    url: "api/WorkRecord/GetRecords",
+                    //    model: myModel.WorkRecord,
+                    //    models: self.WorkRecordList,
+                    //    data: {
+                    //        LoadChildren: "NoLoad",
+                    //        Conditions: cons,
+                    //        Sorts: [
+                    //            { FieldName: "CheckDatetime", type: "Descending" }
+                    //        ]
+                    //    }
+                    //});
+                } catch (e) {
+                    app.message(e);
+                }
+            };
 
             //导出
             self.exportEvent = function () {
