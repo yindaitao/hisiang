@@ -7,10 +7,12 @@ using Newtonsoft.Json;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Configuration;
 using System.Data;
 using System.Linq;
 using System.Net;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -36,7 +38,8 @@ namespace SmartOffice.WindowsServices.Alert
         {
             try
             {
-                var stateObjs = new List<stateObj>();
+                var stateObjs = new alertList();
+                stateObjs.PropertyChanged += StateObjs_PropertyChanged;
                 var parser = new BusinessObjectParser();
                 while (true)
                 {
@@ -55,6 +58,7 @@ namespace SmartOffice.WindowsServices.Alert
                                 stateobj = new stateObj
                                 {
                                     name = alert.Code,
+                                    description = alert.Name,
                                     thread = thread,
                                     alert = alert
                                 };
@@ -85,6 +89,25 @@ namespace SmartOffice.WindowsServices.Alert
             }
         }
 
+        private void StateObjs_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            try
+            {
+                var content = string.Empty;
+                content += "服务发生变化：" + e.PropertyName + "\r\n";
+                var list = sender as alertList;
+                foreach (var obj in list)
+                {
+                    content += "  " + obj.name + " - " + obj.description + "\r\n";
+                }
+                Logger.Writer(content);
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
+
         #region run
         /// <summary>
         /// 执行
@@ -103,6 +126,7 @@ namespace SmartOffice.WindowsServices.Alert
                         obj.Delaytime = GetDelaytime(alert);//延迟时间                        
                         obj.Period = GetFrequecy(alert);//间隔时间             
                         obj.isRunning = false;
+                        Logger.Writer($"{obj.description}  延迟 & 间隔时间：{obj.Delaytime} & {obj.Period}");
                         var tc = new Timer(Running, obj, obj.Delaytime, obj.Period);
                         obj.myTimer = tc;
                         GC.Collect();
@@ -290,6 +314,7 @@ namespace SmartOffice.WindowsServices.Alert
                     obj.isRunning = true;
 
                     obj = SendServices.Send(state);
+                    Logger.Writer($"{obj.description} 已执行完毕！");
 
                     switch (obj.alert.FrequencyType)
                     {
@@ -338,6 +363,9 @@ namespace SmartOffice.WindowsServices.Alert
         public bool isRunning { get; set; }
 
         public string name { get; set; }
+
+        public string description { get; set; }
+
         public Thread thread { get; set; }
         public MagicBox.Models.IAlert alert { get; set; }
         public Timer myTimer { get; set; }
@@ -351,6 +379,31 @@ namespace SmartOffice.WindowsServices.Alert
         /// 间隔时间
         /// </summary>
         public long Period { get; set; }
+    }
+
+    internal class alertList : List<stateObj>, INotifyPropertyChanged
+    {
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        // This method is called by the Set accessor of each property.  
+        // The CallerMemberName attribute that is applied to the optional propertyName  
+        // parameter causes the property name of the caller to be substituted as an argument.  
+        private void NotifyPropertyChanged([CallerMemberName] String propertyName = "")
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        public new void Add(stateObj obj)
+        {
+            base.Add(obj);
+            NotifyPropertyChanged();
+        }
+
+        public new void Remove(stateObj obj)
+        {
+            base.Remove(obj);
+            NotifyPropertyChanged();
+        }
     }
 
 }

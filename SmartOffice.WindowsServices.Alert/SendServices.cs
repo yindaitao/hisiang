@@ -68,7 +68,7 @@ namespace SmartOffice.WindowsServices.Alert
                     #region 按文本内容显示
                     var content = string.Empty;
                     content += db.ExecuteScalar(alert.EmailContent).ToString();
-                    content += db.ExecuteScalar(alert.QueryString).ToString();
+                    if (string.IsNullOrEmpty(alert.QueryString) == false) content += db.ExecuteScalar(alert.QueryString).ToString();
                     if (content != null)
                     {
                         switch (alert.AlertUserType)
