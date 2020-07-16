@@ -231,31 +231,31 @@ namespace SmartOffice
         public enum emContractType
         {
 
-            [Value("1")]
+            [Value("LD")]
             [Description("劳动合同")]
             LD,
 
-            [Value("2")]
+            [Value("LWJZ")]
             [Description("劳务合同")]
             LWJZ,
 
-            [Value("3")]
+            [Value("LWTX")]
             [Description("项目合同")]
             LWTX,
 
-            [Value("4")]
+            [Value("SXXY")]
             [Description("实习协议")]
             SXXY,
 
-            [Value("5")]
+            [Value("JZXY")]
             [Description("兼职协议")]
             JZXY,
 
-            [Value("6")]
+            [Value("PXXY")]
             [Description("培训协议")]
             PXXY,
 
-            [Value("7")]
+            [Value("QTXS")]
             [Description("其他形式")]
             QTXS,
 
