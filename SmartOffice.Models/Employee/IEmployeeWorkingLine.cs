@@ -35,15 +35,15 @@ namespace SmartOffice.Models
         /// 职位名称
         /// </summary>
         System.String  JobTitle { get; set; }
-        
+
         /// <summary>
         /// 离职原因
         /// </summary>
-        System.String  TermReason { get; set; }
-        
+        Enumerator.emTermReason? TermReason { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

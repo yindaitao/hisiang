@@ -742,5 +742,15 @@ var Enumerator = {
         { Code: "Temporary", Value: "T", Name: "代垫、暂支单", },
         { Code: "Other", Value: "O", Name: "其他", },
     ]),
+    //离职原因
+    emTermReason: ko.observableArray([
+        { Code: "GRYY", Value: "1", Name: "个人原因", },
+        { Code: "JCHT", Value: "2", Name: "解除合同", },
+        { Code: "GSCT", Value: "3", Name: "公司辞退", },
+        { Code: "SYBHG", Value: "4", Name: "试用不合格", },
+        { Code: "XSLZ", Value: "5", Name: "协商离职", },
+        { Code: "QT", Value: "6", Name: "其他", },
+    ]),
+
 };
 

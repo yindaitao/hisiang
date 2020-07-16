@@ -124,17 +124,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("JobTitle"); }
             set { this.SetPropertyValue<System.String>("JobTitle", value); }
         }
-        
+
         /// <summary>
         /// 离职原因
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "TermReason", DbType = typeof(String))]
-        public System.String TermReason
+        public Enumerator.emTermReason? TermReason
         {
-            get { return this.GetPropertyValue<System.String>("TermReason"); }
-            set { this.SetPropertyValue<System.String>("TermReason", value); }
+            get { return this.GetPropertyValue<Enumerator.emTermReason?>("TermReason"); }
+            set { this.SetPropertyValue<Enumerator.emTermReason?>("TermReason", value); }
         }
-        
+
         /// <summary>
         /// UI状态
         /// </summary>
