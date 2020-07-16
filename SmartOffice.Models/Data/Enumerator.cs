@@ -1874,6 +1874,38 @@ namespace SmartOffice
             Other,
 
         }
+
+        /// <summary>
+        /// 离职原因
+        /// </summary>
+        public enum emTermReason
+        {
+
+            [Value("1")]
+            [Description("个人原因")]
+            GRYY,
+
+            [Value("2")]
+            [Description("解除合同")]
+            JCHT,
+
+            [Value("3")]
+            [Description("公司辞退")]
+            GSCT,
+
+            [Value("4")]
+            [Description("试用不合格")]
+            SYBHG,
+
+            [Value("5")]
+            [Description("协商离职")]
+            XSLZ,
+
+            [Value("6")]
+            [Description("其他")]
+            QT,
+
+        }
     }
 }
 

@@ -130,13 +130,21 @@ define(['Enumerator', 'EmployeeModel'],
                             //总计金额
                             ko.computed(function () {
                                 //if (Common.Utilities.isEmpty(self.Employee.ComapnyAge()) || self.Employee.UIStatus() === "New") {
-                                    if (!Common.Utilities.isEmpty(self.Employee.StartDate())) {
+                                if (!Common.Utilities.isEmpty(self.Employee.StartDate())) {
+                                    if (self.Employee.EmployeeStatus() === "LeaveJob" || self.Employee.EmployeeStatus() === "LeaveJobWaitSalary") {
+                                        if (!Common.Utilities.isEmpty(self.Employee.TermDate())) {
+                                            var Leavetime = new Date(self.Employee.TermDate()).valueOf() - new Date(self.Employee.StartDate()).valueOf();
+                                            self.Employee.ComapnyAge(parseFloat(Leavetime / (60 * 60 * 1000 * 24 * 365)).toFixed(1));
+                                            console.log(Leavetime + "..." + self.Employee.ComapnyAge());
+                                        }
+                                    } else {
                                         var time = new Date().valueOf() - new Date(self.Employee.StartDate()).valueOf();
                                         self.Employee.ComapnyAge(parseFloat(time / (60 * 60 * 1000 * 24 * 365)).toFixed(1));
                                         console.log(time + "..." + self.Employee.ComapnyAge());
                                     }
+                                }
 
-                               // }
+                                // }
 
                             });
                         }
