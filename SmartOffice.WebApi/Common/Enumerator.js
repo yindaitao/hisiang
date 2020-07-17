@@ -336,13 +336,13 @@ var Enumerator = {
 
     //合同类型
     emContractType: ko.observableArray([
-        { Code: "LD", Value: "1", Name: "劳动合同", },
-        { Code: "LWJZ", Value: "2", Name: "劳务合同", },
-        { Code: "LWTX", Value: "3", Name: "项目合同", },
-        { Code: "SXXY", Value: "4", Name: "实习协议", },
-        { Code: "JZXY", Value: "5", Name: "兼职协议", },
-        { Code: "PXXY", Value: "6", Name: "培训协议", },
-        { Code: "QTXS", Value: "7", Name: "其他形式", },
+        { Code: "LD", Value: "LD", Name: "劳动合同", },
+        { Code: "LWJZ", Value: "LWJZ", Name: "劳务合同", },
+        { Code: "LWTX", Value: "LWTX", Name: "项目合同", },
+        { Code: "SXXY", Value: "SXXY", Name: "实习协议", },
+        { Code: "JZXY", Value: "JZXY", Name: "兼职协议", },
+        { Code: "PXXY", Value: "PXXY", Name: "培训协议", },
+        { Code: "QTXS", Value: "QTXS7", Name: "其他形式", },
 
     ]),
 

@@ -557,7 +557,9 @@
                                                         <tr>
                                                             <td width="30" data-bind="text:$index()+1"></td>
                                                             <td width="100" data-bind="text:BorrowDate"></td>
-                                                            <td width="70" data-bind="text:BaseEntry"></td>
+                                                            <td width="70">
+                                                                <a data-bind="text:BaseEntry,click:$parent.showBorrow.bind($data,$data,null)"></a>
+                                                            </td>
                                                             <td width="80" data-bind="text:TotalAmount"></td>
                                                             <td width="100" data-bind="text:OpenAmount"></td>
                                                             <td width="120">

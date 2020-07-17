@@ -77,7 +77,12 @@ define(['Enumerator', 'StaffContractModel'],
             };
 
             var dataloading = function (value) {
-                var docEntry = value ? value : options.baseObject.DocEntry();
+                var docEntry = "";
+                if (Common.Utilities.isEmpty(options.from)) {
+                    docEntry = value ? value : options.baseObject.DocEntry();
+                } else if (options.from === "StaffContractList") {
+                    docEntry = value ? value : options.baseObject.DocEntry;
+                }
                 var criteria = {
                     type: "Search",
                     Parameter: {

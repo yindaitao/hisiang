@@ -2,6 +2,7 @@
 using MagicBox.Common.WebApi;
 using MagicBox.Core;
 using MagicBox.Log;
+using MagicBox.Models;
 using SmartOffice.Models;
 using System;
 
@@ -78,6 +79,34 @@ namespace SmartOffice.BusinessLogic
                     throw new Exception(ex.Message.ToString());
                 }
 
+            }
+            #endregion
+            #region HR作废需要更新审批记录表的状态
+            if (entity.UIStatus == Enumerator.emUIStatus.Modify && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.ISHRCancel == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+            {
+                //查询审批记录
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "BusinessOrderNo";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.DocEntry;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "BusinessType";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.ObjectType;
+                var result = parser.Search<ApprovalNote>(cri);
+                if (!result.ResultFlag)
+                {
+                    throw new Exception("没有找到审批记录," + result.ResultMessage.ToString());
+                }
+                var __EntityApprove = result.BusinessObjects[0];
+                result.BusinessObjects[0].Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                var retInfo = parser.Save<ApprovalNote>(__EntityApprove);
+                if (!retInfo.ResultFlag)
+                {
+                    throw new Exception("审批记录更新失败," + retInfo.ResultMessage.ToString());
+                }
             }
             #endregion
             SaveInApprove(parser, entity, currentUserId);

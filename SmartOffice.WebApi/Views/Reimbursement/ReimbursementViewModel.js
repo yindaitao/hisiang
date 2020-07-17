@@ -8,7 +8,7 @@
         FI_JournalEntry_ViewViewModel: "Views/FI_JournalEntry/FI_JournalEntry_ViewViewModel",
     },
 });
-define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalEntry_ViewViewModel'],
+define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_JournalEntry_ViewViewModel'],
     function (Enumerator, ReimbursementModel, JournalEntryViewModel, FI_JournalEntry_ViewViewModel) {
         var ReimbursementViewModel = function (app, options) {
             var self = this;
@@ -627,6 +627,27 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                                 });
                                 self.Reimbursement.ReimbursementDividingLines([]);
                             }
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //打开订单详情模块
+                    self.showBorrow = function (value) {
+                        try {
+                            app.loading(true);
+                            value.DocEntry
+                            var args = {
+                                app: app,
+                                Method: "Base",
+                                BusinessObjectName: "Borrow",
+                                BusinessObjectType: requirejs('BorrowViewModel'),
+                                html: "Views/Borrow/Borrow.html",
+                                Models: self.BorrowList,
+                                baseObject: value,
+                                BaseForm: 'Borrow',
+                            };
+                            Common.Utilities.show(args);
                         } catch (e) {
                             app.message(e);
                         }
