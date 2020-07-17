@@ -234,7 +234,7 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th width="30">#</th>
-                                                                        <th width="160">摘要</th>
+                                                                        <th width="200">摘要</th>
                                                                         <th width="40">排序</th>
                                                                         <th width="80">科目代码</th>
                                                                         <th width="120">科目代码</th>
@@ -250,7 +250,7 @@
                                                                 <tbody id="_tbody" data-bind="foreach:FI_FinModel.FI_FinModel_Postings">
                                                                     <tr>
                                                                         <th width="30" data-bind="text:$index()+1"></th>
-                                                                        <td width="160">
+                                                                        <td width="200">
                                                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AbstractView-'+($index()+1)
                                                                                    ,bindField:AbstractView
                                                                                    ,bindTitle:'摘要'
@@ -259,7 +259,7 @@
                                                                                    ,enable: $parent.OrderEdit()">
                                                                             </my-inputselectbox>
                                                                         </td>
-                                                                        <td width="100">
+                                                                        <td width="40">
                                                                             <input type="text" class="input-xs" data-bind="value:VisibleOrder,valueUpdate:'afterkeydown'" />
                                                                         </td>
                                                                         <td width="80">

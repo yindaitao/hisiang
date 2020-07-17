@@ -226,7 +226,14 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                         DeleteDataList.forEach(function (line) {
                             self.FI_FinModel.FI_FinModel_Postings().push(line);
                         });
-
+                        var line = self.FI_FinModel.FI_FinModel_Postings();
+                        for (var i = 0; i < line.length; i++) {
+                            if (line[i].ActCodeForm() === 'KM_CXKM()' && Common.Utilities.isEmpty(self.FI_FinModel.ActCode()) && self.FI_FinModel.BaseType() === 'Borrow') {
+                                app.message("如果有冲销科目，必须选择表头的科目");
+                                return false;
+                            }
+                        }
+                        
 
                         Common.Utilities.ajax("api/FI_FinModel/Save", ko.toJSON(self.FI_FinModel),
                             //执行成功

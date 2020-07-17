@@ -46,7 +46,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new FI_FinModelManager();
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {

@@ -235,7 +235,7 @@ namespace SmartOffice.BusinessLogic
                         }
                         var Bro_Molde = result_Bro.BusinessObjects.FirstOrDefault();
                         Bro_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                        var jeLine_Bro = entity.FI_JournalEntry_Lines.Where(s => s.LineRef4 == "CX_Aco()");
+                        var jeLine_Bro = entity.FI_JournalEntry_Lines.Where(s => s.LineRef4 == "KM_CXKM()");
                         if (jeLine_Bro.Count() > 0)//有冲销科目，回写借款单
                         {
                             Bro_Molde.WriteoffAco = jeLine_Bro.FirstOrDefault().ActCode;
