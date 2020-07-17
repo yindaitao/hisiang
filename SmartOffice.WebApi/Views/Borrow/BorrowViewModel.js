@@ -62,9 +62,21 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList',
                         model: myDetailModel.WriteOffForBorrow,
                         models: self.WriteOffForBorrowList,
                     });
-
+                    var DocEntry = 0;
+                    switch (options.Method) {
+                        case "Search"://列表页打开
+                            {
+                                DocEntry = options.baseObject.DocEntry();
+                            }
+                            break;
+                        case "Base"://关联的单据打开
+                            {
+                                DocEntry = options.baseObject.BaseEntry();
+                            }
+                            break;
+                    }
                     //初始化数据
-                    dataloading();
+                    dataloading(DocEntry);
 
 
                     //gridView 加载数据状态
@@ -104,12 +116,13 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList',
             /*=================================================================================================*/
 
             //加载数据
-            var dataloading = function () {
+            var dataloading = function (DocEntry) {
                 var criteria = {
                     type: "Search",
                     Parameter: {
                         Conditions: [
-                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                            //{ FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: DocEntry }
                         ]
                     }
                 };
