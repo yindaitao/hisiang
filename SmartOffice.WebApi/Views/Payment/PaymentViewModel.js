@@ -34,8 +34,15 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
             //收款核销
             self.Payment = new myModel.Payment({});
 
-            //列表3【分摊明细】
+            //列表1【付款明细】
             self.PaymentLineGridView = new MagicBox.GridView();
+
+            //列表3【分摊明细】
+            self.PaymentDividingLineGridView = new MagicBox.GridView();
+
+
+            //列表2【冲销明细】
+            self.ReimbursementLineGridView2 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
@@ -61,12 +68,21 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
             //ViewModel初始化
             self.initialize = function () {
                 try {
-
+                    console.log('Payment')
                     //gridView 初始化
                     {
-                        //gridView 初始化【分摊明细】
+                        //gridView 初始化【付款明细】
                         self.PaymentLineGridView.initializer({
                             objectName: "PaymentLineGridView",
+                            tableId: self.modelId + "-Line-gridview",
+                            isNavigator: false,
+                            model: myModel.PaymentLine,
+                            models: self.Payment.PaymentLines,
+                        });
+
+                        //gridView 初始化【分摊明细】
+                        self.PaymentDividingLineGridView.initializer({
+                            objectName: "PaymentDividingLineGridView",
                             tableId: self.modelId + "-gridview",
                             isNavigator: false,
                             model: myModel.PaymentDividingLine,
@@ -83,7 +99,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.PaymentLineGridView.loading();
+                        var State = self.PaymentDividingLineGridView.loading();
                         if (flagData() === true && State === false) {
                             if (self.Payment.Canceled() === "Yes"//单据已取消
                                 || self.Payment.DocStatus() === "Close"//单据已关闭
@@ -441,7 +457,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     //添加行
                     self.newLineEvent3 = function () {
                         try {
-                            self.PaymentLineGridView.addRow({
+                            self.PaymentDividingLineGridView.addRow({
                                 DocEntry: self.Payment.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
                                 VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
@@ -458,7 +474,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     //删除行
                     self.deleteLineEvent3 = function () {
                         try {
-                            var line = self.PaymentLineGridView.selectedRow;
+                            var line = self.PaymentDividingLineGridView.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
                                 app.message("未选中任何行");
                                 return;
@@ -470,7 +486,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 self.Payment.UIStatus("Modify");
                             }
                             self.isSave(true);
-                            self.PaymentLineGridView.deleteRow();
+                            self.PaymentDividingLineGridView.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
@@ -764,7 +780,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                                                                     if (res.RecordCount === (index + 1)) {
                                                                                         avgAmount = (self.Payment.Amount() - sumAvgAmount).Digits2();
                                                                                     }
-                                                                                    self.PaymentLineGridView.addRow({
+                                                                                    self.PaymentDividingLineGridView.addRow({
                                                                                         DocEntry: self.Payment.DocEntry(),
                                                                                         LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
                                                                                         VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
@@ -845,7 +861,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                             return;
                                         }
 
-                                        var newLine = self.PaymentLineGridView.addRow({
+                                        var newLine = self.PaymentDividingLineGridView.addRow({
                                             DocEntry: self.Payment.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
                                             VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
