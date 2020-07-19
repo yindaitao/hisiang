@@ -16,6 +16,26 @@ namespace SmartOffice.Controllers
     public class PaymentController : ApiControllerManager
     {
         /// <summary>
+        /// 获取单据下一个编号
+        /// </summary>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpGet]
+        [Route("api/Payment/GetMaxDocEntry")]
+        public int GetMaxDocEntry()
+        {
+            try
+            {
+                var manager = new PaymentManager();
+                return manager.GetMaxDocEntry();
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取数据
         /// </summary>
         /// <param name="request"></param>

@@ -239,7 +239,7 @@ namespace SmartOffice.BusinessLogic
                     payment.AccountCode = Entity.AccountCode;
                     payment.AccountName = Entity.AccountName;
                     payment.Currency = Entity.Currency;
-
+                    payment.PaymentOrderType = Enumerator.emPaymentOrderType.Cash;
 
                     payment.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
                     payment.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;

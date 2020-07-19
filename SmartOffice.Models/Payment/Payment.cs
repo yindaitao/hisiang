@@ -731,7 +731,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsWaitInvoice"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsWaitInvoice", value); }
         }
-        
+
+        /// <summary>
+        /// 付款单类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "PaymentOrderType", DbType = typeof(String), DefaultValue = "P")]
+        public Enumerator.emPaymentOrderType PaymentOrderType
+        {
+            get { return this.GetPropertyValue<Enumerator.emPaymentOrderType>("PaymentOrderType"); }
+            set { this.SetPropertyValue<Enumerator.emPaymentOrderType>("PaymentOrderType", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

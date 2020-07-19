@@ -175,6 +175,12 @@
         </ValidDataType>
       </Field>
 
+      <Field Name="PaymentOrderType" Description="付款单类型" DbType="char" PSize="1" SSize="" DefaultValue="P" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emPaymentOrderType" Description="">
+          <ValidValue Name="Payment" Value="P" Description="付款单"/>
+          <ValidValue Name="Cash" Value="C" Description="出纳"/>
+        </ValidDataType>
+      </Field>
 
     </Table>
     <!--付款明细-->
@@ -206,6 +212,7 @@
       </Field>
 
       <Field Name="BaseType" Description="基础单据类型" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="BaseTypeName" Description="基础单据类型名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="BusinessObject" ShowField="ObjectName" LeftField="BaseType,CompanyId"  RightField="ObjectCode,CompanyId"/>
       <Field Name="BaseEntry" Description="基础单据" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Amount" Description="付款金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       

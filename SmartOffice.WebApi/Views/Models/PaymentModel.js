@@ -443,6 +443,21 @@ define([], function() {
                 }
             }, self.BaseType);
 
+            //基础单据类型名称
+            self.BaseTypeName = ko.observable(entity.BaseTypeName);
+            self.BaseTypeName.subscribe(function (oldValue) {
+                //todo
+            }, self.BaseTypeName, "beforeChange");
+            self.BaseTypeName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.BaseTypeName);
+
             //基础单据
             self.BaseEntry = ko.observable(entity.BaseEntry);
             self.BaseEntry.subscribe(function (oldValue) {
@@ -1550,6 +1565,21 @@ define([], function() {
                     }
                 }
             }, self.OtherTip);
+
+            //付款单类型
+            self.PaymentOrderType = ko.observable(entity.PaymentOrderType);
+            self.PaymentOrderType.subscribe(function (oldValue) {
+                //todo
+            }, self.PaymentOrderType, "beforeChange");
+            self.PaymentOrderType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.PaymentOrderType);            
 
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);

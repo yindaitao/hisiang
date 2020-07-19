@@ -15,7 +15,12 @@ namespace SmartOffice.Models
         /// 基础单据类型
         /// </summary>
         System.String  BaseType { get; set; }
-        
+
+        /// <summary>
+        /// 基础单据类型名称
+        /// </summary>
+        System.String BaseTypeName { get; set; }
+
         /// <summary>
         /// 基础单据
         /// </summary>

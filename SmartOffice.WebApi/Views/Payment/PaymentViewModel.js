@@ -33,9 +33,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
 
             //收款核销
             self.Payment = new myModel.Payment({});
-
-            //列表1【付款明细】
-            self.PaymentLineGridView = new MagicBox.GridView();
+            
 
             //列表3【分摊明细】
             self.PaymentDividingLineGridView = new MagicBox.GridView();
@@ -71,14 +69,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     console.log('Payment')
                     //gridView 初始化
                     {
-                        //gridView 初始化【付款明细】
-                        self.PaymentLineGridView.initializer({
-                            objectName: "PaymentLineGridView",
-                            tableId: self.modelId + "-Line-gridview",
-                            isNavigator: false,
-                            model: myModel.PaymentLine,
-                            models: self.Payment.PaymentLines,
-                        });
 
                         //gridView 初始化【分摊明细】
                         self.PaymentDividingLineGridView.initializer({

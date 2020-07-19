@@ -415,9 +415,6 @@
                                     <li class="active" data-bind="visible:(Payment.ReimbursementType()==='Share'||Payment.ReimbursementType()==='Other')&&isDividing()">
                                         <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                     </li>
-                                    <li data-bind="">
-                                        <a href="#HtmlStringTemplate-PaymentLines-tabinfo">付款明细</a>
-                                    </li>
                                 </ul>
                                 <div class="tab-content">
                                     <!--分摊明细-->
@@ -489,39 +486,7 @@
                                         </div>
                                     </div>
 
-                                    <div id="HtmlStringTemplate-PaymentLines-tabinfo" class="tab-pane fade">
-                                        <div class="panel-tab">
-                                            <div class="row">
-                                                <div id="HtmlStringTemplate-Line-gridview" class="PaymentLines-gridview">
-                                                    <table>
-                                                        <thead>
-                                                            <tr>
-                                                                <th width="30">#</th>
-                                                                <th width="70">单据编号</th>
-                                                                <th width="70">金额</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody data-bind="foreach:Payment.PaymentLines">
-                                                            <tr>
-                                                                <td width="30" data-bind="text:$index()+1"></td>
-                                                                <td width="70" data-bind="text:BaseEntry"></td>
-                                                                <td width="80" data-bind="text:Amount"></td>
-                                                            </tr>
-                                                        </tbody>
-                                                        <tfoot>
-                                                            <tr>
-                                                                <!--<td colspan="3"></td>
-                                        <td data-bind="text:sum.writeOffReimbursementTotal"></td>
-                                        <td></td>
-                                        <td data-bind="text:sum.writeOffAmountTotal"></td>
-                                        <td></td>-->
-                                                            </tr>
-                                                        </tfoot>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    
                                 </div>
                             </div>
 

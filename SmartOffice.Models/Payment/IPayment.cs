@@ -270,15 +270,20 @@ namespace SmartOffice.Models
         /// 发票附件名称
         /// </summary>
         System.String  EnclosureName { get; set; }
-        
+
         /// <summary>
         /// 后补发票
         /// </summary>
-        Enumerator.emYesOrNo  IsWaitInvoice { get; set; }
-        
+        Enumerator.emYesOrNo IsWaitInvoice { get; set; }
+
+        /// <summary>
+        /// 付款单类型
+        /// </summary>
+        Enumerator.emPaymentOrderType PaymentOrderType { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 付款申请分摊指定明细集合
         /// </summary>
