@@ -9,6 +9,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using System.Collections.Generic;
 using System.Data;
+using SmartOffice.BusinessLogic;
 
 namespace MagicBox.BusinessLogic
 {
@@ -109,7 +110,7 @@ namespace MagicBox.BusinessLogic
                 var paramExtra = JsonConvert.DeserializeObject<RequestExtraEntity>(request.Parameter.ToString());
                 var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
                 cri.PageIndex = 1;
-                cri.RowsPerPage = 99999999;
+                cri.RowsPerPage = 10000;
                 //数据
                 var parser = new BusinessObjectParser();
                 var ret = parser.Search<IDI>(cri);
@@ -121,8 +122,8 @@ namespace MagicBox.BusinessLogic
                 {
                     throw new Exception("数据异常:查无数据");
                 }
-                var jsonStr = ret.BusinessObjects.ToJson();
-                var table = JsonHelper.JsonToDataTable(jsonStr);
+                //var jsonStr = ret.BusinessObjects.ToJson();
+                var table = ListExtensions.ToDataTable<IDI>(ret.BusinessObjects.ToList()); //JsonHelper.JsonToDataTable(jsonStr);
 
                 #region 重新替换表头
                 var nTable = new DataTable();
@@ -140,14 +141,15 @@ namespace MagicBox.BusinessLogic
                         {
                             if (itemCol.ColumnName == itemPCol.Code)
                             {
-                                nDatarow[itemPCol.Name] = item[itemPCol.Name];
+                                nDatarow[itemPCol.Name] = item[itemCol.ColumnName];
                             }
                         }
                     }
+                    nTable.Rows.Add(nDatarow);
                 }
                 #endregion
 
-                MemoryStream stream = stream = MagicBox.Common.Export.Excel.ExportToStream(table);
+                MemoryStream stream = stream = MagicBox.Common.Export.Excel.ExportToStream(nTable);
                 return stream;
             }
             catch (Exception ex)

@@ -22,6 +22,9 @@ define(function () {
         //窗体标题
         self.title = ko.observable(options.title ? options.title : "请选择导出列");
 
+        //窗体类别
+        self.gvType = ko.observable(options.GridViewType ? options.GridViewType : "mgmgGrid");
+
         //多选，还是单选
         self.isSingle = ko.observable(options.isSingle ? options.isSingle : false);
 
@@ -74,16 +77,22 @@ define(function () {
         }
 
         var getGridViewFields4JqGrid = function () {
-            console.log("也能行");
             var tds = $("#gbox_" + self.PmodelId.split('-')[0] + "-jgridTableBody").find("th.ui-th-column,th.ui-th-ltr");//.find(".ui-jqgrid-hdiv").find(".ui-jqgrid-hbox").find(".ui-jqgrid-htable")
             var fields = [];
             ko.utils.arrayForEach(tds, function (item, index) {
                 if (!Common.Utilities.isEmpty($(item).attr('data-source'))) {
-                    fields.push(JSON.parse($(item).attr('data-source')));
+                    var _field = { Code: "", Name: "", emType: "", emName: "", IsSEDatetime: "" };
+                    var fieldInfo = JSON.parse($(item).attr('data-source'));
+                    fields.push(fieldInfo);
+                    _field.Code = fieldInfo.Code;
+                    _field.Name = fieldInfo.Name;
+                    _field.emType = fieldInfo.emType;
+                    _field.emName = fieldInfo.emName;
+                    _field.Choosed = ko.observable(false);
+                    fields.push(_field);
+                    self.dataList.push(_field);
                 }
             });
-            console.log("走到这里");
-            console.log(fields);
             return fields;
         };
 
@@ -96,10 +105,8 @@ define(function () {
                     tableId: self.modelId + "-ExportExcelForm-gridview",
                 });
 
-                console.log("看下字段值");
-                console.log(self.modelId);
-                console.log(getGridViewFields());
-
+                if (self.gvType() === "mgGrid") { getGridViewFields() }
+                if (self.gvType() === "jqGrid") { getGridViewFields4JqGrid() }
                 //加载数据
                 self.GridView.dataLoading({
                     //url: options.url,
