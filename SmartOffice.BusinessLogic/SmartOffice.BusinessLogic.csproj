@@ -90,6 +90,7 @@
     <Compile Include="FI_AccoManager.cs" />
     <Compile Include="BD_AcctPeriodManager.cs" />
     <Compile Include="CollectionRequestManager.cs" />
+    <Compile Include="Common\ListExtensions.cs" />
     <Compile Include="Common\OpenXMl\Account.cs" />
     <Compile Include="EveryUserDayScheduleLogManager.cs" />
     <Compile Include="FI_FinModelManager.cs" />

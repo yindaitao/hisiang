@@ -775,7 +775,9 @@ MagicBox.GridView = function () {
             parameters.issum = options === undefined || options.issum === undefined ? null : options.issum;
             parameters.callback = options === undefined || options.callback === undefined ? null : options.callback;
             //加载数据
-            self.refresh();
+            if (parameters.url !== null) {
+                self.refresh();
+            }
 
             //设备导航条可以使用
             self.isPageEdit(true);
@@ -919,6 +921,7 @@ MagicBox.GridView = function () {
             /*-----------------------------------------*/
 
         } catch (e) {
+            console.log("这个弹出");
             alert(e);
             throw e;
         }

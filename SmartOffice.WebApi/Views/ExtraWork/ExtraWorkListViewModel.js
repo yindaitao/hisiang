@@ -187,6 +187,7 @@ define(['Enumerator', 'ExtraWorkModel', 'ExtraWorkViewModel'],
                         isSingle: false,
                         title: "请选择导出列",
                         parentModelId: self.modelId,
+                        GridViewType:"mgGrid",
                         primaryKey: "DocEntry",
                         init: {
                             fields: [
@@ -206,8 +207,6 @@ define(['Enumerator', 'ExtraWorkModel', 'ExtraWorkViewModel'],
                         },
                         selectedCallBack: function (selectedDatas) {
                             //选中执行
-                            console.log("选中数据");
-                            console.log(selectedDatas);
 
                             var criteria = {
                                 type: "Download",

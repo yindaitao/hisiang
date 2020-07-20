@@ -206,14 +206,26 @@ namespace MagicBox.Providers
         /// <returns></returns>
         public override Task ValidateClientAuthentication(OAuthValidateClientAuthenticationContext context)
         {
-            string clientId, clientSecret;
-            context.TryGetBasicCredentials(out clientId, out clientSecret);
-            var cli = new List<string> { "seajet", "magic" };
-            if (cli.Contains(clientId) && clientSecret == "1234")
+            try
             {
-                context.Validated();
+                string clientId, clientSecret;
+                context.TryGetBasicCredentials(out clientId, out clientSecret);
+                var cli = new List<string> { "seajet", "magic" };
+                if (cli.Contains(clientId) && clientSecret == "1234")
+                {
+                    context.Validated();
+                }
+                else
+                {
+                    context.SetError("invalid_grant", "您的访问被阻止，请联系管理员获取 clientId;");
+                }
+                return Task.FromResult<object>(null);
             }
-            return Task.FromResult<object>(null);
+            catch (Exception ex)
+            {
+                context.SetError("invalid_grant", ex.Message);
+                return Task.FromResult<object>(null);
+            }
         }
 
 
@@ -224,6 +236,30 @@ namespace MagicBox.Providers
             var ticket = new AuthenticationTicket(oAuthIdentity, new AuthenticationProperties());
             context.Validated(ticket);
             return base.GrantClientCredentials(context);
+        }
+
+        public override Task GrantAuthorizationCode(OAuthGrantAuthorizationCodeContext context)
+        {
+            Console.WriteLine(context);
+            return base.GrantAuthorizationCode(context);
+        }
+
+        /// <summary>
+        /// 登陆成功后调用 
+        /// 第三步调用
+        /// </summary>
+        /// <param name="context"></param>
+        /// <returns></returns>
+        public override Task TokenEndpointResponse(OAuthTokenEndpointResponseContext context)
+        {
+            Console.WriteLine(context);
+            return base.TokenEndpointResponse(context);
+        }
+
+        public override Task AuthorizationEndpointResponse(OAuthAuthorizationEndpointResponseContext context)
+        {
+            Console.WriteLine(context);
+            return base.AuthorizationEndpointResponse(context);
         }
 
         //移动端登录
