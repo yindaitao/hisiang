@@ -3,10 +3,12 @@ using MagicBox.Common.WebApi;
 using MagicBox.Core;
 using MagicBox.Log;
 using MagicBox.Models;
+using Newtonsoft.Json;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
 
 namespace SmartOffice.BusinessLogic
@@ -1227,7 +1229,74 @@ namespace SmartOffice.BusinessLogic
             }
             return new WebApiResponse() { RecordCount = 0, data = null };
         }
+
+        public MemoryStream DownLoad(WebApiRequest request,int CurrentUserId)
+        {
+            try
+            {
+                var paramExtra = JsonConvert.DeserializeObject<RequestExtraEntity>(request.Parameter.ToString());
+                var entity = JsonConvert.DeserializeObject<SalaryCalculate1>(request.Parameter.ToString());
+                var user = UserManager.GetUser(CurrentUserId);
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "Year";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.date.Substring(0, 4);
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Month";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.date.Substring(entity.date.Length - 2);
+
+                var parser = new BusinessObjectParser();
+                var result = parser.Search<ISalary>(cri);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                var salary = result.BusinessObjects.FirstOrDefault();
+                if (salary == null) throw new Exception($"【{entity.date}】未生成薪资数据，请生成薪资数据");
+                var dt = parser.ExecuteDataTable($"EXEC SP_SalaryShowByAccountingCompany '{user.CompanyId}','{entity.InvCompanyId}','{entity.SalaryType}','{entity.date}','{entity.keyvalue}','{CurrentUserId}'");
+                #region 重新替换表头
+                var nTable = new DataTable();
+                /*第一步：创建表头*/
+                foreach (var itemPCol in paramExtra.ExtraParamter)
+                {
+                    nTable.Columns.Add(new DataColumn() { ColumnName = itemPCol.Name });
+                }
+                foreach (DataRow item in dt.Rows)
+                {
+                    var nDatarow = nTable.NewRow();
+                    foreach (DataColumn itemCol in dt.Columns)
+                    {
+                        foreach (var itemPCol in paramExtra.ExtraParamter)
+                        {
+                            if (itemCol.ColumnName == itemPCol.Code)
+                            {
+                                nDatarow[itemPCol.Name] = item[itemCol.ColumnName];
+                            }
+                        }
+                    }
+                    nTable.Rows.Add(nDatarow);
+                }
+                #endregion
+
+                MemoryStream stream = stream = MagicBox.Common.Export.Excel.ExportToStream(nTable);
+                return stream;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+        }
     }
+    public class SalaryCalculate1 : UICriteria
+    {
+        public string solution { get; set; }
+        public string date { get; set; }
+        public string keyvalue { get; set; }
+        public string InvCompanyId { get; set; }
+        public string SalaryType { get; set; }
+    }
+
     public class EmpBaseSalary
     {
         public int pIndex { get; set; }

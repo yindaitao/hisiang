@@ -29,7 +29,6 @@ Common.ExportExcelForm = new function () {
         };
 
         var cflArgs = Object.assign(args, options);
-
         app.navigateToExportExcelForm(cflArgs);
     }
 }

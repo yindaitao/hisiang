@@ -1,6 +1,7 @@
 ﻿using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
 using MagicBox.Core;
+using MagicBox.Download;
 using MagicBox.WebApi;
 using SmartOffice.BusinessLogic;
 using SmartOffice.Models;
@@ -557,6 +558,31 @@ namespace SmartOffice.WebApi.Controllers
         {
             var manager = new SalaryManager();
             return manager.GetBelongToUserGroupArr(Userids.Userids);
+        }
+
+        /// <summary>
+        /// 导出功能
+        /// </summary>
+        /// <param name="ReportId"></param>
+        /// <param name="pars"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/DownLoad")]
+        public DownloadResult DownLoad(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
+                var stream = manager.DownLoad(request, CurrentUserId);
+
+                var result = new DownloadResult(stream);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
         }
 
     }

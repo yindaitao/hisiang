@@ -1,7 +1,6 @@
 ﻿define();
 var myListFromToolbarViewModel = function (params) {
     var self = this;
-    console.log("重新进来");
     self.modelId = params.element;
 
     self.modelKey = ko.observable(params.element + "-datesearch");
@@ -115,7 +114,6 @@ var myListFromToolbarViewModel = function (params) {
         self.myExportEvent = function () {
 
             var fields = self.TableType() === "jqGrid" ? getGridViewFields4JqGrid() : getGridViewFields();
-
             return params.exportEvent(fields);
         }
         self.myBindExportTitle = Common.Utilities.isEmpty(params.exportTitle) === false ? params.exportTitle : "导出";
