@@ -18,11 +18,11 @@
                                 <!--复核操作控制-->
                                 <!--ko if:Reimbursement.Canceled()!=='Yes' -->
                                 <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="text:Reimbursement.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                                 <!-- ko if:(Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close'&&Reimbursement.Canceled()==='No') -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="text:Reimbursement.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:Save,enable:isSave">保存备注</button>
                                 <!-- /ko -->
@@ -36,10 +36,10 @@
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
                                 <!-- ko if:Reimbursement.Canceled()==="No" -->
-                                <!-- ko if: (Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open' && Reimbursement.IsJE() ==='No')-->
+                                <!-- ko if: (Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open')-->
                                 <span class="label label-success label-tag-lg">未完结</span>
                                 <!-- /ko -->
-                                <!-- ko if: (Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close' && Reimbursement.IsJE() ==='No')-->
+                                <!-- ko if: (Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close')-->
                                 <span class="label label-success label-tag-lg">已完结</span>
 
                                 <!-- /ko -->

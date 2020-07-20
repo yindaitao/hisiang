@@ -60,7 +60,9 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                 //冲销明细
                 writeOffBorrowTotal: ko.observable(0),
                 //还款金额
-                writeOffAmountTotal: ko.observable(0)
+                writeOffAmountTotal: ko.observable(0),
+                //付款行总金额
+                LineAmountTotal: ko.observable(0),
             }
 
             var flagData = ko.observable(false);
@@ -152,6 +154,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             self.sum.costQtyTotal(0);
                             self.sum.writeOffBorrowTotal(0);
                             self.sum.writeOffAmountTotal(0);
+                            self.sum.LineAmountTotal(0);
 
                             self.sum.costAmountTotal(self.Payment.Amount());
                             self.sum.costQtyTotal(1);
@@ -164,6 +167,12 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                 }
+                            }
+
+                            for (var i = 0; i < self.Payment.PaymentLines().length; i++) {
+                                var line = self.Payment.PaymentLines()[i];
+                                self.sum.LineAmountTotal(self.sum.LineAmountTotal() + line.Amount());
+                                self.Payment.Amount(self.sum.LineAmountTotal());
                             }
 
                             //if (self.Payment.Amount() > 0 && self.Payment.PaymentType() === 'NoNeedPay') {
@@ -238,6 +247,8 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.PaymentOrderType("Cash");
+                bindUIModel.BaseType("Cash");
+                bindUIModel.BaseEntry("-1");
                 bindUIModel.UIStatus("New");
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
@@ -307,7 +318,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 self.Payment.UpdatorId(app.user.userId());
                                 self.Payment.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.Payment.FinalState("Finish");
-                                self.Payment.UIStatus("Modify");
                                 self.saveEvent();
                             }
                         });
@@ -402,7 +412,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     }
                                 }
                                 else {
-                                    options.Models.splice(0, 0, new myModel.Borrow(response.data));
+                                    options.Models.splice(0, 0, new myModel.Payment(response.data));
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
@@ -480,6 +490,21 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         app.message(e);
                     }
                 };
+
+                //下拉款值改变时，将分摊明细表清空
+                self.selectChange = function (value) {
+                    try {
+                        if (value !== "Share") {
+                            self.Payment.ShareType("");
+                            DeleteDataList3 = [];
+                            
+                        } else {
+                            console.log("不需要清空分摊明细");
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
 
                 //gridview(分摊明细)添加行删除行处理
                 {
@@ -1367,115 +1392,310 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     }
                 }
 
-                /////////////收款公司/////////////////////////////////////////////////////////
+                /////////////收款公司////////////////改成付款申请的/////////////////////////////////////////
                 {
                     //收款公司
-                    self.selectBusinessPartnerEvent = function (obj, conditions) {
+                    //self.selectBusinessPartnerEvent = function (obj, conditions) {
+                    //    try {
+                    //        var conds = [
+                    //            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                    //        ];
+                    //        if (conditions) {
+                    //            conds = conditions;
+                    //        }
+                    //        var args = {
+                    //            url: "api/BusinessPartner/GetRecords",
+                    //            isSingle: true,
+                    //            title: "收款公司",
+                    //            searchField: "名称",
+                    //            primaryKey: "BPName",
+                    //            init: {
+                    //                fields: [
+                    //                    { name: "BPCode", description: "公司编码", width: 80 },
+                    //                    { name: "ShortName", description: "公司简称", width: 120 },
+                    //                    { name: "BPName", description: "公司名称", width: 250 }
+                    //                ]
+                    //            },
+                    //            model: function (entity) {
+                    //                var myself = this;
+                    //                myself.Choosed = ko.observable(false);
+                    //                myself.BPCode = ko.observable(entity.BPCode);
+                    //                myself.BPName = ko.observable(entity.BPName);
+                    //                myself.ShortName = ko.observable(entity.ShortName);
+                    //            },
+                    //            searchCriteria: {
+                    //                LoadChildren: "NoLoad",
+                    //                Conditions: conds
+                    //            },
+                    //            selectedCallBack: function (selectedData) {
+                    //                obj.BPCode(selectedData.BPCode);
+                    //                obj.BPName(selectedData.BPName);
+
+
+                    //                var cri = {
+                    //                    type: "Search",
+                    //                    Parameter: {
+                    //                        RowsPerPage: 1,
+                    //                        PageIndex: 1,
+                    //                        Conditions: [
+                    //                            { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                    //                        ],
+                    //                    },
+                    //                };
+
+                    //                Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                    //                    if (res.RecordCount >= 1) {
+                    //                        obj.Bank(res.data[0].Bank);
+                    //                        obj.AccountName(res.data[0].AccountName);
+                    //                        obj.AccountCode(res.data[0].AccountCode);
+                    //                        obj.Currency(res.data[0].Currency);
+                    //                    } else {
+                    //                        obj.Bank(null);
+                    //                        obj.AccountName(null);
+                    //                        obj.AccountCode(null);
+                    //                        obj.Currency(null);
+                    //                    }
+                    //                }, function (error) {
+                    //                    app.message(error);
+                    //                });
+
+                    //            },
+                    //            noSelectedValueCallBack: function () {
+                    //                if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                    //                    obj.BPCode(null);
+                    //                    obj.BPName(null);
+                    //                }
+                    //            }
+                    //        };
+                    //        Common.ChooseFormList.show(app, args);
+                    //    } catch (e) {
+                    //        app.message(e);
+                    //    }
+                    //};
+
+                    ////值改变时触发
+                    //self.changeBusinessPartnerEvent = function (obj, value) {
+                    //    try {
+                    //        if (Common.Utilities.isEmpty(value)) {
+                    //            obj.BPCode(null);
+                    //            obj.BPName(null);
+                    //            return;
+                    //        }
+                    //        app.loading(true);
+                    //        var conditions = [
+                    //            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                    //            { FieldName: "BPName", Operation: "CONTAIN", ConditionValue: value },
+                    //        ];
+                    //        //获取执行人
+                    //        var criteria = {
+                    //            type: "Search",
+                    //            Parameter: {
+                    //                LoadChildren: "NoLoad",
+                    //                Conditions: conditions,
+                    //            },
+                    //        };
+                    //        var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
+                    //        if (response.RecordCount >= 1) {
+                    //            if (response.RecordCount === 1) {
+                    //                obj.BPCode(response.data[0].BPCode);
+                    //                obj.BPName(response.data[0].BPName);
+
+
+                    //                var cri = {
+                    //                    type: "Search",
+                    //                    Parameter: {
+                    //                        RowsPerPage: 1,
+                    //                        PageIndex: 1,
+                    //                        Conditions: [
+                    //                            { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                    //                        ],
+                    //                    },
+                    //                };
+
+                    //                Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                    //                    if (res.RecordCount >= 1) {
+                    //                        obj.Bank(res.data[0].Bank);
+                    //                        obj.AccountName(res.data[0].AccountName);
+                    //                        obj.AccountCode(res.data[0].AccountCode);
+                    //                        obj.Currency(res.data[0].Currency);
+                    //                    } else {
+                    //                        obj.Bank(null);
+                    //                        obj.AccountName(null);
+                    //                        obj.AccountCode(null);
+                    //                        obj.Currency(null);
+                    //                    }
+                    //                }, function (error) {
+                    //                    app.message(error);
+                    //                });
+
+                    //            } else {
+                    //                self.selectBusinessPartnerEvent(obj, conditions);
+                    //            }
+                    //        } else {
+                    //            obj.BPCode(null);
+                    //            obj.BPName(null);
+                    //            app.message("您输入的值不存在，请重新输入");
+                    //        }
+                    //    }
+                    //    catch (e) {
+                    //        app.message(e);
+                    //    } finally {
+                    //        app.loading(false);
+                    //    }
+                    //}
+                }
+
+                /////////////收款公司/////////////////////////////////////////////////////////
+                {
+                    //合作伙伴
+                    self.selectBusinessNameEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
                             ];
-                            if (conditions) {
-                                conds = conditions;
-                            }
-                            var args = {
-                                url: "api/BusinessPartner/GetRecords",
-                                isSingle: true,
-                                title: "收款公司",
-                                searchField: "名称",
-                                primaryKey: "BPName",
-                                init: {
-                                    fields: [
-                                        { name: "BPCode", description: "公司编码", width: 80 },
-                                        { name: "ShortName", description: "公司简称", width: 120 },
-                                        { name: "BPName", description: "公司名称", width: 250 }
+
+                            //self.changePaymentInnerSettleEvent(conds);
+                            //console.log(conds);
+
+                            var conds = [
+
+                            ];
+
+
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    Conditions: [
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
+                                        { FieldName: "PaymentInnerSettle", Operation: "EQUAL", ConditionValue: "Y" },
                                     ]
                                 },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.BPCode = ko.observable(entity.BPCode);
-                                    myself.BPName = ko.observable(entity.BPName);
-                                    myself.ShortName = ko.observable(entity.ShortName);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    obj.BPCode(selectedData.BPCode);
-                                    obj.BPName(selectedData.BPName);
 
-
-                                    var cri = {
-                                        type: "Search",
-                                        Parameter: {
-                                            RowsPerPage: 1,
-                                            PageIndex: 1,
-                                            Conditions: [
-                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                                            ],
-                                        },
-                                    };
-
-                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
-                                        if (res.RecordCount >= 1) {
-                                            obj.Bank(res.data[0].Bank);
-                                            obj.AccountName(res.data[0].AccountName);
-                                            obj.AccountCode(res.data[0].AccountCode);
-                                            obj.Currency(res.data[0].Currency);
-                                        } else {
-                                            obj.Bank(null);
-                                            obj.AccountName(null);
-                                            obj.AccountCode(null);
-                                            obj.Currency(null);
-                                        }
-                                    }, function (error) {
-                                        app.message(error);
-                                    });
-
-                                },
-                                noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.BPCode(null);
-                                        obj.BPName(null);
-                                    }
-                                }
                             };
-                            Common.ChooseFormList.show(app, args);
+                            Common.Utilities.ajax("api/Initialize/GetInitialize", JSON.stringify(criteria), function (response) {
+                                if (response.RecordCount >= 1) {
+                                    var conds = [
+                                        { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+
+                                    ];
+                                }
+                                else {
+                                    var conds = [];
+                                }
+                                var args = {
+                                    url: "api/BusinessPartner/GetRecords",
+                                    isSingle: true,
+                                    title: "合作伙伴",
+                                    searchField: "合作伙伴",
+                                    primaryKey: "Name",
+                                    init: {
+                                        fields: [
+                                            { name: "BPCode", description: "合作伙伴编码", width: 100 },
+                                            { name: "BPName", description: "合作伙伴名称", width: 250 }
+                                        ]
+                                    },
+                                    model: function (entity) {
+
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.BPCode = ko.observable(entity.BPCode);
+                                        myself.BPName = ko.observable(entity.BPName);
+
+                                    },
+
+                                    searchCriteria: {
+
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+
+                                        obj.BPCode(selectedData.BPCode);
+                                        obj.BPName(selectedData.BPName);
+                                        var cri = {
+                                            type: "Search",
+                                            Parameter: {
+                                                RowsPerPage: 1,
+                                                PageIndex: 1,
+                                                Conditions: [
+                                                    { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                                                ],
+                                            },
+                                        };
+
+                                        Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                            if (res.RecordCount >= 1) {
+                                                obj.Bank(res.data[0].Bank);
+                                                obj.AccountName(res.data[0].AccountName);
+                                                obj.AccountCode(res.data[0].AccountCode);
+                                                obj.Currency(res.data[0].Currency);
+                                            } else {
+                                                obj.Bank(null);
+                                                obj.AccountName(null);
+                                                obj.AccountCode(null);
+                                                obj.Currency(null);
+                                            }
+                                        }, function (error) {
+                                            app.message(error);
+                                        });
+
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+
+                                            obj.BPCode(null);
+                                            obj.BPName(null);
+
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+
+
+
+
+                            }, function (error) {
+                                app.message(error);
+                            });
+
+                            //console.log(conds);
+
+
                         } catch (e) {
                             app.message(e);
                         }
                     };
 
                     //值改变时触发
-                    self.changeBusinessPartnerEvent = function (obj, value) {
+                    self.changeBusinessNameEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
+
                                 obj.BPCode(null);
                                 obj.BPName(null);
+
                                 return;
                             }
                             app.loading(true);
                             var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "BPName", Operation: "CONTAIN", ConditionValue: value },
+                                //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                //{ FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
+                                    Conditions: conditions
+                                }
                             };
                             var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
+
                                     obj.BPCode(response.data[0].BPCode);
                                     obj.BPName(response.data[0].BPName);
-
-
                                     var cri = {
                                         type: "Search",
                                         Parameter: {
@@ -1504,11 +1724,13 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     });
 
                                 } else {
-                                    self.selectBusinessPartnerEvent(obj, conditions);
+                                    self.selectBusinessNameEvent(obj, conditions);
                                 }
                             } else {
+
                                 obj.BPCode(null);
                                 obj.BPName(null);
+
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -1517,7 +1739,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         } finally {
                             app.loading(false);
                         }
-                    }
+                    };
                 }
 
                 /////////////账户信息/////////////////////////////////////////////////////////
@@ -2152,7 +2374,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     }
                     //////////////////////////单据类型//////////////////////
                     {
-                        self.selectOrder = function (line) {
+                        self.selectOrder = function () {
                             var htmlContent = Common.Utilities.getHtmlString("Views/Cash/selectOrderType.html");
                             //使用正则全部匹配
                             var reg = new RegExp("HtmlStringTemplate", "g");
@@ -2166,8 +2388,8 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 },
                                 bindEventHandle: {
                                     //选择订单
-                                    showReiEvent: function () { var thisSelf = this; selectReiEvent(line); thisSelf.closing(); },
-                                    showBroEvent: function () { var thisSelf = this; selectBroEvent(line); thisSelf.closing(); },
+                                    showReiEvent: function () { var thisSelf = this; selectReiEvent(); thisSelf.closing(); },
+                                    showBroEvent: function () { var thisSelf = this; selectBroEvent(); thisSelf.closing(); },
                                     //selectExternalOrderEvent: function () { var thisSelf = this; showExternalOrder(); thisSelf.closing(); },
                                     cancel: function () {
                                         var thisSelf = this;
@@ -2197,7 +2419,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 }
                                 var args = {
                                     url: "api/Reimbursement/GetRecords",
-                                    isSingle: true,
+                                    isSingle: false,
                                     title: "选择报销单",
                                     searchField: "单据编号",
                                     primaryKey: "DocEntry",
@@ -2222,11 +2444,21 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                         LoadChildren: "NoLoad",
                                         Conditions: conds
                                     },
-                                    selectedCallBack: function (selectedData) {
-                                        line.BaseEntry(selectedData.DocEntry);
-                                        line.BaseType(selectedData.ObjectType);
-                                        line.BaseTypeName('费用报销');
-                                        line.Amount(selectedData.Amount);
+                                    selectedCallBack: function (selectedDatas) {
+
+                                        selectedDatas.forEach(function (selectedData) {
+                                            self.PaymentLineGridView.addRow({
+                                                DocEntry: self.Payment.DocEntry(),
+                                                LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentLines().concat(DeleteDataList)),
+                                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentLines().concat(DeleteDataList)),
+                                                UIStatus: "New",
+                                                BaseEntry: selectedData.DocEntry,
+                                                BaseType: selectedData.ObjectType,
+                                                BaseTypeName: '费用报销',
+                                                Amount: selectedData.Amount
+                                            });
+                                        });
+                                        
                                     },
                                     noSelectedValueCallBack: function () {
                                     }
@@ -2291,51 +2523,54 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         //获取执行人
                         var selectBroEvent = function (line, conditions) {
                             try {
-                                var conds = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                ];
-                                if (conditions) {
-                                    conds = conditions;
-                                }
                                 var args = {
-                                    url: "api/Employee/GetRecords",
-                                    isSingle: true,
-                                    title: "选择分摊人员",
-                                    searchField: "姓名",
-                                    primaryKey: "EmployeeName",
+                                    url: "api/Borrow/GetOpenBorrowList",
+                                    isSingle: false,
+                                    title: "未清的借款单",
+                                    searchField: "名称",
+                                    primaryKey: "DocEntry",
                                     init: {
                                         fields: [
-                                            { name: "EmployeeName", description: "姓名", width: 100 },
-                                            { name: "OrganizationName", description: "部门名称", width: 100 },
+                                            { name: "DocEntry", description: "借款单号", width: 100 },
+                                            { name: "CreateDate", description: "借款日期", width: 80 },
+                                            { name: "Amount", description: "借款金额", width: 100 },
+                                            { name: "OpenAmount", description: "未还金额", width: 100 },
+                                            { name: "Remarks", description: "借款用途", width: 100 },
                                         ]
                                     },
                                     model: function (entity) {
                                         var myself = this;
                                         myself.Choosed = ko.observable(false);
-                                        myself.EmployeeId = ko.observable(entity.EmployeeId);
-                                        myself.EmployeeName = ko.observable(entity.EmployeeName);
-                                        myself.OrganizationCode = ko.observable(entity.OrganizationCode);
-                                        myself.OrganizationName = ko.observable(entity.OrganizationName);
-                                        //myself.CompanyId = ko.observable(entity.CompanyId);
-                                        //myself.CompanyName = ko.observable(entity.CompanyName);
+                                        myself.ObjectType = ko.observable(entity.ObjectType);
+                                        myself.DocEntry = ko.observable(entity.DocEntry);
+                                        myself.CreateDate = ko.observable(entity.CreateDate);
+                                        myself.Amount = ko.observable(entity.Amount);
+                                        myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                        myself.Remarks = ko.observable(entity.Remarks);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
-                                        Conditions: conds
+                                        Conditions: []
                                     },
-                                    selectedCallBack: function (selectedData) {
-                                        line.EmployeeId(selectedData.EmployeeId);
-                                        line.EmployeeName(selectedData.EmployeeName);
-                                        line.InvOrganizationCode(selectedData.OrganizationCode);
-                                        line.InvOrganizationName(selectedData.OrganizationName);
+                                    selectedCallBack: function (selectedDatas) {
+                                        selectedDatas.forEach(function (selectedData) {
+                                            self.PaymentLineGridView.addRow({
+                                                DocEntry: self.Payment.DocEntry(),
+                                                LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentLines().concat(DeleteDataList)),
+                                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentLines().concat(DeleteDataList)),
+                                                UIStatus: "New",
+                                                BaseEntry: selectedData.DocEntry,
+                                                BaseType: selectedData.ObjectType,
+                                                BaseTypeName: '借款单',
+                                                Amount: selectedData.Amount
+                                            });
+                                        });
                                     },
                                     noSelectedValueCallBack: function () {
-                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                            line.EmployeeId(null);
-                                            line.EmployeeName(null);
-                                            line.InvOrganizationCode(null);
-                                            line.InvOrganizationName(null);
-                                        }
+                                        //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        //    line.InvCompanyId(null);
+                                        //    line.InvCompanyName(null);
+                                        //}
                                     }
                                 };
                                 Common.ChooseFormList.show(app, args);

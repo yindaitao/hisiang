@@ -12,7 +12,7 @@
                     <h4 class="viewform-title" id="HtmlStringTemplate">财务凭证</h4>
                 </div>
                 <div class="viewform-body small">
-                    <div class="FI_JournalEntry-frame" data-bind="allDisable:!OrderEdit">
+                    <div class="FI_JournalEntry-frame" data-bind="allDisable:!OrderEdit()">
                         <div class="row">
                             <!--<div class="row">
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:showPrjEvent">辅助项</button>
@@ -91,7 +91,7 @@
 
                             </div>
 
-                            <div class="row">
+                            <div class="row" >
 
                                 <div class="row">
                                     <div class="row">
@@ -101,7 +101,7 @@
                                             </li>
                                         </ul>
 
-                                        <div class="tab-content">
+                                        <div class="tab-content" data-bind="allDisable:!OrderEdit()">
                                             <div id="HtmlStringTemplate-bankinfoes-tabinfo" class="tab-pane fade in active">
                                                 <div class="panel-tab">
                                                     <div class="row">
@@ -123,7 +123,7 @@
                                                                     <tr data-bind="event:{click:$parent.rowSelectEvent.bind($data,$data,null)}">
                                                                         <th width="30" data-bind="text:$index()+1"></th>
                                                                         <td width="260">
-                                                                            <input type="text" class="input-xs" data-bind="value:Abstract,valueUpdate:'afterkeydown'" />
+                                                                            <input type="text" class="input-xs" data-bind="value:Abstract,valueUpdate:'afterkeydown',enable:$parent.OrderEdit()" />
                                                                         </td>
                                                                         <td width="80">
                                                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AcctName-'+($index()+1)
@@ -131,6 +131,7 @@
                                                                                    ,bindTitle:'科目'
                                                                                    ,selectEvent:$parent.selectActCodeEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeActCodeEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderEdit
                                                                                    ">
                                                                             </my-inputselectbox>
                                                                             <!--<input type="text" class="input-xs" data-bind="value:AcctCode,valueUpdate:'afterkeydown'">-->
@@ -141,15 +142,16 @@
                                                                                    ,bindTitle:'科目'
                                                                                    ,selectEvent:$parent.selectActCodeEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeActCodeEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderEdit
                                                                                    ">
                                                                             </my-inputselectbox>
                                                                             <!--<input type="text" class="input-xs" data-bind="value:AcctName,valueUpdate:'afterkeydown'">-->
                                                                         </td>
                                                                         <td width="80">
-                                                                            <input type="text" class="input-xs" data-bind="value:Debit,valueUpdate:'afterkeydown'" />
+                                                                            <input type="text" class="input-xs" data-bind="value:Debit,valueUpdate:'afterkeydown',enable:$parent.OrderEdit()" />
                                                                         </td>
                                                                         <td width="80">
-                                                                            <input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown'" />
+                                                                            <input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown',enable:$parent.OrderEdit()" />
                                                                         </td>
                                                                         <td width="80">
                                                                             <a data-bind="text:FI_JournalEntry_Prjs().length > 0 || IsPrj() === 'Yes'?'现金流':'',click:$parent.showPrjEvent.bind($data,$data,null)"></a>

@@ -222,8 +222,8 @@ namespace SmartOffice.BusinessLogic
                     payment.InvCompanyId = Entity.InvCompanyId;
                     payment.InvOrganizationCode = Entity.InvOrganizationCode;
                     payment.PaymentType = Entity.PaymentType;
-                    payment.BaseEntry = Entity.DocEntry.ToString();
-                    payment.BaseType = Entity.ObjectType;
+                    payment.BaseEntry = "-1";
+                    payment.BaseType = "Cash";
                     payment.VoucherNo = Entity.VoucherNo;
                     payment.PayDate = Entity.PayDate;
                     payment.BankCode = Entity.BankCode;
