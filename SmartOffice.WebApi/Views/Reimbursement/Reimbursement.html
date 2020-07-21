@@ -17,10 +17,11 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:Reimbursement.Canceled()!=='Yes' -->
-                                <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Reimbursement.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
+                                <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>-->
                                 <!-- /ko -->
                                 <!-- ko if:(Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close'&&Reimbursement.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
@@ -274,15 +275,15 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-sm-4">
+                                    <div class="col-sm-4" >
                                         <!-- ko if:Reimbursement.Amount() > 0-->
                                         <div class="row">
                                             <div class="col-sm-4 text-right">
                                                 <label class="control-label">从哪里付</label>
                                             </div>
                                             <div class="col-sm-8">
-                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Reimbursement.PaymentType())}">
-                                                    <select class="form-control input-xs"
+                                                <div class="input-class" data-bind="">
+                                                    <select class="form-control input-xs" disabled
                                                             data-bind="options:Enumerator.emPaymentType
                                                             ,optionsText:'Name',optionsValue:'Code'
                                                             ,value:Reimbursement.PaymentType
@@ -300,7 +301,7 @@
                                             <div class="col-sm-8">
                                                 <div class="input-class">
                                                     <input class="form-control input-text input-xs" type="text" placeholder="凭证号" disabled
-                                                           data-bind="value:Reimbursement.VoucherNo,valueUpdate:'afterkeydown',css:{requireVerification:Common.Utilities.isEmpty(Reimbursement.VoucherNo())}" />
+                                                           data-bind="value:Reimbursement.VoucherNo,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
                                             <!-- /ko -->
@@ -311,13 +312,13 @@
                                                 <label class="control-label">受理账户</label>
                                             </div>
                                             <div class="col-sm-8">
-                                                <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(Reimbursement.BankCode())}">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                <div data-bind="">
+                                                    <my-inputselectbox  params="element:'HtmlStringTemplate-inputselectbox'
                                                                         ,bindField:Reimbursement.BankName
                                                                         ,bindTitle:'受理账户'
                                                                         ,selectEvent:selectedBankNameEvent.bind(null,null)
                                                                         ,changedEvent:changeBankNameEvent
-                                                                        ,enable:OrderDisable()===false"></my-inputselectbox>
+                                                                        ,enable:false"></my-inputselectbox>
                                                 </div>
                                             </div>
                                         </div>
@@ -337,7 +338,7 @@
                                                 <label class="control-label">手续费/RMB</label>
                                             </div>
                                             <div class="col-sm-8">
-                                                <input class="form-control input-xs isNumber" type="text" placeholder="手续费" data-bind="value:Reimbursement.Commiession">
+                                                <input class="form-control input-xs isNumber" type="text" disabled placeholder="手续费" data-bind="value:Reimbursement.Commiession">
                                             </div>
                                         </div>
                                         <!-- /ko -->
@@ -347,8 +348,8 @@
                                             </div>
                                             <div class="col-sm-8">
                                                 <div>
-                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
-                                                       bindField:Reimbursement.PayDate,bindTitle:'处理日期'">
+                                                    <my-inputdatebox  params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:Reimbursement.PayDate,bindTitle:'处理日期',enable:false">
                                                     </my-inputdatebox>
                                                 </div>
                                             </div>

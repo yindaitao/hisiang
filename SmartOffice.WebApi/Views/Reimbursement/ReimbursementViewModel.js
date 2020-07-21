@@ -957,6 +957,10 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel','FI_JournalE
                 //财务记账
                 self.jouranlAccountEvent = function () {
                     try {
+                        if (self.isSave) {
+                            app.message('请先保存单据');
+                            return;
+                        }
                         if (self.Reimbursement.IsJE() === 'Yes') {
                             var args = {
                                 modelForm: true,

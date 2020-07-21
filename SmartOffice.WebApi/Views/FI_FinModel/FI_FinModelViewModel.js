@@ -325,7 +325,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 app.message("未选中任何行");
                                 return;
                             }
-
+                            var rowIndex = self.FI_FinModel_PostingGridView.selectedRowIndex;
                             for (var i = rowIndex + 1; i < parameters.models.length; i++) {
                                 newLines.push(ko.toJS(parameters.models[i]));
                                 parameters.models[i].UIStatus("Delete");
@@ -1235,6 +1235,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 app.loading(true);
                                 var conditions = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "AND" },
                                 ];
                                 //获取执行人
                                 var criteria = {
