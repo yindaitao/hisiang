@@ -530,6 +530,8 @@
     <Compile Include="Schedule\Schedule.cs" />
     <Compile Include="Schedule\ScheduleLine.cs" />
     <Compile Include="Schedule\ScheduleLines.cs" />
+    <Compile Include="SerialNumber\ISerialNumber.cs" />
+    <Compile Include="SerialNumber\SerialNumber.cs" />
     <Compile Include="Source\ISource.cs" />
     <Compile Include="Source\Source.cs" />
     <Compile Include="StaffContract\IStaffContract.cs" />

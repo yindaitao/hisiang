@@ -1799,6 +1799,21 @@ namespace SmartOffice
             QT,
 
         }
+
+        /// <summary>
+        ///重新流水
+        /// </summary>
+        public enum emRefreshBy
+        {
+            [Value("Y")]
+            [Description("年份")]
+            Year,
+
+            [Value("M")]
+            [Description("月份")]
+            Month,
+        }
+
     }
 }
 
