@@ -2403,7 +2403,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     }
                     ///////////////////////报销单///////////////////////////////////////////////
                     {
-                        //获取执行人
+                        //报销单
                         var selectReiEvent = function (line, conditions) {
                             try {
                                 if (Common.Utilities.isEmpty(self.Payment.InvCompanyId())) {
@@ -2412,6 +2412,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 }
                                 var conds = [
                                     { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "W", Relationship: "AND" },//未完结
+                                    { FieldName: "IsJE", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },//已记账
                                     { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Payment.InvCompanyId(), Relationship: "AND" },//记账公司
                                 ];
                                 if (conditions) {
