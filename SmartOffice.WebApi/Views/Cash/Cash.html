@@ -19,9 +19,9 @@
                                 <!--ko if:Payment.Canceled()!=='Yes' -->
                                 <!-- ko if:(Payment.Closed()==='No' && Payment.DocStatus()==='Open'&&Payment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>-->
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">付 款</button>-->
                                 <!-- /ko -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent ,enable:isSave">完 结</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent ,enable:isSave">付 款</button>
                                 <!-- ko if:(Payment.Closed()==='Yes' && Payment.DocStatus()==='Close'&&Payment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Payment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
