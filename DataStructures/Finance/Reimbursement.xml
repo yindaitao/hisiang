@@ -77,6 +77,18 @@
       <Field Name="CostTypeCode" Description="费用类型Code" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="CostTypeName" Description="费用类型名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="CostType" ShowField="Name" LeftField="CostTypeCode"  RightField="Code"/>
       <Field Name="CostTypeType" Description="费用类型类型" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="CostType" ShowField="Type" LeftField="CostTypeCode"  RightField="Code"/>
+      <Field Name="AAA" Description="费用类型类型" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="CostType" ShowField="Type" LeftField="CostTypeCode"  RightField="Code">
+        <ValidDataType Name="emCostType" Description="分摊类型">
+          <ValidValue Name="Person" Value="P" Description="个人费用"/>
+          <ValidValue Name="Share" Value="S" Description="分摊费用"/>
+          <ValidValue Name="Other" Value="O" Description="部门费用"/>
+          <ValidValue Name="Internal" Value="T" Description="内部往来费用"/>
+          <ValidValue Name="BackupCash" Value="B" Description="备用金"/>
+          <ValidValue Name="Vehicle" Value="V" Description="车辆费用"/>
+          <ValidValue Name="Traffic" Value="F" Description="差旅费用"/>
+          <ValidValue Name="Salary" Value="A" Description="薪资费用"/>
+        </ValidDataType>
+      </Field>
       <Field Name="VehicleCode" Description="费用车辆Code" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="VehicleName" Description="费用车辆名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="VehicleManagement" ShowField="PlateNumber" LeftField="VehicleCode"  RightField="Code"/>
 

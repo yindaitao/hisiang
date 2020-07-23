@@ -235,6 +235,11 @@ namespace SmartOffice.BusinessLogic
                         }
                         var Bro_Molde = result_Bro.BusinessObjects.FirstOrDefault();
                         Bro_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        var jeLine_Bro = entity.FI_JournalEntry_Lines.Where(s => s.LineRef4 == "KM_CXKM()");
+                        if (jeLine_Bro.Count() > 0)//有冲销科目，回写借款单
+                        {
+                            Bro_Molde.WriteoffAco = jeLine_Bro.FirstOrDefault().ActCode;
+                        }
                         //Bro_Molde. = entity.DocEntry.ToString();
                         var res_Save_Bro = parser.Save<Borrow>(Bro_Molde);
                         if (!res_Save_Bro.ResultFlag) throw new Exception(res_Save_Bro.ResultMessage);

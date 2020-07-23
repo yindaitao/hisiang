@@ -398,9 +398,13 @@
     <Compile Include="Payment\IPayment.cs" />
     <Compile Include="Payment\IPaymentDividingLine.cs" />
     <Compile Include="Payment\IPaymentDividingLines.cs" />
+    <Compile Include="Payment\IPaymentLine.cs" />
+    <Compile Include="Payment\IPaymentLines.cs" />
     <Compile Include="Payment\Payment.cs" />
     <Compile Include="Payment\PaymentDividingLine.cs" />
     <Compile Include="Payment\PaymentDividingLines.cs" />
+    <Compile Include="Payment\PaymentLine.cs" />
+    <Compile Include="Payment\PaymentLines.cs" />
     <Compile Include="Performance\IPerformance.cs" />
     <Compile Include="Performance\Performance.cs" />
     <Compile Include="PettyCashDetails\IPettyCashDetails.cs" />
@@ -536,6 +540,8 @@
     <Compile Include="Schedule\Schedule.cs" />
     <Compile Include="Schedule\ScheduleLine.cs" />
     <Compile Include="Schedule\ScheduleLines.cs" />
+    <Compile Include="SerialNumber\ISerialNumber.cs" />
+    <Compile Include="SerialNumber\SerialNumber.cs" />
     <Compile Include="Source\ISource.cs" />
     <Compile Include="Source\Source.cs" />
     <Compile Include="StaffContract\IStaffContract.cs" />

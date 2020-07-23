@@ -72,7 +72,7 @@
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">保存并返回</button>
+                    <button type="button" class="btn btn-default" data-bind="click: closing,text:isSave()==='New'?'保存并返回':'返回'"></button>
                 </div>
             </div>
         </div>
