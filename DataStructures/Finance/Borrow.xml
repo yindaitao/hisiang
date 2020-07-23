@@ -123,8 +123,8 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
-
       <Field Name="JournalEntry" Description="财务凭证号" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="WriteoffAco" Description="冲销科目" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
     </Table>
   </TableStructure>

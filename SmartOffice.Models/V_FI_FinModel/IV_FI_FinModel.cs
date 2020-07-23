@@ -139,10 +139,15 @@ namespace SmartOffice.Models
         /// 参考3
         /// </summary>
         System.String  Ref3 { get; set; }
-        
+
+        /// <summary>
+        /// 是否薪酬费用
+        /// </summary>
+        Enumerator.emYesOrNo IsSalary { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 财务类型-过账规则集合
         /// </summary>

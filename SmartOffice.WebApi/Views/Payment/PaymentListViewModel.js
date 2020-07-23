@@ -29,7 +29,7 @@ define(['Enumerator', 'PaymentModel', 'PaymentViewModel'],
 
             //通用查询条件
             self.Conditions = [
-                //{ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
+                { FieldName: "PaymentOrderType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" }
                 //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 

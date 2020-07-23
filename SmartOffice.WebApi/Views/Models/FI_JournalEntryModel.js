@@ -527,11 +527,11 @@ define([], function () {
 			}, self.OughtDate);
 			
 			//参考1
-			self.Ref1 = ko.observable(entity.Ref1);
-			self.Ref1.subscribe(function (oldValue) {
+			self.LineRef1 = ko.observable(entity.LineRef1);
+			self.LineRef1.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref1, "beforeChange");
-			self.Ref1.subscribe(function (newValue) {
+			}, self.LineRef1, "beforeChange");
+			self.LineRef1.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -539,14 +539,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref1);
+			}, self.LineRef1);
 			
 			//参考2
-			self.Ref2 = ko.observable(entity.Ref2);
-			self.Ref2.subscribe(function (oldValue) {
+			self.LineRef2 = ko.observable(entity.LineRef2);
+			self.LineRef2.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref2, "beforeChange");
-			self.Ref2.subscribe(function (newValue) {
+			}, self.LineRef2, "beforeChange");
+			self.LineRef2.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -554,14 +554,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref2);
+			}, self.LineRef2);
 			
 			//参考3
-			self.Ref3 = ko.observable(entity.Ref3);
-			self.Ref3.subscribe(function (oldValue) {
+			self.LineRef3 = ko.observable(entity.LineRef3);
+			self.LineRef3.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref3, "beforeChange");
-			self.Ref3.subscribe(function (newValue) {
+			}, self.LineRef3, "beforeChange");
+			self.LineRef3.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -569,14 +569,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref3);
+			}, self.LineRef3);
 			
 			//参考4
-			self.Ref4 = ko.observable(entity.Ref4);
-			self.Ref4.subscribe(function (oldValue) {
+			self.LineRef4 = ko.observable(entity.LineRef4);
+			self.LineRef4.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref4, "beforeChange");
-			self.Ref4.subscribe(function (newValue) {
+			}, self.LineRef4, "beforeChange");
+			self.LineRef4.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -584,14 +584,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref4);
+			}, self.LineRef4);
 			
 			//参考5
-			self.Ref5 = ko.observable(entity.Ref5);
-			self.Ref5.subscribe(function (oldValue) {
+			self.LineRef5 = ko.observable(entity.LineRef5);
+			self.LineRef5.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref5, "beforeChange");
-			self.Ref5.subscribe(function (newValue) {
+			}, self.LineRef5, "beforeChange");
+			self.LineRef5.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -599,7 +599,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref5);
+			}, self.LineRef5);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -1350,11 +1350,11 @@ define([], function () {
 			}, self.OughtDate);
 			
 			//参考1
-			self.Ref1 = ko.observable(entity.Ref1);
-			self.Ref1.subscribe(function (oldValue) {
+			self.LineRef1 = ko.observable(entity.LineRef1);
+			self.LineRef1.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref1, "beforeChange");
-			self.Ref1.subscribe(function (newValue) {
+			}, self.LineRef1, "beforeChange");
+			self.LineRef1.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -1362,14 +1362,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref1);
+			}, self.LineRef1);
 			
 			//参考2
-			self.Ref2 = ko.observable(entity.Ref2);
-			self.Ref2.subscribe(function (oldValue) {
+			self.LineRef2 = ko.observable(entity.LineRef2);
+			self.LineRef2.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref2, "beforeChange");
-			self.Ref2.subscribe(function (newValue) {
+			}, self.LineRef2, "beforeChange");
+			self.LineRef2.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -1377,14 +1377,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref2);
+			}, self.LineRef2);
 			
 			//参考3
-			self.Ref3 = ko.observable(entity.Ref3);
-			self.Ref3.subscribe(function (oldValue) {
+			self.LineRef3 = ko.observable(entity.LineRef3);
+			self.LineRef3.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref3, "beforeChange");
-			self.Ref3.subscribe(function (newValue) {
+			}, self.LineRef3, "beforeChange");
+			self.LineRef3.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -1392,14 +1392,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref3);
+			}, self.LineRef3);
 			
 			//参考4
-			self.Ref4 = ko.observable(entity.Ref4);
-			self.Ref4.subscribe(function (oldValue) {
+			self.LineRef4 = ko.observable(entity.LineRef4);
+			self.LineRef4.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref4, "beforeChange");
-			self.Ref4.subscribe(function (newValue) {
+			}, self.LineRef4, "beforeChange");
+			self.LineRef4.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -1407,14 +1407,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref4);
+			}, self.LineRef4);
 			
 			//参考5
-			self.Ref5 = ko.observable(entity.Ref5);
-			self.Ref5.subscribe(function (oldValue) {
+			self.LineRef5 = ko.observable(entity.LineRef5);
+			self.LineRef5.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref5, "beforeChange");
-			self.Ref5.subscribe(function (newValue) {
+			}, self.LineRef5, "beforeChange");
+			self.LineRef5.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -1422,7 +1422,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref5);
+			}, self.LineRef5);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -2023,11 +2023,11 @@ define([], function () {
 			}, self.InvRecAmt);
 			
 			//参考1
-			self.Ref1 = ko.observable(entity.Ref1);
-			self.Ref1.subscribe(function (oldValue) {
+			self.LineRef1 = ko.observable(entity.LineRef1);
+			self.LineRef1.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref1, "beforeChange");
-			self.Ref1.subscribe(function (newValue) {
+			}, self.LineRef1, "beforeChange");
+			self.LineRef1.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -2035,14 +2035,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref1);
+			}, self.LineRef1);
 			
 			//参考2
-			self.Ref2 = ko.observable(entity.Ref2);
-			self.Ref2.subscribe(function (oldValue) {
+			self.LineRef2 = ko.observable(entity.LineRef2);
+			self.LineRef2.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref2, "beforeChange");
-			self.Ref2.subscribe(function (newValue) {
+			}, self.LineRef2, "beforeChange");
+			self.LineRef2.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -2050,14 +2050,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref2);
+			}, self.LineRef2);
 			
 			//参考3
-			self.Ref3 = ko.observable(entity.Ref3);
-			self.Ref3.subscribe(function (oldValue) {
+			self.LineRef3 = ko.observable(entity.LineRef3);
+			self.LineRef3.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref3, "beforeChange");
-			self.Ref3.subscribe(function (newValue) {
+			}, self.LineRef3, "beforeChange");
+			self.LineRef3.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -2065,14 +2065,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref3);
+			}, self.LineRef3);
 			
 			//参考4
-			self.Ref4 = ko.observable(entity.Ref4);
-			self.Ref4.subscribe(function (oldValue) {
+			self.LineRef4 = ko.observable(entity.LineRef4);
+			self.LineRef4.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref4, "beforeChange");
-			self.Ref4.subscribe(function (newValue) {
+			}, self.LineRef4, "beforeChange");
+			self.LineRef4.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -2080,14 +2080,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref4);
+			}, self.LineRef4);
 			
 			//参考5
-			self.Ref5 = ko.observable(entity.Ref5);
-			self.Ref5.subscribe(function (oldValue) {
+			self.LineRef5 = ko.observable(entity.LineRef5);
+			self.LineRef5.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref5, "beforeChange");
-			self.Ref5.subscribe(function (newValue) {
+			}, self.LineRef5, "beforeChange");
+			self.LineRef5.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -2095,7 +2095,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref5);
+			}, self.LineRef5);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -2696,11 +2696,11 @@ define([], function () {
 			}, self.InvRecAmt);
 			
 			//参考1
-			self.Ref1 = ko.observable(entity.Ref1);
-			self.Ref1.subscribe(function (oldValue) {
+			self.LineRef1 = ko.observable(entity.LineRef1);
+			self.LineRef1.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref1, "beforeChange");
-			self.Ref1.subscribe(function (newValue) {
+			}, self.LineRef1, "beforeChange");
+			self.LineRef1.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -2708,14 +2708,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref1);
+			}, self.LineRef1);
 			
 			//参考2
-			self.Ref2 = ko.observable(entity.Ref2);
-			self.Ref2.subscribe(function (oldValue) {
+			self.LineRef2 = ko.observable(entity.LineRef2);
+			self.LineRef2.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref2, "beforeChange");
-			self.Ref2.subscribe(function (newValue) {
+			}, self.LineRef2, "beforeChange");
+			self.LineRef2.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -2723,14 +2723,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref2);
+			}, self.LineRef2);
 			
 			//参考3
-			self.Ref3 = ko.observable(entity.Ref3);
-			self.Ref3.subscribe(function (oldValue) {
+			self.LineRef3 = ko.observable(entity.LineRef3);
+			self.LineRef3.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref3, "beforeChange");
-			self.Ref3.subscribe(function (newValue) {
+			}, self.LineRef3, "beforeChange");
+			self.LineRef3.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -2738,14 +2738,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref3);
+			}, self.LineRef3);
 			
 			//参考4
-			self.Ref4 = ko.observable(entity.Ref4);
-			self.Ref4.subscribe(function (oldValue) {
+			self.LineRef4 = ko.observable(entity.LineRef4);
+			self.LineRef4.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref4, "beforeChange");
-			self.Ref4.subscribe(function (newValue) {
+			}, self.LineRef4, "beforeChange");
+			self.LineRef4.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -2753,14 +2753,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref4);
+			}, self.LineRef4);
 			
 			//参考5
-			self.Ref5 = ko.observable(entity.Ref5);
-			self.Ref5.subscribe(function (oldValue) {
+			self.LineRef5 = ko.observable(entity.LineRef5);
+			self.LineRef5.subscribe(function (oldValue) {
 				//todo
-			}, self.Ref5, "beforeChange");
-			self.Ref5.subscribe(function (newValue) {
+			}, self.LineRef5, "beforeChange");
+			self.LineRef5.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -2768,7 +2768,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Ref5);
+			}, self.LineRef5);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -3295,7 +3295,7 @@ define([], function () {
 			}, self.JeDate);
 
 			//凭证日期 显示年月日
-			self.JeDateView = ko.observable(new Date(entity.JeDate).format("yyyy-MM-dd"));
+			//self.JeDateView = ko.observable(new Date(entity.JeDate).format("yyyy-MM-dd"));
 
 			//会计年度
 			self.AcctYear = ko.observable(entity.AcctYear);
