@@ -355,7 +355,15 @@
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-sm-4 col-sm-offset-3" data-bind="visible:Common.Utilities.isEmpty(Reimbursement.Attachments())">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">付款科目</label>
+
+                                            </div>
+                                            <div class="col-sm-2">
+                                                <input class="form-control input-xs" type="text" disabled placeholder="付款科目" data-bind="value:Reimbursement.PaymentAco,disable:true">
+                                            </div>
+                                            
+                                            <div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(Reimbursement.Attachments())">
                                                 <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'},visible:Common.Utilities.isEmpty(Reimbursement.Attachments())"
                                                            params="element:'HtmlStringTemplate-upload'
                                                                                 ,title:'付款水单'
@@ -363,6 +371,7 @@
                                                                                 ,successCallback:uploadComplatedEvent">
                                                 </my-upload>
                                             </div>
+
                                             <div data-bind="visible:Common.Utilities.isEmpty(Reimbursement.Attachments())===false">
                                                 <div class="col-sm-3 text-right">
                                                     <label class="control-label">水单</label>
@@ -386,7 +395,7 @@
                                             </div>
                                         </div>
 
-                                    </div>
+                                        </div>
                                 </div>
                             </div>
 

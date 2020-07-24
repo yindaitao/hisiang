@@ -288,7 +288,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                 //完结事件(完结处理)
                 self.finalEvent = function () {
                     try {
-                        app.message("确认要完结此数据？", "YesNo", function (result) {
+                        app.message("确认要付款吗？", "YesNo", function (result) {
                             if (result) {
                                 //完结前验证
                                 if (Common.Utilities.isEmpty(self.Payment.VoucherNo()) && self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
@@ -2414,6 +2414,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "W", Relationship: "AND" },//未完结
                                     { FieldName: "IsJE", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },//已记账
                                     { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Payment.InvCompanyId(), Relationship: "AND" },//记账公司
+                                    { FieldName: "Amount", Operation: "GRATER_THAN", ConditionValue: 0, Relationship: "AND" },//需要付款的
                                 ];
                                 if (conditions) {
                                     conds = conditions;

@@ -286,6 +286,11 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emYesOrNo IsWaitInvoice { get; set; }
 
+        /// <summary>
+        /// 应付科目
+        /// </summary>
+        System.String PaymentAco { get; set; }
+
         #endregion
         #region Collection
 

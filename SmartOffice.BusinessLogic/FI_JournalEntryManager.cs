@@ -267,6 +267,11 @@ namespace SmartOffice.BusinessLogic
                         var Rei_Molde = result_Rei.BusinessObjects.FirstOrDefault();
                         Rei_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                         Rei_Molde.JournalEntry = entity.DocEntry.ToString();
+                        var jeLine_Rei = entity.FI_JournalEntry_Lines.Where(s => s.LineRef4 == "KM_YFKM()");
+                        if (jeLine_Rei.Count() > 0)//有应付科目，回写借款单
+                        {
+                            Rei_Molde.PaymentAco = jeLine_Rei.FirstOrDefault().ActCode;
+                        }
                         var res_Save_Rei = parser.Save<Reimbursement>(Rei_Molde);
                         if (!res_Save_Rei.ResultFlag) throw new Exception(res_Save_Rei.ResultMessage);
                         break;
