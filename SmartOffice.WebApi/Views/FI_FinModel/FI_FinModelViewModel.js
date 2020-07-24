@@ -1236,6 +1236,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 var conditions = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                     { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "AND" },
+                                    { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: 1 },
+                                    { FieldName: "Code", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND", BracketCloseNum: 1 },
                                 ];
                                 //获取执行人
                                 var criteria = {
