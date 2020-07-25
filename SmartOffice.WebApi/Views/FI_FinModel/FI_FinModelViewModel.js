@@ -239,6 +239,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
+                                    DeleteDataList = [];
                                     Common.Utilities.InitNewObject(myModel.FI_FinModel, response.data, self.FI_FinModel);
                                     if (options.Method === "Search") {
                                         self.isSave(false);
