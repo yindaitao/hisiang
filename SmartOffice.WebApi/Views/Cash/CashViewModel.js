@@ -1168,6 +1168,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 selectedCallBack: function (selectedData) {
                                     obj.InvCompanyId(selectedData.ACCode);
                                     obj.InvCompanyName(selectedData.ACName);
+                                    self.Payment.PaymentLines([]);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
