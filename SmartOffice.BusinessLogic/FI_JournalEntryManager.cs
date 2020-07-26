@@ -138,6 +138,12 @@ namespace SmartOffice.BusinessLogic
                     con_line.FieldName = "Code";
                     con_line.Operation = emOperateSymbol.EQUAL;
                     con_line.ConditionValue = line.ActCode;
+                    con_line.Relationship = Relationship.AND;
+
+                    con_line = cri_line.Conditions.New();
+                    con_line.FieldName = "InvCompanyId";
+                    con_line.Operation = emOperateSymbol.EQUAL;
+                    con_line.ConditionValue = entity.InvCompanyId;
                     var result_Act = parser.Search<FI_Acco>(cri_line);
                     if (!result_Act.ResultFlag)
                     {
