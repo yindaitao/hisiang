@@ -318,7 +318,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 self.Payment.UpdatorId(app.user.userId());
                                 self.Payment.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.Payment.FinalState("Finish");
-                                self.saveEvent();
+                                self.saveEvent(null, null, self.jouranlAccountEvent);
                             }
                         });
                     } catch (e) {
@@ -386,14 +386,14 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             }
                         }
 
-                        self.DoSave();
+                        self.DoSave(callback);
                     } catch (e) {
                         app.message(e);
                     }
                 };
 
                 //执行保存
-                self.DoSave = function () {
+                self.DoSave = function (callback) {
 
                     //子对象删除行处理
                     DeleteDataList3.forEach(function (line) {
@@ -404,6 +404,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
+                                callback();
                                 console.log("保存");
                                 dataloading(response.data.DocEntry);
                                 if (options.Method === "Search") {
