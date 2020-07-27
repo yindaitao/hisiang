@@ -239,6 +239,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
+                                    DeleteDataList = [];
                                     Common.Utilities.InitNewObject(myModel.FI_FinModel, response.data, self.FI_FinModel);
                                     if (options.Method === "Search") {
                                         self.isSave(false);
@@ -1111,9 +1112,9 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     primaryKey: "Name",
                                     init: {
                                         fields: [
-                                            { name: "FxCode", description: "函数标识", width: 80 },
-                                            { name: "FxName", description: "函数名称", width: 250 },
-                                            { name: "FxDesc", description: "逻辑说明", width: 250 },
+                                            { name: "FxCode", description: "函数标识", width: 110 },
+                                            { name: "FxName", description: "函数名称", width: 110 },
+                                            { name: "FxDesc", description: "逻辑说明", width: 350 },
                                         ]
                                     },
                                     model: function (entity) {
@@ -1236,6 +1237,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 var conditions = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                     { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "AND" },
+                                    { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: 1 },
+                                    { FieldName: "Code", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND", BracketCloseNum: 1 },
                                 ];
                                 //获取执行人
                                 var criteria = {
@@ -1289,9 +1292,9 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     primaryKey: "Name",
                                     init: {
                                         fields: [
-                                            { name: "FxCode", description: "函数标识", width: 80 },
-                                            { name: "FxName", description: "函数名称", width: 250 },
-                                            { name: "FxDesc", description: "逻辑说明", width: 250 },
+                                            { name: "FxCode", description: "函数标识", width: 110 },
+                                            { name: "FxName", description: "函数名称", width: 110 },
+                                            { name: "FxDesc", description: "逻辑说明", width: 350 },
                                         ]
                                     },
                                     model: function (entity) {
@@ -1350,9 +1353,9 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     primaryKey: "Name",
                                     init: {
                                         fields: [
-                                            { name: "FxCode", description: "函数标识", width: 80 },
-                                            { name: "FxName", description: "函数名称", width: 250 },
-                                            { name: "FxDesc", description: "逻辑说明", width: 250 },
+                                            { name: "FxCode", description: "函数标识", width: 110 },
+                                            { name: "FxName", description: "函数名称", width: 110 },
+                                            { name: "FxDesc", description: "逻辑说明", width: 350 },
                                         ]
                                     },
                                     model: function (entity) {
@@ -1408,9 +1411,9 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     primaryKey: "Name",
                                     init: {
                                         fields: [
-                                            { name: "FxCode", description: "函数标识", width: 80 },
-                                            { name: "FxName", description: "函数名称", width: 250 },
-                                            { name: "FxDesc", description: "逻辑说明", width: 250 },
+                                            { name: "FxCode", description: "函数标识", width: 110 },
+                                            { name: "FxName", description: "函数名称", width: 110 },
+                                            { name: "FxDesc", description: "逻辑说明", width: 350 },
                                         ]
                                     },
                                     model: function (entity) {
@@ -1565,9 +1568,9 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     primaryKey: "Name",
                                     init: {
                                         fields: [
-                                            { name: "FxCode", description: "函数标识", width: 80 },
-                                            { name: "FxName", description: "函数名称", width: 250 },
-                                            { name: "FxDesc", description: "逻辑说明", width: 250 },
+                                            { name: "FxCode", description: "函数标识", width: 110 },
+                                            { name: "FxName", description: "函数名称", width: 110 },
+                                            { name: "FxDesc", description: "逻辑说明", width: 350 },
                                         ]
                                     },
                                     model: function (entity) {
@@ -1722,9 +1725,9 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     primaryKey: "Name",
                                     init: {
                                         fields: [
-                                            { name: "FxCode", description: "函数标识", width: 80 },
-                                            { name: "FxName", description: "函数名称", width: 250 },
-                                            { name: "FxDesc", description: "逻辑说明", width: 250 },
+                                            { name: "FxCode", description: "函数标识", width: 110 },
+                                            { name: "FxName", description: "函数名称", width: 110 },
+                                            { name: "FxDesc", description: "逻辑说明", width: 350 },
                                         ]
                                     },
                                     model: function (entity) {

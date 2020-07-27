@@ -288,7 +288,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                 //完结事件(完结处理)
                 self.finalEvent = function () {
                     try {
-                        app.message("确认要完结此数据？", "YesNo", function (result) {
+                        app.message("确认要付款吗？", "YesNo", function (result) {
                             if (result) {
                                 //完结前验证
                                 if (Common.Utilities.isEmpty(self.Payment.VoucherNo()) && self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
@@ -318,7 +318,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 self.Payment.UpdatorId(app.user.userId());
                                 self.Payment.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.Payment.FinalState("Finish");
-                                self.saveEvent();
+                                self.saveEvent(null, null, self.jouranlAccountEvent);
                             }
                         });
                     } catch (e) {
@@ -386,14 +386,14 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             }
                         }
 
-                        self.DoSave();
+                        self.DoSave(callback);
                     } catch (e) {
                         app.message(e);
                     }
                 };
 
                 //执行保存
-                self.DoSave = function () {
+                self.DoSave = function (callback) {
 
                     //子对象删除行处理
                     DeleteDataList3.forEach(function (line) {
@@ -404,6 +404,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
+                                callback();
                                 console.log("保存");
                                 dataloading(response.data.DocEntry);
                                 if (options.Method === "Search") {
@@ -1168,6 +1169,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 selectedCallBack: function (selectedData) {
                                     obj.InvCompanyId(selectedData.ACCode);
                                     obj.InvCompanyName(selectedData.ACName);
+                                    self.Payment.PaymentLines([]);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -2414,6 +2416,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "W", Relationship: "AND" },//未完结
                                     { FieldName: "IsJE", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },//已记账
                                     { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Payment.InvCompanyId(), Relationship: "AND" },//记账公司
+                                    { FieldName: "Amount", Operation: "GRATER_THAN", ConditionValue: 0, Relationship: "AND" },//需要付款的
                                 ];
                                 if (conditions) {
                                     conds = conditions;

@@ -117,6 +117,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                         if (flagData() === true && State === false && State2 === false && State3 === false) {
                             if (self.Reimbursement.Canceled() === "Yes"//单据已取消
                                 || self.Reimbursement.DocStatus() === "Close"//单据已关闭
+                                || self.Reimbursement.IsJE() === 'Yes' //已记账
                             ) {
                                 self.OrderDisable(true);
                             } else {
