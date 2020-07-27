@@ -116,7 +116,8 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList',
             /*=================================================================================================*/
 
             //加载数据
-            var dataloading = function (DocEntry) {
+            var dataloading = function (value) {
+                var DocEntry = value ? value : options.baseObject.DocEntry();
                 var criteria = {
                     type: "Search",
                     Parameter: {

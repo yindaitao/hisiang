@@ -392,9 +392,13 @@
     <Compile Include="Payment\IPayment.cs" />
     <Compile Include="Payment\IPaymentDividingLine.cs" />
     <Compile Include="Payment\IPaymentDividingLines.cs" />
+    <Compile Include="Payment\IPaymentLine.cs" />
+    <Compile Include="Payment\IPaymentLines.cs" />
     <Compile Include="Payment\Payment.cs" />
     <Compile Include="Payment\PaymentDividingLine.cs" />
     <Compile Include="Payment\PaymentDividingLines.cs" />
+    <Compile Include="Payment\PaymentLine.cs" />
+    <Compile Include="Payment\PaymentLines.cs" />
     <Compile Include="Performance\IPerformance.cs" />
     <Compile Include="Performance\Performance.cs" />
     <Compile Include="PettyCashDetails\IPettyCashDetails.cs" />

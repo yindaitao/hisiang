@@ -138,6 +138,12 @@ namespace SmartOffice.BusinessLogic
                     con_line.FieldName = "Code";
                     con_line.Operation = emOperateSymbol.EQUAL;
                     con_line.ConditionValue = line.ActCode;
+                    con_line.Relationship = Relationship.AND;
+
+                    con_line = cri_line.Conditions.New();
+                    con_line.FieldName = "InvCompanyId";
+                    con_line.Operation = emOperateSymbol.EQUAL;
+                    con_line.ConditionValue = entity.InvCompanyId;
                     var result_Act = parser.Search<FI_Acco>(cri_line);
                     if (!result_Act.ResultFlag)
                     {
@@ -235,6 +241,11 @@ namespace SmartOffice.BusinessLogic
                         }
                         var Bro_Molde = result_Bro.BusinessObjects.FirstOrDefault();
                         Bro_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        var jeLine_Bro = entity.FI_JournalEntry_Lines.Where(s => s.LineRef4 == "KM_CXKM()");
+                        if (jeLine_Bro.Count() > 0)//有冲销科目，回写借款单
+                        {
+                            Bro_Molde.WriteoffAco = jeLine_Bro.FirstOrDefault().ActCode;
+                        }
                         //Bro_Molde. = entity.DocEntry.ToString();
                         var res_Save_Bro = parser.Save<Borrow>(Bro_Molde);
                         if (!res_Save_Bro.ResultFlag) throw new Exception(res_Save_Bro.ResultMessage);
@@ -262,6 +273,11 @@ namespace SmartOffice.BusinessLogic
                         var Rei_Molde = result_Rei.BusinessObjects.FirstOrDefault();
                         Rei_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                         Rei_Molde.JournalEntry = entity.DocEntry.ToString();
+                        var jeLine_Rei = entity.FI_JournalEntry_Lines.Where(s => s.LineRef4 == "KM_YFKM()");
+                        if (jeLine_Rei.Count() > 0)//有应付科目，回写借款单
+                        {
+                            Rei_Molde.PaymentAco = jeLine_Rei.FirstOrDefault().ActCode;
+                        }
                         var res_Save_Rei = parser.Save<Reimbursement>(Rei_Molde);
                         if (!res_Save_Rei.ResultFlag) throw new Exception(res_Save_Rei.ResultMessage);
                         break;

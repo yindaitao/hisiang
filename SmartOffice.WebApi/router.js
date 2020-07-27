@@ -79,6 +79,7 @@
         FI_AccoListViewModel: "Views/FI_Acco/FI_AccoListViewModel",
         FI_FinModelListViewModel: "Views/FI_FinModel/FI_FinModelListViewModel",
         FI_PrjItemListViewModel: "Views/FI_PrjItem/FI_PrjItemListViewModel",
+        CashListViewModel: "Views/Cash/CashListViewModel",
     }
 });
 define([
@@ -159,6 +160,7 @@ define([
     'FI_AccoListViewModel',    
     'FI_FinModelListViewModel',
     'FI_PrjItemListViewModel',
+    'CashListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -237,7 +239,8 @@ define([
     BD_AcctPeriodListViewModel,
     FI_AccoListViewModel,
     FI_FinModelListViewModel,
-    FI_PrjItemListViewModel
+    FI_PrjItemListViewModel,
+    CashListViewModel
 ) {
     return new function () {
         var self = this;
@@ -1222,7 +1225,19 @@ define([
                             mySelf.initialize();
                         }
                     });
-                    break; 
+                    break;
+                case "CashList":
+                    //会计科目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Cash/CashList.html",
+                        factory: CashListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
                 default:
                     app.message("正在建设中……");
                     return;

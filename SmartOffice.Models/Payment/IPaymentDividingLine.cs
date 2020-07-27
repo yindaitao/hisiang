@@ -14,7 +14,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 金额
         /// </summary>
-        System.Decimal  Amount { get; set; }
+        System.Decimal?  Amount { get; set; }
         
         /// <summary>
         /// 数量

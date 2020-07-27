@@ -373,7 +373,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 科目名称
         /// </summary>
-        [PropertyMapping(FieldName = "ActName", DbType = typeof(String), IsLink = true, LinkTable = "FI_Acco", ShowField = "Name", LeftField = "ActCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "ActName", DbType = typeof(String))]
         public System.String ActName
         {
             get { return this.GetPropertyValue<System.String>("ActName"); }
@@ -409,7 +409,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Ref3"); }
             set { this.SetPropertyValue<System.String>("Ref3", value); }
         }
-        
+
+        /// <summary>
+        /// 是否薪酬费用
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsSalary", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsSalary
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsSalary"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsSalary", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>
