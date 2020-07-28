@@ -150,10 +150,15 @@ namespace SmartOffice.Models
         /// 摘要
         /// </summary>
         System.String  Abstract { get; set; }
-        
+
+        /// <summary>
+        /// 财务类型号
+        /// </summary>
+        System.Int32? FinModelEntry { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 财务凭证-行表集合
         /// </summary>

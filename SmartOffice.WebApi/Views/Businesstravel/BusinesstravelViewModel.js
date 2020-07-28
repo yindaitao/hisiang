@@ -5,10 +5,11 @@
         Enumerator: "Common/Enumerator",
         BusinessTravelModel: "Views/Models/BusinessTravelModel",
         JournalEntryViewModel: "Views/JournalEntry/JournalEntryViewModel",
+        FI_JournalEntry_ViewViewModel: "Views/FI_JournalEntry/FI_JournalEntry_ViewViewModel",
     },
 });
-define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
-    function (Enumerator, BusinessTravelModel, JournalEntryViewModel) {
+define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_JournalEntry_ViewViewModel'],
+    function (Enumerator, BusinessTravelModel, JournalEntryViewModel, FI_JournalEntry_ViewViewModel) {
         var BusinessTravelViewModel = function (app, options) {
             var self = this;
 
@@ -546,6 +547,102 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                     }
                 };
 
+                //财务记账
+                self.jouranlAccountEvent = function () {
+                    try {
+                        if (self.isSave()) {
+                            //自动保存
+                            self.saveEvent(null, null, selectJE);
+                        }
+                        else {
+                            selectJE();
+                        }
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //选择凭证模板
+                var selectJE = function () {
+                    if (self.BusinessTravel.IsJE() === 'Yes') {
+                        var args = {
+                            modelForm: true,
+                            app: app,
+                            Method: "Search",
+                            BusinessObjectName: "FI_JournalEntry_View",
+                            BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                            html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                            Models: null,
+                            baseOrder: self.BusinessTravel,
+                            baseTemplate: null,
+                            callback: function (value) {
+                                dataloading(value);
+                            }
+                        };
+                        Common.Utilities.show(args);
+                        return;
+                    }
+                    var IsSalary = 'N';
+                    if (self.BusinessTravel.CostTypeType() === 'Salary' || self.BusinessTravel.CostTypeType() === 'A') {
+                        IsSalary = 'Y';
+                    }
+                    var conds = [
+                        { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'BusinessTravel', Relationship: "AND" },
+                        { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.BusinessTravel.InvCompanyId(), Relationship: "AND" },//记账公司
+                        { FieldName: "IsSalary", Operation: "EQUAL", ConditionValue: IsSalary, Relationship: "AND" },//记账公司
+                    ];
+                    var args = {
+                        url: "api/V_FI_FinModel/GetRecords",
+                        isSingle: true,
+                        title: "财务类型",
+                        searchField: "模板名称",
+                        primaryKey: "TempName",
+                        init: {
+                            fields: [
+                                { name: "DocEntry", description: "模板编号", width: 100 },
+                                { name: "TempName", description: "模板名称", width: 250 },
+                            ]
+                        },
+                        model: function (entity) {
+                            var myself = this;
+                            myself.Choosed = ko.observable(false);
+                            myself.DocEntry = ko.observable(entity.DocEntry);
+                            myself.TempName = ko.observable(entity.TempName);
+                            myself.PostingByName = ko.observable(entity.PostingByName);
+                            myself.AbstractView = ko.observable(entity.AbstractView);
+                            myself.ActName = ko.observable(entity.ActName);
+                        },
+                        searchCriteria: {
+                            LoadChildren: "NoLoad",
+                            Conditions: conds,
+                        },
+                        selectedCallBack: function (selectedData) {
+                            app.loading(true);
+                            var args = {
+                                modelForm: true,
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "FI_JournalEntry_View",
+                                BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                                html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                                Models: null,
+                                baseOrder: self.BusinessTravel,
+                                baseTemplate: selectedData,
+                                callback: function (value) {
+                                    dataloading(value);
+                                }
+                            };
+                            Common.Utilities.show(args);
+                        },
+                        noSelectedValueCallBack: function () {
+                            //line.VendorView(null);
+                            //line.VendorFrom(null);
+                            //line.Vendor(null);
+                        }
+                    };
+                    Common.ChooseFormList.show(app, args);
+                }
 
                 //gridview(报销费用)添加行删除行处理
                 {
@@ -1145,28 +1242,28 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                     }
                 }
 
-                //财务记账
-                self.jouranlAccountEvent = function () {
-                    try {
-                        app.loading(true);
-                        var args = {
-                            modelForm: true,
-                            app: app,
-                            Method: "Search",
-                            BusinessObjectName: "JournalEntry",
-                            BusinessObjectType: JournalEntryViewModel,
-                            html: "Views/JournalEntry/JournalEntry.html",
-                            Models: null,
-                            baseObject: self.BusinessTravel,
-                            callback: function (value) {
-                                dataloading(value);
-                            }
-                        };
-                        Common.Utilities.show(args);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                }
+                ////财务记账
+                //self.jouranlAccountEvent = function () {
+                //    try {
+                //        app.loading(true);
+                //        var args = {
+                //            modelForm: true,
+                //            app: app,
+                //            Method: "Search",
+                //            BusinessObjectName: "JournalEntry",
+                //            BusinessObjectType: JournalEntryViewModel,
+                //            html: "Views/JournalEntry/JournalEntry.html",
+                //            Models: null,
+                //            baseObject: self.BusinessTravel,
+                //            callback: function (value) {
+                //                dataloading(value);
+                //            }
+                //        };
+                //        Common.Utilities.show(args);
+                //    } catch (e) {
+                //        app.message(e);
+                //    }
+                //}
 
             }
 
