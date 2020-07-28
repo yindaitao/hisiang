@@ -177,6 +177,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.ShareType = request.ShareType;
                                     newObj.CostTypeCode = request.CostTypeCode;
                                     newObj.CostTypeType = request.CostTypeType;
+                                    newObj.EmployeePersonId = request.EmployeePersonId;
                                     newObj.PayType = request.PayType;
                                     newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
                                     newObj.ReimbursementAmount = request.ReimbursementAmount;

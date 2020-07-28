@@ -1589,6 +1589,107 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                     }
                 }
 
+                /////////////私人费用人员选择/////////////////////////////////////////////////////////
+                {
+                    //私人费用人员选择
+                    self.selectEmployeePersonNameEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Employee/GetRecords",
+                                isSingle: true,
+                                title: "私人费用",
+                                searchField: "私人费用",
+                                primaryKey: "EmployeeName",
+                                init: {
+                                    fields: [
+                                        { name: "EmployeeId", description: "工号", width: 80 },
+                                        { name: "EmployeeName", description: "姓名", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.EmployeeId = ko.observable(entity.EmployeeId);
+                                    myself.EmployeeName = ko.observable(entity.EmployeeName);
+
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.EmployeePersonId(selectedData.EmployeeId);
+                                    obj.EmployeePersonName(selectedData.EmployeeName);
+
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.EmployeePersonId(null);
+                                        obj.EmployeePersonName(null);
+
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeEmployeePersonName = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.EmployeePersonId(null);
+                                obj.EmployeePersonName(null);
+
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.EmployeePersonId(response.data[0].EmployeeId);
+                                    obj.EmployeePersonName(response.data[0].EmployeeName);
+
+                                } else {
+                                    self.selectEmployeePersonNameEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.EmployeePersonId(null);
+                                obj.EmployeePersonName(null);
+
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
 
                 //表格 - 漏斗
                 {

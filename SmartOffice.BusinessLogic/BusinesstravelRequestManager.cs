@@ -55,11 +55,21 @@ namespace SmartOffice.BusinessLogic
             amountString += entity.Amount > 0 ? $";需支付金额：{entity.Amount.ToString()}" : "";
             amountString += @"
 ";
+            var PersonName = "";
+            if (!string.IsNullOrEmpty(entity.EmployeePersonId))
+            {
+                PersonName = " - " + entity.EmployeePersonName;
+            }
+            else
+            {
+                PersonName = "";
+            }
             #endregion
             //审核内容
             var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
-报销类型：{ReimbursementType};费用明细：{entity.CostTypeName}
+报销类型：{ReimbursementType}+{PersonName};
+费用明细：{entity.CostTypeName}
 出差事由：{entity.Reasons}{days}{AllowanceAmount}
 {amountString}
 备注：{entity.Remarks}
