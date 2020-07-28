@@ -74,7 +74,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 出差补贴金额
         /// </summary>
-        System.Decimal AllowanceAmount { get; set; }
+        //System.Decimal AllowanceAmount { get; set; }
 
         /// <summary>
         /// 标记审批中
