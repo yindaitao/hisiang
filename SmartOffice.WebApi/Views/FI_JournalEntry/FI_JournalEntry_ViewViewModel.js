@@ -25,7 +25,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
             self.isSave = myModel.Status;
 
             //单据是否可编辑
-            self.OrderEdit = ko.observable(true);
+            self.OrderEdit = ko.observable(false);
 
             //财务凭证
             self.FI_JournalEntry = new myModel.FI_JournalEntry({});
@@ -72,7 +72,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     var TempDocEntry = 0;//已记账的单据直接显示凭证
                                     if (!Common.Utilities.isEmpty(options.baseTemplate)) {
                                         TempDocEntry = options.baseTemplate.DocEntry;
-                                        self.OrderEdit(false);
+                                        self.OrderEdit(true);
                                     }
                                     var para = {
                                         DocEntry: options.baseOrder.DocEntry(),

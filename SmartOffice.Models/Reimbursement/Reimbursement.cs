@@ -711,6 +711,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 应付科目
+        /// </summary>
+        [PropertyMapping(FieldName = "PaymentAco", DbType = typeof(String))]
+        public System.String PaymentAco
+        {
+            get { return this.GetPropertyValue<System.String>("PaymentAco"); }
+            set { this.SetPropertyValue<System.String>("PaymentAco", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

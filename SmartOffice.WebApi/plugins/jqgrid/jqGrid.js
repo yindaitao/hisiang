@@ -969,8 +969,8 @@
                     var div = rh * rn;
                     var page, npage, empty;
                     if (tbot < dh && ttop <= 0 &&
-                        (p.lastpage === undefined || (parseInt((tbot + scrollTop + div - 1) / div, 10) || 0) <= p.lastpage)) {
-                        npage = parseInt((dh - tbot + div - 1) / div, 10) || 1;
+                        (p.lastpage === undefined || (parseInt((tbot + scrollTop + div - 1) / div, 15) || 0) <= p.lastpage)) {
+                        npage = parseInt((dh - tbot + div - 1) / div, 15) || 1;
                         if (tbot >= 0 || npage < 2 || p.scroll === true) {
                             page = (Math.round((tbot + scrollTop) / div) || 0) + 1;
                             ttop = -1;
@@ -979,8 +979,8 @@
                         }
                     }
                     if (ttop > 0) {
-                        page = (parseInt(scrollTop / div, 10) || 0) + 1;
-                        npage = (parseInt((scrollTop + dh) / div, 10) || 0) + 2 - page;
+                        page = (parseInt(scrollTop / div, 15) || 0) + 1;
+                        npage = (parseInt((scrollTop + dh) / div, 15) || 0) + 2 - page;
                         empty = true;
                     }
                     if (npage) {
@@ -1144,7 +1144,7 @@
                     return "<td role=\"gridcell\" " + prp + ">" + v + "</td>";
                 },
                 addRowNum = function (pos, irow, pG, rN) {
-                    var v = (parseInt(pG, 10) - 1) * parseInt(rN, 10) + 1 + irow,
+                    var v = (parseInt(pG, 15) - 1) * parseInt(rN, 15) + 1 + irow,
                         prp = formatCol(pos, irow, v, null, irow, true);
                     return "<td role=\"gridcell\" class=\"ui-state-default jqgrid-rownum\" " + prp + ">" + v + "</td>";
                 },
@@ -1292,7 +1292,7 @@
                     var gxml = $.jgrid.getXmlData(xml, xmlRd.root, true);
                     gxml = $.jgrid.getXmlData(gxml, xmlRd.row, true);
                     if (!gxml) { gxml = []; }
-                    var gl = gxml.length, j = 0, grpdata = [], rn = parseInt(ts.p.rowNum, 10), br = ts.p.scroll ? $.jgrid.randId() : 1, altr;
+                    var gl = gxml.length, j = 0, grpdata = [], rn = parseInt(ts.p.rowNum, 15), br = ts.p.scroll ? $.jgrid.randId() : 1, altr;
                     if (gl > 0 && ts.p.page <= 0) { ts.p.page = 1; }
                     if (gxml && gl) {
                         if (adjust) { rn *= adjust + 1; }
@@ -1450,6 +1450,7 @@
                     }
                     var self = $(ts), ir = 0, v, i, j, f = [], cur, gi = ts.p.multiselect ? 1 : 0, si = ts.p.subGrid === true ? 1 : 0, addSubGridCell, ni = ts.p.rownumbers === true ? 1 : 0, arrayReader = orderedCols(gi + si + ni), objectReader = reader(frd), rowReader, len, drows, idn, rd = {}, fpos, idr, rowData = [], cn = (ts.p.altRows === true) ? ts.p.altclass : "", cn1;
                     ts.p.page = intNum($.jgrid.getAccessor(data, dReader.page), ts.p.page);
+                    ts.p.lastpage = 0;
                     ts.p.lastpage = intNum($.jgrid.getAccessor(data, dReader.total), 1);
                     ts.p.records = intNum($.jgrid.getAccessor(data, dReader.records));
                     ts.p.userData = $.jgrid.getAccessor(data, dReader.userdata) || {};
@@ -1852,6 +1853,7 @@
                     if (pgboxes) {
                         fmt = $.jgrid.formatter.integer || {};
                         cp = intNum(ts.p.page);
+                        last = 0;
                         last = intNum(ts.p.lastpage);
                         $(".selbox", pgboxes)[this.p.useProp ? 'prop' : 'attr']("disabled", false);
                         if (ts.p.pginput === true) {
@@ -1957,6 +1959,8 @@
                     if (!ts.grid.hDiv.loading) {
                         var pvis = ts.p.scroll && npage === false,
                             prm = {}, dt, dstr, pN = ts.p.prmNames;
+                        console.log("看一下ts.p里面有啥");
+                        console.log(ts.p);
                         if (ts.p.page <= 0) { ts.p.page = Math.min(1, ts.p.lastpage); }
                         if (pN.search !== null) { prm[pN.search] = ts.p.search; } if (pN.nd !== null) { prm[pN.nd] = new Date().getTime(); }
                         if (pN.rows !== null) { prm[pN.rows] = ts.p.rowNum; } if (pN.page !== null) { prm[pN.page] = ts.p.page; }
@@ -2039,7 +2043,11 @@
                                                 return;
                                             }
                                         }
-                                        var __data = { page: _data.pageIndex, records: data.RecordCount, rows: data.data, total: (data.RecordCount + _data.rowsPerPage - 1) / _data.rowsPerPage };
+                                        console.log(data.RecordCount);
+                                        console.log(_data.rowsPerPage);
+                                        var __data = { page: _data.pageIndex, records: data.RecordCount, rows: data.data, total: Math.ceil(data.RecordCount / _data.rowsPerPage) };
+                                        console.log("输出输出输出输出输出输出输出输出");
+                                        console.log(__data);
                                         if (dt === "xml") { addXmlData(__data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
                                         else { addJSONData(__data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
                                         $(ts).triggerHandler("jqGridLoadComplete", [__data]);
@@ -2558,6 +2566,8 @@
             if (this.p.multiselect) {
                 var emp = [], chk;
                 $('#cb_' + $.jgrid.jqID(ts.p.id), this).bind('click', function () {
+                    console.log("394854923845784444444444429");
+                    console.log("ts.p.id");
                     ts.p.selarrrow = [];
                     var froz = ts.p.frozenColumns === true ? ts.p.id + "_frozen" : "";
                     if (this.checked) {

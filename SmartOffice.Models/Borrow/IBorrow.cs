@@ -206,6 +206,10 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emItemStatus ItemStatus { get; set; }
 
+        /// <summary>
+        /// 冲销科目
+        /// </summary>
+        System.String WriteoffAco { get; set; }
 
         #endregion
         #region Collection

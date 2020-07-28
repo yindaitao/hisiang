@@ -558,6 +558,12 @@
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriod.css" />
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriodList.html" />
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriodListViewModel.js" />
+    <Content Include="Views\Cash\Cash.css" />
+    <Content Include="Views\Cash\Cash.html" />
+    <Content Include="Views\Cash\CashList.html" />
+    <Content Include="Views\Cash\CashListViewModel.js" />
+    <Content Include="Views\Cash\CashViewModel.js" />
+    <Content Include="Views\Cash\selectOrderType.html" />
     <Content Include="Views\CollectionRequest\CollectionRequest.css" />
     <Content Include="Views\CollectionRequest\CollectionRequest.html" />
     <Content Include="Views\CollectionRequest\CollectionRequestList.html" />

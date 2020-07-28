@@ -1607,6 +1607,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     }
                                     if (!Common.Utilities.isEmpty(selectedData.ShareType)) {
                                         obj.ShareType(selectedData.ShareType);
+                                        if (selectedData.Type !== 'Share') {
+                                            obj.ShareType(null);
+                                        }
                                     }
                                 },
                                 noSelectedValueCallBack: function () {
@@ -1663,6 +1666,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     }
                                     if (!Common.Utilities.isEmpty(response.data[0].ShareType)) {
                                         obj.ShareType(response.data[0].ShareType);
+                                        if (response.data[0].Type !== 'Share') {
+                                            obj.ShareType(null);
+                                        }
                                     }
                                 } else {
                                     self.selectCostTypeNameEvent(obj, conditions);

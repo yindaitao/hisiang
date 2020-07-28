@@ -1459,6 +1459,36 @@ define([], function () {
                 }
             }, self._IsApproving);
 
+            //私人费用人Id
+            self.EmployeePersonId = ko.observable(entity.EmployeePersonId);
+            self.EmployeePersonId.subscribe(function (oldValue) {
+                //todo
+            }, self.EmployeePersonId, "beforeChange");
+            self.EmployeePersonId.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.EmployeePersonId);
+
+            //私人费用人名称
+            self.EmployeePersonName = ko.observable(entity.EmployeePersonName);
+            self.EmployeePersonName.subscribe(function (oldValue) {
+                //todo
+            }, self.EmployeePersonName, "beforeChange");
+            self.EmployeePersonName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.EmployeePersonName);
+
             //支付方式
             self.PayType = ko.observable(entity.PayType);
             self.PayType.subscribe(function (oldValue) {

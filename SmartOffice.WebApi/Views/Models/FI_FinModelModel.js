@@ -1415,6 +1415,21 @@ define([], function () {
 					}
 				}
 			}, self.Ref3);
+
+			//是否薪酬费用
+			self.IsSalary = ko.observable(entity.IsSalary);
+			self.IsSalary.subscribe(function (oldValue) {
+				//todo
+			}, self.IsSalary, "beforeChange");
+			self.IsSalary.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsSalary);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

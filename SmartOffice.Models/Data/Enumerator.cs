@@ -1906,6 +1906,35 @@ namespace SmartOffice
             QT,
 
         }
+
+        /// <summary>
+        ///重新流水
+        /// </summary>
+        public enum emRefreshBy
+        {
+            [Value("Y")]
+            [Description("年份")]
+            Year,
+
+            [Value("M")]
+            [Description("月份")]
+            Month,
+        }
+        /// <summary>
+        /// 付款单类型
+        /// </summary>
+        public enum emPaymentOrderType
+        {
+
+            [Value("P")]
+            [Description("付款单")]
+            Payment,
+
+            [Value("C")]
+            [Description("出纳")]
+            Cash,
+
+        }
     }
 }
 

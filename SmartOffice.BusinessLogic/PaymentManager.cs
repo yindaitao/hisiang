@@ -124,45 +124,146 @@ namespace SmartOffice.BusinessLogic
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 #region write back request order
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "DocEntry";
-                con.ConditionType = emConditionType.FieldValue;
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = Entity.BaseEntry;
-                con.Relationship = Relationship.AND;
-                var searResult = parser.Search<IPaymentRequest>(cri);
-                if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
-                #endregion
-                var requestEntity = searResult.BusinessObjects.FirstOrDefault();
-                if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
-                #region 作废
-                if (method == emSaveMethod.Canceled)
+                if (Entity.BaseType== "PaymentRequest")
                 {
-                    requestEntity.FinalState = Enumerator.emFinalState.Delete;
-                    requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    var cri = new Criteria();
+                    var con = cri.Conditions.New();
+                    con.FieldName = "DocEntry";
+                    con.ConditionType = emConditionType.FieldValue;
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = Entity.BaseEntry;
+                    con.Relationship = Relationship.AND;
+                    var searResult = parser.Search<IPaymentRequest>(cri);
+                    if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
+                    var requestEntity = searResult.BusinessObjects.FirstOrDefault();
+                    if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
+                    #region 作废
+                    if (method == emSaveMethod.Canceled)
+                    {
+                        requestEntity.FinalState = Enumerator.emFinalState.Delete;
+                        requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    }
+                    #endregion
+                    if (method == emSaveMethod.Finish)
+                    {
+                        requestEntity.Attachments = Entity.Attachments;
+                        requestEntity.FinalState = Enumerator.emFinalState.Finish;
+                        requestEntity.PayDate = Entity.PayDate;
+                    }
+                    var secResult = parser.Save<IPaymentRequest>(requestEntity);
+                    if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
                 }
+                
                 #endregion
+                
+                
+
                 #region 完结
                 if (method == emSaveMethod.Finish)
                 {
-                    requestEntity.Attachments = Entity.Attachments;
-                    requestEntity.FinalState = Enumerator.emFinalState.Finish;
-                    requestEntity.PayDate = Entity.PayDate;
                     #region 使用备用金
                     if (Entity.PaymentType == null) throw new Exception("请选择从哪个账户支付");
                     if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
                     {
-                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Commiession, Entity.Remarks);
+                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, (decimal)Entity.Commiession, Entity.Remarks);
                     }
                     #endregion
                     //如果记账公司和收款公司属于内部公司，收款公司无需再申请收款，直接自动生成收款单
                     var receResult = AutoReceipt(Entity, currentUserId, parser);
                     if (receResult.RecordCount < 0) throw new Exception(receResult.data.ToString());
+                    #region 回写需要付款的单据
+                    foreach (PaymentLine line in Entity.PaymentLines)
+                    {
+                        switch (line.BaseType)
+                        {
+                            case "Reimbursement":
+                                var cri_Rei = new Criteria();
+                                var con_Rei = cri_Rei.Conditions.New();
+                                con_Rei.FieldName = "DocEntry";
+                                con_Rei.Operation = emOperateSymbol.EQUAL;
+                                con_Rei.ConditionValue = line.BaseEntry;
+                                con_Rei.Relationship = Relationship.AND;
+                                var res_Rei = parser.Search<Reimbursement>(cri_Rei);
+                                if (res_Rei.ResultFlag == false) throw new Exception(res_Rei.ResultMessage);
+                                var Rei = res_Rei.BusinessObjects.FirstOrDefault();
+                                if (Rei.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                                {
+                                    int lineIndex = Entity.PaymentLines.IndexOf(line);
+                                    throw new Exception($"第【{lineIndex+1}】行 已作废，请确认");                                
+                                }
+                                Rei.ReimbursementType = Entity.ReimbursementType;
+                                Rei.ShareType = Entity.ShareType;
+                                Rei.PayType = Entity.PayType;
+                                Rei.PaymentType = Entity.PaymentType;
+                                Rei.VoucherNo = Entity.VoucherNo;
+                                Rei.PayDate = Entity.PayDate;
+                                Rei.BankCode = Entity.BankCode;
+                                Rei.BankAccount = Entity.BankAccount;
+                                Rei.CommiessionCurrency = Entity.CommiessionCurrency;
+                                if (Entity.PaymentLines.IndexOf(line) == 0)
+                                {
+                                    Rei.Commiession = Entity.Commiession == null? 0:(decimal)Entity.Commiession;
+                                }
+                                Rei.Attachments = Entity.Attachments;
+                                Rei.PayDate = Entity.PayDate;
+                                Rei.BPCode = Entity.BPCode;
+                                Rei.Bank = Entity.Bank;
+                                Rei.AccountCode = Entity.AccountCode;
+                                Rei.AccountName = Entity.AccountName;
+                                Rei.Currency = Entity.Currency;
+                                Rei.PaymentType = Entity.PaymentType;
+
+                                Rei.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                                Rei.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                Rei.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                Rei.FinalState = Enumerator.emFinalState.Finish;
+                                var saveRei = parser.Save<Reimbursement>(Rei);
+                                if (saveRei.ResultFlag == false) { throw new Exception("错误:" + saveRei.ResultMessage); }
+                                break;
+                            case "Borrow":
+                                var cri_Bor = new Criteria();
+                                var con_Bor = cri_Bor.Conditions.New();
+                                con_Bor.FieldName = "DocEntry";
+                                con_Bor.Operation = emOperateSymbol.EQUAL;
+                                con_Bor.ConditionValue = line.BaseEntry;
+                                con_Bor.Relationship = Relationship.AND;
+                                var res_Bor = parser.Search<Borrow>(cri_Bor);
+                                if (res_Bor.ResultFlag == false) throw new Exception(res_Bor.ResultMessage);
+                                var Bor = res_Bor.BusinessObjects.FirstOrDefault();
+                                if (Bor.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                                {
+                                    int lineIndex = Entity.PaymentLines.IndexOf(line);
+                                    throw new Exception($"第【{lineIndex + 1}】行 已作废，请确认");
+                                }
+                                Bor.PayType = Entity.PayType;
+                                Bor.PaymentType = Entity.PaymentType;
+                                Bor.VoucherNo = Entity.VoucherNo;
+                                Bor.PayDate = Entity.PayDate;
+                                Bor.BankCode = Entity.BankCode;
+                                Bor.BankAccount = Entity.BankAccount;
+                                Bor.CommiessionCurrency = Entity.CommiessionCurrency;
+                                if (Entity.PaymentLines.IndexOf(line) == 0)
+                                {
+                                    Bor.Commiession = Entity.Commiession == null ? 0 : (decimal)Entity.Commiession;
+                                }
+                                Bor.Attachments = Entity.Attachments;
+                                Bor.PayDate = Entity.PayDate;
+                                Bor.PaymentType = Entity.PaymentType;
+
+                                Bor.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                                Bor.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                Bor.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                Bor.FinalState = Enumerator.emFinalState.Finish;
+                                var saveBor = parser.Save<Borrow>(Bor);
+                                if (saveBor.ResultFlag == false) { throw new Exception("错误:" + saveBor.ResultMessage); }
+                                break;
+                        }
+                    }
+                    #endregion
                 }
                 #endregion
-                var secResult = parser.Save<IPaymentRequest>(requestEntity);
-                if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
+                
+                
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
@@ -228,7 +329,7 @@ namespace SmartOffice.BusinessLogic
                 {
                     paymentRequest.VatCode = entity.VatCode;
                     paymentRequest.VatName = entity.VatName;
-                    paymentRequest.VatRate = entity.VatRate;
+                    paymentRequest.VatRate = (decimal)entity.VatRate;
                     paymentRequest.InvoiceDate = entity.InvoiceDate;
                     paymentRequest.InvoiceNo = entity.InvoiceNo;
                     paymentRequest.IsWaitInvoice = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
