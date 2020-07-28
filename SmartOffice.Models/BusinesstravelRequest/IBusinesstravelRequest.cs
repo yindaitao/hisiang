@@ -165,7 +165,17 @@ namespace SmartOffice.Models
         /// 费用类型类型
         /// </summary>
         System.String  CostTypeType { get; set; }
-        
+
+        /// <summary>
+        /// 私人费用人Id
+        /// </summary>
+        System.String EmployeePersonId { get; set; }
+
+        /// <summary>
+        /// 私人费用人名称
+        /// </summary>
+        System.String EmployeePersonName { get; set; }
+
         /// <summary>
         /// 支付水单
         /// </summary>
