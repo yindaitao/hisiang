@@ -74,7 +74,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 出差补贴金额
         /// </summary>
-        System.Decimal AllowanceAmount { get; set; }
+        //System.Decimal AllowanceAmount { get; set; }
 
         /// <summary>
         /// 标记审批中
@@ -230,6 +230,26 @@ namespace SmartOffice.Models
         /// 财务处理日期
         /// </summary>
         System.DateTime? PayDate { get; set; }
+
+        /// <summary>
+        /// 是否记账
+        /// </summary>
+        Enumerator.emYesOrNo IsJE { get; set; }
+
+        /// <summary>
+        /// 财务凭证号
+        /// </summary>
+        System.String JournalEntry { get; set; }
+
+        /// <summary>
+        /// 财务类型号
+        /// </summary>
+        System.Int32? FinModelEntry { get; set; }
+
+        /// <summary>
+        /// 应付科目
+        /// </summary>
+        System.String PaymentAco { get; set; }
 
         #endregion
         #region Collection

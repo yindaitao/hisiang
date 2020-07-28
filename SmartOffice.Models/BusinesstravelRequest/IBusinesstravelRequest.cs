@@ -61,10 +61,10 @@ namespace SmartOffice.Models
         /// </summary>
         System.Decimal  Days { get; set; }
         
-        /// <summary>
-        /// 出差补贴金额
-        /// </summary>
-        System.Decimal  AllowanceAmount { get; set; }
+        ///// <summary>
+        ///// 出差补贴金额
+        ///// </summary>
+        //System.Decimal  AllowanceAmount { get; set; }
         
         /// <summary>
         /// 标记审批中

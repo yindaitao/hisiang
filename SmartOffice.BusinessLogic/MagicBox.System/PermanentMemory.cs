@@ -192,7 +192,7 @@ namespace MagicBox.BusinessLogic
 
                                     newObj.Reasons = request.Reasons;
                                     newObj.Days = request.Days;
-                                    newObj.AllowanceAmount = request.AllowanceAmount;
+                                    //newObj.AllowanceAmount = request.AllowanceAmount;
 
                                     foreach (var oldLine in request.BusinessTravelRequestLines)
                                     {

@@ -220,7 +220,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             var colModels = [];
                             ko.utils.arrayForEach(response.fields, function (item, index) {
                                 if (item.Name === '员工') {
-                                    colModels.push({ name: '员工', index: '员工', width: 60, frozen: false, source: { Code: "员工", Name: "员工", emType: "No", emName: "", IsSEDatetime: 'No' } });
+                                    colModels.push({ name: '员工', index: '员工', width: 60, frozen: true, source: { Code: "员工", Name: "员工", emType: "No", emName: "", IsSEDatetime: 'No' } });
                                 }
                                 else if (item.Name === '部门名称') {
                                     colModels.push({ name: '部门名称', index: '部门名称', width: 118, frozen: true, source: { Code: "部门名称", Name: "部门名称", emType: "No", emName: "", IsSEDatetime: 'No' } });
@@ -232,7 +232,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     colModels.push({ name: '私人记账', index: '私人记账', width: 80, align: "center", frozen: true, source: { Code: "私人记账", Name: "私人记账", emType: "No", emName: "", IsSEDatetime: 'No' } });
                                 }
                                 else if (item.Name === '工号' || item.Name === '部门' || item.Name === '记账公司' || item.Name === '记账人' || item.Name === '公司') {
-                                    colModels.push({ name: item.Name, index: item.Name, width: 80, align: "center", frozen: false, hidden: true, source: { Code: item.Name, Name: item.Name, emType: "No", emName: "", IsSEDatetime: 'No' } });
+                                    colModels.push({ name: item.Name, index: item.Name, width: 80, align: "center", frozen: true, hidden: true, source: { Code: item.Name, Name: item.Name, emType: "No", emName: "", IsSEDatetime: 'No' } });
                                 }
                                 else {
                                     colModels.push({ name: item.Name, index: item.Name, width: 110, align: "right", sorttype: "float", source: { Code: item.Name, Name: item.Name, emType: "No", emName: "", IsSEDatetime: 'No' } });
