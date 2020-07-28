@@ -598,6 +598,47 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 是否记账
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsJE", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsJE
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsJE"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsJE", value); }
+        }
+
+        /// <summary>
+        /// 财务凭证号
+        /// </summary>
+        [PropertyMapping(FieldName = "JournalEntry", DbType = typeof(String))]
+        public System.String JournalEntry
+        {
+            get { return this.GetPropertyValue<System.String>("JournalEntry"); }
+            set { this.SetPropertyValue<System.String>("JournalEntry", value); }
+        }
+
+        /// <summary>
+        /// 财务类型号
+        /// </summary>
+        [PropertyMapping(FieldName = "FinModelEntry", DbType = typeof(Int32))]
+        public System.Int32? FinModelEntry
+        {
+            get { return this.GetPropertyValue<System.Int32?>("FinModelEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("FinModelEntry", value); }
+        }
+
+        /// <summary>
+        /// 应付科目
+        /// </summary>
+        [PropertyMapping(FieldName = "PaymentAco", DbType = typeof(String))]
+        public System.String PaymentAco
+        {
+            get { return this.GetPropertyValue<System.String>("PaymentAco"); }
+            set { this.SetPropertyValue<System.String>("PaymentAco", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
