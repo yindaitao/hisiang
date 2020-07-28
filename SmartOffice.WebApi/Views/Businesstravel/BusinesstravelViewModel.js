@@ -222,7 +222,8 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                             //记录状态
                             var uiStatus = self.BusinessTravel.UIStatus();
                             var status = self.BusinessTravel.Status();
-                            self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(self.BusinessTravel.AllowanceAmount())).Digits2());
+                            //self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(self.BusinessTravel.AllowanceAmount())).Digits2());
+                            self.sum.costAmountTotal((self.sum.costAmountTotal()).Digits2());
                             self.BusinessTravel.ReimbursementAmount(self.sum.costAmountTotal());
                             self.BusinessTravel.WriteOffAmount(self.sum.writeOffAmountTotal());
                             self.BusinessTravel.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());

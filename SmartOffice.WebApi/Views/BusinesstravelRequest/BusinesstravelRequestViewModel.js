@@ -226,7 +226,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             //记录状态
                             var uiStatus = self.BusinessTravelRequest.UIStatus();
                             var status = self.BusinessTravelRequest.Status();
-                            self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(self.BusinessTravelRequest.AllowanceAmount())).Digits2());
+                            //self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(self.BusinessTravelRequest.AllowanceAmount())).Digits2());
+                            self.sum.costAmountTotal((self.sum.costAmountTotal()).Digits2());
                             self.BusinessTravelRequest.ReimbursementAmount(self.sum.costAmountTotal().Digits2());
                             self.BusinessTravelRequest.WriteOffAmount(self.sum.writeOffAmountTotal().Digits2());
                             self.BusinessTravelRequest.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
