@@ -100,6 +100,25 @@
                                 </div>
                             </div>
                             <div class="row">
+                                <!--选择国内还是国外出差-->
+                                <div class="col-sm-2">
+                                    <label class="control-label">出差类型</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <select class="form-control input-xs col-sm-pull-2" data-bind="options:Enumerator.emTripType,optionsText:'Name',optionsValue:'Code', value:Trip.TripType,optionsCaption:'请选择',click:changeTripType"></select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <label class="control-label">出差补贴</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="出差补贴" data-bind="value:Trip.Allowance,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
                                 <div class="col-sm-2">
                                     <label class="control-label">行程及交通工具</label>
                                 </div>

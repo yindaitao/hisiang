@@ -1828,6 +1828,22 @@ namespace SmartOffice
             Cash,
 
         }
+
+        /// <summary>
+        /// 出差类型（国内，国外）
+        /// </summary>
+        public enum emTripType
+        {
+
+            [Value("I")]
+            [Description("国内出差")]
+            Internal,
+
+            [Value("E")]
+            [Description("国外出差")]
+            External,
+
+        }
     }
 }
 
