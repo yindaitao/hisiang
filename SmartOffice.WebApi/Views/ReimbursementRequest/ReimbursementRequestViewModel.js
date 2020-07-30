@@ -181,7 +181,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         if (options.baseObject.FromType === "Private") {
                                             let strRemark = item["员工"] + ":" + totalAmount + "   ,";
                                             strRemark = strRemark.toString().substr(0, strRemark.length - 1);
-                                            strRemark = self.ReimbursementRequest.OperatingRemarks() + "   " + strRemark;
+                                            console.log(strRemark);
+                                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.OperatingRemarks())) {
+                                                strRemark = "   " + strRemark;
+                                            } else {
+                                                strRemark = self.ReimbursementRequest.OperatingRemarks() + "   " + strRemark;
+                                            }
                                             self.ReimbursementRequest.OperatingRemarks(strRemark);
                                         }
                                     });

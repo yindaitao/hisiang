@@ -1935,6 +1935,21 @@ define([], function () {
 
             //应付科目            self.PaymentAco = ko.observable(entity.PaymentAco);            self.PaymentAco.subscribe(function (oldValue) {                //todo            }, self.PaymentAco, "beforeChange");            self.PaymentAco.subscribe(function (newValue) {                if (self.UIStatus() !== undefined) {                    if (self.UIStatus() === "Original") {                        self.UIStatus("Modify");                        self.Status(true);                        myModel.Status(true);                    }                }            }, self.PaymentAco);
 
+            //财务类型号
+            self.FinModelEntry = ko.observable(entity.FinModelEntry);
+            self.FinModelEntry.subscribe(function (oldValue) {
+                //todo
+            }, self.FinModelEntry, "beforeChange");
+            self.FinModelEntry.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.FinModelEntry);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

@@ -776,5 +776,11 @@ var Enumerator = {
         { Code: "QT", Value: "6", Name: "其他", },
     ]),
 
+    //出差类型（国内，国外）
+    emTripType: ko.observableArray([
+        { Code: "Internal", Value: "I", Name: "国内出差", },
+        { Code: "External", Value: "E", Name: "国外出差", },
+    ]),
+
 };
 

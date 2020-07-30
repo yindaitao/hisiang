@@ -291,6 +291,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String PaymentAco { get; set; }
 
+        /// <summary>
+        /// 财务类型号
+        /// </summary>
+        System.Int32? FinModelEntry { get; set; }
+
         #endregion
         #region Collection
 
