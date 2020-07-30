@@ -29,16 +29,22 @@ namespace SmartOffice.BusinessLogic
                 foreach (var line in entity.TripCompanions) {
                     name = name+line.UserName+' ';
                 }
+                var TripType = "";
+                if (entity.TripType == Enumerator.emTripType.Internal) {
+                    TripType = "国内出差";
+                } else if (entity.TripType == Enumerator.emTripType.External) {
+                    TripType = "国外出差";
+                }
                 var content = $@"出差申请
-                                 单据编号：{entity.DocEntry}
-                                 行程及交通工具：{entity.BeginDateAndStartPlace}
-                                 出发时间：{entity.BeginDate.ToString("yyyy-MM-dd")} 
-                                 到达时间：{entity.EndDate.ToString("yyyy-MM-dd")}
-                                 出差事由：{entity.Cause}
-                                 申请人：{entity.Creator}
-                                 同行人：{name}
-                                 所属公司：{entity.CompanyName}；所属部门：{entity.OrganizationName}
-                                 ";
+单据编号：{entity.DocEntry}
+行程及交通工具：{entity.BeginDateAndStartPlace}
+出发时间：{entity.BeginDate.ToString("yyyy-MM-dd")} 
+到达时间：{entity.EndDate.ToString("yyyy-MM-dd")}
+出差类型：{TripType}  出差补贴：{entity.Allowance}
+出差事由：{entity.Cause}
+申请人：{entity.Creator}
+同行人：{name}
+所属公司：{entity.CompanyName}；所属部门：{entity.OrganizationName}";
                 flowEntity.RequestContent = content;
             }
             catch (Exception ex)
@@ -154,6 +160,21 @@ namespace SmartOffice.BusinessLogic
                 return new WebApiResponse() { RecordCount = 0, data = Tab.Rows[0]["RetMsg"].ToString() };
             }
             return new WebApiResponse() { RecordCount = 0, data = "验证无效" };
+        }
+
+        /// <summary>
+        /// 获取国内外出差补贴
+        /// </summary>
+        /// <param name="Allowance"></param>
+        /// <returns></returns>
+        public Decimal GetTripAllowance(string Allowance)
+        {
+            var sql = $@"EXEC [dbo].[V_TripAllowance] '{Allowance}'";
+            var parser = new BusinessObjectParser();
+            var dt = parser.ExecuteDataTable(sql);
+            var AllowanceAmont = dt.Rows[0]["OptValue"] == DBNull.Value ? 0 : Convert.ToDecimal(dt.Rows[0]["OptValue"]);
+            return AllowanceAmont;
+
         }
     }
 }

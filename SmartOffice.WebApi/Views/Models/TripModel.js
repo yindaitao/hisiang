@@ -606,7 +606,37 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Approvers);
+            }, self.Approvers);
+
+            //出差类型（国内，国外）
+            self.TripType = ko.observable(entity.TripType);
+            self.TripType.subscribe(function (oldValue) {
+                //todo
+            }, self.TripType, "beforeChange");
+            self.TripType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.TripType);
+
+            //出差补贴
+            self.Allowance = ko.observable(entity.Allowance);
+            self.Allowance.subscribe(function (oldValue) {
+                //todo
+            }, self.Allowance, "beforeChange");
+            self.Allowance.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Allowance);
 			
 			//出发时间
 			self.BeginDate = ko.observable(entity.BeginDate);

@@ -279,7 +279,28 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Approvers"); }
             set { this.SetPropertyValue<System.String>("Approvers", value); }
         }
-        
+
+        /// <summary>
+        /// 出差类型（国内，国外）
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "TripType", DbType = typeof(String), DefaultValue = "I")]
+        public Enumerator.emTripType TripType
+        {
+            get { return this.GetPropertyValue<Enumerator.emTripType>("TripType"); }
+            set { this.SetPropertyValue<Enumerator.emTripType>("TripType", value); }
+        }
+
+        /// <summary>
+        /// 出差补贴
+        /// </summary>
+        [PropertyMapping(FieldName = "Allowance", DbType = typeof(Decimal))]
+        public System.Decimal Allowance
+        {
+            get { return this.GetPropertyValue<System.Decimal>("Allowance"); }
+            set { this.SetPropertyValue<System.Decimal>("Allowance", value); }
+        }
+
         /// <summary>
         /// 出发时间
         /// </summary>

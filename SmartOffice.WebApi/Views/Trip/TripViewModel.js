@@ -218,6 +218,29 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
 
             //事件处理
             {
+
+                //选择
+                self.changeTripType = function () {
+                    if (!Common.Utilities.isEmpty(self.Trip.TripType())) {
+                        Common.Utilities.ajax("api/Trip/GetTripAllowance", ko.toJSON(self.Trip),
+                            //执行成功
+                            function (response) {
+                                if (response.RecordCount >= 1) {
+                                    if (!Common.Utilities.isEmpty(self.Trip.TripHours())) {
+                                        self.Trip.Allowance(response.data * self.Trip.TripHours());
+                                    }
+                                }
+                                else {
+                                    app.message(response.data);
+                                }
+                            },
+                            //执行错误
+                            function (e) {
+                                app.message(e);
+                            }
+                        );
+                    }
+                }
                 //gridview添加行删除行处理
                 {
                     //被删除行的集合
