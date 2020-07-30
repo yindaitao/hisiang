@@ -17,11 +17,14 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:Reimbursement.Canceled()!=='Yes' -->
+                                <!--ko if:Reimbursement.IsJE()==='No' || (Reimbursement.IsJE()==='Yes' && !Common.Utilities.isEmpty(Reimbursement.JournalEntry()) ) -->
+                                <!--直接完结IsJE='Yes' JournalEntry=null 这种情况不显示-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Reimbursement.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
+                                <!-- /ko -->
                                 <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No') -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>-->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                                 <!-- ko if:(Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close'&&Reimbursement.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
@@ -283,7 +286,7 @@
                                             </div>
                                             <div class="col-sm-8">
                                                 <div class="input-class" data-bind="">
-                                                    <select class="form-control input-xs" disabled
+                                                    <select class="form-control input-xs"
                                                             data-bind="options:Enumerator.emPaymentType
                                                             ,optionsText:'Name',optionsValue:'Code'
                                                             ,value:Reimbursement.PaymentType
@@ -313,12 +316,12 @@
                                             </div>
                                             <div class="col-sm-8">
                                                 <div data-bind="">
-                                                    <my-inputselectbox  params="element:'HtmlStringTemplate-inputselectbox'
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                         ,bindField:Reimbursement.BankName
                                                                         ,bindTitle:'受理账户'
                                                                         ,selectEvent:selectedBankNameEvent.bind(null,null)
                                                                         ,changedEvent:changeBankNameEvent
-                                                                        ,enable:false"></my-inputselectbox>
+                                                                        ,enable:OrderDisable()===false"></my-inputselectbox>
                                                 </div>
                                             </div>
                                         </div>
@@ -338,7 +341,7 @@
                                                 <label class="control-label">手续费/RMB</label>
                                             </div>
                                             <div class="col-sm-8">
-                                                <input class="form-control input-xs isNumber" type="text" disabled placeholder="手续费" data-bind="value:Reimbursement.Commiession">
+                                                <input class="form-control input-xs isNumber" type="text"  placeholder="手续费" data-bind="value:Reimbursement.Commiession">
                                             </div>
                                         </div>
                                         <!-- /ko -->

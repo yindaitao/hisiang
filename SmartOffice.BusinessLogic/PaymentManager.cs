@@ -189,7 +189,7 @@ namespace SmartOffice.BusinessLogic
                                 if (Rei.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                                 {
                                     int lineIndex = Entity.PaymentLines.IndexOf(line);
-                                    throw new Exception($"第【{lineIndex+1}】行 已作废，请确认");                                
+                                    throw new Exception($"第【{lineIndex + 1}】行 已作废，请确认");
                                 }
                                 Rei.ReimbursementType = Entity.ReimbursementType;
                                 Rei.ShareType = Entity.ShareType;
@@ -202,7 +202,7 @@ namespace SmartOffice.BusinessLogic
                                 Rei.CommiessionCurrency = Entity.CommiessionCurrency;
                                 if (Entity.PaymentLines.IndexOf(line) == 0)
                                 {
-                                    Rei.Commiession = Entity.Commiession == null? 0:(decimal)Entity.Commiession;
+                                    Rei.Commiession = Entity.Commiession == null ? 0 : (decimal)Entity.Commiession;
                                 }
                                 Rei.Attachments = Entity.Attachments;
                                 Rei.PayDate = Entity.PayDate;
@@ -219,6 +219,49 @@ namespace SmartOffice.BusinessLogic
                                 Rei.FinalState = Enumerator.emFinalState.Finish;
                                 var saveRei = parser.Save<Reimbursement>(Rei);
                                 if (saveRei.ResultFlag == false) { throw new Exception("错误:" + saveRei.ResultMessage); }
+                                break;
+                            case "BusinessTravel":
+                                var cri_BT = new Criteria();
+                                var con_BT = cri_BT.Conditions.New();
+                                con_BT.FieldName = "DocEntry";
+                                con_BT.Operation = emOperateSymbol.EQUAL;
+                                con_BT.ConditionValue = line.BaseEntry;
+                                con_BT.Relationship = Relationship.AND;
+                                var res_BT = parser.Search<BusinessTravel>(cri_BT);
+                                if (res_BT.ResultFlag == false) throw new Exception(res_BT.ResultMessage);
+                                var BT = res_BT.BusinessObjects.FirstOrDefault();
+                                if (BT.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                                {
+                                    int lineIndex = Entity.PaymentLines.IndexOf(line);
+                                    throw new Exception($"第【{lineIndex + 1}】行 已作废，请确认");
+                                }
+                                BT.ReimbursementType = Entity.ReimbursementType;
+                                BT.ShareType = Entity.ShareType;
+                                BT.PayType = Entity.PayType;
+                                BT.PaymentType = Entity.PaymentType;
+                                BT.VoucherNo = Entity.VoucherNo;
+                                BT.PayDate = Entity.PayDate;
+                                BT.BankCode = Entity.BankCode;
+                                BT.BankAccount = Entity.BankAccount;
+                                BT.CommiessionCurrency = Entity.CommiessionCurrency;
+                                if (Entity.PaymentLines.IndexOf(line) == 0)
+                                {
+                                    BT.Commiession = Entity.Commiession == null ? 0 : (decimal)Entity.Commiession;
+                                }
+                                BT.Attachments = Entity.Attachments;
+                                BT.PayDate = Entity.PayDate;
+                                BT.Bank = Entity.Bank;
+                                BT.AccountCode = Entity.AccountCode;
+                                BT.AccountName = Entity.AccountName;
+                                BT.Currency = Entity.Currency;
+                                BT.PaymentType = Entity.PaymentType;
+
+                                BT.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                                BT.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                BT.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                BT.FinalState = Enumerator.emFinalState.Finish;
+                                var saveBT = parser.Save<BusinessTravel>(BT);
+                                if (saveBT.ResultFlag == false) { throw new Exception("错误:" + saveBT.ResultMessage); }
                                 break;
                             case "Borrow":
                                 var cri_Bor = new Criteria();
@@ -352,5 +395,37 @@ namespace SmartOffice.BusinessLogic
             };
         }
 
+
+        /// <summary>
+        /// 获取需要付款的单据
+        /// </summary>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetOpenOrder(WebApiRequest request ,int currentUserId)
+        {
+
+            var parser = new BusinessObjectParser();
+            var user = UserManager.GetUser(currentUserId);
+            Criteria criteria = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                var lastCon = criteria.Conditions.LastOrDefault();
+                if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                var con = criteria.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+                con.Relationship = Relationship.AND;
+            }
+            var response = parser.Search<V_OpenOrder4Payment>(criteria);
+            if (!response.ResultFlag)
+            {
+                throw new Exception(response.ResultMessage);
+            }
+            return new WebApiResponse { 
+                RecordCount =response.BusinessObjects.Count,
+                data = response.BusinessObjects
+            };
+        }
     }
 }

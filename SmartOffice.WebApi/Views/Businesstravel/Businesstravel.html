@@ -17,10 +17,13 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:BusinessTravel.Canceled()!=='Yes'-->
+                                <!--ko if:BusinessTravel.IsJE()==='No' || (BusinessTravel.IsJE()==='Yes' && !Common.Utilities.isEmpty(BusinessTravel.JournalEntry()) ) -->
+                                <!--直接完结IsJE='Yes' JournalEntry=null 这种情况不显示-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:BusinessTravel.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
+                                <!-- /ko -->
                                 <!-- ko if:(BusinessTravel.Closed()==='No' && BusinessTravel.DocStatus()==='Open'&&BusinessTravel.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                                 <!--ko if:BusinessTravel.Closed()==='Yes' && BusinessTravel.DocStatus()==='Close'-->
 
@@ -39,6 +42,9 @@
                                 <!-- ko if: (BusinessTravel.Closed()==='Yes' && BusinessTravel.DocStatus()==='Close')-->
                                 <span class="label label-success label-tag-lg">已完结</span>
                                 <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- ko if: (BusinessTravel.IsJE() ==='Yes')-->
+                                <span class="label label-success label-tag-lg">已记账</span>
                                 <!-- /ko -->
                                 <!--ko if:BusinessTravel.ApprovalCount()>=2 -->
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:BusinessTravel.ApprovalCount()"></span>次审批</span>
@@ -243,7 +249,7 @@
                                         </div>
                                         <div class="col-sm-8">
                                             <div class="input-class" data-bind="">
-                                                <select disabled class="form-control input-xs"
+                                                <select  class="form-control input-xs"
                                                         data-bind="options:Enumerator.emPaymentType
                                                             ,optionsText:'Name',optionsValue:'Code'
                                                             ,value:BusinessTravel.PaymentType
@@ -274,7 +280,7 @@
                                         <div class="col-sm-4">
                                             <div>
                                                 <my-inputdatebox  params="element:'HtmlStringTemplate-inputdatebox',
-                                                       bindField:BusinessTravel.PayDate,bindTitle:'处理日期',enable:false">
+                                                       bindField:BusinessTravel.PayDate,bindTitle:'处理日期'">
                                                 </my-inputdatebox>
                                             </div>
                                         </div>
@@ -291,7 +297,7 @@
                                                                         ,bindTitle:'受理账户'
                                                                         ,selectEvent:selectedBankNameEvent.bind(null,null)
                                                                         ,changedEvent:changeBankNameEvent
-                                                                        ,enable:false"></my-inputselectbox>
+                                                                        ,enable:OrderDisable()===false"></my-inputselectbox>
                                             </div>
                                         </div>
                                     </div>
@@ -311,7 +317,7 @@
                                             <label class="control-label">手续费/RMB</label>
                                         </div>
                                         <div class="col-sm-8">
-                                            <input class="form-control input-xs isNumber" disabled type="text" placeholder="手续费" data-bind="value:BusinessTravel.Commiession,valueUpdate:'afterkeydown'">
+                                            <input class="form-control input-xs isNumber" type="text" placeholder="手续费" data-bind="value:BusinessTravel.Commiession,valueUpdate:'afterkeydown'">
                                         </div>
                                     </div>
                                     <div class="row">

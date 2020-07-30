@@ -21,12 +21,16 @@
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">付 款</button>-->
                                 <!-- /ko -->
-
                                 <!-- ko if:(Payment.Closed()!=='Yes' && Payment.DocStatus()!=='Close'&&Payment.Canceled()!=='Yes') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent ,enable:isSave">付 款</button>
                                 <!-- /ko -->
                                 <!-- ko if:(Payment.Closed()==='Yes' && Payment.DocStatus()==='Close'&&Payment.Canceled()==='No') -->
+
+                                <!-- ko if:!Common.Utilities.isEmpty(Payment.JournalEntry()) || (Common.Utilities.isEmpty(Payment.JournalEntry()) && Payment.IsJE() === 'No') -->
+                                <!--记账了，但没有财务凭证号，说明是业务单直接完结记账的，就不显示了-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Payment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
+                                <!-- /ko -->
+
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
 
                                 <!-- ko if:Payment.IsWaitInvoice()==='Yes' && Payment.UIStatus()!=='New' -->
@@ -429,7 +433,7 @@
                                         <div class="panel-tab">
                                             <div class="row">
                                                 <div class="row">
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrder">选择要支付的单据</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrderEvent">选择要支付的单据</button>
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除</button>
                                                 </div>
                                                 <hr />
