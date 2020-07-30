@@ -1228,19 +1228,6 @@ define([
                             mySelf.initialize();
                         }
                     });
-                    break; 
-                case "BankAccount":
-                    //银行对账表
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/BankAccount/BankAccount.html",
-                        factory: BankAccount,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
                     break;
                 case "CashList":
                     //会计科目
@@ -1249,6 +1236,19 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Cash/CashList.html",
                         factory: CashListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                    break; 
+                case "BankAccount":
+                    //银行对账表
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/BankAccount/BankAccount.html",
+                        factory: BankAccount,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
