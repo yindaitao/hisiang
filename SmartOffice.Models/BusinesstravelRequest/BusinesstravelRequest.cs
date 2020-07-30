@@ -294,12 +294,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 出差补贴金额
         /// </summary>
-        [PropertyMapping(FieldName = "AllowanceAmount", DbType = typeof(Decimal), DefaultValue = "0")]
-        public System.Decimal AllowanceAmount
-        {
-            get { return this.GetPropertyValue<System.Decimal>("AllowanceAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("AllowanceAmount", value); }
-        }
+        //[PropertyMapping(FieldName = "AllowanceAmount", DbType = typeof(Decimal), DefaultValue = "0")]
+        //public System.Decimal AllowanceAmount
+        //{
+        //    get { return this.GetPropertyValue<System.Decimal>("AllowanceAmount"); }
+        //    set { this.SetPropertyValue<System.Decimal>("AllowanceAmount", value); }
+        //}
         
         /// <summary>
         /// 标记审批中
@@ -506,7 +506,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CostTypeType"); }
             set { this.SetPropertyValue<System.String>("CostTypeType", value); }
         }
-        
+
+        /// <summary>
+        /// 私人费用人Id
+        /// </summary>
+        [PropertyMapping(FieldName = "EmployeePersonId", DbType = typeof(String))]
+        public System.String EmployeePersonId
+        {
+            get { return this.GetPropertyValue<System.String>("EmployeePersonId"); }
+            set { this.SetPropertyValue<System.String>("EmployeePersonId", value); }
+        }
+
+        /// <summary>
+        /// 私人费用人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "EmployeePersonName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeePersonId", RightField = "EmployeeId")]
+        public System.String EmployeePersonName
+        {
+            get { return this.GetPropertyValue<System.String>("EmployeePersonName"); }
+            set { this.SetPropertyValue<System.String>("EmployeePersonName", value); }
+        }
+
         /// <summary>
         /// 支付水单
         /// </summary>

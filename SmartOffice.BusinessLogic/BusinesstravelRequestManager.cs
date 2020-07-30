@@ -47,7 +47,7 @@ namespace SmartOffice.BusinessLogic
             var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
             var creator = UserManager.GetUser(entity.CreatorId).UserName;
             var days = entity.Days <= 0 ? "" : ";出差天数：" + entity.Days.ToString() + "天";
-            var AllowanceAmount = entity.AllowanceAmount <= 0 ? "" : ";补助金额：" + entity.AllowanceAmount.ToString() + ";";
+            //var AllowanceAmount = entity.AllowanceAmount <= 0 ? "" : ";补助金额：" + entity.AllowanceAmount.ToString() + ";";
             #region 金额处理
             var amountString = string.Empty;
             amountString = $"报销金额：{entity.ReimbursementAmount.ToString()}";
@@ -55,12 +55,22 @@ namespace SmartOffice.BusinessLogic
             amountString += entity.Amount > 0 ? $";需支付金额：{entity.Amount.ToString()}" : "";
             amountString += @"
 ";
+            var PersonName = "";
+            if (!string.IsNullOrEmpty(entity.EmployeePersonId))
+            {
+                PersonName = " "+entity.EmployeePersonName;
+            }
+            else
+            {
+                PersonName = "";
+            }
             #endregion
             //审核内容
             var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
-报销类型：{ReimbursementType};费用明细：{entity.CostTypeName}
-出差事由：{entity.Reasons}{days}{AllowanceAmount}
+报销类型：{ReimbursementType}+{PersonName};
+费用明细：{entity.CostTypeName}
+出差事由：{entity.Reasons}{days}
 {amountString}
 备注：{entity.Remarks}
 申请人：{creator}

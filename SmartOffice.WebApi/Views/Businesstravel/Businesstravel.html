@@ -17,12 +17,16 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:BusinessTravel.Canceled()!=='Yes'-->
+                                <!--ko if:BusinessTravel.IsJE()==='No' || (BusinessTravel.IsJE()==='Yes' && !Common.Utilities.isEmpty(BusinessTravel.JournalEntry()) ) -->
+                                <!--直接完结IsJE='Yes' JournalEntry=null 这种情况不显示-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="text:BusinessTravel.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
+                                <!-- /ko -->
                                 <!-- ko if:(BusinessTravel.Closed()==='No' && BusinessTravel.DocStatus()==='Open'&&BusinessTravel.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                                 <!--ko if:BusinessTravel.Closed()==='Yes' && BusinessTravel.DocStatus()==='Close'-->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:jouranlAccountEvent">记账</button>
+
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- /ko -->
                                 <!-- /ko -->
@@ -38,6 +42,9 @@
                                 <!-- ko if: (BusinessTravel.Closed()==='Yes' && BusinessTravel.DocStatus()==='Close')-->
                                 <span class="label label-success label-tag-lg">已完结</span>
                                 <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- ko if: (BusinessTravel.IsJE() ==='Yes')-->
+                                <span class="label label-success label-tag-lg">已记账</span>
                                 <!-- /ko -->
                                 <!--ko if:BusinessTravel.ApprovalCount()>=2 -->
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:BusinessTravel.ApprovalCount()"></span>次审批</span>
@@ -80,14 +87,14 @@
                                                         <input class="form-control input-xs isnumber" type="text" placeholder="出差天数" data-bind="value:BusinessTravel.Days,valueUpdate:'afterkeydown'" />
                                                     </div>
                                                 </div>
-                                                <div class="col-md-7">
+                                                <!--<div class="col-md-7">
                                                     <div class="col-sm-4 text-right">
                                                         <label class="control-label">补贴金额</label>
                                                     </div>
                                                     <div class="col-sm-8">
                                                         <input class="form-control input-xs isnumber" type="text" placeholder="补贴金额" data-bind="value:BusinessTravel.AllowanceAmount,valueUpdate:'afterkeydown'" />
                                                     </div>
-                                                </div>
+                                                </div>-->
                                             </div>
                                             <div class="row">
                                                 <div class="col-sm-5">
@@ -104,6 +111,24 @@
                                                         </div>
                                                     </div>
                                                 </div>
+                                                <!-- ko if:BusinessTravel.ReimbursementType()==='Person' -->
+                                                <div class="col-md-7">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">姓名</label>
+                                                    </div>
+                                                    <div class="col-sm-8">
+                                                        <div class="input-class">
+                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                                   ,bindField:BusinessTravel.EmployeePersonName
+                                                                                   ,bindTitle:'姓名'
+                                                                                   ,selectEvent:selectEmployeePersonNameEvent.bind(BusinessTravel,BusinessTravel,null)
+                                                                                   ,changedEvent:changeEmployeePersonName.bind(BusinessTravel,BusinessTravel)
+                                                                                   ,enable:OrderDisable()===false">
+                                                            </my-inputselectbox>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- /ko -->
                                                 <div class="col-sm-7 text-right" data-bind="visible:BusinessTravel.ReimbursementType()==='Share'||BusinessTravel.ReimbursementType()==='Other'">
                                                     <div class="col-sm-4 text-right">
                                                         <label class="control-label">分摊类型</label>
@@ -223,8 +248,8 @@
                                             <label class="control-label">从哪里付</label>
                                         </div>
                                         <div class="col-sm-8">
-                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BusinessTravel.PaymentType())}">
-                                                <select class="form-control input-xs"
+                                            <div class="input-class" data-bind="">
+                                                <select  class="form-control input-xs"
                                                         data-bind="options:Enumerator.emPaymentType
                                                             ,optionsText:'Name',optionsValue:'Code'
                                                             ,value:BusinessTravel.PaymentType
@@ -243,7 +268,7 @@
                                             <div class="input-class">
                                                 <input class="form-control input-text input-xs" type="text" placeholder="凭证号" disabled
                                                        data-bind="value:BusinessTravel.VoucherNo,valueUpdate:'afterkeydown'
-                                                       ,css:{requireVerification:Common.Utilities.isEmpty(BusinessTravel.VoucherNo())}" />
+                                                       " />
                                             </div>
                                         </div>
                                         <!-- /ko -->
@@ -254,7 +279,7 @@
                                         <!-- /ko -->
                                         <div class="col-sm-4">
                                             <div>
-                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                <my-inputdatebox  params="element:'HtmlStringTemplate-inputdatebox',
                                                        bindField:BusinessTravel.PayDate,bindTitle:'处理日期'">
                                                 </my-inputdatebox>
                                             </div>
@@ -266,7 +291,7 @@
                                             <label class="control-label">受理账户</label>
                                         </div>
                                         <div class="col-sm-8">
-                                            <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(BusinessTravel.BankName())}" disabled="disabled">
+                                            <div data-bind="" disabled="true">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                         ,bindField:BusinessTravel.BankName
                                                                         ,bindTitle:'受理账户'
@@ -296,7 +321,14 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-sm-4 col-sm-offset-3" data-bind="visible:Common.Utilities.isEmpty(BusinessTravel.Attachments())">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">付款科目</label>
+
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <input class="form-control input-xs" type="text" disabled placeholder="付款科目" data-bind="value:BusinessTravel.PaymentAco,disable:true">
+                                        </div>
+                                        <div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(BusinessTravel.Attachments())">
                                             <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'},visible:Common.Utilities.isEmpty(BusinessTravel.Attachments())"
                                                        params="element:'HtmlStringTemplate-upload'
                                                                                 ,title:'付款水单'

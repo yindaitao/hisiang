@@ -181,7 +181,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         if (options.baseObject.FromType === "Private") {
                                             let strRemark = item["员工"] + ":" + totalAmount + "   ,";
                                             strRemark = strRemark.toString().substr(0, strRemark.length - 1);
-                                            strRemark = self.ReimbursementRequest.OperatingRemarks() + "   " + strRemark;
+                                            console.log(strRemark);
+                                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.OperatingRemarks())) {
+                                                strRemark = "   " + strRemark;
+                                            } else {
+                                                strRemark = self.ReimbursementRequest.OperatingRemarks() + "   " + strRemark;
+                                            }
                                             self.ReimbursementRequest.OperatingRemarks(strRemark);
                                         }
                                     });
@@ -1607,6 +1612,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     }
                                     if (!Common.Utilities.isEmpty(selectedData.ShareType)) {
                                         obj.ShareType(selectedData.ShareType);
+                                        if (selectedData.Type !== 'Share') {
+                                            obj.ShareType(null);
+                                        }
                                     }
                                 },
                                 noSelectedValueCallBack: function () {
@@ -1663,6 +1671,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     }
                                     if (!Common.Utilities.isEmpty(response.data[0].ShareType)) {
                                         obj.ShareType(response.data[0].ShareType);
+                                        if (response.data[0].Type !== 'Share') {
+                                            obj.ShareType(null);
+                                        }
                                     }
                                 } else {
                                     self.selectCostTypeNameEvent(obj, conditions);

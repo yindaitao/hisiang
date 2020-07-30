@@ -55,7 +55,17 @@ namespace SmartOffice.Models
         /// 审批人
         /// </summary>
         System.String  Approvers { get; set; }
-        
+
+        /// <summary>
+        /// 出差类型（国内，国外）
+        /// </summary>
+        Enumerator.emTripType TripType { get; set; }
+
+        /// <summary>
+        /// 出差补贴
+        /// </summary>
+        System.Decimal Allowance { get; set; }
+
         /// <summary>
         /// 出发时间
         /// </summary>

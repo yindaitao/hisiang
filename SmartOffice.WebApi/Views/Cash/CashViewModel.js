@@ -2631,6 +2631,119 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             }
                         }
                     }
+                    /////////////////////////////未清需要付款的/////////////////////////////
+                    {
+                        self.selectOrderEvent = function (line, conditions) {
+                            try {
+                                if (Common.Utilities.isEmpty(self.Payment.InvCompanyId())) {
+                                    app.message('请选择记账公司');
+                                    return;
+                                }
+                                var conds = [
+                                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Payment.InvCompanyId(), Relationship: "AND" },//记账公司                                    
+                                ];
+                                var args = {
+                                    url: "api/Payment/GetOpenOrder",
+                                    isSingle: false,
+                                    title: "需要付款单据",
+                                    searchField: "名称",
+                                    primaryKey: "DocEntry",
+                                    init: {
+                                        fields: [
+                                            { name: "DocEntry", description: "借款单号", width: 100 },
+                                            { name: "ObjectTypeName", description: "单据名称", width: 100 },
+                                            { name: "Creator", description: "创建人名称", width: 100 },
+                                            { name: "Amount", description: "需支付金额", width: 100 },
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.ObjType = ko.observable(entity.ObjType);
+                                        myself.ObjectTypeName = ko.observable(entity.ObjectTypeName);
+                                        myself.DocEntry = ko.observable(entity.DocEntry);
+                                        myself.Creator = ko.observable(entity.Creator);
+                                        myself.Amount = ko.observable(entity.Amount);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedDatas) {
+                                        selectedDatas.forEach(function (selectedData) {
+                                            self.PaymentLineGridView.addRow({
+                                                DocEntry: self.Payment.DocEntry(),
+                                                LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentLines().concat(DeleteDataList)),
+                                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentLines().concat(DeleteDataList)),
+                                                UIStatus: "New",
+                                                BaseEntry: selectedData.DocEntry,
+                                                BaseType: selectedData.ObjType,
+                                                BaseTypeName: selectedData.ObjectTypeName,
+                                                Amount: selectedData.Amount
+                                            });
+                                        });
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        //    line.InvCompanyId(null);
+                                        //    line.InvCompanyName(null);
+                                        //}
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //值改变时触发
+                        self.changeOrderEvent = function (line, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    line.EmployeeId(null);
+                                    line.EmployeeName(null);
+                                    line.InvOrganizationCode(null);
+                                    line.InvOrganizationName(null);
+                                    return;
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value },
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions,
+                                    },
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        line.EmployeeId(response.data[0].EmployeeId);
+                                        line.EmployeeName(response.data[0].EmployeeName);
+                                        line.InvOrganizationCode(response.data[0].OrganizationCode);
+                                        line.InvOrganizationName(response.data[0].OrganizationName);
+                                    } else {
+                                        self.selectUserEvent(line, conditions);
+                                    }
+                                } else {
+                                    line.EmployeeId(null);
+                                    line.EmployeeName(null);
+                                    line.InvOrganizationCode(null);
+                                    line.InvOrganizationName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        }
+                    }
                 }
 
             }

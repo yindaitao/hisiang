@@ -487,7 +487,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             if (response.RecordCount >= 1) {
                                 console.log("保存");
                                 dataloading(response.data.DocEntry);
-                                callback();
+                                if (callback) {
+                                    callback();
+                                }
                                 if (options.Method === "Search") {
                                     if (options.callback) {
                                         options.callback();

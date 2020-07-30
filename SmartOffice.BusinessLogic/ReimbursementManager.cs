@@ -246,6 +246,8 @@ namespace SmartOffice.BusinessLogic
                     payment.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                     payment.FinalState = Enumerator.emFinalState.Finish;
 
+                    payment.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+
                     PaymentLine line = new PaymentLine();
                     line.LineNum = 1;
                     line.BaseEntry = Entity.DocEntry.ToString();

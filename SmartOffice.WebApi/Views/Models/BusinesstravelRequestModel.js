@@ -1429,20 +1429,50 @@ define([], function () {
 				}
 			}, self.Days);
 
-			//出差补贴金额
-			self.AllowanceAmount = ko.observable(entity.AllowanceAmount);
-			self.AllowanceAmount.subscribe(function (oldValue) {
-				//todo
-			}, self.AllowanceAmount, "beforeChange");
-			self.AllowanceAmount.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original") {
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.AllowanceAmount);
+			//出差补贴金额   2020-7-28 谷总要求去掉
+			//self.AllowanceAmount = ko.observable(entity.AllowanceAmount);
+			//self.AllowanceAmount.subscribe(function (oldValue) {
+			//	//todo
+			//}, self.AllowanceAmount, "beforeChange");
+			//self.AllowanceAmount.subscribe(function (newValue) {
+			//	if (self.UIStatus() !== undefined) {
+			//		if (self.UIStatus() === "Original") {
+			//			self.UIStatus("Modify");
+			//			self.Status(true);
+			//			myModel.Status(true);
+			//		}
+			//	}
+   //         }, self.AllowanceAmount);
+
+            //私人费用人Id
+            self.EmployeePersonId = ko.observable(entity.EmployeePersonId);
+            self.EmployeePersonId.subscribe(function (oldValue) {
+                //todo
+            }, self.EmployeePersonId, "beforeChange");
+            self.EmployeePersonId.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.EmployeePersonId);
+
+            //私人费用人名称
+            self.EmployeePersonName = ko.observable(entity.EmployeePersonName);
+            self.EmployeePersonName.subscribe(function (oldValue) {
+                //todo
+            }, self.EmployeePersonName, "beforeChange");
+            self.EmployeePersonName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.EmployeePersonName);
 
 			//标记审批中
 			self._IsApproving = ko.observable(entity._IsApproving);

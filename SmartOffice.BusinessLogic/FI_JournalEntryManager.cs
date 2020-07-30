@@ -43,6 +43,9 @@ namespace SmartOffice.BusinessLogic
                         case "Borrow"://借款
                             strPName = "[P_CreateJE_Borrow]";
                             break;
+                        case "BusinessTravel"://差旅
+                            strPName = "[P_CreateJE_BusinessTravel]";
+                            break;
                         default:
                             throw new Exception("单据类型未设置财务模板");
                     }
@@ -273,6 +276,7 @@ namespace SmartOffice.BusinessLogic
                         var Rei_Molde = result_Rei.BusinessObjects.FirstOrDefault();
                         Rei_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                         Rei_Molde.JournalEntry = entity.DocEntry.ToString();
+                        Rei_Molde.FinModelEntry = entity.FinModelEntry;
                         var jeLine_Rei = entity.FI_JournalEntry_Lines.Where(s => s.LineRef4 == "KM_YFKM()");
                         if (jeLine_Rei.Count() > 0)//有应付科目，回写借款单
                         {
@@ -280,6 +284,24 @@ namespace SmartOffice.BusinessLogic
                         }
                         var res_Save_Rei = parser.Save<Reimbursement>(Rei_Molde);
                         if (!res_Save_Rei.ResultFlag) throw new Exception(res_Save_Rei.ResultMessage);
+                        break;
+                    case "BusinessTravel"://差旅
+                        var result_BT = parser.Search<BusinessTravel>(cri);
+                        if (!result_BT.ResultFlag)
+                        {
+                            throw new Exception("无此单据！");
+                        }
+                        var BT_Molde = result_BT.BusinessObjects.FirstOrDefault();
+                        BT_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        BT_Molde.JournalEntry = entity.DocEntry.ToString();
+                        BT_Molde.FinModelEntry = entity.FinModelEntry;
+                        var jeLine_BT = entity.FI_JournalEntry_Lines.Where(s => s.LineRef4 == "KM_YFKM()");
+                        if (jeLine_BT.Count() > 0)//有应付科目，回写借款单
+                        {
+                            BT_Molde.PaymentAco = jeLine_BT.FirstOrDefault().ActCode;
+                        }
+                        var res_Save_BT = parser.Save<BusinessTravel>(BT_Molde);
+                        if (!res_Save_BT.ResultFlag) throw new Exception(res_Save_BT.ResultMessage);
                         break;
                     case "Repayment":
                         break;
