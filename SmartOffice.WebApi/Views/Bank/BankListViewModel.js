@@ -265,7 +265,209 @@ define(['Enumerator', 'BankModel'],
                 }
             }
 
+            //漏斗事件
+            {
+                /////////////记账公司/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectInvCompanyEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/AccountingCompany/GetRecords",
+                                isSingle: true,
+                                title: "记账公司",
+                                searchField: "记账公司名称",
+                                primaryKey: "ACName",
+                                init: {
+                                    fields: [
+                                        { name: "ShortName", description: "简称", width: 100 },
+                                        { name: "ACName", description: "记账公司名称", width: 250 },
+                                        { name: "FSType", description: "财务系统", width: 100 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ACCode = ko.observable(entity.ACCode);
+                                    myself.ACName = ko.observable(entity.ACName);
+                                    myself.ShortName = ko.observable(entity.ShortName);
+                                    myself.FSType = ko.observable(entity.FSType);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.InvCompanyId(selectedData.ACCode);
+                                    obj.InvCompanyName(selectedData.ACName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.InvCompanyId(null);
+                                        obj.InvCompanyName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
 
+                    //值改变时触发
+                    self.changeInvCompanyEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "ACName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.InvCompanyId(response.data[0].ACCode);
+                                    obj.InvCompanyName(response.data[0].ACName);
+                                } else {
+                                    self.selectCompanyEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+                /////////////科目///////////////////////////////////////////////////////
+                {
+                    //科目
+                    self.selectActCodeEvent = function (line, conditions) {
+                        try {
+                            if (Common.Utilities.isEmpty(line.InvCompanyId())) {
+                                app.message('请选择记账公司');
+                                return;
+                            }
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: line.InvCompanyId(), Relationship: "AND", },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/FI_Acco/GetRecords",
+                                isSingle: true,
+                                title: "科目",
+                                searchField: "代码",
+                                primaryKey: "Code",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "代码", width: 80 },
+                                        { name: "Name", description: "名称", width: 250 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                    myself.ActProj = ko.observable(entity.ActProj);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.ActCode(selectedData.Code);
+                                    line.ActName(selectedData.Name);
+                                    //if (line.isCashFlow() === 'Yes') {
+                                    //    self.showCashFlowEvent(line);
+                                    //}
+
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        line.ActCode(null);
+                                        line.ActName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeActCodeEvent = function (line, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                line.ActCode(null);
+                                line.ActName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: line.InvCompanyId(), Relationship: "AND", },
+                                { FieldName: "Code", Operation: "EQUAL", ConditionValue: value, Relationship: "OR", BracketOpenNum: 1 },
+                                { FieldName: "Name", Operation: "EQUAL", ConditionValue: value, Relationship: "AND", BracketCloseNum: 1 }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/FI_Acco/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.ActCode(response.data[0].Code);
+                                    line.ActName(response.data[0].Name);
+                                } else {
+                                    self.selectActCodeEvent(line, conditions);
+                                }
+                            } else {
+                                line.ActCode(null);
+                                line.ActName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+            }
 
         }
         return BankListViewModel;
