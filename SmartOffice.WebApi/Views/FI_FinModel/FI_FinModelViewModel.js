@@ -679,7 +679,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             }
                             var args = {
                                 url: "api/FI_PostingFD/GetRecords",
-                                isSingle: true,
+                                isSingle: false,
                                 title: "过账函数",
                                 searchField: "函数名称",
                                 primaryKey: "Name",
@@ -704,10 +704,14 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                         { FieldName: "OrderId", type: "Ascending" }
                                     ]
                                 },
-                                selectedCallBack: function (selectedData) {
-                                    obj.AbstractView(selectedData.FxCode);
-                                    obj.AbstractForm(selectedData.FxCode);
-                                    obj.Abstract('f(x)');
+                                selectedCallBack: function (selectedDatas) {
+                                    selectedDatas.forEach(function (selectedData) {
+
+                                        obj.AbstractView((Common.Utilities.isEmpty(obj.AbstractForm()) ? '' : obj.AbstractForm() + ',') + selectedData.FxCode);
+                                        obj.AbstractForm((Common.Utilities.isEmpty(obj.AbstractForm()) ? '' : obj.AbstractForm() + ',') + selectedData.FxCode);
+                                        obj.Abstract('f(x)');
+                                    });
+                                    
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1106,7 +1110,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 }
                                 var args = {
                                     url: "api/FI_PostingFD/GetRecords",
-                                    isSingle: true,
+                                    isSingle: false,
                                     title: "过账函数",
                                     searchField: "函数名称",
                                     primaryKey: "Name",
@@ -1131,17 +1135,19 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                             { FieldName: "OrderId", type: "Ascending" }
                                         ]
                                     },
-                                    selectedCallBack: function (selectedData) {
-                                        line.AbstractView(selectedData.FxCode);
-                                        line.AbstractForm(selectedData.FxCode);
-                                        line.Abstract('f(x)');
+                                    selectedCallBack: function (selectedDatas) {
+                                        selectedDatas.forEach(function (selectedData) {
+                                            line.AbstractView((Common.Utilities.isEmpty(line.AbstractForm()) ? '' : line.AbstractForm() + ',') + selectedData.FxCode );
+                                            line.AbstractForm((Common.Utilities.isEmpty(line.AbstractForm()) ? '' : line.AbstractForm() + ',') + selectedData.FxCode );
+                                            line.Abstract('f(x)');
+                                        });
                                     },
                                     noSelectedValueCallBack: function () {
-                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                            line.AbstractView(null);
-                                            line.AbstractForm(null);
-                                            olinebj.Abstract(null);
-                                        }
+                                        //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        //    line.AbstractView(null);
+                                        //    line.AbstractForm(null);
+                                        //    olinebj.Abstract(null);
+                                        //}
                                     }
                                 };
                                 Common.ChooseFormList.show(app, args);
