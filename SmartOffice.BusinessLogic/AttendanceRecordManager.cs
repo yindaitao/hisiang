@@ -775,8 +775,8 @@ namespace SmartOffice.BusinessLogic
                 return new WebApiResponse() { RecordCount = 0, data = null };
             }
             #region DataTableToEntity
-            ReturnAttendanceEntity rEntity = new ReturnAttendanceEntity();
-            rEntity.ActualAttendanceCount = string.IsNullOrEmpty(ret.Rows[0]["实际出勤天数"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["实际出勤天数"].ToString());
+            /*ReturnAttendanceEntity rEntity = new ReturnAttendanceEntity();*/
+            /*rEntity.ActualAttendanceCount = string.IsNullOrEmpty(ret.Rows[0]["实际出勤天数"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["实际出勤天数"].ToString());
             rEntity.Early = string.IsNullOrEmpty(ret.Rows[0]["早退"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["早退"].ToString());
             rEntity.GExtraWorkHours = string.IsNullOrEmpty(ret.Rows[0]["工作日加班"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["工作日加班"].ToString());
             rEntity.GExtraWorkMeal = string.IsNullOrEmpty(ret.Rows[0]["工作日加班费用"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["工作日加班费用"].ToString());
@@ -802,9 +802,10 @@ namespace SmartOffice.BusinessLogic
             rEntity.LastQinQingJia = string.IsNullOrEmpty(ret.Rows[0]["亲情假剩余"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["亲情假剩余"].ToString());
             rEntity.UseNianJia = string.IsNullOrEmpty(ret.Rows[0]["请年假"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["请年假"].ToString());
             rEntity.UseDaiXinBingJia = string.IsNullOrEmpty(ret.Rows[0]["请带薪病假"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["请带薪病假"].ToString());
-            rEntity.UseQinQingJia = string.IsNullOrEmpty(ret.Rows[0]["请亲情假"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["请亲情假"].ToString());
+            rEntity.UseQinQingJia = string.IsNullOrEmpty(ret.Rows[0]["请亲情假"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["请亲情假"].ToString());*/
             #endregion
-            return new WebApiResponse() { RecordCount = 1, data = rEntity };
+            List<ReturnAttendanceEntity> list = DataTableExtensions.ToEntities<ReturnAttendanceEntity>(ret);
+            return new WebApiResponse() { RecordCount = 1, data = list[0] };
         }
 
         /// <summary>
@@ -1133,6 +1134,28 @@ namespace SmartOffice.BusinessLogic
         /// 餐补次数合计(次数)
         /// </summary>
         public decimal? MealsTotal { get; set; }
+        /// <summary>
+        /// 请假合计
+        /// </summary>
+        public decimal? LeaveTotal { get; set; }
+        /// <summary>
+        /// 国内出差天数
+        /// </summary>
+        public decimal? DomesticGooutDays { get; set; }
+        /// <summary>
+        /// 国外出差天数
+        /// </summary>
+        public decimal? AbroadGooutDays { get; set; }
+        /// <summary>
+        /// 出差总数
+        /// </summary>
+        public decimal? GooutDays { get; set; }
+
+
+
+
+
+
         public decimal? SumNianJia { get; set; }
         public decimal? SumDaiXinBingJia { get; set; }
         public decimal? SumQinQingJia { get; set; }
