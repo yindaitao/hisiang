@@ -745,7 +745,10 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                     self.newLineEvent2 = function () {
                         try {
 
-                            var conds = [];
+                            var Creator = self.BusinessTravel.CreatorId();
+                            var conds = [
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: Creator, Relationship: "AND" },
+                            ];
                             var args = {
                                 url: "api/Borrow/GetOpenBorrowList",
                                 isSingle: false,
@@ -772,6 +775,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                                     myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
+                                    //Creator,
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },

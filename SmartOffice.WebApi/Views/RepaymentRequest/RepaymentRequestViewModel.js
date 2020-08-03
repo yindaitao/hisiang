@@ -310,8 +310,10 @@ define(['Enumerator', 'RepaymentRequestModel'],
                     //添加行
                     self.newLineEvent = function () {
                         try {
-
-                            var conds = [];
+                            var Creator = self.RepaymentRequest.CreatorId();
+                            var conds = [
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: Creator, Relationship: "AND" },
+                            ];
                             var args = {
                                 url: "api/Borrow/GetOpenBorrowList",
                                 isSingle: false,
