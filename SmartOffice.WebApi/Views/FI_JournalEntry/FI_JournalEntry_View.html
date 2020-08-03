@@ -32,7 +32,12 @@
                                             <label class="control-label">凭证日期</label>
                                         </div>
                                         <div class="col-md-7">
-                                            <input class="form-control input-xs" type="text" disabled placeholder="凭证日期" data-bind="value:(new Date(Date(FI_JournalEntry.JeDate())).format('yyyy-MM-dd'))">
+                                            <!--<input class="form-control input-xs" type="text" placeholder="凭证日期" data-bind="value:(new Date(FI_JournalEntry.JeDate()).format('yyyy-MM-dd'))">-->
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-PayDate',
+                                                       bindField:FI_JournalEntry.JeDate
+                                                        ,bindTitle:'凭证日期'
+                                                        ,bindSelectType:'Day'">
+                                            </my-inputdatebox>
                                         </div>
                                     </div>
 

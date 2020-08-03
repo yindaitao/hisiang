@@ -85,6 +85,18 @@
                                                     </div>
                                                 </div>
                                                 <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="col-sm-4">
+                                                            <label class="control-label">流水号</label>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <div class="input-class">
+                                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="流水号" data-bind="value:Reimbursement.DocSerialNo,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
                                                     <div class="col-md-6">
                                                         <div class="col-sm-4">
                                                             <label class="control-label">报销类型</label>
@@ -352,7 +364,7 @@
                                             <div class="col-sm-8">
                                                 <div>
                                                     <my-inputdatebox  params="element:'HtmlStringTemplate-inputdatebox',
-                                                       bindField:Reimbursement.PayDate,bindTitle:'处理日期',enable:false">
+                                                       bindField:Reimbursement.PayDate,bindTitle:'处理日期'">
                                                     </my-inputdatebox>
                                                 </div>
                                             </div>

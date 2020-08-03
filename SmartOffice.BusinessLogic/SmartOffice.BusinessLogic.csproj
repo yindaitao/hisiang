@@ -86,6 +86,7 @@
     <Compile Include="BacklogManager.cs" />
     <Compile Include="AuthorityManager.cs" />
     <Compile Include="BusinessObjectDateFieldManager.cs" />
+    <Compile Include="Common\DataTableExtensions.cs" />
     <Compile Include="FI_AccoManager.cs" />
     <Compile Include="BD_AcctPeriodManager.cs" />
     <Compile Include="CollectionRequestManager.cs" />
@@ -107,6 +108,7 @@
     <Compile Include="IndustryManager.cs" />
     <Compile Include="JournalEntryViewManager.cs" />
     <Compile Include="LeaveJobRequestManager.cs" />
+    <Compile Include="MagicBox.System\SerialNumberManager.cs" />
     <Compile Include="MagicBox.System\DataAuthorizationManager.cs" />
     <Compile Include="MagicBox.System\DepBaseAuthorizationManager.cs" />
     <Compile Include="PropertyManager.cs" />
