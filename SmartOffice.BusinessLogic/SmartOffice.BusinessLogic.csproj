@@ -107,6 +107,7 @@
     <Compile Include="IndustryManager.cs" />
     <Compile Include="JournalEntryViewManager.cs" />
     <Compile Include="LeaveJobRequestManager.cs" />
+    <Compile Include="MagicBox.System\SerialNumberManager.cs" />
     <Compile Include="MagicBox.System\DataAuthorizationManager.cs" />
     <Compile Include="MagicBox.System\DepBaseAuthorizationManager.cs" />
     <Compile Include="PropertyManager.cs" />
