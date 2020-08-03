@@ -182,6 +182,7 @@
         </ValidDataType>
       </Field>
       <Field Name="PaymentAco" Description="应付科目" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="DocSerialNo" Description="序列号" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
     </Table>
     <!--普通报销明细子表-->

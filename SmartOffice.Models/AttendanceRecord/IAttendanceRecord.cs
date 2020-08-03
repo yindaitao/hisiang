@@ -142,6 +142,16 @@ namespace SmartOffice.Models
         System.Decimal?  Early { get; set; }
         
         /// <summary>
+        /// 国内出差天数
+        /// </summary>
+        System.Decimal?  DomesticGooutDays { get; set; }
+        
+        /// <summary>
+        /// 国外出差天数
+        /// </summary>
+        System.Decimal?  AbroadGooutDays { get; set; }
+        
+        /// <summary>
         /// 出差天数
         /// </summary>
         System.Decimal?  GooutDays { get; set; }
