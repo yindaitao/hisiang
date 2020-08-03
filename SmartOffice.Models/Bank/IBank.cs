@@ -81,6 +81,26 @@ namespace SmartOffice.Models
         /// </summary>
         System.String VoucherRoleO { get; set; }
 
+        /// <summary>
+        /// 记账公司Id
+        /// </summary>
+        System.String InvCompanyId { get; set; }
+
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        System.String InvCompanyName { get; set; }
+
+        /// <summary>
+        /// 所属部门Id
+        /// </summary>
+        System.String InvOrganizationCode { get; set; }
+
+        /// <summary>
+        /// 所属部门名称
+        /// </summary>
+        System.String InvOrganizationName { get; set; }
+
         #endregion
         #region Collection
 

@@ -370,6 +370,96 @@ define([], function () {
                 }
             }, self.VoucherRoleO);
 
+            //记账公司Id
+            self.InvCompanyId = ko.observable(entity.InvCompanyId);
+            self.InvCompanyId.subscribe(function (oldValue) {
+                //todo
+            }, self.InvCompanyId, "beforeChange");
+            self.InvCompanyId.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.InvCompanyId);
+
+            //记账公司
+            self.InvCompanyName = ko.observable(entity.InvCompanyName);
+            self.InvCompanyName.subscribe(function (oldValue) {
+                //todo
+            }, self.InvCompanyName, "beforeChange");
+            self.InvCompanyName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.InvCompanyName);
+
+            //所属部门Id
+            self.InvOrganizationCode = ko.observable(entity.InvOrganizationCode);
+            self.InvOrganizationCode.subscribe(function (oldValue) {
+                //todo
+            }, self.InvOrganizationCode, "beforeChange");
+            self.InvOrganizationCode.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.InvOrganizationCode);
+
+            //所属部门名称
+            self.InvOrganizationName = ko.observable(entity.InvOrganizationName);
+            self.InvOrganizationName.subscribe(function (oldValue) {
+                //todo
+            }, self.InvOrganizationName, "beforeChange");
+            self.InvOrganizationName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.InvOrganizationName);
+
+            //科目编码
+            self.ActCode = ko.observable(entity.ActCode);
+            self.ActCode.subscribe(function (oldValue) {
+                //todo
+            }, self.ActCode, "beforeChange");
+            self.ActCode.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ActCode);
+
+            //科目名称
+            self.ActName = ko.observable(entity.ActName);
+            self.ActName.subscribe(function (oldValue) {
+                //todo
+            }, self.ActName, "beforeChange");
+            self.ActName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ActName);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {
