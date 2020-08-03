@@ -38,6 +38,27 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取数据(小程序)
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/RemainSalaryHolidayLog/GetRecordsWechat")]
+        public WebApiResponse GetRecordsWechat(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new RemainSalaryHolidayLogManager();
+                var result = manager.APIControllerWechat(request, CurrentUserId, "RemainSalaryHolidayLog", "UserId", "UserId");
+                return result;
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取数据
         /// </summary>
         /// <param name="request"></param>
