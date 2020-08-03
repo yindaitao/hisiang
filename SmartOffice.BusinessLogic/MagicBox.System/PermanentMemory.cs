@@ -92,7 +92,15 @@ namespace MagicBox.BusinessLogic
                                     newObj.EmployeePersonId = request.EmployeePersonId;
                                     newObj.IsWaitInvoice = request.IsWaitInvoice;
 
-
+                                    #region 序列号
+                                    var serial = new SerialNumberManager();
+                                    var serialResult = serial.GetDocSerialNumber(newObj.ObjectType, parser);
+                                    if (serialResult.RecordCount == 1)
+                                    {
+                                        newObj.DocSerialNo = serialResult.data.ToString();
+                                        var saveSerial = serial.SaveDocSerialNumber(parser, newObj.ObjectType, newObj.DocSerialNo);
+                                    }
+                                    #endregion
                                     foreach (var oldLine in request.ReimbursementRequestLines)
                                     {
                                         var newLine = newObj.ReimbursementLines.New();
@@ -193,7 +201,15 @@ namespace MagicBox.BusinessLogic
                                     newObj.Reasons = request.Reasons;
                                     newObj.Days = request.Days;
                                     //newObj.AllowanceAmount = request.AllowanceAmount;
-
+                                    #region 序列号
+                                    var serial = new SerialNumberManager();
+                                    var serialResult = serial.GetDocSerialNumber(newObj.ObjectType, parser);
+                                    if (serialResult.RecordCount == 1)
+                                    {
+                                        newObj.DocSerialNo = serialResult.data.ToString();
+                                        var saveSerial = serial.SaveDocSerialNumber(parser, newObj.ObjectType, newObj.DocSerialNo);
+                                    }
+                                    #endregion
                                     foreach (var oldLine in request.BusinessTravelRequestLines)
                                     {
                                         var newLine = newObj.BusinessTravelLines.New();
@@ -304,6 +320,15 @@ namespace MagicBox.BusinessLogic
                                     {
                                         borrow.PaymentType = SmartOffice.Enumerator.emPaymentType.Company;
                                     }
+                                    #region 序列号
+                                    var serial = new SerialNumberManager();
+                                    var serialResult = serial.GetDocSerialNumber(borrow.ObjectType, parser);
+                                    if (serialResult.RecordCount == 1)
+                                    {
+                                        borrow.DocSerialNo = serialResult.data.ToString();
+                                        var saveSerial = serial.SaveDocSerialNumber(parser, borrow.ObjectType, borrow.DocSerialNo);
+                                    }
+                                    #endregion
                                     var result = parser.Save<Borrow>(borrow);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                     break;
@@ -357,6 +382,15 @@ namespace MagicBox.BusinessLogic
                                     repayment._IsApproving = repaymentrequest._IsApproving;
                                     repayment.ApprovalCount = repaymentrequest.ApprovalCount;
                                     repayment.Attachments = repaymentrequest.Attachments;
+                                    #region 序列号
+                                    var serial = new SerialNumberManager();
+                                    var serialResult = serial.GetDocSerialNumber(repayment.ObjectType, parser);
+                                    if (serialResult.RecordCount == 1)
+                                    {
+                                        repayment.DocSerialNo = serialResult.data.ToString();
+                                        var saveSerial = serial.SaveDocSerialNumber(parser, repayment.ObjectType, repayment.DocSerialNo);
+                                    }
+                                    #endregion
                                     foreach (var item in repaymentrequest.RepaymentRequestLines)//还款明细
                                     {
                                         var newItem = repayment.RepaymentLines.New();
@@ -378,7 +412,6 @@ namespace MagicBox.BusinessLogic
                                         //newItem.RepaymentAmount = item.RepaymentAmount;
                                         newItem.TotalAmount = item.TotalAmount;
                                     }
-
                                     var result = parser.Save<Repayment>(repayment);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                     break;
@@ -488,7 +521,15 @@ namespace MagicBox.BusinessLogic
                                     newObj.EnclosureName = request.EnclosureName;
                                     newObj.IsWaitInvoice = request.IsWaitInvoice;
                                     newObj.OtherTip = request.OtherTip;
-
+                                    #region 序列号
+                                    var serial = new SerialNumberManager();
+                                    var serialResult = serial.GetDocSerialNumber(newObj.ObjectType, parser);
+                                    if (serialResult.RecordCount == 1)
+                                    {
+                                        newObj.DocSerialNo = serialResult.data.ToString();
+                                        var saveSerial = serial.SaveDocSerialNumber(parser, newObj.ObjectType, newObj.DocSerialNo);
+                                    }
+                                    #endregion
                                     foreach (var item in request.PaymentRequestDividingLines)//分摊明细
                                     {
                                         var newItem = newObj.PaymentDividingLines.New();

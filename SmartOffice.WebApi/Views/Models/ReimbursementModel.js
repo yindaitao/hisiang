@@ -1930,10 +1930,65 @@ define([], function () {
                 }
             }, self.OperatingRemarks);
 
-            //私人费用人Id            self.EmployeePersonId = ko.observable(entity.EmployeePersonId);            self.EmployeePersonId.subscribe(function (oldValue) {                //todo            }, self.EmployeePersonId, "beforeChange");            self.EmployeePersonId.subscribe(function (newValue) {                if (self.UIStatus() !== undefined) {                    if (self.UIStatus() === "Original") {                        self.UIStatus("Modify");                        self.Status(true);                        myModel.Status(true);                    }                }            }, self.EmployeePersonId);            //私人费用人名称            self.EmployeePersonName = ko.observable(entity.EmployeePersonName);            self.EmployeePersonName.subscribe(function (oldValue) {                //todo            }, self.EmployeePersonName, "beforeChange");            self.EmployeePersonName.subscribe(function (newValue) {                if (self.UIStatus() !== undefined) {                    if (self.UIStatus() === "Original") {                        self.UIStatus("Modify");                        self.Status(true);                        myModel.Status(true);                    }                }            }, self.EmployeePersonName);
-            //后补发票            self.IsWaitInvoice = ko.observable(entity.IsWaitInvoice);            self.IsWaitInvoice.subscribe(function (oldValue) {                //todo            }, self.IsWaitInvoice, "beforeChange");            self.IsWaitInvoice.subscribe(function (newValue) {                if (self.UIStatus() !== undefined) {                    if (self.UIStatus() === "Original") {                        self.UIStatus("Modify");                        self.Status(true);                        myModel.Status(true);                    }                }            }, self.IsWaitInvoice);
+            //私人费用人Id
+            self.EmployeePersonId = ko.observable(entity.EmployeePersonId);
+            self.EmployeePersonId.subscribe(function (oldValue) {
+                //todo
+            }, self.EmployeePersonId, "beforeChange");
+            self.EmployeePersonId.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.EmployeePersonId);
 
-            //应付科目            self.PaymentAco = ko.observable(entity.PaymentAco);            self.PaymentAco.subscribe(function (oldValue) {                //todo            }, self.PaymentAco, "beforeChange");            self.PaymentAco.subscribe(function (newValue) {                if (self.UIStatus() !== undefined) {                    if (self.UIStatus() === "Original") {                        self.UIStatus("Modify");                        self.Status(true);                        myModel.Status(true);                    }                }            }, self.PaymentAco);
+            //私人费用人名称
+            self.EmployeePersonName = ko.observable(entity.EmployeePersonName);
+            self.EmployeePersonName.subscribe(function (oldValue) {
+                //todo
+            }, self.EmployeePersonName, "beforeChange");
+            self.EmployeePersonName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.EmployeePersonName);
+
+            //后补发票
+            self.IsWaitInvoice = ko.observable(entity.IsWaitInvoice);
+            self.IsWaitInvoice.subscribe(function (oldValue) {
+                //todo
+            }, self.IsWaitInvoice, "beforeChange");
+            self.IsWaitInvoice.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.IsWaitInvoice);
+
+            //应付科目
+            self.PaymentAco = ko.observable(entity.PaymentAco);
+            self.PaymentAco.subscribe(function (oldValue) {
+                //todo
+            }, self.PaymentAco, "beforeChange");
+            self.PaymentAco.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.PaymentAco);
 
             //财务类型号
             self.FinModelEntry = ko.observable(entity.FinModelEntry);
@@ -1949,7 +2004,20 @@ define([], function () {
                     }
                 }
             }, self.FinModelEntry);
-
+            //序列号
+            self.DocSerialNo = ko.observable(entity.DocSerialNo);
+            self.DocSerialNo.subscribe(function (oldValue) {
+                //todo
+            }, self.DocSerialNo, "beforeChange");
+            self.DocSerialNo.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.DocSerialNo);
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

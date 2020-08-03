@@ -1276,6 +1276,7 @@
     <Compile Include="Controllers\IndustryController.cs" />
     <Compile Include="Controllers\KnowladgeController.cs" />
     <Compile Include="Controllers\LeaveJobRequestController.cs" />
+    <Compile Include="Controllers\MagicBox.System\SerialNumberController.cs" />
     <Compile Include="Controllers\MagicBox.System\DataAuthorizationController.cs" />
     <Compile Include="Controllers\MagicBox.System\DepBaseAuthorizationController.cs" />
     <Compile Include="Controllers\PropertyController.cs" />

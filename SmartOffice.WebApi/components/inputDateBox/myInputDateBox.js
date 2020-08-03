@@ -27,6 +27,7 @@ var myInputDateBoxViewModel = function (params) {
     self.minView = ko.observable(2);
     self.startView = ko.observable(2);
     self.myDateFormat = ko.observable("yyyy-mm-dd");
+    self.NewDateFormat = ko.observable("yyyy-MM-dd");
 
     if (params.bindSelectType !== undefined && params.bindSelectType !== "" && params.bindSelectType !== null) {
         if (params.bindSelectType === "Year") {
@@ -60,7 +61,27 @@ var myInputDateBoxViewModel = function (params) {
             self.myDateFormat("yyyy-mm-dd hh:ii:ss");
         }
     }
-
+    //日历控件的格式化跟JS格式化不一样，只能多写一个了
+    if (params.bindSelectType !== undefined && params.bindSelectType !== "" && params.bindSelectType !== null) {
+        if (params.bindSelectType === "Year") {
+            self.NewDateFormat("yyyy");
+        }
+        if (params.bindSelectType === "Month") {
+            self.NewDateFormat("yyyy-MM");
+        }
+        if (params.bindSelectType === "Day") {
+            self.NewDateFormat("yyyy-MM-dd");
+        }
+        if (params.bindSelectType === "Hour") {
+            self.NewDateFormat("yyyy-MM-dd hh");
+        }
+        if (params.bindSelectType === "Minute") {
+            self.NewDateFormat("yyyy-MM-dd hh:mm");
+        }
+        if (params.bindSelectType === "Second") {
+            self.NewDateFormat("yyyy-MM-dd hh:mm:ss");
+        }
+    }
 
     //文本框获得焦点
     self.myFocus = function () {
