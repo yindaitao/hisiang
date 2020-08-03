@@ -94,6 +94,7 @@ namespace MagicBox.BusinessLogic
             return response;
         }
 
+
         /// <summary>
         /// 根据当前用户获取数据
         /// </summary>
@@ -104,6 +105,38 @@ namespace MagicBox.BusinessLogic
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             return GetRecordsForCurrentUser(cri, currentUserId, request.type);
+        }
+
+        /// <summary>
+        /// 根据当前用户获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForCurrentUserWechat(Criteria cri, int currentUserId, RequestType? type = null)
+        {
+            var user = UserManager.GetUser(currentUserId);
+            var lastCon = cri.Conditions.LastOrDefault();
+            if (lastCon != null) lastCon.Relationship = Relationship.AND;
+            var con = cri.Conditions.New();
+            con.FieldName = "CompanyId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = user.CompanyId;
+            con.Relationship = Relationship.AND;
+            var response = Search(cri);
+            return response;
+        }
+
+        /// <summary>
+        /// 根据当前用户获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForCurrentUserWechat(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            return GetRecordsForCurrentUserWechat(cri, currentUserId, request.type);
         }
 
         /// <summary>
@@ -355,6 +388,78 @@ namespace MagicBox.BusinessLogic
                             return GetRecordsForCurrentUser(request, CurrentUserId);
                         default:
                             return GetRecordsForCurrentUser(request, CurrentUserId);
+                    }
+                }
+                #endregion
+                return new WebApiResponse() { RecordCount = 0, data = null };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 小程序
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <param name="ModuleType"></param>
+        /// <returns></returns>
+        public WebApiResponse APIControllerWechat(WebApiRequest request, int CurrentUserId, string ModuleType, string FieldName, string EqualFieldName)
+        {
+            try
+            {
+                #region 数据权限验证，决定走哪个接口
+                var user = UserManager.GetUser(CurrentUserId);
+                var parser = new BusinessObjectParser();
+                var cri = new Criteria();
+                cri.LoadChildren = emLoadChildren.NoLoad;
+                var con = cri.Conditions.New();
+                con.FieldName = "UserId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = CurrentUserId;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "ModulCode";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = ModuleType;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Activated";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "Y";
+                var ret = parser.Search<DataAuthorization>(cri);
+                if (!ret.ResultFlag)
+                {
+                    return GetRecordsForCurrentUserWechat(request, CurrentUserId);
+                }
+                var Entity = ret.BusinessObjects.FirstOrDefault();
+                if (Entity == null || string.IsNullOrEmpty(Entity.UniqueId.ToString()))
+                {
+                    return GetRecordsForCurrentUserWechat(request, CurrentUserId);
+                }
+                else
+                {
+                    switch (Entity.DataPermissionRange)
+                    {
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.ALL:
+                            return GetRecords(request);
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.Company:
+                            return GetRecordsForCompany(request, CurrentUserId);
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.InvCompany:
+                            return GetRecordsForBranchLeader(request, CurrentUserId, FieldName, EqualFieldName);
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.Department:
+                            return GetRecordsForDepartmentLeader(request, CurrentUserId, FieldName, EqualFieldName);
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.Self:
+                            return GetRecordsForCurrentUserWechat(request, CurrentUserId);
+                        default:
+                            return GetRecordsForCurrentUserWechat(request, CurrentUserId);
                     }
                 }
                 #endregion
