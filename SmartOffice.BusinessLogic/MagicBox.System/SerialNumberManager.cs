@@ -107,7 +107,7 @@ namespace MagicBox.BusinessLogic
                         newNo = Convert.ToInt32(DocSerialNumber.Substring(serial.BusinessType.Length + 4)) + 1;
                     }
                     serial.SerialNo = newNo.ToString("");
-                    serial.Year = DateTime.Now.ToString("yy");
+                     serial.Year = DateTime.Now.ToString("yy");
                     serial.Month = DateTime.Now.ToString("MM");
                     var saveResult = parser.Save<ISerialNumber>(serial);
                     if (saveResult.ResultFlag == false)
