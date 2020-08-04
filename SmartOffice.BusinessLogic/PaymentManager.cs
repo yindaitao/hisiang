@@ -57,6 +57,15 @@ namespace SmartOffice.BusinessLogic
             if (searResult1B.BPType == Enumerator.emBPType.BranchOffice)
             {
                 var collection = new Collection();
+                #region 序列号
+                var serial = new SerialNumberManager();
+                var serialResult = serial.GetDocSerialNumber(collection.ObjectType, parser);
+                if (serialResult.RecordCount == 1)
+                {
+                    collection.DocSerialNo = serialResult.data.ToString();
+                    var saveSerial = serial.SaveDocSerialNumber(parser, collection.ObjectType, collection.DocSerialNo);
+                }
+                #endregion
                 collection.CompanyId = Entity.CompanyId;
                 collection.BaseEntry = Entity.DocEntry.ToString();
                 collection.BaseType = Entity.ObjectType;
