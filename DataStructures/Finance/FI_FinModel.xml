@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <DataStructure>
   <TableStructure>
-    <Table  Name="FI_FinModel" Description="财务类型" Type="Document"  ClassName="FI_FinModel">
+    <Table  Name="FI_FinModel" Description="分录配置" Type="Document"  ClassName="FI_FinModel">
       <Field Name="DocEntry" Description="单据编号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="DocNum" Description="单据编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -159,7 +159,7 @@
     </Table>
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="FI_FinModel" ObjectName="财务类型" TableName="FI_FinModel" NameSpace="FI_FinModel" IsLog="Yes" IsApprove="">
+    <Object ObjectType="Document" ObjectCode="FI_FinModel" ObjectName="分录配置" TableName="FI_FinModel" NameSpace="FI_FinModel" IsLog="Yes" IsApprove="">
       <ChildTables>
         <ChildTable ParentTableName="FI_FinModel" ChildTableName="FI_FinModel_Posting">
           <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>

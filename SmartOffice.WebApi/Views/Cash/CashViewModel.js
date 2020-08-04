@@ -1075,7 +1075,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         var args = {
                             url: "api/V_FI_FinModel/GetRecords",
                             isSingle: true,
-                            title: "财务类型",
+                            title: "分录配置",
                             searchField: "模板名称",
                             primaryKey: "TempName",
                             init: {
