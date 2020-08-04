@@ -1761,6 +1761,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
 
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Reimbursement.InvCompanyId(), Relationship: "AND" },//记账公司
                             ];
 
                             if (self.Reimbursement.PaymentType() === "Company") {
@@ -1850,6 +1851,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Reimbursement.InvCompanyId(), Relationship: "AND" },//记账公司
                                 { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND" },
                             ];
                             //判断是否是备用金借款

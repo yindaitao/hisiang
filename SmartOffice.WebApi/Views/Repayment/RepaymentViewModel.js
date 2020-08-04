@@ -517,6 +517,7 @@ define(['Enumerator', 'RepaymentModel'],
 
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Repayment.InvCompanyId(), Relationship: "AND" },//记账公司
                             ];
 
                             if (self.Repayment.PaymentType() === "Company") {
@@ -601,6 +602,7 @@ define(['Enumerator', 'RepaymentModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Repayment.InvCompanyId(), Relationship: "AND" },//记账公司
                                 { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND" },
                             ];
                             //判断是否是备用金借款
