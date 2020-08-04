@@ -413,6 +413,26 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 国内出差天数
+        /// </summary>
+        [PropertyMapping(FieldName = "DomesticGooutDays", DbType = typeof(Decimal))]
+        public System.Decimal? DomesticGooutDays
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("DomesticGooutDays"); }
+            set { this.SetPropertyValue<System.Decimal?>("DomesticGooutDays", value); }
+        }
+        
+        /// <summary>
+        /// 国外出差天数
+        /// </summary>
+        [PropertyMapping(FieldName = "AbroadGooutDays", DbType = typeof(Decimal))]
+        public System.Decimal? AbroadGooutDays
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("AbroadGooutDays"); }
+            set { this.SetPropertyValue<System.Decimal?>("AbroadGooutDays", value); }
+        }
+        
+        /// <summary>
         /// 出差天数
         /// </summary>
         [PropertyMapping(FieldName = "GooutDays", DbType = typeof(Decimal))]

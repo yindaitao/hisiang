@@ -444,6 +444,51 @@ define([], function () {
 				}
 			}, self.Early);
 			
+			//国内出差天数
+			self.DomesticGooutDays = ko.observable(entity.DomesticGooutDays);
+			self.DomesticGooutDays.subscribe(function (oldValue) {
+				//todo
+			}, self.DomesticGooutDays, "beforeChange");
+			self.DomesticGooutDays.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DomesticGooutDays);
+			
+			//国外出差天数
+			self.AbroadGooutDays = ko.observable(entity.AbroadGooutDays);
+			self.AbroadGooutDays.subscribe(function (oldValue) {
+				//todo
+			}, self.AbroadGooutDays, "beforeChange");
+			self.AbroadGooutDays.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AbroadGooutDays);
+			
+			//出差天数
+			self.GooutDays = ko.observable(entity.GooutDays);
+			self.GooutDays.subscribe(function (oldValue) {
+				//todo
+			}, self.GooutDays, "beforeChange");
+			self.GooutDays.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.GooutDays);
+			
 			//应出勤天数
 			self.StandardAttendanceCount = ko.observable(entity.StandardAttendanceCount);
 			self.StandardAttendanceCount.subscribe(function (oldValue) {
@@ -1655,6 +1700,36 @@ define([], function () {
 					}
 				}
 			}, self.Early);
+			
+			//国内出差天数
+			self.DomesticGooutDays = ko.observable(entity.DomesticGooutDays);
+			self.DomesticGooutDays.subscribe(function (oldValue) {
+				//todo
+			}, self.DomesticGooutDays, "beforeChange");
+			self.DomesticGooutDays.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DomesticGooutDays);
+			
+			//国外出差天数
+			self.AbroadGooutDays = ko.observable(entity.AbroadGooutDays);
+			self.AbroadGooutDays.subscribe(function (oldValue) {
+				//todo
+			}, self.AbroadGooutDays, "beforeChange");
+			self.AbroadGooutDays.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AbroadGooutDays);
 			
 			//出差天数
 			self.GooutDays = ko.observable(entity.GooutDays);

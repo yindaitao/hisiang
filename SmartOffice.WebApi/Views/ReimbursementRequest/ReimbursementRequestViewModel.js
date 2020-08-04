@@ -227,8 +227,14 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
 
                         var borrowBalanceflagData = ko.observable(false);
+                        var Creator = "";
+                        if (!Common.Utilities.isEmpty(options.baseObject)) {
+                            Creator = options.baseObject.CreatorId().toString();
+                        } else {
+                            Creator = app.user.userId();
+                        }
                         //获取借款余额
-                        Common.Utilities.ajax("api/Borrow/GetBorrowBalance", JSON.stringify(""), function (response) {
+                        Common.Utilities.ajax("api/Borrow/GetBorrowBalance", Creator, function (response) {
                             self.borrowBalance(response.data);
                             borrowBalanceflagData(true);
                         }, function (error) {
@@ -750,7 +756,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     self.newLineEvent2 = function () {
                         try {
 
-                            var conds = [];
+                            var Creator = self.ReimbursementRequest.CreatorId();
+                            var conds = [
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: Creator, Relationship: "AND" },
+                            ];
                             var args = {
                                 url: "api/Borrow/GetOpenBorrowList",
                                 isSingle: false,
