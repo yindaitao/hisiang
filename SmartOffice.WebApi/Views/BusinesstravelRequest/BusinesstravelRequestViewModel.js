@@ -64,6 +64,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
             }
 
             var flagData = ko.observable(false);
+            var borrowBalanceflagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -127,20 +128,6 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 break;
                         }
 
-                        var borrowBalanceflagData = ko.observable(false);
-                        var Creator = "";
-                        if (!Common.Utilities.isEmpty(options.baseObject)) {
-                            Creator = options.baseObject.CreatorId().toString();
-                        } else {
-                            Creator = app.user.userId();
-                        }
-                        //获取借款余额
-                        Common.Utilities.ajax("api/Borrow/GetBorrowBalance", Creator, function (response) {
-                            self.borrowBalance(response.data);
-                            borrowBalanceflagData(true);
-                        }, function (error) {
-                            app.message(error);
-                        });
 
                     }
 
@@ -265,6 +252,14 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 };
                 Common.Utilities.ajax("api/BusinessTravelRequest/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
+                        var Creator = response.data[0].CreatorId.toString();
+                        //获取借款余额
+                        Common.Utilities.ajax("api/Borrow/GetBorrowBalance", Creator, function (response) {
+                            self.borrowBalance(response.data);
+                            borrowBalanceflagData(true);
+                        }, function (error) {
+                            app.message(error);
+                        });
                         Common.Utilities.InitNewObject(myModel.BusinessTravelRequest, response.data[0], self.BusinessTravelRequest);
                     }
                     flagData(true);

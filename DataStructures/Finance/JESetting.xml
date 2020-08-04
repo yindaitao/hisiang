@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <DataStructure>
   <TableStructure>
-    <Table Name="JESetting" Description="凭证模板" Type="MasterData"  ClassName="JESetting">
+    <Table Name="JESetting" Description="费用科目" Type="MasterData"  ClassName="JESetting">
       <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Activated" Description="可用" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Activated" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emYesOrNo" Description="">
@@ -71,7 +71,7 @@
       </Field>
 
     </Table>
-    <Table Name="JESettingLine" Description="凭证模板行" Type="MasterDataLine" ClassName="JESettingLine" CollectionClassName="JESettingLines">
+    <Table Name="JESettingLine" Description="费用科目行" Type="MasterDataLine" ClassName="JESettingLine" CollectionClassName="JESettingLines">
       <Field Name="JECode" Description="编码" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="Yes" IsNoNull="Yes"/>
       <Field Name="LineNum" Description="行号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="LineNum" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="VisOrder" Description="顺序号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="VisibleOrder" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
