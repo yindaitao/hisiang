@@ -341,13 +341,13 @@ define(['Enumerator', 'BankModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     obj.InvCompanyId(response.data[0].ACCode);
                                     obj.InvCompanyName(response.data[0].ACName);
                                 } else {
-                                    self.selectCompanyEvent(obj, conditions);
+                                    self.selectInvCompanyEvent(obj, conditions);
                                 }
                             } else {
                                 obj.InvCompanyId(null);
