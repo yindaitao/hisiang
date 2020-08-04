@@ -170,6 +170,18 @@ namespace SmartOffice.BusinessLogic
                 #region 完结
                 if (method == emSaveMethod.Finish)
                 {
+                    if (String.IsNullOrEmpty(Entity.DocSerialNo))
+                    {
+                        #region 序列号
+                        var serial = new SerialNumberManager();
+                        var serialResult = serial.GetDocSerialNumber(Entity.ObjectType, parser);
+                        if (serialResult.RecordCount == 1)
+                        {
+                            Entity.DocSerialNo = serialResult.data.ToString();
+                            var saveSerial = serial.SaveDocSerialNumber(parser, Entity.ObjectType, Entity.DocSerialNo);
+                        }
+                        #endregion
+                    }
                     #region 使用备用金
                     if (Entity.PaymentType == null) throw new Exception("请选择从哪个账户支付");
                     if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
