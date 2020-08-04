@@ -119,7 +119,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 类型
         /// </summary>
-        Enumerator.emReimbursementType  ReimbursementType { get; set; }
+        Enumerator.emReimbursementType?  ReimbursementType { get; set; }
         
         /// <summary>
         /// 分摊类型

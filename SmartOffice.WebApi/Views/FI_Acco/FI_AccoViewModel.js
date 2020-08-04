@@ -46,7 +46,8 @@ define(['Enumerator', 'FI_AccoModel'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "Code", Operation: "EQUAL", ConditionValue: options.baseObject.Code(), Relationship: "AND" }
+                                                { FieldName: "Code", Operation: "EQUAL", ConditionValue: options.baseObject.Code(), Relationship: "AND" },
+                                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: options.baseObject.InvCompanyId(), Relationship: "AND" }
                                             ]
                                         }
                                     };

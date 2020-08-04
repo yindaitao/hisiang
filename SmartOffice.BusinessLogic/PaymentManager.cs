@@ -212,8 +212,8 @@ namespace SmartOffice.BusinessLogic
                                     int lineIndex = Entity.PaymentLines.IndexOf(line);
                                     throw new Exception($"第【{lineIndex + 1}】行 已作废，请确认");
                                 }
-                                Rei.ReimbursementType = Entity.ReimbursementType;
-                                Rei.ShareType = Entity.ShareType;
+                                //Rei.ReimbursementType = (Enumerator.emReimbursementType)Entity.ReimbursementType;
+                                //Rei.ShareType = Entity.ShareType;
                                 Rei.PayType = Entity.PayType;
                                 Rei.PaymentType = Entity.PaymentType;
                                 Rei.VoucherNo = Entity.VoucherNo;
@@ -256,8 +256,8 @@ namespace SmartOffice.BusinessLogic
                                     int lineIndex = Entity.PaymentLines.IndexOf(line);
                                     throw new Exception($"第【{lineIndex + 1}】行 已作废，请确认");
                                 }
-                                BT.ReimbursementType = Entity.ReimbursementType;
-                                BT.ShareType = Entity.ShareType;
+                                //BT.ReimbursementType = (Enumerator.emReimbursementType)Entity.ReimbursementType;
+                                //BT.ShareType = Entity.ShareType;
                                 BT.PayType = Entity.PayType;
                                 BT.PaymentType = Entity.PaymentType;
                                 BT.VoucherNo = Entity.VoucherNo;
