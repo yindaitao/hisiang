@@ -1536,10 +1536,14 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     FYType = "个税费用";
                                 } else if (selectedData.FieldCode === 'BL') {
                                     FYType = "薪资费用";
-                                } else if (selectedData.FieldCode === 'Q' || selectedData.FieldCode === 'R') {
-                                    FYType = "社保费用";
-                                } else if (selectedData.FieldCode === 'O' || selectedData.FieldCode === 'P') {
-                                    FYType = "公积金";
+                                } else if (selectedData.FieldCode === 'Q') {
+                                    FYType = "企业社保费用";
+                                } else if (selectedData.FieldCode === 'R') {
+                                    FYType = "个人社保费用";
+                                } else if (selectedData.FieldCode === 'O') {
+                                    FYType = "企业公积金";
+                                } else if (selectedData.FieldCode === 'P') {
+                                    FYType = "个人公积金";
                                 }
                                 RemarksText = "【" + self.currentYearMonth() + FYType + "】";//+ RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
                                 RemarksText1 = "【" + self.currentYearMonth() + FYType + "】";// + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";

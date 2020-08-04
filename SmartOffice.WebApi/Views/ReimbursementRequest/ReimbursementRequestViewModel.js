@@ -114,7 +114,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
-
+                                    borrowBalanceflagData(true);
                                     flagData(true);
                                 }
                                 break;
@@ -192,7 +192,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         }
                                     });
 
-                                    //app.loading(false);
+                                    app.loading(false);
                                     //return false;
 
                                     self.ReimbursementRequest.ReimbursementRequestLines()[0].Amount(RqTotalAmount.toFixed(2));
@@ -216,6 +216,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         self.ReimbursementRequest.InvOrganizationCode(options.baseObject.BelongUsers.OrganizationCode);
                                         self.ReimbursementRequest.InvOrganizationName(options.baseObject.BelongUsers.Name);
                                     }
+                                    borrowBalanceflagData(true);
                                     flagData(true);
                                 }
                                 break;
