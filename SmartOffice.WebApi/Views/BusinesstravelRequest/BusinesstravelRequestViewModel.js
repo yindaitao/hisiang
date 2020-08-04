@@ -117,7 +117,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.BusinessTravelRequest, "", self.BusinessTravelRequest);
-
+                                    borrowBalanceflagData(true);
                                     flagData(true);
                                 }
                                 break;

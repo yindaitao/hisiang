@@ -51,6 +51,15 @@ namespace SmartOffice.BusinessLogic
                     }
                 }
                 #endregion
+                #region 序列号
+                var serial = new SerialNumberManager();
+                var serialResult = serial.GetDocSerialNumber(Entity.ObjectType, parser);
+                if (serialResult.RecordCount == 1)
+                {
+                    Entity.DocSerialNo = serialResult.data.ToString();
+                    var saveSerial = serial.SaveDocSerialNumber(parser, Entity.ObjectType, Entity.DocSerialNo);
+                }
+                #endregion
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 if (Entity.BaseEntry != "-999" && Entity.BaseType == "CollectionRequest")
