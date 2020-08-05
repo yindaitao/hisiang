@@ -652,9 +652,62 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 self.sbumitApproveEvent = function () {
                     try {
                         app.loading(true);
+                        var arr = [];
+                        ko.utils.arrayForEach(self.SalarySolutionViewList(), function (item, index) {
+                            if (item.Choosed() === 'Yes') {
+                                var obj = {
+                                    solution: item.DocEntry(),
+                                    date: self.currentYearMonth2(),
+                                    SalaryType: item.SalaryType()
+                                };
+                                arr.push(obj);
+                            }
+                        });
+                        if (arr.length === 1 && arr[0].SalaryType === "Insure") {
+                            var strContent1 = "";
+                            var obj1 = {
+                                solution: arr[0].solution,
+                                SalaryType: arr[0].SalaryType,
+                                date: self.currentYearMonth2()
+                            };
+                            //获取提交内容的系统给出的提示内容
+                            var result1 = Common.Utilities.ajaxAsync("api/Salary/GetSalaryApproveContent4Insure", obj1);
+                            if (result1.RecordCount >= 1) {
+                                //
+                                if (result1.data.indexOf('&') > -1) {
+                                    var strs1 = result1.data.toString().split('&');
+                                    ko.utils.arrayForEach(strs1, function (item, index) {
+
+                                        if (item.indexOf('##') > -1) {
+                                            self.OpenRemarkForm({ YearMonth: self.currentYearMonth2(), InvCompanyId: item.split('##')[1], Content: item.split('##')[0] });
+                                        } else {
+                                            //self.OpenRemarkForm(item);
+                                            //没有记账公司，直接跳过，无法确定唯一数据
+                                        }
+                                    });
+                                    self.SalaryStatus.Remarks(result1.data);
+                                    app.loading(false);
+                                } else {
+                                    if (result1.data.indexOf('##') > -1) {
+                                        self.OpenRemarkForm({ YearMonth: self.currentYearMonth2(), InvCompanyId: result1.data.split('##')[1], Content: result1.data.split('##')[0] });
+                                    } else {
+                                        //self.OpenRemarkForm(item);
+                                        //没有记账公司，直接跳过，无法确定唯一数据
+                                    }
+                                    app.loading(false);
+                                }
+                            }
+                            else {
+                                toastr.warning("没有要审批的内容");
+                                app.loading(false);
+                            }
+                            return false;
+                        }
+
                         var strContent = "";
                         var obj = {
                             solution: '',
+                            SalaryType: '',
                             date: self.currentYearMonth2()
                         };
 

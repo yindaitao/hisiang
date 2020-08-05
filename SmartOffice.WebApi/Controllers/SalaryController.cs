@@ -370,6 +370,25 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取工资审核提交的内容
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/GetSalaryApproveContent4Insure")]
+        public WebApiResponse GetSalaryApproveContent4Insure(SalaryCalculate entity)
+        {
+            try
+            {
+                var manager = new SalaryStatusManager();
+                return manager.GetSalaryApproveContent4Insure(CurrentUserId, entity.solution, entity.date);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 工资项目数据修改
         /// </summary>
         /// <param name="Entity"></param>
