@@ -69,17 +69,24 @@ namespace SmartOffice.Controllers
         /// <summary>
         /// 获取当前用户未清的借款余额
         /// </summary>
-        /// <param name="request"></param>
+        /// <param name="Creator"></param>
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
         [Route("api/Borrow/GetBorrowBalance")]
-        public WebApiResponse GetBorrowBalance(WebApiRequest request)
+        public WebApiResponse GetBorrowBalance([FromBody] String Creator)
         {
             try
             {
                 var manager = new BorrowManager();
-                return manager.GetBorrowBalance(CurrentUserId);
+                if (!string.IsNullOrEmpty(Creator))
+                {
+                    return manager.GetBorrowBalance(Convert.ToInt32(Creator));
+                }
+                else {
+                    return manager.GetBorrowBalance(CurrentUserId);
+                }
+                
             }
             catch (Exception ex)
             {
@@ -91,6 +98,7 @@ namespace SmartOffice.Controllers
         /// 获取当前用户未清的借款数据
         /// </summary>
         /// <param name="request"></param>
+        /// <param name="Creator"></param>
         /// <returns></returns>   
         ///[Zip]
         [HttpPost]

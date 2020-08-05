@@ -51,6 +51,16 @@ namespace SmartOffice.Models.Models
         /// </summary>
         Enumerator.emRefreshBy RefreshBy { get; set; }
 
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String CompanyId { get; set; }
+
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String CompanyName { get; set; }
+
         #endregion
         #region Collection
 

@@ -57,6 +57,15 @@ namespace SmartOffice.BusinessLogic
             if (searResult1B.BPType == Enumerator.emBPType.BranchOffice)
             {
                 var collection = new Collection();
+                #region 序列号
+                var serial = new SerialNumberManager();
+                var serialResult = serial.GetDocSerialNumber(collection.ObjectType, parser);
+                if (serialResult.RecordCount == 1)
+                {
+                    collection.DocSerialNo = serialResult.data.ToString();
+                    var saveSerial = serial.SaveDocSerialNumber(parser, collection.ObjectType, collection.DocSerialNo);
+                }
+                #endregion
                 collection.CompanyId = Entity.CompanyId;
                 collection.BaseEntry = Entity.DocEntry.ToString();
                 collection.BaseType = Entity.ObjectType;
@@ -121,6 +130,18 @@ namespace SmartOffice.BusinessLogic
                     }
                 }
                 #endregion
+                if (String.IsNullOrEmpty(Entity.DocSerialNo))
+                {
+                    #region 序列号
+                    var serial = new SerialNumberManager();
+                    var serialResult = serial.GetDocSerialNumber(Entity.ObjectType, parser);
+                    if (serialResult.RecordCount == 1)
+                    {
+                        Entity.DocSerialNo = serialResult.data.ToString();
+                        var saveSerial = serial.SaveDocSerialNumber(parser, Entity.ObjectType, Entity.DocSerialNo);
+                    }
+                    #endregion
+                }
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 #region write back request order
@@ -191,8 +212,8 @@ namespace SmartOffice.BusinessLogic
                                     int lineIndex = Entity.PaymentLines.IndexOf(line);
                                     throw new Exception($"第【{lineIndex + 1}】行 已作废，请确认");
                                 }
-                                Rei.ReimbursementType = Entity.ReimbursementType;
-                                Rei.ShareType = Entity.ShareType;
+                                //Rei.ReimbursementType = (Enumerator.emReimbursementType)Entity.ReimbursementType;
+                                //Rei.ShareType = Entity.ShareType;
                                 Rei.PayType = Entity.PayType;
                                 Rei.PaymentType = Entity.PaymentType;
                                 Rei.VoucherNo = Entity.VoucherNo;
@@ -235,8 +256,8 @@ namespace SmartOffice.BusinessLogic
                                     int lineIndex = Entity.PaymentLines.IndexOf(line);
                                     throw new Exception($"第【{lineIndex + 1}】行 已作废，请确认");
                                 }
-                                BT.ReimbursementType = Entity.ReimbursementType;
-                                BT.ShareType = Entity.ShareType;
+                                //BT.ReimbursementType = (Enumerator.emReimbursementType)Entity.ReimbursementType;
+                                //BT.ShareType = Entity.ShareType;
                                 BT.PayType = Entity.PayType;
                                 BT.PaymentType = Entity.PaymentType;
                                 BT.VoucherNo = Entity.VoucherNo;

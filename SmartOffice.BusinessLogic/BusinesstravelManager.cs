@@ -122,6 +122,15 @@ namespace SmartOffice.BusinessLogic
 
                     #region 生成付款单
                     Payment payment = new Payment();
+                    #region 序列号
+                    var serial = new SerialNumberManager();
+                    var serialResult = serial.GetDocSerialNumber(payment.ObjectType, parser);
+                    if (serialResult.RecordCount == 1)
+                    {
+                        payment.DocSerialNo = serialResult.data.ToString();
+                        var saveSerial = serial.SaveDocSerialNumber(parser, payment.ObjectType, payment.DocSerialNo);
+                    }
+                    #endregion
                     payment.DocDate = DateTime.Now;
                     payment.CompanyId = Entity.CompanyId;
                     payment.ReimbursementType = Entity.ReimbursementType;

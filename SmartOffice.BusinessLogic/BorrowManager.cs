@@ -44,7 +44,15 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse GetOpenBorrowList(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-
+            int Creator = 0;
+            if (cri.Conditions.Count() != 0)
+            {
+                Creator = Convert.ToInt32(cri.Conditions[0].ConditionValue);
+            }
+            else {
+                Creator = currentUserId;
+            }
+            cri = new Criteria();
             var con = cri.Conditions.New();
             con.FieldName = "Canceled";
             con.Operation = emOperateSymbol.EQUAL;
@@ -81,7 +89,7 @@ namespace SmartOffice.BusinessLogic
             con.ConditionValue = "Y";
             con.Relationship = Relationship.AND;
 
-            return GetRecordsForCurrentUser(cri, currentUserId);
+            return GetRecordsForCurrentUser(cri, Creator);
         }
 
         /// <summary>

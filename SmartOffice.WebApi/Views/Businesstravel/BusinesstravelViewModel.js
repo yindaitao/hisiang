@@ -596,7 +596,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                     var args = {
                         url: "api/V_FI_FinModel/GetRecords",
                         isSingle: true,
-                        title: "财务类型",
+                        title: "分录配置",
                         searchField: "模板名称",
                         primaryKey: "TempName",
                         init: {
@@ -745,7 +745,10 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                     self.newLineEvent2 = function () {
                         try {
 
-                            var conds = [];
+                            var Creator = self.BusinessTravel.CreatorId();
+                            var conds = [
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: Creator, Relationship: "AND" },
+                            ];
                             var args = {
                                 url: "api/Borrow/GetOpenBorrowList",
                                 isSingle: false,
@@ -772,6 +775,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                                     myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
+                                    //Creator,
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
@@ -1546,6 +1550,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                             }
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.BusinessTravel.InvCompanyId(), Relationship: "AND" },//记账公司
                             ];
 
                             if (self.BusinessTravel.PaymentType() === "Company") {
@@ -1636,6 +1641,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.BusinessTravel.InvCompanyId(), Relationship: "AND" },//记账公司
                                 { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND" },
                             ];
                             //判断是否是备用金借款

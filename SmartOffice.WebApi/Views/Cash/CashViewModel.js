@@ -304,12 +304,12 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                         return false;
                                     }
                                 }
-                                if (self.Payment.ReimbursementType() === "Share") {
-                                    if (self.Payment.PaymentDividingLines().length <= 0) {
-                                        app.message("请添加分摊明细");
-                                        return false;
-                                    }
-                                }
+                                //if (self.Payment.ReimbursementType() === "Share") {
+                                //    if (self.Payment.PaymentDividingLines().length <= 0) {
+                                //        app.message("请添加分摊明细");
+                                //        return false;
+                                //    }
+                                //}
 
                                 app.loading(true);
                                 self.Payment.Canceled("No");
@@ -333,20 +333,20 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         //保存前验证
                         {
 
-                            if (Common.Utilities.isEmpty(self.Payment.ReimbursementType())) {
-                                app.message("请选择报销类型");
-                                return false;
-                            }
+                            //if (Common.Utilities.isEmpty(self.Payment.ReimbursementType())) {
+                            //    app.message("请选择报销类型");
+                            //    return false;
+                            //}
                             if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
                                 if (Common.Utilities.isEmpty(self.Payment.PayType())) {
                                     app.message("请选择支付方式");
                                     return false;
                                 }
                             }
-                            if (Common.Utilities.isEmpty(self.Payment.CostTypeCode())) {
-                                app.message("请选择费用类型");
-                                return false;
-                            }
+                            //if (Common.Utilities.isEmpty(self.Payment.CostTypeCode())) {
+                            //    app.message("请选择费用类型");
+                            //    return false;
+                            //}
                             if (Common.Utilities.isEmpty(self.Payment.InvCompanyId())) {
                                 app.message("请选择所属分公司");
                                 return false;
@@ -356,35 +356,35 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 return false;
                             }
 
-                            if (self.Payment.ReimbursementType() === "Share") {
-                                if (self.Payment.PaymentDividingLines().length <= 0) {
-                                    app.message("请添加分摊明细");
-                                    return false;
-                                }
-                            }
+                            //if (self.Payment.ReimbursementType() === "Share") {
+                            //    if (self.Payment.PaymentDividingLines().length <= 0) {
+                            //        app.message("请添加分摊明细");
+                            //        return false;
+                            //    }
+                            //}
 
                         }
 
                         //验证明细内容-分摊明细
-                        {
-                            var isNull = false;
-                            ko.utils.arrayForEach(self.Payment.PaymentDividingLines(), function (data, index) {
-                                if (Common.Utilities.isEmpty(data.EmployeeId())) {
-                                    app.message("分摊明细,第" + (index + 1) + "行，请选择分摊人员");
-                                    isNull = true;
-                                    return false;
-                                }
-                                if (Common.Utilities.isEmpty(data.Amount())) {
-                                    app.message("分摊明细,第" + (index + 1) + "行，请输入分摊金额");
-                                    isNull = true;
-                                    return false;
-                                }
-                            });
+                        //{
+                        //    var isNull = false;
+                        //    ko.utils.arrayForEach(self.Payment.PaymentDividingLines(), function (data, index) {
+                        //        if (Common.Utilities.isEmpty(data.EmployeeId())) {
+                        //            app.message("分摊明细,第" + (index + 1) + "行，请选择分摊人员");
+                        //            isNull = true;
+                        //            return false;
+                        //        }
+                        //        if (Common.Utilities.isEmpty(data.Amount())) {
+                        //            app.message("分摊明细,第" + (index + 1) + "行，请输入分摊金额");
+                        //            isNull = true;
+                        //            return false;
+                        //        }
+                        //    });
 
-                            if (isNull) {
-                                return false;
-                            }
-                        }
+                        //    if (isNull) {
+                        //        return false;
+                        //    }
+                        //}
 
                         self.DoSave(callback);
                     } catch (e) {
@@ -1075,7 +1075,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         var args = {
                             url: "api/V_FI_FinModel/GetRecords",
                             isSingle: true,
-                            title: "财务类型",
+                            title: "分录配置",
                             searchField: "模板名称",
                             primaryKey: "TempName",
                             init: {

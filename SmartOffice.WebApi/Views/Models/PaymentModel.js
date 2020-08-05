@@ -264,20 +264,6 @@ define([], function() {
                     }
                 }
             }, self.DocDate);
-            //序列号
-            self.DocSerialNo = ko.observable(entity.DocSerialNo);
-            self.DocSerialNo.subscribe(function (oldValue) {
-                //todo
-            }, self.DocSerialNo, "beforeChange");
-            self.DocSerialNo.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.DocSerialNo);
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function(oldValue) {
@@ -573,6 +559,21 @@ define([], function() {
                     }
                 }
             }, self.DocNum);
+
+            //序列号
+            self.DocSerialNo = ko.observable(entity.DocSerialNo);
+            self.DocSerialNo.subscribe(function (oldValue) {
+                //todo
+            }, self.DocSerialNo, "beforeChange");
+            self.DocSerialNo.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.DocSerialNo);
 
             //对象
             self.ObjectType = ko.observable(entity.ObjectType);
