@@ -76,7 +76,7 @@
       <Field Name="ContractName" Description="合同名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Contract" ShowField="ContractName" LeftField="ContractEntry"  RightField="DocEntry"/>
       <Field Name="ContractTerm" Description="合同条款" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Contract" ShowField="ContractTerm" LeftField="ContractEntry"  RightField="DocEntry"/>
 
-      <Field Name="ReimbursementType" Description="类型" DbType="char" PSize="1" SSize="" DefaultValue="P" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+      <Field Name="ReimbursementType" Description="类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emReimbursementType" Description="类型">
           <ValidValue Name="Person" Value="P" Description="私人费用"/>
           <ValidValue Name="Share" Value="S" Description="分摊费用"/>
