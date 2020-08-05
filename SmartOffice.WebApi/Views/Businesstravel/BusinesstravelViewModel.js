@@ -510,6 +510,35 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                                         return false;
                                     }
                                 }
+                                if (Common.Utilities.isEmpty(self.BusinessTravel.ReimbursementType())) {
+                                    app.message("请选择报销类型");
+                                    return false;
+                                }
+                                if (self.BusinessTravel.Amount() > 0 && self.BusinessTravel.PaymentType() !== 'NoNeedPay') {
+                                    if (Common.Utilities.isEmpty(self.BusinessTravel.PayType())) {
+                                        app.message("请选择支付方式");
+                                        return false;
+                                    }
+                                }
+                                if (Common.Utilities.isEmpty(self.BusinessTravel.CostTypeCode())) {
+                                    app.message("请选择费用类型");
+                                    return false;
+                                }
+
+                                if (self.BusinessTravel.CostTypeType() === "Car") {
+                                    if (Common.Utilities.isEmpty(self.BusinessTravel.VehicleCode())) {
+                                        app.message("请选择费用车辆");
+                                        return false;
+                                    }
+                                }
+                                if (Common.Utilities.isEmpty(self.BusinessTravel.InvCompanyId())) {
+                                    app.message("请选择所属分公司");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.BusinessTravel.InvOrganizationCode())) {
+                                    app.message("请选择所属部门");
+                                    return false;
+                                }
                                 app.loading(true);
                                 self.BusinessTravel.Canceled("No");
                                 self.BusinessTravel.Closed("Yes");
