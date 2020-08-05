@@ -288,6 +288,18 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel','FI_Journal
                                     app.message("请选择支付方式");
                                     return false;
                                 }
+                                if (Common.Utilities.isEmpty(self.Collection.CostTypeCode())) {
+                                    app.message("请选择费用类型");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Collection.InvCompanyId())) {
+                                    app.message("请选择所属分公司");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Collection.InvOrganizationCode())) {
+                                    app.message("请选择所属部门");
+                                    return false;
+                                }
                                 //验证明细内容-来源单据明细
                                 {
                                     self.InvoiceAmount(0);

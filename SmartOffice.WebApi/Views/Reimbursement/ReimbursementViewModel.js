@@ -304,6 +304,41 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                         return false;
                                     }
                                 }
+                                if (Common.Utilities.isEmpty(self.Reimbursement.ReimbursementType())) {
+                                    app.message("请选择报销类型");
+                                    return false;
+                                }
+                                if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() !== 'NoNeedPay') {
+                                    if (Common.Utilities.isEmpty(self.Reimbursement.PayType())) {
+                                        app.message("请选择支付方式");
+                                        return false;
+                                    }
+                                }
+                                if (Common.Utilities.isEmpty(self.Reimbursement.CostTypeCode())) {
+                                    app.message("请选择费用类型");
+                                    return false;
+                                }
+
+                                if (self.Reimbursement.CostTypeType() === "Car") {
+                                    if (Common.Utilities.isEmpty(self.Reimbursement.VehicleCode())) {
+                                        app.message("请选择费用车辆");
+                                        return false;
+                                    }
+                                }
+                                if (self.Reimbursement.CostTypeType() === 'Salary' || self.Reimbursement.CostTypeType() === 'A') {
+                                    if (Common.Utilities.isEmpty(self.Reimbursement.InvDate())) {
+                                        app.message("请选择月份");
+                                        return false;
+                                    }
+                                }
+                                if (Common.Utilities.isEmpty(self.Reimbursement.InvCompanyId())) {
+                                    app.message("请选择所属分公司");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Reimbursement.InvOrganizationCode())) {
+                                    app.message("请选择所属部门");
+                                    return false;
+                                }
                                 //if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() === 'NoNeedPay') {
                                 //    app.message("需要支付的金额不为零，不能选择无需支付");
                                 //    self.Reimbursement.PaymentType("");

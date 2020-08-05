@@ -251,6 +251,28 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                         return false;
                                     }
                                 }
+                                if (Common.Utilities.isEmpty(self.Payment.ReimbursementType())) {
+                                    app.message("请选择报销类型");
+                                    return false;
+                                }
+                                if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
+                                    if (Common.Utilities.isEmpty(self.Payment.PayType())) {
+                                        app.message("请选择支付方式");
+                                        return false;
+                                    }
+                                }
+                                if (Common.Utilities.isEmpty(self.Payment.CostTypeCode())) {
+                                    app.message("请选择费用类型");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Payment.InvCompanyId())) {
+                                    app.message("请选择所属分公司");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Payment.InvOrganizationCode())) {
+                                    app.message("请选择所属部门");
+                                    return false;
+                                }
                                 if (self.Payment.ReimbursementType() === "Share") {
                                     if (self.Payment.PaymentDividingLines().length <= 0) {
                                         app.message("请添加分摊明细");
