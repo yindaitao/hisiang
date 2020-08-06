@@ -200,7 +200,7 @@
                                     <div class="col-md-5">
                                         <div class="input-class" data-bind="">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                   ,bindField:FI_FinModel.ActName
+                                                                   ,bindField:FI_FinModel.ActFullName
                                                                    ,bindTitle:'科目'
                                                                    ,selectEvent:selectActCodeEvent.bind(FI_FinModel,FI_FinModel,null)
                                                                    ,changedEvent:changeActCodeEvent.bind(FI_FinModel,FI_FinModel)">
@@ -246,12 +246,12 @@
                                                                         <th width="220">摘要</th>
                                                                         <th width="40">排序</th>
                                                                         <th width="80">科目代码</th>
-                                                                        <th width="120">科目代码</th>
+                                                                        <th width="220">科目名称</th>
                                                                         <th width="80">借贷方向</th>
                                                                         <th width="100">金额</th>
-                                                                        <th width="100">辅助项</th>
+                                                                        <!--<th width="100">辅助项</th>
                                                                         <th width="100">客户</th>
-                                                                        <th width="100">供应商</th>
+                                                                        <th width="100">供应商</th>-->
                                                                         <th width="100">备注</th>
 
                                                                     </tr>
@@ -281,7 +281,7 @@
                                                                                    ,enable: $parent.OrderEdit()">
                                                                             </my-inputselectbox>
                                                                         </td>
-                                                                        <td width="120">
+                                                                        <td width="220">
                                                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ActView-'+($index()+1)
                                                                                    ,bindField:ActView
                                                                                    ,bindTitle:'科目名称'
@@ -298,7 +298,7 @@
                                                                         <td width="100">
                                                                             <input type="text" class="input-xs" data-bind="value:AmountView,valueUpdate:'afterkeydown',event:{blur:$parent.AmountViewBlur.bind($data,$data,null),focus:$parent.FromFocus.bind('AmountFromEdit','AmountFromEdit',$data)}" />
                                                                         </td>
-                                                                        <td width="100">
+                                                                        <!--<td width="100">
                                                                             <input type="text" class="input-xs" data-bind="value:PrjCodeFrom,valueUpdate:'afterkeydown',event:{focus:$parent.FromFocus.bind('PrjFromEdit','PrjFromEdit')}" />
                                                                         </td>
                                                                         <td width="120">
@@ -320,7 +320,7 @@
                                                                                     ,focus:$parent.FromFocus.bind('VendorFromEdit','VendorFromEdit')
                                                                                    ,enable: $parent.OrderEdit()">
                                                                             </my-inputselectbox>
-                                                                        </td>
+                                                                        </td>-->
                                                                         <td width="100">
                                                                             <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
                                                                         </td>

@@ -241,7 +241,8 @@ define([], function () {
 				}
 			}, self.ActName);
 
-			
+			//科目全名
+			self.ActFullName = ko.observable(entity.ActFullName);
 			
 			//科目取数公式
 			self.ActCodeForm = ko.observable(entity.ActCodeForm);
@@ -264,7 +265,7 @@ define([], function () {
 				self.ActView(self.ActCodeForm());
 			}
 			else {
-				self.ActView(self.ActName());
+				self.ActView(self.ActFullName());
 			}
 
 			self.ActView.subscribe(function (oldValue) {
@@ -1369,7 +1370,10 @@ define([], function () {
                         myModel.Status(true);
                     }
                 }
-            }, self.ActName);
+			}, self.ActName);
+
+			//科目全名
+			self.ActFullName = ko.observable(entity.ActFullName);
 
 			//参考1
 			self.Ref1 = ko.observable(entity.Ref1);

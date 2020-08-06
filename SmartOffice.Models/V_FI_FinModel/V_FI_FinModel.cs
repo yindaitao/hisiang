@@ -379,7 +379,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ActName"); }
             set { this.SetPropertyValue<System.String>("ActName", value); }
         }
-        
+
+        /// <summary>
+        /// 科目名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ActFullName", DbType = typeof(String))]
+        public System.String ActFullName
+        {
+            get { return this.GetPropertyValue<System.String>("ActFullName"); }
+            set { this.SetPropertyValue<System.String>("ActFullName", value); }
+        }
+
         /// <summary>
         /// 参考1
         /// </summary>
