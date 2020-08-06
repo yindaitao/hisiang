@@ -214,11 +214,11 @@ namespace SmartOffice.BusinessLogic
                     Payment payment = new Payment();
                     #region 序列号
                     var serial = new SerialNumberManager();
-                    var serialResult = serial.GetDocSerialNumber(payment.ObjectType, parser);
+                    var serialResult = serial.GetDocSerialNumber("CN", parser);
                     if (serialResult.RecordCount == 1)
                     {
-                        payment.DocSerialNo = serialResult.data.ToString();
-                        var saveSerial = serial.SaveDocSerialNumber(parser, payment.ObjectType, payment.DocSerialNo);
+                        payment.DocNum = serialResult.data.ToString();
+                        var saveSerial = serial.SaveDocSerialNumber(parser, "CN", payment.DocNum);
                     }
                     #endregion
                     payment.DocDate = DateTime.Now;

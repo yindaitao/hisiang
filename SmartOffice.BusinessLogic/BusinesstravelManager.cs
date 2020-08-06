@@ -127,8 +127,8 @@ namespace SmartOffice.BusinessLogic
                     var serialResult = serial.GetDocSerialNumber(payment.ObjectType, parser);
                     if (serialResult.RecordCount == 1)
                     {
-                        payment.DocSerialNo = serialResult.data.ToString();
-                        var saveSerial = serial.SaveDocSerialNumber(parser, payment.ObjectType, payment.DocSerialNo);
+                        payment.DocNum = serialResult.data.ToString();
+                        var saveSerial = serial.SaveDocSerialNumber(parser, payment.ObjectType, payment.DocNum);
                     }
                     #endregion
                     payment.DocDate = DateTime.Now;

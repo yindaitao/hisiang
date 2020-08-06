@@ -56,8 +56,8 @@ namespace SmartOffice.BusinessLogic
                 var serialResult = serial.GetDocSerialNumber(Entity.ObjectType, parser);
                 if (serialResult.RecordCount == 1)
                 {
-                    Entity.DocSerialNo = serialResult.data.ToString();
-                    var saveSerial = serial.SaveDocSerialNumber(parser, Entity.ObjectType, Entity.DocSerialNo);
+                    Entity.DocNum = serialResult.data.ToString();
+                    var saveSerial = serial.SaveDocSerialNumber(parser, Entity.ObjectType, Entity.DocNum);
                 }
                 #endregion
                 var result = parser.Save(Entity);

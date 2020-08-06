@@ -181,8 +181,7 @@
           <ValidValue Name="Cash" Value="C" Description="出纳"/>
         </ValidDataType>
       </Field>
-      <Field Name="DocSerialNo" Description="序列号" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
+      
     </Table>
     <!--付款明细-->
     <Table Name="PaymentLine" Description="付款明细" Type="DocumentLine"  ClassName="PaymentLine" CollectionClassName="PaymentLines">

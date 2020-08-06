@@ -255,12 +255,7 @@ namespace SmartOffice.Models
         /// 其他提示
         /// </summary>
         System.String OtherTip { get; set; }
-
-        /// <summary>
-        /// 序列号
-        /// </summary>
-        System.String DocSerialNo { get; set; }
-
+       
         #endregion
         #region Collection
 
