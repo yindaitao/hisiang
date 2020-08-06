@@ -281,11 +281,6 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emPaymentOrderType PaymentOrderType { get; set; }
 
-        /// <summary>
-        /// 序列号
-        /// </summary>
-        System.String DocSerialNo { get; set; }
-
         #endregion
         #region Collection
 

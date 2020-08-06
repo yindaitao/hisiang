@@ -731,16 +731,6 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
-        /// 序列号
-        /// </summary>
-        [PropertyMapping(FieldName = "DocSerialNo", DbType = typeof(String))]
-        public System.String DocSerialNo
-        {
-            get { return this.GetPropertyValue<System.String>("DocSerialNo"); }
-            set { this.SetPropertyValue<System.String>("DocSerialNo", value); }
-        }
-
-        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

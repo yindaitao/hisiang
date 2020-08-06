@@ -97,8 +97,8 @@ namespace MagicBox.BusinessLogic
                                     var serialResult = serial.GetDocSerialNumber(newObj.ObjectType, parser);
                                     if (serialResult.RecordCount == 1)
                                     {
-                                        newObj.DocSerialNo = serialResult.data.ToString();
-                                        var saveSerial = serial.SaveDocSerialNumber(parser, newObj.ObjectType, newObj.DocSerialNo);
+                                        newObj.DocNum = serialResult.data.ToString();
+                                        var saveSerial = serial.SaveDocSerialNumber(parser, newObj.ObjectType, newObj.DocNum);
                                     }
                                     #endregion
                                     foreach (var oldLine in request.ReimbursementRequestLines)
@@ -206,8 +206,8 @@ namespace MagicBox.BusinessLogic
                                     var serialResult = serial.GetDocSerialNumber(newObj.ObjectType, parser);
                                     if (serialResult.RecordCount == 1)
                                     {
-                                        newObj.DocSerialNo = serialResult.data.ToString();
-                                        var saveSerial = serial.SaveDocSerialNumber(parser, newObj.ObjectType, newObj.DocSerialNo);
+                                        newObj.DocNum = serialResult.data.ToString();
+                                        var saveSerial = serial.SaveDocSerialNumber(parser, newObj.ObjectType, newObj.DocNum);
                                     }
                                     #endregion
                                     foreach (var oldLine in request.BusinessTravelRequestLines)
@@ -325,8 +325,8 @@ namespace MagicBox.BusinessLogic
                                     var serialResult = serial.GetDocSerialNumber(borrow.ObjectType, parser);
                                     if (serialResult.RecordCount == 1)
                                     {
-                                        borrow.DocSerialNo = serialResult.data.ToString();
-                                        var saveSerial = serial.SaveDocSerialNumber(parser, borrow.ObjectType, borrow.DocSerialNo);
+                                        borrow.DocNum = serialResult.data.ToString();
+                                        var saveSerial = serial.SaveDocSerialNumber(parser, borrow.ObjectType, borrow.DocNum);
                                     }
                                     #endregion
                                     var result = parser.Save<Borrow>(borrow);
@@ -387,8 +387,8 @@ namespace MagicBox.BusinessLogic
                                     var serialResult = serial.GetDocSerialNumber(repayment.ObjectType, parser);
                                     if (serialResult.RecordCount == 1)
                                     {
-                                        repayment.DocSerialNo = serialResult.data.ToString();
-                                        var saveSerial = serial.SaveDocSerialNumber(parser, repayment.ObjectType, repayment.DocSerialNo);
+                                        repayment.DocNum = serialResult.data.ToString();
+                                        var saveSerial = serial.SaveDocSerialNumber(parser, repayment.ObjectType, repayment.DocNum);
                                     }
                                     #endregion
                                     foreach (var item in repaymentrequest.RepaymentRequestLines)//还款明细
@@ -523,11 +523,11 @@ namespace MagicBox.BusinessLogic
                                     newObj.OtherTip = request.OtherTip;
                                     #region 序列号
                                     var serial = new SerialNumberManager();
-                                    var serialResult = serial.GetDocSerialNumber(newObj.ObjectType, parser);
+                                    var serialResult = serial.GetDocSerialNumber("FK", parser);
                                     if (serialResult.RecordCount == 1)
                                     {
-                                        newObj.DocSerialNo = serialResult.data.ToString();
-                                        var saveSerial = serial.SaveDocSerialNumber(parser, newObj.ObjectType, newObj.DocSerialNo);
+                                        newObj.DocNum = serialResult.data.ToString();
+                                        var saveSerial = serial.SaveDocSerialNumber(parser, "FK", newObj.DocNum);
                                     }
                                     #endregion
                                     foreach (var item in request.PaymentRequestDividingLines)//分摊明细

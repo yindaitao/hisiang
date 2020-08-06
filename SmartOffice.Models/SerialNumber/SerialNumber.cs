@@ -188,6 +188,16 @@ namespace SmartOffice.Models.Models
         }
 
         /// <summary>
+        /// 序号位数
+        /// </summary>
+        [PropertyMapping(FieldName = "FormatCount", DbType = typeof(Int32))]
+        public System.Int32 FormatCount
+        {
+            get { return this.GetPropertyValue<System.Int32>("FormatCount"); }
+            set { this.SetPropertyValue<System.Int32>("FormatCount", value); }
+        }
+
+        /// <summary>
         /// 付费的客户公司Id
         /// </summary>
         [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
