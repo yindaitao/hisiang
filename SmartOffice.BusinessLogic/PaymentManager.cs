@@ -62,8 +62,8 @@ namespace SmartOffice.BusinessLogic
                 var serialResult = serial.GetDocSerialNumber(collection.ObjectType, parser);
                 if (serialResult.RecordCount == 1)
                 {
-                    collection.DocSerialNo = serialResult.data.ToString();
-                    var saveSerial = serial.SaveDocSerialNumber(parser, collection.ObjectType, collection.DocSerialNo);
+                    collection.DocNum = serialResult.data.ToString();
+                    var saveSerial = serial.SaveDocSerialNumber(parser, collection.ObjectType, collection.DocNum);
                 }
                 #endregion
                 collection.CompanyId = Entity.CompanyId;
@@ -130,17 +130,20 @@ namespace SmartOffice.BusinessLogic
                     }
                 }
                 #endregion
-                if (String.IsNullOrEmpty(Entity.DocSerialNo))
+                if (String.IsNullOrEmpty(Entity.DocNum))
                 {
-                    #region 序列号
-                    var serial = new SerialNumberManager();
-                    var serialResult = serial.GetDocSerialNumber(Entity.ObjectType, parser);
-                    if (serialResult.RecordCount == 1)
+                    if (Entity.PaymentOrderType == Enumerator.emPaymentOrderType.Cash)
                     {
-                        Entity.DocSerialNo = serialResult.data.ToString();
-                        var saveSerial = serial.SaveDocSerialNumber(parser, Entity.ObjectType, Entity.DocSerialNo);
+                        #region 序列号
+                        var serial = new SerialNumberManager();
+                        var serialResult = serial.GetDocSerialNumber(Entity.ObjectType, parser);
+                        if (serialResult.RecordCount == 1)
+                        {
+                            Entity.DocNum = serialResult.data.ToString();
+                            var saveSerial = serial.SaveDocSerialNumber(parser, Entity.ObjectType, Entity.DocNum);
+                        }
+                        #endregion
                     }
-                    #endregion
                 }
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);

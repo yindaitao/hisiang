@@ -290,6 +290,30 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList',
                                     app.message("请选择受理银行！");
                                     return false;
                                 }
+                                if (Common.Utilities.isEmpty(self.Borrow.Amount())) {
+                                    app.message("请输入金额");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Borrow.PayType())) {
+                                    app.message("请选择支付方式");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Borrow.CostTypeName())) {
+                                    app.message("请输选择费用类型");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Borrow.BackDate())) {
+                                    app.message("请输选择还款日期");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Borrow.InvCompanyName())) {
+                                    app.message("请输选择所属公司");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Borrow.InvOrganizationName())) {
+                                    app.message("请输选择所属部门");
+                                    return false;
+                                }
                                 app.loading(true);
                                 self.Borrow.Canceled("No");
                                 self.Borrow.Closed("Yes");

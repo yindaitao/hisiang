@@ -61,6 +61,11 @@ namespace SmartOffice.Models.Models
         /// </summary>
         System.String CompanyName { get; set; }
 
+        /// <summary>
+        /// 序号位数
+        /// </summary>
+        System.Int32 FormatCount { get; set; }
+
         #endregion
         #region Collection
 

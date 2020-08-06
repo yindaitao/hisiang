@@ -296,11 +296,6 @@ namespace SmartOffice.Models
         /// </summary>
         System.Int32? FinModelEntry { get; set; }
 
-        /// <summary>
-        /// 序列号
-        /// </summary>
-        System.String DocSerialNo { get; set; }
-
         #endregion
         #region Collection
 
