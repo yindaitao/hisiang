@@ -147,6 +147,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 科目全名
+        /// </summary>
+        [PropertyMapping(FieldName = "ActFullName", DbType = typeof(String))]
+        public System.String ActFullName
+        {
+            get { return this.GetPropertyValue<System.String>("ActFullName"); }
+            set { this.SetPropertyValue<System.String>("ActFullName", value); }
+        }
+
+        /// <summary>
         /// 科目父级编码
         /// </summary>
         [PropertyMapping(FieldName = "ActCode_Father", DbType = typeof(String))]

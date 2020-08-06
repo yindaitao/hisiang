@@ -157,6 +157,36 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 获取工资审核提交的内容
+        /// </summary>
+        /// <param name="CurrentUserId"></param>
+        /// <param name="Solution"></param>
+        /// <param name="YearMonth"></param>
+        /// <returns></returns>
+        public WebApiResponse GetSalaryApproveContent4Insure(int CurrentUserId, string Solution, string YearMonth)
+        {
+            var user = UserManager.GetUser(CurrentUserId);
+            var parser = new BusinessObjectParser();
+            var content = parser.ExecuteScalar($"EXEC SP_SalaryApproveContent4Insure '{user.CompanyId}','{Solution}','{YearMonth}','{CurrentUserId}'");
+            if (content == null || string.IsNullOrEmpty(content.ToString()))
+            {
+                return new WebApiResponse
+                {
+                    RecordCount = 0,
+                    data = "error"
+                };
+            }
+            else
+            {
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = content
+                };
+            }
+        }
+
+        /// <summary>
         /// 回写自动生成报销单据的单号
         /// </summary>
         /// <param name="entity">实体</param>
