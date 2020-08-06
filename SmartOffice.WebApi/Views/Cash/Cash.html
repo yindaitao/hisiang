@@ -222,16 +222,6 @@
                                     <!-- /ko -->
                                 </div>
                                 <div class="col-sm-6">
-                                    <div class="row">
-                                        <div class="col-sm-4 col-sm-offset-3">
-                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-Invoice'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:Payment.Invoice
-                                                      ,bindTitle:'是否需要开票'
-                                                      ,enable:OrderDisable()===false">
-                                            </my-inputcheckbox>
-                                        </div>
-                                    </div>
                                     <!-- ko if:Payment.Amount() > 0 -->
                                     <div class="row">
                                         <div class="col-sm-4 text-right">
@@ -312,108 +302,6 @@
                                         </div>
                                     </div>
                                     <!-- /ko -->
-                                    <!-- /ko -->
-                                    <!--ko if:Payment.Invoice()==='Yes'-->
-                                    <div class="row">
-                                        <div class="col-sm-3 col-sm-offset-2">
-                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-InvoiceFirst'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:Payment.InvoiceFirst
-                                                      ,bindTitle:'先款后票'
-                                                      ,enable:OrderDisable()===false">
-                                            </my-inputcheckbox>
-                                        </div>
-                                        <!--ko if:Payment.InvoiceFirst()==='Yes' &&  Common.Utilities.isEmpty(Payment.InvoiceNo())-->
-                                        <div class="col-sm-3">
-                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsWaitInvoice'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:Payment.IsWaitInvoice
-                                                      ,bindTitle:'后补发票'
-                                                      ,enable:OrderDisable()===false">
-                                            </my-inputcheckbox>
-                                        </div>
-                                        <!-- /ko -->
-                                        <div class="col-sm-4">
-                                            <!--ko if:Common.Utilities.isEmpty(Payment.Enclosure()) -->
-                                            <div class="col-sm-6">
-                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'}"
-                                                           params="element:'HtmlStringTemplate-upload'
-                                                                           ,title:'上传发票'
-                                                                           ,uploadType:'invoice'
-                                                                           ,autoClosedUploadForm:true
-                                                                           ,successCallback:uploadInvoiceComplatedEvent.bind(Payment,Payment)
-                                                                           ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')">
-                                                </my-upload>
-                                            </div>
-                                            <div class="col-sm-5">
-                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'}"
-                                                           params="element:'HtmlStringTemplate-upload'
-                                                                           ,title:'手机上传'
-                                                                           ,buttonClickEvent:showUploaderQRCodeEvent.bind(Payment,Payment)
-                                                                           ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')">
-                                                </my-upload>
-                                            </div>
-                                            <!-- /ko -->
-                                            <!--ko if:Common.Utilities.isEmpty(Payment.Enclosure())===false -->
-                                            <my-fileuri params="element:'HtmlStringTemplate-fileuri',
-                                                                                                bindFileName:Payment.EnclosureName,
-                                                                                                bindFilePath:Payment.Enclosure">
-                                            </my-fileuri>
-                                            <!-- /ko -->
-                                        </div>
-                                    </div>
-                                    <div class="row text-right">
-                                        <div class="row">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">发票类型</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <div class="input-class">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                           ,bindField:Payment.VatName
-                                                                           ,bindTitle:'发票类型'
-                                                                           ,selectEvent:selectedVatEvent.bind(Payment,Payment,null)
-                                                                           ,changedEvent:changeVatEvent.bind(Payment,Payment)
-                                                                           ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')">
-                                                    </my-inputselectbox>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-2">
-                                                <input class="form-control input-text input-xs" placeholder="税率"
-                                                       data-bind="value:Payment.VatRate,valueUpdate:'afterkeydown'
-                                                           ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')" />
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">发票日期</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <div>
-                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-InvoiceDate'
-                                                                     ,bindField:Payment.InvoiceDate
-                                                                     ,bindTitle:'发票日期'
-                                                                     ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')">
-                                                    </my-inputdatebox>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-2">
-                                                <input class="form-control input-text input-xs" placeholder="单据张数"
-                                                       data-bind="value:Payment.InvoiceQty,valueUpdate:'afterkeydown'
-                                                           ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')" />
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">发票号</label>
-                                            </div>
-                                            <div class="col-sm-9">
-                                                <input class="form-control input-text input-xs" placeholder="发票号"
-                                                       data-bind="value:Payment.InvoiceNo,valueUpdate:'afterkeydown'
-                                                           ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')" />
-                                            </div>
-                                        </div>
-                                    </div>
                                     <!-- /ko -->
                                 </div>
                             </div>
