@@ -204,6 +204,9 @@ define([], function () {
 				}
 			}, self.ActName);
 
+			//科目名称
+			self.ActFullName = ko.observable(entity.ActFullName);
+
 			//父级科目代码
 			self.ActCode_Father = ko.observable(entity.ActCode_Father);
 			//配置出来的科目 初始化的时候

@@ -564,6 +564,8 @@
     <Compile Include="Vat\Vat.cs" />
     <Compile Include="VehicleManagement\IVehicleManagement.cs" />
     <Compile Include="VehicleManagement\VehicleManagement.cs" />
+    <Compile Include="V_FI_Acco\V_FI_Acco.cs" />
+    <Compile Include="V_FI_Acco\IV_FI_Acco.cs" />
     <Compile Include="V_FI_FinModel\IV_FI_FinModel_Posting.cs" />
     <Compile Include="V_FI_FinModel\IV_FI_FinModel_Postings.cs" />
     <Compile Include="V_FI_FinModel\V_FI_FinModel.cs" />

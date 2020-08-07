@@ -145,7 +145,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ActCode"); }
             set { this.SetPropertyValue<System.String>("ActCode", value); }
         }
-        
+
         /// <summary>
         /// 科目名称
         /// </summary>
@@ -155,7 +155,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ActName"); }
             set { this.SetPropertyValue<System.String>("ActName", value); }
         }
-        
+
+        /// <summary>
+        /// 科目全名
+        /// </summary>
+        [PropertyMapping(FieldName = "ActFullName", DbType = typeof(String))]
+        public System.String ActFullName
+        {
+            get { return this.GetPropertyValue<System.String>("ActFullName"); }
+            set { this.SetPropertyValue<System.String>("ActFullName", value); }
+        }
+
         /// <summary>
         /// 科目取数公式
         /// </summary>
