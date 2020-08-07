@@ -114,6 +114,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
+                                    OpenBorrow(self.ReimbursementRequest.CreatorId());
                                     borrowBalanceflagData(true);
                                     flagData(true);
                                 }
@@ -347,6 +348,17 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 }
             };
 
+            var OpenBorrow = function (val) {
+                var Creator = val.toString();
+                //获取借款余额
+                Common.Utilities.ajax("api/Borrow/GetBorrowBalance", Creator, function (response) {
+                    self.borrowBalance(response.data);
+                    borrowBalanceflagData(true);
+                }, function (error) {
+                    app.message(error);
+                });
+            }
+
             var dataloading = function (value) {
                 var docEntry = value ? value : options.baseObject.DocEntry();
                 var criteria = {
@@ -359,15 +371,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 };
                 Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
-
-                        var Creator = response.data[0].CreatorId.toString();
-                        //获取借款余额
-                        Common.Utilities.ajax("api/Borrow/GetBorrowBalance", Creator, function (response) {
-                            self.borrowBalance(response.data);
-                            borrowBalanceflagData(true);
-                        }, function (error) {
-                            app.message(error);
-                        });
+                        OpenBorrow(response.data[0].CreatorId);
                         Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data[0], self.ReimbursementRequest);
                     }
                     flagData(true);
