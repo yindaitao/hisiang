@@ -58,6 +58,8 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                             model: myBankModel.Bank,
                             models: self.BankList
                         });
+
+                        console.log(self.BankGridView);
                     }
 
                     //初始化数据
@@ -83,21 +85,17 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                                     Common.Utilities.ajax("api/AccountingCompany/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.AccountingCompany, response.data[0], self.AccountingCompany);
-                                            var cri = {
-                                                type: "Search",
-                                                Parameter: {
+                                            //gridView 加载数据
+                                            self.BankGridView.dataLoading({
+                                                url: "api/Bank/GetRecords",
+                                                model: myBankModel.Bank,
+                                                models: self.BankList,
+                                                data: {
+                                                    LoadChildren: "NoLoad",
                                                     Conditions: [
                                                         { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: options.baseObject.ACCode(), Relationship: "AND" }
                                                     ]
                                                 }
-                                            };
-                                            Common.Utilities.ajax("api/Bank/GetRecords", JSON.stringify(cri), function (response) {
-                                                if (response.RecordCount >= 1) {
-                                                    self.BankList(response.data);
-                                                }
-                                                flagData(true);
-                                            }, function (error) {
-                                                throw error;
                                             });
                                         }
                                         flagData(true);
@@ -111,8 +109,7 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                     //gridView 加载数据状态
                     ko.computed(function () {
                         var State = self.AccountingCompanyLineGridView.loading();
-                        var State2 = self.BankGridView.loading();
-                        if (flagData() === true && State === false && State2 === false) {
+                        if (flagData() === true && State === false) {
                             app.loading(false);
                         }
                         else {
@@ -202,33 +199,9 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                                 if (response.RecordCount >= 1) {
 
                                     Common.Utilities.InitNewObject(myModel.AccountingCompany, response.data, self.AccountingCompany);
-                                    if (options.Method === "Search") {
-                                        app.loading(false);
-                                        self.isSave(false);
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.AccountingCompany(response.data));
-                                        self.isSave(false);
-                                    }
-                                    toastr.success('保存成功!');
-                                    //子对象删除行处理
-                                    DeleteDataList2.forEach(function (line) {
-                                        self.BankList().push(line);
-                                    });
-                                    var cacheArr = [];
-                                    $.each(self.BankList(), function (index, data) {
-                                        if (data.UIStatus === "Original" || data.UIStatus === "New") {
-                                            //self.ExpendTypeGridView.deleteRow();
-                                        } else {
-                                            console.log();
-                                            data.UIStatus = "Delete";
-                                            data.Activated = "No";
-                                            cacheArr.push(data);
-                                        }
-                                    });
+
                                     Common.Utilities.ajax("api/Bank/Save", ko.toJSON(cacheArr), function (response) {
-                                        self.BankGridView.refresh();
-                                        toastr.success('删除成功!');
+                                        console.log("保存成功!");
                                         app.loading(false);
                                     }, function (error) {
                                         app.message(error);
@@ -345,7 +318,7 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                 }
 
                 //删除行
-                self.deleteBnakEvent = function () {
+                self.deleteBankEvent = function () {
                     try {
                         var line = self.BankGridView.selectedRow;
                         if (Common.Utilities.isEmpty(line)) {
@@ -358,8 +331,41 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                             DeleteDataList2.push(line);
                             self.AccountingCompany.UIStatus("Modify");
                         }
-                        self.isSave(true);
-                        self.BankGridView.deleteRow();
+                        Common.Utilities.ajax("api/Bank/Save", ko.toJSON(DeleteDataList2), function (response) {
+                            self.BankGridView.refresh();
+                            toastr.success('删除成功!');
+                            app.loading(false);
+                            self.isSave(false);
+                        }, function (error) {
+                            app.message(error);
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //保存事件
+                self.saveBankEvent = function () {
+                    try {
+                        app.loading(true);
+                        var handleDataList = [];
+                        for (var i in self.BankList()) {
+                            var line = self.BankList()[i];
+                            if (line.UIStatus() === "New" || line.UIStatus === "Modify") {
+
+                                handleDataList.push(line);
+                            }
+                        }
+
+                        Common.Utilities.ajax("api/Bank/Save", ko.toJSON(handleDataList), function (response) {
+
+                            self.BankGridView.refresh();
+
+                            app.loading(false);
+                            toastr.success('保存成功!');
+                        }, function (error) {
+                            app.message(error);
+                        });
                     } catch (e) {
                         app.message(e);
                     }
