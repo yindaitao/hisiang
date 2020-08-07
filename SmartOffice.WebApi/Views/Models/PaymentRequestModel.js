@@ -894,6 +894,36 @@ define([], function() {
                 }
             }, self.PayType);
 
+            //支付方式代码
+            self.PaymentCode = ko.observable(entity.PaymentCode);
+            self.PaymentCode.subscribe(function (oldValue) {
+                //todo
+            }, self.PaymentCode, "beforeChange");
+            self.PaymentCode.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.PaymentCode);
+
+            //支付方式名称
+            self.PaymentName = ko.observable(entity.PaymentName);
+            self.PaymentName.subscribe(function (oldValue) {
+                //todo
+            }, self.PaymentName, "beforeChange");
+            self.PaymentName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.PaymentName);
+
             //是否需要开票
             self.Invoice = ko.observable(entity.Invoice);
             self.Invoice.subscribe(function(oldValue) {
