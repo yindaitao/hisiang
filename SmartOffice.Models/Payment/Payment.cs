@@ -434,7 +434,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emPayType>("PayType"); }
             set { this.SetPropertyValue<Enumerator.emPayType>("PayType", value); }
         }
-        
+
+        /// <summary>
+        /// 支付方式代码
+        /// </summary>
+        [PropertyMapping(FieldName = "PaymentCode", DbType = typeof(String))]
+        public System.String PaymentCode
+        {
+            get { return this.GetPropertyValue<System.String>("PaymentCode"); }
+            set { this.SetPropertyValue<System.String>("PaymentCode", value); }
+        }
+
+        /// <summary>
+        /// 支付方式名称
+        /// </summary>
+        [PropertyMapping(FieldName = "PaymentName", DbType = typeof(String))]
+        public System.String PaymentName
+        {
+            get { return this.GetPropertyValue<System.String>("PaymentName"); }
+            set { this.SetPropertyValue<System.String>("PaymentName", value); }
+        }
+
         /// <summary>
         /// 是否需要开票
         /// </summary>

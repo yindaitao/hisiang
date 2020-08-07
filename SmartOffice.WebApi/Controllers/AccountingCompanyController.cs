@@ -35,6 +35,26 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取记账公司的支付方式数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AccountingCompany/GetPaymentList")]
+        public WebApiResponse GetPaymentList(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new AccountingCompanyManager();
+                return manager.GetPaymentList(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>

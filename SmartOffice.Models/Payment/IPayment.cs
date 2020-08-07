@@ -130,7 +130,17 @@ namespace SmartOffice.Models
         /// 支付方式
         /// </summary>
         Enumerator.emPayType  PayType { get; set; }
-        
+
+        /// <summary>
+        /// 支付方式代码
+        /// </summary>
+        System.String PaymentCode { get; set; }
+
+        /// <summary>
+        /// 支付方式名称
+        /// </summary>
+        System.String PaymentName { get; set; }
+
         /// <summary>
         /// 是否需要开票
         /// </summary>
