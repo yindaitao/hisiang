@@ -148,6 +148,186 @@
                                     </div>
                                 </div>
                             </div>
+                            <hr />
+                            <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                <li class="active">
+                                    <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">支付方式明细</a>
+                                </li>
+                                <li>
+                                    <a href="#HtmlStringTemplate-Stages-tabinfo">银行信息</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <!--支付方式明细-->
+                                <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active">
+                                    <div class="panel-tab">
+                                        <div class="row">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                            </div>
+                                            <hr />
+                                            <div id="HtmlStringTemplate-gridview" class="AccountingCompanyLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="100">支付方式代码</th>
+                                                            <th width="110">支付方式名称</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:AccountingCompany.AccountingCompanyLines">
+                                                        <tr>
+                                                            <th width="30" data-bind="text:$index()+1"></th>
+
+                                                            <td width="100">
+                                                                <input type="text" class="input-xs" data-bind="value:PaymentCode,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false)" />
+                                                            </td>
+                                                            <td width="110">
+                                                                <input type="text" class="input-xs" data-bind="value:PaymentName,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false)" />
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot></tfoot>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--银行信息-->
+                                <div id="HtmlStringTemplate-Stages-tabinfo" class="tab-pane fade">
+                                    <div class="panel-tab">
+                                        <div class="row">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newBankEvent">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteBnakEvent">删除行</button>
+                                            </div>
+                                            <hr />
+                                            <div id="HtmlStringTemplate-gridview2" class="BankList1-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="100">代码</th>
+                                                            <th width="100">名称</th>
+                                                            <th width="250">记账公司</th>
+                                                            <th width="100">银行</th>
+                                                            <th width="100">账户</th>
+                                                            <th width="100">开户名</th>
+                                                            <th width="100">标识</th>
+                                                            <th width="80">备用金账户</th>
+                                                            <th width="50">币种</th>
+                                                            <th width="150">收-凭证编码规则</th>
+                                                            <th width="150">支-凭证编码规则</th>
+                                                            <th width="150">科目代码</th>
+                                                            <th width="150">科目名称</th>
+                                                            <th width="120">备注</th>
+                                                            <th width="80">可用</th>
+                                                            <th width="80">创建人</th>
+                                                            <th width="80">创建时间</th>
+                                                            <th width="80">修改人</th>
+                                                            <th width="80">修改时间</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:BankList">
+                                                        <tr>
+                                                            <td width="30" data-bind="text:$index()+1"></td>
+                                                            <td width="100">
+                                                                <input type="text" placeholder="代码" class="form-control input-sm"
+                                                                       data-bind="value:Code,valueUpdate: 'afterkeydown'"> --,enable:UIStatus()==='New'
+                                                            </td>
+                                                            <td width="100">
+                                                                <input type="text" placeholder="名字" class="form-control input-sm"
+                                                                       data-bind="value:Name,valueUpdate: 'afterkeydown'">
+                                                            </td>
+                                                            <th width="250">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:InvCompanyName
+                                                               ,bindTitle:'记账公司'
+                                                               ,selectEvent:$parent.selectInvCompanyEvent.bind($data,$data,null)
+                                                               ,changedEvent:$parent.changeInvCompanyEvent.bind($data,$data)">
+                                                                </my-inputselectbox>
+                                                            </th>
+
+                                                            <td width="100">
+                                                                <input type="text" placeholder="银行" class="form-control input-sm"
+                                                                       data-bind="value:BankName,valueUpdate: 'afterkeydown'">
+                                                            </td>
+
+                                                            <td width="100">
+                                                                <input type="text" placeholder="账户" class="form-control input-sm"
+                                                                       data-bind="value:Account,valueUpdate: 'afterkeydown'">
+                                                            </td>
+
+                                                            <td width="100">
+                                                                <input type="text" placeholder="开户名" class="form-control input-sm"
+                                                                       data-bind="value:UserName,valueUpdate: 'afterkeydown'">
+                                                            </td>
+
+                                                            <td width="100">
+                                                                <input type="text" placeholder="标识" class="form-control input-sm"
+                                                                       data-bind="value:Identify,valueUpdate: 'afterkeydown'">
+                                                            </td>
+
+                                                            <td width="80">
+                                                                <select class="form-control input-xs"
+                                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsPettyCash" />
+                                                            </td>
+
+                                                            <td width="50">
+                                                                <input type="text" placeholder="币种" class="form-control input-sm"
+                                                                       data-bind="value:Currency,valueUpdate: 'afterkeydown'">
+                                                            </td>
+
+                                                            <td width="150">
+                                                                <input type="text" placeholder="收-凭证编码规则" class="form-control input-sm"
+                                                                       data-bind="value:VoucherRoleI,valueUpdate: 'afterkeydown'">
+                                                            </td>
+
+                                                            <td width="150">
+                                                                <input type="text" placeholder="支-凭证编码规则" class="form-control input-sm"
+                                                                       data-bind="value:VoucherRoleO,valueUpdate: 'afterkeydown'">
+                                                            </td>
+                                                            <td width="80">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ActView-'+($index()+1)
+                                                                                   ,bindField:ActCode
+                                                                                   ,bindTitle:'科目代码'
+                                                                                   ,selectEvent:$parent.selectActCodeEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeActCodeEvent.bind($data,$data)">
+                                                                </my-inputselectbox>
+                                                            </td>
+                                                            <td width="120">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ActView-'+($index()+1)
+                                                                                   ,bindField:ActName
+                                                                                   ,bindTitle:'科目名称'
+                                                                                   ,selectEvent:$parent.selectActCodeEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeActCodeEvent.bind($data,$data)">
+                                                                </my-inputselectbox>
+                                                            </td>
+                                                            <td width="120">
+                                                                <input type="text" placeholder="备注" class="form-control input-sm"
+                                                                       data-bind="value:Remarks,valueUpdate: 'afterkeydown'">
+                                                            </td>
+
+                                                            <td width="80">
+                                                                <select class="form-control input-xs"
+                                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />
+                                                            </td>
+
+                                                            <td width="80" data-bind="text:Creator"></td>
+                                                            <td width="80" data-bind="text:CreateDate"></td>
+                                                            <td width="80" data-bind="text:Updator"></td>
+                                                            <td width="80" data-bind="text:UpdateDate"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot></tfoot>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
 
                             <div class="row">
                                 <div class="col-sm-2">

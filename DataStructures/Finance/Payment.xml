@@ -108,6 +108,11 @@
           <ValidValue Name="NoPayment" Value="N" Description="无需支付"/>
         </ValidDataType>
       </Field>
+      
+       <!--支付方式（与用友同步）-->
+      <Field Name="PaymentCode" Description="支付方式代码" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="PaymentName" Description="支付方式名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
 
       <Field Name="Invoice" Description="是否需要开票" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Invoice" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emYesOrNo" Description="">

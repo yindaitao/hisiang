@@ -45,17 +45,17 @@ namespace SmartOffice.Models
         /// 简称
         /// </summary>
         System.String  ShortName { get; set; }
-
+        
         /// <summary>
         /// 业务伙伴编码
         /// </summary>
-        System.String BPCode { get; set; }
-
+        System.String  BPCode { get; set; }
+        
         /// <summary>
         /// 业务伙伴名称
         /// </summary>
-        System.String BPName { get; set; }
-
+        System.String  BPName { get; set; }
+        
         /// <summary>
         /// 财务系统类型
         /// </summary>
@@ -78,6 +78,11 @@ namespace SmartOffice.Models
         
         #endregion
         #region Collection
+		
+        /// <summary>
+        /// 支付方式明细集合
+        /// </summary>
+        IAccountingCompanyLines AccountingCompanyLines { get; }
 		
         #endregion
     }

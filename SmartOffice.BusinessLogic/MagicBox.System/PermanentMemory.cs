@@ -500,6 +500,8 @@ namespace MagicBox.BusinessLogic
                                     newObj.CostTypeCode = request.CostTypeCode;
                                     newObj.CostTypeType = request.CostTypeType;
                                     newObj.PayType = request.PayType;
+                                    //newObj.PaymentCode = request.PaymentName;
+                                    //newObj.PaymentName = request.PaymentName;
                                     newObj.Amount = request.Amount;
                                     newObj.BPCode = request.BPCode;
                                     newObj.Bank = request.Bank;

@@ -13,6 +13,39 @@ namespace SmartOffice.BusinessLogic
     public class AccountingCompanyManager: MasterData<IAccountingCompany>
     {
         /// <summary>
+        /// 获取记账公司的支付方式数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetPaymentList(WebApiRequest request, int currentUserId)
+        {
+            try
+            {
+                var parser = new BusinessObjectParser();
+                var cril = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "ACCode";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = cril.Conditions[0].ConditionValue;
+                con.Relationship = Relationship.AND;
+                var result = parser.Search<AccountingCompanyLine>(cri);
+
+                if (!result.ResultFlag)
+                {
+                    throw new Exception("查询数据异常:" + result.ResultMessage.ToString());
+                }
+                var counter = parser.SearchCounter<AccountingCompanyLine>(cri);
+                return new WebApiResponse() { RecordCount = counter, data = result.BusinessObjects.ToList() };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("异常:" + ex.Message.ToString());
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="EntityList"></param>
