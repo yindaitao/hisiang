@@ -266,6 +266,84 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
             //事件处理
             {
 
+                //打开详情
+                self.openDetail = function (value) {
+                    try {
+                        //ToDo
+                        app.loading(true);
+                        var args = {};
+                        //打开报销单，差旅报销单时使用的是DocEntry,所以先把BaseEntry的值赋给DocEntry
+                        value.DocEntry(value.BaseEntry());
+                        switch (value.BaseType()) {
+                            case "ReimbursementRequest":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "ReimbursementRequest",
+                                    BusinessObjectType: requirejs("ReimbursementRequestViewModel"),
+                                    html: "Views/ReimbursementRequest/ReimbursementRequest.html",
+                                    baseObject: value
+                                };
+                                break;
+                            case "Reimbursement":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Reimbursement",
+                                    BusinessObjectType: requirejs("ReimbursementViewModel"),
+                                    html: "Views/Reimbursement/Reimbursement.html",
+                                    baseObject: value
+                                };
+                                break;
+                            case "BusinessTravelRequest":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "BusinessTravelRequest",
+                                    BusinessObjectType: requirejs("BusinessTravelRequestViewModel"),
+                                    html: "Views/BusinessTravelRequest/BusinessTravelRequest.html",
+                                    baseObject: value
+                                };
+                                break;
+                            case "BusinessTravel":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "BusinessTravel",
+                                    BusinessObjectType: requirejs("BusinessTravelViewModel"),
+                                    html: "Views/BusinessTravel/BusinessTravel.html",
+                                    baseObject: value
+                                };
+                                break;
+                            case "RepaymentRequest":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "RepaymentRequest",
+                                    BusinessObjectType: requirejs("RepaymentRequestViewModel"),
+                                    html: "Views/RepaymentRequest/RepaymentRequest.html",
+                                    baseObject: value
+                                };
+                                break;
+                            case "Repayment":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Repayment",
+                                    BusinessObjectType: requirejs("RepaymentViewModel"),
+                                    html: "Views/Repayment/Repayment.html",
+                                    baseObject: value
+                                };
+                                break;
+
+                            default:
+                        }
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //删除事件
                 self.cancelEvent = function () {
                     try {
