@@ -639,7 +639,7 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/FI_Acco/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/V_FI_Acco/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     line.AcctCode(response.data[0].Code);
