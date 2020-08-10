@@ -348,7 +348,7 @@
                                                                 <td width="30" data-bind="text:$index()+1"></td>
                                                                 <td width="70" data-bind="text:BaseTypeName"></td>
                                                                 <td width="70">
-                                                                    <a href="#" data-bind="text:DocEntry"></a>
+                                                                    <a href="#" data-bind="text:$data.BaseEntry,click:$parent.openDetail"></a>
                                                                     <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-BaseOrder-'+($index()+1)
                                                                                    ,bindField:$data.BaseEntry
                                                                                    ,bindTitle:'选择单据'
