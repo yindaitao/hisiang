@@ -137,7 +137,7 @@ define(['Enumerator', 'FI_AccoModel','FI_AccoViewModel'],
                         models: self.FI_AccoList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.Conditions,
+                            Conditions: cons,
                             Sorts: [
                                 { FieldName: "Code", type: "Descending" }
                             ]
