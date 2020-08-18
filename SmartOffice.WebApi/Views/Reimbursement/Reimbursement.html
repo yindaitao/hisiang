@@ -17,14 +17,17 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:Reimbursement.Canceled()!=='Yes' -->
-                                <!--ko if:Reimbursement.IsJE()==='No' || (Reimbursement.IsJE()==='Yes' && !Common.Utilities.isEmpty(Reimbursement.JournalEntry()) ) -->
-                                <!--直接完结IsJE='Yes' JournalEntry=null 这种情况不显示-->
+                                <!--ko if:( (Reimbursement.IsJE()==='No' || (Reimbursement.IsJE()==='Yes' && !Common.Utilities.isEmpty(Reimbursement.JournalEntry()))) && (Reimbursement.FinalState() !== 'Yes') ) -->
+                                <!--付款单完结的IsJE='Yes' JournalEntry=null 这种情况不显示 -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Reimbursement.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
+                                <!--<span data-bind="text:Reimbursement.FinalState()"></span>-->
                                 <!-- /ko -->
                                 <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No') -->
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>-->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <!--ko if:Reimbursement.IsJE()==='No' --><!--记账后不能完结-->
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>-->
+                                <!-- /ko -->
                                 <!-- /ko -->
                                 <!-- ko if:(Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close'&&Reimbursement.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
