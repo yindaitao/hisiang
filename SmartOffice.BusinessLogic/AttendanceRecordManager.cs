@@ -847,7 +847,7 @@ namespace SmartOffice.BusinessLogic
             {
                 throw new Exception("请选择开始日期及结束日期");
             }
-            StringBuilder strSql = new StringBuilder();
+            /*StringBuilder strSql = new StringBuilder();
             var user = UserManager.GetUser(currentUserId);
             strSql.Append("EXEC P_GetUserAttendanceRecordDetailBySdateEdate  " + user.UserId + ",'" + Entity.Sdate + "','" + Entity.Edate + "'");
             var parser = new BusinessObjectParser();
@@ -856,8 +856,32 @@ namespace SmartOffice.BusinessLogic
             {
                 return new WebApiResponse() { RecordCount = 0, data = null };
             }
+
             List<AttendanceRecordTotalLine> list = DataTableExtensions.ToEntities<AttendanceRecordTotalLine>(ret);
-            return new WebApiResponse() { RecordCount = 1, data = list };
+*/
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "ARDate";
+            con.Operation = emOperateSymbol.GRATER_EQUAL;
+            con.ConditionValue = Entity.Sdate;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "ARDate";
+            con.Operation = emOperateSymbol.LESS_EQUAL;
+            con.ConditionValue = Entity.Edate;
+            con.Relationship = Relationship.AND;
+
+            con = cri.Conditions.New();
+            con.FieldName = "UserId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = currentUserId;
+            var parser = new BusinessObjectParser();
+            var ret = parser.Search<AttendanceRecordTotalLine>(cri);
+            if (!ret.ResultFlag)
+            {
+                throw new Exception(ret.ResultMessage.ToString());
+            }
+            return new WebApiResponse() { RecordCount = ret.BusinessObjects.ToList().Count, data = ret.BusinessObjects.ToList() };
         }
 
 
