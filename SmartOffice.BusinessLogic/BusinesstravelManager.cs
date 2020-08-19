@@ -165,11 +165,13 @@ namespace SmartOffice.BusinessLogic
                     payment.FinalState = Enumerator.emFinalState.Finish;
 
                     payment.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    payment.Remarks = Entity.Remarks;
 
                     PaymentLine line = new PaymentLine();
                     line.LineNum = 1;
                     line.BaseEntry = Entity.DocEntry.ToString();
                     line.BaseType = Entity.ObjectType;
+                    //line.DocNum = Entity.DocNum;
                     line.Amount = Entity.Amount;
 
                     payment.PaymentLines.Add(line);
