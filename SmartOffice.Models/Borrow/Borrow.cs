@@ -548,6 +548,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 财务凭证号
+        /// </summary>
+        [PropertyMapping(FieldName = "JournalEntry", DbType = typeof(String))]
+        public System.String JournalEntry
+        {
+            get { return this.GetPropertyValue<System.String>("JournalEntry"); }
+            set { this.SetPropertyValue<System.String>("JournalEntry", value); }
+        }
+
+        /// <summary>
         /// 冲销科目
         /// </summary>
         [PropertyMapping(FieldName = "WriteoffAco", DbType = typeof(String))]

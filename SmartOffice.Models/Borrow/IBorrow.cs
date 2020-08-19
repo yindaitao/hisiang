@@ -202,6 +202,11 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo IsJE { get; set; }
 
         /// <summary>
+        /// 财务凭证号
+        /// </summary>
+        System.String JournalEntry { get; set; }
+
+        /// <summary>
         /// 单据还款状态
         /// </summary>
         Enumerator.emItemStatus ItemStatus { get; set; }
