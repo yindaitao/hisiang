@@ -5,3 +5,11 @@
 .AccountingCompanyList-gridview {
     height:400px;
 }
+
+.AccountingCompanyLines-gridview {
+    height: 160px;
+}
+.BankList1-gridview {
+    width: 700px;
+    height: 160px;
+}

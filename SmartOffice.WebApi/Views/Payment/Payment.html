@@ -60,7 +60,7 @@
                                                 </div>
                                                 <div class="col-sm-7">
                                                     <div class="input-class">
-                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Payment.DocEntry,valueUpdate:'afterkeydown'" />
+                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Payment.DocNum,valueUpdate:'afterkeydown'" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -74,17 +74,7 @@
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-sm-4">
-                                                <div class="col-sm-5">
-                                                    <label class="control-label">流水号</label>
-                                                </div>
-                                                <div class="col-sm-7">
-                                                    <div class="input-class">
-                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="流水号" data-bind="value:Payment.DocSerialNo,valueUpdate:'afterkeydown'" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-8">
+                                            <div class="col-sm-5">
                                                 <div class="col-sm-5 text-right">
                                                     <label class="control-label">报销类型</label>
                                                 </div>
@@ -108,7 +98,7 @@
                                                                 data-bind="options:Enumerator.emShareType
                                                                 ,optionsText:'Name',optionsValue:'Code'
                                                                 ,value:Payment.ShareType
-                                                                ,optionsCaption:'请选择'" />
+                                                                ,optionsCaption:'请选择',enable:Payment.ReimbursementType()!=='Other'" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -134,6 +124,16 @@
                                                     <label class="control-label">支付方式</label>
                                                 </div>
                                                 <div class="col-sm-8">
+                                                    <!--与用友同步的支付方式-->
+                                                    <!--<div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Payment.PaymentName())}">
+                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                    ,bindField:Payment.PaymentName
+                                                    ,bindTitle:'支付方式'
+                                                    ,selectEvent:selectPaymentNameEvent.bind(Payment,Payment,null)
+                                                    ,changedEvent:changePaymentNameEvent.bind(Payment,Payment)">
+                                                                 </my-inputselectbox>
+                                                             </div>-->
+                                                    <!--原来的枚举支付方式-->
                                                     <div class="input-class">
                                                         <select class="form-control input-xs"
                                                                 data-bind="options:Enumerator.emPayType
@@ -496,7 +496,7 @@
                                         </div>
                                     </div>
 
-                                    
+
                                 </div>
                             </div>
 
@@ -570,44 +570,44 @@
                                 </div>
                             </div>
                         </div>
-                                    
-                                <hr />
-                                <div class="row">
-                                    <div class="col-sm-2">
-                                        <div class="col-sm-5">
-                                            <label class="control-label">创建人</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Payment.Creator,disable:true">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">创建时间</label>
-                                        </div>
-                                        <div class="col-sm-8">
-                                            <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Payment.CreateDate,disable:true">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-2">
-                                        <div class="col-sm-5">
-                                            <label class="control-label">修改人</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Payment.Updator,disable:true">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">修改时间</label>
-                                        </div>
-                                        <div class="col-sm-8">
-                                            <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Payment.UpdateDate,disable:true">
-                                        </div>
-                                    </div>
-                                </div>
 
+                        <hr />
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Payment.Creator,disable:true">
+                                </div>
                             </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Payment.CreateDate,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Payment.Updator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Payment.UpdateDate,disable:true">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
                 <div class="viewform-footer">
                     <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>

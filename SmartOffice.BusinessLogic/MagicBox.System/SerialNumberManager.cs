@@ -32,6 +32,12 @@ namespace MagicBox.BusinessLogic
             con.FieldName = "BusinessObjType";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = BusinessObjType;
+            con.Relationship = Relationship.OR;
+            var con1 = cri.Conditions.New();
+            con1.FieldName = "BusinessType";
+            con1.Operation = emOperateSymbol.EQUAL;
+            con1.ConditionValue = BusinessObjType;
+
             #endregion
             if (parser == null)
             {
@@ -45,17 +51,17 @@ namespace MagicBox.BusinessLogic
                     var obj = result.BusinessObjects.FirstOrDefault();
                     string NewSerialNumber = string.Empty;
                     string year = DateTime.Now.ToString("yy");
-                    //string month = DateTime.Now.ToString("MM");
                     if (obj.RefreshBy == SmartOffice.Enumerator.emRefreshBy.Year)
                     {
                         #region 生成新号-按年生成序列号
                         if (year != obj.Year)
                         {
-                            NewSerialNumber = obj.BusinessType + year + "1";
+                            string Number = "1";
+                            NewSerialNumber = obj.BusinessType + year + Number.ToString().PadLeft(obj.FormatCount, '0');
                         }
                         else
                         {
-                            NewSerialNumber = obj.BusinessType + obj.Year + obj.SerialNo;
+                            NewSerialNumber = obj.BusinessType + obj.Year + obj.SerialNo.ToString().PadLeft(obj.FormatCount, '0');
                         }
                         #endregion
                     }
@@ -90,6 +96,11 @@ namespace MagicBox.BusinessLogic
             con.PropertyName = "BusinessObjType";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = BusinessObjType;
+            con.Relationship = Relationship.OR;
+            var con1 = cri.Conditions.New();
+            con1.FieldName = "BusinessType";
+            con1.Operation = emOperateSymbol.EQUAL;
+            con1.ConditionValue = BusinessObjType;
             #endregion
             var result = parser.Search<ISerialNumber>(cri);
             int newNo;

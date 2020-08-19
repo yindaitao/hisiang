@@ -69,7 +69,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AccountingCompany\AccountingCompany.cs" />
+    <Compile Include="AccountingCompany\AccountingCompanyLine.cs" />
+    <Compile Include="AccountingCompany\AccountingCompanyLines.cs" />
     <Compile Include="AccountingCompany\IAccountingCompany.cs" />
+    <Compile Include="AccountingCompany\IAccountingCompanyLine.cs" />
+    <Compile Include="AccountingCompany\IAccountingCompanyLines.cs" />
     <Compile Include="Area\Area.cs" />
     <Compile Include="Area\IArea.cs" />
     <Compile Include="AttendanceRecord\AttendanceRecord.cs" />
@@ -560,6 +564,8 @@
     <Compile Include="Vat\Vat.cs" />
     <Compile Include="VehicleManagement\IVehicleManagement.cs" />
     <Compile Include="VehicleManagement\VehicleManagement.cs" />
+    <Compile Include="V_FI_Acco\V_FI_Acco.cs" />
+    <Compile Include="V_FI_Acco\IV_FI_Acco.cs" />
     <Compile Include="V_FI_FinModel\IV_FI_FinModel_Posting.cs" />
     <Compile Include="V_FI_FinModel\IV_FI_FinModel_Postings.cs" />
     <Compile Include="V_FI_FinModel\V_FI_FinModel.cs" />

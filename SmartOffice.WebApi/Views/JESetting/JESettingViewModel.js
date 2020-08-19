@@ -572,7 +572,7 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/FI_Acco/GetRecords",
+                                url: "api/V_FI_Acco/GetRecords",
                                 isSingle: true,
                                 title: "科目",
                                 searchField: "代码",
@@ -587,7 +587,7 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.Code = ko.observable(entity.Code);
-                                    myself.Name = ko.observable(entity.Name);
+                                    myself.Name = ko.observable(entity.FullName);
                                     myself.ActProj = ko.observable(entity.ActProj);
                                 },
                                 searchCriteria: {
@@ -639,11 +639,11 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/FI_Acco/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/V_FI_Acco/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     line.AcctCode(response.data[0].Code);
-                                    line.AcctName(response.data[0].Name);
+                                    line.AcctName(response.data[0].FullName);
                                 } else {
                                     self.selectActCodeEvent(line, conditions);
                                 }

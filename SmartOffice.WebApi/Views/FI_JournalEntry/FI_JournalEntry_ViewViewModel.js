@@ -545,7 +545,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     conds = conditions;
                                 }
                                 var args = {
-                                    url: "api/FI_Acco/GetRecords",
+                                    url: "api/V_FI_Acco/GetRecords",
                                     isSingle: true,
                                     title: "科目",
                                     searchField: "代码",
@@ -563,6 +563,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         myself.Name = ko.observable(entity.Name);
                                         myself.ActProj = ko.observable(entity.ActProj);
                                         myself.Final = ko.observable(entity.Final);
+                                        myself.FullName = ko.observable(entity.FullName);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
@@ -577,6 +578,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         }
                                         line.ActCode(selectedData.Code);
                                         line.ActName(selectedData.Name);
+                                        line.ActFullName(selectedData.FullName);
                                         line.IsPrj(selectedData.ActProj);
                                         if (selectedData.ActProj === 'Yes') {
                                             app.message("是否清空辅助项？", "YesNo", function (result) {
@@ -630,7 +632,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         Conditions: conditions,
                                     },
                                 };
-                                var response = Common.Utilities.ajaxAsync("api/FI_Acco/GetRecords", criteria);
+                                var response = Common.Utilities.ajaxAsync("api/V_FI_Acco/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
                                     if (response.RecordCount === 1) {
                                         if (response.data[0].Final !== 'Yes') {
@@ -639,6 +641,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         }
                                         line.ActCode(response.data[0].Code);
                                         line.ActName(response.data[0].Name);
+                                        line.ActFullName(response.data[0].FullName);
                                     } else {
                                         self.selectActCodeEvent(line, conditions);
                                     }

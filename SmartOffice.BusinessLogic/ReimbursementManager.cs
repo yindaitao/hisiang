@@ -214,11 +214,11 @@ namespace SmartOffice.BusinessLogic
                     Payment payment = new Payment();
                     #region 序列号
                     var serial = new SerialNumberManager();
-                    var serialResult = serial.GetDocSerialNumber(payment.ObjectType, parser);
+                    var serialResult = serial.GetDocSerialNumber("CN", parser);
                     if (serialResult.RecordCount == 1)
                     {
-                        payment.DocSerialNo = serialResult.data.ToString();
-                        var saveSerial = serial.SaveDocSerialNumber(parser, payment.ObjectType, payment.DocSerialNo);
+                        payment.DocNum = serialResult.data.ToString();
+                        var saveSerial = serial.SaveDocSerialNumber(parser, "CN", payment.DocNum);
                     }
                     #endregion
                     payment.DocDate = DateTime.Now;
@@ -226,13 +226,13 @@ namespace SmartOffice.BusinessLogic
                     //payment.ReimbursementType = Entity.ReimbursementType;
                     //payment.ShareType = Entity.ShareType;
                     payment.PayType = Entity.PayType;
-                    payment.Invoice = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    payment.Invoice = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
                     payment.Amount = Entity.Amount;
                     payment.InvCompanyId = Entity.InvCompanyId;
                     payment.InvOrganizationCode = Entity.InvOrganizationCode;
                     payment.PaymentType = Entity.PaymentType;
-                    payment.BaseEntry = "-1";
-                    payment.BaseType = "Cash";
+                    payment.BaseEntry = Entity.DocEntry.ToString();
+                    payment.BaseType = Entity.ObjectType;
                     payment.VoucherNo = Entity.VoucherNo;
                     payment.PayDate = Entity.PayDate;
                     payment.BankCode = Entity.BankCode;

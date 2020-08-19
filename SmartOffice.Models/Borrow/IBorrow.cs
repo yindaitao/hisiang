@@ -202,6 +202,11 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo IsJE { get; set; }
 
         /// <summary>
+        /// 财务凭证号
+        /// </summary>
+        System.String JournalEntry { get; set; }
+
+        /// <summary>
         /// 单据还款状态
         /// </summary>
         Enumerator.emItemStatus ItemStatus { get; set; }
@@ -210,12 +215,6 @@ namespace SmartOffice.Models
         /// 冲销科目
         /// </summary>
         System.String WriteoffAco { get; set; }
-
-        /// <summary>
-        /// 序列号
-        /// </summary>
-        System.String DocSerialNo { get; set; }
-
         #endregion
         #region Collection
 

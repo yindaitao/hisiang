@@ -4,11 +4,12 @@
     paths: {
         Enumerator: "Common/Enumerator",
         AccountingCompanyModel: "Views/Models/AccountingCompanyModel",
-        JESettingViewModel: "Views/JESetting/JESettingViewModel"
+        JESettingViewModel: "Views/JESetting/JESettingViewModel",
+        BankModel: "Views/Models/BankModel",
     }
 });
-define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel'],
-    function (Enumerator, AccountingCompanyModel, JESettingViewModel) {
+define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel'],
+    function (Enumerator, AccountingCompanyModel, JESettingViewModel, BankModel) {
         var AccountingCompanyViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -18,8 +19,16 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel'],
 
             //业务Model
             var myModel = new AccountingCompanyModel();
-            //收款核销
+            //记账公司主表
             self.AccountingCompany = new myModel.AccountingCompany({});
+
+            //列表1【支付方式明细】
+            self.AccountingCompanyLineGridView = new MagicBox.GridView();
+            var myBankModel = new BankModel();
+            //列表（银行信息）
+            self.BankGridView = new MagicBox.GridView();
+
+            self.BankList = ko.observableArray();
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -31,6 +40,28 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel'],
             self.initialize = function () {
                 try {
                     app.loading(false);
+                    //gridView 初始化
+                    {
+                        //gridView1 初始化【支付方式明细】
+                        self.AccountingCompanyLineGridView.initializer({
+                            objectName: "AccountingCompanyLineGridView",
+                            tableId: self.modelId + "-gridview",
+                            isNavigator: false,
+                            model: myModel.AccountingCompanyLine,
+                            models: self.AccountingCompany.AccountingCompanyLines,
+                        });
+
+                        //gridView 初始化
+                        self.BankGridView.initializer({
+                            objectName: "BankGridView",
+                            tableId: self.modelId + "-gridview2",
+                            model: myBankModel.Bank,
+                            models: self.BankList
+                        });
+
+                        console.log(self.BankGridView);
+                    }
+
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
@@ -54,6 +85,18 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel'],
                                     Common.Utilities.ajax("api/AccountingCompany/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.AccountingCompany, response.data[0], self.AccountingCompany);
+                                            //gridView 加载数据
+                                            self.BankGridView.dataLoading({
+                                                url: "api/Bank/GetRecords",
+                                                model: myBankModel.Bank,
+                                                models: self.BankList,
+                                                data: {
+                                                    LoadChildren: "NoLoad",
+                                                    Conditions: [
+                                                        { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: options.baseObject.ACCode(), Relationship: "AND" }
+                                                    ]
+                                                }
+                                            });
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -65,7 +108,8 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel'],
                     }
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        if (flagData() === true) {
+                        var State = self.AccountingCompanyLineGridView.loading();
+                        if (flagData() === true && State === false) {
                             app.loading(false);
                         }
                         else {
@@ -136,6 +180,10 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel'],
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
+                        //子对象删除行处理
+                        DeleteDataList.forEach(function (line) {
+                            self.AccountingCompany.AccountingCompanyLines().push(line);
+                        });
                         app.loading(true);
                         if (Common.Utilities.isEmpty(self.AccountingCompany.ACCode())) {
                             app.message("请输入编码");
@@ -151,15 +199,13 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel'],
                                 if (response.RecordCount >= 1) {
 
                                     Common.Utilities.InitNewObject(myModel.AccountingCompany, response.data, self.AccountingCompany);
-                                    if (options.Method === "Search") {
+
+                                    Common.Utilities.ajax("api/Bank/Save", ko.toJSON(cacheArr), function (response) {
+                                        console.log("保存成功!");
                                         app.loading(false);
-                                        self.isSave(false);
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.AccountingCompany(response.data));
-                                        self.isSave(false);
-                                    }
-                                    toastr.success('保存成功!');
+                                    }, function (error) {
+                                        app.message(error);
+                                    });
                                     self.closing();
                                     app.loading(false);
                                     if (options.callback) {
@@ -197,6 +243,129 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel'],
                             }
                         };
                         Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+            }
+
+            //gridview(报销费用)添加行删除行处理
+            {
+                //被删除行的集合
+                var DeleteDataList = [];
+
+                //添加行
+                self.newLineEvent = function () {
+                    try {
+                        self.AccountingCompanyLineGridView.addRow({
+                            ACCode: self.AccountingCompany.ACCode(),
+                            LineNum: Common.Utilities.GetNextLineNum(self.AccountingCompany.AccountingCompanyLines().concat(DeleteDataList)),
+                            VisibleOrder: Common.Utilities.GetNextLineNum(self.AccountingCompany.AccountingCompanyLines().concat(DeleteDataList)),
+                            PaymentCode: "",
+                            PaymentName: "",
+                            UIStatus: "New",
+                            ObjectType: "AccountingCompany"
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //删除行
+                self.deleteLineEvent = function () {
+                    try {
+                        var line = self.AccountingCompanyLineGridView.selectedRow;
+                        if (Common.Utilities.isEmpty(line)) {
+                            app.message("未选中任何行");
+                            return;
+                        }
+                        //新添加的行可以直接删除，不需要传到后台
+                        if (line.UIStatus() !== "New") {
+                            line.UIStatus("Delete");
+                            DeleteDataList.push(line);
+                            self.AccountingCompany.UIStatus("Modify");
+                        }
+                        self.isSave(true);
+                        self.AccountingCompanyLineGridView.deleteRow();
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+            }
+
+            //gridview(银行信息)添加行删除行处理
+            {
+                //被删除行的集合
+                var DeleteDataList2 = [];
+                //添加银行信息事件
+                self.newBankEvent = function () {
+                    try {
+                        self.BankGridView.addRow({
+                            Code: null,
+                            Name: null,
+                            IsPettyCash: "No",
+                            CreatorId: app.user.userId(),
+                            Creator: app.user.userName(),
+                            CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                            Remarks: null,
+                            UIStatus: "New",
+                            CompanyId: app.user.company(),
+                            Activated: "Yes"
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //删除行
+                self.deleteBankEvent = function () {
+                    try {
+                        var line = self.BankGridView.selectedRow;
+                        if (Common.Utilities.isEmpty(line)) {
+                            app.message("未选中任何行");
+                            return;
+                        }
+                        //新添加的行可以直接删除，不需要传到后台
+                        if (line.UIStatus() !== "New") {
+                            line.UIStatus("Delete");
+                            DeleteDataList2.push(line);
+                            self.AccountingCompany.UIStatus("Modify");
+                        }
+                        Common.Utilities.ajax("api/Bank/Save", ko.toJSON(DeleteDataList2), function (response) {
+                            self.BankGridView.refresh();
+                            toastr.success('删除成功!');
+                            app.loading(false);
+                            self.isSave(false);
+                        }, function (error) {
+                            app.message(error);
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //保存事件
+                self.saveBankEvent = function () {
+                    try {
+                        app.loading(true);
+                        var handleDataList = [];
+                        for (var i in self.BankList()) {
+                            var line = self.BankList()[i];
+                            if (line.UIStatus() === "New" || line.UIStatus === "Modify") {
+
+                                handleDataList.push(line);
+                            }
+                        }
+
+                        Common.Utilities.ajax("api/Bank/Save", ko.toJSON(handleDataList), function (response) {
+
+                            self.BankGridView.refresh();
+
+                            app.loading(false);
+                            toastr.success('保存成功!');
+                        }, function (error) {
+                            app.message(error);
+                        });
                     } catch (e) {
                         app.message(e);
                     }
@@ -306,6 +475,207 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel'],
                     }
                 };
             }
+
+            /////////////科目///////////////////////////////////////////////////////
+            {
+                //科目
+                self.selectActCodeEvent = function (line, conditions) {
+                    try {
+                        if (Common.Utilities.isEmpty(line.InvCompanyId)) {
+                            app.message('请选择记账公司');
+                            return;
+                        }
+                        var conds = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: line.InvCompanyId, Relationship: "AND", },
+                        ];
+                        if (conditions) {
+                            conds = conditions;
+                        }
+                        var args = {
+                            url: "api/FI_Acco/GetRecords",
+                            isSingle: true,
+                            title: "科目",
+                            searchField: "代码",
+                            primaryKey: "Code",
+                            init: {
+                                fields: [
+                                    { name: "Code", description: "代码", width: 80 },
+                                    { name: "Name", description: "名称", width: 250 },
+                                ]
+                            },
+                            model: function (entity) {
+                                var myself = this;
+                                myself.Choosed = ko.observable(false);
+                                myself.Code = ko.observable(entity.Code);
+                                myself.Name = ko.observable(entity.Name);
+                                myself.ActProj = ko.observable(entity.ActProj);
+                            },
+                            searchCriteria: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds
+                            },
+                            selectedCallBack: function (selectedData) {
+                                line.ActCode = selectedData.Code;
+                                line.ActName = selectedData.Name;
+                                //if (line.isCashFlow() === 'Yes') {
+                                //    self.showCashFlowEvent(line);
+                                //}
+
+                            },
+                            noSelectedValueCallBack: function () {
+                                if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    line.ActCode = null;
+                                    line.ActName = null;
+                                }
+                            }
+                        };
+                        Common.ChooseFormList.show(app, args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //值改变时触发
+                self.changeActCodeEvent = function (line, value) {
+                    try {
+                        if (Common.Utilities.isEmpty(value)) {
+                            line.ActCode = null;
+                            line.ActName = null;
+                            return;
+                        }
+                        app.loading(true);
+                        var conditions = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: line.InvCompanyId, Relationship: "AND", },
+                            { FieldName: "Code", Operation: "EQUAL", ConditionValue: value, Relationship: "OR", BracketOpenNum: 1 },
+                            { FieldName: "Name", Operation: "EQUAL", ConditionValue: value, Relationship: "AND", BracketCloseNum: 1 }
+                        ];
+                        //获取执行人
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conditions,
+                            },
+                        };
+                        var response = Common.Utilities.ajaxAsync("api/FI_Acco/GetRecords", criteria);
+                        if (response.RecordCount >= 1) {
+                            if (response.RecordCount === 1) {
+                                line.ActCode = response.data[0].Code;
+                                line.ActName = response.data[0].Name;
+                            } else {
+                                self.selectActCodeEvent(line, conditions);
+                            }
+                        } else {
+                            line.ActCode = null;
+                            line.ActName = null;
+                            app.message("您输入的值不存在，请重新输入");
+                        }
+                    }
+                    catch (e) {
+                        app.message(e);
+                    } finally {
+                        app.loading(false);
+                    }
+                }
+            }
+
+            /////////////记账公司/////////////////////////////////////////////////////////
+            {
+                //记账公司
+                self.selectInvCompanyEvent = function (obj, conditions) {
+                    try {
+                        var conds = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                        ];
+                        if (conditions) {
+                            conds = conditions;
+                        }
+                        var args = {
+                            url: "api/AccountingCompany/GetRecords",
+                            isSingle: true,
+                            title: "记账公司",
+                            searchField: "记账公司名称",
+                            primaryKey: "ACName",
+                            init: {
+                                fields: [
+                                    { name: "ShortName", description: "简称", width: 100 },
+                                    { name: "ACName", description: "记账公司名称", width: 250 },
+                                    { name: "FSType", description: "财务系统", width: 100 }
+                                ]
+                            },
+                            model: function (entity) {
+                                var myself = this;
+                                myself.Choosed = ko.observable(false);
+                                myself.ACCode = ko.observable(entity.ACCode);
+                                myself.ACName = ko.observable(entity.ACName);
+                                myself.ShortName = ko.observable(entity.ShortName);
+                                myself.FSType = ko.observable(entity.FSType);
+                            },
+                            searchCriteria: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds
+                            },
+                            selectedCallBack: function (selectedData) {
+                                obj.InvCompanyId(selectedData.ACCode);
+                                obj.InvCompanyName(selectedData.ACName);
+                            },
+                            noSelectedValueCallBack: function () {
+                                if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    obj.InvCompanyId(null);
+                                    obj.InvCompanyName(null);
+                                }
+                            }
+                        };
+                        Common.ChooseFormList.show(app, args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //值改变时触发
+                self.changeInvCompanyEvent = function (obj, value) {
+                    try {
+                        if (Common.Utilities.isEmpty(value)) {
+                            obj.InvCompanyId(null);
+                            obj.InvCompanyName(null);
+                            return;
+                        }
+                        app.loading(true);
+                        var conditions = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            { FieldName: "ACName", Operation: "CONTAIN", ConditionValue: value }
+                        ];
+                        //获取执行人
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conditions,
+                            },
+                        };
+                        var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetRecords", criteria);
+                        if (response.RecordCount >= 1) {
+                            if (response.RecordCount === 1) {
+                                obj.InvCompanyId(response.data[0].ACCode);
+                                obj.InvCompanyName(response.data[0].ACName);
+                            } else {
+                                self.selectInvCompanyEvent(obj, conditions);
+                            }
+                        } else {
+                            obj.InvCompanyId(null);
+                            obj.InvCompanyName(null);
+                            app.message("您输入的值不存在，请重新输入");
+                        }
+                    }
+                    catch (e) {
+                        app.message(e);
+                    } finally {
+                        app.loading(false);
+                    }
+                }
+            }
         };
-        return AccountingCompanyViewModel;
+        return AccountingCompanyViewModel; 
     });

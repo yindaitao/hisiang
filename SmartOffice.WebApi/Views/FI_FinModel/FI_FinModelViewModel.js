@@ -839,7 +839,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/FI_Acco/GetRecords",
+                                url: "api/V_FI_Acco/GetRecords",
                                 isSingle: true,
                                 title: "科目",
                                 searchField: "名称",
@@ -855,6 +855,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.Code = ko.observable(entity.Code);
                                     myself.Name = ko.observable(entity.Name);
+                                    myself.ActFullName = ko.observable(entity.FullName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -863,6 +864,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.ActCode(selectedData.Code);
                                     obj.ActName(selectedData.Name);
+                                    obj.ActFullName(selectedData.ActFullName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -901,11 +903,12 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/FI_Acco/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/V_FI_Acco/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     obj.ActCode(response.data[0].Code);
                                     obj.ActName(response.data[0].Name);
+                                    obj.ActFullName(response.data[0].ActFullName);
                                 } else {
                                     self.selectActCodeEvent(obj, conditions);
                                 }
@@ -1189,7 +1192,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     conds = conditions;
                                 }
                                 var args = {
-                                    url: "api/FI_Acco/GetRecords",
+                                    url: "api/V_FI_Acco/GetRecords",
                                     isSingle: true,
                                     title: "科目",
                                     searchField: "代码",
@@ -1205,6 +1208,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                         myself.Choosed = ko.observable(false);
                                         myself.Code = ko.observable(entity.Code);
                                         myself.Name = ko.observable(entity.Name);
+                                        myself.ActFullName = ko.observable(entity.ActFullName);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
@@ -1213,7 +1217,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     selectedCallBack: function (selectedData) {
                                         line.ActCode(selectedData.Code);
                                         line.ActName(selectedData.Name);
-                                        line.ActView(selectedData.Name);
+                                        line.ActFullName(selectedData.ActFullName);
+                                        line.ActView(selectedData.ActFullName);
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1254,18 +1259,20 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                         Conditions: conditions,
                                     },
                                 };
-                                var response = Common.Utilities.ajaxAsync("api/FI_Acco/GetRecords", criteria);
+                                var response = Common.Utilities.ajaxAsync("api/V_FI_Acco/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
                                     if (response.RecordCount === 1) {
                                         line.ActCode(response.data[0].Code);
                                         line.ActName(response.data[0].Name);
-                                        line.ActView(response.data[0].Name);
+                                        line.ActFullName(response.data[0].ActFullName);
+                                        line.ActView(response.data[0].ActFullName);
                                     } else {
                                         self.selectLineActEvent(line, conditions);
                                     }
                                 } else {
                                     line.ActCode(null);
                                     line.ActName(null);
+                                    line.ActFullName(null);
                                     line.ActView(null);
                                     app.message("您输入的值不存在，请重新输入");
                                 }

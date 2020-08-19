@@ -117,6 +117,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.BusinessTravelRequest, "", self.BusinessTravelRequest);
+                                    OpenBorrow(self.BusinessTravelRequest.CreatorId());
                                     borrowBalanceflagData(true);
                                     flagData(true);
                                 }
@@ -240,6 +241,17 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 }
             };
 
+            var OpenBorrow = function (val) {
+                var Creator = val.toString();
+                //获取借款余额
+                Common.Utilities.ajax("api/Borrow/GetBorrowBalance", Creator, function (response) {
+                    self.borrowBalance(response.data);
+                    borrowBalanceflagData(true);
+                }, function (error) {
+                    app.message(error);
+                });
+            }
+
             var dataloading = function (value) {
                 var docEntry = value ? value : options.baseObject.DocEntry();
                 var criteria = {
@@ -252,14 +264,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 };
                 Common.Utilities.ajax("api/BusinessTravelRequest/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
-                        var Creator = response.data[0].CreatorId.toString();
-                        //获取借款余额
-                        Common.Utilities.ajax("api/Borrow/GetBorrowBalance", Creator, function (response) {
-                            self.borrowBalance(response.data);
-                            borrowBalanceflagData(true);
-                        }, function (error) {
-                            app.message(error);
-                        });
+                        OpenBorrow(response.data[0].CreatorId);
                         Common.Utilities.InitNewObject(myModel.BusinessTravelRequest, response.data[0], self.BusinessTravelRequest);
                     }
                     flagData(true);

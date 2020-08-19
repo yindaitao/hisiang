@@ -266,6 +266,84 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
             //事件处理
             {
 
+                //打开详情
+                self.openDetail = function (value) {
+                    try {
+                        //ToDo
+                        app.loading(true);
+                        var args = {};
+                        //打开报销单，差旅报销单时使用的是DocEntry,所以先把BaseEntry的值赋给DocEntry
+                        value.DocEntry(value.BaseEntry());
+                        switch (value.BaseType()) {
+                            case "ReimbursementRequest":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "ReimbursementRequest",
+                                    BusinessObjectType: requirejs("ReimbursementRequestViewModel"),
+                                    html: "Views/ReimbursementRequest/ReimbursementRequest.html",
+                                    baseObject: value
+                                };
+                                break;
+                            case "Reimbursement":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Reimbursement",
+                                    BusinessObjectType: requirejs("ReimbursementViewModel"),
+                                    html: "Views/Reimbursement/Reimbursement.html",
+                                    baseObject: value
+                                };
+                                break;
+                            case "BusinessTravelRequest":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "BusinessTravelRequest",
+                                    BusinessObjectType: requirejs("BusinessTravelRequestViewModel"),
+                                    html: "Views/BusinessTravelRequest/BusinessTravelRequest.html",
+                                    baseObject: value
+                                };
+                                break;
+                            case "BusinessTravel":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "BusinessTravel",
+                                    BusinessObjectType: requirejs("BusinessTravelViewModel"),
+                                    html: "Views/BusinessTravel/BusinessTravel.html",
+                                    baseObject: value
+                                };
+                                break;
+                            case "RepaymentRequest":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "RepaymentRequest",
+                                    BusinessObjectType: requirejs("RepaymentRequestViewModel"),
+                                    html: "Views/RepaymentRequest/RepaymentRequest.html",
+                                    baseObject: value
+                                };
+                                break;
+                            case "Repayment":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Repayment",
+                                    BusinessObjectType: requirejs("RepaymentViewModel"),
+                                    html: "Views/Repayment/Repayment.html",
+                                    baseObject: value
+                                };
+                                break;
+
+                            default:
+                        }
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //删除事件
                 self.cancelEvent = function () {
                     try {
@@ -304,6 +382,20 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                         return false;
                                     }
                                 }
+                                if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
+                                    if (Common.Utilities.isEmpty(self.Payment.PaymentCode())) {
+                                        app.message("请选择支付方式");
+                                        return false;
+                                    }
+                                }
+                                if (Common.Utilities.isEmpty(self.Payment.InvCompanyId())) {
+                                    app.message("请选择记账公司");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Payment.InvOrganizationCode())) {
+                                    app.message("请选择所属部门");
+                                    return false;
+                                }
                                 //if (self.Payment.ReimbursementType() === "Share") {
                                 //    if (self.Payment.PaymentDividingLines().length <= 0) {
                                 //        app.message("请添加分摊明细");
@@ -338,7 +430,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             //    return false;
                             //}
                             if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
-                                if (Common.Utilities.isEmpty(self.Payment.PayType())) {
+                                if (Common.Utilities.isEmpty(self.Payment.PaymentCode())) {
                                     app.message("请选择支付方式");
                                     return false;
                                 }
@@ -1851,6 +1943,100 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     }
                 }
 
+                /////////////支付方式////////////////////////////////////////////////////
+                {
+                    //支付方式
+                    self.selectPaymentNameEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "ACCode", Operation: "EQUAL", ConditionValue: self.Payment.InvCompanyId(), Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/AccountingCompany/GetPaymentList",
+                                isSingle: true,
+                                title: "支付方式",
+                                searchField: "支付方式",
+                                primaryKey: "PaymentName",
+                                init: {
+                                    fields: [
+                                        { name: "PaymentCode", description: "支付方式编码", width: 110 },
+                                        { name: "PaymentName", description: "支付方式名称", width: 110 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.PaymentCode = ko.observable(entity.PaymentCode);
+                                    myself.PaymentName = ko.observable(entity.PaymentName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    console.log(obj);
+                                    obj.PaymentCode(selectedData.PaymentCode);
+                                    obj.PaymentName(selectedData.PaymentName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.PaymentCode(null);
+                                        obj.PaymentName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changePaymentNameEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.PaymentCode(null);
+                                obj.PaymentName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "ACCode", Operation: "EQUAL", ConditionValue: self.Payment.InvCompanyId(), Relationship: "AND" },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetPaymentList", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.PaymentCode(response.data[0].PaymentCode);
+                                    obj.PaymentName(response.data[0].PaymentName);
+                                } else {
+                                    self.selectContractNameEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.PaymentCode(null);
+                                obj.PaymentName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
                 ////////////银行//////////////////////////////////////////////////////////
                 {
                     //获取银行
@@ -1864,6 +2050,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
 
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Payment.InvCompanyId(), Relationship: "AND" },//记账公司
                             ];
 
                             if (self.Payment.PaymentType() === "Company") {
@@ -1953,6 +2140,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Payment.InvCompanyId(), Relationship: "AND" },//记账公司
                                 { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND" },
                             ];
                             //判断是否是备用金借款

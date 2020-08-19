@@ -25,7 +25,6 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent ,enable:isSave">付 款</button>
                                 <!-- /ko -->
                                 <!-- ko if:(Payment.Closed()==='Yes' && Payment.DocStatus()==='Close'&&Payment.Canceled()==='No') -->
-
                                 <!-- ko if:!Common.Utilities.isEmpty(Payment.JournalEntry()) || (Common.Utilities.isEmpty(Payment.JournalEntry()) && Payment.IsJE() === 'No') -->
                                 <!--记账了，但没有财务凭证号，说明是业务单直接完结记账的，就不显示了-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Payment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
@@ -68,7 +67,7 @@
                                             </div>
                                             <div class="col-sm-7">
                                                 <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Payment.DocEntry,valueUpdate:'afterkeydown'" />
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Payment.DocNum,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
                                         </div>
@@ -113,6 +112,19 @@
                                         </div>
                                     </div>-->
                                     <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">记账公司</label>
+                                        </div>
+                                        <div class="col-sm-10" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Payment.InvCompanyId())}">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:Payment.InvCompanyName
+                                                               ,bindTitle:'记账公司'
+                                                               ,selectEvent:selectCompanyEvent.bind(Payment,Payment,null)
+                                                               ,changedEvent:changeCompanyEvent.bind(Payment,Payment)">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                    <div class="row">
                                         <!--<div class="col-sm-5">
                                             <div class="col-sm-5">
                                                 <label class="control-label">费用类型</label>
@@ -128,35 +140,31 @@
                                                 </div>
                                             </div>
                                         </div>-->
-                                        <div class="col-sm-5">
-                                            <div class="col-sm-5">
+                                        <div class="col-sm-12">
+                                            <div class="col-sm-2">
                                                 <label class="control-label">支付方式</label>
                                             </div>
-                                            <div class="col-sm-7">
-                                                <div class="input-class">
+                                            <div class="col-sm-10">
+                                                <!--与用友同步的支付方式-->
+                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Payment.PaymentName())}">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                ,bindField:Payment.PaymentName
+                                                ,bindTitle:'支付方式'
+                                                ,selectEvent:selectPaymentNameEvent.bind(Payment,Payment,null)
+                                                ,changedEvent:changePaymentNameEvent.bind(Payment,Payment)">
+                                                    </my-inputselectbox>
+                                                </div>
+                                                <!--<div class="input-class">
                                                     <select class="form-control input-xs"
                                                             data-bind="options:Enumerator.emPayType
                                                         ,optionsText:'Name',optionsValue:'Code'
                                                         ,value:Payment.PayType
                                                         ,optionsCaption:'请选择'" />
-                                                </div>
+                                                </div>-->
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">记账公司</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                               ,bindField:Payment.InvCompanyName
-                                                               ,bindTitle:'记账公司'
-                                                               ,selectEvent:selectCompanyEvent.bind(Payment,Payment,null)
-                                                               ,changedEvent:changeCompanyEvent.bind(Payment,Payment)">
-                                            </my-inputselectbox>
-                                        </div>
-                                    </div>
                                     <div class="row">
                                         <div class="col-sm-2">
                                             <label class="control-label">所属部门</label>
@@ -222,16 +230,6 @@
                                     <!-- /ko -->
                                 </div>
                                 <div class="col-sm-6">
-                                    <div class="row">
-                                        <div class="col-sm-4 col-sm-offset-3">
-                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-Invoice'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:Payment.Invoice
-                                                      ,bindTitle:'是否需要开票'
-                                                      ,enable:OrderDisable()===false">
-                                            </my-inputcheckbox>
-                                        </div>
-                                    </div>
                                     <!-- ko if:Payment.Amount() > 0 -->
                                     <div class="row">
                                         <div class="col-sm-4 text-right">
@@ -313,108 +311,6 @@
                                     </div>
                                     <!-- /ko -->
                                     <!-- /ko -->
-                                    <!--ko if:Payment.Invoice()==='Yes'-->
-                                    <div class="row">
-                                        <div class="col-sm-3 col-sm-offset-2">
-                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-InvoiceFirst'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:Payment.InvoiceFirst
-                                                      ,bindTitle:'先款后票'
-                                                      ,enable:OrderDisable()===false">
-                                            </my-inputcheckbox>
-                                        </div>
-                                        <!--ko if:Payment.InvoiceFirst()==='Yes' &&  Common.Utilities.isEmpty(Payment.InvoiceNo())-->
-                                        <div class="col-sm-3">
-                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsWaitInvoice'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:Payment.IsWaitInvoice
-                                                      ,bindTitle:'后补发票'
-                                                      ,enable:OrderDisable()===false">
-                                            </my-inputcheckbox>
-                                        </div>
-                                        <!-- /ko -->
-                                        <div class="col-sm-4">
-                                            <!--ko if:Common.Utilities.isEmpty(Payment.Enclosure()) -->
-                                            <div class="col-sm-6">
-                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'}"
-                                                           params="element:'HtmlStringTemplate-upload'
-                                                                           ,title:'上传发票'
-                                                                           ,uploadType:'invoice'
-                                                                           ,autoClosedUploadForm:true
-                                                                           ,successCallback:uploadInvoiceComplatedEvent.bind(Payment,Payment)
-                                                                           ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')">
-                                                </my-upload>
-                                            </div>
-                                            <div class="col-sm-5">
-                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'}"
-                                                           params="element:'HtmlStringTemplate-upload'
-                                                                           ,title:'手机上传'
-                                                                           ,buttonClickEvent:showUploaderQRCodeEvent.bind(Payment,Payment)
-                                                                           ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')">
-                                                </my-upload>
-                                            </div>
-                                            <!-- /ko -->
-                                            <!--ko if:Common.Utilities.isEmpty(Payment.Enclosure())===false -->
-                                            <my-fileuri params="element:'HtmlStringTemplate-fileuri',
-                                                                                                bindFileName:Payment.EnclosureName,
-                                                                                                bindFilePath:Payment.Enclosure">
-                                            </my-fileuri>
-                                            <!-- /ko -->
-                                        </div>
-                                    </div>
-                                    <div class="row text-right">
-                                        <div class="row">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">发票类型</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <div class="input-class">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                           ,bindField:Payment.VatName
-                                                                           ,bindTitle:'发票类型'
-                                                                           ,selectEvent:selectedVatEvent.bind(Payment,Payment,null)
-                                                                           ,changedEvent:changeVatEvent.bind(Payment,Payment)
-                                                                           ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')">
-                                                    </my-inputselectbox>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-2">
-                                                <input class="form-control input-text input-xs" placeholder="税率"
-                                                       data-bind="value:Payment.VatRate,valueUpdate:'afterkeydown'
-                                                           ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')" />
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">发票日期</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <div>
-                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-InvoiceDate'
-                                                                     ,bindField:Payment.InvoiceDate
-                                                                     ,bindTitle:'发票日期'
-                                                                     ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')">
-                                                    </my-inputdatebox>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-2">
-                                                <input class="form-control input-text input-xs" placeholder="单据张数"
-                                                       data-bind="value:Payment.InvoiceQty,valueUpdate:'afterkeydown'
-                                                           ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')" />
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">发票号</label>
-                                            </div>
-                                            <div class="col-sm-9">
-                                                <input class="form-control input-text input-xs" placeholder="发票号"
-                                                       data-bind="value:Payment.InvoiceNo,valueUpdate:'afterkeydown'
-                                                           ,enable:(OrderDisable()===false && Payment.IsWaitInvoice() !== 'Yes') || (Payment.IsWaitInvoice() === 'Yes')" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- /ko -->
                                 </div>
                             </div>
 
@@ -424,7 +320,7 @@
                                     <li class="active" data-bind="">
                                         <a href="#HtmlStringTemplate-PaymentLines-tabinfo">付款明细</a>
                                     </li>
-                                    <li  data-bind="visible:(Payment.ReimbursementType()==='Share'||Payment.ReimbursementType()==='Other')&&isDividing()">
+                                    <li data-bind="visible:(Payment.ReimbursementType()==='Share'||Payment.ReimbursementType()==='Other')&&isDividing()">
                                         <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                     </li>
                                 </ul>
@@ -452,14 +348,15 @@
                                                                 <td width="30" data-bind="text:$index()+1"></td>
                                                                 <td width="70" data-bind="text:BaseTypeName"></td>
                                                                 <td width="70">
-                                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-BaseOrder-'+($index()+1)
+                                                                    <a href="#" data-bind="text:$data.BaseEntry,click:$parent.openDetail"></a>
+                                                                    <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-BaseOrder-'+($index()+1)
                                                                                    ,bindField:$data.BaseEntry
                                                                                    ,bindTitle:'选择单据'
                                                                                    ,selectEvent:$parent.selectOrder.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeReiEvent.bind($data,$data)
                                                                                    ,enable:false
                                                                                    ">
-                                                                    </my-inputselectbox>
+                                                                    </my-inputselectbox>-->
                                                                 </td>
                                                                 <td width="80" data-bind="text:Amount"></td>
                                                             </tr>
@@ -619,44 +516,44 @@
                                 </div>
                             </div>
                         </div>
-                                    
-                                <hr />
-                                <div class="row">
-                                    <div class="col-sm-2">
-                                        <div class="col-sm-5">
-                                            <label class="control-label">创建人</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Payment.Creator,disable:true">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">创建时间</label>
-                                        </div>
-                                        <div class="col-sm-8">
-                                            <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Payment.CreateDate,disable:true">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-2">
-                                        <div class="col-sm-5">
-                                            <label class="control-label">修改人</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Payment.Updator,disable:true">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">修改时间</label>
-                                        </div>
-                                        <div class="col-sm-8">
-                                            <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Payment.UpdateDate,disable:true">
-                                        </div>
-                                    </div>
-                                </div>
 
+                        <hr />
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Payment.Creator,disable:true">
+                                </div>
                             </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Payment.CreateDate,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Payment.Updator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Payment.UpdateDate,disable:true">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
                 <div class="viewform-footer">
                     <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
