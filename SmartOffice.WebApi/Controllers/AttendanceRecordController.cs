@@ -343,6 +343,21 @@ namespace SmartOffice.Controllers
             return manager.GetAttendanceRecordsBySelectMonth(Entity, CurrentUserId);
         }
 
+
+        /// <summary>
+        /// 获取考勤汇总明细
+        /// </summary>
+        /// <param name="Entity">参数实体</param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/GetUserAttendanceRecordDetailBySdateEdate")]
+        public WebApiResponse GetUserAttendanceRecordDetailBySdateEdate(RequestParam4AttendanceRecordDetail Entity)
+        {
+            var manager = new AttendanceRecordManager();
+            return manager.GetUserAttendanceRecordDetailBySdateEdate(Entity, CurrentUserId);
+        }
+
+
         #region MyRegion
         private string urlconvertor(string imagesurl1)
         {
