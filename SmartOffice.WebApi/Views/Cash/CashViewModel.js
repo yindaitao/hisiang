@@ -430,7 +430,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             //    return false;
                             //}
                             if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
-                                if (Common.Utilities.isEmpty(self.Payment.PayType())) {
+                                if (Common.Utilities.isEmpty(self.Payment.PaymentCode())) {
                                     app.message("请选择支付方式");
                                     return false;
                                 }
