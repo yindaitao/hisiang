@@ -99,17 +99,40 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new TripManager();
                 String AllowanceName = "";
-                if (Entity.TripType == Enumerator.emTripType.Internal) {
+                if (Entity.TripType == Enumerator.emTripType.Internal)
+                {
                     AllowanceName = "国内";
-                } else if (Entity.TripType == Enumerator.emTripType.External) {
+                }
+                else if (Entity.TripType == Enumerator.emTripType.External)
+                {
                     AllowanceName = "国外";
                 }
                 Decimal Allowance = manager.GetTripAllowance(AllowanceName);
                 return new WebApiResponse()
-                 {
-                     RecordCount = 1,
-                     data = Allowance
+                {
+                    RecordCount = 1,
+                    data = Allowance
                 };
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 出差类型（选择国内或者国外出差）
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Trip/CalcTripDateDiffAndAllowanceByStartEndDateTime")]
+        public WebApiResponse CalcTripDateDiffAndAllowanceByStartEndDateTime(Trip Entity)
+        {
+            try
+            {
+                var manager = new TripManager();
+                return manager.CalcTripDateDiffAndAllowanceByStartEndDateTime(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {
