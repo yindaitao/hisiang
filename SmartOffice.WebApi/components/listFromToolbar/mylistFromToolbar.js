@@ -324,9 +324,9 @@ var myListFromToolbarViewModel = function (params) {
                     htmlContent: htmlContent,
                     initialize: function (thisSelf) {
                         for (var i = 0; i < this.data.fields.length; i++) {
-                            if (i == 0) {
-                                continue;
-                            }
+                            //if (i == 0) {
+                            //    continue;
+                            //}
                             var thisFieldOptions = [];
                             if (fields[i].emType === "Yes") {
                                 thisFieldOptions = Enumerator[fields[i].emName]();
