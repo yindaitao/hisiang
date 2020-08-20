@@ -281,7 +281,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-sm-4" >
+                                    <div class="col-sm-4" data-bind="allDisable:true">
                                         <!-- ko if:Reimbursement.Amount() > 0-->
                                         <div class="row">
                                             <div class="col-sm-4 text-right">
@@ -324,7 +324,7 @@
                                                                         ,bindTitle:'受理账户'
                                                                         ,selectEvent:selectedBankNameEvent.bind(null,null)
                                                                         ,changedEvent:changeBankNameEvent
-                                                                        ,enable:OrderDisable()===false"></my-inputselectbox>
+                                                                        ,enable:false"></my-inputselectbox>
                                                 </div>
                                             </div>
                                         </div>
