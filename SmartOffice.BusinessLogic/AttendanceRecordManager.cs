@@ -884,6 +884,35 @@ namespace SmartOffice.BusinessLogic
             return new WebApiResponse() { RecordCount = ret.BusinessObjects.ToList().Count, data = ret.BusinessObjects.ToList() };
         }
 
+        /// <summary>
+        /// 获取考勤汇总明细
+        /// </summary>
+        /// <param name="Entity">参数实体</param>
+        /// <returns></returns>
+        public WebApiResponse GetUserAttendanceRecordDetailBySdateEdateCurrMonth(RequestParam4AttendanceRecordDetail Entity, int currentUserId)
+        {
+            if (string.IsNullOrEmpty(Entity.Sdate) || string.IsNullOrEmpty(Entity.Edate))
+            {
+                throw new Exception("请选择开始日期及结束日期");
+            }
+            StringBuilder strSql = new StringBuilder();
+            var user = UserManager.GetUser(currentUserId);
+            strSql.Append("exec SP_AttendanceRecordTotalLineDetailByOneUser '" + user.CompanyId + "'," + user.UserId + ",'M','" + Entity.CurrMonth + "',0");
+            var parser = new BusinessObjectParser();
+            var ret = parser.ExecuteDataTable(strSql.ToString());
+            if (ret == null || ret.Rows.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = null };
+            }
+
+            var retData = new
+            {
+                data = ret
+            };
+
+            return new WebApiResponse() { RecordCount = ret.Rows.Count, data = retData };
+        }
+
 
         #region 解析Excel
         /// <summary>
@@ -1223,6 +1252,7 @@ namespace SmartOffice.BusinessLogic
     {
         public string Sdate { get; set; }
         public string Edate { get; set; }
+        public string CurrMonth { get; set; }
     }
     #endregion
 }
