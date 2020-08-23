@@ -180,6 +180,7 @@ namespace SmartOffice.BusinessLogic
                 jeModel.Year = entity.AcctYear.ToString();
                 jeModel.Remarks = entity.Remarks;
                 jeModel.VoucherNo = entity.JeNo;
+                jeModel.JeBills = entity.JeBills;
                 foreach (FI_JournalEntry_Line line in entity.FI_JournalEntry_Lines)
                 {
                     //行
