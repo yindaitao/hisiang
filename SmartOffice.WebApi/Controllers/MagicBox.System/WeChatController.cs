@@ -69,7 +69,7 @@ namespace MagicBox.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("api/WeChat/FollowQRCodeByUserId")]
-        public WebApiResponse FollowQRCodeByUserId([FromBody]int Keyvalue)
+        public WebApiResponse FollowQRCodeByUserId([FromBody] int Keyvalue)
         {
             try
             {
@@ -183,7 +183,7 @@ namespace MagicBox.Controllers
                             break;
                         case "2":
                             //查看收益及推广
-                            url = "http://xs.magicbox.net.cn/#/asset;
+                            url = "http://xs.magicbox.net.cn/#/asset";
                             break;
                     }
                 }
