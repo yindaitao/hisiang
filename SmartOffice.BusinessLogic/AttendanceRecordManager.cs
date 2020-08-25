@@ -836,6 +836,84 @@ namespace SmartOffice.BusinessLogic
             return "";
         }
 
+        /// <summary>
+        /// 获取考勤汇总明细
+        /// </summary>
+        /// <param name="Entity">参数实体</param>
+        /// <returns></returns>
+        public WebApiResponse GetUserAttendanceRecordDetailBySdateEdate(RequestParam4AttendanceRecordDetail Entity, int currentUserId)
+        {
+            if (string.IsNullOrEmpty(Entity.Sdate) || string.IsNullOrEmpty(Entity.Edate))
+            {
+                throw new Exception("请选择开始日期及结束日期");
+            }
+            /*StringBuilder strSql = new StringBuilder();
+            var user = UserManager.GetUser(currentUserId);
+            strSql.Append("EXEC P_GetUserAttendanceRecordDetailBySdateEdate  " + user.UserId + ",'" + Entity.Sdate + "','" + Entity.Edate + "'");
+            var parser = new BusinessObjectParser();
+            var ret = parser.ExecuteDataTable(strSql.ToString());
+            if (ret == null || ret.Rows.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = null };
+            }
+
+            List<AttendanceRecordTotalLine> list = DataTableExtensions.ToEntities<AttendanceRecordTotalLine>(ret);
+*/
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "ARDate";
+            con.Operation = emOperateSymbol.GRATER_EQUAL;
+            con.ConditionValue = Entity.Sdate;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "ARDate";
+            con.Operation = emOperateSymbol.LESS_EQUAL;
+            con.ConditionValue = Entity.Edate;
+            con.Relationship = Relationship.AND;
+
+            con = cri.Conditions.New();
+            con.FieldName = "UserId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = currentUserId;
+            var parser = new BusinessObjectParser();
+            var ret = parser.Search<AttendanceRecordTotalLine>(cri);
+            if (!ret.ResultFlag)
+            {
+                throw new Exception(ret.ResultMessage.ToString());
+            }
+            return new WebApiResponse() { RecordCount = ret.BusinessObjects.ToList().Count, data = ret.BusinessObjects.ToList() };
+        }
+
+        /// <summary>
+        /// 获取考勤汇总明细
+        /// </summary>
+        /// <param name="Entity">参数实体</param>
+        /// <returns></returns>
+        public WebApiResponse GetUserAttendanceRecordDetailBySdateEdateCurrMonth(RequestParam4AttendanceRecordDetail Entity, int currentUserId)
+        {
+            if (string.IsNullOrEmpty(Entity.Sdate) || string.IsNullOrEmpty(Entity.Edate))
+            {
+                throw new Exception("请选择开始日期及结束日期");
+            }
+            StringBuilder strSql = new StringBuilder();
+            var user = UserManager.GetUser(currentUserId);
+            strSql.Append("exec SP_AttendanceRecordTotalLineDetailByOneUser '" + user.CompanyId + "'," + user.UserId + ",'M','" + Entity.CurrMonth + "',0");
+            var parser = new BusinessObjectParser();
+            var ret = parser.ExecuteDataTable(strSql.ToString());
+            if (ret == null || ret.Rows.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = null };
+            }
+
+            var retData = new
+            {
+                data = ret
+            };
+
+            return new WebApiResponse() { RecordCount = ret.Rows.Count, data = retData };
+        }
+
+
         #region 解析Excel
         /// <summary>
         /// 解析Excel
@@ -1165,6 +1243,16 @@ namespace SmartOffice.BusinessLogic
         public decimal? UseNianJia { get; set; }
         public decimal? UseDaiXinBingJia { get; set; }
         public decimal? UseQinQingJia { get; set; }
+    }
+    #endregion
+
+
+    #region 考勤明细查询参数实体
+    public class RequestParam4AttendanceRecordDetail
+    {
+        public string Sdate { get; set; }
+        public string Edate { get; set; }
+        public string CurrMonth { get; set; }
     }
     #endregion
 }

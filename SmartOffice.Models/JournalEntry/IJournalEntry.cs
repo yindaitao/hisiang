@@ -75,10 +75,15 @@ namespace SmartOffice.Models
         /// 制单人
         /// </summary>
         System.String  Enter { get; set; }
-        
+
+        /// <summary>
+        /// 附件数
+        /// </summary>
+        System.Int32? JeBills { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 记账凭证行集合
         /// </summary>

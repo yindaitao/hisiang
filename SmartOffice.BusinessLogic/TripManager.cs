@@ -26,13 +26,17 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.BusinessObjectType = "TripViewModel";
                 flowEntity.BusienssObjectHtml = "Views/Trip/Trip.html";
                 var name = "";
-                foreach (var line in entity.TripCompanions) {
-                    name = name+line.UserName+' ';
+                foreach (var line in entity.TripCompanions)
+                {
+                    name = name + line.UserName + ' ';
                 }
                 var TripType = "";
-                if (entity.TripType == Enumerator.emTripType.Internal) {
+                if (entity.TripType == Enumerator.emTripType.Internal)
+                {
                     TripType = "国内出差";
-                } else if (entity.TripType == Enumerator.emTripType.External) {
+                }
+                else if (entity.TripType == Enumerator.emTripType.External)
+                {
                     TripType = "国外出差";
                 }
                 var content = $@"出差申请
@@ -174,6 +178,37 @@ namespace SmartOffice.BusinessLogic
             var dt = parser.ExecuteDataTable(sql);
             var AllowanceAmont = dt.Rows[0]["OptValue"] == DBNull.Value ? 0 : Convert.ToDecimal(dt.Rows[0]["OptValue"]);
             return AllowanceAmont;
+
+        }
+
+
+        /// <summary>
+        /// 获取国内外出差补贴
+        /// </summary>
+        /// <param name="Allowance"></param>
+        /// <returns></returns>
+        public WebApiResponse CalcTripDateDiffAndAllowanceByStartEndDateTime(Trip Entity, int curentUserId)
+        {
+            try
+            {
+                var sql = $@"exec P_CalcTripDateDiffAndAllowanceByStartEndDateTime {curentUserId},'{Entity.BeginDate}','{Entity.EndDate}','{MagicBox.Common.ConvertEx.GetEnumValue<Enumerator.emTripType>(Entity.TripType)}'";
+                var parser = new BusinessObjectParser();
+                var dt = parser.ExecuteDataTable(sql);
+                if (dt == null || dt.Rows.Count <= 0)
+                {
+                    throw new Exception("计算出差时长失败,请检查选择日期及出差类型");
+                }
+                var ret = new
+                {
+                    DayDiff = Convert.ToInt32(dt.Rows[0]["DayDiff"].ToString()),
+                    Allowance = Convert.ToDecimal(dt.Rows[0]["Allowance"].ToString()).ToString("0.00")
+                };
+                return new WebApiResponse() { RecordCount = 1, data = ret };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message.ToString());
+            }
 
         }
     }

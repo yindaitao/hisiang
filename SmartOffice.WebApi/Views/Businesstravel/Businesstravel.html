@@ -17,13 +17,13 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:BusinessTravel.Canceled()!=='Yes'-->
-                                <!--ko if:BusinessTravel.IsJE()==='No' || (BusinessTravel.IsJE()==='Yes' && !Common.Utilities.isEmpty(BusinessTravel.JournalEntry()) ) -->
-                                <!--直接完结IsJE='Yes' JournalEntry=null 这种情况不显示-->
+                                <!--ko if:( (BusinessTravel.IsJE()==='No' && BusinessTravel.FinalState() !== 'Finish') || (BusinessTravel.IsJE()==='Yes' && !Common.Utilities.isEmpty(BusinessTravel.JournalEntry()))  ) -->
+                                <!--未完结 且没记账（初始化状态）|| 在当前页面记账 -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:BusinessTravel.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
                                 <!-- /ko -->
                                 <!-- ko if:(BusinessTravel.Closed()==='No' && BusinessTravel.DocStatus()==='Open'&&BusinessTravel.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>-->
                                 <!-- /ko -->
                                 <!--ko if:BusinessTravel.Closed()==='Yes' && BusinessTravel.DocStatus()==='Close'-->
 
