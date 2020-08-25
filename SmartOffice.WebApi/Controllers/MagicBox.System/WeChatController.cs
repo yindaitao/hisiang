@@ -181,6 +181,10 @@ namespace MagicBox.Controllers
                         case "third":
                             url += "";
                             break;
+                        case "2":
+                            //查看收益及推广
+                            url = "http://xs.magicbox.net.cn/#/asset;
+                            break;
                     }
                 }
                 Logger.Writer("重定向地址：" + url);
