@@ -161,6 +161,10 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
+                        //子对象删除行处理
+                        DeleteDataList.forEach(function (line) {
+                            self.JESetting.JESettingLines().push(line);
+                        });
                         if (Common.Utilities.isEmpty(self.JESetting.JECode())) {
                             app.message("请输入编码");
                             return false;
@@ -173,7 +177,7 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-
+                                    DeleteDataList = [];
                                     Common.Utilities.InitNewObject(myModel.JESetting, response.data, self.JESetting);
 
                                     if (options.callback) {
