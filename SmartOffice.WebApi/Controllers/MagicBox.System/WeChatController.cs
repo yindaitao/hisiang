@@ -170,6 +170,7 @@ namespace MagicBox.Controllers
                 {
 
                     string state = System.Web.HttpContext.Current.Request.QueryString["state"];
+                    Logger.Writer("state:" + state);
                     switch (state)
                     {
                         case "first":
@@ -183,7 +184,7 @@ namespace MagicBox.Controllers
                             break;
                         case "2":
                             //查看收益及推广
-                            url = "http://xs.magicbox.net.cn/#/asset";
+                            url = $"http://xs.magicbox.net.cn/#/asset?code={code}";
                             break;
                     }
                 }
