@@ -56,7 +56,7 @@ define(['Enumerator', 'FI_AccoModel','FI_AccoViewModel'],
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
                             Sorts: [
-                                { FieldName: "Code", type: "Descending" }
+                                { FieldName: "Code", type: "Ascending" }
                             ]
                         }
                     });
@@ -117,7 +117,7 @@ define(['Enumerator', 'FI_AccoModel','FI_AccoViewModel'],
                             LoadChildren: "NoLoad",
                             Conditions: Conditions,
                             Sorts: [
-                                { FieldName: "Code", type: "Descending" }
+                                { FieldName: "Code", type: "Ascending" }
                             ]
                         }
                     });
@@ -139,7 +139,7 @@ define(['Enumerator', 'FI_AccoModel','FI_AccoViewModel'],
                             LoadChildren: "NoLoad",
                             Conditions: cons,
                             Sorts: [
-                                { FieldName: "Code", type: "Descending" }
+                                { FieldName: "Code", type: "Ascending" }
                             ]
                         }
                     });
