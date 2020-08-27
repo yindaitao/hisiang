@@ -171,7 +171,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
 
                             for (var i = 0; i < self.Payment.PaymentLines().length; i++) {
                                 var line = self.Payment.PaymentLines()[i];
-                                self.sum.LineAmountTotal(self.sum.LineAmountTotal() + line.Amount());
+                                self.sum.LineAmountTotal((self.sum.LineAmountTotal() + line.Amount()).Digits2());
                                 self.Payment.Amount(self.sum.LineAmountTotal());
                             }
 
