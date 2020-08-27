@@ -22,8 +22,8 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Reimbursement.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
                                 <!--<span data-bind="text:Reimbursement.FinalState()"></span>-->
                                 <!-- /ko -->
-                                <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No') -->
-                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>-->
+                                <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No' && Reimbursement.IsJE()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <!--ko if:Reimbursement.IsJE()==='No' --><!--记账后不能完结-->
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>-->
@@ -355,7 +355,9 @@
                                             <div class="col-sm-8">
                                                 <div>
                                                     <my-inputdatebox  params="element:'HtmlStringTemplate-inputdatebox',
-                                                       bindField:Reimbursement.PayDate,bindTitle:'处理日期'">
+                                                       bindField:Reimbursement.PayDate,bindTitle:'处理日期'
+                                                                      ,enable:false"
+                                                                     ">
                                                     </my-inputdatebox>
                                                 </div>
                                             </div>

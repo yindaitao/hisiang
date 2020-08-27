@@ -85,6 +85,7 @@ namespace SmartOffice.WindowsServices.U8
                         xml.SelectSingleNode("//voucher_head/voucher_id").InnerText = je.VoucherNo;
                         xml.SelectSingleNode("//voucher_head/date").InnerText = je.DocDate.ToString("yyyy-MM-dd");
                         xml.SelectSingleNode("//voucher_head/enter").InnerText = je.Enter;
+                        xml.SelectSingleNode("//attachment_number").InnerText = je.JeBills.ToString();
                         #endregion
                         #region body
                         var oldNodeString = xml.SelectSingleNode("//voucher_body/entry").OuterXml;

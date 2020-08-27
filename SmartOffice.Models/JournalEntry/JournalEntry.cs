@@ -278,7 +278,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Enter"); }
             set { this.SetPropertyValue<System.String>("Enter", value); }
         }
-        
+
+        /// <summary>
+        /// 附件数
+        /// </summary>
+        [PropertyMapping(FieldName = "JeBills", DbType = typeof(Int32))]
+        public System.Int32? JeBills
+        {
+            get { return this.GetPropertyValue<System.Int32?>("JeBills"); }
+            set { this.SetPropertyValue<System.Int32?>("JeBills", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>
