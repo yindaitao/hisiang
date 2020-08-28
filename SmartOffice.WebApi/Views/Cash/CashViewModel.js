@@ -382,12 +382,12 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                         return false;
                                     }
                                 }
-                                if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
-                                    if (Common.Utilities.isEmpty(self.Payment.PaymentCode())) {
-                                        app.message("请选择支付方式");
-                                        return false;
-                                    }
-                                }
+                                //if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
+                                //    if (Common.Utilities.isEmpty(self.Payment.PaymentCode())) {
+                                //        app.message("请选择支付方式");
+                                //        return false;
+                                //    }
+                                //}
                                 if (Common.Utilities.isEmpty(self.Payment.InvCompanyId())) {
                                     app.message("请选择记账公司");
                                     return false;
@@ -429,12 +429,12 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             //    app.message("请选择报销类型");
                             //    return false;
                             //}
-                            if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
-                                if (Common.Utilities.isEmpty(self.Payment.PaymentCode())) {
-                                    app.message("请选择支付方式");
-                                    return false;
-                                }
-                            }
+                            //if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
+                            //    if (Common.Utilities.isEmpty(self.Payment.PaymentCode())) {
+                            //        app.message("请选择支付方式");
+                            //        return false;
+                            //    }
+                            //}
                             //if (Common.Utilities.isEmpty(self.Payment.CostTypeCode())) {
                             //    app.message("请选择费用类型");
                             //    return false;
@@ -1946,7 +1946,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                 /////////////支付方式////////////////////////////////////////////////////
                 {
                     //支付方式
-                    self.selectPaymentNameEvent = function (obj, conditions) {
+                    self.selectPaymentTypeNameEvent = function (obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "ACCode", Operation: "EQUAL", ConditionValue: self.Payment.InvCompanyId(), Relationship: "AND" },
@@ -1960,18 +1960,18 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 isSingle: true,
                                 title: "支付方式",
                                 searchField: "支付方式",
-                                primaryKey: "PaymentName",
+                                primaryKey: "PaymentTypeName",
                                 init: {
                                     fields: [
-                                        { name: "PaymentCode", description: "支付方式编码", width: 110 },
-                                        { name: "PaymentName", description: "支付方式名称", width: 110 }
+                                        { name: "PaymentTypeCode", description: "支付方式编码", width: 110 },
+                                        { name: "PaymentTypeName", description: "支付方式名称", width: 110 }
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.PaymentCode = ko.observable(entity.PaymentCode);
-                                    myself.PaymentName = ko.observable(entity.PaymentName);
+                                    myself.PaymentTypeCode = ko.observable(entity.PaymentTypeCode);
+                                    myself.PaymentTypeName = ko.observable(entity.PaymentTypeName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1979,13 +1979,13 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 },
                                 selectedCallBack: function (selectedData) {
                                     console.log(obj);
-                                    obj.PaymentCode(selectedData.PaymentCode);
-                                    obj.PaymentName(selectedData.PaymentName);
+                                    obj.PaymentTypeCode(selectedData.PaymentTypeCode);
+                                    obj.PaymentTypeName(selectedData.PaymentTypeName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.PaymentCode(null);
-                                        obj.PaymentName(null);
+                                        obj.PaymentTypeCode(null);
+                                        obj.PaymentTypeName(null);
                                     }
                                 }
                             };
@@ -1996,11 +1996,11 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     };
 
                     //值改变时触发
-                    self.changePaymentNameEvent = function (obj, value) {
+                    self.changePaymentTypeNameEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
-                                obj.PaymentCode(null);
-                                obj.PaymentName(null);
+                                obj.PaymentTypeCode(null);
+                                obj.PaymentTypeName(null);
                                 return;
                             }
                             app.loading(true);
@@ -2018,14 +2018,14 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetPaymentList", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    obj.PaymentCode(response.data[0].PaymentCode);
-                                    obj.PaymentName(response.data[0].PaymentName);
+                                    obj.PaymentTypeCode(response.data[0].PaymentTypeCode);
+                                    obj.PaymentTypeName(response.data[0].PaymentTypeName);
                                 } else {
                                     self.selectContractNameEvent(obj, conditions);
                                 }
                             } else {
-                                obj.PaymentCode(null);
-                                obj.PaymentName(null);
+                                obj.PaymentTypeCode(null);
+                                obj.PaymentTypeName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

@@ -134,12 +134,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 支付方式代码
         /// </summary>
-        System.String PaymentCode { get; set; }
+        System.String PaymentTypeCode { get; set; }
 
         /// <summary>
         /// 支付方式名称
         /// </summary>
-        System.String PaymentName { get; set; }
+        System.String PaymentTypeName { get; set; }
 
         /// <summary>
         /// 是否需要开票

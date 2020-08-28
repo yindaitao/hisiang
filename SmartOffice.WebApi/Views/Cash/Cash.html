@@ -146,12 +146,13 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <!--与用友同步的支付方式-->
-                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Payment.PaymentName())}">
+                                                <!--<div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Payment.PaymentName())}">-->
+                                                <div class="input-class" data-bind="">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                ,bindField:Payment.PaymentName
-                                                ,bindTitle:'支付方式'
-                                                ,selectEvent:selectPaymentNameEvent.bind(Payment,Payment,null)
-                                                ,changedEvent:changePaymentNameEvent.bind(Payment,Payment)">
+                                                                                        ,bindField:Payment.PaymentTypeName
+                                                                                        ,bindTitle:'支付方式'
+                                                                                        ,selectEvent:selectPaymentTypeNameEvent.bind(Payment,Payment,null)
+                                                                                        ,changedEvent:changePaymentTypeNameEvent.bind(Payment,Payment)">
                                                     </my-inputselectbox>
                                                 </div>
                                                 <!--<div class="input-class">
