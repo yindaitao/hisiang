@@ -235,7 +235,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     colModels.push({ name: item.Name, index: item.Name, width: 80, align: "center", frozen: true, hidden: true, source: { Code: item.Name, Name: item.Name, emType: "No", emName: "", IsSEDatetime: 'No' } });
                                 }
                                 else {
-                                    colModels.push({ name: item.Name, index: item.Name, width: 110, align: "right", sorttype: "float", source: { Code: item.Name, Name: item.Name, emType: "No", emName: "", IsSEDatetime: 'No' } });
+                                    var length = item.Name.length * 14;
+                                    colModels.push({ name: item.Name, index: item.Name, width: 140, align: "right", sorttype: "float", source: { Code: item.Name, Name: item.Name, emType: "No", emName: "", IsSEDatetime: 'No' } });
                                 }
                             });
                             self.fields([]);
