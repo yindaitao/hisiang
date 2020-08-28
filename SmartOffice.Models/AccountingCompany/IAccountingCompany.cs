@@ -75,14 +75,14 @@ namespace SmartOffice.Models
         /// 财务系统密码
         /// </summary>
         System.String  FSPassword { get; set; }
-        
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 支付方式明细集合
         /// </summary>
-        IAccountingCompanyLines AccountingCompanyLines { get; }
+        IAccountingCompanyPaymentTypeLines AccountingCompanyPaymentTypeLines { get; }
 		
         #endregion
     }

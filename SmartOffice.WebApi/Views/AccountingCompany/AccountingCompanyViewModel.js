@@ -23,7 +23,7 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
             self.AccountingCompany = new myModel.AccountingCompany({});
 
             //列表1【支付方式明细】
-            self.AccountingCompanyLineGridView = new MagicBox.GridView();
+            self.AccountingCompanyPaymentTypeLineGridView = new MagicBox.GridView();
             var myBankModel = new BankModel();
             //列表（银行信息）
             self.BankGridView = new MagicBox.GridView();
@@ -43,12 +43,12 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                     //gridView 初始化
                     {
                         //gridView1 初始化【支付方式明细】
-                        self.AccountingCompanyLineGridView.initializer({
-                            objectName: "AccountingCompanyLineGridView",
+                        self.AccountingCompanyPaymentTypeLineGridView.initializer({
+                            objectName: "AccountingCompanyPaymentTypeLineGridView",
                             tableId: self.modelId + "-gridview",
                             isNavigator: false,
-                            model: myModel.AccountingCompanyLine,
-                            models: self.AccountingCompany.AccountingCompanyLines,
+                            model: myModel.AccountingCompanyPaymentTypeLine,
+                            models: self.AccountingCompany.AccountingCompanyPaymentTypeLines,
                         });
 
                         //gridView 初始化
@@ -108,7 +108,7 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                     }
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.AccountingCompanyLineGridView.loading();
+                        var State = self.AccountingCompanyPaymentTypeLineGridView.loading();
                         if (flagData() === true && State === false) {
                             app.loading(false);
                         }
@@ -182,7 +182,7 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                     try {
                         //子对象删除行处理
                         DeleteDataList.forEach(function (line) {
-                            self.AccountingCompany.AccountingCompanyLines().push(line);
+                            self.AccountingCompany.AccountingCompanyPaymentTypeLines().push(line);
                         });
                         app.loading(true);
                         if (Common.Utilities.isEmpty(self.AccountingCompany.ACCode())) {
@@ -257,12 +257,12 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                 //添加行
                 self.newLineEvent = function () {
                     try {
-                        self.AccountingCompanyLineGridView.addRow({
+                        self.AccountingCompanyPaymentTypeLineGridView.addRow({
                             ACCode: self.AccountingCompany.ACCode(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.AccountingCompany.AccountingCompanyLines().concat(DeleteDataList)),
-                            VisibleOrder: Common.Utilities.GetNextLineNum(self.AccountingCompany.AccountingCompanyLines().concat(DeleteDataList)),
-                            PaymentCode: "",
-                            PaymentName: "",
+                            LineNum: Common.Utilities.GetNextLineNum(self.AccountingCompany.AccountingCompanyPaymentTypeLines().concat(DeleteDataList)),
+                            VisibleOrder: Common.Utilities.GetNextLineNum(self.AccountingCompany.AccountingCompanyPaymentTypeLines().concat(DeleteDataList)),
+                            PaymentTypeCode: "",
+                            PaymentTypeName: "",
                             UIStatus: "New",
                             ObjectType: "AccountingCompany"
                         });
@@ -274,7 +274,7 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                 //删除行
                 self.deleteLineEvent = function () {
                     try {
-                        var line = self.AccountingCompanyLineGridView.selectedRow;
+                        var line = self.AccountingCompanyPaymentTypeLineGridView.selectedRow;
                         if (Common.Utilities.isEmpty(line)) {
                             app.message("未选中任何行");
                             return;
@@ -286,7 +286,7 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                             self.AccountingCompany.UIStatus("Modify");
                         }
                         self.isSave(true);
-                        self.AccountingCompanyLineGridView.deleteRow();
+                        self.AccountingCompanyPaymentTypeLineGridView.deleteRow();
                     } catch (e) {
                         app.message(e);
                     }

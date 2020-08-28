@@ -287,11 +287,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 支付方式明细集合
         /// </summary>
-        private IAccountingCompanyLines _AccountingCompanyLines;
+        private IAccountingCompanyPaymentTypeLines _AccountingCompanyPaymentTypeLines;
         /// <summary>
         /// 支付方式明细集合
         /// </summary>
-        public IAccountingCompanyLines AccountingCompanyLines { get { return _AccountingCompanyLines; } }
+        public IAccountingCompanyPaymentTypeLines AccountingCompanyPaymentTypeLines { get { return _AccountingCompanyPaymentTypeLines; } }
         
         #endregion
         /// <summary>
@@ -299,9 +299,9 @@ namespace SmartOffice.Models
         /// </summary>
         public AccountingCompany()
         {
-            
-            _AccountingCompanyLines = new AccountingCompanyLines(this);            
-            base.SetPropertyValue<IAccountingCompanyLines>("AccountingCompanyLines", _AccountingCompanyLines);
+
+            _AccountingCompanyPaymentTypeLines = new AccountingCompanyPaymentTypeLines(this);            
+            base.SetPropertyValue<IAccountingCompanyPaymentTypeLines>("AccountingCompanyPaymentTypeLines", _AccountingCompanyPaymentTypeLines);
             
             this.ObjectType = "AccountingCompany";
         }

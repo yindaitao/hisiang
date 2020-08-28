@@ -18,7 +18,7 @@ define([], function () {
 		myModel.Status = ko.observable(false);
 		
 		//支付方式明细
-		myModel.AccountingCompanyLine = function (entity) {
+		myModel.AccountingCompanyPaymentTypeLine = function (entity) {
 			var self = this;
 			
 			self.Status = ko.observable(false);
@@ -160,11 +160,11 @@ define([], function () {
 			}, self.Canceled);
 			
 			//支付方式代码
-			self.PaymentCode = ko.observable(entity.PaymentCode);
-			self.PaymentCode.subscribe(function (oldValue) {
+			self.PaymentTypeCode = ko.observable(entity.PaymentTypeCode);
+			self.PaymentTypeCode.subscribe(function (oldValue) {
 				//todo
-			}, self.PaymentCode, "beforeChange");
-			self.PaymentCode.subscribe(function (newValue) {
+			}, self.PaymentTypeCode, "beforeChange");
+			self.PaymentTypeCode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -172,14 +172,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.PaymentCode);
+			}, self.PaymentTypeCode);
 			
 			//支付方式名称
-			self.PaymentName = ko.observable(entity.PaymentName);
-			self.PaymentName.subscribe(function (oldValue) {
+			self.PaymentTypeName = ko.observable(entity.PaymentTypeName);
+			self.PaymentTypeName.subscribe(function (oldValue) {
 				//todo
-			}, self.PaymentName, "beforeChange");
-			self.PaymentName.subscribe(function (newValue) {
+			}, self.PaymentTypeName, "beforeChange");
+			self.PaymentTypeName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -187,7 +187,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.PaymentName);
+			}, self.PaymentTypeName);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -567,11 +567,11 @@ define([], function () {
 			/***************************************************************************/
 			
 			//支付方式明细 - 集合
-			self.AccountingCompanyLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.AccountingCompanyLines, myModel.AccountingCompanyLine));
-			self.AccountingCompanyLines.subscribe(function (oldValue) {
+			self.AccountingCompanyPaymentTypeLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.AccountingCompanyPaymentTypeLines, myModel.AccountingCompanyPaymentTypeLine));
+			self.AccountingCompanyPaymentTypeLines.subscribe(function (oldValue) {
 				//todo
-			}, self.AccountingCompanyLines, "beforeChange");
-			self.AccountingCompanyLines.subscribe(function (newValue) {
+			}, self.AccountingCompanyPaymentTypeLines, "beforeChange");
+			self.AccountingCompanyPaymentTypeLines.subscribe(function (newValue) {
                 for (var i in newValue) {
                     var line = newValue[i];
                     if (line.Status() === true || line.UIStatus() !== "Original") {
@@ -584,7 +584,7 @@ define([], function () {
                         }
                     }
                 }
-			}, self.AccountingCompanyLines);
+			}, self.AccountingCompanyPaymentTypeLines);
 			
 			/***************************************************************************/
 		};

@@ -30,13 +30,13 @@ namespace SmartOffice.BusinessLogic
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = cril.Conditions[0].ConditionValue;
                 con.Relationship = Relationship.AND;
-                var result = parser.Search<AccountingCompanyLine>(cri);
+                var result = parser.Search<AccountingCompanyPaymentTypeLine>(cri);
 
                 if (!result.ResultFlag)
                 {
                     throw new Exception("查询数据异常:" + result.ResultMessage.ToString());
                 }
-                var counter = parser.SearchCounter<AccountingCompanyLine>(cri);
+                var counter = parser.SearchCounter<AccountingCompanyPaymentTypeLine>(cri);
                 return new WebApiResponse() { RecordCount = counter, data = result.BusinessObjects.ToList() };
             }
             catch (Exception ex)

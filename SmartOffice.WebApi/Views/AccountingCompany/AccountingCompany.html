@@ -167,7 +167,7 @@
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
                                             </div>
                                             <hr />
-                                            <div id="HtmlStringTemplate-gridview" class="AccountingCompanyLines-gridview">
+                                            <div id="HtmlStringTemplate-gridview" class="AccountingCompanyPaymentTypeLines-gridview">
                                                 <table>
                                                     <thead>
                                                         <tr>
@@ -176,15 +176,15 @@
                                                             <th width="110">支付方式名称</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody data-bind="foreach:AccountingCompany.AccountingCompanyLines">
+                                                    <tbody data-bind="foreach:AccountingCompany.AccountingCompanyPaymentTypeLines">
                                                         <tr>
                                                             <th width="30" data-bind="text:$index()+1"></th>
 
                                                             <td width="100">
-                                                                <input type="text" class="input-xs" data-bind="value:PaymentCode,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false)" />
+                                                                <input type="text" class="input-xs" data-bind="value:PaymentTypeCode,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false)" />
                                                             </td>
                                                             <td width="110">
-                                                                <input type="text" class="input-xs" data-bind="value:PaymentName,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false)" />
+                                                                <input type="text" class="input-xs" data-bind="value:PaymentTypeName,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false)" />
                                                             </td>
                                                         </tr>
                                                     </tbody>
