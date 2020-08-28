@@ -1116,11 +1116,11 @@ define([], function() {
             }, self.PayType);
 
             //支付方式代码
-            self.PaymentCode = ko.observable(entity.PaymentCode);
-            self.PaymentCode.subscribe(function (oldValue) {
+            self.PaymentTypeCode = ko.observable(entity.PaymentTypeCode);
+            self.PaymentTypeCode.subscribe(function (oldValue) {
                 //todo
-            }, self.PaymentCode, "beforeChange");
-            self.PaymentCode.subscribe(function (newValue) {
+            }, self.PaymentTypeCode, "beforeChange");
+            self.PaymentTypeCode.subscribe(function (newValue) {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
@@ -1128,14 +1128,14 @@ define([], function() {
                         myModel.Status(true);
                     }
                 }
-            }, self.PaymentCode);
+            }, self.PaymentTypeCode);
 
             //支付方式名称
-            self.PaymentName = ko.observable(entity.PaymentName);
-            self.PaymentName.subscribe(function (oldValue) {
+            self.PaymentTypeName = ko.observable(entity.PaymentTypeName);
+            self.PaymentTypeName.subscribe(function (oldValue) {
                 //todo
-            }, self.PaymentName, "beforeChange");
-            self.PaymentName.subscribe(function (newValue) {
+            }, self.PaymentTypeName, "beforeChange");
+            self.PaymentTypeName.subscribe(function (newValue) {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
@@ -1143,7 +1143,7 @@ define([], function() {
                         myModel.Status(true);
                     }
                 }
-            }, self.PaymentName);
+            }, self.PaymentTypeName);
 
             //是否需要开票
             self.Invoice = ko.observable(entity.Invoice);

@@ -9,12 +9,12 @@ namespace SmartOffice.Models
     /// <summary>
     /// 支付方式明细集合
     /// </summary>
-    public class AccountingCompanyLines : BusinessObjectListBase<IAccountingCompany, AccountingCompanyLine>, IAccountingCompanyLines
+    public class AccountingCompanyPaymentTypeLines : BusinessObjectListBase<IAccountingCompany, AccountingCompanyPaymentTypeLine>, IAccountingCompanyPaymentTypeLines
     {
         /// <summary>
         /// 支付方式明细集合构造函数
         /// </summary>
-        public AccountingCompanyLines(IAccountingCompany parent)
+        public AccountingCompanyPaymentTypeLines(IAccountingCompany parent)
             : base(parent)
         {
 
@@ -22,9 +22,9 @@ namespace SmartOffice.Models
         /// <summary>
         /// 创建对象
         /// </summary>
-        public override AccountingCompanyLine New()
+        public override AccountingCompanyPaymentTypeLine New()
         {
-            var line = new AccountingCompanyLine();
+            var line = new AccountingCompanyPaymentTypeLine();
             this.Add(line);
             return line;
         }
