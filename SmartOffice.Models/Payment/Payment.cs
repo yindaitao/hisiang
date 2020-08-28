@@ -438,21 +438,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 支付方式代码
         /// </summary>
-        [PropertyMapping(FieldName = "PaymentCode", DbType = typeof(String))]
-        public System.String PaymentCode
+        [PropertyMapping(FieldName = "PaymentTypeCode", DbType = typeof(String))]
+        public System.String PaymentTypeCode
         {
-            get { return this.GetPropertyValue<System.String>("PaymentCode"); }
-            set { this.SetPropertyValue<System.String>("PaymentCode", value); }
+            get { return this.GetPropertyValue<System.String>("PaymentTypeCode"); }
+            set { this.SetPropertyValue<System.String>("PaymentTypeCode", value); }
         }
 
         /// <summary>
         /// 支付方式名称
         /// </summary>
-        [PropertyMapping(FieldName = "PaymentName", DbType = typeof(String))]
-        public System.String PaymentName
+        [PropertyMapping(FieldName = "PaymentTypeName", DbType = typeof(String))]
+        public System.String PaymentTypeName
         {
-            get { return this.GetPropertyValue<System.String>("PaymentName"); }
-            set { this.SetPropertyValue<System.String>("PaymentName", value); }
+            get { return this.GetPropertyValue<System.String>("PaymentTypeName"); }
+            set { this.SetPropertyValue<System.String>("PaymentTypeName", value); }
         }
 
         /// <summary>
