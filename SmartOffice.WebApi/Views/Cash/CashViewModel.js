@@ -569,7 +569,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         var options = {
                             userId: app.user.userId(),
                             companyId: app.user.company(),
-                            objectType: self.Payment.ObjectType(),
+                            objectType: "Cash",
                             reportPars: [
                                 {
                                     'PlainData': '{DocEntry}',
