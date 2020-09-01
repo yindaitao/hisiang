@@ -222,10 +222,6 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             app.message("请输入模板名称");
                             return false;
                         }
-                        //子对象删除行处理
-                        DeleteDataList.forEach(function (line) {
-                            self.FI_FinModel.FI_FinModel_Postings().push(line);
-                        });
                         var line = self.FI_FinModel.FI_FinModel_Postings();
                         for (var i = 0; i < line.length; i++) {
                             if (line[i].ActCodeForm() === 'KM_CXKM()' && Common.Utilities.isEmpty(self.FI_FinModel.ActCode()) && self.FI_FinModel.BaseType() === 'Borrow') {
@@ -233,6 +229,26 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 return false;
                             }
                         }
+                        //报销单必须先择应付科目
+                        if (self.FI_FinModel.BaseType() === 'Reimbursement' || self.FI_FinModel.BaseType() === 'BusinessTravel') {
+                            var YFFlag = false;
+                            for (var i = 0; i < line.length; i++) {
+                                if (line[i].ActCodeForm() === 'KM_YFKM()') {
+                                    YFFlag = true;
+                                }
+                            }
+                            if (!YFFlag) {
+                                app.message("报销单科目公式必须有【应付科目KM_YFKM()】");
+                                return;
+                            }
+                        }
+                        
+                        //子对象删除行处理
+                        DeleteDataList.forEach(function (line) {
+                            self.FI_FinModel.FI_FinModel_Postings().push(line);
+                        });
+                        
+                        
                         
 
                         Common.Utilities.ajax("api/FI_FinModel/Save", ko.toJSON(self.FI_FinModel),
