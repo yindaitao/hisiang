@@ -980,7 +980,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BaseEntry);
+            }, self.BaseEntry);
+
+            //基础单据DocNum（数据库没有这个字段）
+            self.BaseDocNum = ko.observable(entity.BaseDocNum);
+            self.BaseDocNum.subscribe(function (oldValue) {
+                //todo
+            }, self.BaseDocNum, "beforeChange");
+            self.BaseDocNum.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.BaseDocNum);
 			
 			//支付方式
 			self.CollectionType = ko.observable(entity.CollectionType);
