@@ -63,7 +63,6 @@
                                                         </div>
                                                     </div>
                                                 </div>
-
                                                 <!-- ko if: Collection.BaseEntry() !== '-999'-->
                                                 <div class="col-sm-6">
                                                     <div class="col-sm-4">
@@ -78,22 +77,34 @@
                                                 <!-- /ko -->
                                             </div>
                                             <div class="row">
-                                                <div class="col-sm-7">
+                                                <!-- ko if: Collection.BaseEntry() !== '-999' && Collection.BaseType() === 'Payment'-->
+                                                <div class="col-sm-6">
                                                     <div class="col-sm-4">
-                                                        <label class="control-label">费用类型</label>
+                                                        <label class="control-label">付款单号</label>
                                                     </div>
                                                     <div class="col-sm-8">
-                                                        <div class="col-sm-10">
-                                                            <div class="input-class">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                        <div class="input-class" style="border:solid 1px #ccc">
+                                                            <a href="#" data-bind="text:Collection.BaseDocNum,click:openPayment"></a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- /ko -->
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">费用类型</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <!--<div class="col-sm-10">-->
+                                                    <div class="input-class">
+                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                    ,bindField:Collection.CostTypeName
                                                                    ,bindTitle:'费用类型'
                                                                    ,selectEvent:selectCostTypeNameEvent.bind(Collection,Collection,null)
                                                                    ,changedEvent:changeCostTypeNameEvent.bind(Collection,Collection)">
-                                                                </my-inputselectbox>
-                                                            </div>
-                                                        </div>
+                                                        </my-inputselectbox>
                                                     </div>
+                                                    <!--</div>-->
                                                 </div>
                                             </div>
 
