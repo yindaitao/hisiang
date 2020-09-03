@@ -210,38 +210,58 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                         DeleteDataList.forEach(function (line) {
                             self.FI_JournalEntry.FI_JournalEntry_Lines().push(line);
                         });
+                        app.loading(false);
+                        var htmlContent = Common.Utilities.getHtmlString("Views/FI_JournalEntry/SalaryApprove.html");
+                        //使用正则全部匹配
+                        var reg = new RegExp("HtmlStringTemplate", "g");
+                        var newString = self.modelId;
+                        htmlContent = htmlContent.replace(reg, newString);
 
+                        var args = {
+                            modelId: self.modelId,
+                        };
+                        if (self.isSave()) {
+                            app.message("请再次确认凭证日期", "YesNo", function (result) {
+                                if (result) {
+                                    var thisSelf = this;
+                                    app.loading(true);
+                                    Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
+                                        //执行成功
+                                        function (response) {
+                                            if (response.RecordCount >= 1) {
+                                                //Common.Utilities.InitNewObject(myModel.FI_JournalEntry, response.data, self.FI_JournalEntry);
+                                                self.FI_JournalEntry.UIStatus("Modify");
+                                                if (options.Method === "Search") {
+                                                    self.isSave(false);
+                                                    app.loading(false);
+                                                }
+                                                else {
+                                                    options.Models.splice(0, 0, new myModel.FI_JournalEntry(response.data));
+                                                    self.isSave(false);
+                                                }
+                                                options.callback();
+                                                toastr.success('保存成功!');
+                                                app.loading(false);
+                                                if (options.callback) {
+                                                    options.callback();
+                                                }
+                                            }
+                                            else {
+                                                app.message(response.data);
+                                            }
+                                        },
+                                        //执行错误
+                                        function (e) {
+                                            app.message(e);
+                                        }
+                                    );
+                                }
+                            });
+                        }
+                        else {
+                            app.FI_JournalEntry_ViewClose(args);
+                        }
 
-                        Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
-                            //执行成功
-                            function (response) {
-                                if (response.RecordCount >= 1) {
-                                    //Common.Utilities.InitNewObject(myModel.FI_JournalEntry, response.data, self.FI_JournalEntry);
-                                    self.FI_JournalEntry.UIStatus("Modify");
-                                    if (options.Method === "Search") {
-                                        self.isSave(false);
-                                        app.loading(false);
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.FI_JournalEntry(response.data));
-                                        self.isSave(false);
-                                    }
-                                    options.callback();
-                                    toastr.success('保存成功!');
-                                    app.loading(false);
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
-                                }
-                                else {
-                                    app.message(response.data);
-                                }
-                            },
-                            //执行错误
-                            function (e) {
-                                app.message(e);
-                            }
-                        );
                     } catch (e) {
                         app.message(e);
                     }
