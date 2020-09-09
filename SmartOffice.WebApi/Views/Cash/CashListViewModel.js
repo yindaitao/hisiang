@@ -193,6 +193,7 @@ define(['Enumerator', 'PaymentModel', 'CashViewModel'],
             self.searchEvent = function (columnName, fieldValue) {
                 try {
                     var conds = []; self.Conditions = [];
+                    conds.push({ FieldName: "PaymentOrderType", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" });
                     if (!Common.Utilities.isEmpty(fieldValue)) {
                         if (Common.Utilities.isEmpty(columnName.Code)) {
                             app.message("请选择查询依据的字段名称");
