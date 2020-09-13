@@ -36,6 +36,8 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
             self.SettTypeName = ko.observable('');
             //凭证行选中时显示的票号
             self.BillNum = ko.observable('');
+            //凭证行选中时显示的票据日期
+            self.BillDate = ko.observable('');
             //列表
             self.FI_JournalEntry_LineGridView = new MagicBox.GridView();
 
@@ -244,7 +246,6 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                                     options.Models.splice(0, 0, new myModel.FI_JournalEntry(response.data));
                                                     self.isSave(false);
                                                 }
-                                                options.callback();
                                                 toastr.success('保存成功!');
                                                 app.loading(false);
                                                 if (options.callback) {
@@ -362,10 +363,18 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                     self.SettTypeName(line.SettTypeName());
                     //票号
                     self.BillNum(line.BillNum());
+                    //票据日期
+                    self.BillDate(line.BillDate());
                 }
                 //设置票号
-                self.setBillNum = function (line) {
-
+                self.setBillNum = function (data) {
+                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                    line.BillNum(self.BillNum());
+                }
+                //设置票据日期
+                self.setBillDate = function (data) {
+                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                    line.BillDate(self.BillDate());
                 }
             }
 

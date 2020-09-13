@@ -287,15 +287,15 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<System.String>("SettType", value); }
         }
 
-        /// <summary>
-        /// 结算方式名称
-        /// </summary>
-        [PropertyMapping(FieldName = "SettTypeName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompanyPaymentTypeLine", ShowField = "PaymentTypeName", LeftField = "SettType,ACCode", RightField = "PaymentTypeCode,InvCompanyId")]
-        public System.String SettTypeName
-        {
-            get { return this.GetPropertyValue<System.String>("SettTypeName"); }
-            set { this.SetPropertyValue<System.String>("SettTypeName", value); }
-        }
+        ///// <summary>
+        ///// 结算方式名称
+        ///// </summary>
+        //[PropertyMapping(FieldName = "SettTypeName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompanyPaymentTypeLine", ShowField = "PaymentTypeName", LeftField = "SettType,InvCompanyId", RightField = "PaymentTypeCode,ACCode")]
+        //public System.String SettTypeName
+        //{
+        //    get { return this.GetPropertyValue<System.String>("SettTypeName"); }
+        //    set { this.SetPropertyValue<System.String>("SettTypeName", value); }
+        //}
 
         /// <summary>
         /// 发票类型

@@ -555,6 +555,7 @@
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />
     <Content Include="Scripts\zoomify\zoomify.min.js" />
+    <Content Include="template\Voucher.xml" />
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriod.css" />
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriodList.html" />
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriodListViewModel.js" />
