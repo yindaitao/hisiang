@@ -181,10 +181,29 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-md-1">
+                                            <label class="control-label">结算方式</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                                        ,bindField:SettTypeName
+                                                                                        ,bindTitle:'结算方式'
+                                                                                        ,selectEvent:selectPaymentTypeNameEvent.bind(null,null,null)
+                                                                                        ,changedEvent:changePaymentTypeNameEvent.bind(null,null)">
+                                            </my-inputselectbox>
+                                        </div>
+                                        <div class="col-md-1 col-md-offset-1">
+                                            <label class="control-label">票号</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input class="form-control input-xs" type="text" placeholder="票号" data-bind="value:BillNum,event:{blur:setBillNum.bind($data,$data,null)">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-1">
                                             <label class="control-label">现金流</label>
                                         </div>
                                         <div class="col-md-11">
-                                            <input class="form-control input-xs" disabled type="text" placeholder="现金流" data-bind="value:FI_JournalEntry.Prjs">
+                                            <input class="form-control input-xs" disabled type="text" placeholder="现金流" data-bind="value:Prjs">
                                         </div>
                                     </div>
                                     <div class="row">

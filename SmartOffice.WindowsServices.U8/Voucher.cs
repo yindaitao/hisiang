@@ -130,6 +130,7 @@ namespace SmartOffice.WindowsServices.U8
 
                                 var newCashFlowNode = newNode.SelectSingleNode("//detail/code_remark_statement").OwnerDocument.ImportNode(newCashFlowXml.LastChild, true);
                                 newNode.SelectSingleNode("//detail").AppendChild(newCashFlowNode);
+                                //newNode.SelectSingleNode("//detail").AppendChild(newCashFlowXml.LastChild);
                             }
                             #endregion
 
@@ -138,7 +139,8 @@ namespace SmartOffice.WindowsServices.U8
                         }
                         #endregion
                         #endregion
-
+                        //var xml1 = new XmlDocument();
+                        //xml1.Load(@"D:\c财务\Request.xml");
                         //提交数据
                         var resultXml = WebApiMethod.PostMethod(ac.FSInterfase, xml.OuterXml, "application/xml");
                         #region 返回结果的处理

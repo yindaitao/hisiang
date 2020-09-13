@@ -307,7 +307,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BillNum"); }
             set { this.SetPropertyValue<System.String>("BillNum", value); }
         }
-        
+
         /// <summary>
         /// 结算方式
         /// </summary>
@@ -317,7 +317,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SettType"); }
             set { this.SetPropertyValue<System.String>("SettType", value); }
         }
-        
+
+        /// <summary>
+        /// 结算方式名称
+        /// </summary>
+        [PropertyMapping(FieldName = "SettTypeName", DbType = typeof(String))]
+        public System.String SettTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("SettTypeName"); }
+            set { this.SetPropertyValue<System.String>("SettTypeName", value); }
+        }
+
         /// <summary>
         /// 发票类型
         /// </summary>

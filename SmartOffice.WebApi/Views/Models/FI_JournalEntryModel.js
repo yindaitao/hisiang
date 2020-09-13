@@ -416,13 +416,28 @@ define([], function () {
 			}, self.SettType, "beforeChange");
 			self.SettType.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
+					if (self.UIStatus() === "Original") {
 						self.UIStatus("Modify");
 						self.Status(true);
 						myModel.Status(true);
 					}
 				}
 			}, self.SettType);
+
+			//结算方式名称
+			self.SettTypeName = ko.observable(entity.SettTypeName);
+			self.SettTypeName.subscribe(function (oldValue) {
+				//todo
+			}, self.SettTypeName, "beforeChange");
+			self.SettTypeName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SettTypeName);
 			
 			//发票类型
 			self.InvType = ko.observable(entity.InvType);
