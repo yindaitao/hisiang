@@ -165,6 +165,7 @@ namespace SmartOffice.BusinessLogic
                 var result = Save(entity, CurrentUserId, parser);//FI_JE 新表
                 if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
 
+                #region 不再用老表
                 //je 老表 同步用友用
                 JournalEntry jeModel = new JournalEntry();
                 jeModel.BaseEntry = entity.BaseEntry.ToString();
@@ -225,8 +226,22 @@ namespace SmartOffice.BusinessLogic
                 }
                 var result_JE = parser.Save<JournalEntry>(jeModel);
                 if (!result_JE.ResultFlag) throw new Exception(result_JE.ResultMessage);
+                #endregion
 
+                #region 同步用友
+                WindowsServices.U8.Voucher voucher = new WindowsServices.U8.Voucher();
+                WebApiResponse resp = voucher.PushJE2U8(entity.DocEntry);
+                if (resp.RecordCount != 0)//同步失败
+                {
+                    return new WebApiResponse
+                    {
+                        RecordCount = 0,
+                        data = resp.data
+                    };
+                }
+                #endregion
 
+                #region 回写付款单据
                 var cri = new Criteria();
 
                 var con = cri.Conditions.New();
@@ -384,7 +399,7 @@ namespace SmartOffice.BusinessLogic
                         if (!res_Save_Col.ResultFlag) throw new Exception(res_Save_Col.ResultMessage);
                         break;
                 }
-
+                #endregion
 
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);

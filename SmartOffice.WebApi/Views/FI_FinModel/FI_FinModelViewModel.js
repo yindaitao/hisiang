@@ -1224,7 +1224,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                         myself.Choosed = ko.observable(false);
                                         myself.Code = ko.observable(entity.Code);
                                         myself.Name = ko.observable(entity.Name);
-                                        myself.ActFullName = ko.observable(entity.ActFullName);
+                                        myself.ActFullName = ko.observable(entity.FullName);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",

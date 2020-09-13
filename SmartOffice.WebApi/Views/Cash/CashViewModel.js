@@ -1154,7 +1154,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 baseOrder: self.Payment,
                                 baseTemplate: null,
                                 callback: function (value) {
-                                    dataloading(value);
+                                    dataloading(self.Payment.DocEntry());
                                 }
                             };
                             Common.Utilities.show(args);
@@ -1202,7 +1202,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     baseOrder: self.Payment,
                                     baseTemplate: selectedData,
                                     callback: function (value) {
-                                        dataloading(value);
+                                        dataloading(self.Payment.DocEntry());
                                     }
                                 };
                                 Common.Utilities.show(args);
