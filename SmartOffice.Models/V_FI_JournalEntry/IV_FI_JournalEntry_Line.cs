@@ -100,12 +100,17 @@ namespace SmartOffice.Models
         /// 票据号
         /// </summary>
         System.String  BillNum { get; set; }
-        
+
         /// <summary>
         /// 结算方式
         /// </summary>
-        System.String  SettType { get; set; }
-        
+        System.String SettType { get; set; }
+
+        /// <summary>
+        /// 结算方式
+        /// </summary>
+        System.String SettTypeName { get; set; }
+
         /// <summary>
         /// 发票类型
         /// </summary>
