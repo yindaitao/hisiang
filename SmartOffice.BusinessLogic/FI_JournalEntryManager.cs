@@ -165,68 +165,83 @@ namespace SmartOffice.BusinessLogic
                 var result = Save(entity, CurrentUserId, parser);//FI_JE 新表
                 if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
 
+                #region 不再用老表
                 //je 老表 同步用友用
-                JournalEntry jeModel = new JournalEntry();
-                jeModel.BaseEntry = entity.BaseEntry.ToString();
-                jeModel.BaseType = entity.BaseType;
-                jeModel.CompanyId = companyId;
-                jeModel.CreateDate = entity.CreateDate;
-                jeModel.CreatorId = entity.CreatorId;
-                jeModel.DocDate = entity.JeDate;
-                jeModel.DocNum = entity.JeNo;
-                jeModel.Enter = entity.TallyerName;
-                jeModel.InvCompanyId = entity.InvCompanyId;
-                jeModel.Period = entity.AcctPeriod.ToString();
-                jeModel.Year = entity.AcctYear.ToString();
-                jeModel.Remarks = entity.Remarks;
-                jeModel.VoucherNo = entity.JeNo;
-                jeModel.JeBills = entity.JeBills;
-                foreach (FI_JournalEntry_Line line in entity.FI_JournalEntry_Lines)
-                {
-                    //行
-                    JournalEntryLine jeLine = new JournalEntryLine();
-                    jeLine.AbstractContent = line.Abstract;
-                    jeLine.AcctCode = line.ActCode;
-                    var prjs = line.FI_JournalEntry_Prjs;
-                    if (prjs.Count() > 0)
-                    {
-                        jeLine.CashFlow = line.FI_JournalEntry_Prjs.FirstOrDefault().PrjClass == "CashFlow" ? MagicBox.Core.Data.Enumerator.emYesOrNo.Yes : MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                    }
+                //JournalEntry jeModel = new JournalEntry();
+                //jeModel.BaseEntry = entity.BaseEntry.ToString();
+                //jeModel.BaseType = entity.BaseType;
+                //jeModel.CompanyId = companyId;
+                //jeModel.CreateDate = entity.CreateDate;
+                //jeModel.CreatorId = entity.CreatorId;
+                //jeModel.DocDate = entity.JeDate;
+                //jeModel.DocNum = entity.JeNo;
+                //jeModel.Enter = entity.TallyerName;
+                //jeModel.InvCompanyId = entity.InvCompanyId;
+                //jeModel.Period = entity.AcctPeriod.ToString();
+                //jeModel.Year = entity.AcctYear.ToString();
+                //jeModel.Remarks = entity.Remarks;
+                //jeModel.VoucherNo = entity.JeNo;
+                //jeModel.JeBills = entity.JeBills;
+                //foreach (FI_JournalEntry_Line line in entity.FI_JournalEntry_Lines)
+                //{
+                //    //行
+                //    JournalEntryLine jeLine = new JournalEntryLine();
+                //    jeLine.AbstractContent = line.Abstract;
+                //    jeLine.AcctCode = line.ActCode;
+                //    var prjs = line.FI_JournalEntry_Prjs;
+                //    if (prjs.Count() > 0)
+                //    {
+                //        jeLine.CashFlow = line.FI_JournalEntry_Prjs.FirstOrDefault().PrjClass == "CashFlow" ? MagicBox.Core.Data.Enumerator.emYesOrNo.Yes : MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                //    }
                     
-                    jeLine.ccus_id = line.Custom;
-                    jeLine.cperson_id = line.Indivi;
-                    jeLine.Credit = line.Credit;
-                    jeLine.csup_id = line.Vendor;
-                    jeLine.Currency = line.Currency;
-                    jeLine.Debit = line.Debit;
-                    jeLine.dept_id = line.OrganizationCode;
-                    //jeLine.DocumentDate = line.BillDate;
-                    //jeLine.DocumentNo
-                    jeLine.InvCompanyId = entity.InvCompanyId;
-                    jeLine.LineNum = line.LineNum;
-                    jeLine.Price = line.UnitPrice;
-                    jeLine.Quantity = line.Quantity;
-                    jeLine.Remarks = line.Remarks;
-                    jeLine.SaleName = entity.TallyerName;
-                    jeLine.VisibleOrder = line.LineNum;
-                    foreach (FI_JournalEntry_Prj prj in line.FI_JournalEntry_Prjs)
+                //    jeLine.ccus_id = line.Custom;
+                //    jeLine.cperson_id = line.Indivi;
+                //    jeLine.Credit = line.Credit;
+                //    jeLine.csup_id = line.Vendor;
+                //    jeLine.Currency = line.Currency;
+                //    jeLine.Debit = line.Debit;
+                //    jeLine.dept_id = line.OrganizationCode;
+                //    //jeLine.DocumentDate = line.BillDate;
+                //    //jeLine.DocumentNo
+                //    jeLine.InvCompanyId = entity.InvCompanyId;
+                //    jeLine.LineNum = line.LineNum;
+                //    jeLine.Price = line.UnitPrice;
+                //    jeLine.Quantity = line.Quantity;
+                //    jeLine.Remarks = line.Remarks;
+                //    jeLine.SaleName = entity.TallyerName;
+                //    jeLine.VisibleOrder = line.LineNum;
+                //    foreach (FI_JournalEntry_Prj prj in line.FI_JournalEntry_Prjs)
+                //    {
+                //        //现金流
+                //        JournalEntryLineCashFlow cashFlow = new JournalEntryLineCashFlow();
+                //        cashFlow.CashItem = prj.PrjCode;
+                //        cashFlow.CashConten= prj.PrjName;
+                //        cashFlow.LineNum = prj.LineNum;
+                //        cashFlow.ParentLineNum = prj.JeLineId;
+                //        cashFlow.VisibleOrder = prj.LineNum;
+                //        cashFlow.Remarks = prj.Remarks;
+                //        jeLine.JournalEntryLineCashFlows.Add(cashFlow);
+                //    }
+                //    jeModel.JournalEntryLines.Add(jeLine);
+                //}
+                //var result_JE = parser.Save<JournalEntry>(jeModel);
+                //if (!result_JE.ResultFlag) throw new Exception(result_JE.ResultMessage);
+                #endregion
+
+                #region 同步用友
+                WindowsServices.U8.Voucher voucher = new WindowsServices.U8.Voucher();
+                WebApiResponse resp = voucher.PushJE2U8(entity.DocEntry);
+                if (resp.RecordCount != 0)//同步失败
+                {
+                    return new WebApiResponse
                     {
-                        //现金流
-                        JournalEntryLineCashFlow cashFlow = new JournalEntryLineCashFlow();
-                        cashFlow.CashItem = prj.PrjCode;
-                        cashFlow.CashConten= prj.PrjName;
-                        cashFlow.LineNum = prj.LineNum;
-                        cashFlow.ParentLineNum = prj.JeLineId;
-                        cashFlow.VisibleOrder = prj.LineNum;
-                        cashFlow.Remarks = prj.Remarks;
-                        jeLine.JournalEntryLineCashFlows.Add(cashFlow);
-                    }
-                    jeModel.JournalEntryLines.Add(jeLine);
+                        RecordCount = 0,
+                        data = resp.data
+                    };
                 }
-                var result_JE = parser.Save<JournalEntry>(jeModel);
-                if (!result_JE.ResultFlag) throw new Exception(result_JE.ResultMessage);
+                #endregion
 
-
+                #region 回写付款单据
                 var cri = new Criteria();
 
                 var con = cri.Conditions.New();
@@ -384,7 +399,7 @@ namespace SmartOffice.BusinessLogic
                         if (!res_Save_Col.ResultFlag) throw new Exception(res_Save_Col.ResultMessage);
                         break;
                 }
-
+                #endregion
 
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
