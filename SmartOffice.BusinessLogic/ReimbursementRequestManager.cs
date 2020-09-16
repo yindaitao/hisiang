@@ -181,10 +181,10 @@ namespace SmartOffice.BusinessLogic
             {
                 throw new Exception("请选择所属部门");
             }
-            if (entity.Amount < 0)
-            {
-                throw new Exception("需支付金额不能小于0，请检查");
-            }
+            //if (entity.Amount < 0)
+            //{
+            //    throw new Exception("需支付金额不能小于0，请检查");
+            //}
 
             #region 判断分摊金额是否等报销金额
             if (entity.ShareType != null)
