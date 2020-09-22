@@ -91,6 +91,11 @@ namespace MagicBox.BusinessLogic
                                     newObj.PersonName = request.PersonName;
                                     newObj.EmployeePersonId = request.EmployeePersonId;
                                     newObj.IsWaitInvoice = request.IsWaitInvoice;
+                                    //如果报销申请支付方式选择了“无需支付”，财务报销单从哪里付直接赋值“无需支付”
+                                    if (request.PayType == SmartOffice.Enumerator.emPayType.NoPayment)
+                                    {
+                                        newObj.PaymentType = SmartOffice.Enumerator.emPaymentType.NoNeedPay;
+                                    }
 
                                     #region 序列号
                                     var serial = new SerialNumberManager();
@@ -947,7 +952,7 @@ namespace MagicBox.BusinessLogic
                                         throw new Exception("已作废无需审批,请刷新列表继续其他审批");
                                     }
                                     #endregion
-                                    
+
                                     request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
                                     request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
                                     var ret = parser.Save<ITrip>(request);
