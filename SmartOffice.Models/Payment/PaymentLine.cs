@@ -145,7 +145,37 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BaseEntry"); }
             set { this.SetPropertyValue<System.String>("BaseEntry", value); }
         }
-        
+
+        /// <summary>
+        /// 基础单据编号
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseNum", DbType = typeof(String))]
+        public System.String BaseNum
+        {
+            get { return this.GetPropertyValue<System.String>("BaseNum"); }
+            set { this.SetPropertyValue<System.String>("BaseNum", value); }
+        }
+
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String))]
+        public System.String ReimbursementTypeCode
+        {
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeCode", value); }
+        }
+
+        /// <summary>
+        /// 报销类型名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "ReimbursementTypeName", LeftField = "ReimbursementTypeCode", RightField = "ReimbursementTypeCode")]
+        public System.String ReimbursementTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeName", value); }
+        }
+
         /// <summary>
         /// 付款金额
         /// </summary>

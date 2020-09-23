@@ -27,6 +27,12 @@ namespace SmartOffice.Models
         System.String ObjectTypeName { get; set; }
 
         /// <summary>
+        /// 费用名称
+        /// </summary>
+        System.String ReimbursementTypeName { get; set; }
+        
+
+        /// <summary>
         /// 创建人Id
         /// </summary>
         System.String  CompanyId { get; set; }

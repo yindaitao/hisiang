@@ -54,6 +54,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 费用名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String))]
+        public System.String ReimbursementTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeName", value); }
+        }
+
+        /// <summary>
         /// 创建人Id
         /// </summary>
         [PropertyMapping(FieldName = "CreatorId", DbType = typeof(Int32))]
@@ -131,7 +141,7 @@ namespace SmartOffice.Models
 
         #endregion
         /// <summary>
-        /// 请假构造函数
+        /// 未清需要付款的单据构造函数
         /// </summary>
         public V_OpenOrder4Payment()
         {

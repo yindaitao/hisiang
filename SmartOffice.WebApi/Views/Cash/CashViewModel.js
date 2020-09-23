@@ -2838,10 +2838,10 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     primaryKey: "DocEntry",
                                     init: {
                                         fields: [
-                                            { name: "DocEntry", description: "借款单号", width: 100 },
                                             { name: "ObjectTypeName", description: "单据名称", width: 100 },
-                                            { name: "Creator", description: "创建人名称", width: 100 },
-                                            { name: "Amount", description: "需支付金额", width: 100 },
+                                            { name: "DocEntry", description: "单据单号", width: 100 },
+                                            { name: "ReimbursementTypeName", description: "费用名称", width: 100 },
+                                            { name: "Amount", description: "支付金额", width: 100 },
                                         ]
                                     },
                                     model: function (entity) {
@@ -2852,6 +2852,8 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                         myself.DocEntry = ko.observable(entity.DocEntry);
                                         myself.Creator = ko.observable(entity.Creator);
                                         myself.Amount = ko.observable(entity.Amount);
+                                        myself.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
+                                        myself.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
