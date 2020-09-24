@@ -472,6 +472,51 @@ define([], function() {
                 }
             }, self.BaseEntry);
 
+            //基础单据编号
+            self.BaseNum = ko.observable(entity.BaseNum);
+            self.BaseNum.subscribe(function (oldValue) {
+                //todo
+            }, self.BaseNum, "beforeChange");
+            self.BaseNum.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.BaseNum);
+
+            //报销类型
+            self.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
+            self.ReimbursementTypeCode.subscribe(function (oldValue) {
+                //todo
+            }, self.ReimbursementTypeCode, "beforeChange");
+            self.ReimbursementTypeCode.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ReimbursementTypeCode);
+
+            //报销类型名称
+            self.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
+            self.ReimbursementTypeName.subscribe(function (oldValue) {
+                //todo
+            }, self.ReimbursementTypeName, "beforeChange");
+            self.ReimbursementTypeName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ReimbursementTypeName);
+
             //付款金额
             self.Amount = ko.observable(entity.Amount);
             self.Amount.subscribe(function (oldValue) {

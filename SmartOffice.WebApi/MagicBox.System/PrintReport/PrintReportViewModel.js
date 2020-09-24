@@ -196,7 +196,8 @@ define(['Enumerator', 'PrintReportModel'],
                             }
                             var args = {
                                 url: "api/BusinessObject/GetApproveObjects",
-                                isSingle: options.Method !== "New" ? true : false,
+                                //isSingle: options.Method !== "New" ? true : false,
+                                isSingle:true,
                                 title: "请选择单据对象",
                                 searchField: "编码",
                                 primaryKey: "ObjectCode",

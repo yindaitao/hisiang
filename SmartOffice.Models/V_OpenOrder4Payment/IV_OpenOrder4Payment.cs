@@ -10,12 +10,17 @@ namespace SmartOffice.Models
     public interface IV_OpenOrder4Payment : IBusinessObjectBase
     {
         #region properties
-        
+
         /// <summary>
         /// 单据编号
         /// </summary>
         System.Int32 DocEntry { get; set; }
-        
+
+        /// <summary>
+        /// 单据编号
+        /// </summary>
+        System.String DocNum { get; set; }
+
         /// <summary>
         /// 单据类型
         /// </summary>
@@ -25,6 +30,17 @@ namespace SmartOffice.Models
         /// 单据名称
         /// </summary>
         System.String ObjectTypeName { get; set; }
+
+        /// <summary>
+        /// 费用编码
+        /// </summary>
+        System.String ReimbursementTypeCode { get; set; }
+
+        /// <summary>
+        /// 费用名称
+        /// </summary>
+        System.String ReimbursementTypeName { get; set; }
+        
 
         /// <summary>
         /// 创建人Id

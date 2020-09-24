@@ -273,7 +273,10 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         app.loading(true);
                         var args = {};
                         //打开报销单，差旅报销单时使用的是DocEntry,所以先把BaseEntry的值赋给DocEntry
-                        value.DocEntry(value.BaseEntry());
+                        //value.DocEntry(value.BaseEntry());
+                        var BaseObj = ko.observable();
+                        BaseObj.DocEntry = ko.observable();
+                        BaseObj.DocEntry(value.BaseEntry());
                         switch (value.BaseType()) {
                             case "ReimbursementRequest":
                                 args = {
@@ -282,7 +285,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     BusinessObjectName: "ReimbursementRequest",
                                     BusinessObjectType: requirejs("ReimbursementRequestViewModel"),
                                     html: "Views/ReimbursementRequest/ReimbursementRequest.html",
-                                    baseObject: value
+                                    baseObject: BaseObj
                                 };
                                 break;
                             case "Reimbursement":
@@ -292,7 +295,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     BusinessObjectName: "Reimbursement",
                                     BusinessObjectType: requirejs("ReimbursementViewModel"),
                                     html: "Views/Reimbursement/Reimbursement.html",
-                                    baseObject: value
+                                    baseObject: BaseObj
                                 };
                                 break;
                             case "BusinessTravelRequest":
@@ -302,7 +305,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     BusinessObjectName: "BusinessTravelRequest",
                                     BusinessObjectType: requirejs("BusinessTravelRequestViewModel"),
                                     html: "Views/BusinessTravelRequest/BusinessTravelRequest.html",
-                                    baseObject: value
+                                    baseObject: BaseObj
                                 };
                                 break;
                             case "BusinessTravel":
@@ -312,7 +315,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     BusinessObjectName: "BusinessTravel",
                                     BusinessObjectType: requirejs("BusinessTravelViewModel"),
                                     html: "Views/BusinessTravel/BusinessTravel.html",
-                                    baseObject: value
+                                    baseObject: BaseObj
                                 };
                                 break;
                             case "RepaymentRequest":
@@ -322,7 +325,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     BusinessObjectName: "RepaymentRequest",
                                     BusinessObjectType: requirejs("RepaymentRequestViewModel"),
                                     html: "Views/RepaymentRequest/RepaymentRequest.html",
-                                    baseObject: value
+                                    baseObject: BaseObj
                                 };
                                 break;
                             case "Repayment":
@@ -332,7 +335,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     BusinessObjectName: "Repayment",
                                     BusinessObjectType: requirejs("RepaymentViewModel"),
                                     html: "Views/Repayment/Repayment.html",
-                                    baseObject: value
+                                    baseObject: BaseObj
                                 };
                                 break;
 
@@ -2838,10 +2841,10 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     primaryKey: "DocEntry",
                                     init: {
                                         fields: [
-                                            { name: "DocEntry", description: "借款单号", width: 100 },
                                             { name: "ObjectTypeName", description: "单据名称", width: 100 },
-                                            { name: "Creator", description: "创建人名称", width: 100 },
-                                            { name: "Amount", description: "需支付金额", width: 100 },
+                                            { name: "DocNum", description: "单据单号", width: 100 },
+                                            { name: "ReimbursementTypeName", description: "费用名称", width: 100 },
+                                            { name: "Amount", description: "支付金额", width: 100 },
                                         ]
                                     },
                                     model: function (entity) {
@@ -2850,8 +2853,11 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                         myself.ObjType = ko.observable(entity.ObjType);
                                         myself.ObjectTypeName = ko.observable(entity.ObjectTypeName);
                                         myself.DocEntry = ko.observable(entity.DocEntry);
+                                        myself.DocNum = ko.observable(entity.DocNum);
                                         myself.Creator = ko.observable(entity.Creator);
                                         myself.Amount = ko.observable(entity.Amount);
+                                        myself.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
+                                        myself.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
@@ -2865,9 +2871,13 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                                 VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentLines().concat(DeleteDataList)),
                                                 UIStatus: "New",
                                                 BaseEntry: selectedData.DocEntry,
+                                                BaseNum: selectedData.DocNum,
                                                 BaseType: selectedData.ObjType,
                                                 BaseTypeName: selectedData.ObjectTypeName,
-                                                Amount: selectedData.Amount
+                                                Amount: selectedData.Amount,
+                                                ReimbursementTypeName: selectedData.ReimbursementTypeName,
+                                                ReimbursementTypeCode: selectedData.ReimbursementTypeCode
+
                                             });
                                         });
                                     },
