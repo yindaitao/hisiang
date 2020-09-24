@@ -339,9 +339,10 @@
                                                         <thead>
                                                             <tr>
                                                                 <th width="30">#</th>
-                                                                <th width="70">单据类型</th>
+                                                                <th width="70">单据名称</th>
                                                                 <th width="70">单据编号</th>
-                                                                <th width="70">金额</th>
+                                                                <th width="70">费用名称</th>
+                                                                <th width="70">支付金额</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody data-bind="foreach:Payment.PaymentLines">
@@ -349,16 +350,17 @@
                                                                 <td width="30" data-bind="text:$index()+1"></td>
                                                                 <td width="70" data-bind="text:BaseTypeName"></td>
                                                                 <td width="70">
-                                                                    <a href="#" data-bind="text:$data.BaseEntry,click:$parent.openDetail"></a>
+                                                                    <a href="#" data-bind="text:$data.BaseNum,click:$parent.openDetail"></a>
                                                                     <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-BaseOrder-'+($index()+1)
-                                                                                   ,bindField:$data.BaseEntry
-                                                                                   ,bindTitle:'选择单据'
-                                                                                   ,selectEvent:$parent.selectOrder.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeReiEvent.bind($data,$data)
-                                                                                   ,enable:false
-                                                                                   ">
-                                                                    </my-inputselectbox>-->
+                       ,bindField:$data.BaseEntry
+                       ,bindTitle:'选择单据'
+                       ,selectEvent:$parent.selectOrder.bind($data,$data,null)
+                       ,changedEvent:$parent.changeReiEvent.bind($data,$data)
+                       ,enable:false
+                       ">
+        </my-inputselectbox>-->
                                                                 </td>
+                                                                <td width="80" data-bind="text:ReimbursementTypeName"></td>
                                                                 <td width="80" data-bind="text:Amount"></td>
                                                             </tr>
                                                         </tbody>

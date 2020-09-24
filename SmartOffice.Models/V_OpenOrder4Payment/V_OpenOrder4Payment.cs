@@ -22,7 +22,7 @@ namespace SmartOffice.Models
             get { return "V_OpenOrder4Payment"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 单据编号
         /// </summary>
@@ -32,7 +32,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
         }
-               
+
+        /// <summary>
+        /// 单据编号
+        /// </summary>
+        [PropertyMapping(FieldName = "DocNum", DbType = typeof(String))]
+        public System.String DocNum
+        {
+            get { return this.GetPropertyValue<System.String>("DocNum"); }
+            set { this.SetPropertyValue<System.String>("DocNum", value); }
+        }
+
         /// <summary>
         /// 对象
         /// </summary>
