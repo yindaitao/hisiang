@@ -64,6 +64,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 费用编码
+        /// </summary>
+        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String))]
+        public System.String ReimbursementTypeCode
+        {
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeCode", value); }
+        }
+
+        /// <summary>
         /// 费用名称
         /// </summary>
         [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String))]
