@@ -22,7 +22,7 @@ namespace SmartOffice.Models
             get { return "V_OpenOrder4Payment"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 单据编号
         /// </summary>
@@ -32,7 +32,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
         }
-               
+
+        /// <summary>
+        /// 单据编号
+        /// </summary>
+        [PropertyMapping(FieldName = "DocNum", DbType = typeof(String))]
+        public System.String DocNum
+        {
+            get { return this.GetPropertyValue<System.String>("DocNum"); }
+            set { this.SetPropertyValue<System.String>("DocNum", value); }
+        }
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -51,6 +61,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("ObjectTypeName"); }
             set { this.SetPropertyValue<System.String>("ObjectTypeName", value); }
+        }
+
+        /// <summary>
+        /// 费用名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String))]
+        public System.String ReimbursementTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeName", value); }
         }
 
         /// <summary>
@@ -131,7 +151,7 @@ namespace SmartOffice.Models
 
         #endregion
         /// <summary>
-        /// 请假构造函数
+        /// 未清需要付款的单据构造函数
         /// </summary>
         public V_OpenOrder4Payment()
         {
