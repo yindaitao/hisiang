@@ -38,6 +38,13 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
             self.BillNum = ko.observable('');
             //凭证行选中时显示的票据日期
             self.BillDate = ko.observable('');
+            //凭证行选中时显示的客户和供应商
+            self.Custom = ko.observable('');
+            self.CustomName = ko.observable('');
+            self.Vendor = ko.observable('');
+            self.VendorName = ko.observable('');
+            self.CustomAble = ko.observable(false);
+            self.VendorAble = ko.observable(false);
             //列表
             self.FI_JournalEntry_LineGridView = new MagicBox.GridView();
 
@@ -366,6 +373,25 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                     self.BillNum(line.BillNum());
                     //票据日期
                     self.BillDate(line.BillDate());
+                    //供应商和客户
+                    self.Custom(line.Custom());
+                    self.CustomName(line.CustomName());
+                    self.Vendor(line.Vendor());
+                    self.VendorName(line.VendorName());
+                    if (self.OrderEdit() === true) {
+                        if (line.ActFeat() === "Client") {
+                            self.CustomAble(true);
+                        } else if (line.ActFeat() === "Supplier") {
+                            self.VendorAble(true);
+
+                        } else {
+                            self.CustomAble(false);
+                            self.VendorAble(false);
+                        }
+                    } else {
+                        self.CustomAble(false);
+                        self.VendorAble(false);
+                    }
                 }
                 //设置票号
                 self.setBillNum = function (data) {
@@ -806,6 +832,234 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     var line = self.FI_JournalEntry_LineGridView.selectedRow;
                                     line.SettType(null);
                                     line.SettTypeName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        };
+                    }
+
+                    /////////////客户////////////////////////////////////////////////////
+                    {
+                        //客户
+                        self.selectCustomNameEvent = function (obj, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+
+                                ];
+                                if (conditions) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/BusinessPartner/GetRecords",
+                                    isSingle: true,
+                                    title: "客户",
+                                    searchField: "客户",
+                                    primaryKey: "BPName",
+                                    init: {
+                                        fields: [
+                                            { name: "BPCode", description: "客户编码", width: 110 },
+                                            { name: "BPName", description: "客户名称", width: 110 }
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.BPCode = ko.observable(entity.BPCode);
+                                        myself.BPName = ko.observable(entity.BPName);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        self.Custom(selectedData.BPCode);
+                                        self.CustomName(selectedData.BPName);
+
+                                        var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                        line.Custom(selectedData.BPCode);
+                                        line.CustomName(selectedData.BPName);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            self.Custom(null);
+                                            self.CustomName(null);
+
+                                            var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                            line.Custom(null);
+                                            line.CustomName(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //值改变时触发
+                        self.changeCustomNameEvent = function (obj, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    self.Custom(null);
+                                    self.CustomName(null);
+
+                                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                    line.Custom(null);
+                                    //line.CustomName(null);
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions
+                                    }
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        self.Custom(selectedData.BPCode);
+                                        self.CustomName(selectedData.BPName);
+
+                                        var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                        line.Custom(selectedData.BPCode);
+                                        line.CustomName(selectedData.BPName);
+                                    } else {
+                                        self.selectContractNameEvent(obj, conditions);
+                                    }
+                                } else {
+                                    self.Custom(null);
+                                    self.CustomName(null);
+
+                                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                    line.Custom(null);
+                                    line.CustomName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        };
+                    }
+
+                    /////////////供应商////////////////////////////////////////////////////
+                    {
+                        //供应商
+                        self.selectVendorNameEvent = function (obj, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+
+                                ];
+                                if (conditions) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/BusinessPartner/GetRecords",
+                                    isSingle: true,
+                                    title: "供应商",
+                                    searchField: "供应商",
+                                    primaryKey: "BPName",
+                                    init: {
+                                        fields: [
+                                            { name: "BPCode", description: "供应商编码", width: 110 },
+                                            { name: "BPName", description: "供应商名称", width: 110 }
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.BPCode = ko.observable(entity.BPCode);
+                                        myself.BPName = ko.observable(entity.BPName);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        self.Vendor(selectedData.BPCode);
+                                        self.VendorName(selectedData.BPName);
+
+                                        var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                        line.Vendor(selectedData.BPCode);
+                                        line.VendorName(selectedData.BPName);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            self.Vendor(null);
+                                            self.VendorName(null);
+
+                                            var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                            line.Vendor(null);
+                                            line.VendorName(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //值改变时触发
+                        self.changeVendorNameEvent = function (obj, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    self.Vendor(null);
+                                    self.VendorName(null);
+
+                                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                    line.Vendor(null);
+                                    line.VendorName(null);
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions
+                                    }
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        self.Vendor(selectedData.BPCode);
+                                        self.VendorName(selectedData.BPName);
+
+                                        var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                        line.Vendor(selectedData.BPCode);
+                                        line.VendorName(selectedData.BPName);
+                                    } else {
+                                        self.selectContractNameEvent(obj, conditions);
+                                    }
+                                } else {
+                                    self.Vendor(null);
+                                    self.VendorName(null);
+
+                                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                    line.Vendor(null);
+                                    line.VendorName(null);
                                     app.message("您输入的值不存在，请重新输入");
                                 }
                             }
