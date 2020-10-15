@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        RepaymentModel: "Views/Models/RepaymentModel"
+        RepaymentModel: "Views/Models/RepaymentModel",
+        FI_JournalEntry_ViewViewModel: "Views/FI_JournalEntry/FI_JournalEntry_ViewViewModel",
     },
 });
-define(['Enumerator', 'RepaymentModel'],
-    function (Enumerator, RepaymentModel) {
+define(['Enumerator', 'RepaymentModel', 'FI_JournalEntry_ViewViewModel'],
+    function (Enumerator, RepaymentModel, FI_JournalEntry_ViewViewModel) {
         var RepaymentViewModel = function (app, options) {
             var self = this;
 
@@ -39,12 +40,12 @@ define(['Enumerator', 'RepaymentModel'],
             self.RepaymentLineGridView = new MagicBox.GridView();
 
             //ViewModel初始化
+            var flagData = ko.observable(false);
             self.initialize = function () {
                 try {
                     /*-------------------------------------------------------------*/
                     //初始化数据
                     {
-                        var flagData = ko.observable(false);
 
                         switch (options.Method) {
                             case "New"://创建新订单
@@ -139,6 +140,42 @@ define(['Enumerator', 'RepaymentModel'],
                 }
             };
             /*=================================================================================================*/
+
+            //加载数据
+            var dataloading = function (value) {
+                var DocEntry = value ? value : options.baseObject.DocEntry();
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: [
+                            //{ FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: DocEntry }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/Repayment/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.Repayment, response.data[0], self.Repayment);
+
+
+                        //可用不可用状态控制
+                        if (self.Repayment.Canceled() === "Yes"//单据已取消
+                            || self.Repayment.DocStatus() === "Close"//单据已关闭
+                            || (self.Repayment.UIStatus() !== "New"
+                                && self.Repayment.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                        ) {
+                            self.OrderDisable(true);  //
+                        } else {
+                            self.OrderDisable(false);
+                        }
+
+                    }
+                    flagData(true);
+                }, function (error) {
+                    flagData(false);
+                    app.message(error);
+                });
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -335,6 +372,86 @@ define(['Enumerator', 'RepaymentModel'],
                         app.message(e);
                     }
                 }
+
+                //财务记账
+                self.jouranlAccountEvent = function () {
+                    try {
+                        if (self.Repayment.IsJE() === 'Yes') {
+                            var args = {
+                                modelForm: true,
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "FI_JournalEntry_View",
+                                BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                                html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                                Models: null,
+                                baseOrder: self.Repayment,
+                                baseTemplate: null,
+                                callback: function (value) {
+                                    dataloading(value);
+                                }
+                            };
+                            Common.Utilities.show(args);
+                            return;
+                        }
+                        var conds = [
+                            { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'Repayment', Relationship: "AND" },
+                            { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Repayment.InvCompanyId(), Relationship: "AND" },//记账公司
+                        ];
+                        var args = {
+                            url: "api/V_FI_FinModel/GetRecords",
+                            isSingle: true,
+                            title: "分录配置",
+                            searchField: "模板名称",
+                            primaryKey: "TempName",
+                            init: {
+                                fields: [
+                                    { name: "DocEntry", description: "模板编号", width: 100 },
+                                    { name: "TempName", description: "模板名称", width: 250 },
+                                ]
+                            },
+                            model: function (entity) {
+                                var myself = this;
+                                myself.Choosed = ko.observable(false);
+                                myself.DocEntry = ko.observable(entity.DocEntry);
+                                myself.TempName = ko.observable(entity.TempName);
+                                myself.PostingByName = ko.observable(entity.PostingByName);
+                                myself.AbstractView = ko.observable(entity.AbstractView);
+                                myself.ActName = ko.observable(entity.ActName);
+                            },
+                            searchCriteria: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds,
+                            },
+                            selectedCallBack: function (selectedData) {
+                                app.loading(true);
+                                var args = {
+                                    modelForm: true,
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "FI_JournalEntry_View",
+                                    BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                                    html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                                    Models: null,
+                                    baseOrder: self.Repayment,
+                                    baseTemplate: selectedData,
+                                    callback: function (value) {
+                                        dataloading(value);
+                                    }
+                                };
+                                Common.Utilities.show(args);
+                            },
+                            noSelectedValueCallBack: function () {
+                                //line.VendorView(null);
+                                //line.VendorFrom(null);
+                                //line.Vendor(null);
+                            }
+                        };
+                        Common.ChooseFormList.show(app, args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
 
             }
 

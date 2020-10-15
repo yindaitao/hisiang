@@ -2102,7 +2102,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     self.Payment.BankAccount(selectedData.Account);
                                     self.Payment.CommiessionCurrency(selectedData.Currency);
                                     self.Payment.VoucherNo(selectedData.VoucherRoleO);
-                                    self.Payment.PayDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                                    self.Payment.PayDate((new Date()).format("yyyy-MM-dd HH:mm:ss"));
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据

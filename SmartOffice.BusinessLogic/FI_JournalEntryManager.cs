@@ -43,6 +43,9 @@ namespace SmartOffice.BusinessLogic
                         case "Borrow"://借款
                             strPName = "[P_CreateJE_Borrow]";
                             break;
+                        case "Repayment"://借款
+                            strPName = "[P_CreateJE_Repayment]";
+                            break;
                         case "BusinessTravel"://差旅
                             strPName = "[P_CreateJE_BusinessTravel]";
                             break;
@@ -385,6 +388,15 @@ namespace SmartOffice.BusinessLogic
                         if (!res_Save_BT.ResultFlag) throw new Exception(res_Save_BT.ResultMessage);
                         break;
                     case "Repayment":
+                        var result_Rep = parser.Search<Repayment>(cri);
+                        if (!result_Rep.ResultFlag)
+                        {
+                            throw new Exception("无此单据！");
+                        }
+                        var Rep_Molde = result_Rep.BusinessObjects.FirstOrDefault();
+                        Rep_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        var res_Save_Rep = parser.Save<Repayment>(Rep_Molde);
+                        if (!res_Save_Rep.ResultFlag) throw new Exception(res_Save_Rep.ResultMessage);
                         break;
                     case "Collection"://收款
                         var result_Col = parser.Search<Collection>(cri);

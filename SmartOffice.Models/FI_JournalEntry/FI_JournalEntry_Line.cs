@@ -235,7 +235,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Custom"); }
             set { this.SetPropertyValue<System.String>("Custom", value); }
         }
-        
+
         /// <summary>
         /// 供应商
         /// </summary>
@@ -245,7 +245,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Vendor"); }
             set { this.SetPropertyValue<System.String>("Vendor", value); }
         }
-        
+
         /// <summary>
         /// 个人
         /// </summary>

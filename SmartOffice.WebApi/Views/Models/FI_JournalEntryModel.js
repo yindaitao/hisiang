@@ -347,7 +347,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Custom);
+            }, self.Custom);
+
+            //客户名称
+            self.CustomName = ko.observable(entity.CustomName);
+            self.CustomName.subscribe(function (oldValue) {
+                //todo
+            }, self.CustomName, "beforeChange");
+            self.CustomName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.CustomName);
 			
 			//供应商
 			self.Vendor = ko.observable(entity.Vendor);
@@ -362,7 +377,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Vendor);
+            }, self.Vendor);
+
+            //供应商名称
+            self.VendorName = ko.observable(entity.VendorName);
+            self.VendorName.subscribe(function (oldValue) {
+                //todo
+            }, self.VendorName, "beforeChange");
+            self.VendorName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.VendorName);
 			
 			//个人
 			self.Indivi = ko.observable(entity.Indivi);
@@ -437,7 +467,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.SettTypeName);
+            }, self.SettTypeName);
+
+            //科目特征
+            self.ActFeat = ko.observable(entity.ActFeat);
+            self.ActFeat.subscribe(function (oldValue) {
+                //todo
+            }, self.ActFeat, "beforeChange");
+            self.ActFeat.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ActFeat);
 			
 			//发票类型
 			self.InvType = ko.observable(entity.InvType);
