@@ -381,8 +381,10 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                     if (self.OrderEdit() === true) {
                         if (line.ActFeat() === "Client") {
                             self.CustomAble(true);
+                            self.VendorAble(false);
                         } else if (line.ActFeat() === "Supplier") {
                             self.VendorAble(true);
+                            self.CustomAble(false);
 
                         } else {
                             self.CustomAble(false);
