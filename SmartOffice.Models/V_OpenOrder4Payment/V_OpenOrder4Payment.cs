@@ -156,6 +156,66 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsJE", value); }
         }
 
+        /// <summary>
+        /// 收款公司编码
+        /// </summary>
+        [PropertyMapping(FieldName = "BPCode", DbType = typeof(String))]
+        public System.String BPCode
+        {
+            get { return this.GetPropertyValue<System.String>("BPCode"); }
+            set { this.SetPropertyValue<System.String>("BPCode", value); }
+        }
+
+        /// <summary>
+        /// 收款公司名称
+        /// </summary>
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
+        public System.String BPName
+        {
+            get { return this.GetPropertyValue<System.String>("BPName"); }
+            set { this.SetPropertyValue<System.String>("BPName", value); }
+        }
+
+        /// <summary>
+        /// 开户银行
+        /// </summary>
+        [PropertyMapping(FieldName = "Bank", DbType = typeof(String))]
+        public System.String Bank
+        {
+            get { return this.GetPropertyValue<System.String>("Bank"); }
+            set { this.SetPropertyValue<System.String>("Bank", value); }
+        }
+
+        /// <summary>
+        /// 开户名
+        /// </summary>
+        [PropertyMapping(FieldName = "AccountName", DbType = typeof(String))]
+        public System.String AccountName
+        {
+            get { return this.GetPropertyValue<System.String>("AccountName"); }
+            set { this.SetPropertyValue<System.String>("AccountName", value); }
+        }
+
+        /// <summary>
+        /// 账号
+        /// </summary>
+        [PropertyMapping(FieldName = "AccountCode", DbType = typeof(String))]
+        public System.String AccountCode
+        {
+            get { return this.GetPropertyValue<System.String>("AccountCode"); }
+            set { this.SetPropertyValue<System.String>("AccountCode", value); }
+        }
+
+        /// <summary>
+        /// 币种
+        /// </summary>
+        [PropertyMapping(FieldName = "Currency", DbType = typeof(String))]
+        public System.String Currency
+        {
+            get { return this.GetPropertyValue<System.String>("Currency"); }
+            set { this.SetPropertyValue<System.String>("Currency", value); }
+        }
+
         #endregion
         #region Collection
 

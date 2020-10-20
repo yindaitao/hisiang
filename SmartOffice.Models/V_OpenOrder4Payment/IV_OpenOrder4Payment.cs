@@ -67,6 +67,36 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emYesOrNo IsJE { get; set; }
 
+        /// <summary>
+        /// 收款公司编码
+        /// </summary>
+        System.String BPCode { get; set; }
+
+        /// <summary>
+        /// 收款公司名称
+        /// </summary>
+        System.String BPName { get; set; }
+
+        /// <summary>
+        /// 开户银行
+        /// </summary>
+        System.String Bank { get; set; }
+
+        /// <summary>
+        /// 开户名
+        /// </summary>
+        System.String AccountName { get; set; }
+
+        /// <summary>
+        /// 账号
+        /// </summary>
+        System.String AccountCode { get; set; }
+
+        /// <summary>
+        /// 币种
+        /// </summary>
+        System.String Currency { get; set; }
+
         #endregion
         #region Collection
 

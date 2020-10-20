@@ -337,6 +337,21 @@ define([], function() {
                 }
             }, self.ObjectType);
 
+            //申请人(视图字段)
+            self.Creator = ko.observable(entity.Creator);
+            self.Creator.subscribe(function (oldValue) {
+                //todo
+            }, self.Creator, "beforeChange");
+            self.Creator.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Creator);
+
             //顺序号
             self.VisibleOrder = ko.observable(entity.VisibleOrder);
             self.VisibleOrder.subscribe(function (oldValue) {

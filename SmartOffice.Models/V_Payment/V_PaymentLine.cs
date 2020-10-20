@@ -34,43 +34,43 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
-        /// 来源单据编号
+        /// 基础单据
         /// </summary>
-        [PropertyMapping(FieldName = "BaseNum", DbType = typeof(String))]
-        public System.String DocNum
+        [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(String))]
+        public System.String BaseEntry
         {
-            get { return this.GetPropertyValue<System.String>("BaseNum"); }
-            set { this.SetPropertyValue<System.String>("BaseNum", value); }
+            get { return this.GetPropertyValue<System.String>("BaseEntry"); }
+            set { this.SetPropertyValue<System.String>("BaseEntry", value); }
         }
 
         /// <summary>
         /// 来源单据编号
         /// </summary>
         [PropertyMapping(FieldName = "BaseNum", DbType = typeof(String))]
-        public System.String DocNum
+        public System.String BaseNum
         {
             get { return this.GetPropertyValue<System.String>("BaseNum"); }
             set { this.SetPropertyValue<System.String>("BaseNum", value); }
         }
 
         /// <summary>
-        /// 对象
+        /// 基础单据类型
         /// </summary>
-        [PropertyMapping(FieldName = "ObjType", DbType = typeof(String))]
-        public System.String ObjType
+        [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]
+        public System.String BaseType
         {
-            get { return this.GetPropertyValue<System.String>("ObjType"); }
-            set { this.SetPropertyValue<System.String>("ObjType", value); }
+            get { return this.GetPropertyValue<System.String>("BaseType"); }
+            set { this.SetPropertyValue<System.String>("BaseType", value); }
         }
 
         /// <summary>
-        /// 对象
+        /// 基础单据类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "ObjectTypeName", DbType = typeof(String))]
-        public System.String ObjectTypeName
+        [PropertyMapping(FieldName = "BaseTypeName", DbType = typeof(String))]
+        public System.String BaseTypeName
         {
-            get { return this.GetPropertyValue<System.String>("ObjectTypeName"); }
-            set { this.SetPropertyValue<System.String>("ObjectTypeName", value); }
+            get { return this.GetPropertyValue<System.String>("BaseTypeName"); }
+            set { this.SetPropertyValue<System.String>("BaseTypeName", value); }
         }
 
         /// <summary>
@@ -112,38 +112,6 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-        
-       
-        /// <summary>
-        /// 付费的客户公司Id
-        /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
-        public System.String CompanyId
-        {
-            get { return this.GetPropertyValue<System.String>("CompanyId"); }
-            set { this.SetPropertyValue<System.String>("CompanyId", value); }
-        }
-        
-        /// <summary>
-        /// 付费的客户公司
-        /// </summary>
-        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
-        public System.String CompanyName
-        {
-            get { return this.GetPropertyValue<System.String>("CompanyName"); }
-            set { this.SetPropertyValue<System.String>("CompanyName", value); }
-        }
-
-        
-        /// <summary>
-        /// 记账公司Id
-        /// </summary>
-        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String))]
-        public System.String InvCompanyId
-        {
-            get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
-            set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
-        }
 
         /// <summary>
         /// 金额
@@ -155,23 +123,12 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
         }
 
-        /// <summary>
-        /// 是否记账
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "IsJE", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo IsJE
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsJE"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsJE", value); }
-        }
-
         #endregion
         #region Collection
 
         #endregion
         /// <summary>
-        /// 未清需要付款的单据构造函数
+        /// 出纳单行构造函数
         /// </summary>
         public V_PaymentLine()
         {

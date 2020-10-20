@@ -214,9 +214,10 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     },
 
                 };
-                Common.Utilities.ajax("api/Payment/GetPaymentList", JSON.stringify(criteria), function (response) {
+                Common.Utilities.ajax("api/V_Payment/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
                         Common.Utilities.InitNewObject(myModel.Payment, response.data[0], self.Payment);
+
                     }
                     flagData(true);
                 }, function (error) {
@@ -272,8 +273,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         //ToDo
                         app.loading(true);
                         var args = {};
-                        //打开报销单，差旅报销单时使用的是DocEntry,所以先把BaseEntry的值赋给DocEntry
-                        //value.DocEntry(value.BaseEntry());
                         var BaseObj = ko.observable();
                         BaseObj.DocEntry = ko.observable();
                         BaseObj.DocEntry(value.BaseEntry());
@@ -2845,6 +2844,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                             { name: "DocNum", description: "单据单号", width: 100 },
                                             { name: "ReimbursementTypeName", description: "费用名称", width: 100 },
                                             { name: "Amount", description: "支付金额", width: 100 },
+                                            { name: "Creator", description: "申请人", width: 100 }
                                         ]
                                     },
                                     model: function (entity) {
@@ -2858,6 +2858,12 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                         myself.Amount = ko.observable(entity.Amount);
                                         myself.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
                                         myself.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
+                                        myself.BPCode = ko.observable(entity.BPCode);
+                                        myself.BPName = ko.observable(entity.BPName);
+                                        myself.AccountCode = ko.observable(entity.AccountCode);
+                                        myself.Bank = ko.observable(entity.Bank);
+                                        myself.AccountName = ko.observable(entity.AccountName);
+                                        myself.Currency = ko.observable(entity.Currency);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
@@ -2876,9 +2882,27 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                                 BaseTypeName: selectedData.ObjectTypeName,
                                                 Amount: selectedData.Amount,
                                                 ReimbursementTypeName: selectedData.ReimbursementTypeName,
-                                                ReimbursementTypeCode: selectedData.ReimbursementTypeCode
+                                                ReimbursementTypeCode: selectedData.ReimbursementTypeCode,
+                                                CreatorId: selectedData.CreatorId,
+                                                Creator: selectedData.Creator
 
                                             });
+                                            if (Common.Utilities.isEmpty(self.Payment.BPCode()) && !Common.Utilities.isEmpty(selectedData.BPCode)) {
+                                                self.Payment.BPCode(selectedData.BPCode);
+                                                self.Payment.BPName(selectedData.BPName);
+                                            }
+                                            if (Common.Utilities.isEmpty(self.Payment.AccountCode()) && !Common.Utilities.isEmpty(selectedData.AccountCode)) {
+                                                self.Payment.AccountCode(selectedData.AccountCode);
+                                            }
+                                            if (Common.Utilities.isEmpty(self.Payment.Bank()) && !Common.Utilities.isEmpty(selectedData.Bank)) {
+                                                self.Payment.Bank(selectedData.Bank);
+                                            }
+                                            if (Common.Utilities.isEmpty(self.Payment.AccountName()) && !Common.Utilities.isEmpty(selectedData.AccountName)) {
+                                                self.Payment.AccountName(selectedData.AccountName);
+                                            }
+                                            if (Common.Utilities.isEmpty(self.Payment.Currency()) && !Common.Utilities.isEmpty(selectedData.Currency)) {
+                                                self.Payment.Currency(selectedData.Currency);
+                                            }
                                         });
                                     },
                                     noSelectedValueCallBack: function () {
