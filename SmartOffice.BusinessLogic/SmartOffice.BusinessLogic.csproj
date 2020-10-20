@@ -135,6 +135,7 @@
     <Compile Include="UsersSystemSettingsManager.cs" />
     <Compile Include="V_FI_AccoManager.cs" />
     <Compile Include="V_FI_FinModelManager.cs" />
+    <Compile Include="V_PaymentManager.cs" />
     <Compile Include="WorkReportManager.cs" />
     <Compile Include="SalaryBaseItemManager.cs" />
     <Compile Include="SalaryItemManager.cs" />
