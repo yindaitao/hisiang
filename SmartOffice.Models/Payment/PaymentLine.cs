@@ -145,7 +145,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BaseEntry"); }
             set { this.SetPropertyValue<System.String>("BaseEntry", value); }
         }
-        
+
         /// <summary>
         /// 付款金额
         /// </summary>

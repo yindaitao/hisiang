@@ -256,7 +256,7 @@
                                                                ,bindTitle:'开户名'
                                                                ,selectEvent:selectAccountEvent.bind(Collection,Collection,null)
                                                                ,changedEvent:changeAccountEvent.bind(Collection,Collection)
-                                                               ,enable:function(){return false;}">
+                                                               ,enable:OrderDisable()===false">
                                                     </my-inputselectbox>
                                                 </div>
                                             </div>

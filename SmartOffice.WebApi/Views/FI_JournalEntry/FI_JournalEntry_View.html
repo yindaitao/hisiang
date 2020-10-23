@@ -97,7 +97,7 @@
 
                             </div>
 
-                            <div class="row" >
+                            <div class="row">
 
                                 <div class="row">
                                     <div class="row">
@@ -111,6 +111,9 @@
                                             <div id="HtmlStringTemplate-bankinfoes-tabinfo" class="tab-pane fade in active">
                                                 <div class="panel-tab">
                                                     <div class="row">
+                                                        <div class="row">
+                                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                                        </div>
                                                         <hr />
                                                         <div id="HtmlStringTemplate-gridview" class="FI_JournalEntry_Line-gridview">
                                                             <table>
@@ -214,6 +217,33 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-md-1">
+                                            <label class="control-label">客户</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:CustomName
+                                                               ,bindTitle:'客户'
+                                                               ,selectEvent:selectCustomNameEvent.bind(null,null,null)
+                                                               ,changedEvent:changeCustomNameEvent.bind(null,null)
+                                                               ,enable:CustomAble
+                                                               ">
+                                            </my-inputselectbox>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <label class="control-label">供应商</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                              ,bindField:VendorName
+                                                              ,bindTitle:'供应商'
+                                                              ,selectEvent:selectVendorNameEvent.bind(null,null,null)
+                                                              ,changedEvent:changeVendorNameEvent.bind(null,null)
+                                                              ,enable:VendorAble">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-1">
                                             <label class="control-label">现金流</label>
                                         </div>
                                         <div class="col-md-11">
@@ -237,7 +267,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                
+
                             </div>
                             <!--<div class="row">
 

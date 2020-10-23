@@ -60,7 +60,7 @@ define(['Enumerator', 'CollectionModel', 'CollectionViewModel'],
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
                             Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
+                                { FieldName: "DocNum", type: "Descending" }
                             ]
                         },
                     });

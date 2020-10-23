@@ -70,12 +70,12 @@ namespace SmartOffice.Models
         /// 客户
         /// </summary>
         System.String  Custom { get; set; }
-        
+
         /// <summary>
         /// 供应商
         /// </summary>
         System.String  Vendor { get; set; }
-        
+
         /// <summary>
         /// 个人
         /// </summary>

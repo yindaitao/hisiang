@@ -104,6 +104,10 @@ namespace MagicBox.InvoiceParserSerivces
 
             var objs = Newtonsoft.Json.JsonConvert.DeserializeObject<JsonResult>(jsonString);
             var data = objs.data;
+            if (data == null)//无法识别
+            {
+                return resultObjString;
+            }
             var lines = data.ret;
             if (lines.Count <= 0)//无法识别
             {
