@@ -210,69 +210,69 @@ namespace SmartOffice.BusinessLogic
                         }
                     }
                     #endregion
-                    #region 生成付款单
-                    Payment payment = new Payment();
+                    #region 生成付款单(已注释)
+                    //Payment payment = new Payment();
                     #region 序列号
-                    var serial = new SerialNumberManager();
-                    var serialResult = serial.GetDocSerialNumber("CN", parser);
-                    if (serialResult.RecordCount == 1)
-                    {
-                        payment.DocNum = serialResult.data.ToString();
-                        var saveSerial = serial.SaveDocSerialNumber(parser, "CN", payment.DocNum);
-                    }
+                    //var serial = new SerialNumberManager();
+                    //var serialResult = serial.GetDocSerialNumber("CN", parser);
+                    //if (serialResult.RecordCount == 1)
+                    //{
+                    //    payment.DocNum = serialResult.data.ToString();
+                    //    var saveSerial = serial.SaveDocSerialNumber(parser, "CN", payment.DocNum);
+                    //}
                     #endregion
-                    payment.DocDate = DateTime.Now;
-                    payment.CompanyId = Entity.CompanyId;
+                    //payment.DocDate = DateTime.Now;
+                    //payment.CompanyId = Entity.CompanyId;
                     //payment.ReimbursementType = Entity.ReimbursementType;
                     //payment.ShareType = Entity.ShareType;
-                    payment.PayType = Entity.PayType;
-                    payment.Invoice = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                    payment.Amount = Entity.Amount;
-                    payment.InvCompanyId = Entity.InvCompanyId;
-                    payment.InvOrganizationCode = Entity.InvOrganizationCode;
-                    payment.PaymentType = Entity.PaymentType;
-                    payment.BaseEntry = Entity.DocEntry.ToString();
-                    payment.BaseType = Entity.ObjectType;
-                    payment.VoucherNo = Entity.VoucherNo;
-                    payment.PayDate = Entity.PayDate;
-                    payment.BankCode = Entity.BankCode;
-                    payment.BankAccount = Entity.BankAccount;
-                    payment.CommiessionCurrency = Entity.CommiessionCurrency;
-                    payment.Commiession = Entity.Commiession;
-                    payment.Attachments = Entity.Attachments;
-                    payment.PayDate = Entity.PayDate;
-                    payment.BPCode = Entity.BPCode;
+                    //payment.PayType = Entity.PayType;
+                    //payment.Invoice = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    //payment.Amount = Entity.Amount;
+                    //payment.InvCompanyId = Entity.InvCompanyId;
+                    //payment.InvOrganizationCode = Entity.InvOrganizationCode;
+                    //payment.PaymentType = Entity.PaymentType;
+                    //payment.BaseEntry = Entity.DocEntry.ToString();
+                    //payment.BaseType = Entity.ObjectType;
+                    //payment.VoucherNo = Entity.VoucherNo;
+                    //payment.PayDate = Entity.PayDate;
+                    //payment.BankCode = Entity.BankCode;
+                    //payment.BankAccount = Entity.BankAccount;
+                    //payment.CommiessionCurrency = Entity.CommiessionCurrency;
+                    //payment.Commiession = Entity.Commiession;
+                    //payment.Attachments = Entity.Attachments;
+                    //payment.PayDate = Entity.PayDate;
+                    //payment.BPCode = Entity.BPCode;
                     //payment.CostTypeCode = Entity.CostTypeCode;
                     //payment.CostTypeType = Entity.CostTypeType;
-                    payment.Bank = Entity.Bank;
-                    payment.AccountCode = Entity.AccountCode;
-                    payment.AccountName = Entity.AccountName;
-                    payment.Currency = Entity.Currency;
-                    payment.PaymentOrderType = Enumerator.emPaymentOrderType.Cash;
+                    //payment.Bank = Entity.Bank;
+                    //payment.AccountCode = Entity.AccountCode;
+                    //payment.AccountName = Entity.AccountName;
+                    //payment.Currency = Entity.Currency;
+                    //payment.PaymentOrderType = Enumerator.emPaymentOrderType.Cash;
 
-                    payment.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                    payment.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                    payment.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                    payment.FinalState = Enumerator.emFinalState.Finish;
+                    //payment.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    //payment.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    //payment.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                    //payment.FinalState = Enumerator.emFinalState.Finish;
 
-                    payment.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                    payment.OtherTip = Entity.OperatingRemarks;
-                    payment.Remarks = Entity.Remarks;
+                    //payment.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    //payment.OtherTip = Entity.OperatingRemarks;
+                    //payment.Remarks = Entity.Remarks;
 
-                    PaymentLine line = new PaymentLine();
-                    line.LineNum = 1;
-                    line.BaseEntry = Entity.DocEntry.ToString();
-                    line.BaseType = Entity.ObjectType;
+                    //PaymentLine line = new PaymentLine();
+                    //line.LineNum = 1;
+                    //line.BaseEntry = Entity.DocEntry.ToString();
+                    //line.BaseType = Entity.ObjectType;
                     //line.DocNum = Entity.DocNum;
-                    line.Amount = Entity.Amount;
+                    //line.Amount = Entity.Amount;
 
-                    payment.PaymentLines.Add(line);
+                    //payment.PaymentLines.Add(line);
 
-                    var res_Pay = parser.Save<Payment>(payment);
-                    if (!res_Pay.ResultFlag)
-                    {
-                        throw new Exception("错误:" + res_Pay.ResultMessage);
-                    }
+                    //var res_Pay = parser.Save<Payment>(payment);
+                    //if (!res_Pay.ResultFlag)
+                    //{
+                    //    throw new Exception("错误:" + res_Pay.ResultMessage);
+                    //}
                     #endregion
                 }
                 #endregion

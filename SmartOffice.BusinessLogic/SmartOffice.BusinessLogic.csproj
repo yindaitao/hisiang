@@ -133,6 +133,7 @@
     <Compile Include="UsersSystemSettingsManager.cs" />
     <Compile Include="V_FI_AccoManager.cs" />
     <Compile Include="V_FI_FinModelManager.cs" />
+    <Compile Include="V_PaymentManager.cs" />
     <Compile Include="WorkReportManager.cs" />
     <Compile Include="SalaryBaseItemManager.cs" />
     <Compile Include="SalaryItemManager.cs" />
@@ -230,6 +231,10 @@
     <ProjectReference Include="..\SmartOffice.Models\SmartOffice.Models.csproj">
       <Project>{f706a2f5-de13-4519-abc5-7c2842ce2252}</Project>
       <Name>SmartOffice.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SmartOffice.WindowsServices.U8\SmartOffice.WindowsServices.U8.csproj">
+      <Project>{1d7f78b2-5382-4565-af59-3871e2e38e5c}</Project>
+      <Name>SmartOffice.WindowsServices.U8</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

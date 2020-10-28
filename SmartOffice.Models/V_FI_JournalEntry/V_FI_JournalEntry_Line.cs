@@ -266,7 +266,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Custom"); }
             set { this.SetPropertyValue<System.String>("Custom", value); }
         }
-        
+
+        /// <summary>
+        /// 客户名称
+        /// </summary>
+        [PropertyMapping(FieldName = "CustomName", DbType = typeof(String))]
+        //, IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "Custom", RightField = "BPCode"
+        public System.String CustomName
+        {
+            get { return this.GetPropertyValue<System.String>("CustomName"); }
+            set { this.SetPropertyValue<System.String>("CustomName", value); }
+        }
+
         /// <summary>
         /// 供应商
         /// </summary>
@@ -276,7 +287,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Vendor"); }
             set { this.SetPropertyValue<System.String>("Vendor", value); }
         }
-        
+
+        /// <summary>
+        /// 供应商名称
+        /// </summary>
+        [PropertyMapping(FieldName = "VendorName", DbType = typeof(String))]
+        //, IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "Vendor", RightField = "BPCode"
+        public System.String VendorName
+        {
+            get { return this.GetPropertyValue<System.String>("VendorName"); }
+            set { this.SetPropertyValue<System.String>("VendorName", value); }
+        }
+
         /// <summary>
         /// 个人
         /// </summary>
@@ -307,7 +329,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BillNum"); }
             set { this.SetPropertyValue<System.String>("BillNum", value); }
         }
-        
+
         /// <summary>
         /// 结算方式
         /// </summary>
@@ -317,7 +339,28 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SettType"); }
             set { this.SetPropertyValue<System.String>("SettType", value); }
         }
-        
+
+        /// <summary>
+        /// 结算方式名称
+        /// </summary>
+        [PropertyMapping(FieldName = "SettTypeName", DbType = typeof(String))]
+        public System.String SettTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("SettTypeName"); }
+            set { this.SetPropertyValue<System.String>("SettTypeName", value); }
+        }
+
+        /// <summary>
+        /// 科目特征
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ActFeat", DbType = typeof(String))]
+        public Enumerator.emActFeat? ActFeat
+        {
+            get { return this.GetPropertyValue<Enumerator.emActFeat?>("ActFeat"); }
+            set { this.SetPropertyValue<Enumerator.emActFeat?>("ActFeat", value); }
+        }
+
         /// <summary>
         /// 发票类型
         /// </summary>

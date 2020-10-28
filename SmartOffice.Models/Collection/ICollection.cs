@@ -165,7 +165,12 @@ namespace SmartOffice.Models
         /// 基础单据
         /// </summary>
         System.String  BaseEntry { get; set; }
-        
+
+        /// <summary>
+        /// 基础单据DocNum（数据库没有这个字段）
+        /// </summary>
+        System.String BaseDocNum { get; set; }
+
         /// <summary>
         /// 支付方式
         /// </summary>

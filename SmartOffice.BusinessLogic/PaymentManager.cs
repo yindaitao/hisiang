@@ -245,6 +245,22 @@ namespace SmartOffice.BusinessLogic
                                 Rei.FinalState = Enumerator.emFinalState.Finish;
                                 var saveRei = parser.Save<Reimbursement>(Rei);
                                 if (saveRei.ResultFlag == false) { throw new Exception("错误:" + saveRei.ResultMessage); }
+                                //回写对应申请单据
+                                var crii = new Criteria();
+                                var coni = crii.Conditions.New();
+                                coni.FieldName = "DocEntry";
+                                coni.Operation = emOperateSymbol.EQUAL;
+                                coni.ConditionValue = Rei.BaseEntry;
+                                coni.Relationship = Relationship.AND;
+                                var resi = parser.Search<IReimbursementRequest>(crii);
+                                if (resi.ResultFlag == false) throw new Exception(resi.ResultMessage);
+                                var Reii = resi.BusinessObjects.FirstOrDefault();
+                                Reii.Attachments = Rei.Attachments;
+                                Reii.FinalState = Enumerator.emFinalState.Finish;
+                                Reii.PayDate = Rei.PayDate;
+                                Reii.InvDate = Rei.InvDate;
+                                var secResult = parser.Save<IReimbursementRequest>(Reii);
+                                if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
                                 break;
                             case "BusinessTravel":
                                 var cri_BT = new Criteria();
@@ -288,6 +304,21 @@ namespace SmartOffice.BusinessLogic
                                 BT.FinalState = Enumerator.emFinalState.Finish;
                                 var saveBT = parser.Save<BusinessTravel>(BT);
                                 if (saveBT.ResultFlag == false) { throw new Exception("错误:" + saveBT.ResultMessage); }
+                                //回写对应申请单据
+                                var criBT = new Criteria();
+                                var conBT = criBT.Conditions.New();
+                                conBT.FieldName = "DocEntry";
+                                conBT.Operation = emOperateSymbol.EQUAL;
+                                conBT.ConditionValue = BT.BaseEntry;
+                                conBT.Relationship = Relationship.AND;
+                                var resBT = parser.Search<IBusinessTravelRequest>(criBT);
+                                if (resBT.ResultFlag == false) throw new Exception(resBT.ResultMessage);
+                                var resBTi = resBT.BusinessObjects.FirstOrDefault();
+                                resBTi.Attachments = BT.Attachments;
+                                resBTi.FinalState = Enumerator.emFinalState.Finish;
+                                resBTi.PayDate = BT.PayDate;
+                                var secResultBT = parser.Save<IBusinessTravelRequest>(resBTi);
+                                if (secResultBT.ResultFlag == false) { throw new Exception("错误:" + secResultBT.ResultMessage); }
                                 break;
                             case "Borrow":
                                 var cri_Bor = new Criteria();
@@ -325,6 +356,21 @@ namespace SmartOffice.BusinessLogic
                                 Bor.FinalState = Enumerator.emFinalState.Finish;
                                 var saveBor = parser.Save<Borrow>(Bor);
                                 if (saveBor.ResultFlag == false) { throw new Exception("错误:" + saveBor.ResultMessage); }
+                                //回写对应申请单据
+                                var criBor = new Criteria();
+                                var conBor = criBor.Conditions.New();
+                                conBor.FieldName = "DocEntry";
+                                conBor.Operation = emOperateSymbol.EQUAL;
+                                conBor.ConditionValue = Bor.BaseEntry;
+                                conBor.Relationship = Relationship.AND;
+                                var resBor = parser.Search<IBorrowRequest>(criBor);
+                                if (resBor.ResultFlag == false) throw new Exception(resBor.ResultMessage);
+                                var ReiBor = resBor.BusinessObjects.FirstOrDefault();
+                                ReiBor.Attachments = Bor.Attachments;
+                                ReiBor.FinalState = Enumerator.emFinalState.Finish;
+                                ReiBor.PayDate = Bor.PayDate;
+                                var secResultbor = parser.Save<IBorrowRequest>(ReiBor);
+                                if (secResultbor.ResultFlag == false) { throw new Exception("错误:" + secResultbor.ResultMessage); }
                                 break;
                         }
                     }

@@ -214,9 +214,10 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     },
 
                 };
-                Common.Utilities.ajax("api/Payment/GetPaymentList", JSON.stringify(criteria), function (response) {
+                Common.Utilities.ajax("api/V_Payment/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
                         Common.Utilities.InitNewObject(myModel.Payment, response.data[0], self.Payment);
+
                     }
                     flagData(true);
                 }, function (error) {
@@ -272,8 +273,9 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         //ToDo
                         app.loading(true);
                         var args = {};
-                        //打开报销单，差旅报销单时使用的是DocEntry,所以先把BaseEntry的值赋给DocEntry
-                        value.DocEntry(value.BaseEntry());
+                        var BaseObj = ko.observable();
+                        BaseObj.DocEntry = ko.observable();
+                        BaseObj.DocEntry(value.BaseEntry());
                         switch (value.BaseType()) {
                             case "ReimbursementRequest":
                                 args = {
@@ -282,7 +284,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     BusinessObjectName: "ReimbursementRequest",
                                     BusinessObjectType: requirejs("ReimbursementRequestViewModel"),
                                     html: "Views/ReimbursementRequest/ReimbursementRequest.html",
-                                    baseObject: value
+                                    baseObject: BaseObj
                                 };
                                 break;
                             case "Reimbursement":
@@ -292,7 +294,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     BusinessObjectName: "Reimbursement",
                                     BusinessObjectType: requirejs("ReimbursementViewModel"),
                                     html: "Views/Reimbursement/Reimbursement.html",
-                                    baseObject: value
+                                    baseObject: BaseObj
                                 };
                                 break;
                             case "BusinessTravelRequest":
@@ -302,7 +304,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     BusinessObjectName: "BusinessTravelRequest",
                                     BusinessObjectType: requirejs("BusinessTravelRequestViewModel"),
                                     html: "Views/BusinessTravelRequest/BusinessTravelRequest.html",
-                                    baseObject: value
+                                    baseObject: BaseObj
                                 };
                                 break;
                             case "BusinessTravel":
@@ -312,7 +314,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     BusinessObjectName: "BusinessTravel",
                                     BusinessObjectType: requirejs("BusinessTravelViewModel"),
                                     html: "Views/BusinessTravel/BusinessTravel.html",
-                                    baseObject: value
+                                    baseObject: BaseObj
                                 };
                                 break;
                             case "RepaymentRequest":
@@ -322,7 +324,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     BusinessObjectName: "RepaymentRequest",
                                     BusinessObjectType: requirejs("RepaymentRequestViewModel"),
                                     html: "Views/RepaymentRequest/RepaymentRequest.html",
-                                    baseObject: value
+                                    baseObject: BaseObj
                                 };
                                 break;
                             case "Repayment":
@@ -332,7 +334,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     BusinessObjectName: "Repayment",
                                     BusinessObjectType: requirejs("RepaymentViewModel"),
                                     html: "Views/Repayment/Repayment.html",
-                                    baseObject: value
+                                    baseObject: BaseObj
                                 };
                                 break;
 
@@ -382,12 +384,12 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                         return false;
                                     }
                                 }
-                                if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
-                                    if (Common.Utilities.isEmpty(self.Payment.PaymentCode())) {
-                                        app.message("请选择支付方式");
-                                        return false;
-                                    }
-                                }
+                                //if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
+                                //    if (Common.Utilities.isEmpty(self.Payment.PaymentCode())) {
+                                //        app.message("请选择支付方式");
+                                //        return false;
+                                //    }
+                                //}
                                 if (Common.Utilities.isEmpty(self.Payment.InvCompanyId())) {
                                     app.message("请选择记账公司");
                                     return false;
@@ -429,12 +431,12 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             //    app.message("请选择报销类型");
                             //    return false;
                             //}
-                            if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
-                                if (Common.Utilities.isEmpty(self.Payment.PaymentCode())) {
-                                    app.message("请选择支付方式");
-                                    return false;
-                                }
-                            }
+                            //if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
+                            //    if (Common.Utilities.isEmpty(self.Payment.PaymentCode())) {
+                            //        app.message("请选择支付方式");
+                            //        return false;
+                            //    }
+                            //}
                             //if (Common.Utilities.isEmpty(self.Payment.CostTypeCode())) {
                             //    app.message("请选择费用类型");
                             //    return false;
@@ -569,7 +571,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         var options = {
                             userId: app.user.userId(),
                             companyId: app.user.company(),
-                            objectType: self.Payment.ObjectType(),
+                            objectType: "Cash",
                             reportPars: [
                                 {
                                     'PlainData': '{DocEntry}',
@@ -1154,7 +1156,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 baseOrder: self.Payment,
                                 baseTemplate: null,
                                 callback: function (value) {
-                                    dataloading(value);
+                                    dataloading(self.Payment.DocEntry());
                                 }
                             };
                             Common.Utilities.show(args);
@@ -1202,7 +1204,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     baseOrder: self.Payment,
                                     baseTemplate: selectedData,
                                     callback: function (value) {
-                                        dataloading(value);
+                                        dataloading(self.Payment.DocEntry());
                                     }
                                 };
                                 Common.Utilities.show(args);
@@ -1946,7 +1948,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                 /////////////支付方式////////////////////////////////////////////////////
                 {
                     //支付方式
-                    self.selectPaymentNameEvent = function (obj, conditions) {
+                    self.selectPaymentTypeNameEvent = function (obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "ACCode", Operation: "EQUAL", ConditionValue: self.Payment.InvCompanyId(), Relationship: "AND" },
@@ -1960,18 +1962,18 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 isSingle: true,
                                 title: "支付方式",
                                 searchField: "支付方式",
-                                primaryKey: "PaymentName",
+                                primaryKey: "PaymentTypeName",
                                 init: {
                                     fields: [
-                                        { name: "PaymentCode", description: "支付方式编码", width: 110 },
-                                        { name: "PaymentName", description: "支付方式名称", width: 110 }
+                                        { name: "PaymentTypeCode", description: "支付方式编码", width: 110 },
+                                        { name: "PaymentTypeName", description: "支付方式名称", width: 110 }
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.PaymentCode = ko.observable(entity.PaymentCode);
-                                    myself.PaymentName = ko.observable(entity.PaymentName);
+                                    myself.PaymentTypeCode = ko.observable(entity.PaymentTypeCode);
+                                    myself.PaymentTypeName = ko.observable(entity.PaymentTypeName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1979,13 +1981,13 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 },
                                 selectedCallBack: function (selectedData) {
                                     console.log(obj);
-                                    obj.PaymentCode(selectedData.PaymentCode);
-                                    obj.PaymentName(selectedData.PaymentName);
+                                    obj.PaymentTypeCode(selectedData.PaymentTypeCode);
+                                    obj.PaymentTypeName(selectedData.PaymentTypeName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.PaymentCode(null);
-                                        obj.PaymentName(null);
+                                        obj.PaymentTypeCode(null);
+                                        obj.PaymentTypeName(null);
                                     }
                                 }
                             };
@@ -1996,11 +1998,11 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     };
 
                     //值改变时触发
-                    self.changePaymentNameEvent = function (obj, value) {
+                    self.changePaymentTypeNameEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
-                                obj.PaymentCode(null);
-                                obj.PaymentName(null);
+                                obj.PaymentTypeCode(null);
+                                obj.PaymentTypeName(null);
                                 return;
                             }
                             app.loading(true);
@@ -2018,14 +2020,14 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetPaymentList", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    obj.PaymentCode(response.data[0].PaymentCode);
-                                    obj.PaymentName(response.data[0].PaymentName);
+                                    obj.PaymentTypeCode(response.data[0].PaymentTypeCode);
+                                    obj.PaymentTypeName(response.data[0].PaymentTypeName);
                                 } else {
                                     self.selectContractNameEvent(obj, conditions);
                                 }
                             } else {
-                                obj.PaymentCode(null);
-                                obj.PaymentName(null);
+                                obj.PaymentTypeCode(null);
+                                obj.PaymentTypeName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -2099,7 +2101,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     self.Payment.BankAccount(selectedData.Account);
                                     self.Payment.CommiessionCurrency(selectedData.Currency);
                                     self.Payment.VoucherNo(selectedData.VoucherRoleO);
-                                    self.Payment.PayDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                                    self.Payment.PayDate((new Date()).format("yyyy-MM-dd HH:mm:ss"));
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -2838,10 +2840,11 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     primaryKey: "DocEntry",
                                     init: {
                                         fields: [
-                                            { name: "DocEntry", description: "借款单号", width: 100 },
                                             { name: "ObjectTypeName", description: "单据名称", width: 100 },
-                                            { name: "Creator", description: "创建人名称", width: 100 },
-                                            { name: "Amount", description: "需支付金额", width: 100 },
+                                            { name: "DocNum", description: "单据单号", width: 100 },
+                                            { name: "ReimbursementTypeName", description: "费用名称", width: 100 },
+                                            { name: "Amount", description: "支付金额", width: 100 },
+                                            { name: "Creator", description: "申请人", width: 100 }
                                         ]
                                     },
                                     model: function (entity) {
@@ -2850,8 +2853,17 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                         myself.ObjType = ko.observable(entity.ObjType);
                                         myself.ObjectTypeName = ko.observable(entity.ObjectTypeName);
                                         myself.DocEntry = ko.observable(entity.DocEntry);
+                                        myself.DocNum = ko.observable(entity.DocNum);
                                         myself.Creator = ko.observable(entity.Creator);
                                         myself.Amount = ko.observable(entity.Amount);
+                                        myself.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
+                                        myself.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
+                                        myself.BPCode = ko.observable(entity.BPCode);
+                                        myself.BPName = ko.observable(entity.BPName);
+                                        myself.AccountCode = ko.observable(entity.AccountCode);
+                                        myself.Bank = ko.observable(entity.Bank);
+                                        myself.AccountName = ko.observable(entity.AccountName);
+                                        myself.Currency = ko.observable(entity.Currency);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
@@ -2865,10 +2877,32 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                                 VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentLines().concat(DeleteDataList)),
                                                 UIStatus: "New",
                                                 BaseEntry: selectedData.DocEntry,
+                                                BaseNum: selectedData.DocNum,
                                                 BaseType: selectedData.ObjType,
                                                 BaseTypeName: selectedData.ObjectTypeName,
-                                                Amount: selectedData.Amount
+                                                Amount: selectedData.Amount,
+                                                ReimbursementTypeName: selectedData.ReimbursementTypeName,
+                                                ReimbursementTypeCode: selectedData.ReimbursementTypeCode,
+                                                CreatorId: selectedData.CreatorId,
+                                                Creator: selectedData.Creator
+
                                             });
+                                            if (Common.Utilities.isEmpty(self.Payment.BPCode()) && !Common.Utilities.isEmpty(selectedData.BPCode)) {
+                                                self.Payment.BPCode(selectedData.BPCode);
+                                                self.Payment.BPName(selectedData.BPName);
+                                            }
+                                            if (Common.Utilities.isEmpty(self.Payment.AccountCode()) && !Common.Utilities.isEmpty(selectedData.AccountCode)) {
+                                                self.Payment.AccountCode(selectedData.AccountCode);
+                                            }
+                                            if (Common.Utilities.isEmpty(self.Payment.Bank()) && !Common.Utilities.isEmpty(selectedData.Bank)) {
+                                                self.Payment.Bank(selectedData.Bank);
+                                            }
+                                            if (Common.Utilities.isEmpty(self.Payment.AccountName()) && !Common.Utilities.isEmpty(selectedData.AccountName)) {
+                                                self.Payment.AccountName(selectedData.AccountName);
+                                            }
+                                            if (Common.Utilities.isEmpty(self.Payment.Currency()) && !Common.Utilities.isEmpty(selectedData.Currency)) {
+                                                self.Payment.Currency(selectedData.Currency);
+                                            }
                                         });
                                     },
                                     noSelectedValueCallBack: function () {

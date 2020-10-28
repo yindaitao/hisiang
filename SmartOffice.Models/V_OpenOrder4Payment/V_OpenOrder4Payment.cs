@@ -22,7 +22,7 @@ namespace SmartOffice.Models
             get { return "V_OpenOrder4Payment"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 单据编号
         /// </summary>
@@ -32,7 +32,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
         }
-               
+
+        /// <summary>
+        /// 单据编号
+        /// </summary>
+        [PropertyMapping(FieldName = "DocNum", DbType = typeof(String))]
+        public System.String DocNum
+        {
+            get { return this.GetPropertyValue<System.String>("DocNum"); }
+            set { this.SetPropertyValue<System.String>("DocNum", value); }
+        }
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -51,6 +61,26 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("ObjectTypeName"); }
             set { this.SetPropertyValue<System.String>("ObjectTypeName", value); }
+        }
+
+        /// <summary>
+        /// 费用编码
+        /// </summary>
+        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String))]
+        public System.String ReimbursementTypeCode
+        {
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeCode", value); }
+        }
+
+        /// <summary>
+        /// 费用名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String))]
+        public System.String ReimbursementTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeName", value); }
         }
 
         /// <summary>
@@ -126,12 +156,72 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsJE", value); }
         }
 
+        /// <summary>
+        /// 收款公司编码
+        /// </summary>
+        [PropertyMapping(FieldName = "BPCode", DbType = typeof(String))]
+        public System.String BPCode
+        {
+            get { return this.GetPropertyValue<System.String>("BPCode"); }
+            set { this.SetPropertyValue<System.String>("BPCode", value); }
+        }
+
+        /// <summary>
+        /// 收款公司名称
+        /// </summary>
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
+        public System.String BPName
+        {
+            get { return this.GetPropertyValue<System.String>("BPName"); }
+            set { this.SetPropertyValue<System.String>("BPName", value); }
+        }
+
+        /// <summary>
+        /// 开户银行
+        /// </summary>
+        [PropertyMapping(FieldName = "Bank", DbType = typeof(String))]
+        public System.String Bank
+        {
+            get { return this.GetPropertyValue<System.String>("Bank"); }
+            set { this.SetPropertyValue<System.String>("Bank", value); }
+        }
+
+        /// <summary>
+        /// 开户名
+        /// </summary>
+        [PropertyMapping(FieldName = "AccountName", DbType = typeof(String))]
+        public System.String AccountName
+        {
+            get { return this.GetPropertyValue<System.String>("AccountName"); }
+            set { this.SetPropertyValue<System.String>("AccountName", value); }
+        }
+
+        /// <summary>
+        /// 账号
+        /// </summary>
+        [PropertyMapping(FieldName = "AccountCode", DbType = typeof(String))]
+        public System.String AccountCode
+        {
+            get { return this.GetPropertyValue<System.String>("AccountCode"); }
+            set { this.SetPropertyValue<System.String>("AccountCode", value); }
+        }
+
+        /// <summary>
+        /// 币种
+        /// </summary>
+        [PropertyMapping(FieldName = "Currency", DbType = typeof(String))]
+        public System.String Currency
+        {
+            get { return this.GetPropertyValue<System.String>("Currency"); }
+            set { this.SetPropertyValue<System.String>("Currency", value); }
+        }
+
         #endregion
         #region Collection
 
         #endregion
         /// <summary>
-        /// 请假构造函数
+        /// 未清需要付款的单据构造函数
         /// </summary>
         public V_OpenOrder4Payment()
         {

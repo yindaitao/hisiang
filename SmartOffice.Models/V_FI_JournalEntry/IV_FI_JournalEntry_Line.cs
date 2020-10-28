@@ -80,12 +80,22 @@ namespace SmartOffice.Models
         /// 客户
         /// </summary>
         System.String  Custom { get; set; }
-        
+
+        /// <summary>
+        /// 客户名称
+        /// </summary>
+        System.String CustomName { get; set; }
+
         /// <summary>
         /// 供应商
         /// </summary>
         System.String  Vendor { get; set; }
-        
+
+        /// <summary>
+        /// 供应商名称
+        /// </summary>
+        System.String VendorName { get; set; }
+
         /// <summary>
         /// 个人
         /// </summary>
@@ -100,12 +110,22 @@ namespace SmartOffice.Models
         /// 票据号
         /// </summary>
         System.String  BillNum { get; set; }
-        
+
         /// <summary>
         /// 结算方式
         /// </summary>
-        System.String  SettType { get; set; }
-        
+        System.String SettType { get; set; }
+
+        /// <summary>
+        /// 结算方式
+        /// </summary>
+        System.String SettTypeName { get; set; }
+
+        /// <summary>
+        /// 科目特征
+        /// </summary>
+        Enumerator.emActFeat? ActFeat { get; set; }
+
         /// <summary>
         /// 发票类型
         /// </summary>

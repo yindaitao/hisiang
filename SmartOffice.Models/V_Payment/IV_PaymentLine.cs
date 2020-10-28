@@ -5,39 +5,49 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 未清需要付款的单据(出纳)  包含DocNum
+    /// 出纳单行表   视图
     /// </summary>
-    public interface IV_OpenOrderPaymentCash : IBusinessObjectBase
+    public interface IV_PaymentLine : IBusinessObjectBase
     {
         #region properties
-        
+
         /// <summary>
         /// 单据编号
         /// </summary>
         System.Int32 DocEntry { get; set; }
 
         /// <summary>
-        /// 单据编号
+        /// 基础单据
         /// </summary>
-        System.String DocNum { get; set; }
+        System.String BaseEntry { get; set; }
 
         /// <summary>
-        /// 单据类型
+        /// 基础单据类型
         /// </summary>
-        System.String ObjType { get; set; }
+        System.String BaseType { get; set; }
 
         /// <summary>
-        /// 单据名称
+        /// 基础单据类型名称
         /// </summary>
-        System.String ObjectTypeName { get; set; }
+        System.String BaseTypeName { get; set; }
+
+        /// <summary>
+        /// 来源单据编号
+        /// </summary>
+        System.String BaseNum { get; set; }
+
+        /// <summary>
+        /// 费用编码
+        /// </summary>
+        System.String ReimbursementTypeCode { get; set; }
+
+        /// <summary>
+        /// 费用名称
+        /// </summary>
+        System.String ReimbursementTypeName { get; set; }
 
         /// <summary>
         /// 创建人Id
-        /// </summary>
-        System.String  CompanyId { get; set; }
-
-        /// <summary>
-        /// 付费的客户公司Id
         /// </summary>
         System.Int32 CreatorId { get; set; }
 
@@ -50,11 +60,6 @@ namespace SmartOffice.Models
         /// 付款金额
         /// </summary>
         System.Decimal Amount { get; set; }
-
-        /// <summary>
-        /// 是否记过账
-        /// </summary>
-        Enumerator.emYesOrNo IsJE { get; set; }
 
         #endregion
         #region Collection

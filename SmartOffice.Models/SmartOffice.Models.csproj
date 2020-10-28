@@ -69,11 +69,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AccountingCompany\AccountingCompany.cs" />
-    <Compile Include="AccountingCompany\AccountingCompanyLine.cs" />
-    <Compile Include="AccountingCompany\AccountingCompanyLines.cs" />
+    <Compile Include="AccountingCompany\AccountingCompanyPaymentTypeLine.cs" />
+    <Compile Include="AccountingCompany\AccountingCompanyPaymentTypeLines.cs" />
     <Compile Include="AccountingCompany\IAccountingCompany.cs" />
-    <Compile Include="AccountingCompany\IAccountingCompanyLine.cs" />
-    <Compile Include="AccountingCompany\IAccountingCompanyLines.cs" />
+    <Compile Include="AccountingCompany\IAccountingCompanyPaymentTypeLine.cs" />
+    <Compile Include="AccountingCompany\IAccountingCompanyPaymentTypeLines.cs" />
     <Compile Include="Area\Area.cs" />
     <Compile Include="Area\IArea.cs" />
     <Compile Include="AttendanceRecord\AttendanceRecord.cs" />
@@ -592,8 +592,16 @@
     <Compile Include="V_FI_JournalEntry\V_FI_JournalEntry_VeBills.cs" />
     <Compile Include="V_OpenOrder4Payment\IV_OpenOrder4Payment.cs" />
     <Compile Include="V_OpenOrder4Payment\V_OpenOrder4Payment.cs" />
-    <Compile Include="V_OpenOrderPaymentCash\IV_OpenOrderPaymentCash.cs" />
-    <Compile Include="V_OpenOrderPaymentCash\V_OpenOrderPaymentCash.cs" />
+    <Compile Include="V_Payment\IV_Payment.cs" />
+    <Compile Include="V_Payment\IV_PaymentDividingLine.cs" />
+    <Compile Include="V_Payment\IV_PaymentDividingLines.cs" />
+    <Compile Include="V_Payment\IV_PaymentLine.cs" />
+    <Compile Include="V_Payment\IV_PaymentLines.cs" />
+    <Compile Include="V_Payment\V_Payment.cs" />
+    <Compile Include="V_Payment\V_PaymentDividingLine.cs" />
+    <Compile Include="V_Payment\V_PaymentDividingLines.cs" />
+    <Compile Include="V_Payment\V_PaymentLine.cs" />
+    <Compile Include="V_Payment\V_PaymentLines.cs" />
     <Compile Include="WorkRecord\IWorkRecord.cs" />
     <Compile Include="WorkRecord\WorkRecord.cs" />
     <Compile Include="WorkReport\IWorkReport.cs" />

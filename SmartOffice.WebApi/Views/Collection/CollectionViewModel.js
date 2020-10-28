@@ -447,6 +447,33 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel','FI_Journal
                     }
                 };
 
+                //打开详情
+                self.openPayment = function () {
+                    try {
+                        //ToDo
+                        app.loading(true);
+                        var args = {};
+                        self.Payment = new myModel.Collection({});
+                        self.Payment.DocEntry(self.Collection.BaseEntry());
+                        switch (self.Collection.BaseType()) {
+                            case "Payment":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Payment",
+                                    BusinessObjectType: requirejs("PaymentViewModel"),
+                                    html: "Views/Payment/Payment.html",
+                                    baseObject: self.Payment
+                                };
+                                break;
+                            default:
+                        }
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //gridview(收款开票单据)添加行删除行处理
                 {
                     //被删除行的集合

@@ -514,7 +514,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BaseEntry"); }
             set { this.SetPropertyValue<System.String>("BaseEntry", value); }
         }
-        
+
+        /// <summary>
+        /// 基础单据DocNum（数据库没有这个字段）
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseDocNum", DbType = typeof(String), IsLink = true, LinkTable = "Payment", ShowField = "DocNum", LeftField = "BaseEntry", RightField = "DocEntry")]
+        public System.String BaseDocNum
+        {
+            get { return this.GetPropertyValue<System.String>("BaseDocNum"); }
+            set { this.SetPropertyValue<System.String>("BaseDocNum", value); }
+        }
+
         /// <summary>
         /// 支付方式
         /// </summary>

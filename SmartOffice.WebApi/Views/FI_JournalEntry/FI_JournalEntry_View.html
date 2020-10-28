@@ -97,7 +97,7 @@
 
                             </div>
 
-                            <div class="row" >
+                            <div class="row">
 
                                 <div class="row">
                                     <div class="row">
@@ -111,6 +111,9 @@
                                             <div id="HtmlStringTemplate-bankinfoes-tabinfo" class="tab-pane fade in active">
                                                 <div class="panel-tab">
                                                     <div class="row">
+                                                        <div class="row">
+                                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                                        </div>
                                                         <hr />
                                                         <div id="HtmlStringTemplate-gridview" class="FI_JournalEntry_Line-gridview">
                                                             <table>
@@ -181,10 +184,70 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-md-1">
+                                            <label class="control-label">结算方式</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                                        ,bindField:SettTypeName
+                                                                                        ,bindTitle:'结算方式'
+                                                                                        ,selectEvent:selectPaymentTypeNameEvent.bind(null,null,null)
+                                                                                        ,changedEvent:changePaymentTypeNameEvent.bind(null,null)
+                                                                                        ,enable:OrderEdit">
+                                            </my-inputselectbox>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <label class="control-label">票号</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input class="form-control input-xs" type="text" placeholder="票号" data-bind="value:BillNum,valueUpdate:'afterkeydown',event:{blur:setBillNum.bind($data,$data,null)}">
+                                        </div>
+                                        <div class="col-md-1">
+                                            <label class="control-label">业务日期</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-BillDate',
+                                                       bindField:BillDate
+                                                        ,bindTitle:'业务日期'
+                                                        ,bindSelectType:'Day'
+                                                        ,changedEvent:setBillDate.bind($data,$data,null)
+                                                        ,enable:OrderEdit">
+                                            </my-inputdatebox>
+                                            <!--<input class="form-control input-xs" type="text" placeholder="" data-bind="value:BillDate,valueUpdate:'afterkeydown',event:{blur:setBillDate.bind($data,$data,null)}">-->
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-1">
+                                            <label class="control-label">客户</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:CustomName
+                                                               ,bindTitle:'客户'
+                                                               ,selectEvent:selectCustomNameEvent.bind(null,null,null)
+                                                               ,changedEvent:changeCustomNameEvent.bind(null,null)
+                                                               ,enable:CustomAble
+                                                               ">
+                                            </my-inputselectbox>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <label class="control-label">供应商</label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                              ,bindField:VendorName
+                                                              ,bindTitle:'供应商'
+                                                              ,selectEvent:selectVendorNameEvent.bind(null,null,null)
+                                                              ,changedEvent:changeVendorNameEvent.bind(null,null)
+                                                              ,enable:VendorAble">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-1">
                                             <label class="control-label">现金流</label>
                                         </div>
                                         <div class="col-md-11">
-                                            <input class="form-control input-xs" disabled type="text" placeholder="现金流" data-bind="value:FI_JournalEntry.Prjs">
+                                            <input class="form-control input-xs" disabled type="text" placeholder="现金流" data-bind="value:Prjs">
                                         </div>
                                     </div>
                                     <div class="row">
@@ -204,7 +267,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                
+
                             </div>
                             <!--<div class="row">
 

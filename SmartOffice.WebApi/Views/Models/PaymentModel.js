@@ -337,6 +337,21 @@ define([], function() {
                 }
             }, self.ObjectType);
 
+            //申请人(视图字段)
+            self.Creator = ko.observable(entity.Creator);
+            self.Creator.subscribe(function (oldValue) {
+                //todo
+            }, self.Creator, "beforeChange");
+            self.Creator.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Creator);
+
             //顺序号
             self.VisibleOrder = ko.observable(entity.VisibleOrder);
             self.VisibleOrder.subscribe(function (oldValue) {
@@ -471,6 +486,51 @@ define([], function() {
                     }
                 }
             }, self.BaseEntry);
+
+            //基础单据编号
+            self.BaseNum = ko.observable(entity.BaseNum);
+            self.BaseNum.subscribe(function (oldValue) {
+                //todo
+            }, self.BaseNum, "beforeChange");
+            self.BaseNum.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.BaseNum);
+
+            //报销类型
+            self.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
+            self.ReimbursementTypeCode.subscribe(function (oldValue) {
+                //todo
+            }, self.ReimbursementTypeCode, "beforeChange");
+            self.ReimbursementTypeCode.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ReimbursementTypeCode);
+
+            //报销类型名称
+            self.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
+            self.ReimbursementTypeName.subscribe(function (oldValue) {
+                //todo
+            }, self.ReimbursementTypeName, "beforeChange");
+            self.ReimbursementTypeName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ReimbursementTypeName);
 
             //付款金额
             self.Amount = ko.observable(entity.Amount);
@@ -1116,11 +1176,11 @@ define([], function() {
             }, self.PayType);
 
             //支付方式代码
-            self.PaymentCode = ko.observable(entity.PaymentCode);
-            self.PaymentCode.subscribe(function (oldValue) {
+            self.PaymentTypeCode = ko.observable(entity.PaymentTypeCode);
+            self.PaymentTypeCode.subscribe(function (oldValue) {
                 //todo
-            }, self.PaymentCode, "beforeChange");
-            self.PaymentCode.subscribe(function (newValue) {
+            }, self.PaymentTypeCode, "beforeChange");
+            self.PaymentTypeCode.subscribe(function (newValue) {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
@@ -1128,14 +1188,14 @@ define([], function() {
                         myModel.Status(true);
                     }
                 }
-            }, self.PaymentCode);
+            }, self.PaymentTypeCode);
 
             //支付方式名称
-            self.PaymentName = ko.observable(entity.PaymentName);
-            self.PaymentName.subscribe(function (oldValue) {
+            self.PaymentTypeName = ko.observable(entity.PaymentTypeName);
+            self.PaymentTypeName.subscribe(function (oldValue) {
                 //todo
-            }, self.PaymentName, "beforeChange");
-            self.PaymentName.subscribe(function (newValue) {
+            }, self.PaymentTypeName, "beforeChange");
+            self.PaymentTypeName.subscribe(function (newValue) {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
@@ -1143,7 +1203,7 @@ define([], function() {
                         myModel.Status(true);
                     }
                 }
-            }, self.PaymentName);
+            }, self.PaymentTypeName);
 
             //是否需要开票
             self.Invoice = ko.observable(entity.Invoice);

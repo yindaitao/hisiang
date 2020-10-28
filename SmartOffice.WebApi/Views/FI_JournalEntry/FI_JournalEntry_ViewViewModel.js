@@ -30,7 +30,21 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
             //财务凭证
             self.FI_JournalEntry = new myModel.FI_JournalEntry({});
             //凭证行选中时显示的辅助项
-            self.FI_JournalEntry.Prjs = ko.observable('');
+            self.Prjs = ko.observable('');
+            //凭证行选中时显示的支付方式
+            self.SettType = ko.observable('');
+            self.SettTypeName = ko.observable('');
+            //凭证行选中时显示的票号
+            self.BillNum = ko.observable('');
+            //凭证行选中时显示的票据日期
+            self.BillDate = ko.observable('');
+            //凭证行选中时显示的客户和供应商
+            self.Custom = ko.observable('');
+            self.CustomName = ko.observable('');
+            self.Vendor = ko.observable('');
+            self.VendorName = ko.observable('');
+            self.CustomAble = ko.observable(false);
+            self.VendorAble = ko.observable(false);
             //列表
             self.FI_JournalEntry_LineGridView = new MagicBox.GridView();
 
@@ -210,38 +224,58 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                         DeleteDataList.forEach(function (line) {
                             self.FI_JournalEntry.FI_JournalEntry_Lines().push(line);
                         });
+                        app.loading(false);
+                        var htmlContent = Common.Utilities.getHtmlString("Views/FI_JournalEntry/SalaryApprove.html");
+                        //使用正则全部匹配
+                        var reg = new RegExp("HtmlStringTemplate", "g");
+                        var newString = self.modelId;
+                        htmlContent = htmlContent.replace(reg, newString);
 
-
-                        Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
-                            //执行成功
-                            function (response) {
-                                if (response.RecordCount >= 1) {
-                                    //Common.Utilities.InitNewObject(myModel.FI_JournalEntry, response.data, self.FI_JournalEntry);
-                                    self.FI_JournalEntry.UIStatus("Modify");
-                                    if (options.Method === "Search") {
-                                        self.isSave(false);
+                        var args = {
+                            modelId: self.modelId,
+                        };
+                        if (self.isSave()) {
+                            //app.message("请再次确认凭证日期", "YesNo", function (result) {
+                            //    if (result) {
+                                    
+                            //    }
+                            //});
+                            var thisSelf = this;
+                            app.loading(true);
+                            Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
+                                //执行成功
+                                function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        //Common.Utilities.InitNewObject(myModel.FI_JournalEntry, response.data, self.FI_JournalEntry);
+                                        self.FI_JournalEntry.UIStatus("Modify");
+                                        if (options.Method === "Search") {
+                                            self.isSave(false);
+                                            app.loading(false);
+                                        }
+                                        else {
+                                            options.Models.splice(0, 0, new myModel.FI_JournalEntry(response.data));
+                                            self.isSave(false);
+                                        }
+                                        toastr.success('保存成功!');
                                         app.loading(false);
+                                        if (options.callback) {
+                                            options.callback();
+                                        }
                                     }
                                     else {
-                                        options.Models.splice(0, 0, new myModel.FI_JournalEntry(response.data));
-                                        self.isSave(false);
+                                        app.message(response.data);
                                     }
-                                    options.callback();
-                                    toastr.success('保存成功!');
-                                    app.loading(false);
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
+                                },
+                                //执行错误
+                                function (e) {
+                                    app.message(e);
                                 }
-                                else {
-                                    app.message(response.data);
-                                }
-                            },
-                            //执行错误
-                            function (e) {
-                                app.message(e);
-                            }
-                        );
+                            );
+                        }
+                        else {
+                            app.FI_JournalEntry_ViewClose(args);
+                        }
+
                     } catch (e) {
                         app.message(e);
                     }
@@ -323,13 +357,53 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                         app.message(e);
                     }
                 }
-                self.rowSelectEvent = function (line) {//合并显示辅助项
-                    self.FI_JournalEntry.Prjs('');
+                //行选中
+                self.rowSelectEvent = function (line) {
+                    //合并显示辅助项
+                    self.Prjs('');
                     for (var i = 0; i < line.FI_JournalEntry_Prjs().length; i++) {
-                        self.FI_JournalEntry.Prjs(self.FI_JournalEntry.Prjs() + ',' + line.FI_JournalEntry_Prjs()[i].PrjName());
+                        self.Prjs(self.Prjs() + ',' + line.FI_JournalEntry_Prjs()[i].PrjName());
                     }
                     //去掉逗号
-                    self.FI_JournalEntry.Prjs(self.FI_JournalEntry.Prjs().substring(1, self.FI_JournalEntry.Prjs().length));
+                    self.Prjs(self.Prjs().substring(1, self.Prjs().length));
+                    //结算方式
+                    self.SettType(line.SettType());
+                    self.SettTypeName(line.SettTypeName());
+                    //票号
+                    self.BillNum(line.BillNum());
+                    //票据日期
+                    self.BillDate(line.BillDate());
+                    //供应商和客户
+                    self.Custom(line.Custom());
+                    self.CustomName(line.CustomName());
+                    self.Vendor(line.Vendor());
+                    self.VendorName(line.VendorName());
+                    if (self.OrderEdit() === true) {
+                        if (line.ActFeat() === "Client") {
+                            self.CustomAble(true);
+                            self.VendorAble(false);
+                        } else if (line.ActFeat() === "Supplier") {
+                            self.VendorAble(true);
+                            self.CustomAble(false);
+
+                        } else {
+                            self.CustomAble(false);
+                            self.VendorAble(false);
+                        }
+                    } else {
+                        self.CustomAble(false);
+                        self.VendorAble(false);
+                    }
+                }
+                //设置票号
+                self.setBillNum = function (data) {
+                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                    line.BillNum(self.BillNum());
+                }
+                //设置票据日期
+                self.setBillDate = function (data) {
+                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                    line.BillDate(self.BillDate());
                 }
             }
 
@@ -657,6 +731,346 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                 app.loading(false);
                             }
                         }
+                    }
+
+                    /////////////支付方式////////////////////////////////////////////////////
+                    {
+                        //支付方式
+                        self.selectPaymentTypeNameEvent = function (obj, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "ACCode", Operation: "EQUAL", ConditionValue: self.FI_JournalEntry.InvCompanyId(), Relationship: "AND" },
+
+                                ];
+                                if (conditions) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/AccountingCompany/GetPaymentList",
+                                    isSingle: true,
+                                    title: "支付方式",
+                                    searchField: "支付方式",
+                                    primaryKey: "PaymentTypeName",
+                                    init: {
+                                        fields: [
+                                            { name: "PaymentTypeCode", description: "支付方式编码", width: 110 },
+                                            { name: "PaymentTypeName", description: "支付方式名称", width: 110 }
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.PaymentTypeCode = ko.observable(entity.PaymentTypeCode);
+                                        myself.PaymentTypeName = ko.observable(entity.PaymentTypeName);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        self.SettType(selectedData.PaymentTypeCode);
+                                        self.SettTypeName(selectedData.PaymentTypeName);
+
+                                        var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                        line.SettType(selectedData.PaymentTypeCode);
+                                        line.SettTypeName(selectedData.PaymentTypeName);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            self.SettType(null);
+                                            self.SettTypeName(null);
+
+                                            var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                            line.SettType(null);
+                                            line.SettTypeName(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //值改变时触发
+                        self.changePaymentTypeNameEvent = function (obj, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    self.SettType(null);
+                                    self.SettTypeName(null);
+
+                                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                    line.SettType(null);
+                                    line.SettTypeName(null);
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "ACCode", Operation: "EQUAL", ConditionValue: self.Payment.InvCompanyId(), Relationship: "AND" },
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions
+                                    }
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetPaymentList", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        self.SettType(selectedData.PaymentTypeCode);
+                                        self.SettTypeName(selectedData.PaymentTypeName);
+
+                                        var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                        line.SettType(selectedData.PaymentTypeCode);
+                                        line.SettTypeName(selectedData.PaymentTypeName);
+                                    } else {
+                                        self.selectContractNameEvent(obj, conditions);
+                                    }
+                                } else {
+                                    self.SettType(null);
+                                    self.SettTypeName(null);
+
+                                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                    line.SettType(null);
+                                    line.SettTypeName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        };
+                    }
+
+                    /////////////客户////////////////////////////////////////////////////
+                    {
+                        //客户
+                        self.selectCustomNameEvent = function (obj, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+
+                                ];
+                                if (conditions) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/BusinessPartner/GetRecords",
+                                    isSingle: true,
+                                    title: "客户",
+                                    searchField: "客户",
+                                    primaryKey: "BPName",
+                                    init: {
+                                        fields: [
+                                            { name: "BPCode", description: "客户编码", width: 110 },
+                                            { name: "BPName", description: "客户名称", width: 110 }
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.BPCode = ko.observable(entity.BPCode);
+                                        myself.BPName = ko.observable(entity.BPName);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        self.Custom(selectedData.BPCode);
+                                        self.CustomName(selectedData.BPName);
+
+                                        var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                        line.Custom(selectedData.BPCode);
+                                        line.CustomName(selectedData.BPName);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            self.Custom(null);
+                                            self.CustomName(null);
+
+                                            var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                            line.Custom(null);
+                                            line.CustomName(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //值改变时触发
+                        self.changeCustomNameEvent = function (obj, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    self.Custom(null);
+                                    self.CustomName(null);
+
+                                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                    line.Custom(null);
+                                    //line.CustomName(null);
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions
+                                    }
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        self.Custom(selectedData.BPCode);
+                                        self.CustomName(selectedData.BPName);
+
+                                        var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                        line.Custom(selectedData.BPCode);
+                                        line.CustomName(selectedData.BPName);
+                                    } else {
+                                        self.selectContractNameEvent(obj, conditions);
+                                    }
+                                } else {
+                                    self.Custom(null);
+                                    self.CustomName(null);
+
+                                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                    line.Custom(null);
+                                    line.CustomName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        };
+                    }
+
+                    /////////////供应商////////////////////////////////////////////////////
+                    {
+                        //供应商
+                        self.selectVendorNameEvent = function (obj, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+
+                                ];
+                                if (conditions) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/BusinessPartner/GetRecords",
+                                    isSingle: true,
+                                    title: "供应商",
+                                    searchField: "供应商",
+                                    primaryKey: "BPName",
+                                    init: {
+                                        fields: [
+                                            { name: "BPCode", description: "供应商编码", width: 110 },
+                                            { name: "BPName", description: "供应商名称", width: 110 }
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.BPCode = ko.observable(entity.BPCode);
+                                        myself.BPName = ko.observable(entity.BPName);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        self.Vendor(selectedData.BPCode);
+                                        self.VendorName(selectedData.BPName);
+
+                                        var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                        line.Vendor(selectedData.BPCode);
+                                        line.VendorName(selectedData.BPName);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            self.Vendor(null);
+                                            self.VendorName(null);
+
+                                            var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                            line.Vendor(null);
+                                            line.VendorName(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //值改变时触发
+                        self.changeVendorNameEvent = function (obj, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    self.Vendor(null);
+                                    self.VendorName(null);
+
+                                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                    line.Vendor(null);
+                                    line.VendorName(null);
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions
+                                    }
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        self.Vendor(selectedData.BPCode);
+                                        self.VendorName(selectedData.BPName);
+
+                                        var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                        line.Vendor(selectedData.BPCode);
+                                        line.VendorName(selectedData.BPName);
+                                    } else {
+                                        self.selectContractNameEvent(obj, conditions);
+                                    }
+                                } else {
+                                    self.Vendor(null);
+                                    self.VendorName(null);
+
+                                    var line = self.FI_JournalEntry_LineGridView.selectedRow;
+                                    line.Vendor(null);
+                                    line.VendorName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        };
                     }
                 }
             }
