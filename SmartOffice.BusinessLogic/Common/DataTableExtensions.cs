@@ -66,6 +66,10 @@ namespace SmartOffice.BusinessLogic
                                 //将type转换为nullable对的基础基元类型
                                 newType = nullableConverter.UnderlyingType;
                             }
+                            if (newType.IsEnum)
+                            {
+
+                            }
                             item.SetValue(entity, Convert.ChangeType(row[item.Name], newType), null);
                         }
                     }

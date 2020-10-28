@@ -46,11 +46,11 @@
     $("body").delegate(".max-max", "click", function (e) {
         var id = $(this).parent().parent().find(".viewform-title").attr("id");
         var modelId = id;
-        var modelName = id.substr(0, id.length - 1);
+        //var modelName = id.substr(0, id.length - 1);
         var windowBody = $("#" + modelId + " .viewform-body").children().first();
         var maxWidth = $("#page-container").width();
         var maxHeight = $("#page-container").height();
-        var width = windowBody.width();
+        //var width = windowBody.width();
         var height = windowBody.height();
         var gridheight = $("#" + modelId + " .MagicBox-GridView").height() + 59;
 
@@ -61,7 +61,7 @@
         windowBody.css("height", maxHeight - 120);
 
         //修改GridView大小
-        var gridNewHeight = (((maxHeight - 120) - height) / height + 1) * gridheight;
+        var gridNewHeight = maxHeight - 120 - height + gridheight - 29;
         $("#" + modelId + " .MagicBox-GridView").css("height", gridNewHeight);
         $(this).removeClass("max-max");
         $(this).toggleClass("max-min");
