@@ -152,13 +152,13 @@
                                             </div>
                                             <!--与用友同步的支付方式-->
                                             <!--<div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(PaymentRequest.PaymentName())}">
-         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-    ,bindField:PaymentRequest.PaymentName
-    ,bindTitle:'支付方式'
-    ,selectEvent:selectPaymentNameEvent.bind(PaymentRequest,PaymentRequest,null)
-    ,changedEvent:changePaymentNameEvent.bind(PaymentRequest,PaymentRequest)">
-         </my-inputselectbox>
-     </div>-->
+                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                            ,bindField:PaymentRequest.PaymentName
+                                            ,bindTitle:'支付方式'
+                                            ,selectEvent:selectPaymentNameEvent.bind(PaymentRequest,PaymentRequest,null)
+                                            ,changedEvent:changePaymentNameEvent.bind(PaymentRequest,PaymentRequest)">
+                                                 </my-inputselectbox>
+                                             </div>-->
                                         </div>
                                     </div>
                                     <div class="row">
@@ -505,7 +505,7 @@
                                 <div class="col-sm-2">
 
                                     <!--ko if:Common.Utilities.isEmpty(PaymentRequest.Attachments()) -->
-                                    <div class="col-sm-6 col-sm-offset-6">
+                                    <!--<div class="col-sm-6 col-sm-offset-6">
                                         <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'}"
                                                    params="element:'HtmlStringTemplate-upload'
                                                                            ,title:'水单上传'
@@ -514,9 +514,9 @@
                                                                            ,successCallback:uploadComplatedEvent.bind(PaymentRequest,PaymentRequest)
                                                                            ,enable:OrderDisable()===false">
                                         </my-upload>
-                                    </div>
+                                    </div>-->
                                     <!-- /ko -->
-                                    <div data-bind="visible:Common.Utilities.isEmpty(PaymentRequest.Attachments())===false">
+                                    <!--<div data-bind="visible:Common.Utilities.isEmpty(PaymentRequest.Attachments())===false">
                                         <div class="col-sm-3 text-right">
                                             <label class="control-label">水单</label>
                                         </div>
@@ -525,6 +525,28 @@
                                                           params="element:'HtmlStringTemplate-imgshow'
                                                                 ,bindField:PaymentRequest.Attachments">
                                             </my-imageshow>
+                                        </div>
+                                    </div>-->
+                                    <div class="col-md-4">
+                                        <div class="col-sm-4 col-sm-offset-3" data-bind="visible:Common.Utilities.isEmpty(PaymentRequest.Attachments())">
+                                            <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'},visible:Common.Utilities.isEmpty(PaymentRequest.Attachments())"
+                                                       params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'付款水单'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                            </my-upload>
+                                        </div>
+                                        <div data-bind="visible:Common.Utilities.isEmpty(PaymentRequest.Attachments())===false">
+                                            <div class="col-sm-3 text-right">
+                                                <label class="control-label">水单</label>
+                                            </div>
+                                            <div class="col-sm-5 Bankreceipt">
+                                                <my-fileuri data-bind="visible:Common.Utilities.isEmpty(PaymentRequest.Attachments())===false"
+                                                            params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:'查看水单',
+                                                                                                bindFilePath:PaymentRequest.Attachments">
+                                                </my-fileuri>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

@@ -552,10 +552,19 @@ define(['Enumerator', 'PaymentRequestModel'],
 
                 {
                     //水单上传文件
-                    self.uploadComplatedEvent = function (obj, fileObject) {
+                    //self.uploadComplatedEvent = function (obj, fileObject) {
+                    //    try {
+                    //        console.log(fileObject);
+                    //        obj.Attachments(fileObject.filePath);
+                    //    } catch (e) {
+                    //        app.message(e);
+                    //    }
+                    //}
+                    //上传文件（支付水单）
+                    self.uploadComplatedEvent = function (fileObject) {
                         try {
                             console.log(fileObject);
-                            obj.Attachments(fileObject.filePath);
+                            self.PaymentRequest.Attachments(fileObject[0].filePath);
                         } catch (e) {
                             app.message(e);
                         }
