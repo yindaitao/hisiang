@@ -228,6 +228,7 @@ namespace MagicBox.BusinessLogic
                             .Replace("{ref4}", Entity.ref4)//参考值
                             .Replace("{ref5}", Entity.ref5)//参考值
                             .Replace("{key}", Entity.BusinessOrderNo)//业务单据号
+                            .Replace("{Creator}", Entity.Creator.ToString())//申请人
                             ;
                     }
                     #endregion
@@ -280,6 +281,7 @@ namespace MagicBox.BusinessLogic
                                          .Replace("{ref4}", Entity.ref4)//参考值
                                          .Replace("{ref5}", Entity.ref5)//参考值
                                          .Replace("{key}", Entity.BusinessOrderNo)//业务单据号
+                                         .Replace("{Creator}", Entity.Creator.ToString())//申请人
                                         ;
                                 }
                                 if (string.IsNullOrEmpty(approveStage.QueryString) == false && Convert.ToInt32(parser.ExecuteScalar(sql)) <= 0)
@@ -455,8 +457,57 @@ namespace MagicBox.BusinessLogic
             }
 
 
-            
+
+
+
         }
+
+        #region 第三方系统进入审批流程   合同
+        /// <summary>
+        /// 新建一个审批
+        /// 外部系统审批
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        public WebApiResponse CreateApproveFlowContract(FlowEntity Entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            Entity.CompanyId = UserManager.GetUser(currentUserId).CompanyId;
+            Entity.SourceType = MagicBoxEnumerator.emApproveType.External;
+            try
+            {
+                var approveOrderEntry = CreateApproveFlow(parser, Entity, Entity.Creator);
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = approveOrderEntry;
+                con.Relationship = Relationship.AND;
+                var approveNote = parser.Search<IApprovalNote>(cri);
+                if (approveNote.ResultFlag == false) throw new Exception(approveNote.ResultMessage);
+                var approver = approveNote.BusinessObjects.FirstOrDefault();
+                var res = new WebApiResponse()
+                {
+                    RecordCount = 1,
+                    data = approveOrderEntry
+
+                };
+                return res;
+            }
+            catch (Exception e)
+            {
+                var res = new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = e.Message
+
+                };
+                return res;
+            }
+        }
+        #endregion
+
+
 
         /// <summary>
         /// 外部审批流程
