@@ -1371,7 +1371,7 @@ namespace MagicBox.BusinessLogic
                         var instance = assembly.CreateInstance(type.FullName) as SmartOffice.ExternalApproveServices.IApproveService;
                         if (string.IsNullOrEmpty(entity.AttachmentName))
                         {
-                            instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), entity.ApprovalComments);
+                            instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), null, null, entity.ApprovalComments );
                         }
                         else
                         {
@@ -1386,7 +1386,13 @@ namespace MagicBox.BusinessLogic
                                 //fs.Read(btyes, 0,length);
                                 //var ms = new MemoryStream();
                                 //ms.Write(btyes, 0, length);
-                                instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), entity.ApprovalComments, fileName);
+                                if (entity.BusinessType == "FRP-Contract") {
+                                    instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), fileName, entity.Approver.ToString(), entity.ApprovalComments);
+                                }
+                                else {
+                                    instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), entity.ApprovalComments, fileName);
+                                }
+                                
                             }
                         }
                         break;

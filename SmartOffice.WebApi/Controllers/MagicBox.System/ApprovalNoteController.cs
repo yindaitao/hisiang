@@ -129,8 +129,30 @@ namespace MagicBox.Controllers
             }
         }
 
+        #region 外部系统使用    合同模块使用（可把审批人传回FRP）
         /// <summary>
-        /// 上传发票
+        /// 添加审批记录
+        /// 外部系统审批使用
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/ApprovalNote/AddApproveFlowContract")]
+        public WebApiResponse NewApproveNoteContract(FlowEntity entity)
+        {
+            try
+            {
+                var manager = new ApprovalNoteManager();
+                return manager.CreateApproveFlowContract(entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 上传发票(鼓山)
         /// 使用Form-data上传对象，key值比较是flowEntry
         /// </summary>
         /// <returns></returns>
@@ -185,6 +207,64 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 上传发票（FRP）
+        /// 使用Form-data上传对象，key值比较是flowEntry
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/ApprovalNote/AddApproveFlowForAttentmentContract")]
+        public async Task<WebApiResponse> NewApproveNoteAttentment()
+        {
+            #region check
+            // Check if the request contains multipart/form-data.
+            if (Request.Content.IsMimeMultipartContent() == false)
+            {
+                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+            }
+            #endregion
+
+            //文件存放的地址
+            var myfp = UploadController.GetFilePath();
+            var provider = new MyStreamProvider(myfp.filePath);
+            try
+            {
+                // Read the form data and return an async task.
+                await Request.Content.ReadAsMultipartAsync(provider);
+
+                FlowEntity flowEntity = null;
+                var flowEntityJSONString = string.Empty;
+
+                // Show all the key-value pairs.
+                // 显示所有“键-值”对
+                foreach (var key in provider.FormData.AllKeys)
+                {
+                    if (key == "flowEntity")
+                    {
+                        flowEntityJSONString = provider.FormData.GetValues(key).FirstOrDefault();
+                    }
+                }
+                if (string.IsNullOrEmpty(flowEntityJSONString) == false)
+                {
+                    flowEntity = Newtonsoft.Json.JsonConvert.DeserializeObject<FlowEntity>(flowEntityJSONString);
+                }
+
+                var file = new MyMultipartFileData(provider.FileData[0].Headers, provider.FileData[0].LocalFileName);
+
+                string fileName = UploadController.urlconvertor(file.LocalFileName);
+
+                flowEntity.AttachmentName = file.OldFileName;
+                flowEntity.AttachmentPath = fileName;
+                var manager = new ApprovalNoteManager();
+                return manager.CreateApproveFlowContract(flowEntity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+        #endregion
 
         /// <summary>
         /// 外部系统根据审批记录单直接在外部系统里审批
