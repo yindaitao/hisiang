@@ -654,6 +654,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         line.ActName(selectedData.Name);
                                         line.ActFullName(selectedData.FullName);
                                         line.IsPrj(selectedData.ActProj);
+                                        line.ActFeat(selectedData.ActFeat);
                                         if (selectedData.ActProj === 'Yes') {
                                             app.message("是否清空辅助项？", "YesNo", function (result) {
                                                 if (result) {
@@ -669,6 +670,8 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         else {//不是辅助项核算直接清空
                                             line.FI_JournalEntry_Prjs([]);
                                         }
+                                        //选择行事件
+                                        self.rowSelectEvent(line);
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -716,9 +719,12 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         line.ActCode(response.data[0].Code);
                                         line.ActName(response.data[0].Name);
                                         line.ActFullName(response.data[0].FullName);
+                                        line.ActFeat(response.data[0].ActFeat);
                                     } else {
                                         self.selectActCodeEvent(line, conditions);
                                     }
+                                    //选择行事件
+                                    self.rowSelectEvent(line);
                                 } else {
                                     line.ActCode(null);
                                     line.ActName(null);
@@ -851,7 +857,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                         self.selectCustomNameEvent = function (obj, conditions) {
                             try {
                                 var conds = [
-                                    { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                    //{ FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
                                     { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
 
                                 ];
@@ -867,7 +873,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     init: {
                                         fields: [
                                             { name: "BPCode", description: "客户编码", width: 110 },
-                                            { name: "BPName", description: "客户名称", width: 110 }
+                                            { name: "BPName", description: "客户名称", width: 300 }
                                         ]
                                     },
                                     model: function (entity) {
@@ -965,7 +971,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                         self.selectVendorNameEvent = function (obj, conditions) {
                             try {
                                 var conds = [
-                                    { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                    //{ FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
                                     { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
 
                                 ];
@@ -981,7 +987,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     init: {
                                         fields: [
                                             { name: "BPCode", description: "供应商编码", width: 110 },
-                                            { name: "BPName", description: "供应商名称", width: 110 }
+                                            { name: "BPName", description: "供应商名称", width: 300 }
                                         ]
                                     },
                                     model: function (entity) {
