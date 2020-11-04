@@ -639,6 +639,7 @@
     <Content Include="Views\LeaveJobRequest\LeaveJobRequestViewModel.js" />
     <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
     <Content Include="Views\Models\BD_AcctPeriodModel.js" />
+    <Content Include="Views\Models\CashModel.js" />
     <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\EveryUserDayScheduleLogModel.js" />
     <Content Include="Views\Models\FI_AccoModel.js" />
@@ -1256,6 +1257,7 @@
     <Compile Include="ApplicationOAuthProvider.cs" />
     <Compile Include="Controllers\AccountingCompanyController.cs" />
     <Compile Include="Controllers\BusinessObjectDateFieldController.cs" />
+    <Compile Include="Controllers\CashController.cs" />
     <Compile Include="Controllers\FI_AccoController.cs" />
     <Compile Include="Controllers\BD_AcctPeriodController.cs" />
     <Compile Include="Controllers\AttendanceRecordController.cs" />
@@ -1302,9 +1304,9 @@
     <Compile Include="Controllers\PerformanceController.cs" />
     <Compile Include="Controllers\SystemLogController.cs" />
     <Compile Include="Controllers\UsersSystemSettingsController.cs" />
+    <Compile Include="Controllers\V_CashController.cs" />
     <Compile Include="Controllers\V_FI_AccoController.cs" />
     <Compile Include="Controllers\V_FI_FinModelController.cs" />
-    <Compile Include="Controllers\V_PaymentController.cs" />
     <Compile Include="Controllers\WorkReportController.cs" />
     <Compile Include="Controllers\SalaryBaseItemController.cs" />
     <Compile Include="Controllers\SalaryItemController.cs" />

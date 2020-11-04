@@ -8,18 +8,18 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 付款单视图
+    /// 出纳单
     /// </summary>
-    public class V_Payment : BusinessObjectBase, IV_Payment
+    public class Cash : BusinessObjectBase, ICash
     {
         /// <summary>
-        /// 付款单
+        /// 出纳单
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "Payment")]
+		[PropertyMapping(PropertyType = true, TableName = "Cash")]
         public override string TableName
         {
-            get { return "Payment"; }
+            get { return "Cash"; }
         }
         #region properties
         
@@ -434,7 +434,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emPayType>("PayType"); }
             set { this.SetPropertyValue<Enumerator.emPayType>("PayType", value); }
         }
-
+        
         /// <summary>
         /// 支付方式代码
         /// </summary>
@@ -444,7 +444,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("PaymentTypeCode"); }
             set { this.SetPropertyValue<System.String>("PaymentTypeCode", value); }
         }
-
+        
         /// <summary>
         /// 支付方式名称
         /// </summary>
@@ -454,7 +454,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("PaymentTypeName"); }
             set { this.SetPropertyValue<System.String>("PaymentTypeName", value); }
         }
-
+        
         /// <summary>
         /// 是否需要开票
         /// </summary>
@@ -751,18 +751,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsWaitInvoice"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsWaitInvoice", value); }
         }
-
-        /// <summary>
-        /// 付款单类型
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "PaymentOrderType", DbType = typeof(String), DefaultValue = "P")]
-        public Enumerator.emPaymentOrderType PaymentOrderType
-        {
-            get { return this.GetPropertyValue<Enumerator.emPaymentOrderType>("PaymentOrderType"); }
-            set { this.SetPropertyValue<Enumerator.emPaymentOrderType>("PaymentOrderType", value); }
-        }
-
+        
         /// <summary>
         /// UI状态
         /// </summary>
@@ -812,37 +801,25 @@ namespace SmartOffice.Models
         #region Collection
         
         /// <summary>
-        /// 付款申请分摊指定明细集合
+        /// 出纳明细集合
         /// </summary>
-        private IV_PaymentDividingLines _PaymentDividingLines;
+        private ICashLines _CashLines;
         /// <summary>
-        /// 付款申请分摊指定明细集合
+        /// 出纳明细集合
         /// </summary>
-        public IV_PaymentDividingLines PaymentDividingLines { get { return _PaymentDividingLines; } }
-        
-        /// <summary>
-        /// 付款明细集合
-        /// </summary>
-        private IV_PaymentLines _PaymentLines;
-        /// <summary>
-        /// 付款明细集合
-        /// </summary>
-        public IV_PaymentLines PaymentLines { get { return _PaymentLines; } }
+        public ICashLines CashLines { get { return _CashLines; } }
         
         #endregion
         /// <summary>
-        /// 付款单构造函数
+        /// 出纳单构造函数
         /// </summary>
-        public V_Payment()
+        public Cash()
         {
             
-            _PaymentDividingLines = new V_PaymentDividingLines(this);            
-            base.SetPropertyValue<IV_PaymentDividingLines>("PaymentDividingLines", _PaymentDividingLines);
+            _CashLines = new CashLines(this);            
+            base.SetPropertyValue<ICashLines>("CashLines", _CashLines);
             
-            _PaymentLines = new V_PaymentLines(this);            
-            base.SetPropertyValue<IV_PaymentLines>("PaymentLines", _PaymentLines);
-            
-            this.ObjectType = "Payment";
+            this.ObjectType = "Cash";
         }
     }
 }

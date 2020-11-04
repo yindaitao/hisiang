@@ -9,12 +9,12 @@ namespace SmartOffice.Models
     /// <summary>
     /// 付款明细集合
     /// </summary>
-    public class V_PaymentLines : BusinessObjectListBase<IV_Payment, V_PaymentLine>, IV_PaymentLines
+    public class V_CashLines : BusinessObjectListBase<IV_Cash, V_CashLine>, IV_CashLines
     {
         /// <summary>
         /// 付款明细集合构造函数
         /// </summary>
-        public V_PaymentLines(IV_Payment parent)
+        public V_CashLines(IV_Cash parent)
             : base(parent)
         {
 
@@ -22,9 +22,9 @@ namespace SmartOffice.Models
         /// <summary>
         /// 创建对象
         /// </summary>
-        public override V_PaymentLine New()
+        public override V_CashLine New()
         {
-            var line = new V_PaymentLine();
+            var line = new V_CashLine();
             this.Add(line);
             return line;
         }

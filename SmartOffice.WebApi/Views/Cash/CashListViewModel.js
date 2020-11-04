@@ -29,7 +29,7 @@ define(['Enumerator', 'PaymentModel', 'CashViewModel'],
 
             //通用查询条件
             self.Conditions = [
-                { FieldName: "PaymentOrderType", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" }
+                //{ FieldName: "PaymentOrderType", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" }
                 //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 
@@ -53,7 +53,7 @@ define(['Enumerator', 'PaymentModel', 'CashViewModel'],
 
                     //gridView 加载数据
                     self.PaymentListGridView.dataLoading({
-                        url: "api/Payment/GetPaymentList",
+                        url: "api/Cash/GetCashList",
                         model: myPaymentModel.Payment,
                         models: self.PaymentList,
                         data: {
@@ -193,7 +193,6 @@ define(['Enumerator', 'PaymentModel', 'CashViewModel'],
             self.searchEvent = function (columnName, fieldValue) {
                 try {
                     var conds = []; self.Conditions = [];
-                    conds.push({ FieldName: "PaymentOrderType", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" });
                     if (!Common.Utilities.isEmpty(fieldValue)) {
                         if (Common.Utilities.isEmpty(columnName.Code)) {
                             app.message("请选择查询依据的字段名称");
@@ -207,7 +206,7 @@ define(['Enumerator', 'PaymentModel', 'CashViewModel'],
                     //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.PaymentListGridView.dataLoading({
-                        url: "api/Payment/GetPaymentList",
+                        url: "api/Cash/GetCashList",
                         model: myPaymentModel.Payment,
                         models: self.PaymentList,
                         data: {

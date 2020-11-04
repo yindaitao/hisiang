@@ -10,16 +10,16 @@ namespace SmartOffice.Models
     /// <summary>
     /// 未清需要付款的单据
     /// </summary>
-    public class V_PaymentLine : BusinessObjectBase, IV_PaymentLine
+    public class V_CashLine : BusinessObjectBase, IV_CashLine
     {
         /// <summary>
         /// 出纳单子表视图
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "V_PaymentLine")]
+		[PropertyMapping(PropertyType = true, TableName = "V_CashLine")]
         public override string TableName
         {
-            get { return "V_PaymentLine"; }
+            get { return "V_CashLine"; }
         }
         #region properties
 
@@ -130,7 +130,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 出纳单行构造函数
         /// </summary>
-        public V_PaymentLine()
+        public V_CashLine()
         {
             
         }
