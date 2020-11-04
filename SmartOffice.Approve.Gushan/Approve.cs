@@ -13,8 +13,7 @@ namespace SmartOffice.Approve.Gushan
 {
     public class Approve : ApproveService
     {
-
-        public override void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string ApprovalComments, string path)
+        public override void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string path, string Approver = null, string ApprovalComments = null)
         {
             var gsUrl = AppSettings("gsUrl");
             var gsUser = AppSettings("gsUser");

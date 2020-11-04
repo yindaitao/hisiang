@@ -38,7 +38,7 @@ namespace SmartOffice.UnitTest
                 if (type.BaseType != typeof(SmartOffice.ExternalApproveServices.ApproveService)) continue;
 
                 var instance = assembly.CreateInstance(type.FullName) as SmartOffice.ExternalApproveServices.IApproveService;
-                instance.Run("", "", "");
+                instance.Run("", "", "","","");
                 break;
             }
             Console.WriteLine(assembly.ToString());

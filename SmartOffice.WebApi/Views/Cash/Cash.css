@@ -1,29 +1,25 @@
 ﻿
-.PaymentList {
+.CashList {
     width: 850px;
 }
 
-.PaymentList-gridview {
+.CashList-gridview {
     height: 500px;
 }
 
-.Payment-frame {
+.Cash-frame {
     width: 700px;
 }
 
-.PaymentLines-gridview {
+.CashLines-gridview {
     height: 150px;
 }
 
-.PaymentDividingLines-gridview {
+.CashStatements-gridview {
     height: 150px;
 }
 
-.PaymentStatements-gridview {
-    height: 150px;
-}
-
-.PaymentImage {
+.CashImage {
     height: 92px !important;
     width: 92px !important;
 }

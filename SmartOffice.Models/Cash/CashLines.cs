@@ -7,14 +7,14 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 付款申请分摊指定明细集合
+    /// 出纳明细集合
     /// </summary>
-    public class V_PaymentDividingLines : BusinessObjectListBase<IV_Payment, V_PaymentDividingLine>, IV_PaymentDividingLines
+    public class CashLines : BusinessObjectListBase<ICash, CashLine>, ICashLines
     {
         /// <summary>
-        /// 付款申请分摊指定明细集合构造函数
+        /// 出纳明细集合构造函数
         /// </summary>
-        public V_PaymentDividingLines(IV_Payment parent)
+        public CashLines(ICash parent)
             : base(parent)
         {
 
@@ -22,9 +22,9 @@ namespace SmartOffice.Models
         /// <summary>
         /// 创建对象
         /// </summary>
-        public override V_PaymentDividingLine New()
+        public override CashLine New()
         {
-            var line = new V_PaymentDividingLine();
+            var line = new CashLine();
             this.Add(line);
             return line;
         }

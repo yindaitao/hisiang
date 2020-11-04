@@ -13,7 +13,7 @@ namespace SmartOffice.BusinessLogic
     /// <summary>
     /// 出纳单视图
     /// </summary>
-    public class V_PaymentManager : DocumentData<V_Payment>
+    public class V_CashManager : DocumentData<V_Cash>
     {
         
     }

@@ -1632,6 +1632,10 @@ namespace SmartOffice
             [Description("付款单")]
             Payment,
 
+            [Value("Cash")]
+            [Description("出纳单")]
+            Cash,
+
             [Value("PettyCash")]
             [Description("备用金")]
             PettyCash,
