@@ -37,6 +37,9 @@ namespace SmartOffice.BusinessLogic
                         case "Payment"://付款
                             strPName = "[P_CreateJE_Payment]";
                             break;
+                        case "Cash"://出纳
+                            strPName = "[P_CreateJE_Cash]";
+                            break;
                         case "Collection"://收款
                             strPName = "[P_CreateJE_Collection]";
                             break;

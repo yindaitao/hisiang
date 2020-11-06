@@ -9,7 +9,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 付款明细集合
     /// </summary>
-    public interface IV_PaymentLines : IBusinessObjectListBaseT<V_PaymentLine>
+    public interface IV_CashLines : IBusinessObjectListBaseT<V_CashLine>
     {
     }
 }

@@ -7,7 +7,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 出纳单行表   视图
     /// </summary>
-    public interface IV_PaymentLine : IBusinessObjectBase
+    public interface IV_CashLine : IBusinessObjectBase
     {
         #region properties
 

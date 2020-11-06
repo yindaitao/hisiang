@@ -143,6 +143,7 @@ namespace MagicBox.BusinessLogic
         {
             try
             {
+                Log.Logger.Writer("aaaaaaaaaaaaaaaaaaaaaa"+Username+"|"+ Openid);
                 var cri = new Criteria();
                 var con = cri.Conditions.New();
                 con.FieldName = "UserCode";

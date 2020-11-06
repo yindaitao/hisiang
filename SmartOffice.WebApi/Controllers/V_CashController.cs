@@ -12,7 +12,7 @@ namespace SmartOffice.Controllers
     /// 出纳单视图获取数据
     /// </summary>
     [Authorize]
-    public class V_PaymentController : ApiControllerManager
+    public class V_CashController : ApiControllerManager
     {
         /// <summary>
         /// 获取数据
@@ -21,12 +21,12 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/V_Payment/GetRecords")]
+        [Route("api/V_Cash/GetRecords")]
         public WebApiResponse GetRecord(WebApiRequest request)
         {
             try
             {
-                var manager = new V_PaymentManager();
+                var manager = new V_CashManager();
                 return manager.GetRecords(request);
             }
             catch (Exception ex)

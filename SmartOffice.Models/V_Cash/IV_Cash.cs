@@ -5,9 +5,9 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 付款单视图
+    /// 出纳单视图
     /// </summary>
-    public interface IV_Payment : IBusinessObjectBase , IDocument, IApprove
+    public interface IV_Cash : IBusinessObjectBase , IDocument, IApprove
     {
         #region properties
         
@@ -286,23 +286,13 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emYesOrNo IsWaitInvoice { get; set; }
 
-        /// <summary>
-        /// 付款单类型
-        /// </summary>
-        Enumerator.emPaymentOrderType PaymentOrderType { get; set; }
-
         #endregion
         #region Collection
-
-        /// <summary>
-        /// 付款申请分摊指定明细集合
-        /// </summary>
-        IV_PaymentDividingLines PaymentDividingLines { get; }
 		
         /// <summary>
         /// 付款明细集合
         /// </summary>
-        IV_PaymentLines PaymentLines { get; }
+        IV_CashLines CashLines { get; }
 		
         #endregion
     }

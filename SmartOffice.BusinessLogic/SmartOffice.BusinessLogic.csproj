@@ -87,6 +87,7 @@
     <Compile Include="AuthorityManager.cs" />
     <Compile Include="BankAccountManager.cs" />
     <Compile Include="BusinessObjectDateFieldManager.cs" />
+    <Compile Include="CashManager.cs" />
     <Compile Include="Common\DataTableExtensions.cs" />
     <Compile Include="FI_AccoManager.cs" />
     <Compile Include="BD_AcctPeriodManager.cs" />
@@ -133,9 +134,9 @@
     <Compile Include="PerformanceManager.cs" />
     <Compile Include="SystemLogManager.cs" />
     <Compile Include="UsersSystemSettingsManager.cs" />
+    <Compile Include="V_CashManager.cs" />
     <Compile Include="V_FI_AccoManager.cs" />
     <Compile Include="V_FI_FinModelManager.cs" />
-    <Compile Include="V_PaymentManager.cs" />
     <Compile Include="WorkReportManager.cs" />
     <Compile Include="SalaryBaseItemManager.cs" />
     <Compile Include="SalaryItemManager.cs" />

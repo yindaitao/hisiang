@@ -26,6 +26,7 @@
                                             <th width="20">#</th>
                                             <th width="60" data-field="Code">编码</th>
                                             <th width="150" data-field="Name">名称</th>
+                                            <th width="80" data-field="Frequency">频率值</th>
                                             <th width="50" data-field="Activated">可用</th>
                                             <th width="50" data-field="isRunning">运行</th>
                                             <th width="70" data-field="AlertType">处理类型</th>
@@ -45,6 +46,7 @@
                                             <td width="150">
                                                 <a href="#" data-bind="text:Name,click:$parent.showDetail"></a>
                                             </td>
+                                            <td width="80" data-bind="text:Frequency"></td>
                                             <td width="50">
                                                 <select disabled class="MagicBox-GridView-Select"
                                                         data-bind="options:Enumerator.emYesOrNo,

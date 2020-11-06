@@ -8,18 +8,18 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 付款申请分摊指定明细
+    /// 出纳明细
     /// </summary>
-    public class V_PaymentDividingLine : BusinessObjectBase, IV_PaymentDividingLine
+    public class CashLine : BusinessObjectBase, ICashLine
     {
         /// <summary>
-        /// 付款申请分摊指定明细
+        /// 出纳明细
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "PaymentDividingLine")]
+		[PropertyMapping(PropertyType = true, TableName = "CashLine")]
         public override string TableName
         {
-            get { return "PaymentDividingLine"; }
+            get { return "CashLine"; }
         }
         #region properties
         
@@ -117,74 +117,43 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 金额
+        /// 基础单据类型
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]
+        public System.String BaseType
+        {
+            get { return this.GetPropertyValue<System.String>("BaseType"); }
+            set { this.SetPropertyValue<System.String>("BaseType", value); }
+        }
+        
+        /// <summary>
+        /// 基础单据类型名称
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseTypeName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessObject", ShowField = "ObjectName", LeftField = "BaseType,CompanyId", RightField = "ObjectCode,CompanyId")]
+        public System.String BaseTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("BaseTypeName"); }
+            set { this.SetPropertyValue<System.String>("BaseTypeName", value); }
+        }
+        
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(String))]
+        public System.String BaseEntry
+        {
+            get { return this.GetPropertyValue<System.String>("BaseEntry"); }
+            set { this.SetPropertyValue<System.String>("BaseEntry", value); }
+        }
+        
+        /// <summary>
+        /// 付款金额
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
-        public System.Decimal? Amount
+        public System.Decimal Amount
         {
-            get { return this.GetPropertyValue<System.Decimal?>("Amount"); }
-            set { this.SetPropertyValue<System.Decimal?>("Amount", value); }
-        }
-        
-        /// <summary>
-        /// 数量
-        /// </summary>
-        [PropertyMapping(FieldName = "Count", DbType = typeof(Int32))]
-        public System.Int32? Count
-        {
-            get { return this.GetPropertyValue<System.Int32?>("Count"); }
-            set { this.SetPropertyValue<System.Int32?>("Count", value); }
-        }
-        
-        /// <summary>
-        /// 所属部门Id
-        /// </summary>
-        [PropertyMapping(FieldName = "InvOrganizationCode", DbType = typeof(String))]
-        public System.String InvOrganizationCode
-        {
-            get { return this.GetPropertyValue<System.String>("InvOrganizationCode"); }
-            set { this.SetPropertyValue<System.String>("InvOrganizationCode", value); }
-        }
-        
-        /// <summary>
-        /// 所属部门名称
-        /// </summary>
-        [PropertyMapping(FieldName = "InvOrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvOrganizationCode", RightField = "Code")]
-        public System.String InvOrganizationName
-        {
-            get { return this.GetPropertyValue<System.String>("InvOrganizationName"); }
-            set { this.SetPropertyValue<System.String>("InvOrganizationName", value); }
-        }
-        
-        /// <summary>
-        /// 分摊人Id
-        /// </summary>
-        [PropertyMapping(FieldName = "EmployeeId", DbType = typeof(String))]
-        public System.String EmployeeId
-        {
-            get { return this.GetPropertyValue<System.String>("EmployeeId"); }
-            set { this.SetPropertyValue<System.String>("EmployeeId", value); }
-        }
-        
-        /// <summary>
-        /// 分摊人名称
-        /// </summary>
-        [PropertyMapping(FieldName = "EmployeeName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeeId", RightField = "EmployeeId")]
-        public System.String EmployeeName
-        {
-            get { return this.GetPropertyValue<System.String>("EmployeeName"); }
-            set { this.SetPropertyValue<System.String>("EmployeeName", value); }
-        }
-        
-        /// <summary>
-        /// 发生日期
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "DocDate", DbType = typeof(DateTime))]
-        public System.DateTime? DocDate
-        {
-            get { return this.GetPropertyValue<System.DateTime?>("DocDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("DocDate", value); }
+            get { return this.GetPropertyValue<System.Decimal>("Amount"); }
+            set { this.SetPropertyValue<System.Decimal>("Amount", value); }
         }
         
         /// <summary>
@@ -237,12 +206,12 @@ namespace SmartOffice.Models
         
         #endregion
         /// <summary>
-        /// 付款申请分摊指定明细构造函数
+        /// 出纳明细构造函数
         /// </summary>
-        public V_PaymentDividingLine()
+        public CashLine()
         {
             
-            this.ObjectType = "Payment";
+            this.ObjectType = "Cash";
         }
     }
 }
