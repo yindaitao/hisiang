@@ -1304,6 +1304,7 @@
     <Compile Include="Controllers\PerformanceController.cs" />
     <Compile Include="Controllers\SystemLogController.cs" />
     <Compile Include="Controllers\UsersSystemSettingsController.cs" />
+    <Compile Include="Controllers\V_PaymentController.cs" />
     <Compile Include="Controllers\V_CashController.cs" />
     <Compile Include="Controllers\V_FI_AccoController.cs" />
     <Compile Include="Controllers\V_FI_FinModelController.cs" />
