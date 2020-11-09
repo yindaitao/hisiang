@@ -16,10 +16,10 @@ namespace SmartOffice.Models
         /// 出纳单
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "Cash")]
+		[PropertyMapping(PropertyType = true, TableName = "Payment")]
         public override string TableName
         {
-            get { return "Cash"; }
+            get { return "Payment"; }
         }
         #region properties
         
@@ -803,11 +803,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 出纳明细集合
         /// </summary>
-        private IV_PaymentLines _CashLines;
+        private IV_PaymentLines _PaymentLines;
         /// <summary>
         /// 出纳明细集合
         /// </summary>
-        public IV_PaymentLines CashLines { get { return _CashLines; } }
+        public IV_PaymentLines PaymentLines { get { return _PaymentLines; } }
         
         #endregion
         /// <summary>
@@ -815,11 +815,11 @@ namespace SmartOffice.Models
         /// </summary>
         public V_Payment()
         {
+
+            _PaymentLines = new V_PaymentLines(this);            
+            base.SetPropertyValue<IV_PaymentLines>("PaymentLines", _PaymentLines);
             
-            _CashLines = new V_PaymentLines(this);            
-            base.SetPropertyValue<IV_PaymentLines>("CashLines", _CashLines);
-            
-            this.ObjectType = "Cash";
+            this.ObjectType = "Payment";
         }
     }
 }

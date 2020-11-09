@@ -292,7 +292,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 付款明细集合
         /// </summary>
-        IV_PaymentLines CashLines { get; }
+        IV_PaymentLines PaymentLines { get; }
 		
         #endregion
     }
