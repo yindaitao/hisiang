@@ -195,7 +195,18 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("QueryString"); }
             set { this.SetPropertyValue<System.String>("QueryString", value); }
         }
-        
+
+        /// <summary>
+        /// 是否传回外部
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsPostBackExternal", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emYesOrNo IsPostBackExternal
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsPostBackExternal"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsPostBackExternal", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

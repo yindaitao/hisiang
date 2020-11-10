@@ -26,7 +26,13 @@
 			<Field Name="RejectionQty" Description="拒绝数量" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="Yes" IsNoNull="Yes"/>
 
       <Field Name="QueryString" Description="查询名称" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
+      <Field Name="IsPostBackExternal" Description="是否传回外部" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsPostBackExternal" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      
     </Table>
 		<Table Name="ApprovalStageLines" Description="审批阶段-行" Type="MasterDataLine"  ClassName="ApprovalStageLine"  CollectionClassName="ApprovalStageLines">
 			<Field Name="Code" Description="编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>

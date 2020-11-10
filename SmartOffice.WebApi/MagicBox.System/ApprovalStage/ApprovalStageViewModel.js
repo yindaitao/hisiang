@@ -118,6 +118,7 @@ define(['Enumerator', 'ApprovalStageModel'],
                 bindUIModel.RejectionQty("1");
                 bindUIModel.UIStatus("New");
                 bindUIModel.Activated("Yes");
+                bindUIModel.IsPostBackExternal("No");
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));

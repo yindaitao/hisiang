@@ -13,7 +13,7 @@ namespace SmartOffice.Approve.Hisiang
     public class Approve : ApproveService
     {
 
-        public override void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string path, string Approver, string ApproveComments = null)
+        public override void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, Boolean last, string path, string Approver, string ApproveComments = null)
         {
             var frpUrl = AppSettings("frpUrl");
             var frpUser = AppSettings("frpUser");
@@ -111,7 +111,8 @@ namespace SmartOffice.Approve.Hisiang
                             ContractNumber = BusinessOrderNo,
                             ApproveStatus = ApproveStatus,
                             ApproveComments = ApproveComments,
-                            Approver = Approver
+                            Approver = Approver,
+                            last = last
                         };
                         var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
                         var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/Contract/Approve", json, "application/json", true);

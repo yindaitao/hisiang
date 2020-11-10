@@ -537,6 +537,25 @@ namespace MagicBox.BusinessLogic
                                         var saveSerial = serial.SaveDocSerialNumber(parser, "FK", newObj.DocNum);
                                     }
                                     #endregion
+                                    foreach (var oldLine in request.PaymentRequestDetailLines)
+                                    {
+                                        var newLine = newObj.PaymentDetailLines.New();
+                                        newLine.LineNum = oldLine.LineNum;
+                                        newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
+                                        newLine.Remarks = oldLine.Remarks;
+                                        newLine.Amount = oldLine.Amount;
+                                        newLine.Count = oldLine.Count;
+                                        newLine.VatCode = oldLine.VatCode;
+                                        newLine.VatRate = oldLine.VatRate;
+                                        newLine.Currency = oldLine.Currency;
+                                        newLine.ImgName = oldLine.ImgName;
+                                        newLine.Imgs = oldLine.Imgs;
+                                        newLine.InvoiceDate = oldLine.InvoiceDate;
+                                        newLine.InvoiceNo = oldLine.InvoiceNo;
+                                        newLine.InvoiceCode = oldLine.InvoiceCode;
+                                        newLine.AmountBeforeVat = oldLine.AmountBeforeVat;
+                                        newLine.AmountVat = oldLine.AmountVat;
+                                    }
                                     foreach (var item in request.PaymentRequestDividingLines)//分摊明细
                                     {
                                         var newItem = newObj.PaymentDividingLines.New();
@@ -1340,7 +1359,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="approveStatus"></param>
         /// <param name="entity"></param>
-        private static void Manager_ApproveNoticeExternalEvent(Core.Data.Enumerator.emApproveStatus approveStatus, IApprovalNote entity)
+        private static void Manager_ApproveNoticeExternalEvent(Core.Data.Enumerator.emApproveStatus approveStatus, IApprovalNote entity,Boolean last)
         {
             try
             {
@@ -1371,7 +1390,7 @@ namespace MagicBox.BusinessLogic
                         var instance = assembly.CreateInstance(type.FullName) as SmartOffice.ExternalApproveServices.IApproveService;
                         if (string.IsNullOrEmpty(entity.AttachmentName))
                         {
-                            instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), null, null, entity.ApprovalComments );
+                            instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), last, entity.ApprovalComments, null, null);
                         }
                         else
                         {
@@ -1386,13 +1405,14 @@ namespace MagicBox.BusinessLogic
                                 //fs.Read(btyes, 0,length);
                                 //var ms = new MemoryStream();
                                 //ms.Write(btyes, 0, length);
-                                if (entity.BusinessType == "FRP-Contract") {
-                                    instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), fileName, entity.Approver.ToString(), entity.ApprovalComments);
-                                }
-                                else {
-                                    instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), entity.ApprovalComments, fileName);
-                                }
-                                
+                                instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), last, fileName, entity.Approver.ToString(), entity.ApprovalComments);
+                                //if (entity.BusinessType == "FRP-Contract") {
+                                //    instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), fileName, entity.Approver.ToString(), entity.ApprovalComments);
+                                //}
+                                //else {
+                                //    instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), entity.ApprovalComments, fileName);
+                                //}
+
                             }
                         }
                         break;
