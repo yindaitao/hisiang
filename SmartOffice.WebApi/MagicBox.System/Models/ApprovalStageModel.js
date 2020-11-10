@@ -468,7 +468,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.QueryString);
+            }, self.QueryString);
+
+            //可用
+            self.IsPostBackExternal = ko.observable(entity.IsPostBackExternal);
+            self.IsPostBackExternal.subscribe(function (oldValue) {
+                //todo
+            }, self.IsPostBackExternal, "beforeChange");
+            self.IsPostBackExternal.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.IsPostBackExternal);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
