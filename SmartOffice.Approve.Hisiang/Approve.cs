@@ -18,6 +18,7 @@ namespace SmartOffice.Approve.Hisiang
             var frpUrl = AppSettings("frpUrl");
             var frpUser = AppSettings("frpUser");
             var frpPwd = AppSettings("frpPwd");
+            ApproveComments = Utilities.ClearHtml(ApproveComments);
             switch (BusinessType)
             {
                 case "FRP-Payment":

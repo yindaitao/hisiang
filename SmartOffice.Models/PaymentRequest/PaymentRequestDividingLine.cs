@@ -120,10 +120,10 @@ namespace SmartOffice.Models
         /// 金额
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
-        public System.Decimal Amount
+        public System.Decimal? Amount
         {
-            get { return this.GetPropertyValue<System.Decimal>("Amount"); }
-            set { this.SetPropertyValue<System.Decimal>("Amount", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("Amount"); }
+            set { this.SetPropertyValue<System.Decimal?>("Amount", value); }
         }
         
         /// <summary>

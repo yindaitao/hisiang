@@ -43,6 +43,8 @@
         AttendanceRecordViewModel: "Views/AttendanceRecord/AttendanceRecordViewModel",
         PaymentRequestListViewModel: "Views/PaymentRequest/PaymentRequestListViewModel",
         PaymentListViewModel: "Views/Payment/PaymentListViewModel",
+        PePrePaymentRequestListViewModel: "Views/PePrePaymentRequest/PePrePaymentRequestListViewModel",
+        PePrePaymentListViewModel: "Views/PePrePayment/PePrePaymentListViewModel",
         SalarySolutionListViewModel: "Views/SalarySolution/SalarySolutionListViewModel",
         CollectionRequestListViewModel: "Views/CollectionRequest/CollectionRequestListViewModel",
         CollectionListViewModel: "Views/Collection/CollectionListViewModel",
@@ -124,6 +126,8 @@ define([
     'AttendanceRecordViewModel',
     'PaymentRequestListViewModel',
     'PaymentListViewModel',
+    'PePrePaymentRequestListViewModel',
+    'PePrePaymentListViewModel',
     'SalarySolutionListViewModel',
     'CollectionRequestListViewModel',
     'CollectionListViewModel',
@@ -157,7 +161,7 @@ define([
     'LeaveJobRequestListViewModel',
     'EveryUserDayScheduleLogListViewModel',
     'BD_AcctPeriodListViewModel',
-    'FI_AccoListViewModel',    
+    'FI_AccoListViewModel',
     'FI_FinModelListViewModel',
     'FI_PrjItemListViewModel',
     'CashListViewModel',
@@ -204,6 +208,8 @@ define([
     AttendanceRecordViewModel,
     PaymentRequestListViewModel,
     PaymentListViewModel,
+    PePrePaymentRequestListViewModel,
+    PePrePaymentListViewModel,
     SalarySolutionListViewModel,
     CollectionRequestListViewModel,
     CollectionListViewModel,
@@ -769,6 +775,30 @@ define([
                         }
                     });
                     break;
+                case "PePrePaymentRequestList":
+                    //预付款申请
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/PePrePaymentRequest/PePrePaymentRequestList.html",
+                        factory: PePrePaymentRequestListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "PePrePaymentList":
+                    //预付款单
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/PePrePayment/PePrePaymentList.html",
+                        factory: PePrePaymentListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
                 case "SalarySolutionList":
                     //薪酬方案
                     app.register({
@@ -1189,7 +1219,7 @@ define([
                         }
                     });
                     break;
-                    
+
                 case "FI_AccoList":
                     //会计科目
                     app.register({
@@ -1201,7 +1231,7 @@ define([
                             mySelf.initialize();
                         }
                     });
-                    break; 
+                    break;
                 case "FI_FinModelList":
                     //会计科目
                     app.register({
@@ -1213,7 +1243,7 @@ define([
                             mySelf.initialize();
                         }
                     });
-                    break; 
+                    break;
                 case "FI_PrjItemList":
                     //会计科目
                     app.register({

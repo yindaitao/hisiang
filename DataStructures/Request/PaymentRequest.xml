@@ -57,6 +57,7 @@
       <Field Name="CompanyName" Description="付费的客户公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
       <Field Name="Remarks" Description="备注" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
+      <Field Name="OtherTip" Description="其他提示" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="DocDate" Description="最晚付款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="BPCode" Description="业务伙伴编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="BPName" Description="业务伙伴名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="BusinessPartner" ShowField="BPName" LeftField="BPCode"  RightField="BPCode"/>
@@ -85,8 +86,8 @@
 
       <Field Name="ShareType" Description="分摊类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emShareType" Description="分摊类型">
-          <ValidValue Name="No" Value="N" Description="不分摊"/>
-          <ValidValue Name="Part" Value="G" Description="全员分摊"/>
+          <ValidValue Name="All" Value="A" Description="全员分摊"/>
+          <ValidValue Name="Part" Value="G" Description="指定分摊"/>
         </ValidDataType>
       </Field>
 
@@ -106,7 +107,7 @@
           <ValidValue Name="NoPayment" Value="N" Description="无需支付"/>
         </ValidDataType>
       </Field>
-      <!--支付方式（与用友同步）-->
+       <!--支付方式（与用友同步）-->
       <Field Name="PaymentCode" Description="支付方式代码" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="PaymentName" Description="支付方式名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
@@ -151,7 +152,7 @@
       </Field>
 
     </Table>
-    <!--付款申请明细明细子表-->
+    <!--付款申请明细子表-->
     <Table Name="PaymentRequestDetailLine" Description="付款申请明细" Type="DocumentLine"  ClassName="PaymentRequestDetailLine" CollectionClassName="PaymentRequestDetailLines">
       <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="LineNum" Description="行号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -242,6 +243,9 @@
   <ObjectStructure>
     <Object ObjectType="Document" ObjectCode="PaymentRequest" ObjectName="付款申请" TableName="PaymentRequest" NameSpace="PaymentRequest" IsLog="Yes" IsApprove="Yes">
       <ChildTables>
+        <ChildTable ParentTableName="PaymentRequest" ChildTableName="PaymentRequestDetailLine">
+          <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>
+        </ChildTable>
         <ChildTable ParentTableName="PaymentRequest" ChildTableName="PaymentRequestDividingLine">
           <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>
         </ChildTable>

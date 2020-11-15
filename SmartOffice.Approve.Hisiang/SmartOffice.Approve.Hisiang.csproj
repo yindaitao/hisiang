@@ -52,6 +52,7 @@
   <ItemGroup>
     <Compile Include="Approve.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utilities.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SmartOffice.ExternalApproveServices\SmartOffice.ExternalApproveServices.csproj">
