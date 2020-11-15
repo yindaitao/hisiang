@@ -8,12 +8,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 付款单视图
+    /// 出纳单视图
     /// </summary>
     public class V_Payment : BusinessObjectBase, IV_Payment
     {
         /// <summary>
-        /// 付款单
+        /// 出纳单
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
 		[PropertyMapping(PropertyType = true, TableName = "Payment")]
@@ -753,17 +753,6 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
-        /// 付款单类型
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "PaymentOrderType", DbType = typeof(String), DefaultValue = "P")]
-        public Enumerator.emPaymentOrderType PaymentOrderType
-        {
-            get { return this.GetPropertyValue<Enumerator.emPaymentOrderType>("PaymentOrderType"); }
-            set { this.SetPropertyValue<Enumerator.emPaymentOrderType>("PaymentOrderType", value); }
-        }
-
-        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -812,33 +801,21 @@ namespace SmartOffice.Models
         #region Collection
         
         /// <summary>
-        /// 付款申请分摊指定明细集合
-        /// </summary>
-        private IV_PaymentDividingLines _PaymentDividingLines;
-        /// <summary>
-        /// 付款申请分摊指定明细集合
-        /// </summary>
-        public IV_PaymentDividingLines PaymentDividingLines { get { return _PaymentDividingLines; } }
-        
-        /// <summary>
-        /// 付款明细集合
+        /// 出纳明细集合
         /// </summary>
         private IV_PaymentLines _PaymentLines;
         /// <summary>
-        /// 付款明细集合
+        /// 出纳明细集合
         /// </summary>
         public IV_PaymentLines PaymentLines { get { return _PaymentLines; } }
         
         #endregion
         /// <summary>
-        /// 付款单构造函数
+        /// 出纳单构造函数
         /// </summary>
         public V_Payment()
         {
-            
-            _PaymentDividingLines = new V_PaymentDividingLines(this);            
-            base.SetPropertyValue<IV_PaymentDividingLines>("PaymentDividingLines", _PaymentDividingLines);
-            
+
             _PaymentLines = new V_PaymentLines(this);            
             base.SetPropertyValue<IV_PaymentLines>("PaymentLines", _PaymentLines);
             

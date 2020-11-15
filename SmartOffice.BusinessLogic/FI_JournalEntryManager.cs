@@ -37,6 +37,9 @@ namespace SmartOffice.BusinessLogic
                         case "Payment"://付款
                             strPName = "[P_CreateJE_Payment]";
                             break;
+                        case "Cash"://出纳
+                            strPName = "[P_CreateJE_Cash]";
+                            break;
                         case "Collection"://收款
                             strPName = "[P_CreateJE_Collection]";
                             break;
@@ -271,8 +274,8 @@ namespace SmartOffice.BusinessLogic
                         //Bro_Molde. = entity.DocEntry.ToString();
                         var res_Save_Bro = parser.Save<Borrow>(Bro_Molde);
                         if (!res_Save_Bro.ResultFlag) throw new Exception(res_Save_Bro.ResultMessage);
-                        break;                    
-                    case "Payment":
+                        break;
+                    case "Payment"://付款
                         var result_Pay = parser.Search<Payment>(cri);
                         if (!result_Pay.ResultFlag)
                         {
@@ -283,68 +286,80 @@ namespace SmartOffice.BusinessLogic
                         Pay_Molde.JournalEntry = entity.DocEntry.ToString();
                         var res_Save_Pay = parser.Save<Payment>(Pay_Molde);
                         if (!res_Save_Pay.ResultFlag) throw new Exception(res_Save_Pay.ResultMessage);
+                        break;
+                    case "Cash"://出纳
+                        var result_Cash = parser.Search<Cash>(cri);
+                        if (!result_Cash.ResultFlag)
+                        {
+                            throw new Exception("无此单据！");
+                        }
+                        var Cash_Molde = result_Cash.BusinessObjects.FirstOrDefault();
+                        Cash_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        Cash_Molde.JournalEntry = entity.DocEntry.ToString();
+                        var res_Save_Cash = parser.Save<Cash>(Cash_Molde);
+                        if (!res_Save_Cash.ResultFlag) throw new Exception(res_Save_Cash.ResultMessage);
                         //回写子表记账状态
-                        foreach (var item in Pay_Molde.PaymentLines)
+                        foreach (var item in Cash_Molde.CashLines)
                         {
                             switch (item.BaseType)
                             {
                                 case "Reimbursement":
-                                    var cri_Pay_Rei = new Criteria();
-                                    var con_Pay_Rei = cri_Pay_Rei.Conditions.New();
-                                    con_Pay_Rei.FieldName = "DocEntry";
-                                    con_Pay_Rei.Operation = emOperateSymbol.EQUAL;
-                                    con_Pay_Rei.ConditionValue = item.BaseEntry;
-                                    con_Pay_Rei.Relationship = Relationship.AND;
+                                    var cri_Cash_Rei = new Criteria();
+                                    var con_Cash_Rei = cri_Cash_Rei.Conditions.New();
+                                    con_Cash_Rei.FieldName = "DocEntry";
+                                    con_Cash_Rei.Operation = emOperateSymbol.EQUAL;
+                                    con_Cash_Rei.ConditionValue = item.BaseEntry;
+                                    con_Cash_Rei.Relationship = Relationship.AND;
 
-                                    con_Pay_Rei = cri_Pay_Rei.Conditions.New();//没记账的才回写IsJe
-                                    con_Pay_Rei.FieldName = "IsJE";
-                                    con_Pay_Rei.Operation = emOperateSymbol.EQUAL;
-                                    con_Pay_Rei.ConditionValue = 'N';
-                                    con_Pay_Rei.Relationship = Relationship.AND;
+                                    con_Cash_Rei = cri_Cash_Rei.Conditions.New();//没记账的才回写IsJe
+                                    con_Cash_Rei.FieldName = "IsJE";
+                                    con_Cash_Rei.Operation = emOperateSymbol.EQUAL;
+                                    con_Cash_Rei.ConditionValue = 'N';
+                                    con_Cash_Rei.Relationship = Relationship.AND;
 
-                                    var result_Pay_Rei = parser.Search<Reimbursement>(cri_Pay_Rei);
-                                    if (!result_Pay_Rei.ResultFlag)
+                                    var result_Cash_Rei = parser.Search<Reimbursement>(cri_Cash_Rei);
+                                    if (!result_Cash_Rei.ResultFlag)
                                     {
-                                        throw new Exception(result_Pay_Rei.ResultMessage);
+                                        throw new Exception(result_Cash_Rei.ResultMessage);
                                     }
-                                    if (result_Pay_Rei.BusinessObjects.Count>0)
+                                    if (result_Cash_Rei.BusinessObjects.Count>0)
                                     {
-                                        var Pay_Rei_Molde = result_Pay_Rei.BusinessObjects.FirstOrDefault();
-                                        Pay_Rei_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                        Pay_Rei_Molde.JournalEntry = null;
-                                        Pay_Rei_Molde.FinModelEntry = entity.FinModelEntry;
-                                        var res_Save_Pay_Rei = parser.Save<Reimbursement>(Pay_Rei_Molde);
-                                        if (!res_Save_Pay_Rei.ResultFlag) throw new Exception(res_Save_Pay_Rei.ResultMessage);
+                                        var Cash_Rei_Molde = result_Cash_Rei.BusinessObjects.FirstOrDefault();
+                                        Cash_Rei_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                        Cash_Rei_Molde.JournalEntry = null;
+                                        Cash_Rei_Molde.FinModelEntry = entity.FinModelEntry;
+                                        var res_Save_Cash_Rei = parser.Save<Reimbursement>(Cash_Rei_Molde);
+                                        if (!res_Save_Cash_Rei.ResultFlag) throw new Exception(res_Save_Cash_Rei.ResultMessage);
                                     }
                                     
                                     break;
                                 case "Businesstravel":
-                                    var cri_Pay_Bt = new Criteria();
-                                    var con_Pay_Bt = cri_Pay_Bt.Conditions.New();
-                                    con_Pay_Bt.FieldName = "DocEntry";
-                                    con_Pay_Bt.Operation = emOperateSymbol.EQUAL;
-                                    con_Pay_Bt.ConditionValue = item.BaseEntry;
-                                    con_Pay_Bt.Relationship = Relationship.AND;
+                                    var cri_Cash_Bt = new Criteria();
+                                    var con_Cash_Bt = cri_Cash_Bt.Conditions.New();
+                                    con_Cash_Bt.FieldName = "DocEntry";
+                                    con_Cash_Bt.Operation = emOperateSymbol.EQUAL;
+                                    con_Cash_Bt.ConditionValue = item.BaseEntry;
+                                    con_Cash_Bt.Relationship = Relationship.AND;
 
-                                    con_Pay_Bt = cri_Pay_Bt.Conditions.New();//没记账的才回写IsJe
-                                    con_Pay_Bt.FieldName = "IsJE";
-                                    con_Pay_Bt.Operation = emOperateSymbol.EQUAL;
-                                    con_Pay_Bt.ConditionValue = 'N';
-                                    con_Pay_Bt.Relationship = Relationship.AND;
+                                    con_Cash_Bt = cri_Cash_Bt.Conditions.New();//没记账的才回写IsJe
+                                    con_Cash_Bt.FieldName = "IsJE";
+                                    con_Cash_Bt.Operation = emOperateSymbol.EQUAL;
+                                    con_Cash_Bt.ConditionValue = 'N';
+                                    con_Cash_Bt.Relationship = Relationship.AND;
 
-                                    var result_Pay_Bt = parser.Search<BusinessTravel>(cri_Pay_Bt);
-                                    if (!result_Pay_Bt.ResultFlag)
+                                    var result_Cash_Bt = parser.Search<BusinessTravel>(cri_Cash_Bt);
+                                    if (!result_Cash_Bt.ResultFlag)
                                     {
-                                        throw new Exception(result_Pay_Bt.ResultMessage);
+                                        throw new Exception(result_Cash_Bt.ResultMessage);
                                     }
-                                    if (result_Pay_Bt.BusinessObjects.Count>0)
+                                    if (result_Cash_Bt.BusinessObjects.Count>0)
                                     {
-                                        var Pay_Bt_Molde = result_Pay_Bt.BusinessObjects.FirstOrDefault();
-                                        Pay_Bt_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                        Pay_Bt_Molde.JournalEntry = null;
-                                        Pay_Bt_Molde.FinModelEntry = entity.FinModelEntry;
-                                        var res_Save_Pay_BT = parser.Save<BusinessTravel>(Pay_Bt_Molde);
-                                        if (!res_Save_Pay_BT.ResultFlag) throw new Exception(res_Save_Pay_BT.ResultMessage);
+                                        var Cash_Bt_Molde = result_Cash_Bt.BusinessObjects.FirstOrDefault();
+                                        Cash_Bt_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                        Cash_Bt_Molde.JournalEntry = null;
+                                        Cash_Bt_Molde.FinModelEntry = entity.FinModelEntry;
+                                        var res_Save_Cash_BT = parser.Save<BusinessTravel>(Cash_Bt_Molde);
+                                        if (!res_Save_Cash_BT.ResultFlag) throw new Exception(res_Save_Cash_BT.ResultMessage);
                                     }
                                     
                                     break;

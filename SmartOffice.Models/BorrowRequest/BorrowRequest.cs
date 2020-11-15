@@ -358,7 +358,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 费用类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Name", LeftField = "CostTypeCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Name", LeftField = "CostTypeCode,CompanyId", RightField = "Code,CompanyId")]
         public System.String CostTypeName
         {
             get { return this.GetPropertyValue<System.String>("CostTypeName"); }

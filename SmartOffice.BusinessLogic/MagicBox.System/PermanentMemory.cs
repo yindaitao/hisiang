@@ -537,6 +537,25 @@ namespace MagicBox.BusinessLogic
                                         var saveSerial = serial.SaveDocSerialNumber(parser, "FK", newObj.DocNum);
                                     }
                                     #endregion
+                                    foreach (var oldLine in request.PaymentRequestDetailLines)
+                                    {
+                                        var newLine = newObj.PaymentDetailLines.New();
+                                        newLine.LineNum = oldLine.LineNum;
+                                        newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
+                                        newLine.Remarks = oldLine.Remarks;
+                                        newLine.Amount = oldLine.Amount;
+                                        newLine.Count = oldLine.Count;
+                                        newLine.VatCode = oldLine.VatCode;
+                                        newLine.VatRate = oldLine.VatRate;
+                                        newLine.Currency = oldLine.Currency;
+                                        newLine.ImgName = oldLine.ImgName;
+                                        newLine.Imgs = oldLine.Imgs;
+                                        newLine.InvoiceDate = oldLine.InvoiceDate;
+                                        newLine.InvoiceNo = oldLine.InvoiceNo;
+                                        newLine.InvoiceCode = oldLine.InvoiceCode;
+                                        newLine.AmountBeforeVat = oldLine.AmountBeforeVat;
+                                        newLine.AmountVat = oldLine.AmountVat;
+                                    }
                                     foreach (var item in request.PaymentRequestDividingLines)//分摊明细
                                     {
                                         var newItem = newObj.PaymentDividingLines.New();
@@ -558,6 +577,69 @@ namespace MagicBox.BusinessLogic
                                     var request1 = (bo as IPaymentRequest);
                                     request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
                                     var result1 = parser.Save<IPaymentRequest>(request1);
+                                    if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
+                                    break;
+                                default:
+                                    break;
+                            }
+                            #endregion
+                            break;
+                        case "PePrePaymentRequest"://预付款申请
+                            #region 预付款申请
+                            switch ((bo as IApprove).ApproveStatus)
+                            {
+                                //审批通过后
+                                case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    var request = (bo as IPePrePaymentRequest);
+                                    request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                    request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                    var ret = parser.Save<IPePrePaymentRequest>(request);
+                                    if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                    var newObj = new PePrePayment();
+                                    newObj.CreatorId = request.CreatorId;
+                                    newObj.CreateDate = request.CreateDate;
+                                    newObj.Remarks = request.Remarks;
+                                    newObj.CompanyId = request.CompanyId;
+                                    newObj.InvOrganizationCode = request.InvOrganizationCode;
+                                    newObj.ApproveComments = request.ApproveComments;
+                                    newObj.ApprovalCount = request.ApprovalCount;
+                                    newObj.BaseType = request.ObjectType;
+                                    newObj.BaseEntry = request.DocEntry.ToString();
+                                    newObj.DocDate = request.DocDate;
+                                    newObj.Attachments = request.Attachments;
+                                    newObj.CostTypeCode = request.CostTypeCode;
+                                    newObj.CostTypeType = request.CostTypeType;
+                                    newObj.PayType = request.PayType;
+                                    //newObj.PaymentCode = request.PaymentName;
+                                    //newObj.PaymentName = request.PaymentName;
+                                    newObj.Amount = request.Amount;
+                                    newObj.BPCode = request.BPCode;
+                                    newObj.Bank = request.Bank;
+                                    newObj.AccountCode = request.AccountCode;
+                                    newObj.AccountName = request.AccountName;
+                                    newObj.Currency = request.Currency;
+                                    newObj.InvCompanyId = request.InvCompanyId;
+                                    newObj.InvOrganizationCode = request.InvOrganizationCode;
+                                    newObj.OtherTip = request.OtherTip;
+                                    #region 序列号
+                                    var serial = new SerialNumberManager();
+                                    var serialResult = serial.GetDocSerialNumber("PY", parser);
+                                    if (serialResult.RecordCount == 1)
+                                    {
+                                        newObj.DocNum = serialResult.data.ToString();
+                                        var saveSerial = serial.SaveDocSerialNumber(parser, "PY", newObj.DocNum);
+                                    }
+                                    #endregion
+                                    var result = parser.Save<IPePrePayment>(newObj);
+                                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                                    break;
+                                case Core.Data.Enumerator.emApproveStatus.Pending:
+                                    break;
+                                //拒绝
+                                case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                    var request1 = (bo as IPePrePaymentRequest);
+                                    request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
+                                    var result1 = parser.Save<IPePrePaymentRequest>(request1);
                                     if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
                                     break;
                                 default:
@@ -1340,7 +1422,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="approveStatus"></param>
         /// <param name="entity"></param>
-        private static void Manager_ApproveNoticeExternalEvent(Core.Data.Enumerator.emApproveStatus approveStatus, IApprovalNote entity)
+        private static void Manager_ApproveNoticeExternalEvent(Core.Data.Enumerator.emApproveStatus approveStatus, IApprovalNote entity,Boolean last)
         {
             try
             {
@@ -1371,7 +1453,7 @@ namespace MagicBox.BusinessLogic
                         var instance = assembly.CreateInstance(type.FullName) as SmartOffice.ExternalApproveServices.IApproveService;
                         if (string.IsNullOrEmpty(entity.AttachmentName))
                         {
-                            instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), entity.ApprovalComments);
+                            instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), last, entity.ApprovalComments, null, null);
                         }
                         else
                         {
@@ -1386,7 +1468,14 @@ namespace MagicBox.BusinessLogic
                                 //fs.Read(btyes, 0,length);
                                 //var ms = new MemoryStream();
                                 //ms.Write(btyes, 0, length);
-                                instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), entity.ApprovalComments, fileName);
+                                instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), last, fileName, entity.Approver.ToString(), entity.ApprovalComments);
+                                //if (entity.BusinessType == "FRP-Contract") {
+                                //    instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), fileName, entity.Approver.ToString(), entity.ApprovalComments);
+                                //}
+                                //else {
+                                //    instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), entity.ApprovalComments, fileName);
+                                //}
+
                             }
                         }
                         break;

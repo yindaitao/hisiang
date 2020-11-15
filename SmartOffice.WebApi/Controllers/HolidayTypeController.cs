@@ -44,12 +44,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("api/HolidayType/GetRestDays")]
-        public WebApiResponse GetRestDaysForHolidayTypeAndUser([FromBody]string HolidayCode)
+        public WebApiResponse GetRestDaysForHolidayTypeAndUser(CalcRestDaysRqParam entity)//[FromBody]string HolidayCode)
         {
             try
             {
                 var manager = new HolidayTypeManager();
-                return manager.GetRestDaysForHolidayTypeAndUser(HolidayCode, CurrentUserId);
+                return manager.GetRestDaysForHolidayTypeAndUser(entity.HolidayType, CurrentUserId);
             }
             catch (Exception ex)
             {

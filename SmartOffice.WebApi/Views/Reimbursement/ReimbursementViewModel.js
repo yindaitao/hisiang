@@ -2084,7 +2084,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                     selectedCallBack: function (selectedData) {
                                         line.ReimbursementTypeCode(selectedData.ReimbursementTypeCode);
                                         line.ReimbursementTypeName(selectedData.ReimbursementTypeName);
-
+                                        if (self.Reimbursement.ReimbursementLines().length > 1) {
+                                            self.changeReim(line);
+                                        }
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -2125,8 +2127,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                     if (response.RecordCount === 1) {
                                         line.ReimbursementTypeCode(response.data[0].ReimbursementTypeCode);
                                         line.ReimbursementTypeName(response.data[0].ReimbursementTypeName);
-                                    } else {
-                                        self.selectedReimbursementTypeNameEvent(line, conditions);
+                                        if (self.Reimbursement.ReimbursementLines().length > 1) {
+                                            self.changeReim(line);
+                                        }
                                     }
                                 } else {
                                     line.ReimbursementTypeCode(null);
@@ -2138,6 +2141,15 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 app.message(e);
                             } finally {
                                 app.loading(false);
+                            }
+                        }
+                        //费用名称改变时统一
+                        self.changeReim = function (line) {
+                            if (self.Reimbursement.ReimbursementLines().length > 1) {
+                                for (var m in self.Reimbursement.ReimbursementLines()) {
+                                    self.Reimbursement.ReimbursementLines()[m].ReimbursementTypeCode(line.ReimbursementTypeCode());
+                                    self.Reimbursement.ReimbursementLines()[m].ReimbursementTypeName(line.ReimbursementTypeName());
+                                }
                             }
                         }
                     }

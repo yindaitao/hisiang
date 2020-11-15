@@ -9,14 +9,16 @@ using System.Threading.Tasks;
 
 namespace SmartOffice.Approve.Hisiang
 {
+
     public class Approve : ApproveService
     {
 
-        public override void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string ApproveComments = null, string Path = null)
+        public override void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, Boolean last, string path, string Approver, string ApproveComments = null)
         {
             var frpUrl = AppSettings("frpUrl");
             var frpUser = AppSettings("frpUser");
             var frpPwd = AppSettings("frpPwd");
+            ApproveComments = Utilities.ClearHtml(ApproveComments);
             switch (BusinessType)
             {
                 case "FRP-Payment":
@@ -86,6 +88,36 @@ namespace SmartOffice.Approve.Hisiang
                         var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
                         var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/BusinessPartner/BusinessPartnerActivate", json, "application/json", true);
                         Logger.Writer("请求地址：" + frpUrl + "/api/BusinessPartner/BusinessPartnerActivate\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
+                        try
+                        {
+                            var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
+                            if (result.RecordCount <= 0)
+                            {
+                                throw new Exception(result.data.ToString());
+                            }
+                        }
+                        catch
+                        {
+                            throw new Exception(resultJson);
+                        }
+                    }
+
+                    break;
+                case "FRP-Contract":
+
+                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
+                    {
+                        var obj = new
+                        {
+                            ContractNumber = BusinessOrderNo,
+                            ApproveStatus = ApproveStatus,
+                            ApproveComments = ApproveComments,
+                            Approver = Approver,
+                            last = last
+                        };
+                        var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/Contract/Approve", json, "application/json", true);
+                        Logger.Writer("请求地址：" + frpUrl + "/api/Contract/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
                         try
                         {
                             var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);

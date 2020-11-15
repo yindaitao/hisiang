@@ -1,0 +1,372 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">预付款单</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="PePrePayment-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <!--复核操作控制-->
+                                <!--ko if:PePrePayment.Canceled()!=='Yes' -->
+                                <!-- ko if:(PePrePayment.Closed()==='No' && PePrePayment.DocStatus()==='Open'&&PePrePayment.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <!-- /ko -->
+                                <!-- ko if:(PePrePayment.Closed()==='Yes' && PePrePayment.DocStatus()==='Close'&&PePrePayment.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="text:PePrePayment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
+                                <!-- /ko -->
+                                <!-- /ko -->
+                            </div>
+                            <div class="col-sm-6 text-right">
+                                <!-- ko if:PePrePayment.Canceled()==='Yes'-->
+                                <span class="label label-danger label-tag-lg">已作废</span>
+                                <!-- /ko -->
+                                <!-- ko if:PePrePayment.Canceled()==="No" -->
+                                <!-- ko if: (PePrePayment.Closed()==='No' && PePrePayment.DocStatus()==='Open')-->
+                                <span class="label label-success label-tag-lg">未完结</span>
+                                <!-- /ko -->
+                                <!-- ko if: (PePrePayment.Closed()==='Yes' && PePrePayment.DocStatus()==='Close')-->
+                                <span class="label label-success label-tag-lg">已完结</span>
+                                <!-- /ko -->
+                                <!-- /ko -->
+                                <!--ko if:PePrePayment.ApprovalCount()>=2 -->
+                                <span class="label label-warning label-tag-lg">第<span data-bind="text:PePrePayment.ApprovalCount()"></span>次审批</span>
+                                <!-- /ko -->
+                            </div>
+
+                        </div>
+                        <hr>
+                        <div class="row" data-bind="allDisable:OrderDisable">
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-5">
+                                                    <label class="control-label">单据号</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:PePrePayment.DocNum,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="col-sm-5 text-right">
+                                                    <label class="control-label">最晚付款日期</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="收款日期" data-bind="value:PePrePayment.DocDate,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-5">
+                                                <div class="col-sm-5">
+                                                    <label class="control-label">费用类型</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:PePrePayment.CostTypeName
+                                                                   ,bindTitle:'费用类型'
+                                                                   ,selectEvent:selectCostTypeNameEvent.bind(PePrePayment,PePrePayment,null)
+                                                                   ,changedEvent:changeCostTypeNameEvent.bind(PePrePayment,PePrePayment)">
+                                                        </my-inputselectbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">支付方式</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <!--与用友同步的支付方式-->
+                                                    <!--<div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(PePrePayment.PePrePaymentName())}">
+                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                    ,bindField:PePrePayment.PePrePaymentName
+                                                    ,bindTitle:'支付方式'
+                                                    ,selectEvent:selectPePrePaymentNameEvent.bind(PePrePayment,PePrePayment,null)
+                                                    ,changedEvent:changePePrePaymentNameEvent.bind(PePrePayment,PePrePayment)">
+                                                                 </my-inputselectbox>
+                                                             </div>-->
+                                                    <!--原来的枚举支付方式-->
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emPayType
+                                                        ,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:PePrePayment.PayType
+                                                        ,optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">记账公司</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:PePrePayment.InvCompanyName
+                                                               ,bindTitle:'记账公司'
+                                                               ,selectEvent:selectCompanyEvent.bind(PePrePayment,PePrePayment,null)
+                                                               ,changedEvent:changeCompanyEvent.bind(PePrePayment,PePrePayment)">
+                                                </my-inputselectbox>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">所属部门</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:PePrePayment.InvOrganizationName
+                                                               ,bindTitle:'所属部门'
+                                                               ,selectEvent:selectDepartmentEvent.bind(PePrePayment,PePrePayment,null)
+                                                               ,changedEvent:changeDepartmentEvent.bind(PePrePayment,PePrePayment)">
+                                                </my-inputselectbox>
+                                            </div>
+                                        </div>
+
+                                        <!-- ko if:PePrePayment.Amount() > 0 -->
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">收款公司</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:PePrePayment.BPName
+                                                               ,bindTitle:'收款公司'
+                                                               ,selectEvent:selectBusinessPartnerEvent.bind(PePrePayment,PePrePayment,null)
+                                                               ,changedEvent:changeBusinessPartnerEvent.bind(PePrePayment,PePrePayment)
+                                                               ,enable:OrderDisable()===false">
+                                                </my-inputselectbox>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">开户名</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:PePrePayment.AccountName
+                                                               ,bindTitle:'开户名'
+                                                               ,selectEvent:selectAccountEvent.bind(PePrePayment,PePrePayment,null)
+                                                               ,changedEvent:changeAccountEvent.bind(PePrePayment,PePrePayment)
+                                                               ,enable:OrderDisable()===false">
+                                                </my-inputselectbox>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">开户银行</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input class="form-control input-xs" type="text" placeholder="开户银行" data-bind="value:PePrePayment.Bank">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">账号/币种</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <input class="form-control input-xs" type="text" placeholder="账号" data-bind="value:PePrePayment.AccountCode">
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <input class="form-control input-xs" type="text" placeholder="币种" data-bind="value:PePrePayment.Currency">
+                                            </div>
+                                        </div>
+                                        <!-- /ko -->
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <!-- ko if:PePrePayment.Amount() > 0 -->
+                                        <div class="row">
+                                            <div class="col-sm-4 text-right">
+                                                <label class="control-label">从哪里付</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(PePrePayment.PaymentType())}">
+                                                    <select class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emPaymentType
+                                                            ,optionsText:'Name',optionsValue:'Code'
+                                                            ,value:PePrePayment.PaymentType
+                                                            ,event: {change: PaymentTypeChangeEvent.bind(PePrePayment.PaymentType(),PePrePayment.PaymentType())}
+                                                            ,optionsCaption:'请选择'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- /ko -->
+                                        <div class="row">
+                                            <!-- ko if:PePrePayment.Amount() > 0 && PePrePayment.PaymentType() !== 'NoNeedPay'-->
+                                            <div class="col-sm-4 text-right">
+                                                <label class="control-label">凭证号</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="凭证号" disabled
+                                                           data-bind="value:PePrePayment.VoucherNo,valueUpdate:'afterkeydown',css:{requireVerification:Common.Utilities.isEmpty(PePrePayment.VoucherNo())}" />
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-4 text-right">
+                                                <label class="control-label">处理日期</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div>
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-PayDate',
+                                                       bindField:PePrePayment.PayDate,bindTitle:'处理日期'">
+                                                    </my-inputdatebox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- ko if:PePrePayment.Amount() > 0 && PePrePayment.PaymentType() !== 'NoNeedPay'-->
+                                        <div class="row">
+                                            <div class="col-sm-4 text-right">
+                                                <label class="control-label">受理账户</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(PePrePayment.BankCode())}">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                        ,bindField:PePrePayment.BankName
+                                                                        ,bindTitle:'受理账户'
+                                                                        ,selectEvent:selectedBankNameEvent.bind(null,null)
+                                                                        ,changedEvent:changeBankNameEvent
+                                                                        ,enable:OrderDisable()===false"></my-inputselectbox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- ko if:OtherCash()===false -->
+                                        <div class="row">
+                                            <div class="col-sm-4 text-right">
+                                                <label class="control-label">银行账户/币种</label>
+                                            </div>
+                                            <div class="col-sm-5">
+                                                <input class="form-control input-xs" type="text" disabled placeholder="银行账户" data-bind="value:PePrePayment.BankAccount,disable:true">
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <input class="form-control input-xs" type="text" disabled placeholder="币种" data-bind="value:PePrePayment.CommiessionCurrency,disable:true">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-4 text-right">
+                                                <label class="control-label">手续费/RMB</label>
+                                            </div>
+
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-xs isNumber" type="text" placeholder="手续费" data-bind="value:PePrePayment.Commiession">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <label class="control-label">付款科目</label>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <input class="form-control input-xs" type="text" disabled placeholder="付款科目" data-bind="value:PePrePayment.PaymentAco">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <label class="control-label">冲销科目</label>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <input class="form-control input-xs" type="text" disabled placeholder="冲销科目" data-bind="value:PePrePayment.WriteoffAco">
+                                            </div>
+                                        </div>
+                                        <!-- /ko -->
+                                        <!-- /ko -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="col-sm-11">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <label class="control-label">凭单备注</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <textarea class="form-control input-xs" rows="3" data-bind="value:PePrePayment.Remarks,valueUpdate:'afterkeydown'" placeholder="凭单备注"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="col-sm-11">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <label class="control-label">其他提示</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <textarea class="form-control input-xs" rows="3" data-bind="value:PePrePayment.OtherTip,valueUpdate:'afterkeydown'" placeholder="其他提示"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr />
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:PePrePayment.Creator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:PePrePayment.CreateDate,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:PePrePayment.Updator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:PePrePayment.UpdateDate,disable:true">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

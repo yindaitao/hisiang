@@ -29,7 +29,7 @@ define(['Enumerator', 'PaymentModel', 'PaymentViewModel'],
 
             //通用查询条件
             self.Conditions = [
-                { FieldName: "PaymentOrderType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" }
+                //{ FieldName: "PaymentOrderType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" }
                 //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 
@@ -171,7 +171,6 @@ define(['Enumerator', 'PaymentModel', 'PaymentViewModel'],
             self.searchEvent = function (columnName, fieldValue) {
                 try {
                     var conds = []; self.Conditions = [];
-                    conds.push({ FieldName: "PaymentOrderType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" });
                     if (!Common.Utilities.isEmpty(fieldValue)) {
                         if (Common.Utilities.isEmpty(columnName.Code)) {
                             app.message("请选择查询依据的字段名称");

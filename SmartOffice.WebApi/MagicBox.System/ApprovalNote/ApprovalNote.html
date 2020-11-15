@@ -178,12 +178,25 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="input-class">
-                                            <my-richeditor id="HtmlStringTemplate-richeditor"
-                                                           params="element:'HtmlStringTemplate-richeditor'
-                                                           ,height:230
+                                        <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                            <li class="active">
+                                                <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">审批意见</a>
+                                            </li>
+                                        </ul>
+                                        <div class="tab-content">
+                                            <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active">
+                                                <div class="panel-tab">
+                                                    <div class="row">
+                                                        <div class="input-class">
+                                                            <my-richeditor id="HtmlStringTemplate-richeditor"
+                                                                           params="element:'HtmlStringTemplate-richeditor'
+                                                           ,height:100
                                                            ,bindText:ApprovalNote.ApprovalComments">
-                                            </my-richeditor>
+                                                            </my-richeditor>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <!-- /ko -->

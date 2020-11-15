@@ -324,6 +324,22 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <!-- ko if:borrowBalance() > 0 -->
+                                    <span class="text-danger">
+                                        当前借款金额
+                                        <span class="label label-success label-tag-lg" data-bind="text:borrowBalance"></span>
+                                        元
+                                    </span>
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:ReimbursementRequest.IsRepaymentBorrow,
+                                                          bindTitle:'是否冲预付款'">
+                                    </my-inputcheckbox>
+                                    <!-- /ko -->
+                                </div>
+                            </div>
 
 
                             <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">

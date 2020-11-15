@@ -45,6 +45,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
             //借款余额
             self.borrowBalance = ko.observable(0);
+            //预付款余额
+            self.prepayBalance = ko.observable(0);
 
             self.isWaitInvoiceUploadFlag = ko.observable(false);
 
@@ -70,6 +72,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
             var flagData = ko.observable(false);
             var borrowBalanceflagData = ko.observable(false);
+            var prepayBalanceflagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -116,6 +119,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
                                     OpenBorrow(self.ReimbursementRequest.CreatorId());
                                     borrowBalanceflagData(true);
+                                    prepayBalanceflagData(true);
                                     flagData(true);
                                 }
                                 break;
@@ -189,8 +193,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             } else {
                                                 strRemark = self.ReimbursementRequest.OperatingRemarks() + "   " + strRemark;
                                             }
-                                            self.ReimbursementRequest.OperatingRemarks(strRemark);
-                                        }
+                                                self.ReimbursementRequest.OperatingRemarks(strRemark);
+                                            }
                                     });
 
                                     app.loading(false);
@@ -218,6 +222,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         self.ReimbursementRequest.InvOrganizationName(options.baseObject.BelongUsers.Name);
                                     }
                                     borrowBalanceflagData(true);
+                                    prepayBalanceflagData(true);
                                     flagData(true);
                                 }
                                 break;
@@ -237,7 +242,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         var State = self.ReimbursementRequestLineGridView.loading();
                         var State2 = self.ReimbursementRequestLineGridView2.loading();
                         var State3 = self.ReimbursementRequestLineGridView3.loading();
-                        if (flagData() === true && borrowBalanceflagData() === true && State === false && State2 === false && State3 === false) {
+                        if (flagData() === true && borrowBalanceflagData() === true && prepayBalanceflagData() === true && State === false && State2 === false
+                            && State3 === false) {
                             if ((self.ReimbursementRequest.Canceled() === "Yes"//单据已取消
                                 || self.ReimbursementRequest.DocStatus() === "Close"//单据已关闭
                                 //|| self.ReimbursementRequest.FinalState() === 'Finish'//单据完结
@@ -354,6 +360,17 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 Common.Utilities.ajax("api/Borrow/GetBorrowBalance", Creator, function (response) {
                     self.borrowBalance(response.data);
                     borrowBalanceflagData(true);
+                }, function (error) {
+                    app.message(error);
+                });
+            }
+
+            var OpenPrepay = function (val) {
+                var Creator = val.toString();
+                //获取预付款余额
+                Common.Utilities.ajax("api/Prepay/GetPrepayBalance", Creator, function (response) {
+                    self.prepayBalance(response.data);
+                    prepayBalanceflagData(true);
                 }, function (error) {
                     app.message(error);
                 });
@@ -1679,9 +1696,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     }
                                     if (!Common.Utilities.isEmpty(response.data[0].ShareType)) {
                                         obj.ShareType(response.data[0].ShareType);
-                                        if (response.data[0].Type !== 'Share') {
-                                            obj.ShareType(null);
-                                        }
                                     }
                                 } else {
                                     self.selectCostTypeNameEvent(obj, conditions);

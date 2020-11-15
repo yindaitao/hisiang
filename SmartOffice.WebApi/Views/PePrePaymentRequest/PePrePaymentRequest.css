@@ -1,0 +1,25 @@
+﻿
+.PePrePaymentRequestList {
+    width: 850px;
+}
+
+.PePrePaymentRequestList-gridview {
+    height: 500px;
+}
+
+.PePrePaymentRequest-frame {
+    width: 650px;
+}
+
+.PePrePaymentRequestLines-gridview {
+    height: 150px;
+}
+
+.PePrePaymentRequestStatements-gridview {
+    height: 150px;
+}
+
+.PePrePaymentRequestImage {
+    height: 92px !important;
+    width: 92px !important;
+}

@@ -43,6 +43,14 @@
                                     <div class="col-sm-2">
                                         <input class="form-control input-xs" type="text" placeholder="次数" data-bind="value:ApprovalStage.ApprovalQty" />
                                     </div>
+                                    <div class="col-sm-4 col-sm-offset-3">
+                                        <div class="col-sm-5">
+                                            <label class="control-label">是否传回外部</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:ApprovalStage.IsPostBackExternal" />
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-sm-3">
@@ -52,10 +60,10 @@
                                         <input class="form-control input-xs" type="text" placeholder="次数" data-bind="value:ApprovalStage.RejectionQty" />
                                     </div>
                                     <div class="col-sm-4 col-sm-offset-3">
-                                        <div class="col-sm-4">
+                                        <div class="col-sm-5">
                                             <label class="control-label">活动状态</label>
                                         </div>
-                                        <div class="col-sm-8">
+                                        <div class="col-sm-7">
                                             <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:ApprovalStage.Activated" />
                                         </div>
                                     </div>

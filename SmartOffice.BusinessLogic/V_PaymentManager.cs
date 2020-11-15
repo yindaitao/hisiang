@@ -7,14 +7,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static SmartOffice.Common;
+
 
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 出纳单视图
+    /// 出纳单
     /// </summary>
     public class V_PaymentManager : DocumentData<V_Payment>
     {
-        
+
     }
 }

@@ -10,6 +10,6 @@ namespace SmartOffice.ExternalApproveServices
     public interface IApproveService
     {
         //void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string ApprovalComments = null, MemoryStream fileStream = null);
-        void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string ApprovalComments = null, string path = null);
+        void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, Boolean last, string path, string Approver, string ApprovalComments = null);
     }
 }

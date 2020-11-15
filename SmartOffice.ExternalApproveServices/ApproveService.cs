@@ -9,7 +9,8 @@ namespace SmartOffice.ExternalApproveServices
 {
     public abstract class ApproveService : IApproveService
     {
-        public abstract void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, string ApprovalComments = null, string path = null);
+
+        public abstract void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, Boolean last, string path, string Approver, string ApprovalComments = null);
 
         /// <summary>
         /// 获取本地配置文件的值
