@@ -234,18 +234,7 @@ namespace SmartOffice.BusinessLogic
                 //if (!result_JE.ResultFlag) throw new Exception(result_JE.ResultMessage);
                 #endregion
 
-                #region 同步用友
-                WindowsServices.U8.Voucher voucher = new WindowsServices.U8.Voucher();
-                WebApiResponse resp = voucher.PushJE2U8(entity.DocEntry);
-                if (resp.RecordCount != 0)//同步失败
-                {
-                    return new WebApiResponse
-                    {
-                        RecordCount = 0,
-                        data = resp.data
-                    };
-                }
-                #endregion
+                
 
                 #region 回写付款单据
                 var cri = new Criteria();
@@ -428,6 +417,19 @@ namespace SmartOffice.BusinessLogic
                 }
                 #endregion
 
+                #region 同步用友
+                WindowsServices.U8.Voucher voucher = new WindowsServices.U8.Voucher();
+                WebApiResponse resp = voucher.PushJE2U8(entity.DocEntry);
+                if (resp.RecordCount != 0)//同步失败
+                {
+                    //return new WebApiResponse
+                    //{
+                    //    RecordCount = 0,
+                    //    data = resp.data
+                    //};
+                    throw new Exception(resp.data.ToString());
+                }
+                #endregion
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                 return new WebApiResponse {

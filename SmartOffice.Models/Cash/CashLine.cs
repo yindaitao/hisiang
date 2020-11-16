@@ -126,15 +126,15 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<System.String>("BaseType", value); }
         }
         
-        /// <summary>
-        /// 基础单据类型名称
-        /// </summary>
-        [PropertyMapping(FieldName = "BaseTypeName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessObject", ShowField = "ObjectName", LeftField = "BaseType,CompanyId", RightField = "ObjectCode,CompanyId")]
-        public System.String BaseTypeName
-        {
-            get { return this.GetPropertyValue<System.String>("BaseTypeName"); }
-            set { this.SetPropertyValue<System.String>("BaseTypeName", value); }
-        }
+        ///// <summary>
+        ///// 基础单据类型名称
+        ///// </summary>
+        //[PropertyMapping(FieldName = "BaseTypeName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessObject", ShowField = "ObjectName", LeftField = "BaseType,CompanyId", RightField = "ObjectCode,CompanyId")]
+        //public System.String BaseTypeName
+        //{
+        //    get { return this.GetPropertyValue<System.String>("BaseTypeName"); }
+        //    set { this.SetPropertyValue<System.String>("BaseTypeName", value); }
+        //}
         
         /// <summary>
         /// 基础单据
