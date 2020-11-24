@@ -97,6 +97,16 @@ namespace SmartOffice.Models
         /// </summary>
         System.String Currency { get; set; }
 
+        /// <summary>
+        /// 凭单备注
+        /// </summary>
+        System.String Remarks { get; set; }
+
+        /// <summary>
+        /// 其他提示
+        /// </summary>
+        System.String OtherTip { get; set; }
+
         #endregion
         #region Collection
 

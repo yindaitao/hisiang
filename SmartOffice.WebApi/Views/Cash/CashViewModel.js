@@ -297,6 +297,16 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                     baseObject: BaseObj
                                 };
                                 break;
+                            case "Payment":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Payment",
+                                    BusinessObjectType: requirejs("PaymentViewModel"),
+                                    html: "Views/Payment/Payment.html",
+                                    baseObject: BaseObj
+                                };
+                                break;
 
                             default:
                         }
@@ -2385,6 +2395,8 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                         myself.Bank = ko.observable(entity.Bank);
                                         myself.AccountName = ko.observable(entity.AccountName);
                                         myself.Currency = ko.observable(entity.Currency);
+                                        myself.Remarks = ko.observable(entity.Remarks);
+                                        myself.OtherTip = ko.observable(entity.OtherTip);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
@@ -2423,6 +2435,20 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                             }
                                             if (Common.Utilities.isEmpty(self.Cash.Currency()) && !Common.Utilities.isEmpty(selectedData.Currency)) {
                                                 self.Cash.Currency(selectedData.Currency);
+                                            }
+                                            if (!Common.Utilities.isEmpty(selectedData.Remarks)) {
+                                                if (Common.Utilities.isEmpty(self.Cash.Remarks())) {
+                                                    self.Cash.Remarks(selectedData.Remarks + ";");
+                                                } else {
+                                                    self.Cash.Remarks(self.Cash.Remarks() + "" + selectedData.Remarks + ";");
+                                                }
+                                            }
+                                            if (!Common.Utilities.isEmpty(selectedData.OtherTip)) {
+                                                if (Common.Utilities.isEmpty(self.Cash.OtherTip())) {
+                                                    self.Cash.OtherTip(selectedData.OtherTip + ";");
+                                                } else {
+                                                    self.Cash.OtherTip(self.Cash.OtherTip() + "" + selectedData.OtherTip + ";");
+                                                }
                                             }
                                         });
                                     },
