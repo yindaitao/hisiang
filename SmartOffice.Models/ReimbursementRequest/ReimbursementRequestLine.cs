@@ -127,9 +127,19 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementRequest", ShowField = "CompanyId", LeftField = "DocEntry", RightField = "DocEntry")]
+        public System.String CompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
+        }
+
+        /// <summary>
         /// 报销类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "ReimbursementTypeName", LeftField = "ReimbursementTypeCode", RightField = "ReimbursementTypeCode")]
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "ReimbursementTypeName", LeftField = "ReimbursementTypeCode,CompanyId", RightField = "ReimbursementTypeCode,CompanyId")]
         public System.String ReimbursementTypeName
         {
             get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
