@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static SmartOffice.Common;
+using SmartOffice.BusinessLogic.Common;
 
 
 namespace SmartOffice.BusinessLogic
@@ -21,11 +22,11 @@ namespace SmartOffice.BusinessLogic
         /// <summary>
         /// 获取当前记账公司和收款公司相同的未清的预付款余额
         /// </summary>
-        /// <param name="currentUserId"></param>
+        /// <param name="entity"></param>
         /// <returns></returns>
-        public WebApiResponse GetPrepayBalance(String InvCompanyId,String BPCode)
+        public WebApiResponse GetPrepayBalance(PePreobj entity)
         {
-            var sql = $@"EXEC GettPrepayBalance {InvCompanyId},{BPCode}";
+            var sql = $@"EXEC GetPrepayBalance '{entity.InvCompanyId.ToString()}','{entity.BPCode.ToString()}'";
             var parser = new BusinessObjectParser();
             var result = parser.ExecuteScalar(sql);
             var balance = Convert.ToDecimal(string.IsNullOrEmpty(result.ToString()) ? "0" : result.ToString());
@@ -44,15 +45,6 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse GetOpenPrepayList(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            int Creator = 0;
-            if (cri.Conditions.Count() != 0)
-            {
-                Creator = Convert.ToInt32(cri.Conditions[0].ConditionValue);
-            }
-            else
-            {
-                Creator = currentUserId;
-            }
             cri = new Criteria();
             var con = cri.Conditions.New();
             con.FieldName = "Canceled";
@@ -73,12 +65,6 @@ namespace SmartOffice.BusinessLogic
             con.Relationship = Relationship.AND;
 
             con = cri.Conditions.New();
-            con.FieldName = "IsPettyCash";
-            con.Operation = emOperateSymbol.NOT_EQUAL;
-            con.ConditionValue = "Y";
-            con.Relationship = Relationship.AND;
-
-            con = cri.Conditions.New();
             con.FieldName = "OpenAmount";
             con.Operation = emOperateSymbol.GRATER_THAN;
             con.ConditionValue = 0;
@@ -90,7 +76,9 @@ namespace SmartOffice.BusinessLogic
             con.ConditionValue = "Y";
             con.Relationship = Relationship.AND;
 
-            return GetRecordsForCurrentUser(cri, Creator);
+            var response = Search(cri);
+            return response;
+            //return GetRecordsForCurrentUser(cri, currentUserId);
         }
 
         /// <summary>
@@ -168,5 +156,6 @@ namespace SmartOffice.BusinessLogic
                 data = Entity
             };
         }
+
     }
 }

@@ -21,10 +21,10 @@ namespace SmartOffice.BusinessLogic
             try
             {
                 var parser = new BusinessObjectParser();
-                
-                
+
+
                 object obj = parser.ExecuteScalar($"SELECT 1 FROM dbo.FI_JournalEntry WHERE BaseEntry = '{para.DocEntry}' AND BaseType = '{para.ObjType}'");
-                if (obj==null)//没有生成过凭证,存储过程创建一个
+                if (obj == null)//没有生成过凭证,存储过程创建一个
                 {
                     List<V_FI_JournalEntry> list = new List<V_FI_JournalEntry>();//为了前端代码不改，返回给list
                     V_FI_JournalEntry journalEntry = new V_FI_JournalEntry();//凭证
@@ -52,11 +52,14 @@ namespace SmartOffice.BusinessLogic
                         case "BusinessTravel"://差旅
                             strPName = "[P_CreateJE_BusinessTravel]";
                             break;
+                        case "PePrePayment"://预付款
+                            strPName = "[P_CreateJE_PePrePayment]";
+                            break;
                         default:
                             throw new Exception("单据类型未设置财务模板");
                     }
                     DataSet ds = parser.ExecuteDataSet("EXEC " + strPName + para.DocEntry + "," + para.TemplateDocEntry);
-                    if (int.Parse(ds.Tables[ds.Tables.Count-1].Rows[0]["MsgCode"].ToString()) != 0)//有错误信息
+                    if (int.Parse(ds.Tables[ds.Tables.Count - 1].Rows[0]["MsgCode"].ToString()) != 0)//有错误信息
                     {
                         return new WebApiResponse
                         {
@@ -122,7 +125,7 @@ namespace SmartOffice.BusinessLogic
                         data = list
                     };
                 }
-                
+
 
 
             }
@@ -161,7 +164,7 @@ namespace SmartOffice.BusinessLogic
                     FI_Acco act = result_Act.BusinessObjects.FirstOrDefault();
                     if (act.Final == MagicBox.Core.Data.Enumerator.emYesOrNo.No)
                     {
-                        throw new Exception($"第【{entity.FI_JournalEntry_Lines.IndexOf(line)+1}】行，不是末级科目");
+                        throw new Exception($"第【{entity.FI_JournalEntry_Lines.IndexOf(line) + 1}】行，不是末级科目");
                     }
 
                 }
@@ -199,7 +202,7 @@ namespace SmartOffice.BusinessLogic
                 //    {
                 //        jeLine.CashFlow = line.FI_JournalEntry_Prjs.FirstOrDefault().PrjClass == "CashFlow" ? MagicBox.Core.Data.Enumerator.emYesOrNo.Yes : MagicBox.Core.Data.Enumerator.emYesOrNo.No;
                 //    }
-                    
+
                 //    jeLine.ccus_id = line.Custom;
                 //    jeLine.cperson_id = line.Indivi;
                 //    jeLine.Credit = line.Credit;
@@ -234,7 +237,7 @@ namespace SmartOffice.BusinessLogic
                 //if (!result_JE.ResultFlag) throw new Exception(result_JE.ResultMessage);
                 #endregion
 
-                
+
 
                 #region 回写付款单据
                 var cri = new Criteria();
@@ -263,6 +266,23 @@ namespace SmartOffice.BusinessLogic
                         //Bro_Molde. = entity.DocEntry.ToString();
                         var res_Save_Bro = parser.Save<Borrow>(Bro_Molde);
                         if (!res_Save_Bro.ResultFlag) throw new Exception(res_Save_Bro.ResultMessage);
+                        break;
+                    case "PePrePayment":
+                        var result_Pe = parser.Search<PePrePayment>(cri);
+                        if (!result_Pe.ResultFlag)
+                        {
+                            throw new Exception("无此单据！");
+                        }
+                        var Pe_Molde = result_Pe.BusinessObjects.FirstOrDefault();
+                        Pe_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        var jeLine_Pe = entity.FI_JournalEntry_Lines.Where(s => s.LineRef4 == "KM_CXKM()");
+                        if (jeLine_Pe.Count() > 0)//有冲销科目，回写借款单
+                        {
+                            Pe_Molde.WriteoffAco = jeLine_Pe.FirstOrDefault().ActCode;
+                        }
+                        //Pe_Molde. = entity.DocEntry.ToString();
+                        var res_Save_Pe = parser.Save<PePrePayment>(Pe_Molde);
+                        if (!res_Save_Pe.ResultFlag) throw new Exception(res_Save_Pe.ResultMessage);
                         break;
                     case "Payment"://付款
                         var result_Pay = parser.Search<Payment>(cri);
@@ -311,7 +331,7 @@ namespace SmartOffice.BusinessLogic
                                     {
                                         throw new Exception(result_Cash_Rei.ResultMessage);
                                     }
-                                    if (result_Cash_Rei.BusinessObjects.Count>0)
+                                    if (result_Cash_Rei.BusinessObjects.Count > 0)
                                     {
                                         var Cash_Rei_Molde = result_Cash_Rei.BusinessObjects.FirstOrDefault();
                                         Cash_Rei_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
@@ -320,7 +340,37 @@ namespace SmartOffice.BusinessLogic
                                         var res_Save_Cash_Rei = parser.Save<Reimbursement>(Cash_Rei_Molde);
                                         if (!res_Save_Cash_Rei.ResultFlag) throw new Exception(res_Save_Cash_Rei.ResultMessage);
                                     }
-                                    
+
+                                    break;
+                                case "Payment":
+                                    var cri_Cash_Pay = new Criteria();
+                                    var con_Cash_Pay = cri_Cash_Pay.Conditions.New();
+                                    con_Cash_Pay.FieldName = "DocEntry";
+                                    con_Cash_Pay.Operation = emOperateSymbol.EQUAL;
+                                    con_Cash_Pay.ConditionValue = item.BaseEntry;
+                                    con_Cash_Pay.Relationship = Relationship.AND;
+
+                                    con_Cash_Pay = cri_Cash_Pay.Conditions.New();//没记账的才回写IsJe
+                                    con_Cash_Pay.FieldName = "IsJE";
+                                    con_Cash_Pay.Operation = emOperateSymbol.EQUAL;
+                                    con_Cash_Pay.ConditionValue = 'N';
+                                    con_Cash_Pay.Relationship = Relationship.AND;
+
+                                    var result_Cash_Pay = parser.Search<Payment>(cri_Cash_Pay);
+                                    if (!result_Cash_Pay.ResultFlag)
+                                    {
+                                        throw new Exception(result_Cash_Pay.ResultMessage);
+                                    }
+                                    if (result_Cash_Pay.BusinessObjects.Count > 0)
+                                    {
+                                        var Cash_Pay_Molde = result_Cash_Pay.BusinessObjects.FirstOrDefault();
+                                        Cash_Pay_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                        Cash_Pay_Molde.JournalEntry = null;
+                                        Cash_Pay_Molde.FinModelEntry = entity.FinModelEntry;
+                                        var res_Save_Cash_Pay = parser.Save<Payment>(Cash_Pay_Molde);
+                                        if (!res_Save_Cash_Pay.ResultFlag) throw new Exception(res_Save_Cash_Pay.ResultMessage);
+                                    }
+
                                     break;
                                 case "Businesstravel":
                                     var cri_Cash_Bt = new Criteria();
@@ -341,7 +391,7 @@ namespace SmartOffice.BusinessLogic
                                     {
                                         throw new Exception(result_Cash_Bt.ResultMessage);
                                     }
-                                    if (result_Cash_Bt.BusinessObjects.Count>0)
+                                    if (result_Cash_Bt.BusinessObjects.Count > 0)
                                     {
                                         var Cash_Bt_Molde = result_Cash_Bt.BusinessObjects.FirstOrDefault();
                                         Cash_Bt_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
@@ -350,7 +400,7 @@ namespace SmartOffice.BusinessLogic
                                         var res_Save_Cash_BT = parser.Save<BusinessTravel>(Cash_Bt_Molde);
                                         if (!res_Save_Cash_BT.ResultFlag) throw new Exception(res_Save_Cash_BT.ResultMessage);
                                     }
-                                    
+
                                     break;
                             }
                         }
@@ -432,7 +482,8 @@ namespace SmartOffice.BusinessLogic
                 #endregion
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
-                return new WebApiResponse {
+                return new WebApiResponse
+                {
                     RecordCount = result.RecordCount,
                     data = entity
                 };
@@ -442,7 +493,7 @@ namespace SmartOffice.BusinessLogic
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
                 throw ex;
             }
-            
+
         }
     }
     //存储过程需要的参数

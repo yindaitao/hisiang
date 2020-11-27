@@ -2056,7 +2056,22 @@ define([], function() {
                         myModel.Status(true);
                     }
                 }
-            }, self.PaymentOrderType);            
+            }, self.PaymentOrderType);    
+
+            //财务类型号
+            self.FinModelEntry = ko.observable(entity.FinModelEntry);
+            self.FinModelEntry.subscribe(function (oldValue) {
+                //todo
+            }, self.FinModelEntry, "beforeChange");
+            self.FinModelEntry.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.FinModelEntry);
 
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);

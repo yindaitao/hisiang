@@ -857,7 +857,6 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                         self.selectCustomNameEvent = function (obj, conditions) {
                             try {
                                 var conds = [
-                                    //{ FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
                                     { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
 
                                 ];
@@ -865,34 +864,34 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     conds = conditions;
                                 }
                                 var args = {
-                                    url: "api/BusinessPartner/GetRecords",
+                                    url: "api/Customer/GetRecords",
                                     isSingle: true,
                                     title: "客户",
                                     searchField: "客户",
-                                    primaryKey: "BPName",
+                                    primaryKey: "CustName",
                                     init: {
                                         fields: [
-                                            { name: "BPCode", description: "客户编码", width: 110 },
-                                            { name: "BPName", description: "客户名称", width: 300 }
+                                            { name: "CustCode", description: "客户编码", width: 110 },
+                                            { name: "CustName", description: "客户名称", width: 300 }
                                         ]
                                     },
                                     model: function (entity) {
                                         var myself = this;
                                         myself.Choosed = ko.observable(false);
-                                        myself.BPCode = ko.observable(entity.BPCode);
-                                        myself.BPName = ko.observable(entity.BPName);
+                                        myself.CustCode = ko.observable(entity.CustCode);
+                                        myself.CustName = ko.observable(entity.CustName);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
                                         Conditions: conds
                                     },
                                     selectedCallBack: function (selectedData) {
-                                        self.Custom(selectedData.BPCode);
-                                        self.CustomName(selectedData.BPName);
+                                        self.Custom(selectedData.CustCode);
+                                        self.CustomName(selectedData.CustName);
 
                                         var line = self.FI_JournalEntry_LineGridView.selectedRow;
-                                        line.Custom(selectedData.BPCode);
-                                        line.CustomName(selectedData.BPName);
+                                        line.Custom(selectedData.CustCode);
+                                        line.CustomName(selectedData.CustName);
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -924,7 +923,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                 }
                                 app.loading(true);
                                 var conditions = [
-                                    { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                    //{ FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
                                     { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
                                 ];
                                 //获取执行人
@@ -935,15 +934,15 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         Conditions: conditions
                                     }
                                 };
-                                var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
+                                var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
                                     if (response.RecordCount === 1) {
-                                        self.Custom(selectedData.BPCode);
-                                        self.CustomName(selectedData.BPName);
+                                        self.Custom(selectedData.CustCode);
+                                        self.CustomName(selectedData.CustName);
 
                                         var line = self.FI_JournalEntry_LineGridView.selectedRow;
-                                        line.Custom(selectedData.BPCode);
-                                        line.CustomName(selectedData.BPName);
+                                        line.Custom(selectedData.CustCode);
+                                        line.CustomName(selectedData.CustName);
                                     } else {
                                         self.selectContractNameEvent(obj, conditions);
                                     }

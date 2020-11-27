@@ -21,6 +21,8 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
             //收款核销
             self.JESetting = new myModel.JESetting({});
 
+            self.JESettingList = ko.observableArray();
+
             //有需要保存的数据
             self.isSave = myModel.Status;
 
@@ -173,6 +175,10 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                             app.message("请输入名称");
                             return false;
                         }
+                        //for (var i in self.JESetting.JESettingLines()) {
+                        //    var obj = self.JESetting.JESettingLines()[i];
+
+                        //}
                         Common.Utilities.ajax("api/JESetting/Save", ko.toJSON(self.JESetting),
                             //执行成功
                             function (response) {

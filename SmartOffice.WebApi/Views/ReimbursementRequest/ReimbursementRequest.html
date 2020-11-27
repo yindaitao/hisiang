@@ -302,7 +302,7 @@
                                     <!-- ko if:ReimbursementRequest.CostTypeType() !== 'BackupCash' -->
                                     <!-- ko if:borrowBalance() > 0 -->
                                     <span class="text-danger">
-                                        当前借款金额
+                                        当前借款金额&nbsp;&nbsp;&nbsp;
                                         <span class="label label-success label-tag-lg" data-bind="text:borrowBalance"></span>
                                         元
                                     </span>
@@ -326,15 +326,15 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-6">
-                                    <!-- ko if:borrowBalance() > 0 -->
+                                    <!-- ko if:prepayBalance() > 0 -->
                                     <span class="text-danger">
-                                        当前借款金额
-                                        <span class="label label-success label-tag-lg" data-bind="text:borrowBalance"></span>
+                                        当前预付款金额
+                                        <span class="label label-success label-tag-lg" data-bind="text:prepayBalance"></span>
                                         元
                                     </span>
                                     <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
-                                                          bindField:ReimbursementRequest.IsRepaymentBorrow,
+                                                          bindField:ReimbursementRequest.IsRepaymentPrepay,
                                                           bindTitle:'是否冲预付款'">
                                     </my-inputcheckbox>
                                     <!-- /ko -->
@@ -348,6 +348,9 @@
                                 </li>
                                 <li data-bind="visible:ReimbursementRequest.IsRepaymentBorrow() === 'Yes'">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo">冲销明细</a>
+                                </li>
+                                <li data-bind="visible:ReimbursementRequest.IsRepaymentPrepay() === 'Yes'">
+                                    <a href="#HtmlStringTemplate-Stages-tabinfo-2">冲预付款</a>
                                 </li>
                                 <li data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share')&&isDividing()">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
@@ -543,6 +546,56 @@
                                     </div>
                                 </div>
 
+                                <!--冲预付款-->
+                                <div id="HtmlStringTemplate-Stages-tabinfo-2" class="tab-pane fade" data-bind="visible:ReimbursementRequest.IsRepaymentPrepay() === 'Yes'">
+                                    <div class="panel-tab">
+                                        <div class="row">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent4">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent4">删除行</button>
+                                            </div>
+                                            <hr />
+                                            <div id="HtmlStringTemplate-gridview4" class="ReimbursementRequestLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="100">付款日期</th>
+                                                            <th width="70">预付款单号</th>
+                                                            <th width="80">预付款总额</th>
+                                                            <th width="100">上次余额</th>
+                                                            <th width="120">本次核销</th>
+                                                            <th width="150">预付款备注</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:ReimbursementRequest.ReimbursementRequestPrepaymentLines">
+                                                        <tr>
+                                                            <td width="30" data-bind="text:$index()+1"></td>
+                                                            <td width="100" data-bind="text:PrepaymentDate"></td>
+                                                            <td width="70" data-bind="text:BaseEntry"></td>
+                                                            <td width="80" data-bind="text:TotalAmount"></td>
+                                                            <td width="100" data-bind="text:OpenAmount"></td>
+                                                            <td width="120">
+                                                                <input type="text" class="input-xs isnumber" data-bind="value:Amount">
+                                                            </td>
+                                                            <td width="150" data-bind="text:PrepaymentReason"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot>
+                                                        <tr>
+                                                            <td colspan="3"></td>
+                                                            <td data-bind="text:sum.writeOffPrepayment"></td>
+                                                            <td></td>
+                                                            <td data-bind="text:sum.writeOffPrepaymentTotal"></td>
+                                                            <td></td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <!--分摊明细-->
                                 <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade"
                                      data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Other')&&isDividing()">
@@ -671,7 +724,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <textarea class="form-control input-xs" rows="3" data-bind="value:ReimbursementRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="凭单备注"></textarea>
+                                                <textarea class="form-control input-xs" rows="3" data-bind="value:ReimbursementRequest.Remarks,disable:true,valueUpdate:'afterkeydown'" placeholder="凭单备注"></textarea>
                                             </div>
                                         </div>
                                     </div>

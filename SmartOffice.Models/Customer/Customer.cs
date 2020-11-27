@@ -156,7 +156,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Used"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Used", value); }
         }
-        
+
         /// <summary>
         /// 负责人/负责团队
         /// </summary>

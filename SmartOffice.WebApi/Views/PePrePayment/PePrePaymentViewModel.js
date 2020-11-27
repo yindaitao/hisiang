@@ -4,12 +4,13 @@
     paths: {
         Enumerator: "Common/Enumerator",
         PePrePaymentModel: "Views/Models/PePrePaymentModel",
+        WriteOffForPePrePaymentModel: "Views/Models/WriteOffForPePrePaymentModel",
         JournalEntryViewViewModel: "Views/JournalEntry/JournalEntryViewViewModel",
         FI_JournalEntry_ViewViewModel: "Views/FI_JournalEntry/FI_JournalEntry_ViewViewModel",
     },
 });
-define(['Enumerator', 'PePrePaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEntry_ViewViewModel'],
-    function (Enumerator, PePrePaymentModel, JournalEntryViewViewModel, FI_JournalEntry_ViewViewModel) {
+define(['Enumerator', 'PePrePaymentModel', 'WriteOffForPePrePaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEntry_ViewViewModel'],
+    function (Enumerator, PePrePaymentModel, WriteOffForPePrePaymentModel, JournalEntryViewViewModel, FI_JournalEntry_ViewViewModel) {
         var PePrePaymentViewModel = function (app, options) {
             var self = this;
 
@@ -22,6 +23,9 @@ define(['Enumerator', 'PePrePaymentModel', 'JournalEntryViewViewModel', 'FI_Jour
             //业务Model
             var myModel = new PePrePaymentModel();
 
+            //业务冲销明细Model
+            var myDetailModel = new WriteOffForPePrePaymentModel();
+
             //有需要保存的数据
             self.isSave = myModel.Status;
 
@@ -31,40 +35,54 @@ define(['Enumerator', 'PePrePaymentModel', 'JournalEntryViewViewModel', 'FI_Jour
             //收款核销
             self.PePrePayment = new myModel.PePrePayment({});
 
-            //合计计算
+            //列表
+            self.WriteOffForPePrePaymentGridView = new MagicBox.GridView();
+
+            //冲销明细
+            self.WriteOffForPePrePaymentList = ko.observableArray();
+
+            //合计数据
             self.sum = {
-                //分摊明细数量
-                qtyTotal: ko.observable(0),
-                //分摊明细金额
-                amountTotal: ko.observable(0),
-                //费用明细金额
-                costAmountTotal: ko.observable(0),
-                //不含税金额
-                AmountBeforeVatTotal: ko.observable(0),
-                //税额
-                AmountVatTotal: ko.observable(0),
-                //费用明细单据张数
-                costQtyTotal: ko.observable(0),
-                //冲销明细
-                writeOffBorrowTotal: ko.observable(0),
-                //还款金额
-                writeOffAmountTotal: ko.observable(0)
-            }
+                //金额
+                amount: ko.observable(0),
+            };
 
             var flagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
+                    app.loading(false);
                     /*-------------------------------------------------------------*/
-
+                    //gridView 初始化
+                    self.WriteOffForPePrePaymentGridView.initializer({
+                        objectName: "WriteOffForPePrePaymentGridView",
+                        tableId: self.modelId + "-gridview",
+                        isNavigator: false,
+                        model: myDetailModel.WriteOffForPePrePayment,
+                        models: self.WriteOffForPePrePaymentList,
+                    });
+                    var DocEntry = 0;
+                    switch (options.Method) {
+                        case "Search"://列表页打开
+                            {
+                                DocEntry = options.baseObject.DocEntry();
+                            }
+                            break;
+                        case "Base"://关联的单据打开
+                            {
+                                DocEntry = options.baseObject.BaseEntry();
+                            }
+                            break;
+                    }
                     //初始化数据
-                    dataloading();
+                    dataloading(DocEntry);
 
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        if (flagData() === true) {
+                        var State = self.WriteOffForPePrePaymentGridView.loading();
+                        if (flagData() === true && State === false) {
                             if (self.PePrePayment.Canceled() === "Yes"//单据已取消
                                 || self.PePrePayment.DocStatus() === "Close"//单据已关闭
                             ) {
@@ -73,8 +91,6 @@ define(['Enumerator', 'PePrePaymentModel', 'JournalEntryViewViewModel', 'FI_Jour
                                 self.OrderDisable(false);
 
                             }
-
-
                             app.loading(false);
                         }
                         else {
@@ -88,14 +104,11 @@ define(['Enumerator', 'PePrePaymentModel', 'JournalEntryViewViewModel', 'FI_Jour
                     {
                         //总计金额
                         ko.computed(function () {
-                            
-                            //记录状态
-                            var uiStatus = self.PePrePayment.UIStatus();
-                            var status = self.PePrePayment.Status();
 
-                            //回写状态
-                            self.PePrePayment.UIStatus(uiStatus);
-                            self.PePrePayment.Status(status);
+                            self.sum.amount(0);//总冲销金额
+                            ko.utils.arrayForEach(self.WriteOffForPePrePaymentList(), function (item, index) {
+                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.Amount())).Digits2());
+                            });
 
                         });
                     }
@@ -122,6 +135,21 @@ define(['Enumerator', 'PePrePaymentModel', 'JournalEntryViewViewModel', 'FI_Jour
                 Common.Utilities.ajax("api/PePrePayment/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
                         Common.Utilities.InitNewObject(myModel.PePrePayment, response.data[0], self.PePrePayment);
+                        //表格加载数据
+                        self.WriteOffForPePrePaymentGridView.dataLoading({
+                            url: "api/WriteOffForPePrePayment/GetRecords",
+                            model: myDetailModel.WriteOffForPePrePayment,
+                            models: self.WriteOffForPePrePaymentList,
+                            data: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "PePrePaymentEntry", Operation: "EQUAL", ConditionValue: self.PePrePayment.DocEntry(), Relationship: "AND" },
+                                ],
+                                Sorts: [
+                                    { FieldName: "DocEntry", type: "Descending" }
+                                ]
+                            },
+                        });
                     }
                     flagData(true);
                 }, function (error) {
@@ -145,6 +173,32 @@ define(['Enumerator', 'PePrePaymentModel', 'JournalEntryViewViewModel', 'FI_Jour
                 }
                 else {
                     app.PePrePaymentClose(args);
+                }
+            };
+
+            //打开详情
+            self.openDetail = function (value) {
+                try {
+                    //ToDo
+                    app.loading(true);
+                    var args = {};
+                    switch (value.ObjectType()) {
+                        case "报销单":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "Reimbursement",
+                                BusinessObjectType: requirejs("ReimbursementViewModel"),
+                                html: "Views/Reimbursement/Reimbursement.html",
+                                baseObject: value
+                            };
+                            break;
+
+                        default:
+                    }
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
                 }
             };
 

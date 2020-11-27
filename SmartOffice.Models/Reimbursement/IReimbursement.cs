@@ -137,6 +137,11 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo IsRepaymentBorrow { get; set; }
 
         /// <summary>
+        /// 是否冲预付款
+        /// </summary>
+        Enumerator.emYesOrNo IsRepaymentPrepay { get; set; }
+
+        /// <summary>
         /// 报销金额
         /// </summary>
         System.Decimal ReimbursementAmount { get; set; }
@@ -308,6 +313,11 @@ namespace SmartOffice.Models
         /// 普通报销冲销借款明细集合
         /// </summary>
         IReimbursementRepaymentLines ReimbursementRepaymentLines { get; }
+
+        /// <summary>
+        /// 普通报销冲销预付款明细集合
+        /// </summary>
+        IReimbursementPrepaymentLines ReimbursementPrepaymentLines { get; }
 
         /// <summary>
         /// 普通报销分摊指定明细集合

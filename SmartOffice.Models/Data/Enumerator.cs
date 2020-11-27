@@ -443,6 +443,10 @@ namespace SmartOffice
             [Description("销售")]
             Sale,
 
+            //[Value("N")]
+            //[Description("不分摊")]
+            //NoDividing,
+
         }
 
         /// <summary>
@@ -1754,6 +1758,10 @@ namespace SmartOffice
             [Value("Collection")]
             [Description("收款单")]
             Collection,
+
+            [Value("PePrePayment")]
+            [Description("预付款单")]
+            PePrePayment,
         }
         /// <summary>
         /// 凭证属性

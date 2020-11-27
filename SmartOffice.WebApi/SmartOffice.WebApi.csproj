@@ -663,6 +663,7 @@
     <Content Include="Views\Models\ScheduleChangingPlanModel.js" />
     <Content Include="Views\Models\SystemLogModel.js" />
     <Content Include="Views\Models\UsersSystemSettingsModel.js" />
+    <Content Include="Views\Models\WriteOffForPePrePaymentModel.js" />
     <Content Include="Views\Notice\MyNotice.css" />
     <Content Include="Views\Notice\MyNotice.html" />
     <Content Include="Views\Notice\MyNoticeList.html" />
@@ -1393,6 +1394,7 @@
     <Compile Include="Controllers\ReimbursementController.cs" />
     <Compile Include="Controllers\ReimbursementTypeController.cs" />
     <Compile Include="Controllers\MagicBox.System\WeChatController.cs" />
+    <Compile Include="Controllers\WriteOffForPePrePaymentController.cs" />
     <Compile Include="Download\DownloadResult.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>

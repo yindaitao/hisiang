@@ -197,7 +197,52 @@ namespace SmartOffice.BusinessLogic
             #endregion
             #region 判断是否有借款，冲销金额是否大于借款金额
             checkRePayment(parser, entity);
+            checkPeprePayment(parser, entity);
             #endregion
+        }
+
+        /// <summary>
+        /// 判断是否有借款，冲销金额是否大于借款金额
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="entity"></param>
+        private void checkPeprePayment(BusinessObjectParser parser, ReimbursementRequest entity)
+        {
+
+            var prepepayList = new List<SmartOffice.Common.PeprepaymentRepay>();
+            foreach (var line in entity.ReimbursementRequestPrepaymentLines)
+            {
+                var rb = new SmartOffice.Common.PeprepaymentRepay
+                {
+                    prepayEntry = line.BaseEntry,
+                    Amount = line.Amount
+                };
+                var borrow = prepepayList.Where(key => key.prepayEntry == line.BaseEntry).FirstOrDefault();
+                if (borrow == null)
+                {
+                    prepepayList.Add(rb);
+                }
+                else
+                {
+                    borrow.Amount += line.Amount;
+                }
+            }
+            foreach (var line in prepepayList)
+            {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = line.prepayEntry;
+                var result = parser.Search<IPePrePayment>(cri);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                var pePrePayment = result.BusinessObjects.FirstOrDefault();
+                if (pePrePayment == null) throw new Exception("借款单不存在，请检查");
+                if (pePrePayment.OpenAmount < line.Amount)
+                {
+                    throw new Exception("您冲销的金额，已大于您的预付款金额，请检查");
+                }
+            }
         }
 
         /// <summary>

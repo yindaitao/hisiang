@@ -659,7 +659,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
 
                 {
                     //水单上传文件
-                    self.uploadComplatedEvent = function (obj, fileObject) {
+                    self.uploadComplatedEvent = function (fileObject) {
                         try {
                             obj.Attachments(fileObject[0].filePath);
                         } catch (e) {
@@ -769,14 +769,14 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                 }
 
                 //银行水单上传文件
-                self.uploadComplatedEvent = function (fileObject) {
-                    try {
-                        console.log(fileObject);
-                        self.Payment.Attachments(fileObject.filePath);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                }
+                //self.uploadComplatedEvent = function (fileObject) {
+                //    try {
+                //        console.log(fileObject);
+                //        self.Payment.Attachments(fileObject.filePath);
+                //    } catch (e) {
+                //        app.message(e);
+                //    }
+                //}
 
                 self.OtherCash = ko.observable(false);
                 self.PaymentTypeChangeEvent = function (value) {

@@ -216,6 +216,26 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<System.String>("Currency", value); }
         }
 
+        /// <summary>
+        /// 凭单备注
+        /// </summary>
+        [PropertyMapping(FieldName = "Remarks", DbType = typeof(String))]
+        public System.String Remarks
+        {
+            get { return this.GetPropertyValue<System.String>("Remarks"); }
+            set { this.SetPropertyValue<System.String>("Remarks", value); }
+        }
+
+        /// <summary>
+        /// 其他提示
+        /// </summary>
+        [PropertyMapping(FieldName = "OtherTip", DbType = typeof(String))]
+        public System.String OtherTip
+        {
+            get { return this.GetPropertyValue<System.String>("OtherTip"); }
+            set { this.SetPropertyValue<System.String>("OtherTip", value); }
+        }
+
         #endregion
         #region Collection
 
