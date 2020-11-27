@@ -75,6 +75,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.VehicleCode = request.VehicleCode;
                                     newObj.PayType = request.PayType;
                                     newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
+                                    newObj.IsRepaymentPrepay = request.IsRepaymentPrepay;
                                     newObj.ReimbursementAmount = request.ReimbursementAmount;
                                     newObj.OpenReimbursementAmount = newObj.ReimbursementAmount;
                                     newObj.WriteOffAmount = request.WriteOffAmount;
@@ -128,6 +129,16 @@ namespace MagicBox.BusinessLogic
                                     foreach (var item in request.ReimbursementRequestRepaymentLines)//冲销明细
                                     {
                                         var newItem = newObj.ReimbursementRepaymentLines.New();
+                                        newItem.LineNum = item.LineNum;
+                                        newItem.Remarks = item.Remarks;
+                                        newItem.Amount = item.Amount;
+                                        newItem.OpenAmount = item.OpenAmount;
+                                        newItem.BaseType = item.BaseType;
+                                        newItem.BaseEntry = item.BaseEntry;
+                                    }
+                                    foreach (var item in request.ReimbursementRequestPrepaymentLines)//冲销明细
+                                    {
+                                        var newItem = newObj.ReimbursementPrepaymentLines.New();
                                         newItem.LineNum = item.LineNum;
                                         newItem.Remarks = item.Remarks;
                                         newItem.Amount = item.Amount;

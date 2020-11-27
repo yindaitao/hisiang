@@ -86,6 +86,7 @@
         <ValidDataType Name="emJEType" Description="记账类型（财务费用发生时）">
           <ValidValue Name="Management" Value="M" Description="管理"/>
           <ValidValue Name="Sale" Value="S" Description="销售"/>
+          <ValidValue Name="NoDividing" Value="N" Description="不分摊"/>
         </ValidDataType>
       </Field>
 

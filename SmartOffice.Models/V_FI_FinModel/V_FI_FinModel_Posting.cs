@@ -175,7 +175,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ActCodeForm"); }
             set { this.SetPropertyValue<System.String>("ActCodeForm", value); }
         }
-        
+
+        /// <summary>
+        /// 是否往来科目
+        /// </summary>
+        //[Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        //[PropertyMapping(FieldName = "CurrentAcco", DbType = typeof(String), DefaultValue = "N")]
+        //public Enumerator.emYesOrNo CurrentAcco
+        //{
+        //    get { return this.GetPropertyValue<Enumerator.emYesOrNo>("CurrentAcco"); }
+        //    set { this.SetPropertyValue<Enumerator.emYesOrNo>("CurrentAcco", value); }
+        //}
+
         /// <summary>
         /// 借贷方向
         /// </summary>

@@ -111,6 +111,25 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 获取预付款单财务信息
+        /// </summary>
+        /// <param name="templateFile"></param>
+        /// <returns></returns>
+        public static IPePrePayment GetPePrePaymentInfo(string PePrePaymentDocEntry, BusinessObjectParser parser)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = PePrePaymentDocEntry;
+            var _restltPePrePayment = parser.Search<IPePrePayment>(cri);
+            if (_restltPePrePayment.ResultFlag == false) throw new Exception("查询预付款对象时错误：" + _restltPePrePayment.ResultMessage);
+            var _entityPePrePayment = _restltPePrePayment.BusinessObjects.FirstOrDefault();
+            if (_entityPePrePayment == null) throw new Exception("预付款单据不存在，请检查");
+            return _entityPePrePayment;
+        }
+
+        /// <summary>
         /// 备用金 - 入
         /// </summary>
         /// <param name="BankCode"></param>
@@ -329,6 +348,15 @@ namespace SmartOffice
         internal class RepaymentBorrow
         {
             public string borrowEntry { get; set; }
+            public decimal? Amount { get; set; }
+        }
+
+        /// <summary>
+        /// 冲预付款部分使用
+        /// </summary>
+        internal class PeprepaymentRepay
+        {
+            public string prepayEntry { get; set; }
             public decimal? Amount { get; set; }
         }
 

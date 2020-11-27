@@ -40,17 +40,17 @@ namespace SmartOffice.Controllers
         /// <summary>
         /// 获取当前用户未清的借款余额
         /// </summary>
-        /// <param name="Creator"></param>
+        /// <param name="pePrePayment"></param>
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
         [Route("api/PePrePayment/GetPrepayBalance")]
-        public WebApiResponse GetPrepayBalance(String InvCompany, String BPCode)
+        public WebApiResponse GetPrepayBalance(PePreobj pePrePayment)
         {
             try
             {
                 var manager = new PePrePaymentManager();
-                return manager.GetPrepayBalance(InvCompany,BPCode);
+                return manager.GetPrepayBalance(pePrePayment);
 
             }
             catch (Exception ex)

@@ -406,6 +406,17 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 是否冲预付款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRepaymentPrepay", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsRepaymentPrepay
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentPrepay"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentPrepay", value); }
+        }
+
+        /// <summary>
         /// 报销金额
         /// </summary>
         [PropertyMapping(FieldName = "ReimbursementAmount", DbType = typeof(Decimal))]
@@ -797,6 +808,15 @@ namespace SmartOffice.Models
         public IReimbursementRepaymentLines ReimbursementRepaymentLines { get { return _ReimbursementRepaymentLines; } }
 
         /// <summary>
+        /// 普通报销冲销预付款明细集合
+        /// </summary>
+        private IReimbursementPrepaymentLines _ReimbursementPrepaymentLines;
+        /// <summary>
+        /// 普通报销冲销借款明细集合
+        /// </summary>
+        public IReimbursementPrepaymentLines ReimbursementPrepaymentLines { get { return _ReimbursementPrepaymentLines; } }
+
+        /// <summary>
         /// 普通报销分摊指定明细集合
         /// </summary>
         private IReimbursementDividingLines _ReimbursementDividingLines;
@@ -817,6 +837,9 @@ namespace SmartOffice.Models
 
             _ReimbursementRepaymentLines = new ReimbursementRepaymentLines(this);
             base.SetPropertyValue<IReimbursementRepaymentLines>("ReimbursementRepaymentLines", _ReimbursementRepaymentLines);
+
+            _ReimbursementPrepaymentLines = new ReimbursementPrepaymentLines(this);
+            base.SetPropertyValue<IReimbursementPrepaymentLines>("ReimbursementPrepaymentLines", _ReimbursementPrepaymentLines);
 
             _ReimbursementDividingLines = new ReimbursementDividingLines(this);
             base.SetPropertyValue<IReimbursementDividingLines>("ReimbursementDividingLines", _ReimbursementDividingLines);

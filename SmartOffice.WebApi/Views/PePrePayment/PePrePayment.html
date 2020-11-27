@@ -93,13 +93,13 @@
                                                 <div class="col-sm-8">
                                                     <!--与用友同步的支付方式-->
                                                     <!--<div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(PePrePayment.PePrePaymentName())}">
-                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                    ,bindField:PePrePayment.PePrePaymentName
-                                                    ,bindTitle:'支付方式'
-                                                    ,selectEvent:selectPePrePaymentNameEvent.bind(PePrePayment,PePrePayment,null)
-                                                    ,changedEvent:changePePrePaymentNameEvent.bind(PePrePayment,PePrePayment)">
-                                                                 </my-inputselectbox>
-                                                             </div>-->
+                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                ,bindField:PePrePayment.PePrePaymentName
+                                ,bindTitle:'支付方式'
+                                ,selectEvent:selectPePrePaymentNameEvent.bind(PePrePayment,PePrePayment,null)
+                                ,changedEvent:changePePrePaymentNameEvent.bind(PePrePayment,PePrePayment)">
+                                             </my-inputselectbox>
+                                         </div>-->
                                                     <!--原来的枚举支付方式-->
                                                     <div class="input-class">
                                                         <select class="form-control input-xs"
@@ -111,7 +111,14 @@
                                                 </div>
                                             </div>
                                         </div>
-
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">支付金额</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input class="form-control input-text input-xs" placeholder="需支付金额" data-bind="value:PePrePayment.Amount" />
+                                            </div>
+                                        </div>
                                         <div class="row">
                                             <div class="col-sm-2">
                                                 <label class="control-label">记账公司</label>
@@ -190,6 +197,20 @@
                                         <!-- /ko -->
                                     </div>
                                     <div class="col-sm-6">
+                                        <div class="row">
+                                            <!--ko if:PePrePayment.FinalState()==='Finish'-->
+                                            <div class="row">
+                                                <div class="col-sm-2 col-sm-offset-6">
+                                                    <label class="control-label">未清金额</label>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <div class="input-class">
+                                                        <input disabled class="form-control input-text input-xs" type="text" placeholder="未清金额" data-bind="value:PePrePayment.OpenAmount,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
+                                        </div>
                                         <!-- ko if:PePrePayment.Amount() > 0 -->
                                         <div class="row">
                                             <div class="col-sm-4 text-right">
@@ -269,20 +290,20 @@
                                                 <input class="form-control input-xs isNumber" type="text" placeholder="手续费" data-bind="value:PePrePayment.Commiession">
                                             </div>
                                         </div>
-                                        <div class="row">
+                                        <!--<div class="row">
                                             <div class="col-sm-3">
                                                 <label class="control-label">付款科目</label>
                                             </div>
                                             <div class="col-sm-9">
                                                 <input class="form-control input-xs" type="text" disabled placeholder="付款科目" data-bind="value:PePrePayment.PaymentAco">
                                             </div>
-                                        </div>
+                                        </div>-->
                                         <div class="row">
                                             <div class="col-sm-3">
-                                                <label class="control-label">冲销科目</label>
+                                                <label class="control-label">往来科目</label>
                                             </div>
                                             <div class="col-sm-9">
-                                                <input class="form-control input-xs" type="text" disabled placeholder="冲销科目" data-bind="value:PePrePayment.WriteoffAco">
+                                                <input class="form-control input-xs" type="text" disabled placeholder="往来科目" data-bind="value:PePrePayment.WriteoffAco">
                                             </div>
                                         </div>
                                         <!-- /ko -->
@@ -319,6 +340,40 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="row" data-bind="visible:WriteOffForPePrePaymentList().length>0">
+                                <label>冲销明细合计(CNY):</label><span style="color:red;" data-bind="text:sum.amount()"></span>
+                            </div>
+                            <hr />
+                            <div class="row" data-bind="visible:WriteOffForPePrePaymentList().length>0">
+                                <div id="HtmlStringTemplate-gridview" class="WriteOffForPePrePaymentList-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="100">冲销单据类型</th>
+                                                <th width="120">单据编号</th>
+                                                <th width="150">单据日期</th>
+                                                <th width="100">冲销金额</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:WriteOffForPePrePaymentList">
+                                            <tr>
+                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                <td width="100" data-bind="text:ObjectType"></td>
+                                                <td width="120">
+                                                    <a href="#" data-bind="text:DocEntry,click:$parent.openDetail"></a>
+                                                </td>
+                                                <td width="150" data-bind="text:CreateDate"></td>
+                                                <td width="100" data-bind="text:Amount"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
 
                                 </div>
                             </div>

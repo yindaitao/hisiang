@@ -865,12 +865,12 @@ define([], function () {
 				}
 			}, self.JournalEntry);
 			
-			//发票类型
-			self.VatCode = ko.observable(entity.VatCode);
-			self.VatCode.subscribe(function (oldValue) {
+			//应付科目
+            self.PaymentAco = ko.observable(entity.PaymentAco);
+            self.PaymentAco.subscribe(function (oldValue) {
 				//todo
-			}, self.VatCode, "beforeChange");
-			self.VatCode.subscribe(function (newValue) {
+            }, self.PaymentAco, "beforeChange");
+            self.PaymentAco.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -878,14 +878,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.VatCode);
+            }, self.PaymentAco);
 			
-			//发票类型名称
-			self.VatName = ko.observable(entity.VatName);
-			self.VatName.subscribe(function (oldValue) {
+			//往来科目
+            self.WriteoffAco = ko.observable(entity.WriteoffAco);
+            self.WriteoffAco.subscribe(function (oldValue) {
 				//todo
-			}, self.VatName, "beforeChange");
-			self.VatName.subscribe(function (newValue) {
+            }, self.WriteoffAco, "beforeChange");
+            self.WriteoffAco.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -893,22 +893,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.VatName);
-			
-			//税率
-			self.VatRate = ko.observable(entity.VatRate);
-			self.VatRate.subscribe(function (oldValue) {
-				//todo
-			}, self.VatRate, "beforeChange");
-			self.VatRate.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.VatRate);
+            }, self.WriteoffAco);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

@@ -10,6 +10,7 @@ using MagicBox.BusinessLogic;
 using System.Security.Cryptography;
 using System.Text;
 using System.Configuration;
+using MagicBox.Download;
 
 namespace SmartOffice.Controllers
 {
@@ -156,6 +157,29 @@ namespace SmartOffice.Controllers
                     sb.Append(newBuffer[i].ToString("x2"));
                 }
                 return sb.ToString();
+            }
+        }
+
+        /// <summary>
+        /// 导出功能
+        /// </summary>
+        /// <param name="ReportId"></param>
+        /// <param name="pars"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Employee/DownLoad")]
+        public DownloadResult DownLoad(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new EmployeeManager();
+                var stream = manager.DownLoad(request, CurrentUserId, Organization);
+                var result = new DownloadResult(stream);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
             }
         }
     }

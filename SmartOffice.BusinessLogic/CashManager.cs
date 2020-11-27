@@ -115,6 +115,52 @@ namespace SmartOffice.BusinessLogic
                                 Rei.FinalState = Enumerator.emFinalState.Finish;
                                 var saveRei = parser.Save<Reimbursement>(Rei);
                                 if (saveRei.ResultFlag == false) { throw new Exception("错误:" + saveRei.ResultMessage); }
+                                #region 有冲销借款，重新计算借款剩余情况
+                                if (Rei.IsRepaymentBorrow == Enumerator.emYesOrNo.Yes)
+                                {
+                                    foreach (var item in Rei.ReimbursementRepaymentLines)
+                                    {
+                                        #region 借款单回写
+                                        var borrowEntity = GetBorrowInfo(item.BaseEntry, parser);
+                                        borrowEntity.OpenAmount -= item.Amount;
+                                        if (borrowEntity.OpenAmount < 0)
+                                        {
+                                            throw new Exception("本次还款金额大于未还金额，请检查");
+                                        }
+                                        if (borrowEntity.OpenAmount == 0)
+                                        {
+                                            borrowEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                            borrowEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                        }
+                                        var _retSaveBorrow = parser.Save<IBorrow>(borrowEntity);
+                                        if (_retSaveBorrow.ResultFlag == false) throw new Exception("错误:" + _retSaveBorrow.ResultMessage);
+                                        #endregion
+                                    }
+                                }
+                                #endregion
+                                #region 有冲预付款，重新计算预付款剩余情况
+                                if (Rei.IsRepaymentPrepay == Enumerator.emYesOrNo.Yes)
+                                {
+                                    foreach (var item in Rei.ReimbursementPrepaymentLines)
+                                    {
+                                        #region 预付款回写
+                                        var pepreEntity = GetPePrePaymentInfo(item.BaseEntry, parser);
+                                        pepreEntity.OpenAmount -= item.Amount;
+                                        if (pepreEntity.OpenAmount < 0)
+                                        {
+                                            throw new Exception("本次冲销金额大于未清金额，请检查");
+                                        }
+                                        if (pepreEntity.OpenAmount == 0)
+                                        {
+                                            pepreEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                            pepreEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                        }
+                                        var _retSavePePrePayment = parser.Save<IPePrePayment>(pepreEntity);
+                                        if (_retSavePePrePayment.ResultFlag == false) throw new Exception("错误:" + _retSavePePrePayment.ResultMessage);
+                                        #endregion
+                                    }
+                                }
+                                #endregion
                                 //回写对应申请单据
                                 var crii = new Criteria();
                                 var coni = crii.Conditions.New();
@@ -242,6 +288,68 @@ namespace SmartOffice.BusinessLogic
                                 var secResultbor = parser.Save<IBorrowRequest>(ReiBor);
                                 if (secResultbor.ResultFlag == false) { throw new Exception("错误:" + secResultbor.ResultMessage); }
                                 break;
+                            case "Payment":
+                                var cri_Pay = new Criteria();
+                                var con_Pay = cri_Pay.Conditions.New();
+                                con_Pay.FieldName = "DocEntry";
+                                con_Pay.Operation = emOperateSymbol.EQUAL;
+                                con_Pay.ConditionValue = line.BaseEntry;
+                                con_Pay.Relationship = Relationship.AND;
+                                var res_Pay = parser.Search<Payment>(cri_Pay);
+                                if (res_Pay.ResultFlag == false) throw new Exception(res_Pay.ResultMessage);
+                                var Pay = res_Pay.BusinessObjects.FirstOrDefault();
+                                if (Pay.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                                {
+                                    int lineIndex = Entity.CashLines.IndexOf(line);
+                                    throw new Exception($"第【{lineIndex + 1}】行 已作废，请确认");
+                                }
+                                //Pay.ReimbursementType = (Enumerator.emReimbursementType)Entity.ReimbursementType;
+                                //Pay.ShareType = Entity.ShareType;
+                                Pay.PayType = Entity.PayType;
+                                Pay.PaymentType = Entity.PaymentType;
+                                Pay.VoucherNo = Entity.VoucherNo;
+                                Pay.PayDate = Entity.PayDate;
+                                Pay.BankCode = Entity.BankCode;
+                                Pay.BankAccount = Entity.BankAccount;
+                                Pay.CommiessionCurrency = Entity.CommiessionCurrency;
+                                if (Entity.CashLines.IndexOf(line) == 0)
+                                {
+                                    Pay.Commiession = Entity.Commiession == null ? 0 : (decimal)Entity.Commiession;
+                                }
+                                Pay.Attachments = Entity.Attachments;
+                                Pay.PayDate = Entity.PayDate;
+                                Pay.BPCode = Entity.BPCode;
+                                Pay.Bank = Entity.Bank;
+                                Pay.AccountCode = Entity.AccountCode;
+                                Pay.AccountName = Entity.AccountName;
+                                Pay.Currency = Entity.Currency;
+                                Pay.PaymentType = Entity.PaymentType;
+
+                                Pay.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                                Pay.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                Pay.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                Pay.FinalState = Enumerator.emFinalState.Finish;
+                                var savePay = parser.Save<Payment>(Pay);
+                                if (savePay.ResultFlag == false) { throw new Exception("错误:" + savePay.ResultMessage); }
+                                //回写对应申请单据
+                                var criP = new Criteria();
+                                var conP = criP.Conditions.New();
+                                conP.FieldName = "DocEntry";
+                                conP.Operation = emOperateSymbol.EQUAL;
+                                conP.ConditionValue = Pay.BaseEntry;
+                                conP.Relationship = Relationship.AND;
+                                var resP = parser.Search<IPaymentRequest>(criP);
+                                if (resP.ResultFlag == false) throw new Exception(resP.ResultMessage);
+                                var ReiP = resP.BusinessObjects.FirstOrDefault();
+                                ReiP.Attachments = Pay.Attachments;
+                                ReiP.FinalState = Enumerator.emFinalState.Finish;
+                                ReiP.PayDate = Pay.PayDate;
+                                var secResultPay = parser.Save<IPaymentRequest>(ReiP);
+                                if (secResultPay.ResultFlag == false) { throw new Exception("错误:" + secResultPay.ResultMessage); }
+                                //如果记账公司和收款公司属于内部公司，收款公司无需再申请收款，直接自动生成收款单
+                                var receResult = AutoReceipt(Pay, currentUserId, parser);
+                                if (receResult.RecordCount < 0) throw new Exception(receResult.data.ToString());
+                                break;
                         }
                     }
                     #endregion
@@ -334,6 +442,96 @@ namespace SmartOffice.BusinessLogic
             {
                 RecordCount = 1,
                 data = entity
+            };
+        }
+
+        /// <summary>
+        /// 公司内部自动生成收款单
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <param name="parser"></param>
+        /// <returns></returns>
+        public WebApiResponse AutoReceipt(Payment Entity, int currentUserId, BusinessObjectParser parser)
+        {
+            if (String.IsNullOrEmpty(Entity.BPCode))
+            {
+                return new WebApiResponse
+                {
+                    RecordCount = 0,
+                    data = "收款公司为空"
+                };
+            }
+            var cria = new Criteria();
+            var con = cria.Conditions.New();
+            con.FieldName = "BPCode";
+            con.ConditionType = emConditionType.FieldValue;
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = Entity.BPCode;
+            con.Relationship = Relationship.AND;
+            var searResult1 = parser.Search<IBusinessPartner>(cria);
+            var searResult1B = searResult1.BusinessObjects.First();
+
+            var criB = new Criteria();
+            var conl = criB.Conditions.New();
+            con.FieldName = "ACCode";
+            con.ConditionType = emConditionType.FieldValue;
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = Entity.InvCompanyId;
+            con.Relationship = Relationship.AND;
+            var searResult2 = parser.Search<IAccountingCompany>(cria);
+            var searResult1A = searResult2.BusinessObjects.First();
+            //内部
+            if (searResult1B.BPType == Enumerator.emBPType.BranchOffice)
+            {
+                var collection = new Collection();
+                #region 序列号
+                var serial = new SerialNumberManager();
+                var serialResult = serial.GetDocSerialNumber(collection.ObjectType, parser);
+                if (serialResult.RecordCount == 1)
+                {
+                    collection.DocNum = serialResult.data.ToString();
+                    var saveSerial = serial.SaveDocSerialNumber(parser, collection.ObjectType, collection.DocNum);
+                }
+                #endregion
+                collection.CompanyId = Entity.CompanyId;
+                collection.BaseEntry = Entity.DocEntry.ToString();
+                collection.BaseType = Entity.ObjectType;
+                collection.CreateDate = Convert.ToDateTime(Entity.UpdateDate);
+                collection.CreatorId = Convert.ToInt32(Entity.UpdatorId);
+                collection.DocDate = Entity.DocDate;
+                collection.BPCode = searResult1A.BPCode;//付款公司
+                collection.BPName = searResult1A.BPName;
+                collection.AccountCode = Entity.AccountCode;
+                collection.AccountName = Entity.AccountName;
+                collection.Bank = Entity.Bank;
+                collection.Currency = Entity.Currency;
+                collection.CostTypeCode = Entity.CostTypeCode;
+                collection.CostTypeName = Entity.CostTypeName;
+                collection.CostTypeType = Entity.CostTypeType;
+                collection.ContractEntry = Entity.ContractEntry;
+                collection.ContractCode = Entity.ContractCode;
+                collection.ContractName = Entity.ContractName;
+                collection.ContractTerm = Entity.ContractTerm;
+                collection.PayType = Entity.PayType;
+                collection.Amount = Entity.Amount;
+                //业务伙伴中标记了该业务伙伴的记账公司，所以直接获取业务伙伴的记账公司
+                collection.InvCompanyId = searResult1B.InvCompanyId;//记账公司
+                collection.InvCompanyName = searResult1B.InvCompanyName;
+                //部门
+                collection.InvOrganizationCode = Entity.InvOrganizationCode;
+                collection.InvOrganizationName = Entity.InvOrganizationName;
+                collection.Attachments = Entity.Attachments;
+                //生成的收款单获取对应付款单的备注
+                collection.Remarks = Entity.Remarks;
+                collection.OtherTip = Entity.OtherTip;
+
+                var cm = new CollectionManager();
+                return cm.Save(collection, currentUserId, parser);
+            }
+            return new WebApiResponse
+            {
+                RecordCount = 1,
+                data = null
             };
         }
 

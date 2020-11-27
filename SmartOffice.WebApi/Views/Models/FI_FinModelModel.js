@@ -279,7 +279,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.ActView);
+            }, self.ActView);
+
+            ////是否往来科目
+            //self.CurrentAcco = ko.observable(entity.CurrentAcco);
+            //self.CurrentAcco.subscribe(function (oldValue) {
+            //    //todo
+            //}, self.CurrentAcco, "beforeChange");
+            //self.CurrentAcco.subscribe(function (newValue) {
+            //    if (self.UIStatus() !== undefined) {
+            //        if (self.UIStatus() === "Original") {
+            //            self.UIStatus("Modify");
+            //            self.Status(true);
+            //            myModel.Status(true);
+            //        }
+            //    }
+            //}, self.CurrentAcco);
 
 			//借贷方向
 			self.DeCr = ko.observable(entity.DeCr);

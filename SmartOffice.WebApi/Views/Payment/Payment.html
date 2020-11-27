@@ -17,11 +17,12 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:Payment.Canceled()!=='Yes' -->
-                                <!-- ko if:(Payment.Closed()==='No' && Payment.DocStatus()==='Open'&&Payment.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="text:Payment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
+                                <!-- ko if:(Payment.Closed()==='No' && Payment.DocStatus()==='Open'&&Payment.Canceled()==='No' && Payment.IsJE()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
-                                <!-- ko if:(Payment.Closed()==='Yes' && Payment.DocStatus()==='Close'&&Payment.Canceled()==='No') -->
+                                <!--ko if:( (Payment.IsJE()==='No' && Payment.FinalState() !== 'Finish') || (Payment.IsJE()==='Yes' && !Common.Utilities.isEmpty(Payment.JournalEntry()))  ) -->
+                                <!--未完结 且没记账（初始化状态）|| 在当前页面记账 -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Payment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- ko if:Payment.IsWaitInvoice()==='Yes' && Payment.UIStatus()!=='New' -->
@@ -41,6 +42,9 @@
                                 <!-- ko if: (Payment.Closed()==='Yes' && Payment.DocStatus()==='Close')-->
                                 <span class="label label-success label-tag-lg">已完结</span>
                                 <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- ko if: (Payment.IsJE() ==='Yes')-->
+                                <span class="label label-success label-tag-lg">已记账</span>
                                 <!-- /ko -->
                                 <!--ko if:Payment.ApprovalCount()>=2 -->
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:Payment.ApprovalCount()"></span>次审批</span>
@@ -688,7 +692,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <textarea class="form-control input-xs" rows="3" data-bind="value:Payment.Remarks,valueUpdate:'afterkeydown'" placeholder="凭单备注"></textarea>
+                                                <textarea class="form-control input-xs" rows="3" data-bind="value:Payment.Remarks,disable:true,valueUpdate:'afterkeydown'" placeholder="凭单备注"></textarea>
                                             </div>
                                         </div>
                                     </div>

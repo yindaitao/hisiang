@@ -763,6 +763,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 财务类型号
+        /// </summary>
+        [PropertyMapping(FieldName = "FinModelEntry", DbType = typeof(Int32))]
+        public System.Int32? FinModelEntry
+        {
+            get { return this.GetPropertyValue<System.Int32?>("FinModelEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("FinModelEntry", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

@@ -145,7 +145,12 @@ namespace SmartOffice.Models
         /// 辅助项代码公式
         /// </summary>
         System.String  PrjCodeFrom { get; set; }
-        
+
+        /// <summary>
+        /// 是否往来科目
+        /// </summary>
+        //Enumerator.emYesOrNo CurrentAcco { get; set; }
+
         /// <summary>
         /// 行参考1
         /// </summary>
