@@ -175,8 +175,12 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                             app.message("请输入名称");
                             return false;
                         }
+                        //var arr = [];
                         //for (var i in self.JESetting.JESettingLines()) {
                         //    var obj = self.JESetting.JESettingLines()[i];
+                        //    if (obj.JEType) {
+                        //        console.log("3284t94");
+                        //    }
 
                         //}
                         Common.Utilities.ajax("api/JESetting/Save", ko.toJSON(self.JESetting),
