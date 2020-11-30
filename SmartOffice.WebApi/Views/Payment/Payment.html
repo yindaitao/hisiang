@@ -20,6 +20,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Payment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
                                 <!-- ko if:(Payment.Closed()==='No' && Payment.DocStatus()==='Open'&&Payment.Canceled()==='No' && Payment.IsJE()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                                 <!--ko if:( (Payment.IsJE()==='No' && Payment.FinalState() !== 'Finish') || (Payment.IsJE()==='Yes' && !Common.Utilities.isEmpty(Payment.JournalEntry()))  ) -->
                                 <!--未完结 且没记账（初始化状态）|| 在当前页面记账 -->

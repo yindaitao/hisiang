@@ -638,6 +638,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         myself.ActProj = ko.observable(entity.ActProj);
                                         myself.Final = ko.observable(entity.Final);
                                         myself.FullName = ko.observable(entity.FullName);
+                                        myself.ActFeat = ko.observable(entity.ActFeat);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
