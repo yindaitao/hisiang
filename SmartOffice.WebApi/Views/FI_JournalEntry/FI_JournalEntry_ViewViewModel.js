@@ -864,7 +864,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     conds = conditions;
                                 }
                                 var args = {
-                                    url: "api/Customer/GetRecords",
+                                    url: "api/Customer/GetRecords_NoAu",
                                     isSingle: true,
                                     title: "客户",
                                     searchField: "客户",
@@ -934,7 +934,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         Conditions: conditions
                                     }
                                 };
-                                var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords", criteria);
+                                var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords_NoAu", criteria);
                                 if (response.RecordCount >= 1) {
                                     if (response.RecordCount === 1) {
                                         self.Custom(selectedData.CustCode);
