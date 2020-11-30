@@ -58,6 +58,27 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 获取数据_无权限
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Customer/GetRecords_NoAu")]
+        public WebApiResponse GetCustomer_NoAu(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new CustomerManager();
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取账户信息
         /// </summary>
         /// <param name="request"></param>
