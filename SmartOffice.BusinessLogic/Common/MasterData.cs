@@ -93,49 +93,53 @@ namespace MagicBox.BusinessLogic
                 }
                 #endregion
                 #region 数据
-                
+                PropertyInfo[] propertys = typeof(IDI).GetProperties();
                 foreach (var item in ListDate)
                 {
                     var nDatarow = nTable.NewRow();
                     foreach (var col in paramExtra.EmployeeParamter)
                     {
-                        var valIsEnum = item.PropertiesManager.GetPropertyInfoByFieldName(col.Code).PropertyType;
-                        if (valIsEnum.IsEnum || valIsEnum.Name == "Nullable`1")
-                        {
-                            //var val = item.PropertiesManager.GetPropertyInfoByPropertyName(col.Code);
-                            var aaa = item.PropertiesManager;
-                            var val = item.PropertiesManager.GetPropertyInfoByFieldName(col.Code).PropertyValue;
-                            if (val == null)
-                            {
-                                nDatarow[col.Name] = val == null;
-                                continue;
-                            }
-                            else {
-                                FieldInfo[] fieldsInfo = val.GetType().GetFields();
-                                //var valDescription = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(Enumerator+ "."+ col.emName), val);
-                                foreach (FieldInfo a in fieldsInfo)
+                        foreach (PropertyInfo pi in propertys) {
+                            var c = pi.Name;
+                            object obj = pi.GetValue(item, null);
+                            if (pi.Name == col.Code) {
+                                if (pi.PropertyType.IsEnum || pi.PropertyType.Name == "Nullable`1")
                                 {
-                                    if (a.FieldType.IsEnum || valIsEnum.Name == "Nullable`1")
+                                    string value = obj == null ? null : obj.ToString();
+                                    if (value == null)
                                     {
-                                        if (a.GetCustomAttributes(typeof(DescriptionAttribute), true).Length <= 0 || a.GetCustomAttributes(typeof(DescriptionAttribute), true) == null)
+                                        nDatarow[col.Name] = obj;
+                                        continue;
+                                    }
+                                    else
+                                    {
+                                        FieldInfo[] fieldsInfo = value.GetType().GetFields();
+                                        foreach (FieldInfo a in fieldsInfo)
                                         {
-                                            continue;
-                                        }
-                                        if ((a.GetCustomAttributes(typeof(ValueAttribute), true)[0] as ValueAttribute).Value == (val.GetType().GetField(val.ToString()).GetCustomAttributes(typeof(ValueAttribute), true)[0] as ValueAttribute).Value.ToString().Trim()
-                                        || (a.GetCustomAttributes(typeof(DescriptionAttribute), true)[0] as DescriptionAttribute).Description == (val.GetType().GetField(val.ToString()).GetCustomAttributes(typeof(DescriptionAttribute), true)[0] as DescriptionAttribute).Description.ToString().Trim())
-                                        {
-                                            val = (a.GetCustomAttributes(typeof(DescriptionAttribute), true)[0] as DescriptionAttribute).Description;
-                                            break;
-                                        }
+                                            if (a.FieldType.IsEnum || pi.PropertyType.Name == "Nullable`1")
+                                            {
+                                                if (a.GetCustomAttributes(typeof(DescriptionAttribute), true).Length <= 0 || a.GetCustomAttributes(typeof(DescriptionAttribute), true) == null)
+                                                {
+                                                    continue;
+                                                }
+                                                if ((a.GetCustomAttributes(typeof(ValueAttribute), true)[0] as ValueAttribute).Value == (value.GetType().GetField(value.ToString()).GetCustomAttributes(typeof(ValueAttribute), true)[0] as ValueAttribute).Value.ToString().Trim()
+                                                || (a.GetCustomAttributes(typeof(DescriptionAttribute), true)[0] as DescriptionAttribute).Description == (value.GetType().GetField(value.ToString()).GetCustomAttributes(typeof(DescriptionAttribute), true)[0] as DescriptionAttribute).Description.ToString().Trim())
+                                                {
+                                                    value = (a.GetCustomAttributes(typeof(DescriptionAttribute), true)[0] as DescriptionAttribute).Description;
+                                                    break;
+                                                }
 
+                                            }
+                                        }
+                                        nDatarow[col.Name] = value == null ? "" : value.ToString();
                                     }
                                 }
-                                nDatarow[col.Name] = val == null ? "" : val.ToString();
+                                else
+                                {
+                                    var val = item.PropertiesManager.GetPropertyInfoByFieldName(col.Code).PropertyValue;
+                                    nDatarow[col.Name] = val == null ? "" : val.ToString();
+                                }
                             }
-                        }
-                        else {
-                            var val = item.PropertiesManager.GetPropertyInfoByFieldName(col.Code).PropertyValue;
-                            nDatarow[col.Name] = val == null ? "" : val.ToString();
                         }
                     }
                     nTable.Rows.Add(nDatarow);

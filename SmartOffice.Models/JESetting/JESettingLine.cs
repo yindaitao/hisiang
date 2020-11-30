@@ -96,7 +96,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsLink = true, LinkTable = "JESetting", ShowField = "CompanyId", LeftField = "DocEntry", RightField = "DocEntry")]
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsLink = true, LinkTable = "JESetting", ShowField = "CompanyId", LeftField = "JECode", RightField = "JECode")]
         public System.String CompanyId
         {
             get { return this.GetPropertyValue<System.String>("CompanyId"); }

@@ -403,6 +403,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         app.message(error);
                     });
                 } else {
+                    prepayBalanceflagData(true);
                     return;
                 }
                 
