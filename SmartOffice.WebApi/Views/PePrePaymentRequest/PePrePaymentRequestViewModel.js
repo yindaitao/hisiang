@@ -212,10 +212,7 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                         app.loading(true);
                         //保存前验证
                         {
-                            if (Common.Utilities.isEmpty(self.PePrePaymentRequest.PayType())) {
-                                app.message("请选择支付方式");
-                                return false;
-                            }
+                            
                             //与用友同步的
                             //if (Common.Utilities.isEmpty(self.PePrePaymentRequest.PaymentCode())) {
                             //    app.message("请选择支付方式");
@@ -225,13 +222,25 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                                 app.message("请选择费用类型");
                                 return false;
                             }
+                            if (Common.Utilities.isEmpty(self.PePrePaymentRequest.Amount())) {
+                                app.message("请填写金额");
+                                return false;
+                            }
 
                             if (Common.Utilities.isEmpty(self.PePrePaymentRequest.InvCompanyId())) {
-                                app.message("请选择所属分公司");
+                                app.message("请选择记账公司");
                                 return false;
                             }
                             if (Common.Utilities.isEmpty(self.PePrePaymentRequest.InvOrganizationCode())) {
                                 app.message("请选择所属部门");
+                                return false;
+                            }
+                            if (self.PePrePaymentRequest.Amount() > 0 && Common.Utilities.isEmpty(self.PePrePaymentRequest.PayType())) {
+                                app.message("请选择支付方式");
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.PePrePaymentRequest.BPCode())) {
+                                app.message("请选择收款公司");
                                 return false;
                             }
                         }
@@ -1292,7 +1301,7 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                             Common.Utilities.ajax("api/Initialize/GetInitialize", JSON.stringify(criteria), function (response) {
                                 if (response.RecordCount >= 1) {
                                     conds = [
-                                        { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" },
+                                        //{ FieldName: "BPType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" },
                                         { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
 
                                     ];

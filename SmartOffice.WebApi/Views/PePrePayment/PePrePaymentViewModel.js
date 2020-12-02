@@ -284,23 +284,26 @@ define(['Enumerator', 'PePrePaymentModel', 'WriteOffForPePrePaymentModel', 'Jour
                         app.loading(true);
                         //保存前验证
                         {
-
+                            if (Common.Utilities.isEmpty(self.PePrePayment.CostTypeCode())) {
+                                app.message("请选择费用类型");
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.PePrePayment.InvCompanyId())) {
+                                app.message("请选择记账公司");
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.PePrePayment.InvOrganizationCode())) {
+                                app.message("请选择所属部门");
+                                return false;
+                            }
                             if (self.PePrePayment.Amount() > 0 && self.PePrePayment.PaymentType() !== 'NoNeedPay') {
                                 if (Common.Utilities.isEmpty(self.PePrePayment.PayType())) {
                                     app.message("请选择支付方式");
                                     return false;
                                 }
                             }
-                            if (Common.Utilities.isEmpty(self.PePrePayment.CostTypeCode())) {
-                                app.message("请选择费用类型");
-                                return false;
-                            }
-                            if (Common.Utilities.isEmpty(self.PePrePayment.InvCompanyId())) {
-                                app.message("请选择所属分公司");
-                                return false;
-                            }
-                            if (Common.Utilities.isEmpty(self.PePrePayment.InvOrganizationCode())) {
-                                app.message("请选择所属部门");
+                            if (Common.Utilities.isEmpty(self.PePrePaymentRequest.BPCode())) {
+                                app.message("请选择收款公司");
                                 return false;
                             }
 
