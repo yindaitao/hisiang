@@ -17,13 +17,11 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:Payment.Canceled()!=='Yes' -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="text:Payment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
-                                <!-- ko if:(Payment.Closed()==='No' && Payment.DocStatus()==='Open'&&Payment.Canceled()==='No' && Payment.IsJE()==='No') -->
+                                <!-- ko if:(Payment.Closed()==='No' && Payment.DocStatus()==='Open'&&Payment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
-                                <!--ko if:( (Payment.IsJE()==='No' && Payment.FinalState() !== 'Finish') || (Payment.IsJE()==='Yes' && !Common.Utilities.isEmpty(Payment.JournalEntry()))  ) -->
-                                <!--未完结 且没记账（初始化状态）|| 在当前页面记账 -->
+                                <!-- ko if:(Payment.Closed()==='Yes' && Payment.DocStatus()==='Close'&&Payment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Payment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- ko if:Payment.IsWaitInvoice()==='Yes' && Payment.UIStatus()!=='New' -->
@@ -93,6 +91,24 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <!-- ko if:Payment.ReimbursementType()==='Person' -->
+                                            <div class="col-md-7">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">姓名</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <div class="input-class">
+                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                                   ,bindField:Payment.EmployeePersonName
+                                                                                   ,bindTitle:'姓名'
+                                                                                   ,selectEvent:selectEmployeePersonNameEvent.bind(Payment,Payment,null)
+                                                                                   ,changedEvent:changeEmployeePersonName.bind(Payment,Payment)
+                                                                                   ,enable:OrderDisable()===false">
+                                                        </my-inputselectbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
                                             <div class="col-sm-7" data-bind="visible:Payment.ReimbursementType()==='Share'||Payment.ReimbursementType()==='Other'">
                                                 <div class="col-sm-4 text-right">
                                                     <label class="control-label">分摊类型</label>
@@ -693,7 +709,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <textarea class="form-control input-xs" rows="3" data-bind="value:Payment.Remarks,disable:true,valueUpdate:'afterkeydown'" placeholder="凭单备注"></textarea>
+                                                <textarea class="form-control input-xs" rows="3" data-bind="value:Payment.Remarks,valueUpdate:'afterkeydown'" placeholder="凭单备注"></textarea>
                                             </div>
                                         </div>
                                     </div>
