@@ -175,13 +175,24 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                             app.message("请输入名称");
                             return false;
                         }
-                        //var arr = [];
+                        //self.JESettingLineList = ko.observableArray();
+                        //筛选所有“按比例”的行
                         //for (var i in self.JESetting.JESettingLines()) {
                         //    var obj = self.JESetting.JESettingLines()[i];
-                        //    if (obj.JEType) {
-                        //        console.log("3284t94");
+                        //    if (obj.JEType() === 'Proportion') {
+                        //        self.JESettingLineList.push(self.JESetting.JESettingLines()[i]);
                         //    }
-
+                        //}
+                        //循环然后对比有没有重复
+                        //for (var y in self.JESettingLineList()) {
+                        //    var line = self.JESettingLineList()[y];
+                        //    for (var x in self.JESettingLineList()) {
+                        //        var item = self.JESettingLineList()[x];
+                        //        if (line.ReimbursementTypeName() === item.ReimbursementTypeName() && line.LineNum() !== item.LineNum()) {
+                        //            app.message("请注意：同一个费用名称重复添加，重复列," + line.LineNum() + "和" + item.LineNum());
+                        //            return false;
+                        //        }
+                        //    }
                         //}
                         Common.Utilities.ajax("api/JESetting/Save", ko.toJSON(self.JESetting),
                             //执行成功
@@ -615,7 +626,7 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                                     //if (line.isCashFlow() === 'Yes') {
                                     //    self.showCashFlowEvent(line);
                                     //}
-                                    
+
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据

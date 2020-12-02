@@ -231,6 +231,16 @@ namespace SmartOffice.Models
         /// </summary>
         System.String OtherTip { get; set; }
 
+        /// <summary>
+        /// 私人费用人Id
+        /// </summary>
+        System.String EmployeePersonId { get; set; }
+
+        /// <summary>
+        /// 私人费用人名称
+        /// </summary>
+        System.String EmployeePersonName { get; set; }
+
         #endregion
         #region Collection
 

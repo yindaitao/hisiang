@@ -539,6 +539,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.EnclosureName = request.EnclosureName;
                                     newObj.IsWaitInvoice = request.IsWaitInvoice;
                                     newObj.OtherTip = request.OtherTip;
+                                    newObj.EmployeePersonId = request.EmployeePersonId;
                                     #region 序列号
                                     var serial = new SerialNumberManager();
                                     var serialResult = serial.GetDocSerialNumber("FK", parser);

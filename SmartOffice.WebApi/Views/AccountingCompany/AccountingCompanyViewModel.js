@@ -199,9 +199,23 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                                 if (response.RecordCount >= 1) {
 
                                     Common.Utilities.InitNewObject(myModel.AccountingCompany, response.data, self.AccountingCompany);
-
+                                    //子对象删除行处理
+                                    DeleteDataList2.forEach(function (line) {
+                                        self.BankList().push(line);
+                                    });
+                                    var cacheArr = [];
+                                    $.each(self.BankList(), function (index, data) {
+                                        if (data.UIStatus === "Original" || data.UIStatus === "New") {
+                                            //self.ExpendTypeGridView.deleteRow();
+                                        } else {
+                                            console.log();
+                                            data.UIStatus = "Delete";
+                                            data.Activated = "No";
+                                            cacheArr.push(data);
+                                        }
+                                    });
                                     Common.Utilities.ajax("api/Bank/Save", ko.toJSON(cacheArr), function (response) {
-                                        console.log("保存成功!");
+                                        toastr.success('保存成功!');
                                         app.loading(false);
                                     }, function (error) {
                                         app.message(error);
