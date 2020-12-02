@@ -87,9 +87,11 @@
         <ValidDataType Name="emJEType" Description="记账类型（财务费用发生时）">
           <ValidValue Name="Management" Value="M" Description="管理"/>
           <ValidValue Name="Sale" Value="S" Description="销售"/>
-          <ValidValue Name="NoDividing" Value="N" Description="不分摊"/>
+          <ValidValue Name="Proportion" Value="P" Description="按比例"/>
         </ValidDataType>
       </Field>
+
+      <Field Name="Percentage" Description="比例" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
 
       <Field Name="AcctCode" Description="记账科目代码" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="AcctName" Description="记账科目名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>

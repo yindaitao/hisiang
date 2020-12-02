@@ -78,6 +78,7 @@ define(function () {
 
         var getGridViewFields4JqGrid = function () {
             var tds = $("#gbox_" + self.PmodelId.split('-')[0] + "-jgridTableBody").find("th.ui-th-column,th.ui-th-ltr");//.find(".ui-jqgrid-hdiv").find(".ui-jqgrid-hbox").find(".ui-jqgrid-htable")
+
             var fields = [];
             ko.utils.arrayForEach(tds, function (item, index) {
                 if (!Common.Utilities.isEmpty($(item).attr('data-source'))) {
@@ -88,6 +89,7 @@ define(function () {
                     _field.Name = fieldInfo.Name;
                     _field.emType = fieldInfo.emType;
                     _field.emName = fieldInfo.emName;
+                    _field.IsSEDatetime = fieldInfo.IsSEDatetime;
                     _field.Choosed = ko.observable(false);
                     fields.push(_field);
                     self.dataList.push(_field);

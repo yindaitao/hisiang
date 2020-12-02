@@ -106,6 +106,19 @@ define(['Enumerator', 'CostTypeModel'],
 
             }
 
+            //下拉款值改变时
+            self.selectChange = function (value) {
+                try {
+                    if (value.Type() !== "Share") {
+                        value.ShareType("");
+                    } else {
+                        console.log("不需要清空分摊类型");
+                    }
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
             //选择行
             self.isSelected = ko.computed(function () {
                 return self.CostTypeGridView.isSelected();
@@ -189,7 +202,7 @@ define(['Enumerator', 'CostTypeModel'],
                     }
 
                     var fieldName = columnName.Code;
-              
+
                     self.Conditions.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.CostTypeGridView.dataLoading({

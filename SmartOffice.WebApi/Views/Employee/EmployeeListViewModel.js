@@ -294,7 +294,7 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                         Models: self.EmployeeList,
                         baseObject: null,
                         callback: function () {
-                            self.EmployeeListGridView.refresh();
+                            self.refreshEvent1();
                         }
                     };
                     Common.Utilities.show(args);

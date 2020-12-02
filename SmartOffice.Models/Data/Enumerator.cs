@@ -359,9 +359,9 @@ namespace SmartOffice
             [Description("销售")]
             Sale,
 
-            //[Value("N")]
-            //[Description("不分摊")]
-            //NoDividing,
+            //[Value("P")]
+            //[Description("按比例")]
+            //Proportion,
 
         }
 

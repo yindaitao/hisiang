@@ -317,8 +317,10 @@
                                         <thead>
                                             <tr>
                                                 <th width="30">#</th>
+                                                <th width="50" data-field="LineNum">行号</th>
                                                 <th width="100" data-field="ReimbursementTypeName">费用名称</th>
                                                 <th width="80" data-field="JEType" data-emtype="Yes" data-emname="emJEType">可用</th>
+                                                <!--<th width="80" data-field="AcctCode">比例(百分比)</th>-->
                                                 <th width="80" data-field="AcctCode">记账科目代码</th>
                                                 <th width="280" data-field="AcctName">记账科目名称</th>
                                                 <th width="90" data-field="isCashFlow">现金流</th>
@@ -332,6 +334,7 @@
                                         <tbody data-bind="foreach:JESetting.JESettingLines">
                                             <tr>
                                                 <td width="30" data-bind="text:$index()+1"></td>
+                                                <td width="50" data-bind="text:LineNum"></td>
                                                 <td width="100">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName-'+($index()+1)
                                                                                    ,bindField:ReimbursementTypeName
@@ -345,6 +348,9 @@
                                                     <select class="form-control input-xs"
                                                             data-bind="options:Enumerator.emJEType,optionsText:'Name',optionsValue:'Code',value:JEType" />
                                                 </td>
+                                                <!--<td width="80">
+                                                    <input type="text" class="input-xs" data-bind="value:Percentage,enable:JEType()==='Proportion',valueUpdate:'afterkeydown'">
+                                                </td>-->
                                                 <td width="80">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AcctName-'+($index()+1)
                                                                                    ,bindField:AcctCode

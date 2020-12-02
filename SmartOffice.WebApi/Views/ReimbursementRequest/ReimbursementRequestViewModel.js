@@ -253,7 +253,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        //有的单据总是加载中，原因是子表加载有问题，记得看一下
                         var State = self.ReimbursementRequestLineGridView.loading();
                         var State2 = self.ReimbursementRequestLineGridView2.loading();
                         var State3 = self.ReimbursementRequestLineGridView3.loading();
