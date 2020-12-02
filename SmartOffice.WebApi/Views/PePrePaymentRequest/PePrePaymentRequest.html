@@ -180,8 +180,8 @@
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                            ,bindField:PePrePaymentRequest.BPName
                                            ,bindTitle:'收款公司'
-                                           ,selectEvent:selectBusinessNameEvent.bind(PePrePaymentRequest,PePrePaymentRequest,null)
-                                           ,changedEvent:changeBusinessNameEvent.bind(PePrePaymentRequest,PePrePaymentRequest)
+                                           ,selectEvent:selectBusinessPartnerEvent.bind(PePrePaymentRequest,PePrePaymentRequest,null)
+                                           ,changedEvent:changeBusinessPartnerEvent.bind(PePrePaymentRequest,PePrePaymentRequest)
                                            ,enable:OrderDisable()===false">
                                                 </my-inputselectbox>
                                             </div>
@@ -233,15 +233,15 @@
 
                             <div class="row">
                                 <div class="col-sm-2">
-                                    <label class="control-label">备注</label>
+                                    <label class="control-label">凭单备注</label>
                                 </div>
                                 <div class="col-sm-10">
                                     <div class="col-sm-11">
-                                        <textarea class="form-control input-xs" rows="4" placeholder="备注" data-bind="value:PePrePaymentRequest.Remarks"></textarea>
+                                        <textarea class="form-control input-xs" rows="4" placeholder="凭单备注" data-bind="value:PePrePaymentRequest.Remarks,disable:true"></textarea>
                                     </div>
                                 </div>
                             </div>
-                            <!--<div class="row">
+                            <div class="row">
                                 <div class="col-sm-2">
                                     <label class="control-label">其他提示</label>
                                 </div>
@@ -250,7 +250,7 @@
                                         <textarea class="form-control input-xs" rows="3" placeholder="其他提示" data-bind="value:PePrePaymentRequest.OtherTip"></textarea>
                                     </div>
                                 </div>
-                            </div>-->
+                            </div>
 
                             <hr>
                             <div class="row">
