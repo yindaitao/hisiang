@@ -359,6 +359,10 @@ namespace SmartOffice
             [Description("销售")]
             Sale,
 
+            [Value("P")]
+            [Description("按比例")]
+            Proportion,
+
         }
 
         /// <summary>
@@ -1632,6 +1636,10 @@ namespace SmartOffice
             [Description("付款单")]
             Payment,
 
+            [Value("Cash")]
+            [Description("出纳单")]
+            Cash,
+
             [Value("PettyCash")]
             [Description("备用金")]
             PettyCash,
@@ -1643,6 +1651,10 @@ namespace SmartOffice
             [Value("Collection")]
             [Description("收款单")]
             Collection,
+
+            [Value("PePrePayment")]
+            [Description("预付款单")]
+            PePrePayment,
         }
         /// <summary>
         /// 凭证属性

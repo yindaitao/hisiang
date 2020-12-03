@@ -35,7 +35,7 @@ namespace SmartOffice.Models
         /// 已使用
         /// </summary>
         Enumerator.emYesOrNo  Used { get; set; }
-        
+
         /// <summary>
         /// 负责人/负责团队
         /// </summary>

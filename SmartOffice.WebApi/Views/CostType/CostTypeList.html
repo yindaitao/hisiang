@@ -61,7 +61,8 @@
                                             </td>
                                             <td width="100">
                                                 <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emCostType,optionsText:'Name',optionsValue:'Code',value:Type" />
+                                                        data-bind="options:Enumerator.emCostType,optionsText:'Name',optionsValue:'Code',value:Type
+                                                        ,event: {change: $parent.selectChange.bind($data)}" />
                                             </td>
                                             <td width="100">
                                                 <!-- ko if:Type()==='Share' -->

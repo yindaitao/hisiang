@@ -639,6 +639,7 @@
     <Content Include="Views\LeaveJobRequest\LeaveJobRequestViewModel.js" />
     <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
     <Content Include="Views\Models\BD_AcctPeriodModel.js" />
+    <Content Include="Views\Models\CashModel.js" />
     <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\EveryUserDayScheduleLogModel.js" />
     <Content Include="Views\Models\FI_AccoModel.js" />
@@ -651,6 +652,8 @@
     <Content Include="Views\Models\JESimulationDataModel.js" />
     <Content Include="Views\Models\JournalEntryModel.js" />
     <Content Include="Views\Models\LeaveJobRequestModel.js" />
+    <Content Include="Views\Models\PePrePaymentModel.js" />
+    <Content Include="Views\Models\PePrePaymentRequestModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceRequestModel.js" />
     <Content Include="Views\Models\RemainSalaryHolidayLogModel.js" />
@@ -659,6 +662,7 @@
     <Content Include="Views\Models\ScheduleChangingPlanModel.js" />
     <Content Include="Views\Models\SystemLogModel.js" />
     <Content Include="Views\Models\UsersSystemSettingsModel.js" />
+    <Content Include="Views\Models\WriteOffForPePrePaymentModel.js" />
     <Content Include="Views\Notice\MyNotice.css" />
     <Content Include="Views\Notice\MyNotice.html" />
     <Content Include="Views\Notice\MyNoticeList.html" />
@@ -672,6 +676,16 @@
     <Content Include="Views\Notice\MesNotice.html" />
     <Content Include="Views\Notice\checkNotice.html" />
     <Content Include="Views\Notice\checkNoticeViewModel.js" />
+    <Content Include="Views\PePrePaymentRequest\PePrePaymentRequest.css" />
+    <Content Include="Views\PePrePaymentRequest\PePrePaymentRequest.html" />
+    <Content Include="Views\PePrePaymentRequest\PePrePaymentRequestList.html" />
+    <Content Include="Views\PePrePaymentRequest\PePrePaymentRequestListViewModel.js" />
+    <Content Include="Views\PePrePaymentRequest\PePrePaymentRequestViewModel.js" />
+    <Content Include="Views\PePrePayment\PePrePayment.css" />
+    <Content Include="Views\PePrePayment\PePrePayment.html" />
+    <Content Include="Views\PePrePayment\PePrePaymentList.html" />
+    <Content Include="Views\PePrePayment\PePrePaymentListViewModel.js" />
+    <Content Include="Views\PePrePayment\PePrePaymentViewModel.js" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequest.css" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequest.html" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestList.html" />
@@ -1256,6 +1270,7 @@
     <Compile Include="ApplicationOAuthProvider.cs" />
     <Compile Include="Controllers\AccountingCompanyController.cs" />
     <Compile Include="Controllers\BusinessObjectDateFieldController.cs" />
+    <Compile Include="Controllers\CashController.cs" />
     <Compile Include="Controllers\FI_AccoController.cs" />
     <Compile Include="Controllers\BD_AcctPeriodController.cs" />
     <Compile Include="Controllers\AttendanceRecordController.cs" />
@@ -1280,6 +1295,8 @@
     <Compile Include="Controllers\MagicBox.System\SerialNumberController.cs" />
     <Compile Include="Controllers\MagicBox.System\DataAuthorizationController.cs" />
     <Compile Include="Controllers\MagicBox.System\DepBaseAuthorizationController.cs" />
+    <Compile Include="Controllers\PePrePaymentController.cs" />
+    <Compile Include="Controllers\PePrePaymentRequestController.cs" />
     <Compile Include="Controllers\PropertyController.cs" />
     <Compile Include="Controllers\ProvinceController.cs" />
     <Compile Include="Controllers\EventController.cs" />
@@ -1302,9 +1319,10 @@
     <Compile Include="Controllers\PerformanceController.cs" />
     <Compile Include="Controllers\SystemLogController.cs" />
     <Compile Include="Controllers\UsersSystemSettingsController.cs" />
+    <Compile Include="Controllers\V_PaymentController.cs" />
+    <Compile Include="Controllers\V_CashController.cs" />
     <Compile Include="Controllers\V_FI_AccoController.cs" />
     <Compile Include="Controllers\V_FI_FinModelController.cs" />
-    <Compile Include="Controllers\V_PaymentController.cs" />
     <Compile Include="Controllers\WorkReportController.cs" />
     <Compile Include="Controllers\SalaryBaseItemController.cs" />
     <Compile Include="Controllers\SalaryItemController.cs" />
@@ -1371,6 +1389,7 @@
     <Compile Include="Controllers\ReimbursementController.cs" />
     <Compile Include="Controllers\ReimbursementTypeController.cs" />
     <Compile Include="Controllers\MagicBox.System\WeChatController.cs" />
+    <Compile Include="Controllers\WriteOffForPePrePaymentController.cs" />
     <Compile Include="Download\DownloadResult.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>

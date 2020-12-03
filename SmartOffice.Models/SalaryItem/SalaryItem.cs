@@ -315,7 +315,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 费用类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Name", LeftField = "CostTypeCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Name", LeftField = "CostTypeCode,CompanyId", RightField = "Code,CompanyId")]
         public System.String CostTypeName
         {
             get { return this.GetPropertyValue<System.String>("CostTypeName"); }
@@ -335,7 +335,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "ReimbursementTypeName", LeftField = "ReimbursementTypeCode", RightField = "ReimbursementTypeCode")]
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "ReimbursementTypeName", LeftField = "ReimbursementTypeCode,CompanyId", RightField = "ReimbursementTypeCode,CompanyId")]
         public System.String ReimbursementTypeName
         {
             get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }

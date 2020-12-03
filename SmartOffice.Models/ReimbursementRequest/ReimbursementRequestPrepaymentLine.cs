@@ -8,18 +8,18 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 付款申请分摊指定明细
+    /// 普通报销冲预付款
     /// </summary>
-    public class V_PaymentDividingLine : BusinessObjectBase, IV_PaymentDividingLine
+    public class ReimbursementRequestPrepaymentLine : BusinessObjectBase, IReimbursementRequestPrepaymentLine
     {
         /// <summary>
-        /// 付款申请分摊指定明细
+        /// 普通报销冲预付款
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "PaymentDividingLine")]
+		[PropertyMapping(PropertyType = true, TableName = "ReimbursementRequestPrepaymentLine")]
         public override string TableName
         {
-            get { return "PaymentDividingLine"; }
+            get { return "ReimbursementRequestPrepaymentLine"; }
         }
         #region properties
         
@@ -117,74 +117,74 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 金额
+        /// 基础单据类型
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]
+        public System.String BaseType
+        {
+            get { return this.GetPropertyValue<System.String>("BaseType"); }
+            set { this.SetPropertyValue<System.String>("BaseType", value); }
+        }
+        
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(String))]
+        public System.String BaseEntry
+        {
+            get { return this.GetPropertyValue<System.String>("BaseEntry"); }
+            set { this.SetPropertyValue<System.String>("BaseEntry", value); }
+        }
+        
+        /// <summary>
+        /// 还款金额
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
-        public System.Decimal? Amount
+        public System.Decimal Amount
         {
-            get { return this.GetPropertyValue<System.Decimal?>("Amount"); }
-            set { this.SetPropertyValue<System.Decimal?>("Amount", value); }
+            get { return this.GetPropertyValue<System.Decimal>("Amount"); }
+            set { this.SetPropertyValue<System.Decimal>("Amount", value); }
         }
-        
+
         /// <summary>
-        /// 数量
+        ///上次余额（是指的本次冲销之前这笔预付款的余额）
         /// </summary>
-        [PropertyMapping(FieldName = "Count", DbType = typeof(Int32))]
-        public System.Int32? Count
+        [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal), IsLink = true, LinkTable = "PePrePayment", ShowField = "OpenAmount", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.Decimal OpenAmount
         {
-            get { return this.GetPropertyValue<System.Int32?>("Count"); }
-            set { this.SetPropertyValue<System.Int32?>("Count", value); }
+            get { return this.GetPropertyValue<System.Decimal>("OpenAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("OpenAmount", value); }
         }
-        
+
         /// <summary>
-        /// 所属部门Id
+        /// 预付款总额
         /// </summary>
-        [PropertyMapping(FieldName = "InvOrganizationCode", DbType = typeof(String))]
-        public System.String InvOrganizationCode
+        [PropertyMapping(FieldName = "TotalAmount", DbType = typeof(Decimal), IsLink = true, LinkTable = "PePrePayment", ShowField = "Amount", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.Decimal TotalAmount
         {
-            get { return this.GetPropertyValue<System.String>("InvOrganizationCode"); }
-            set { this.SetPropertyValue<System.String>("InvOrganizationCode", value); }
+            get { return this.GetPropertyValue<System.Decimal>("TotalAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("TotalAmount", value); }
         }
         
         /// <summary>
-        /// 所属部门名称
-        /// </summary>
-        [PropertyMapping(FieldName = "InvOrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvOrganizationCode", RightField = "Code")]
-        public System.String InvOrganizationName
-        {
-            get { return this.GetPropertyValue<System.String>("InvOrganizationName"); }
-            set { this.SetPropertyValue<System.String>("InvOrganizationName", value); }
-        }
-        
-        /// <summary>
-        /// 分摊人Id
-        /// </summary>
-        [PropertyMapping(FieldName = "EmployeeId", DbType = typeof(String))]
-        public System.String EmployeeId
-        {
-            get { return this.GetPropertyValue<System.String>("EmployeeId"); }
-            set { this.SetPropertyValue<System.String>("EmployeeId", value); }
-        }
-        
-        /// <summary>
-        /// 分摊人名称
-        /// </summary>
-        [PropertyMapping(FieldName = "EmployeeName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeeId", RightField = "EmployeeId")]
-        public System.String EmployeeName
-        {
-            get { return this.GetPropertyValue<System.String>("EmployeeName"); }
-            set { this.SetPropertyValue<System.String>("EmployeeName", value); }
-        }
-        
-        /// <summary>
-        /// 发生日期
+        /// 付款日期
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "DocDate", DbType = typeof(DateTime))]
-        public System.DateTime? DocDate
+        [PropertyMapping(FieldName = "PrepaymentDate", DbType = typeof(DateTime), IsLink = true, LinkTable = "PePrePayment", ShowField = "CreateDate", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.DateTime PrepaymentDate
         {
-            get { return this.GetPropertyValue<System.DateTime?>("DocDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("DocDate", value); }
+            get { return this.GetPropertyValue<System.DateTime>("PrepaymentDate"); }
+            set { this.SetPropertyValue<System.DateTime>("PrepaymentDate", value); }
+        }
+        
+        /// <summary>
+        /// 预付款原因
+        /// </summary>
+        [PropertyMapping(FieldName = "PrepaymentReason", DbType = typeof(String), IsLink = true, LinkTable = "PePrePayment", ShowField = "Remarks", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String PrepaymentReason
+        {
+            get { return this.GetPropertyValue<System.String>("PrepaymentReason"); }
+            set { this.SetPropertyValue<System.String>("PrepaymentReason", value); }
         }
         
         /// <summary>
@@ -237,12 +237,12 @@ namespace SmartOffice.Models
         
         #endregion
         /// <summary>
-        /// 付款申请分摊指定明细构造函数
+        /// 普通报销冲预付款构造函数
         /// </summary>
-        public V_PaymentDividingLine()
+        public ReimbursementRequestPrepaymentLine()
         {
             
-            this.ObjectType = "Payment";
+            this.ObjectType = "ReimbursementRequest";
         }
     }
 }

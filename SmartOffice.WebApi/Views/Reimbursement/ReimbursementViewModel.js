@@ -40,9 +40,13 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
             self.ReimbursementLineGridView2 = new MagicBox.GridView();
             //列表3【分摊明细】
             self.ReimbursementLineGridView3 = new MagicBox.GridView();
+            //列表4【冲预付款子表】
+            self.ReimbursementLineGridView4 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
+            //预付款余额
+            self.prepayBalance = ko.observable(0);
 
             self.isWaitInvoiceUploadFlag = ko.observable(false);
 
@@ -63,7 +67,10 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                 //冲销明细
                 writeOffBorrowTotal: ko.observable(0),
                 //还款金额
-                writeOffAmountTotal: ko.observable(0)
+                writeOffAmountTotal: ko.observable(0),
+                //冲销明细
+                writeOffPrepayment: ko.observable(0),
+                writeOffPrepaymentTotal: ko.observable(0)
             }
 
             var flagData = ko.observable(false);
@@ -101,6 +108,15 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             models: self.Reimbursement.ReimbursementDividingLines,
                         });
 
+                        //gridView4 初始化【冲预付款】
+                        self.ReimbursementLineGridView4.initializer({
+                            objectName: "ReimbursementLineGridView4",
+                            tableId: self.modelId + "-gridview4",
+                            isNavigator: false,
+                            model: myModel.ReimbursementPrepaymentLine,
+                            models: self.Reimbursement.ReimbursementPrepaymentLines,
+                        });
+
                     }
 
                     /*-------------------------------------------------------------*/
@@ -114,7 +130,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                         var State = self.ReimbursementLineGridView.loading();
                         var State2 = self.ReimbursementLineGridView2.loading();
                         var State3 = self.ReimbursementLineGridView3.loading();
-                        if (flagData() === true && State === false && State2 === false && State3 === false) {
+                        var State4 = self.ReimbursementLineGridView4.loading();
+                        if (flagData() === true && State === false && State2 === false && State3 === false && State4 === false) {
                             if (self.Reimbursement.Canceled() === "Yes"//单据已取消
                                 || self.Reimbursement.DocStatus() === "Close"//单据已关闭
                                 || self.Reimbursement.IsJE() === 'Yes' //已记账
@@ -155,6 +172,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             self.sum.costQtyTotal(0);
                             self.sum.writeOffBorrowTotal(0);
                             self.sum.writeOffAmountTotal(0);
+                            self.sum.writeOffPrepayment(0);
+                            self.sum.writeOffPrepaymentTotal(0);
 
                             //费用明细
                             for (var i in self.Reimbursement.ReimbursementLines()) {
@@ -193,6 +212,15 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 }
                             }
 
+                            //冲预付款
+                            for (var i in self.Reimbursement.ReimbursementPrepaymentLines()) {
+                                var line = self.Reimbursement.ReimbursementPrepaymentLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.writeOffPrepayment((self.sum.writeOffPrepayment() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
+                                    self.sum.writeOffPrepaymentTotal((self.sum.writeOffPrepaymentTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                }
+                            }
+
                             //if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() === 'NoNeedPay') {
                             //    app.message("需要支付的金额不为零，不能选择无需支付");
                             //    self.Reimbursement.PaymentType("");
@@ -206,7 +234,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
 
                             self.Reimbursement.ReimbursementAmount(self.sum.costAmountTotal());
                             self.Reimbursement.WriteOffAmount(self.sum.writeOffAmountTotal());
-                            self.Reimbursement.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
+                            self.Reimbursement.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal() - self.sum.writeOffPrepaymentTotal()).Digits2());
 
                             //回写状态
                             self.Reimbursement.UIStatus(uiStatus);
@@ -606,6 +634,122 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                     }
                 };
 
+                //gridview(冲销明细)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList4 = [];
+
+                    //添加行
+                    self.newLineEvent4 = function () {
+                        try {
+                            var InvCompanyId = self.Reimbursement.InvCompanyId();
+                            var BPCode = self.Reimbursement.BPCode();
+                            var conds = [
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: InvCompanyId, Relationship: "AND" },
+                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: BPCode, Relationship: "AND" },
+                            ];
+                            var args = {
+                                url: "api/PePrePayment/GetOpenPrepayList",
+                                isSingle: false,
+                                title: "未清的预付款单",
+                                searchField: "名称",
+                                primaryKey: "DocEntry",
+                                init: {
+                                    fields: [
+                                        { name: "DocEntry", description: "预付款单号", width: 100 },
+                                        { name: "CreateDate", description: "付款日期", width: 80 },
+                                        { name: "Amount", description: "预付款金额", width: 100 },
+                                        { name: "OpenAmount", description: "未清金额", width: 100 },
+                                        { name: "Remarks", description: "付款用途", width: 100 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ObjectType = ko.observable(entity.ObjectType);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.CreateDate = ko.observable(entity.CreateDate);
+                                    myself.Amount = ko.observable(entity.Amount);
+                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                    myself.Remarks = ko.observable(entity.Remarks);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedDatas) {
+                                    selectedDatas.forEach(function (selectedData) {
+                                        console.log(selectedData);
+                                        var amount = 0;
+                                        if (self.Reimbursement.ReimbursementAmount() <= selectedData.OpenAmount && self.Reimbursement.ReimbursementPrepaymentLines().length === 0) {
+                                            amount = self.Reimbursement.ReimbursementAmount();
+                                        } else {
+                                            if (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal() > selectedData.OpenAmount) {
+                                                amount = selectedData.OpenAmount;
+                                            } else if (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal() <= selectedData.OpenAmount) {
+                                                amount = (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal()).Digits2();
+                                            }
+                                        }
+                                        self.ReimbursementLineGridView4.addRow({
+                                            DocEntry: self.Reimbursement.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementPrepaymentLines().concat(DeleteDataList4)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementPrepaymentLines().concat(DeleteDataList4)),
+                                            BaseType: selectedData.ObjectType,
+                                            BaseEntry: selectedData.DocEntry,
+                                            TotalAmount: selectedData.Amount,
+                                            OpenAmount: selectedData.OpenAmount,
+                                            Amount: amount,
+                                            PrepaymentDate: selectedData.CreateDate,
+                                            PrepaymentReason: selectedData.Remarks,
+                                            UIStatus: "New"
+                                        }, false, {
+                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
+                                                if (line.OpenAmount() < newValue) {
+                                                    app.message("本次还款金额不能大于未还的金额");
+                                                    line.Amount(line.AmountOldValue);
+                                                    return false;
+                                                }
+                                                console.log(newValue);
+                                                return true;
+                                            }
+                                        });
+                                    });
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent4 = function () {
+                        try {
+                            var line = self.ReimbursementLineGridView4.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList4.push(line);
+                                self.Reimbursement.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.ReimbursementLineGridView4.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
 
                 //gridview(分摊明细)添加行删除行处理
                 {
@@ -685,6 +829,26 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 Models: self.BorrowList,
                                 baseObject: value,
                                 BaseForm: 'Borrow',
+                            };
+                            Common.Utilities.show(args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //打开订单详情模块
+                    self.showPepre = function (value) {
+                        try {
+                            app.loading(true);
+                            var args = {
+                                app: app,
+                                Method: "Base",
+                                BusinessObjectName: "PePrePayment",
+                                BusinessObjectType: requirejs('PePrePaymentViewModel'),
+                                html: "Views/PePrePayment/PePrePayment.html",
+                                Models: self.PePrePaymentist,
+                                baseObject: value,
+                                BaseForm: 'PePrePayment',
                             };
                             Common.Utilities.show(args);
                         } catch (e) {
@@ -2084,7 +2248,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                     selectedCallBack: function (selectedData) {
                                         line.ReimbursementTypeCode(selectedData.ReimbursementTypeCode);
                                         line.ReimbursementTypeName(selectedData.ReimbursementTypeName);
-
+                                        if (self.Reimbursement.ReimbursementLines().length > 1) {
+                                            self.changeReim(line);
+                                        }
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -2125,8 +2291,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                     if (response.RecordCount === 1) {
                                         line.ReimbursementTypeCode(response.data[0].ReimbursementTypeCode);
                                         line.ReimbursementTypeName(response.data[0].ReimbursementTypeName);
-                                    } else {
-                                        self.selectedReimbursementTypeNameEvent(line, conditions);
+                                        if (self.Reimbursement.ReimbursementLines().length > 1) {
+                                            self.changeReim(line);
+                                        }
                                     }
                                 } else {
                                     line.ReimbursementTypeCode(null);
@@ -2138,6 +2305,15 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 app.message(e);
                             } finally {
                                 app.loading(false);
+                            }
+                        }
+                        //费用名称改变时统一
+                        self.changeReim = function (line) {
+                            if (self.Reimbursement.ReimbursementLines().length > 1) {
+                                for (var m in self.Reimbursement.ReimbursementLines()) {
+                                    self.Reimbursement.ReimbursementLines()[m].ReimbursementTypeCode(line.ReimbursementTypeCode());
+                                    self.Reimbursement.ReimbursementLines()[m].ReimbursementTypeName(line.ReimbursementTypeName());
+                                }
                             }
                         }
                     }

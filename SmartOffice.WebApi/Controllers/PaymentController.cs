@@ -108,26 +108,5 @@ namespace SmartOffice.Controllers
             }
         }
 
-        /// <summary>
-        /// 获取需要付款的单据
-        /// </summary>
-        /// <param name="Entity"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/Payment/GetOpenOrder")]
-        public WebApiResponse GetOpenOrder(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new PaymentManager();
-                return manager.GetOpenOrder(request , CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
     }
 }

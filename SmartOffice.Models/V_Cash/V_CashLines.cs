@@ -7,14 +7,14 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 发票信息集合
+    /// 付款明细集合
     /// </summary>
-    public class PaymentRequestLines : BusinessObjectListBase<IPaymentRequest, PaymentRequestLine>, IPaymentRequestLines
+    public class V_CashLines : BusinessObjectListBase<IV_Cash, V_CashLine>, IV_CashLines
     {
         /// <summary>
-        /// 发票信息集合构造函数
+        /// 付款明细集合构造函数
         /// </summary>
-        public PaymentRequestLines(IPaymentRequest parent)
+        public V_CashLines(IV_Cash parent)
             : base(parent)
         {
 
@@ -22,9 +22,9 @@ namespace SmartOffice.Models
         /// <summary>
         /// 创建对象
         /// </summary>
-        public override PaymentRequestLine New()
+        public override V_CashLine New()
         {
-            var line = new PaymentRequestLine();
+            var line = new V_CashLine();
             this.Add(line);
             return line;
         }
@@ -36,9 +36,9 @@ namespace SmartOffice.Models
             get
             {
                 var ralation = new Dictionary<string, string>();
-
+				
                 ralation.Add("DocEntry", "DocEntry");
-
+				
                 return ralation;
             }
         }

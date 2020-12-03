@@ -55,10 +55,15 @@ namespace MagicBox.Models
         /// 查询名称
         /// </summary>
         System.String  QueryString { get; set; }
-        
+
+        /// <summary>
+        /// 是否传回外部
+        /// </summary>
+        MagicBoxEnumerator.emYesOrNo IsPostBackExternal { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 审批阶段-行集合
         /// </summary>

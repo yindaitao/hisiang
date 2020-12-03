@@ -333,7 +333,7 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
-        /// 费用类型Code
+        /// /// 费用类型Code
         /// </summary>
         [PropertyMapping(FieldName = "CostTypeCode", DbType = typeof(String))]
         public System.String CostTypeCode
@@ -572,10 +572,10 @@ namespace SmartOffice.Models
         /// 税率
         /// </summary>
         [PropertyMapping(FieldName = "VatRate", DbType = typeof(Decimal))]
-        public System.Decimal VatRate
+        public System.Decimal? VatRate
         {
-            get { return this.GetPropertyValue<System.Decimal>("VatRate"); }
-            set { this.SetPropertyValue<System.Decimal>("VatRate", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("VatRate"); }
+            set { this.SetPropertyValue<System.Decimal?>("VatRate", value); }
         }
 
         /// <summary>
@@ -610,7 +610,7 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
-        /// 附件
+        /// 发票附件
         /// </summary>
         [PropertyMapping(FieldName = "Enclosure", DbType = typeof(String))]
         public System.String Enclosure
@@ -620,7 +620,7 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
-        /// 附件名称
+        /// 发票附件名称
         /// </summary>
         [PropertyMapping(FieldName = "EnclosureName", DbType = typeof(String))]
         public System.String EnclosureName
@@ -638,6 +638,26 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsWaitInvoice"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsWaitInvoice", value); }
+        }
+
+        /// <summary>
+        /// 私人费用人Id
+        /// </summary>
+        [PropertyMapping(FieldName = "EmployeePersonId", DbType = typeof(String))]
+        public System.String EmployeePersonId
+        {
+            get { return this.GetPropertyValue<System.String>("EmployeePersonId"); }
+            set { this.SetPropertyValue<System.String>("EmployeePersonId", value); }
+        }
+
+        /// <summary>
+        /// 私人费用人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "EmployeePersonName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeePersonId", RightField = "EmployeeId")]
+        public System.String EmployeePersonName
+        {
+            get { return this.GetPropertyValue<System.String>("EmployeePersonName"); }
+            set { this.SetPropertyValue<System.String>("EmployeePersonName", value); }
         }
 
         /// <summary>
@@ -689,6 +709,15 @@ namespace SmartOffice.Models
         #region Collection
 
         /// <summary>
+        /// 付款申请明细集合
+        /// </summary>
+        private IPaymentRequestDetailLines _PaymentRequestDetailLines;
+        /// <summary>
+        /// 付款申请明细集合
+        /// </summary>
+        public IPaymentRequestDetailLines PaymentRequestDetailLines { get { return _PaymentRequestDetailLines; } }
+
+        /// <summary>
         /// 付款申请分摊指定明细集合
         /// </summary>
         private IPaymentRequestDividingLines _PaymentRequestDividingLines;
@@ -703,6 +732,9 @@ namespace SmartOffice.Models
         /// </summary>
         public PaymentRequest()
         {
+
+            _PaymentRequestDetailLines = new PaymentRequestDetailLines(this);
+            base.SetPropertyValue<IPaymentRequestDetailLines>("PaymentRequestDetailLines", _PaymentRequestDetailLines);
 
             _PaymentRequestDividingLines = new PaymentRequestDividingLines(this);
             base.SetPropertyValue<IPaymentRequestDividingLines>("PaymentRequestDividingLines", _PaymentRequestDividingLines);

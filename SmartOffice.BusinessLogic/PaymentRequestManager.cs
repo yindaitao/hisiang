@@ -118,16 +118,24 @@ namespace SmartOffice.BusinessLogic
             {
                 ReimbursementTypeNAME = "工会会费";
             }
+            var PersonName = "";
+            if (!string.IsNullOrEmpty(entity.EmployeePersonId))
+            {
+                PersonName = " - " + entity.EmployeePersonName;
+            }
+            else
+            {
+                PersonName = "";
+            }
             //审核内容
             var content = $@"{approveCount}付款申请：{entity.DocEntry.ToString()};
 付款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
 收款公司：{entity.BPName}
 费用类型：{entity.CostTypeName}
-报销类型：{ReimbursementTypeNAME}
+报销类型：{ReimbursementTypeNAME}  {PersonName}
 支付方式：{PayTypeName}  
 需支付金额：{entity.Amount.ToString()}
-其他提示：{entity.Remarks}
-凭单备注：{entity.OtherTip}
+备注：{entity.Remarks} - {entity.OtherTip}
 申请人：{creator}
 记账公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
 提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}

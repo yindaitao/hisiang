@@ -21,6 +21,8 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
             //收款核销
             self.JESetting = new myModel.JESetting({});
 
+            self.JESettingList = ko.observableArray();
+
             //有需要保存的数据
             self.isSave = myModel.Status;
 
@@ -94,14 +96,66 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                                 app.loading(true);
                             }
                         });
+
+                        
                     }
 
-
+                    //TODO
+                    //监控子表集合
+                    {
+                        //判断
+                        ko.computed(function () {
+                            self.JESetting.JESettingLines().forEach(function (line) {
+                                console.log(" line computed JESettingLines");
+                                if (line.UIStatus() !== "Delete") {
+                                    line.JEType.subscribe(function (newValue) {
+                                        self.watch(line);
+                                    }, self.JEType);
+                                    line.Percentage.subscribe(function (newValue) {
+                                        self.watch(line);
+                                    }, self.Percentage);
+                                    line.ReimbursementTypeCode.subscribe(function (newValue) {
+                                        self.watch(line);
+                                    }, self.ReimbursementTypeCode);
+                                }
+                            });
+                        });
+                    }
                 }
                 catch (e) {
                     app.message(e);
                 }
             };
+            //判断同费用名称是否有不同记账类型；判断同费用名称按比例是否超过一百
+            self.watch = function(line){
+                if (line.JEType() === "Proportion") {
+                    //当前费用名称 不能有其他类型
+                    for (var i = 0; i < self.JESetting.JESettingLines().length; i++) {
+                        var item = self.JESetting.JESettingLines()[i];
+                        if (item.ReimbursementTypeCode() === line.ReimbursementTypeCode()
+                            && item.JEType() !== "Proportion"
+                        ) {
+                            app.message("此费用名称已存在销售或管理，不能设置按比例，行号:" + (i + 1));
+                            return;
+                        }
+                    }
+                    //比例总和不得超过100
+                    //当前费用名称 不能有其他类型
+                    var PTotal = 0;
+                    for (var i = 0; i < self.JESetting.JESettingLines().length; i++) {
+                        var item = self.JESetting.JESettingLines()[i];
+                        if (item.ReimbursementTypeCode() === line.ReimbursementTypeCode()
+                            && item.JEType() === "Proportion"
+                        ) {
+                            PTotal = Number(PTotal) + Number(item.Percentage());
+                            if (PTotal > 100) {
+                                app.message("比例总和超过一百");
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -173,6 +227,25 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                             app.message("请输入名称");
                             return false;
                         }
+                        //self.JESettingLineList = ko.observableArray();
+                        //筛选所有“按比例”的行
+                        //for (var i in self.JESetting.JESettingLines()) {
+                        //    var obj = self.JESetting.JESettingLines()[i];
+                        //    if (obj.JEType() === 'Proportion') {
+                        //        self.JESettingLineList.push(self.JESetting.JESettingLines()[i]);
+                        //    }
+                        //}
+                        //循环然后对比有没有重复
+                        //for (var y in self.JESettingLineList()) {
+                        //    var line = self.JESettingLineList()[y];
+                        //    for (var x in self.JESettingLineList()) {
+                        //        var item = self.JESettingLineList()[x];
+                        //        if (line.ReimbursementTypeName() === item.ReimbursementTypeName() && line.LineNum() !== item.LineNum()) {
+                        //            app.message("请注意：同一个费用名称重复添加，重复列," + line.LineNum() + "和" + item.LineNum());
+                        //            return false;
+                        //        }
+                        //    }
+                        //}
                         Common.Utilities.ajax("api/JESetting/Save", ko.toJSON(self.JESetting),
                             //执行成功
                             function (response) {
@@ -605,7 +678,7 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                                     //if (line.isCashFlow() === 'Yes') {
                                     //    self.showCashFlowEvent(line);
                                     //}
-                                    
+
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据

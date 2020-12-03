@@ -86,6 +86,11 @@
     <Compile Include="BacklogManager.cs" />
     <Compile Include="AuthorityManager.cs" />
     <Compile Include="BusinessObjectDateFieldManager.cs" />
+    <Compile Include="Common\PePreobj.cs" />
+    <Compile Include="PePrePaymentManager.cs" />
+    <Compile Include="PePrePaymentRequestManager.cs" />
+    <Compile Include="V_PaymentManager.cs" />
+    <Compile Include="CashManager.cs" />
     <Compile Include="Common\DataTableExtensions.cs" />
     <Compile Include="FI_AccoManager.cs" />
     <Compile Include="BD_AcctPeriodManager.cs" />
@@ -131,9 +136,9 @@
     <Compile Include="PerformanceManager.cs" />
     <Compile Include="SystemLogManager.cs" />
     <Compile Include="UsersSystemSettingsManager.cs" />
+    <Compile Include="V_CashManager.cs" />
     <Compile Include="V_FI_AccoManager.cs" />
     <Compile Include="V_FI_FinModelManager.cs" />
-    <Compile Include="V_PaymentManager.cs" />
     <Compile Include="WorkReportManager.cs" />
     <Compile Include="SalaryBaseItemManager.cs" />
     <Compile Include="SalaryItemManager.cs" />
@@ -219,6 +224,7 @@
     <Compile Include="ReimbursementManager.cs" />
     <Compile Include="MagicBox.System\CompanyManager.cs" />
     <Compile Include="ReimbursementTypeManager.cs" />
+    <Compile Include="WriteOffForPePrePaymentManager.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

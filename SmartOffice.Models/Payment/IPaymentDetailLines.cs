@@ -7,9 +7,9 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 发票信息集合
+    /// 付款单明细集合
     /// </summary>
-    public interface IPaymentRequestLines : IBusinessObjectListBaseT<PaymentRequestLine>
+    public interface IPaymentDetailLines : IBusinessObjectListBaseT<PaymentDetailLine>
     {
     }
 }
