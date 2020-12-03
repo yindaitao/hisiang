@@ -452,7 +452,7 @@ var Enumerator = {
     emJEType: ko.observableArray([
         { Code: "Management", Value: "M", Name: "管理", },
         { Code: "Sale", Value: "S", Name: "销售", },
-        //{ Code: "Proportion", Value: "P", Name: "按比例", },
+        { Code: "Proportion", Value: "P", Name: "按比例", },
     ]),
 
     //余额方向

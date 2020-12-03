@@ -359,9 +359,9 @@ namespace SmartOffice
             [Description("销售")]
             Sale,
 
-            //[Value("P")]
-            //[Description("按比例")]
-            //Proportion,
+            [Value("P")]
+            [Description("按比例")]
+            Proportion,
 
         }
 

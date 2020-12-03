@@ -31,10 +31,10 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emJEType? JEType { get; set; }
 
-        ///// <summary>
-        ///// 比例
-        ///// </summary>
-        //System.Decimal Percentage { get; set; }
+        /// <summary>
+        /// 比例
+        /// </summary>
+        System.Decimal Percentage { get; set; }
 
         /// <summary>
         /// 记账科目代码
