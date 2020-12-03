@@ -122,6 +122,11 @@ namespace MagicBox.BusinessLogic
             con.FieldName = "WechatOpenID_MP";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = OpenId;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "Activated";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "Y";
             var parser = new BusinessObjectParser();
             var result = parser.Search<IUser>(cri);
             if (result.ResultFlag)
