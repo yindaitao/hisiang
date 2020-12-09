@@ -124,15 +124,15 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<Enumerator.emJEType?>("JEType", value); }
         }
 
-        ///// <summary>
-        ///// 比例
-        ///// </summary>
-        //[PropertyMapping(FieldName = "Percentage", DbType = typeof(Decimal))]
-        //public System.Decimal Percentage
-        //{
-        //    get { return this.GetPropertyValue<System.Decimal>("Percentage"); }
-        //    set { this.SetPropertyValue<System.Decimal>("Percentage", value); }
-        //}
+        /// <summary>
+        /// 比例
+        /// </summary>
+        [PropertyMapping(FieldName = "Percentage", DbType = typeof(Decimal))]
+        public System.Decimal Percentage
+        {
+            get { return this.GetPropertyValue<System.Decimal>("Percentage"); }
+            set { this.SetPropertyValue<System.Decimal>("Percentage", value); }
+        }
 
         /// <summary>
         /// 记账科目代码

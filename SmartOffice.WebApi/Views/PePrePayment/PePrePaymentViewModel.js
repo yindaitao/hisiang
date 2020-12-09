@@ -302,7 +302,7 @@ define(['Enumerator', 'PePrePaymentModel', 'WriteOffForPePrePaymentModel', 'Jour
                                     return false;
                                 }
                             }
-                            if (Common.Utilities.isEmpty(self.PePrePaymentRequest.BPCode())) {
+                            if (Common.Utilities.isEmpty(self.PePrePayment.BPCode())) {
                                 app.message("请选择收款公司");
                                 return false;
                             }
