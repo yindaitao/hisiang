@@ -139,8 +139,8 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             self.sum.AmountBeforeVatTotal(0);
                             self.sum.AmountVatTotal(0);
 
-                            self.sum.costAmountTotal(self.Payment.Amount());
-                            self.sum.costQtyTotal(1);
+                            //self.sum.costAmountTotal(self.Payment.Amount());
+                            //self.sum.costQtyTotal(1);
 
                             //费用明细
                             for (var i in self.Payment.PaymentDetailLines()) {
