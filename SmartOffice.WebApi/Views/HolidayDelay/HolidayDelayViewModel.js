@@ -93,9 +93,16 @@ define(['Enumerator', 'HolidayDelayModel'],
                     {
                         //获取为休完的年假
                         ko.computed(function () {
+                            console.log(options.Method);
+                            console.log(self.HolidayDelay.Approve());
+                            console.log(self.HolidayDelay.UIStatus());
                             if (options.Method === 'New' || (self.HolidayDelay.Approve() === 'No' && self.HolidayDelay.UIStatus() === 'Orignal')) {
                                 if (!Common.Utilities.isEmpty(self.HolidayDelay.Days())) {
-                                    Common.Utilities.ajax("api/HolidayType/GetRestDays", "01", function (res) {
+                                    var entity = {
+                                        HolidayType: "01",
+                                        UserId: app.user.userId()
+                                    }
+                                    Common.Utilities.ajax("api/HolidayType/GetRestDays", ko.toJSON(entity), function (res) {
                                         if (res.RecordCount > 0) {
                                             if (self.HolidayDelay.Days() > res.data.restDays) {
                                                 app.message("您的可延期年假只剩" + res.data.restDays + "天");
