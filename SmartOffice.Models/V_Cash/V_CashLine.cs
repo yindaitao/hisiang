@@ -34,6 +34,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 行号
+        /// </summary>
+        [PropertyMapping(FieldName = "LineNum", DbType = typeof(Int32), IsUnionKey = true)]
+        public System.Int32 LineNum
+        {
+            get { return this.GetPropertyValue<System.Int32>("LineNum"); }
+            set { this.SetPropertyValue<System.Int32>("LineNum", value); }
+        }
+
+        /// <summary>
         /// 基础单据
         /// </summary>
         [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(String))]

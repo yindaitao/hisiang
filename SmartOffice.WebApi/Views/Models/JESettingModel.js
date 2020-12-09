@@ -159,20 +159,20 @@ define([], function () {
                 }
             }, self.JEType);
 
-            ////比例(记账类型选择按比例时)
-            //self.Percentage = ko.observable(entity.Percentage);
-            //self.Percentage.subscribe(function (oldValue) {
-            //    //todo
-            //}, self.Percentage, "beforeChange");
-            //self.Percentage.subscribe(function (newValue) {
-            //    if (self.UIStatus() !== undefined) {
-            //        if (self.UIStatus() === "Original") {
-            //            self.UIStatus("Modify");
-            //            self.Status(true);
-            //            myModel.Status(true);
-            //        }
-            //    }
-            //}, self.Percentage);
+            //比例(记账类型选择按比例时)
+            self.Percentage = ko.observable(entity.Percentage);
+            self.Percentage.subscribe(function (oldValue) {
+                //todo
+            }, self.Percentage, "beforeChange");
+            self.Percentage.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Percentage);
 
             //记账科目代码
             self.AcctCode = ko.observable(entity.AcctCode);

@@ -96,14 +96,66 @@ define(['Enumerator', 'JESettingModel', 'JESettingCashFlowViewModel'],
                                 app.loading(true);
                             }
                         });
+
+                        
                     }
 
-
+                    //TODO
+                    //监控子表集合
+                    {
+                        //判断
+                        ko.computed(function () {
+                            self.JESetting.JESettingLines().forEach(function (line) {
+                                console.log(" line computed JESettingLines");
+                                if (line.UIStatus() !== "Delete") {
+                                    line.JEType.subscribe(function (newValue) {
+                                        self.watch(line);
+                                    }, self.JEType);
+                                    line.Percentage.subscribe(function (newValue) {
+                                        self.watch(line);
+                                    }, self.Percentage);
+                                    line.ReimbursementTypeCode.subscribe(function (newValue) {
+                                        self.watch(line);
+                                    }, self.ReimbursementTypeCode);
+                                }
+                            });
+                        });
+                    }
                 }
                 catch (e) {
                     app.message(e);
                 }
             };
+            //判断同费用名称是否有不同记账类型；判断同费用名称按比例是否超过一百
+            self.watch = function(line){
+                if (line.JEType() === "Proportion") {
+                    //当前费用名称 不能有其他类型
+                    for (var i = 0; i < self.JESetting.JESettingLines().length; i++) {
+                        var item = self.JESetting.JESettingLines()[i];
+                        if (item.ReimbursementTypeCode() === line.ReimbursementTypeCode()
+                            && item.JEType() !== "Proportion"
+                        ) {
+                            app.message("此费用名称已存在销售或管理，不能设置按比例，行号:" + (i + 1));
+                            return;
+                        }
+                    }
+                    //比例总和不得超过100
+                    //当前费用名称 不能有其他类型
+                    var PTotal = 0;
+                    for (var i = 0; i < self.JESetting.JESettingLines().length; i++) {
+                        var item = self.JESetting.JESettingLines()[i];
+                        if (item.ReimbursementTypeCode() === line.ReimbursementTypeCode()
+                            && item.JEType() === "Proportion"
+                        ) {
+                            PTotal = Number(PTotal) + Number(item.Percentage());
+                            if (PTotal > 100) {
+                                app.message("比例总和超过一百");
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
 
             //关闭
             self.closing = function (data, event) {
