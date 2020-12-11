@@ -363,27 +363,37 @@
                                     <div class="row text-right">
                                         <div class="col-sm-6">
                                             <div class="col-sm-3">
-                                                <label class="control-label">公司电话</label>
+                                                <label class="control-label">联系人</label>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <input class="form-control input-text input-xs" type="text" placeholder="联系人" data-bind="value:Customer.CntPerson,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="col-sm-3">
+                                                <label class="control-label">电话</label>
                                             </div>
                                             <div class="col-sm-9">
                                                 <input class="form-control input-text input-xs" type="text" placeholder="公司电话" data-bind="value:Customer.Tel,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
-                                        <div class="col-sm-6">
+                                    </div>
+                                    <div class="row text-right">
+                                        <div class="col-sm-7">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">网站</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input class="form-control input-text input-xs" type="text" placeholder="网站" data-bind="value:Customer.SiteWeb,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-5">
                                             <div class="col-sm-3">
-                                                <label class="control-label">电子邮件</label>
+                                                <label class="control-label">邮箱</label>
                                             </div>
                                             <div class="col-sm-9">
                                                 <input class="form-control input-text input-xs" type="text" placeholder="电子邮件" data-bind="value:Customer.Email,valueUpdate:'afterkeydown'" />
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-1">
-                                            <label class="control-label">网站</label>
-                                        </div>
-                                        <div class="col-sm-11">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="网站" data-bind="value:Customer.SiteWeb,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                     <div class="row">
@@ -408,6 +418,9 @@
                                 </div>
                                 <div class="col-sm-5">
                                     <div class="row">
+                                        <div class="col-sm-3">
+                                            <button type="button" class="btn btn-info btn-xs" data-bind="click:showCompanyOpenInfo">查看企业信息</button>
+                                        </div>
                                         <div class="col-sm-4 col-sm-offset-1">
 
                                             <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
@@ -417,7 +430,7 @@
                                             </my-inputcheckbox>
 
                                         </div>
-                                        <div class="col-sm-3 col-sm-offset-4">
+                                        <div class="col-sm-3 col-sm-offset-1">
 
                                             <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
@@ -819,13 +832,13 @@
                                                                             </my-upload>
                                                                         </div>
                                                                     </div>
-                                                                        <!-- /ko -->
-                                                                        <!--ko if:Common.Utilities.isEmpty(UploadRoute())===false -->
-                                                                        <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                                    <!-- /ko -->
+                                                                    <!--ko if:Common.Utilities.isEmpty(UploadRoute())===false -->
+                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
                                                                                                 bindFileName:UploadName,
                                                                                                 bindFilePath:UploadRoute">
-                                                                        </my-fileuri>
-                                                                        <!-- /ko -->
+                                                                    </my-fileuri>
+                                                                    <!-- /ko -->
                                                                 </td>
 
 
