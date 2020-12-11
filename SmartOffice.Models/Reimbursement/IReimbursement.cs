@@ -297,6 +297,11 @@ namespace SmartOffice.Models
         System.String PaymentAco { get; set; }
 
         /// <summary>
+        /// 付款
+        /// </summary>
+        Enumerator.emYesOrNo IsPayment { get; set; }
+
+        /// <summary>
         /// 财务类型号
         /// </summary>
         System.Int32? FinModelEntry { get; set; }
