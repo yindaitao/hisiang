@@ -17,17 +17,18 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:Reimbursement.Canceled()!=='Yes' -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:PaymentEvent">付 款</button>
                                 <!--ko if:( (Reimbursement.IsJE()==='No' && Reimbursement.FinalState() !== 'Finish') || (Reimbursement.IsJE()==='Yes' && !Common.Utilities.isEmpty(Reimbursement.JournalEntry()))  ) -->
                                 <!--未完结 且没记账（初始化状态）|| 在当前页面记账 -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Reimbursement.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>
                                 <!--<span data-bind="text:Reimbursement.FinalState()"></span>-->
                                 <!-- /ko -->
                                 <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No' && Reimbursement.IsJE()==='No') -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave && Reimbursement.IsPayment() !== 'Yes'">保 存</button>
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:Reimbursement.IsPayment() !== 'Yes'">作废</button>
                                 <!-- /ko -->
                                 <!--ko if:Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No' && (Reimbursement.Amount() === 0 || Reimbursement.PayType() === 'NoPayment') --><!--只有需支付金额为0或者支付方式选择了“无需支付”的时候才能点击完结-->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent,enable:Reimbursement.IsPayment() !== 'Yes'">完 结</button>
                                 <!-- /ko -->
                                 <!-- ko if:(Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close'&&Reimbursement.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
