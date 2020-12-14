@@ -520,9 +520,9 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                     app.loading(false);
                                     if (options.callback) {
                                         console.log(options.callback);
-                                        
+
                                         options.callback();
-                                        
+
                                     }
                                 }
                                 else {
@@ -1023,6 +1023,13 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                     }
                 }
 
+                //查看企业公开的信息
+                self.showCompanyOpenInfo = function () {
+                    var result = Common.Utilities.ajaxAsync("api/Customer/ShowCompanyOpenInfo", self.Customer.CustName());
+                    console.log(result);
+                    var url = "https://aiqicha.baidu.com/company_detail_" + result.data;
+                    window.open(url, "_black");
+                }
             }
 
             //漏斗事件
