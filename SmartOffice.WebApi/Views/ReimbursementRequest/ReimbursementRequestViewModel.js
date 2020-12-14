@@ -552,6 +552,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     return false;
                                 }
                             }
+                            if (self.ReimbursementRequest.IsRepaymentPrepay() === "Yes") {
+                                if (self.ReimbursementRequest.ReimbursementRequestPrepaymentLines().length <= 0) {
+                                    app.message("请添加冲预付款明细");
+                                    return false;
+                                }
+                            }
                         }
                         //验证明细内容-报销明细
                         {
