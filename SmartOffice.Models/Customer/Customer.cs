@@ -591,9 +591,19 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Introduction"); }
             set { this.SetPropertyValue<System.String>("Introduction", value); }
         }
-        
+
         /// <summary>
-        /// 公司电话
+        /// 联系人
+        /// </summary>
+        [PropertyMapping(FieldName = "CntPerson", DbType = typeof(String))]
+        public System.String CntPerson
+        {
+            get { return this.GetPropertyValue<System.String>("CntPerson"); }
+            set { this.SetPropertyValue<System.String>("CntPerson", value); }
+        }
+
+        /// <summary>
+        /// 电话
         /// </summary>
         [PropertyMapping(FieldName = "Tel", DbType = typeof(String))]
         public System.String Tel

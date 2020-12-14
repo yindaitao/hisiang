@@ -1561,8 +1561,23 @@ define([], function () {
 					}
 				}
 			}, self.Introduction);
-			
-			//公司电话
+
+			//联系人
+			self.CntPerson = ko.observable(entity.CntPerson);
+			self.CntPerson.subscribe(function (oldValue) {
+				//todo
+			}, self.CntPerson, "beforeChange");
+			self.CntPerson.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CntPerson);
+
+			//电话
 			self.Tel = ko.observable(entity.Tel);
 			self.Tel.subscribe(function (oldValue) {
 				//todo
