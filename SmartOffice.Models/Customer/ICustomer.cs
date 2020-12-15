@@ -250,9 +250,14 @@ namespace SmartOffice.Models
         /// 公司简介
         /// </summary>
         System.String  Introduction { get; set; }
-        
+
         /// <summary>
-        /// 公司电话
+        /// 联系人
+        /// </summary>
+        System.String CntPerson { get; set; }
+
+        /// <summary>
+        /// 电话
         /// </summary>
         System.String  Tel { get; set; }
         

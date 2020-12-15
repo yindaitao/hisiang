@@ -14,6 +14,7 @@
                 <div class="viewform-body">
                     <div class="ApprovalTemplate-frame">
                         <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                        <button type="button" class="btn btn-default" data-bind="click:copyEvent,enable:isSave()===false&&ApprovalTemplate.UIStatus()!=='New'">复 制</button>
                         <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
                         <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
 

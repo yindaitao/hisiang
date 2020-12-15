@@ -2,6 +2,7 @@
 using MagicBox.Common.WebApi;
 using MagicBox.Core;
 using MagicBox.Log;
+using MagicBox.Models;
 using SmartOffice.Models;
 using System;
 
@@ -24,6 +25,15 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.BusinessObjectName = "HolidayDelay";
                 flowEntity.BusinessObjectType = "HolidayDelayViewModel";
                 flowEntity.BusienssObjectHtml = "Views/HolidayDelay/HolidayDelay.html";
+                var content = $@"年假延期申请：{diEntity.DocEntry}
+申请人员：{diEntity.Creator}
+截止时间：{diEntity.StopDate.ToString("yyyy-MM-dd")}
+延期事由:{diEntity.Cause}
+天数：{diEntity.Days}
+备注：{diEntity.Remarks}
+申请日期：{diEntity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}
+    ";
+                flowEntity.RequestContent = content;
             }
             catch (Exception ex)
             {
@@ -41,6 +51,100 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse Save(HolidayDelay entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
+            #region HR 首次作废需要回滚剩余假期年假数量
+            if (entity.UIStatus == Enumerator.emUIStatus.Modify && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.ISHRCancel == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.ApproveStatus == MagicBox.Core.Data.Enumerator.emApproveStatus.Approved)
+            {
+                //查询请假类型是否带薪
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.DocEntry;
+                var ret = parser.Search<HolidayDelay>(cri);
+                if (!ret.ResultFlag)
+                {
+                    throw new Exception("查询原始单据异常," + ret.ResultMessage.ToString());
+                }
+                if (ret.BusinessObjects == null || ret.BusinessObjects[0] == null || ret.BusinessObjects.Count <= 0)
+                {
+                    throw new Exception("查不到该条年假延期单据");
+                }
+                var __Entity = ret.BusinessObjects[0];
+                if (__Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No && __Entity.ISHRCancel == MagicBox.Core.Data.Enumerator.emYesOrNo.No)
+                {
+                    #region 累加假期剩余量,先查询，更新数据再保存
+                    cri = new Criteria();
+                    con = cri.Conditions.New();
+                    con.FieldName = "UserId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = entity.CreatorId;
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "Year";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = DateTime.Now.Year.ToString();
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "HolidayType";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = "01";
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = entity.CompanyId;
+                    var retRSHT = parser.Search<RemainSalaryHolidayLog>(cri);
+                    if (!retRSHT.ResultFlag)
+                    {
+                        throw new Exception("查询剩余假期数量异常," + retRSHT.ResultMessage.ToString());
+                    }
+                    if (retRSHT.BusinessObjects == null || retRSHT.BusinessObjects[0] == null || retRSHT.BusinessObjects.Count <= 0)
+                    {
+                        throw new Exception("查询不到[" + entity.Creator + "]年假的剩余假期");
+                    }
+                    var __RSHTEntity = retRSHT.BusinessObjects[0];
+
+                    __RSHTEntity.RemainNum = __RSHTEntity.RemainNum + entity.Days;
+                    __RSHTEntity.UIStatus = Enumerator.emUIStatus.Modify;
+                    var retInfoRSHT = parser.Save<RemainSalaryHolidayLog>(__RSHTEntity);
+                    if (!retInfoRSHT.ResultFlag)
+                    {
+                        throw new Exception("回滚假期剩余量失败," + retInfoRSHT.ResultMessage.ToString());
+                    }
+                    #endregion
+                }
+
+
+            }
+            #endregion
+            #region HR作废需要更新审批记录表的状态
+            if (entity.UIStatus == Enumerator.emUIStatus.Modify && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.ISHRCancel == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+            {
+                //查询审批记录
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "BusinessOrderNo";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.DocEntry;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "BusinessType";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.ObjectType;
+                var result = parser.Search<ApprovalNote>(cri);
+                if (!result.ResultFlag)
+                {
+                    throw new Exception("没有找到审批记录," + result.ResultMessage.ToString());
+                }
+                var __EntityApprove = result.BusinessObjects[0];
+                result.BusinessObjects[0].Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                var retInfo = parser.Save<ApprovalNote>(__EntityApprove);
+                if (!retInfo.ResultFlag)
+                {
+                    throw new Exception("审批记录更新失败," + retInfo.ResultMessage.ToString());
+                }
+            }
+            #endregion
             SaveInApprove(parser, entity, currentUserId);
             return new WebApiResponse()
             {

@@ -2279,6 +2279,21 @@ define([], function () {
                 }
             }, self.PaymentAco);
 
+            //付款
+            self.IsPayment = ko.observable(entity.IsPayment);
+            self.IsPayment.subscribe(function (oldValue) {
+                //todo
+            }, self.IsPayment, "beforeChange");
+            self.IsPayment.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.IsPayment);
+
             //财务类型号
             self.FinModelEntry = ko.observable(entity.FinModelEntry);
             self.FinModelEntry.subscribe(function (oldValue) {

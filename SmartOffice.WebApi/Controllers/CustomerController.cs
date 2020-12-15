@@ -5,6 +5,7 @@ using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
 using System.Web.Http;
+using System.Linq;
 
 namespace SmartOffice.Controllers
 {
@@ -141,6 +142,51 @@ namespace SmartOffice.Controllers
             }
         }
 
+        /// <summary>
+        /// 验证是否有请求数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [Route("api/Customer/ShowCompanyOpenInfo")]
+        [HttpPost]
+        public WebApiResponse ShowCompanyOpenInfo([FromBody] string companyName)
+        {
+            try
+            {
+                var url = $"https://aiqicha.baidu.com/s/a?q={System.Web.HttpUtility.UrlEncode(companyName).ToUpper()}&t=0&p=1&s=1&o=0";
+                var json = MagicBox.Common.WebApi.WebApiMethod.GetMethod(url);
+                try
+                {
+                    var obj = Newtonsoft.Json.JsonConvert.DeserializeObject<aiqicha>(json);
+                    return new WebApiResponse
+                    {
+                        RecordCount = 1,
+                        data = obj.data.resultList.FirstOrDefault().pid
+                    };
+                }
+                catch
+                {
+                    throw new Exception("企业信息不存在");
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        internal class aiqicha
+        {
+            public aiqicha_data data { get; set; }
+        }
+        internal class aiqicha_data
+        {
+            public IList<aiqicha_data_result> resultList { get; set; }
+        }
+        internal class aiqicha_data_result
+        {
+            public string pid { get; set; }
+        }
     }
-    
+
 }

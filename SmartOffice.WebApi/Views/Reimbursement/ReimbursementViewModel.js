@@ -135,6 +135,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             if (self.Reimbursement.Canceled() === "Yes"//单据已取消
                                 || self.Reimbursement.DocStatus() === "Close"//单据已关闭
                                 || self.Reimbursement.IsJE() === 'Yes' //已记账
+                                || self.Reimbursement.IsPayment() === 'Yes'
                             ) {
                                 self.OrderDisable(true);
                             } else {
@@ -293,6 +294,38 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
 
             //事件处理
             {
+                //锁单
+                self.PaymentEvent = function () {
+                    
+                    app.message("是否确定已付款？", "YesNo", function (result) {
+                        if (result) {
+                            self.Reimbursement.IsPayment("Yes");
+                            self.Reimbursement.UpdatorId(app.user.userId());
+                            self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
+                            self.Reimbursement.UIStatus("Modify");
+                            Common.Utilities.ajax("api/Reimbursement/Save", ko.toJSON(self.Reimbursement),
+                                //执行成功
+                                function (response) {
+                                    if (response.RecordCount >= 1) {
+
+                                        dataloading(response.data.DocEntry);
+                                        toastr.success('保存成功!');
+                                        app.loading(false);
+                                    }
+                                    else {
+                                        app.message(response.data);
+                                    }
+                                },
+                                //执行错误
+                                function (e) {
+                                    app.message(e);
+                                }
+                            );
+                        } else {
+                            toastr.error("付款失败");
+                        }
+                    });
+                };
 
                 //删除事件
                 self.cancelEvent = function () {
