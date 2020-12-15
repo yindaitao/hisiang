@@ -398,7 +398,37 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Attachment);
+            }, self.Attachment);
+
+            //是否HR作废
+            self.ISHRCancel = ko.observable(entity.ISHRCancel);
+            self.ISHRCancel.subscribe(function (oldValue) {
+                //todo
+            }, self.ISHRCancel, "beforeChange");
+            self.ISHRCancel.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ISHRCancel);
+
+            //HR作废理由
+            self.HRCancelReason = ko.observable(entity.HRCancelReason);
+            self.HRCancelReason.subscribe(function (oldValue) {
+                //todo
+            }, self.HRCancelReason, "beforeChange");
+            self.HRCancelReason.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.HRCancelReason);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
