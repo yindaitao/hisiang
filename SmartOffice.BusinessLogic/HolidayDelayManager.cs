@@ -25,6 +25,15 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.BusinessObjectName = "HolidayDelay";
                 flowEntity.BusinessObjectType = "HolidayDelayViewModel";
                 flowEntity.BusienssObjectHtml = "Views/HolidayDelay/HolidayDelay.html";
+                var content = $@"年假延期申请：{diEntity.DocEntry}
+申请人员：{diEntity.Creator}
+截止时间：{diEntity.StopDate.ToString("yyyy-MM-dd")}
+延期事由:{diEntity.Cause}
+天数：{diEntity.Days}
+备注：{diEntity.Remarks}
+申请日期：{diEntity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}
+    ";
+                flowEntity.RequestContent = content;
             }
             catch (Exception ex)
             {
