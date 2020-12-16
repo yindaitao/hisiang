@@ -136,9 +136,41 @@ namespace SmartOffice.BusinessLogic
             var result = parser.Search<ICustomer>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var Customer = result.BusinessObjects.FirstOrDefault();
-            if (Customer != null&&Customer.CustCode!= entity.CustCode) throw new Exception("客户名称重复，请检查");
-            
+            if (Customer != null && Customer.CustCode != entity.CustCode) throw new Exception("客户名称重复，请检查");
+
             //throw new NotImplementedException();
+        }
+
+
+        /// <summary>
+        /// 根据当前用户获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse SaveList(List<Customer> entities, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                foreach (var entity in entities)
+                {
+                    var result = base.Save(entity, currentUserId, parser);
+                    if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = "successfully"
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
         }
 
         /// <summary>
@@ -181,7 +213,7 @@ namespace SmartOffice.BusinessLogic
 
             //    return new WebApiResponse() { data = "无数据" };
             //}
-            
+
             return new WebApiResponse() { RecordCount = tab.Rows.Count, data = tab };
         }
 
