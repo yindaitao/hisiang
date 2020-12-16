@@ -18,5 +18,13 @@ namespace SmartOffice.WindowsServices.U8.Tests
             voucher.Run();
             Assert.Fail();
         }
+
+        [TestMethod()]
+        public void PushJE2U8Test()
+        {
+            Voucher voucher = new Voucher();
+            voucher.PushJE2U8(688);
+            Assert.Fail();
+        }
     }
 }

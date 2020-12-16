@@ -258,6 +258,7 @@ namespace SmartOffice.BusinessLogic
                         }
                         var Bro_Molde = result_Bro.BusinessObjects.FirstOrDefault();
                         Bro_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        Bro_Molde.JournalEntry = entity.DocEntry.ToString();
                         var jeLine_Bro = entity.FI_JournalEntry_Lines.Where(s => s.LineRef4 == "KM_CXKM()");
                         if (jeLine_Bro.Count() > 0)//有冲销科目，回写借款单
                         {
@@ -275,6 +276,7 @@ namespace SmartOffice.BusinessLogic
                         }
                         var Pe_Molde = result_Pe.BusinessObjects.FirstOrDefault();
                         Pe_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        Pe_Molde.JournalEntry = entity.DocEntry.ToString();
                         var jeLine_Pe = entity.FI_JournalEntry_Lines.Where(s => s.LineRef4 == "KM_CXKM()");
                         if (jeLine_Pe.Count() > 0)//有冲销科目，回写借款单
                         {
