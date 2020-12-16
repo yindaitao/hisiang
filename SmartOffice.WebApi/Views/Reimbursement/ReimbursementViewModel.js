@@ -234,7 +234,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             console.log(self.Reimbursement.UIStatus());
 
                             self.Reimbursement.ReimbursementAmount(self.sum.costAmountTotal());
-                            self.Reimbursement.WriteOffAmount(self.sum.writeOffAmountTotal());
+                            self.Reimbursement.WriteOffAmount((self.sum.writeOffAmountTotal() + self.sum.writeOffPrepaymentTotal()).Digits2());
                             self.Reimbursement.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal() - self.sum.writeOffPrepaymentTotal()).Digits2());
 
                             //回写状态

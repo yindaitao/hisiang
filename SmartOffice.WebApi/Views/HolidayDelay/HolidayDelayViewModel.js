@@ -48,10 +48,10 @@ define(['Enumerator', 'HolidayDelayModel', 'DataAuthorizationModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://根据单据号加载
                                 {
                                     var criteria = {
-                                        type: "Search",
+                                        type: !Common.Utilities.isEmpty(options.Method) ? options.Method : "Search",
                                         Parameter: {
                                             Conditions: [
                                                 { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
