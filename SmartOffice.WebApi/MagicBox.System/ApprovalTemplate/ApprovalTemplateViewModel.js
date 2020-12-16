@@ -43,7 +43,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    if (options.Method !== "New") {
+                    if (options.Method === "Search") {
                         var criteria = {
                             type: "Search",
                             Parameter: {
@@ -222,6 +222,40 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                     }, function (e) {
                         app.message(e);
                     });
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            //复制功能
+            //复制
+            self.copyEvent = function () {
+                try {
+                    self.ApprovalTemplate.UIStatus("New");
+                    //直接给Code赋值，因为如果Code是空，到后端接口会报错
+                    var date = (new Date()).format("yyyy-MM-dd-HH-mm-ss-fff");
+                    date = date.replace(/-/g, "");
+                    self.ApprovalTemplate.Code(date);
+                    self.ApprovalTemplate.CreatorId(app.user.userId());
+                    self.ApprovalTemplate.Creator(app.user.userName());
+                    self.ApprovalTemplate.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                    //如果不清除这三个字段，复制出来的单据会获取到被复制的单据的修改时间，修改人
+                    self.ApprovalTemplate.Updator("");
+                    self.ApprovalTemplate.UpdatorId("");
+                    self.ApprovalTemplate.UpdateDate("");
+
+                    self.ApprovalTemplate.CompanyId(app.user.company());
+                    self.ApprovalTemplate.CompanyName(app.user.companyname());
+
+                    for (var i = 0; i < self.ApprovalTemplate.ApprovalTemplateOriginators().length; i++) {
+                        var line = self.ApprovalTemplate.ApprovalTemplateOriginators()[i];
+                        line.UIStatus("New");
+                    }
+                    for (var i = 0; i < self.ApprovalTemplate.ApprovalTemplateStages().length; i++) {
+                        var line = self.ApprovalTemplate.ApprovalTemplateStages()[i];
+                        line.UIStatus("New");
+                    }
+
                 } catch (e) {
                     app.message(e);
                 }

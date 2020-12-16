@@ -234,7 +234,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             console.log(self.Reimbursement.UIStatus());
 
                             self.Reimbursement.ReimbursementAmount(self.sum.costAmountTotal());
-                            self.Reimbursement.WriteOffAmount(self.sum.writeOffAmountTotal());
+                            self.Reimbursement.WriteOffAmount((self.sum.writeOffAmountTotal() + self.sum.writeOffPrepaymentTotal()).Digits2());
                             self.Reimbursement.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal() - self.sum.writeOffPrepaymentTotal()).Digits2());
 
                             //回写状态
@@ -296,40 +296,35 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
             {
                 //锁单
                 self.PaymentEvent = function () {
-                    self.Reimbursement.IsPayment("Yes");
-                    self.Reimbursement.UpdatorId(app.user.userId());
-                    self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
-                    self.Reimbursement.UIStatus("Modify");
-                    Common.Utilities.ajax("api/Reimbursement/Save", ko.toJSON(self.Reimbursement),
-                        //执行成功
-                        function (response) {
-                            if (response.RecordCount >= 1) {
+                    
+                    app.message("是否确定已付款？", "YesNo", function (result) {
+                        if (result) {
+                            self.Reimbursement.IsPayment("Yes");
+                            self.Reimbursement.UpdatorId(app.user.userId());
+                            self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
+                            self.Reimbursement.UIStatus("Modify");
+                            Common.Utilities.ajax("api/Reimbursement/Save", ko.toJSON(self.Reimbursement),
+                                //执行成功
+                                function (response) {
+                                    if (response.RecordCount >= 1) {
 
-                                dataloading(response.data.DocEntry);
-                                if (callback) {
-                                    callback();
-                                }
-                                if (options.Method === "Search") {
-                                    if (options.callback) {
-                                        options.callback();
+                                        dataloading(response.data.DocEntry);
+                                        toastr.success('保存成功!');
+                                        app.loading(false);
                                     }
+                                    else {
+                                        app.message(response.data);
+                                    }
+                                },
+                                //执行错误
+                                function (e) {
+                                    app.message(e);
                                 }
-                                else {
-                                    options.Models.splice(0, 0, new myModel.Borrow(response.data));
-                                    self.isSave(false);
-                                }
-                                toastr.success('保存成功!');
-                                app.loading(false);
-                            }
-                            else {
-                                app.message(response.data);
-                            }
-                        },
-                        //执行错误
-                        function (e) {
-                            app.message(e);
+                            );
+                        } else {
+                            toastr.error("付款失败");
                         }
-                    );
+                    });
                 };
 
                 //删除事件

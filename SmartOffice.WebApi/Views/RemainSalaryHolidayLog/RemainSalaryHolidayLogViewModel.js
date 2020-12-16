@@ -436,7 +436,7 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
                                 app.message("请选择查询依据的字段名称");
                                 return;
                             }
-
+                            conds.push({ FieldName: "Year", Operation: "CONTAIN", ConditionValue: self.currentYear(), Relationship: "AND" });
                             conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" });
 
                         }

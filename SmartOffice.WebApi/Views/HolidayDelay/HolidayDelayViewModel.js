@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        HolidayDelayModel: "Views/Models/HolidayDelayModel"
+        HolidayDelayModel: "Views/Models/HolidayDelayModel",
+        DataAuthorizationModel: "MagicBox.System/Models/DataAuthorizationModel"
     }
 });
-define(['Enumerator', 'HolidayDelayModel'],
-    function (Enumerator, HolidayDelayModel) {
+define(['Enumerator', 'HolidayDelayModel', 'DataAuthorizationModel'],
+    function (Enumerator, HolidayDelayModel, DataAuthorizationModel) {
         var HolidayDelayViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -19,6 +20,12 @@ define(['Enumerator', 'HolidayDelayModel'],
             var myModel = new HolidayDelayModel();
             //收款核销
             self.HolidayDelay = new myModel.HolidayDelay({});
+
+            //数据权限
+            var myDataAuthor = new DataAuthorizationModel();
+
+            //数据权限对象
+            self.DataAuthorization = new myDataAuthor.DataAuthorization({});
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -41,10 +48,10 @@ define(['Enumerator', 'HolidayDelayModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://根据单据号加载
                                 {
                                     var criteria = {
-                                        type: "Search",
+                                        type: !Common.Utilities.isEmpty(options.Method) ? options.Method : "Search",
                                         Parameter: {
                                             Conditions: [
                                                 { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
@@ -59,6 +66,7 @@ define(['Enumerator', 'HolidayDelayModel'],
                                     }, function (error) {
                                         throw error;
                                     });
+                                    self.ValidateDataAuthorization();
                                 }
                                 break;
                         }
@@ -96,6 +104,9 @@ define(['Enumerator', 'HolidayDelayModel'],
                             console.log(options.Method);
                             console.log(self.HolidayDelay.Approve());
                             console.log(self.HolidayDelay.UIStatus());
+                            if ((self.HolidayDelay.ISHRCancel() === "Yes" || self.HolidayDelay.Canceled() === "Yes") && self.HolidayDelay.UIStatus() === "Modify") {
+                                return;
+                            }
                             if (options.Method === 'New' || (self.HolidayDelay.Approve() === 'No' && self.HolidayDelay.UIStatus() === 'Orignal')) {
                                 if (!Common.Utilities.isEmpty(self.HolidayDelay.Days())) {
                                     var entity = {
@@ -123,6 +134,36 @@ define(['Enumerator', 'HolidayDelayModel'],
                     app.message(e);
                 }
             };
+
+            /*HR作废*/
+            {
+                self.ValidateDataAuthorization = function () {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "HolidayDelay", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            Common.Utilities.InitNewObject(myDataAuthor.DataAuthorization, response.data[0], self.DataAuthorization);
+                        }
+                    }, function (error) {
+                        throw error;
+                    });
+                };
+                self.APIController = function (obj) {
+                    self[obj()]();
+                };
+                self.HRCancel = function () {
+                    self.HolidayDelay.ISHRCancel("Yes");
+                    self.cancelEvent();
+                };
+            }
 
             //关闭
             self.closing = function (data, event) {
