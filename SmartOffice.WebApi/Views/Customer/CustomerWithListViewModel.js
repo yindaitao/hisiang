@@ -80,88 +80,15 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                 app.CustomerWithListClose(args);
             };
 
-
-            //打开订单详情模块
-            self.showDetail = function (value) {
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        Method: "Search",
-                        BusinessObjectName: "Customer",
-                        BusinessObjectType: CustomerViewModel,
-                        html: "Views/Customer/Customer.html",
-                        Models: self.CustomerList,
-                        baseObject: value,
-                        callback: function () {
-                            self.CustomerListGridView.refresh();
-                        }
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
             /*=========================================================*/
-
-            //删除事件
-            self.deleteEvent = function () {
-                try {
-                    app.loading(true);
-                    //获取选中行的 DocEntry
-                    var Customer = self.CustomerListGridView.selectedRow;
-                    Customer.UIStatus("Delete");
-                    Common.Utilities.ajax("/api/Customer/Save", ko.toJSON(Customer), function (response) {
-                        if (response.RecordCount >= 1) {
-
-                            //gridView 加载数据
-                            self.CustomerListGridView.dataLoading({
-                                url: "api/Customer/GetRecords",
-                                model: myCustomerModel.Customer,
-                                models: self.CustomerList,
-                                data: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: self.Conditions,
-                                },
-                            });
-                        }
-                        else {
-                            throw response.data;
-                        }
-                    }, function (e) {
-                        app.message(e);
-                    });
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
-            //添加事件
-            self.newEvent = function () {
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        BusinessObjectName: "Customer",
-                        BusinessObjectType: CustomerViewModel,
-                        html: "Views/Customer/Customer.html",
-                        Method: "New",//New And Search
-                        Models: self.CustomerList,
-                        baseObject: null,
-                        callback: function () {
-                            self.CustomerListGridView.refresh();
-                        }
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            }
 
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
+                    if (Common.Utilities.isEmpty(fieldValue)) {
+                        app.message("请输入查询的条件");
+                        return;
+                    }
                     var conds = [];
                     if (!Common.Utilities.isEmpty(fieldValue)) {
                         if (Common.Utilities.isEmpty(columnName.Code)) {
@@ -222,8 +149,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
             //添加指派人
             self.ContactNewWithEvent = function () {
                 try {
-                    var line = self.CustomerListGridView.selectedRow;
-                    if (Common.Utilities.isEmpty(line)) {
+                    if (self.selectedList().length <= 0) {
                         app.message("未选中任何行");
                         return;
                     }
@@ -231,7 +157,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                         { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
                     ];
-  
+
                     var args = {
                         url: "api/User/GetUsers",
                         isSingle: true,
@@ -259,30 +185,21 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                         selectedCallBack: function (selectedData) {
                             //obj.OwnerId(selectedData.UserId);
                             //obj.Owner(selectedData.UserName);
-                            var line = self.CustomerListGridView.selectedRow;
-                            line.Owner(selectedData.UserName);
-                            line.OwnerId(selectedData.UserId);
-                            line.AssignDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                            Common.Utilities.ajax("api/Customer/Save", ko.toJSON(line),
+                            var list = ko.observableArray([]);
+                            self.selectedList().forEach(function (line) {
+                                //var line = self.CustomerListGridView.selectedRow;
+                                line.Owner(selectedData.UserName);
+                                line.OwnerId(selectedData.UserId);
+                                line.AssignDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                                list.push(line);
+                            });
+
+
+                            Common.Utilities.ajax("api/Customer/SaveList", ko.toJSON(list),
                                 //执行成功
                                 function (response) {
                                     if (response.RecordCount >= 1) {
-                                        
-                                        Common.Utilities.InitNewObject(myCustomerModel.Customer, response.data, line);
-                                        line.UIStatus("Modify");
-                                        if (options.Method === "Search") {
-                                            self.isSave(false);
-                                            app.loading(false);
-                                        }
-                                        else {
-                                            //options.Models.splice(0, 0, new myCustomerModel.Customer(response.data));
-                                            //self.isSave(false);
-                                        }
-                                        toastr.success('保存成功!');
-                                        app.loading(false);
-                                        if (options.callback) {
-                                            options.callback();
-                                        }
+                                        self.CustomerListGridView.refresh();
                                     }
                                     else {
                                         app.message(response.data);
@@ -309,6 +226,56 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                     app.message(e);
                 }
             }
+
+
+            //全选及打印事件
+            {
+                self.AllSelectedCheckbox = ko.observable("No");
+                self.selectedList = ko.observableArray();
+
+                //全选操作
+                self.allSelectedEvent = function (obj, element, context) {
+                    try {
+                        if (self.AllSelectedCheckbox() === "Yes") {
+                            for (var i in self.CustomerList()) {
+                                var line = self.CustomerList()[i];
+                                if (line.Choosed() !== "Yes") {
+                                    line.Choosed("Yes");
+                                    self.selectedList.push(line);
+                                }
+                            }
+                        } else {
+                            for (var i in self.selectedList()) {
+                                var line = self.selectedList()[i];
+                                line.Choosed("No");
+                            }
+                            self.selectedList([]);
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //行选择操作
+                self.selectedEvent = function (line, element, context) {
+                    try {
+                        if (line.Choosed() === "Yes") {
+                            self.selectedList.push(line);
+                        } else {
+                            for (var i in self.selectedList()) {
+                                var arg = self.selectedList()[i];
+                                if (arg === line) {
+                                    self.selectedList.remove(arg);
+                                }
+                            };
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+            }
+
         }
         return CustomerListViewModel;
     });
