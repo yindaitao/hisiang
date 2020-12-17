@@ -793,6 +793,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 往来科目
+        /// </summary>
+        [PropertyMapping(FieldName = "CurrentAco", DbType = typeof(String))]
+        public System.String CurrentAco
+        {
+            get { return this.GetPropertyValue<System.String>("CurrentAco"); }
+            set { this.SetPropertyValue<System.String>("CurrentAco", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

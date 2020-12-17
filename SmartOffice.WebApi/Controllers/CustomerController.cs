@@ -121,6 +121,28 @@ namespace SmartOffice.Controllers
             }
         }
 
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Customer/SaveList")]
+        public WebApiResponse SaveList(List<Customer> Entities)
+        {
+            try
+            {
+                var manager = new CustomerManager();
+                return manager.SaveList(Entities, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
 
         /// <summary>
         /// 验证是否有请求数据
