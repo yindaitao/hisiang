@@ -28,6 +28,68 @@ namespace SmartOffice.BusinessLogic
             return GetRecordsForCompany(cri, currentUserId);
         }
 
+        /// <summary>
+        /// 获取当前记账公司和收款公司相同的未清的预付款余额
+        /// </summary>
+        /// <param name="invCompany"></param>
+        /// <returns></returns>
+        public WebApiResponse GetCollectBalance(String invCompany)
+        {
+            var sql = $@"EXEC GetCollectBalance '{invCompany.ToString()}'";
+            var parser = new BusinessObjectParser();
+            var result = parser.ExecuteScalar(sql);
+            var balance = Convert.ToDecimal(string.IsNullOrEmpty(result.ToString()) ? "0" : result.ToString());
+            return new WebApiResponse
+            {
+                RecordCount = 1,
+                data = balance
+            };
+        }
+
+        /// <summary>
+        /// 获取当前记账公司相同的未清的预付款数据
+        /// </summary>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetOpenCollectList(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "Canceled";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "N";
+            con.Relationship = Relationship.AND;
+
+            con = cri.Conditions.New();
+            con.FieldName = "Closed";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "Y";
+            con.Relationship = Relationship.AND;
+
+            con = cri.Conditions.New();
+            con.FieldName = "DocStatus";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "C";
+            con.Relationship = Relationship.AND;
+
+            con = cri.Conditions.New();
+            con.FieldName = "OpenAmount";
+            con.Operation = emOperateSymbol.GRATER_THAN;
+            con.ConditionValue = 0;
+            con.Relationship = Relationship.AND;
+
+            con = cri.Conditions.New();
+            con.FieldName = "BaseEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "-999";
+            con.Relationship = Relationship.AND;
+
+            var response = Search(cri);
+            return response;
+            //return GetRecordsForCurrentUser(cri, currentUserId);
+        }
+
 
         /// <summary>
         /// 作废、完结操作

@@ -55,6 +55,51 @@ namespace SmartOffice.Controllers
             }
         }
 
+
+        /// <summary>
+        /// 获取当前用户未清的收款余额
+        /// </summary>
+        /// <param name="collection"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Collection/GetCollectBalance")]
+        public WebApiResponse GetCollectBalance(PePreobj collection)
+        {
+            try
+            {
+                var manager = new CollectionManager();
+                return manager.GetCollectBalance(collection.InvCompanyId);
+
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取当前用户未清的收款数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="Creator"></param>
+        /// <returns></returns>   
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Collection/GetOpenCollectList")]
+        public WebApiResponse GetOpenCollectList(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new CollectionManager();
+                return manager.GetOpenCollectList(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
         /// <summary>
         /// 保存
         /// </summary>

@@ -417,6 +417,17 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 是否冲收款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRepaymentCollect", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsRepaymentCollect
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentCollect"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentCollect", value); }
+        }
+
+        /// <summary>
         /// 报销金额
         /// </summary>
         [PropertyMapping(FieldName = "ReimbursementAmount", DbType = typeof(Decimal))]
@@ -430,10 +441,10 @@ namespace SmartOffice.Models
         /// 冲销总额
         /// </summary>
         [PropertyMapping(FieldName = "WriteOffAmount", DbType = typeof(Decimal))]
-        public System.Decimal WriteOffAmount
+        public System.Decimal? WriteOffAmount
         {
-            get { return this.GetPropertyValue<System.Decimal>("WriteOffAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("WriteOffAmount", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("WriteOffAmount"); }
+            set { this.SetPropertyValue<System.Decimal?>("WriteOffAmount", value); }
         }
 
         /// <summary>
@@ -828,6 +839,15 @@ namespace SmartOffice.Models
         public IReimbursementPrepaymentLines ReimbursementPrepaymentLines { get { return _ReimbursementPrepaymentLines; } }
 
         /// <summary>
+        /// 普通报销冲销收款明细集合
+        /// </summary>
+        private IReimbursementCollectionLines _ReimbursementCollectionLines;
+        /// <summary>
+        /// 普通报销冲销收款明细集合
+        /// </summary>
+        public IReimbursementCollectionLines ReimbursementCollectionLines { get { return _ReimbursementCollectionLines; } }
+
+        /// <summary>
         /// 普通报销分摊指定明细集合
         /// </summary>
         private IReimbursementDividingLines _ReimbursementDividingLines;
@@ -851,6 +871,9 @@ namespace SmartOffice.Models
 
             _ReimbursementPrepaymentLines = new ReimbursementPrepaymentLines(this);
             base.SetPropertyValue<IReimbursementPrepaymentLines>("ReimbursementPrepaymentLines", _ReimbursementPrepaymentLines);
+
+            _ReimbursementCollectionLines = new ReimbursementCollectionLines(this);
+            base.SetPropertyValue<IReimbursementCollectionLines>("ReimbursementCollectionLines", _ReimbursementCollectionLines);
 
             _ReimbursementDividingLines = new ReimbursementDividingLines(this);
             base.SetPropertyValue<IReimbursementDividingLines>("ReimbursementDividingLines", _ReimbursementDividingLines);

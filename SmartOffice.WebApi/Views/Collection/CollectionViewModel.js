@@ -77,6 +77,12 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel','FI_Journal
                                     flagData(true);
                                 }
                                 break;
+                            case "Base"://关联的单据打开
+                                {
+                                    DocEntry = options.baseObject.BaseEntry();
+                                    dataloading(DocEntry);
+                                }
+                                break;
                             default:// case "Search"://根据单据号加载
                                 {
                                     dataloading();

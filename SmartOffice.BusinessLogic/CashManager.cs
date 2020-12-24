@@ -161,6 +161,29 @@ namespace SmartOffice.BusinessLogic
                                     }
                                 }
                                 #endregion
+                                #region 有收款，重新计算收款未清情况
+                                if (Rei.IsRepaymentCollect == Enumerator.emYesOrNo.Yes)
+                                {
+                                    foreach (var item in Rei.ReimbursementCollectionLines)
+                                    {
+                                        #region 收款回写
+                                        var collectEntity = GetCollectionInfo(item.BaseEntry, parser);
+                                        collectEntity.OpenAmount -= item.Amount;
+                                        if (collectEntity.OpenAmount < 0)
+                                        {
+                                            throw new Exception("本次冲销金额大于未清金额，请检查");
+                                        }
+                                        if (collectEntity.OpenAmount == 0)
+                                        {
+                                            collectEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                            collectEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                        }
+                                        var _retSaveCollection = parser.Save<ICollection>(collectEntity);
+                                        if (_retSaveCollection.ResultFlag == false) throw new Exception("错误:" + _retSaveCollection.ResultMessage);
+                                        #endregion
+                                    }
+                                }
+                                #endregion
                                 //回写对应申请单据
                                 var crii = new Criteria();
                                 var coni = crii.Conditions.New();

@@ -130,6 +130,25 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 获取收款单财务信息
+        /// </summary>
+        /// <param name="templateFile"></param>
+        /// <returns></returns>
+        public static ICollection GetCollectionInfo(string CollectionDocEntry, BusinessObjectParser parser)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = CollectionDocEntry;
+            var _restltCollection = parser.Search<ICollection>(cri);
+            if (_restltCollection.ResultFlag == false) throw new Exception("查询预付款对象时错误：" + _restltCollection.ResultMessage);
+            var _entityCollection = _restltCollection.BusinessObjects.FirstOrDefault();
+            if (_entityCollection == null) throw new Exception("收款单据不存在，请检查");
+            return _entityCollection;
+        }
+
+        /// <summary>
         /// 备用金 - 入
         /// </summary>
         /// <param name="BankCode"></param>
