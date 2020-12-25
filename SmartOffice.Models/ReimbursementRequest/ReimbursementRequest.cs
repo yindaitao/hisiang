@@ -447,7 +447,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentPrepay"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentPrepay", value); }
         }
-        
+
+        /// <summary>
+        /// 是否冲收款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRepaymentCollect", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsRepaymentCollect
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentCollect"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentCollect", value); }
+        }
+
         /// <summary>
         /// 报销金额
         /// </summary>
@@ -462,10 +473,10 @@ namespace SmartOffice.Models
         /// 冲销总额
         /// </summary>
         [PropertyMapping(FieldName = "WriteOffAmount", DbType = typeof(Decimal))]
-        public System.Decimal WriteOffAmount
+        public System.Decimal? WriteOffAmount
         {
-            get { return this.GetPropertyValue<System.Decimal>("WriteOffAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("WriteOffAmount", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("WriteOffAmount"); }
+            set { this.SetPropertyValue<System.Decimal?>("WriteOffAmount", value); }
         }
         
         /// <summary>
@@ -697,6 +708,15 @@ namespace SmartOffice.Models
         public IReimbursementRequestPrepaymentLines ReimbursementRequestPrepaymentLines { get { return _ReimbursementRequestPrepaymentLines; } }
         
         /// <summary>
+        /// 普通报销冲收款单集合
+        /// </summary>
+        private IReimbursementRequestCollectionLines _ReimbursementRequestCollectionLines;
+        /// <summary>
+        /// 普通报销冲收款单集合
+        /// </summary>
+        public IReimbursementRequestCollectionLines ReimbursementRequestCollectionLines { get { return _ReimbursementRequestCollectionLines; } }
+        
+        /// <summary>
         /// 普通报销分摊指定明细集合
         /// </summary>
         private IReimbursementRequestDividingLines _ReimbursementRequestDividingLines;
@@ -720,6 +740,9 @@ namespace SmartOffice.Models
             
             _ReimbursementRequestPrepaymentLines = new ReimbursementRequestPrepaymentLines(this);            
             base.SetPropertyValue<IReimbursementRequestPrepaymentLines>("ReimbursementRequestPrepaymentLines", _ReimbursementRequestPrepaymentLines);
+            
+            _ReimbursementRequestCollectionLines = new ReimbursementRequestCollectionLines(this);            
+            base.SetPropertyValue<IReimbursementRequestCollectionLines>("ReimbursementRequestCollectionLines", _ReimbursementRequestCollectionLines);
             
             _ReimbursementRequestDividingLines = new ReimbursementRequestDividingLines(this);            
             base.SetPropertyValue<IReimbursementRequestDividingLines>("ReimbursementRequestDividingLines", _ReimbursementRequestDividingLines);
