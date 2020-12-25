@@ -257,6 +257,8 @@
       <Field Name="TotalAmount" Description="借款总额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="Amount" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
       <Field Name="BorrowDate" Description="借款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="CreateDate" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
       <Field Name="BorrowReason" Description="借款原因" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="Remarks" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
+      <Field Name="OpenAmount" Description="上次余额" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
 
     </Table>
     <!--冲预付款子表-->
@@ -293,6 +295,7 @@
       <Field Name="TotalAmount" Description="预付款总额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="Amount" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
       <Field Name="PrepaymentDate" Description="付款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="CreateDate" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
       <Field Name="PrepaymentReason" Description="预付款原因" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="Remarks" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
+      <Field Name="OpenAmount" Description="上次余额" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
     </Table>
     <!--冲收款单子表（收款记录余额）-->
@@ -329,6 +332,7 @@
       <Field Name="TotalAmount" Description="收款总额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Collection" ShowField="Amount" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
       <Field Name="CollectionDate" Description="收款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Collection" ShowField="CreateDate" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
       <Field Name="CollectionReason" Description="收款备注" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Collection" ShowField="Remarks" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
+      <Field Name="OpenAmount" Description="上次余额" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
     </Table>
     <!--分摊明细子表-->
