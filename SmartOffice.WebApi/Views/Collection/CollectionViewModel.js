@@ -4,12 +4,13 @@
     paths: {
         Enumerator: "Common/Enumerator",
         CollectionModel: "Views/Models/CollectionModel",
+        WriteOffForCollectionModel: "Views/Models/WriteOffForCollectionModel",
         JournalEntryViewViewModel: "Views/JournalEntry/JournalEntryViewViewModel",
         FI_JournalEntry_ViewViewModel: "Views/FI_JournalEntry/FI_JournalEntry_ViewViewModel",
     },
 });
-define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel','FI_JournalEntry_ViewViewModel'],
-    function (Enumerator, CollectionModel, JournalEntryViewViewModel, FI_JournalEntry_ViewViewModel) {
+define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalEntryViewViewModel','FI_JournalEntry_ViewViewModel'],
+    function (Enumerator, CollectionModel, WriteOffForCollectionModel, JournalEntryViewViewModel, FI_JournalEntry_ViewViewModel) {
         var CollectionViewModel = function (app, options) {
             var self = this;
 
@@ -24,6 +25,12 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel','FI_Journal
 
             //列表1【收款开票明细】
             self.CollectionLineGridView = new MagicBox.GridView();
+            //业务冲销明细Model
+            var myDetailModel = new WriteOffForCollectionModel();
+            //列表
+            self.WriteOffForCollectionGridView = new MagicBox.GridView();
+            //冲销明细
+            self.WriteOffForCollectionList = ko.observableArray();
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -44,7 +51,9 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel','FI_Journal
 
             //合计计算
             self.sum = {
-                 amountTotal: ko.observable(0),
+                amountTotal: ko.observable(0),
+                //金额
+                amount: ko.observable(0),
             }
 
             var flagData = ko.observable(false);
@@ -62,6 +71,15 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel','FI_Journal
                             isNavigator: false,
                             model: myModel.CollectionSource,
                             models: self.Collection.CollectionSources,
+                        });
+
+                        //gridView 初始化
+                        self.WriteOffForCollectionGridView.initializer({
+                            objectName: "WriteOffForCollectionGridView",
+                            tableId: self.modelId + "-gridview1",
+                            isNavigator: false,
+                            model: myDetailModel.WriteOffForCollection,
+                            models: self.WriteOffForCollectionList,
                         });
 
                     }
@@ -94,8 +112,9 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel','FI_Journal
 
                     //gridView 加载数据状态
                     ko.computed(function () {
+                        var State1 = self.WriteOffForCollectionGridView.loading();
                         var State = self.CollectionLineGridView.loading();
-                        if (flagData() === true && State === false) {
+                        if (flagData() === true && State === false && State1 === false) {
                             if (self.Collection.Canceled() === "Yes"//单据已取消
                                 || self.Collection.DocStatus() === "Close"//单据已关闭
                             ) {
@@ -135,6 +154,10 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel','FI_Journal
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.OpenAmount())).Digits2());
                                 }
                             }
+                            self.sum.amount(0);//总冲销金额
+                            ko.utils.arrayForEach(self.WriteOffForCollectionList(), function (item, index) {
+                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.Amount())).Digits2());
+                            });
 
                             //记录状态
                             var uiStatus = self.Collection.UIStatus();
@@ -170,6 +193,21 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel','FI_Journal
                 Common.Utilities.ajax("api/Collection/GetCollectionList", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
                         Common.Utilities.InitNewObject(myModel.Collection, response.data[0], self.Collection);
+                        //表格加载数据
+                        self.WriteOffForCollectionGridView.dataLoading({
+                            url: "api/WriteOffForCollection/GetRecords",
+                            model: myDetailModel.WriteOffForCollection,
+                            models: self.WriteOffForCollectionList,
+                            data: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "CollectionEntry", Operation: "EQUAL", ConditionValue: self.Collection.DocEntry(), Relationship: "AND" },
+                                ],
+                                Sorts: [
+                                    { FieldName: "DocEntry", type: "Descending" }
+                                ]
+                            },
+                        });
                     }
                     flagData(true);
                 }, function (error) {
@@ -193,6 +231,32 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewViewModel','FI_Journal
                 }
                 else {
                     app.CollectionClose(args);
+                }
+            };
+
+            //打开详情
+            self.openDetail = function (value) {
+                try {
+                    //ToDo
+                    app.loading(true);
+                    var args = {};
+                    switch (value.ObjectType()) {
+                        case "报销单":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "Reimbursement",
+                                BusinessObjectType: requirejs("ReimbursementViewModel"),
+                                html: "Views/Reimbursement/Reimbursement.html",
+                                baseObject: value
+                            };
+                            break;
+
+                        default:
+                    }
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
                 }
             };
 

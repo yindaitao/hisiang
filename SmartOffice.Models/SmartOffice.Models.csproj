@@ -648,6 +648,8 @@
     <Compile Include="WorkReport\WorkReportLines.cs" />
     <Compile Include="WriteOffForBorrow\IWriteOffForBorrow.cs" />
     <Compile Include="WriteOffForBorrow\WriteOffForBorrow.cs" />
+    <Compile Include="WriteOffForCollection\IWriteOffForCollection.cs" />
+    <Compile Include="WriteOffForCollection\WriteOffForCollection.cs" />
     <Compile Include="WriteOffForPePrePayment\IWriteOffForPePrePayment.cs" />
     <Compile Include="WriteOffForPePrePayment\WriteOffForPePrePayment.cs" />
   </ItemGroup>
