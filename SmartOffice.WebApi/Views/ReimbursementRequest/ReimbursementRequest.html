@@ -298,9 +298,9 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-6">
-                                    <!-- ko if:ReimbursementRequest.CostTypeType() !== 'BackupCash' -->
-                                    <!-- ko if:borrowBalance() > 0 -->
+                                <!-- ko if:ReimbursementRequest.CostTypeType() !== 'BackupCash' -->
+                                <!-- ko if:borrowBalance() > 0 -->
+                                <div class="col-sm-4">
                                     <span class="text-danger">
                                         当前借款金额&nbsp;&nbsp;&nbsp;
                                         <span class="label label-success label-tag-lg" data-bind="text:borrowBalance"></span>
@@ -311,10 +311,10 @@
                                                           bindField:ReimbursementRequest.IsRepaymentBorrow,
                                                           bindTitle:'是否冲借款'">
                                     </my-inputcheckbox>
-                                    <!-- /ko -->
-                                    <!-- /ko -->
                                 </div>
-                                <div class="col-sm-6">
+                                <!-- /ko -->
+                                <!-- /ko -->
+                                <div class="col-sm-4">
                                     <div class="col-sm-offset-2">
                                         <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
@@ -323,6 +323,15 @@
                                         </my-inputcheckbox>
                                     </div>
                                 </div>
+                                <!-- ko if:collectBalance() > 0 -->
+                                <div class="col-sm-4">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:ReimbursementRequest.IsRepaymentCollect,
+                                                          bindTitle:'是否选择需支付单据'">
+                                    </my-inputcheckbox>
+                                </div>
+                                <!-- /ko -->
                             </div>
                             <div class="row">
                                 <!-- ko if:prepayBalance() > 0 -->
@@ -340,20 +349,6 @@
                                     </my-inputcheckbox>
                                 </div>
                                 <!-- /ko -->
-                                <!-- ko if:collectBalance() > 0 -->
-                                <div class="col-sm-6">
-                                    <span class="text-danger">
-                                        当前收款金额
-                                        <span class="label label-success label-tag-lg" data-bind="text:collectBalance"></span>
-                                        元
-                                    </span>
-                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                          bindTrueValue:'Yes',
-                                                          bindField:ReimbursementRequest.IsRepaymentCollect,
-                                                          bindTitle:'是否冲收款'">
-                                    </my-inputcheckbox>
-                                </div>
-                                <!-- /ko -->
                             </div>
 
 
@@ -368,7 +363,7 @@
                                     <a href="#HtmlStringTemplate-Stages-tabinfo-2">冲预付款</a>
                                 </li>
                                 <li data-bind="visible:ReimbursementRequest.IsRepaymentCollect() === 'Yes'">
-                                    <a href="#HtmlStringTemplate-Stages-tabinfo-3">冲收款</a>
+                                    <a href="#HtmlStringTemplate-Stages-tabinfo-3">需支付单据</a>
                                 </li>
                                 <li data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share')&&isDividing()">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
