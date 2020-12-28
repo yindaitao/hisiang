@@ -194,7 +194,7 @@ define(['Enumerator', 'HolidayDelayModel', 'DataAuthorizationModel'],
                 //bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                var StopYear = (new Date()).getFullYear() + parseInt(1) + "-03-01";
+                var StopYear = (new Date()).getFullYear() + parseInt(1) + "-03-31";
                 bindUIModel.StopDate(StopYear);
             };
 
