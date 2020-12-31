@@ -255,30 +255,30 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             //文本框初始化
             self.textInit = function () {
                 try {
-                    //Common.Utilities.ajax("api/Customer/CustCodeEventRequest", ko.toJSON({ CompanyId: self.Customer.CompanyId(), UserId: self.Customer.CustCode() }),
+                    Common.Utilities.ajax("api/Customer/CustCodeEventRequest", ko.toJSON({ CompanyId: self.Customer.CompanyId(), UserId: self.Customer.CustCode() }),
 
-                    //    //执行成功
-                    //    function (response1) {
-                    //        if (response1.RecordCount < 1) { self.aaa("无数据"); }
-                    //        if (response1.RecordCount >= 1) {
-                    //            console.log(response1);
-                    //            //Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
-                    //            let strContent = "";
-                    //            ko.utils.arrayForEach(response1.data, function (item, index) {
-                    //                strContent = "[" + item.RecordDate + "]" + item.Content + strContent;
-                    //            });
-                    //            self.aaa(strContent);
+                        //执行成功
+                        function (response1) {
+                            if (response1.RecordCount < 1) { self.aaa("无数据"); }
+                            if (response1.RecordCount >= 1) {
+                                console.log(response1);
+                                //Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
+                                let strContent = "";
+                                ko.utils.arrayForEach(response1.data, function (item, index) {
+                                    strContent = "[" + item.RecordDate + "]" + item.Content + strContent;
+                                });
+                                self.aaa(strContent);
 
-                    //        }
-                    //        else {
-                    //            //app.message(response1.data);
-                    //        }
-                    //    },
-                    //    //执行错误
-                    //    function (e) {
-                    //        app.message(e);
-                    //    }
-                    //);
+                            }
+                            else {
+                                //app.message(response1.data);
+                            }
+                        },
+                        //执行错误
+                        function (e) {
+                            app.message(e);
+                        }
+                    );
 
 
                 } catch (e) {
