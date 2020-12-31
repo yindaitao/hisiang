@@ -107,7 +107,7 @@ namespace SmartOffice.BusinessLogic
                 #region 重新获取凭证号，并做更新
                 if (method == emSaveMethod.Finish)
                 {
-                    if (Entity.Amount > 0)
+                    if (Entity.Amount > 0 && Entity.CollectionType != Enumerator.emCollectionType.NoNeedPay)
                     {
                         BankVoucherNoIn<ICollection>(Entity, parser);
                     }
