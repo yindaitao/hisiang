@@ -203,6 +203,7 @@ namespace SmartOffice.BusinessLogic
                             {
                                 borrowEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                 borrowEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                borrowEntity.ItemStatus = Enumerator.emItemStatus.Close;
                             }
                             var _retSaveBorrow = parser.Save<IBorrow>(borrowEntity);
                             if (_retSaveBorrow.ResultFlag == false) throw new Exception("错误:" + _retSaveBorrow.ResultMessage);
