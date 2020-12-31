@@ -142,6 +142,11 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo IsRepaymentPrepay { get; set; }
 
         /// <summary>
+        /// 是否冲收款
+        /// </summary>
+        Enumerator.emYesOrNo IsRepaymentCollect { get; set; }
+
+        /// <summary>
         /// 报销金额
         /// </summary>
         System.Decimal ReimbursementAmount { get; set; }
@@ -149,7 +154,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 冲销总额
         /// </summary>
-        System.Decimal WriteOffAmount { get; set; }
+        System.Decimal? WriteOffAmount { get; set; }
 
         /// <summary>
         /// 需支付金额
@@ -323,6 +328,11 @@ namespace SmartOffice.Models
         /// 普通报销冲销预付款明细集合
         /// </summary>
         IReimbursementPrepaymentLines ReimbursementPrepaymentLines { get; }
+
+        /// <summary>
+        /// 普通报销冲销收款明细集合
+        /// </summary>
+        IReimbursementCollectionLines ReimbursementCollectionLines { get; }
 
         /// <summary>
         /// 普通报销分摊指定明细集合

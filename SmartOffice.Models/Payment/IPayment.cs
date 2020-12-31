@@ -302,6 +302,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String EmployeePersonName { get; set; }
 
+        /// <summary>
+        /// 往来科目
+        /// </summary>
+        System.String CurrentAco { get; set; }
+
         #endregion
 
         #region Collection

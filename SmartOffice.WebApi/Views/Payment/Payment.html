@@ -17,17 +17,17 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:Payment.Canceled()!=='Yes' -->
-                                <!-- ko if:(Payment.Closed()==='No' && Payment.DocStatus()==='Open'&&Payment.Canceled()==='No') -->
+                                <!-- ko if:(Payment.Closed()==='No' && Payment.DocStatus()==='Open'&&Payment.Canceled()==='No' && Payment.IsJE()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
-                                <!-- ko if:(Payment.Closed()==='Yes' && Payment.DocStatus()==='Close'&&Payment.Canceled()==='No') -->
+                                <!--ko if:( (Payment.IsJE()==='No' && Payment.FinalState() !== 'Finish') || (Payment.IsJE()==='Yes' && !Common.Utilities.isEmpty(Payment.JournalEntry()))  ) -->
+                                <!--未完结 且没记账（初始化状态）|| 在当前页面记账 -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Payment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- ko if:Payment.IsWaitInvoice()==='Yes' && Payment.UIStatus()!=='New' -->
                                 <button type="button" class="btn btn-warning btn-sm" data-bind="click:InvoiceUploaderEvent">保存发票信息</button>
                                 <!-- /ko -->
                                 <!-- /ko -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">
@@ -243,8 +243,8 @@
                                         </div>
                                         <!-- /ko -->
                                     </div>
-                                    <div class="col-sm-6">
-                                        <div class="row">
+                                    <div class="col-sm-6"  data-bind="allDisable:true">
+                                        <!--<div class="row">
                                             <div class="col-sm-4 col-sm-offset-3">
                                                 <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-Invoice'
                                                       ,bindTrueValue:'Yes'
@@ -253,7 +253,7 @@
                                                       ,enable:OrderDisable()===false">
                                                 </my-inputcheckbox>
                                             </div>
-                                        </div>
+                                        </div>-->
                                         <!-- ko if:Payment.Amount() > 0 -->
                                         <div class="row">
                                             <div class="col-sm-4 text-right">
@@ -291,7 +291,7 @@
                                             <div class="col-sm-8">
                                                 <div>
                                                     <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-PayDate',
-                                                       bindField:Payment.PayDate,bindTitle:'处理日期'">
+                                                       bindField:Payment.PayDate,bindTitle:'处理日期',enable:false">
                                                     </my-inputdatebox>
                                                 </div>
                                             </div>
@@ -308,7 +308,7 @@
                                                                         ,bindTitle:'受理账户'
                                                                         ,selectEvent:selectedBankNameEvent.bind(null,null)
                                                                         ,changedEvent:changeBankNameEvent
-                                                                        ,enable:OrderDisable()===false"></my-inputselectbox>
+                                                                        ,enable:false"></my-inputselectbox>
                                                 </div>
                                             </div>
                                         </div>

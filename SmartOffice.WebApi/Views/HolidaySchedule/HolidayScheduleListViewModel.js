@@ -200,7 +200,7 @@ define(['Enumerator', 'HolidayScheduleModel'],
                 try {
                     var date = new Date();
                     var year = date.getFullYear();
-                    $.ajax("https://www.mxnzp.com/api/holiday/list/year/" + year, {
+                    $.ajax("https://www.mxnzp.com/api/holiday/list/year/" + year +"?app_id=ckoinjjpyumqlkhj&app_secret=ZkJKNXI5cEU3VktnRWdBaTNYbDhxdz09", {
                         type: "GET"
                     }).done(function (onlineUserList) {
                         for (var i in onlineUserList.data) {

@@ -224,6 +224,7 @@
     <Compile Include="ReimbursementManager.cs" />
     <Compile Include="MagicBox.System\CompanyManager.cs" />
     <Compile Include="ReimbursementTypeManager.cs" />
+    <Compile Include="WriteOffForCollectionManager.cs" />
     <Compile Include="WriteOffForPePrePaymentManager.cs" />
   </ItemGroup>
   <ItemGroup>

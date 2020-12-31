@@ -38,7 +38,7 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
-        /// 获取当前用户未清的借款余额
+        /// 获取当前用户未清的预付款余额
         /// </summary>
         /// <param name="pePrePayment"></param>
         /// <returns></returns>
@@ -60,7 +60,7 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
-        /// 获取当前用户未清的借款数据
+        /// 获取当前用户未清的预付款数据
         /// </summary>
         /// <param name="request"></param>
         /// <param name="Creator"></param>

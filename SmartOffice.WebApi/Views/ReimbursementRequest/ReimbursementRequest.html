@@ -298,9 +298,9 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-6">
-                                    <!-- ko if:ReimbursementRequest.CostTypeType() !== 'BackupCash' -->
-                                    <!-- ko if:borrowBalance() > 0 -->
+                                <!-- ko if:ReimbursementRequest.CostTypeType() !== 'BackupCash' -->
+                                <!-- ko if:borrowBalance() > 0 -->
+                                <div class="col-sm-4">
                                     <span class="text-danger">
                                         当前借款金额&nbsp;&nbsp;&nbsp;
                                         <span class="label label-success label-tag-lg" data-bind="text:borrowBalance"></span>
@@ -311,10 +311,10 @@
                                                           bindField:ReimbursementRequest.IsRepaymentBorrow,
                                                           bindTitle:'是否冲借款'">
                                     </my-inputcheckbox>
-                                    <!-- /ko -->
-                                    <!-- /ko -->
                                 </div>
-                                <div class="col-sm-6">
+                                <!-- /ko -->
+                                <!-- /ko -->
+                                <div class="col-sm-4">
                                     <div class="col-sm-offset-2">
                                         <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
@@ -323,8 +323,18 @@
                                         </my-inputcheckbox>
                                     </div>
                                 </div>
+                                <!-- ko if:collectBalance() > 0 -->
+                                <div class="col-sm-4">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:ReimbursementRequest.IsRepaymentCollect,
+                                                          bindTitle:'是否选择需支付单据'">
+                                    </my-inputcheckbox>
+                                </div>
+                                <!-- /ko -->
                             </div>
                             <div class="row">
+                                <!-- ko if:prepayBalance() > 0 -->
                                 <div class="col-sm-6">
                                     <!-- ko if:prepayBalance() > 0 -->
                                     <span class="text-danger">
@@ -337,8 +347,8 @@
                                                           bindField:ReimbursementRequest.IsRepaymentPrepay,
                                                           bindTitle:'是否冲预付款'">
                                     </my-inputcheckbox>
-                                    <!-- /ko -->
                                 </div>
+                                <!-- /ko -->
                             </div>
 
 
@@ -351,6 +361,9 @@
                                 </li>
                                 <li data-bind="visible:ReimbursementRequest.IsRepaymentPrepay() === 'Yes'">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo-2">冲预付款</a>
+                                </li>
+                                <li data-bind="visible:ReimbursementRequest.IsRepaymentCollect() === 'Yes'">
+                                    <a href="#HtmlStringTemplate-Stages-tabinfo-3">需支付单据</a>
                                 </li>
                                 <li data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share')&&isDividing()">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
@@ -587,6 +600,56 @@
                                                             <td data-bind="text:sum.writeOffPrepayment"></td>
                                                             <td></td>
                                                             <td data-bind="text:sum.writeOffPrepaymentTotal"></td>
+                                                            <td></td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--冲收款（收款记录余额）-->
+                                <div id="HtmlStringTemplate-Stages-tabinfo-3" class="tab-pane fade" data-bind="visible:ReimbursementRequest.IsRepaymentCollect() === 'Yes'">
+                                    <div class="panel-tab">
+                                        <div class="row">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent5">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent5">删除行</button>
+                                            </div>
+                                            <hr />
+                                            <div id="HtmlStringTemplate-gridview5" class="ReimbursementRequestLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="100">收款日期</th>
+                                                            <th width="70">收款单号</th>
+                                                            <th width="80">收款总额</th>
+                                                            <th width="100">上次余额</th>
+                                                            <th width="120">本次核销</th>
+                                                            <th width="150">收款备注</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:ReimbursementRequest.ReimbursementRequestCollectionLines">
+                                                        <tr>
+                                                            <td width="30" data-bind="text:$index()+1"></td>
+                                                            <td width="100" data-bind="text:CollectionDate"></td>
+                                                            <td width="70" data-bind="text:BaseEntry"></td>
+                                                            <td width="80" data-bind="text:TotalAmount"></td>
+                                                            <td width="100" data-bind="text:OpenAmount"></td>
+                                                            <td width="120">
+                                                                <input type="text" class="input-xs isnumber" data-bind="value:Amount">
+                                                            </td>
+                                                            <td width="150" data-bind="text:CollectionReason"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot>
+                                                        <tr>
+                                                            <td colspan="3"></td>
+                                                            <td data-bind="text:sum.writeOffCollection"></td>
+                                                            <td></td>
+                                                            <td data-bind="text:sum.writeOffCollectionTotal"></td>
                                                             <td></td>
                                                         </tr>
                                                     </tfoot>
