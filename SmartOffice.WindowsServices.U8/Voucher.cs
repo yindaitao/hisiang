@@ -85,6 +85,7 @@ namespace SmartOffice.WindowsServices.U8
                         xml.SelectSingleNode("//voucher_head/voucher_id").InnerText = je.VoucherNo;
                         xml.SelectSingleNode("//voucher_head/date").InnerText = je.DocDate.ToString("yyyy-MM-dd");
                         xml.SelectSingleNode("//voucher_head/enter").InnerText = je.Enter;
+                        xml.SelectSingleNode("//voucher_head/posting_date").InnerText = je.DocDate.ToString("yyyy-MM-dd");
                         xml.SelectSingleNode("//attachment_number").InnerText = je.JeBills.ToString();
                         #endregion
                         #region body
@@ -230,6 +231,7 @@ namespace SmartOffice.WindowsServices.U8
                 xml.SelectSingleNode("//voucher_head/voucher_id").InnerText = je.JeNo;
                 xml.SelectSingleNode("//voucher_head/date").InnerText = je.JeDate.ToString("yyyy-MM-dd");
                 xml.SelectSingleNode("//voucher_head/enter").InnerText = je.TallyerName;
+                xml.SelectSingleNode("//voucher_head/posting_date").InnerText = je.JeDate.ToString("yyyy-MM-dd");
                 xml.SelectSingleNode("//attachment_number").InnerText = je.JeBills.ToString();
                 #endregion
                 #region body
@@ -249,6 +251,7 @@ namespace SmartOffice.WindowsServices.U8
                     newNode.SelectSingleNode("//settlement").InnerText = line.SettType;
                     newNode.SelectSingleNode("//document_id").InnerText = line.BillNum;
                     newNode.SelectSingleNode("//document_date").InnerText = getValue(line.BillDate);
+                    newNode.SelectSingleNode("//bill_date").InnerText = getValue(line.BillDate);
                     newNode.SelectSingleNode("//currency").InnerText = line.Currency;
                     newNode.SelectSingleNode("//unit_price").InnerText = getValue(line.UnitPrice);
                     newNode.SelectSingleNode("//exchange_rate2").InnerText = getValue(line.ExchRate);
