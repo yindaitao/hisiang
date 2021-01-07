@@ -120,7 +120,12 @@ namespace SmartOffice.Models
         /// 是否需要开票
         /// </summary>
         Enumerator.emYesOrNo  Invoice { get; set; }
-        
+
+        /// <summary>
+        /// 是否冲预付款
+        /// </summary>
+        Enumerator.emYesOrNo IsHasPrepayLine { get; set; }
+
         /// <summary>
         /// 客户类型
         /// </summary>
@@ -268,7 +273,12 @@ namespace SmartOffice.Models
         /// 收款开票单据集合
         /// </summary>
         ICollectionSources CollectionSources { get; }
-		
+
+        /// <summary>
+        /// 收款冲预付款
+        /// </summary>
+        ICollectionLines CollectionLines { get; }
+
         #endregion
     }
 }

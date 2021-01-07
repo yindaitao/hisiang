@@ -223,6 +223,17 @@
                                                     </my-inputselectbox>
                                                 </div>
                                             </div>
+                                            <!-- ko if: Collection.BaseEntry() === '-999' -->
+                                            <div class="row">
+                                                <div class="col-sm-6">
+                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:Collection.IsHasPrepayLine,
+                                                          bindTitle:'是否有收款明细'">
+                                                    </my-inputcheckbox>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="row">
@@ -426,14 +437,68 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row" data-bind="visible:false">
+                            <div class="row" >
                                 <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
-                                    <li class="active">
+                                    <li class="active" data-bind="visible:Collection.IsHasPrepayLine() === 'Yes'">
+                                        <a href="#HtmlStringTemplate-Stages-tabinfo">收款明细</a>
+                                    </li>
+                                    <li data-bind="visible:false">
                                         <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">收款开票信息</a>
                                     </li>
                                 </ul>
                                 <div class="tab-content">
-                                    <div class="panel-tab">
+                                    <!--收款明细-->
+                                    <div id="HtmlStringTemplate-Stages-tabinfo" class="tab-pane fade in active" data-bind="visible:Collection.IsHasPrepayLine() === 'Yes'">
+                                        <div class="panel-tab">
+                                            <div class="row">
+                                                <div class="row">
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent1">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent1">删除行</button>
+                                                </div>
+                                                <hr />
+                                                <div id="HtmlStringTemplate-gridview1" class="CollectionLines-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="30">#</th>
+                                                                <th width="100">付款日期</th>
+                                                                <th width="70">预付款单号</th>
+                                                                <th width="80">预付款总额</th>
+                                                                <th width="100">上次余额</th>
+                                                                <th width="120">本次核销</th>
+                                                                <th width="150">预付款备注</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody data-bind="foreach:Collection.CollectionLines">
+                                                            <tr>
+                                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                                <td width="100" data-bind="text:PrepaymentDate"></td>
+                                                                <td width="70">
+                                                                    <a data-bind="text:BaseEntry,click:$parent.showPepre.bind($data,$data,null)"></a>
+                                                                </td>
+                                                                <td width="80" data-bind="text:TotalAmount"></td>
+                                                                <td width="100" data-bind="text:OpenAmount"></td>
+                                                                <td width="120">
+                                                                    <input type="text" class="input-xs isnumber" data-bind="value:Amount">
+                                                                </td>
+                                                                <td width="150" data-bind="text:PrepaymentReason"></td>
+                                                            </tr>
+                                                        </tbody>
+                                                        <tfoot>
+                                                            <tr>
+                                                                <td colspan="3"></td>
+                                                                <td data-bind="text:sum.writeOffPrepayment"></td>
+                                                                <td></td>
+                                                                <td data-bind="text:sum.writeOffPrepaymentTotal"></td>
+                                                                <td></td>
+                                                            </tr>
+                                                        </tfoot>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="panel-tab" data-bind="visible:false">
                                         <div class="row">
                                             <button type="button" class="btn btn-xs btn-default" data-bind="click:newSourceEvent, disable:Collection.ApproveStatus()==='Pending'">添加行</button>
                                             <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteSourceEvent, disable:Collection.ApproveStatus()==='Pending'">删除行</button>
@@ -473,6 +538,7 @@
                                             </table>
                                         </div>
                                     </div>
+
 
                                 </div>
                                 <hr />

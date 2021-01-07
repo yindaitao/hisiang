@@ -423,7 +423,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Invoice"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Invoice", value); }
         }
-        
+
+        /// <summary>
+        /// 是否冲预付款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsHasPrepayLine", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsHasPrepayLine
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsHasPrepayLine"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsHasPrepayLine", value); }
+        }
+
         /// <summary>
         /// 客户类型
         /// </summary>
@@ -755,7 +766,16 @@ namespace SmartOffice.Models
         /// 收款开票单据集合
         /// </summary>
         public ICollectionSources CollectionSources { get { return _CollectionSources; } }
-        
+
+        /// <summary>
+        /// 收款冲预付款
+        /// </summary>
+        private ICollectionLines _CollectionLines;
+        /// <summary>
+        /// 收款冲预付款
+        /// </summary>
+        public ICollectionLines CollectionLines { get { return _CollectionLines; } }
+
         #endregion
         /// <summary>
         /// 收款单构造函数
@@ -765,7 +785,10 @@ namespace SmartOffice.Models
             
             _CollectionSources = new CollectionSources(this);            
             base.SetPropertyValue<ICollectionSources>("CollectionSources", _CollectionSources);
-            
+
+            _CollectionLines = new CollectionLines(this);
+            base.SetPropertyValue<ICollectionLines>("CollectionLines", _CollectionLines);
+
             this.ObjectType = "Collection";
         }
     }

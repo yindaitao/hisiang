@@ -190,6 +190,29 @@ namespace SmartOffice.BusinessLogic
                         #endregion
                     }
                     #endregion
+                    #region 有冲预付款，重新计算预付款剩余情况
+                    if (Entity.IsHasPrepayLine == Enumerator.emYesOrNo.Yes)
+                    {
+                        foreach (var item in Entity.CollectionLines)
+                        {
+                            #region 预付款回写
+                            var pepreEntity = GetPePrePaymentInfo(item.BaseEntry, parser);
+                            pepreEntity.OpenAmount -= item.Amount;
+                            if (pepreEntity.OpenAmount < 0)
+                            {
+                                throw new Exception("本次还款金额大于未还金额，请检查");
+                            }
+                            if (pepreEntity.OpenAmount == 0)
+                            {
+                                pepreEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                pepreEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            }
+                            var _retSavePePrePayment = parser.Save<IPePrePayment>(pepreEntity);
+                            if (_retSavePePrePayment.ResultFlag == false) throw new Exception("错误:" + _retSavePePrePayment.ResultMessage);
+                            #endregion
+                        }
+                    }
+                    #endregion
                     #region 使用备用金
                     if (Entity.CollectionType == null) throw new Exception("请选择哪个账户收款");
                     if (Entity.CollectionType == Enumerator.emCollectionType.OtherCash)

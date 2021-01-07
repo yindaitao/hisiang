@@ -25,6 +25,8 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
 
             //列表1【收款开票明细】
             self.CollectionLineGridView = new MagicBox.GridView();
+            //列表1【冲预付款】
+            self.CollectionLineGridView1 = new MagicBox.GridView();
             //业务冲销明细Model
             var myDetailModel = new WriteOffForCollectionModel();
             //列表
@@ -54,6 +56,9 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                 amountTotal: ko.observable(0),
                 //金额
                 amount: ko.observable(0),
+                //冲销明细
+                writeOffPrepayment: ko.observable(0),
+                writeOffPrepaymentTotal: ko.observable(0),
             }
 
             var flagData = ko.observable(false);
@@ -64,13 +69,22 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
 
                     //gridView 初始化
                     {
-                        //gridView1 初始化【收款开票单据明细】
+                        //gridView 初始化【收款开票单据明细】
                         self.CollectionLineGridView.initializer({
                             objectName: "CollectionLineGridView",
                             tableId: self.modelId + "-gridview",
                             isNavigator: false,
                             model: myModel.CollectionSource,
                             models: self.Collection.CollectionSources,
+                        });
+
+                        //gridView1 初始化【收款明细】
+                        self.CollectionLineGridView1.initializer({
+                            objectName: "CollectionLineGridView1",
+                            tableId: self.modelId + "-gridview1",
+                            isNavigator: false,
+                            model: myModel.CollectionLine,
+                            models: self.Collection.CollectionLines,
                         });
 
                         //gridView 初始化
@@ -114,7 +128,8 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                     ko.computed(function () {
                         var State1 = self.WriteOffForCollectionGridView.loading();
                         var State = self.CollectionLineGridView.loading();
-                        if (flagData() === true && State === false && State1 === false) {
+                        var State2 = self.CollectionLineGridView1.loading();
+                        if (flagData() === true && State === false && State1 === false && State2 === false) {
                             if (self.Collection.Canceled() === "Yes"//单据已取消
                                 || self.Collection.DocStatus() === "Close"//单据已关闭
                             ) {
@@ -146,12 +161,22 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                         ko.computed(function () {
 
                             self.sum.amountTotal(0);
+                            self.sum.writeOffPrepayment(0);
+                            self.sum.writeOffPrepaymentTotal(0);
 
                             //来源单据明细
                             for (var i in self.Collection.CollectionSources()) {
                                 var line = self.Collection.CollectionSources()[i];
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.OpenAmount())).Digits2());
+                                }
+                            }
+                            //冲预付款
+                            for (var i in self.Collection.CollectionLines()) {
+                                var line = self.Collection.CollectionLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.writeOffPrepayment((self.sum.writeOffPrepayment() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
+                                    self.sum.writeOffPrepaymentTotal((self.sum.writeOffPrepaymentTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                 }
                             }
                             self.sum.amount(0);//总冲销金额
@@ -385,6 +410,13 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                     //    return false;
                                     //}
                                 }
+                                //验证明细内容 - 冲预付款
+                                console.log(self.Collection.Amount());
+                                console.log(self.sum.writeOffPrepaymentTotal());
+                                if (self.Collection.Amount() - self.sum.writeOffPrepaymentTotal() !== 0 ) {
+                                    app.message("预付款总额与收款金额不符");
+                                    return false;
+                                }
 
                                 //if (self.Collection.Amount() > 0 && self.Collection.CollectionType() === 'NoNeedPay') {
                                 //    app.message("需要支付的金额不为零，不能选择无需支付");
@@ -463,7 +495,13 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                         self.Collection.CollectionSources().push(line);
                     });
 
-                    self.Collection.OpenAmount(self.Collection.Amount());
+                    //子对象删除行处理
+                    DeleteDataList1.forEach(function (line) {
+                        self.Collection.CollectionLines().push(line);
+                    });
+
+                    self.Collection.OpenAmount(self.Collection.Amount() - self.sum.writeOffPrepaymentTotal());
+                    console.log(self.Collection.OpenAmount());
 
                     Common.Utilities.ajax("api/Collection/Save", ko.toJSON(self.Collection),
                         //执行成功
@@ -543,6 +581,26 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                         app.message(e);
                     }
                 };
+
+                //打开订单详情模块---预付款
+                self.showPepre = function (value) {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            Method: "Base",
+                            BusinessObjectName: "PePrePayment",
+                            BusinessObjectType: requirejs('PePrePaymentViewModel'),
+                            html: "Views/PePrePayment/PePrePayment.html",
+                            Models: self.PePrePaymentist,
+                            baseObject: value,
+                            BaseForm: 'PePrePayment',
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
 
                 //gridview(收款开票单据)添加行删除行处理
                 {
@@ -632,6 +690,123 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                             }
                             self.isSave(true);
                             self.CollectionLineGridView.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+                //gridview(冲销明细)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList1 = [];
+
+                    //添加行
+                    self.newLineEvent1 = function () {
+                        try {
+                            var conds = [
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Collection.InvCompanyId(), Relationship: "AND" },
+                            ];
+                            if (!Common.Utilities.isEmpty(self.Collection.BPCode())) {
+                                conds.push({ FieldName: "BPCode", Operation: "EQUAL", ConditionValue: self.Collection.BPCode(), Relationship: "AND" })
+                            }
+                            var args = {
+                                url: "api/PePrePayment/GetOpenPrepayList",
+                                isSingle: false,
+                                title: "未清的预付款单",
+                                searchField: "名称",
+                                primaryKey: "DocEntry",
+                                init: {
+                                    fields: [
+                                        { name: "DocEntry", description: "预付款单号", width: 100 },
+                                        { name: "CreateDate", description: "付款日期", width: 80 },
+                                        { name: "Amount", description: "预付款金额", width: 100 },
+                                        { name: "OpenAmount", description: "未清金额", width: 100 },
+                                        { name: "Remarks", description: "付款用途", width: 100 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ObjectType = ko.observable(entity.ObjectType);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.CreateDate = ko.observable(entity.CreateDate);
+                                    myself.Amount = ko.observable(entity.Amount);
+                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                    myself.Remarks = ko.observable(entity.Remarks);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedDatas) {
+                                    selectedDatas.forEach(function (selectedData) {
+                                        console.log(selectedData);
+                                        var amount = 0;
+                                        if (self.Collection.Amount() <= selectedData.OpenAmount && self.Collection.CollectionLines().length === 0) {
+                                            amount = self.Collection.Amount();
+                                        } else {
+                                            if (self.Collection.Amount() - self.sum.writeOffPrepaymentTotal() > selectedData.OpenAmount) {
+                                                amount = selectedData.OpenAmount;
+                                            } else if (self.Collection.Amount() - self.sum.writeOffPrepaymentTotal() <= selectedData.OpenAmount) {
+                                                amount = (self.Collection.Amount() - self.sum.writeOffPrepaymentTotal()).Digits2();
+                                            }
+                                        }
+                                        self.CollectionLineGridView1.addRow({
+                                            DocEntry: self.Collection.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.Collection.CollectionLines().concat(DeleteDataList1)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.Collection.CollectionLines().concat(DeleteDataList1)),
+                                            BaseType: selectedData.ObjectType,
+                                            BaseEntry: selectedData.DocEntry,
+                                            TotalAmount: selectedData.Amount,
+                                            OpenAmount: selectedData.OpenAmount,
+                                            Amount: amount,
+                                            PrepaymentDate: selectedData.CreateDate,
+                                            PrepaymentReason: selectedData.Remarks,
+                                            UIStatus: "New"
+                                        }, false, {
+                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
+                                                if (line.OpenAmount() < newValue) {
+                                                    app.message("本次还款金额不能大于未还的金额");
+                                                    line.Amount(line.AmountOldValue);
+                                                    return false;
+                                                }
+                                                console.log(newValue);
+                                                return true;
+                                            }
+                                        });
+                                    });
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent1 = function () {
+                        try {
+                            var line = self.CollectionLineGridView1.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList1.push(line);
+                                self.Collection.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.CollectionLineGridView1.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
