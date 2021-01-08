@@ -413,7 +413,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 //验证明细内容 - 冲预付款
                                 console.log(self.Collection.Amount());
                                 console.log(self.sum.writeOffPrepaymentTotal());
-                                if (self.Collection.Amount() - self.sum.writeOffPrepaymentTotal() !== 0 ) {
+                                if (self.Collection.Amount() - self.sum.writeOffPrepaymentTotal() !== 0 && self.Collection.BaseEntry === "-999") {
                                     app.message("预付款总额与收款金额不符");
                                     return false;
                                 }
