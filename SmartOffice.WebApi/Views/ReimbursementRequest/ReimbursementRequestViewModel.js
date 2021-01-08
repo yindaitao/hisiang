@@ -727,7 +727,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             return false;
                         }
                         //正确的：需支付金额 > 收款总金额
-                        if (self.ReimbursementRequest.Amount().Digits2() < self.sum.writeOffCollectionTotal()) {
+                        if (self.ReimbursementRequest.Amount().Digits2() < self.sum.writeOffCollectionTotal() && self.ReimbursementRequest.IsRepaymentCollect() === "Yes") {
                             app.message("需支付金额不能小于冲收款总金额");
                             return false;
                         }
