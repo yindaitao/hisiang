@@ -8,6 +8,43 @@ namespace SmartOffice
 {
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
+
+        /// <summary>
+        /// 客户阶段
+        /// </summary>
+        public enum emMilestone
+        {
+
+            [Value("M01")]
+            [Description("线索")]
+            M01,
+
+            [Value("M02")]
+            [Description("意向")]
+            M02,
+
+            [Value("M03")]
+            [Description("拜访")]
+            M03,
+
+            [Value("M04")]
+            [Description("方案")]
+            M04,
+
+            [Value("M05")]
+            [Description("报价")]
+            M05,
+
+            [Value("M06")]
+            [Description("合同")]
+            M06,
+
+            [Value("M07")]
+            [Description("成交")]
+            M07,
+
+        }
+
         public enum emSex
         {
 

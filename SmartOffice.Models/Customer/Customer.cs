@@ -510,17 +510,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Level"); }
             set { this.SetPropertyValue<System.String>("Level", value); }
         }
-        
+
         /// <summary>
         /// 客户阶段
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "Milestone", DbType = typeof(String))]
-        public System.String Milestone
+        public Enumerator.emMilestone? Milestone
         {
-            get { return this.GetPropertyValue<System.String>("Milestone"); }
-            set { this.SetPropertyValue<System.String>("Milestone", value); }
+            get { return this.GetPropertyValue<Enumerator.emMilestone?>("Milestone"); }
+            set { this.SetPropertyValue<Enumerator.emMilestone?>("Milestone", value); }
         }
-        
+
         /// <summary>
         /// 公司成立时间
         /// </summary>

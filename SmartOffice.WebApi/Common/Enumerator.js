@@ -2,6 +2,17 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //客户阶段
+    emMilestone: ko.observableArray([
+        { Code: "M01", Value: "M01", Name: "线索", },
+        { Code: "M02", Value: "M02", Name: "意向", },
+        { Code: "M03", Value: "M03", Name: "拜访", },
+        { Code: "M04", Value: "M04", Name: "方案", },
+        { Code: "M05", Value: "M05", Name: "报价", },
+        { Code: "M06", Value: "M06", Name: "合同", },
+        { Code: "M07", Value: "M07", Name: "成交", },
+    ]),
+
     //执行方式
     emExecuteMonthd: ko.observableArray([
         { Code: "ONCE", Value: "1", Name: "一次罚", },
