@@ -210,12 +210,12 @@ namespace SmartOffice.Models
         /// 客户等级
         /// </summary>
         System.String  Level { get; set; }
-        
+
         /// <summary>
         /// 客户阶段
         /// </summary>
-        System.String  Milestone { get; set; }
-        
+        Enumerator.emMilestone? Milestone { get; set; }
+
         /// <summary>
         /// 公司成立时间
         /// </summary>

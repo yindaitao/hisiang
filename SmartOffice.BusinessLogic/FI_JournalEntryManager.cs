@@ -59,12 +59,12 @@ namespace SmartOffice.BusinessLogic
                             throw new Exception("单据类型未设置财务模板");
                     }
                     DataSet ds = parser.ExecuteDataSet("EXEC " + strPName + para.DocEntry + "," + para.TemplateDocEntry);
-                    if (int.Parse(ds.Tables[ds.Tables.Count - 1].Rows[0]["MsgCode"].ToString()) != 0)//有错误信息
+                    if (int.Parse(ds.Tables[ds.Tables.Count - 1].Rows[0]["ErrCode"].ToString()) != 0)//有错误信息
                     {
                         return new WebApiResponse
                         {
                             RecordCount = 0,
-                            data = ds.Tables[3].Rows[0]["ErrMsg"]
+                            data = ds.Tables[ds.Tables.Count - 1].Rows[0]["ErrMsg"]
                         };
                     }
                     ds.Tables[0].TableName = "FI_JournalEntry";

@@ -61,7 +61,7 @@
       <Field Name="GroupCode" Description="母公司编码" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="GroupName" Description="母公司名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <!--<Field Name="GroupCountry" Description="母公司所在国家" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>-->
-      
+
       <Field Name="GroupCountryCode" Description="母公司所在国家编码" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="GroupCountryName" Description="母公司所在国家名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Country" ShowField="Name" LeftField="GroupCountryName"  RightField="Code"/>
 
@@ -97,7 +97,17 @@
       <Field Name="SourceName" Description="客户来源" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Source" ShowField="Name" LeftField="SourceCode"  RightField="Code"/>
 
       <Field Name="Level" Description="客户等级" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="Milestone" Description="客户阶段" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Milestone" Description="客户阶段" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emMilestone" Description="客户阶段">
+          <ValidValue Name="M01" Value="M01" Description="线索"/>
+          <ValidValue Name="M02" Value="M02" Description="意向"/>
+          <ValidValue Name="M03" Value="M03" Description="拜访"/>
+          <ValidValue Name="M04" Value="M04" Description="方案"/>
+          <ValidValue Name="M05" Value="M05" Description="报价"/>
+          <ValidValue Name="M06" Value="M06" Description="合同"/>
+          <ValidValue Name="M07" Value="M07" Description="成交"/>
+        </ValidDataType>
+      </Field>
 
       <Field Name="RegDate" Description="公司成立时间" DbType="datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Corporation" Description="法人" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
@@ -171,8 +181,8 @@
       <Field Name="UploadType" Description="文件类型" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="UploadName" Description="文件名称" DbType="nvarchar" PSize="2000" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="UploadRoute" Description="文件路径" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      
-      
+
+
     </Table>
   </TableStructure>
   <ObjectStructure>

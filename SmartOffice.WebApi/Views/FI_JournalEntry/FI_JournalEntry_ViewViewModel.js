@@ -7,7 +7,7 @@
         FI_JournalEntry_PrjViewModel: "Views/FI_JournalEntry/FI_JournalEntry_PrjViewModel",
     },
 });
-define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEntry_PrjViewModel'],
+define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEntry_PrjViewModel'],
     function (Enumerator, FI_JournalEntryModel, ContractViewModel, FI_JournalEntry_PrjViewModel) {
         var FI_JournalEntryViewModel = function (app, options) {
             var self = this;
@@ -54,7 +54,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                 DebitTotal: ko.observable(0),
                 //贷
                 CreditTotal: ko.observable(0),
-               
+
             }
 
             //ViewModel初始化
@@ -95,10 +95,16 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                     }
                                     Common.Utilities.ajax("api/FI_JournalEntry/CreateJournalEntry", JSON.stringify(para), function (response) {
                                         if (response.RecordCount >= 1) {
-                                            
+
                                             Common.Utilities.InitNewObject(myModel.FI_JournalEntry, response.data[0], self.FI_JournalEntry);
-                                            self.FI_JournalEntry.Tallyer(app.user.userId());
-                                            self.FI_JournalEntry.TallyerName(app.user.userName());
+
+                                            if (Common.Utilities.isEmpty(self.FI_JournalEntry.Tallyer())) {
+                                                self.FI_JournalEntry.Tallyer(app.user.userId());
+                                                self.FI_JournalEntry.TallyerName(app.user.userName());
+                                            } else {
+                                                self.FI_JournalEntry.Tallyer(response.data[0].Tallyer);
+                                                self.FI_JournalEntry.TallyerName(response.data[0].TallyerName);
+                                            }
                                         }
                                         else {
                                             app.message(response.data);
@@ -145,7 +151,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                             if (line.UIStatus() !== "Delete") {
                                 //借贷金额
                                 self.sum.DebitTotal((Number(self.sum.DebitTotal()) + Common.Convert.ToDouble(line.Debit())).Digits2());
-                                self.sum.CreditTotal((Number(self.sum.CreditTotal()) + Common.Convert.ToDouble(line.Credit())).Digits2());               
+                                self.sum.CreditTotal((Number(self.sum.CreditTotal()) + Common.Convert.ToDouble(line.Credit())).Digits2());
                             }
                         });
                     });
@@ -169,7 +175,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                 //if (self.isSave()) {
                 //    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
                 //        if (result) {
-                            
+
                 //        }
                 //    });
                 //}
@@ -215,7 +221,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
-                        app.loading(true);  
+                        app.loading(true);
                         if (self.sum.DebitTotal() !== self.sum.CreditTotal()) {
                             app.message("借贷金额不相等");
                             return false;
@@ -237,7 +243,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                         if (self.isSave()) {
                             //app.message("请再次确认凭证日期", "YesNo", function (result) {
                             //    if (result) {
-                                    
+
                             //    }
                             //});
                             var thisSelf = this;
@@ -561,7 +567,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         line.AbstractView(selectedData.FxCode);
                                         line.AbstractForm(selectedData.FxCode);
                                         line.Abstract('f(x)');
-                                        
+
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -645,8 +651,8 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                         Conditions: conds
                                     },
                                     defaultCondtion: conds_Link,
-                                    uniteCondtion:true,
-                                    selectedCallBack: function (selectedData) {                                        
+                                    uniteCondtion: true,
+                                    selectedCallBack: function (selectedData) {
                                         if (selectedData.Final !== 'Yes') {
                                             app.message("请选择末级科目！");
                                             return false;
@@ -665,7 +671,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel','FI_JournalEnt
                                                 else {
                                                     self.showPrjEvent(line);
                                                 }
-                                                
+
                                             });
                                         }
                                         else {//不是辅助项核算直接清空

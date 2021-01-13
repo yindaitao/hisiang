@@ -339,11 +339,15 @@
                                                         <thead>
                                                             <tr>
                                                                 <th width="30">#</th>
-                                                                <th width="70">单据名称</th>
-                                                                <th width="70">单据编号</th>
-                                                                <th width="70">费用名称</th>
-                                                                <th width="70">支付金额</th>
-                                                                <th width="70">申请人</th>
+                                                                <th width="80">单据名称</th>
+                                                                <th width="80">单据编号</th>
+                                                                <th width="80">费用名称</th>
+                                                                <th width="80">支付金额</th>
+                                                                <th width="80">申请人</th>
+                                                                <!-- ko if:app.user.userName().indexOf('管理员')>0 -->
+                                                                <th width="80">BaseEntry</th>
+                                                                <th width="120">BaseType</th>
+                                                                <!-- /ko -->
                                                             </tr>
                                                         </thead>
                                                         <tbody data-bind="foreach:Cash.CashLines">
@@ -364,6 +368,10 @@
                                                                 <td width="80" data-bind="text:ReimbursementTypeName"></td>
                                                                 <td width="80" data-bind="text:Amount"></td>
                                                                 <td width="80" data-bind="text:Creator"></td>
+                                                                <!-- ko if:app.user.userName().indexOf('管理员')>0 -->
+                                                                <td width="80" data-bind="text:BaseEntry"></td>
+                                                                <td width="120" data-bind="text:BaseType"></td>
+                                                                <!-- /ko -->
                                                             </tr>
                                                         </tbody>
                                                         <tfoot>
