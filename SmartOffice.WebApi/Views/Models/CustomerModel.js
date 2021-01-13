@@ -1442,10 +1442,20 @@ define([], function () {
 				}
 			}, self.Level);
 
-			/// <summary>
-			/// 客户阶段
-			/// </summary>
-			Enumerator.emMilestone ? Milestone { get; set; }
+            //客户阶段
+            self.Milestone = ko.observable(entity.Milestone);
+            self.Milestone.subscribe(function (oldValue) {
+                //todo
+            }, self.Milestone, "beforeChange");
+            self.Milestone.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Milestone);
 
 			//公司成立时间
 			self.RegDate = ko.observable(entity.RegDate);
