@@ -187,11 +187,38 @@ define(['Enumerator', 'AttendanceRecordModel'],
                     //清理选择部门
                     self.changeDepartmentEvent = function (obj, value) {
                         if (Common.Utilities.isEmpty(value)) {
-                            obj.OrganizationCode(null);
-                            obj.OrganizationName(null);
+                            obj.InvOrganizationCode(null);
+                            obj.InvOrganizationName(null);
                             return;
                         }
-                    };
+                        app.loading(true);
+                        var conditions = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                        ];
+                        //获取执行人
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conditions,
+                            },
+                        };
+                        var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                        if (response.RecordCount >= 1) {
+                            if (response.RecordCount === 1) {
+                                obj.InvOrganizationCode(response.data[0].Code);
+                                obj.InvOrganizationName(response.data[0].Name);
+                                app.loading(false);
+                            } else {
+                                self.selectDepartmentEvent(obj, conditions);
+                            }
+                        } else {
+                            obj.InvOrganizationCode(null);
+                            obj.InvOrganizationName(null);
+                            app.message("您输入的值不存在，请重新输入");
+                        }
+                    }
                 }
             }
 
