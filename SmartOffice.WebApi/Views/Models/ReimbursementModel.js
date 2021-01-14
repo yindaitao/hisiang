@@ -2593,7 +2593,37 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.PaymentAco);
+            }, self.PaymentAco);
+
+            //报销类型---报销单视图用到的
+            self.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
+            self.ReimbursementTypeCode.subscribe(function (oldValue) {
+                //todo
+            }, self.ReimbursementTypeCode, "beforeChange");
+            self.ReimbursementTypeCode.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ReimbursementTypeCode);
+
+            //报销类型名称---报销单视图用到的
+            self.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
+            self.ReimbursementTypeName.subscribe(function (oldValue) {
+                //todo
+            }, self.ReimbursementTypeName, "beforeChange");
+            self.ReimbursementTypeName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ReimbursementTypeName);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

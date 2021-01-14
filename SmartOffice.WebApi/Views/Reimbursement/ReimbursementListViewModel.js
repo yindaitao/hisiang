@@ -171,7 +171,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel', 'batchFina
 
                                     //gridView 加载数据
                                     self.ReimbursementListGridView.dataLoading({
-                                        url: "api/Reimbursement/GetRecords",
+                                        url: "api/V_Reimbursement/GetRecords",
                                         model: myReimbursementModel.Reimbursement,
                                         models: self.ReimbursementList,
                                         data: {
@@ -216,7 +216,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel', 'batchFina
                     //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetRecords",
+                        url: "api/V_Reimbursement/GetRecords",
                         model: myReimbursementModel.Reimbursement,
                         models: self.ReimbursementList,
                         data: {
@@ -236,10 +236,11 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel', 'batchFina
             //高级查询事件
             self.advancedSearchEvent = function (cons) {
                 try {
+                    console.log(cons);
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetRecords",
+                        url: "api/V_Reimbursement/GetRecords",
                         model: myReimbursementModel.Reimbursement,
                         models: self.ReimbursementList,
                         data: {
@@ -261,7 +262,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel', 'batchFina
                 self.Conditions = cons;
                 //gridView 加载数据
                 self.ReimbursementListGridView.dataLoading({
-                    url: "api/Reimbursement/GetRecords",
+                    url: "api/V_Reimbursement/GetRecords",
                     model: myReimbursementModel.Reimbursement,
                     models: self.ReimbursementList,
                     data: {
