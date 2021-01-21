@@ -247,6 +247,16 @@ define(['Enumerator', 'UserModel', 'PettyCashModel', 'PettyCashDetailsModel', 'P
                                     baseObject: { DocEntry: value.BaseEntry, OpenAmount: self.PettyCash.Balance }
                                 };
                                 break;
+                            case "Cash":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Cash",
+                                    BusinessObjectType: requirejs("CashViewModel"),
+                                    html: "Views/Cash/Cash.html",
+                                    baseObject: { DocEntry: value.BaseEntry, OpenAmount: self.PettyCash.Balance }
+                                };
+                                break;
                             default:
                         }
                         Common.Utilities.show(args);
