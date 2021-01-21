@@ -28,7 +28,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
             self.CustomerList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [];
+            self.Conditions = [{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }];
 
             //ViewModel初始化
             self.initialize = function () {

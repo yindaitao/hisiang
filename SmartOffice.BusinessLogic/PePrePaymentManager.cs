@@ -113,7 +113,7 @@ namespace SmartOffice.BusinessLogic
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = Entity.BaseEntry;
                 con.Relationship = Relationship.AND;
-                var searResult = parser.Search<IBorrowRequest>(cri);
+                var searResult = parser.Search<IPePrePaymentRequest>(cri);
                 if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
                 #endregion
                 var requestEntity = searResult.BusinessObjects.FirstOrDefault();
@@ -140,7 +140,7 @@ namespace SmartOffice.BusinessLogic
                     #endregion
                 }
                 #endregion
-                var secResult = parser.Save<IBorrowRequest>(requestEntity);
+                var secResult = parser.Save<IPePrePaymentRequest>(requestEntity);
                 if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
