@@ -518,12 +518,12 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                     toastr.success('保存成功!');
                                     self.initialize();
                                     app.loading(false);
-                                    if (options.callback) {
-                                        console.log(options.callback);
+                                    //if (options.callback) {
+                                    //    console.log(options.callback);
 
-                                        options.callback();
+                                    //    options.callback();
 
-                                    }
+                                    //}
                                 }
                                 else {
                                     app.message(response.data);

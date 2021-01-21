@@ -210,6 +210,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CRM", "CRM", "{645C0CC3-8EC
 		DataStructures\CRM\Industry.xml = DataStructures\CRM\Industry.xml
 		DataStructures\CRM\Property.xml = DataStructures\CRM\Property.xml
 		DataStructures\CRM\Province.xml = DataStructures\CRM\Province.xml
+		DataStructures\CRM\Remind.xml = DataStructures\CRM\Remind.xml
 		DataStructures\CRM\Source.xml = DataStructures\CRM\Source.xml
 	EndProjectSection
 EndProject
