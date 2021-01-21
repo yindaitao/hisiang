@@ -662,6 +662,7 @@
     <Content Include="Views\Models\ScheduleChangingPlanModel.js" />
     <Content Include="Views\Models\SystemLogModel.js" />
     <Content Include="Views\Models\UsersSystemSettingsModel.js" />
+    <Content Include="Views\Models\WeekPublicationModel.js" />
     <Content Include="Views\Models\WriteOffForCollectionModel.js" />
     <Content Include="Views\Models\WriteOffForPePrePaymentModel.js" />
     <Content Include="Views\Notice\MyNotice.css" />
@@ -767,6 +768,11 @@
     <Content Include="Views\Question\QuestionList.html" />
     <Content Include="Views\Question\QuestionListViewModel.js" />
     <Content Include="Views\Question\QuestionViewModel.js" />
+    <Content Include="Views\WeekPublication\WeekPublication.css" />
+    <Content Include="Views\WeekPublication\WeekPublication.html" />
+    <Content Include="Views\WeekPublication\WeekPublicationList.html" />
+    <Content Include="Views\WeekPublication\WeekPublicationListViewModel.js" />
+    <Content Include="Views\WeekPublication\WeekPublicationViewModel.js" />
     <Content Include="Views\WorkRecord\WorkRecord.html" />
     <Content Include="Views\WorkRecord\WorkRecordViewModel.js" />
     <Content Include="Views\WorkReport\WorkReport.css" />
@@ -1325,6 +1331,7 @@
     <Compile Include="Controllers\V_FI_AccoController.cs" />
     <Compile Include="Controllers\V_FI_FinModelController.cs" />
     <Compile Include="Controllers\V_ReimbursementController.cs" />
+    <Compile Include="Controllers\WeekPublicationController.cs" />
     <Compile Include="Controllers\WorkReportController.cs" />
     <Compile Include="Controllers\SalaryBaseItemController.cs" />
     <Compile Include="Controllers\SalaryItemController.cs" />
