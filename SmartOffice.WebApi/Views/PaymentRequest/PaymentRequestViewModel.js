@@ -331,6 +331,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     }
                 };
 
+
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
@@ -1181,31 +1182,32 @@ define(['Enumerator', 'PaymentRequestModel'],
                     try {
                         self.PaymentRequest.UIStatus("New");
                         self.PaymentRequest.DocEntry(Common.Utilities.GetMaxDocEntry("PaymentRequest"));
+                        self.PaymentRequest.DocNum(Common.Utilities.GetMaxDocEntry("PaymentRequest"));
                         self.PaymentRequest.CreatorId(app.user.userId());
                         self.PaymentRequest.Creator(app.user.userName());
                         self.PaymentRequest.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                         self.PaymentRequest.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                        //如果不清除这三个字段，复制出来的单据会获取到被复制的单据的修改时间，修改人
+                        self.PaymentRequest.Updator("");
+                        self.PaymentRequest.UpdatorId("");
+                        self.PaymentRequest.UpdateDate("");
 
                         self.PaymentRequest.CompanyId(app.user.company());
                         self.PaymentRequest.CompanyName(app.user.companyname());
-                        self.PaymentRequest.OrganizationCode(app.user.organization());
-                        self.PaymentRequest.OrganizationName(app.user.organizationname());
 
                         self.PaymentRequest.Canceled("No");
                         self.PaymentRequest.DocStatus("Open");
                         self.PaymentRequest.FinalState("Waitting");
+                        self.PaymentRequest.Closed("No");
                         self.PaymentRequest.Approve(null);
                         self.PaymentRequest.ApproveStatus(null);
                         self.PaymentRequest.ApprovalCount(null);
+                        self.PaymentRequest.ApproveNoteEntry(null);
 
                         for (var i = 0; i < self.PaymentRequest.PaymentRequestDetailLines().length; i++) {
                             var line = self.PaymentRequest.PaymentRequestDetailLines()[i];
                             line.UIStatus("New");
                         }
-                        //for (var j = 0; j < self.PaymentRequest.PaymentRequestRepaymentLines().length; j++) {
-                        //    var line1 = self.PaymentRequest.PaymentRequestRepaymentLines()[j];
-                        //    line1.UIStatus("New");
-                        //}
                         for (var n = 0; n < self.PaymentRequest.PaymentRequestDividingLines().length; n++) {
                             var line2 = self.PaymentRequest.PaymentRequestDividingLines()[n];
                             line2.UIStatus("New");
