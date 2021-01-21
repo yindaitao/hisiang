@@ -642,6 +642,8 @@
     <Compile Include="V_Payment\V_Payment.cs" />
     <Compile Include="V_Payment\V_PaymentLine.cs" />
     <Compile Include="V_Payment\V_PaymentLines.cs" />
+    <Compile Include="V_Reimbursement\IV_Reimbursement.cs" />
+    <Compile Include="V_Reimbursement\V_Reimbursement.cs" />
     <Compile Include="WorkRecord\IWorkRecord.cs" />
     <Compile Include="WorkRecord\WorkRecord.cs" />
     <Compile Include="WorkReport\IWorkReport.cs" />
