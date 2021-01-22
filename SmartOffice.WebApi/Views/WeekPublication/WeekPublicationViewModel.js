@@ -108,23 +108,70 @@ define(['Enumerator', 'WeekPublicationModel'],
                                     Common.Utilities.ajax("api/Question/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             for (var i in response.data) {
-                                                self.WeekPublicationLineGridView.addRow({
-                                                    DocEntry: self.WeekPublication.DocEntry(),
-                                                    LineNum: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList)),
-                                                    VisibleOrder: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList)),
-                                                    ProjectName: response.data[i].ProjectName,
-                                                    EmergencyRating: response.data[i].EmergencyRating,
-                                                    QuestionType: response.data[i].QuestionType,
-                                                    StartWorkDatetime: response.data[i].StartWorkDatetime,
-                                                    Caption: response.data[i].Caption,
-                                                    Description: response.data[i].Description,
-                                                    SolverId: response.data[i].SolverId,
-                                                    SolverName: response.data[i].SolverName,
-                                                    SolverSureId: response.data[i].SolverSureId,
-                                                    SolverSureName: response.data[i].SolverSureName,
-                                                    UIStatus: "New",
-                                                    ObjectType: "WeekPublication"
-                                                });
+                                                if (response.data[i].Closed === 'Yes' && response.data[i].EmergencyRating === 1) {
+                                                    self.WeekPublicationLineGridView.addRow({
+                                                        DocEntry: self.WeekPublication.DocEntry(),
+                                                        LineNum: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList)),
+                                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList)),
+                                                        Closed: response.data[i].Closed,
+                                                        ProjectName: response.data[i].ProjectName,
+                                                        EmergencyRating: response.data[i].EmergencyRating,
+                                                        QuestionType: response.data[i].QuestionType,
+                                                        StartWorkDatetime: response.data[i].StartWorkDatetime,
+                                                        Caption: response.data[i].Caption,
+                                                        Description: response.data[i].Description,
+                                                        SolverId: response.data[i].SolverId,
+                                                        SolverName: response.data[i].SolverName,
+                                                        SolverSureId: response.data[i].SolverSureId,
+                                                        SolverSureName: response.data[i].SolverSureName,
+                                                        CompanyId: app.user.company(),
+                                                        CompanyName: app.user.companyname(),
+                                                        UIStatus: "New",
+                                                        ObjectType: "WeekPublication"
+                                                    });
+                                                } else if (response.data[i].Closed === 'Yes' && response.data[i].EmergencyRating > 1) {
+                                                    self.WeekPublicationLineGridView2.addRow({
+                                                        DocEntry: self.WeekPublication.DocEntry(),
+                                                        LineNum: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList2)),
+                                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList2)),
+                                                        Closed: response.data[i].Closed,
+                                                        ProjectName: response.data[i].ProjectName,
+                                                        EmergencyRating: response.data[i].EmergencyRating,
+                                                        QuestionType: response.data[i].QuestionType,
+                                                        StartWorkDatetime: response.data[i].StartWorkDatetime,
+                                                        Caption: response.data[i].Caption,
+                                                        Description: response.data[i].Description,
+                                                        SolverId: response.data[i].SolverId,
+                                                        SolverName: response.data[i].SolverName,
+                                                        SolverSureId: response.data[i].SolverSureId,
+                                                        SolverSureName: response.data[i].SolverSureName,
+                                                        CompanyId: app.user.company(),
+                                                        CompanyName: app.user.companyname(),
+                                                        UIStatus: "New",
+                                                        ObjectType: "WeekPublication"
+                                                    });
+                                                } else if (response.data[i].Closed === 'No') {
+                                                    self.WeekPublicationLineGridView3.addRow({
+                                                        DocEntry: self.WeekPublication.DocEntry(),
+                                                        LineNum: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList3)),
+                                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList3)),
+                                                        Closed: response.data[i].Closed,
+                                                        ProjectName: response.data[i].ProjectName,
+                                                        EmergencyRating: response.data[i].EmergencyRating,
+                                                        QuestionType: response.data[i].QuestionType,
+                                                        StartWorkDatetime: response.data[i].StartWorkDatetime,
+                                                        Caption: response.data[i].Caption,
+                                                        Description: response.data[i].Description,
+                                                        SolverId: response.data[i].SolverId,
+                                                        SolverName: response.data[i].SolverName,
+                                                        SolverSureId: response.data[i].SolverSureId,
+                                                        SolverSureName: response.data[i].SolverSureName,
+                                                        CompanyId: app.user.company(),
+                                                        CompanyName: app.user.companyname(),
+                                                        UIStatus: "New",
+                                                        ObjectType: "WeekPublication"
+                                                    });
+                                                }
                                             }
                                         }
                                         flagData(true);
@@ -264,6 +311,7 @@ define(['Enumerator', 'WeekPublicationModel'],
                             DocEntry: self.WeekPublication.DocEntry(),
                             LineNum: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList)),
                             VisibleOrder: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList)),
+                            Closed: "Yes",
                             ProjectName: "",
                             EmergencyRating: 1,
                             QuestionType: "",
@@ -275,6 +323,8 @@ define(['Enumerator', 'WeekPublicationModel'],
                             SolverSureId: app.user.userId(),
                             SolverSureName: app.user.userName(),
                             SolveDatetime: "",
+                            CompanyId: app.user.company(),
+                            CompanyName: app.user.companyname(),
                             UIStatus: "New",
                             ObjectType: "WeekPublication"
                         });
@@ -316,8 +366,9 @@ define(['Enumerator', 'WeekPublicationModel'],
                             DocEntry: self.WeekPublication.DocEntry(),
                             LineNum: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList2)),
                             VisibleOrder: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList2)),
+                            Closed: "Yes",
                             ProjectName: "",
-                            EmergencyRating: 1,
+                            EmergencyRating: 2,
                             QuestionType: "",
                             StartWorkDatetime: "",
                             Caption: "",
@@ -327,6 +378,8 @@ define(['Enumerator', 'WeekPublicationModel'],
                             SolverSureId: app.user.userId(),
                             SolverSureName: app.user.userName(),
                             SolveDatetime: "",
+                            CompanyId: app.user.company(),
+                            CompanyName: app.user.companyname(),
                             UIStatus: "New",
                             ObjectType: "WeekPublication"
                         });
@@ -346,7 +399,7 @@ define(['Enumerator', 'WeekPublicationModel'],
                         //新添加的行可以直接删除，不需要传到后台
                         if (line.UIStatus() !== "New") {
                             line.UIStatus("Delete");
-                            DeleteDataList.push(line);
+                            DeleteDataList2.push(line);
                             self.WeekPublication.UIStatus("Modify");
                         }
                         self.isSave(true);
@@ -368,6 +421,7 @@ define(['Enumerator', 'WeekPublicationModel'],
                             DocEntry: self.WeekPublication.DocEntry(),
                             LineNum: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList3)),
                             VisibleOrder: Common.Utilities.GetNextLineNum(self.WeekPublication.WeekPublicationLines().concat(DeleteDataList3)),
+                            Closed: "No",
                             ProjectName: "",
                             EmergencyRating: 1,
                             QuestionType: "",
@@ -379,6 +433,8 @@ define(['Enumerator', 'WeekPublicationModel'],
                             SolverSureId: app.user.userId(),
                             SolverSureName: app.user.userName(),
                             SolveDatetime: "",
+                            CompanyId: app.user.company(),
+                            CompanyName: app.user.companyname(),
                             UIStatus: "New",
                             ObjectType: "WeekPublication"
                         });
@@ -388,9 +444,9 @@ define(['Enumerator', 'WeekPublicationModel'],
                 };
 
                 //删除行
-                self.deleteLineEvent = function () {
+                self.deleteLineEvent3 = function () {
                     try {
-                        var line = self.WeekPublicationGridView.selectedRow3;
+                        var line = self.WeekPublicationGridView3.selectedRow;
                         if (Common.Utilities.isEmpty(line)) {
                             app.message("未选中任何行");
                             return;
@@ -398,7 +454,7 @@ define(['Enumerator', 'WeekPublicationModel'],
                         //新添加的行可以直接删除，不需要传到后台
                         if (line.UIStatus() !== "New") {
                             line.UIStatus("Delete");
-                            DeleteDataList.push(line);
+                            DeleteDataList3.push(line);
                             self.WeekPublication.UIStatus("Modify");
                         }
                         self.isSave(true);
@@ -413,18 +469,6 @@ define(['Enumerator', 'WeekPublicationModel'],
             self.saveEvent = function (myself, event, callback) {
                 try {
                     app.loading(true);
-                    if (Common.Utilities.isEmpty(self.WeekPublication.ProjectName())) {
-                        app.message("请输入项目名称");
-                        return false;
-                    }
-                    if (Common.Utilities.isEmpty(self.WeekPublication.WeekPublicationType())) {
-                        app.message("请输入问题类型");
-                        return false;
-                    }
-                    if (Common.Utilities.isEmpty(self.WeekPublication.Caption())) {
-                        app.message("请输入问题标题");
-                        return false;
-                    }
 
                     Common.Utilities.ajax("api/WeekPublication/Save", ko.toJSON(self.WeekPublication),
                         //执行成功
@@ -460,45 +504,23 @@ define(['Enumerator', 'WeekPublicationModel'],
                 }
             };
 
-            //催办
-            self.hastenEvent = function () {
+            //打印事件
+            self.printEvent = function () {
                 try {
                     app.loading(true);
-                    Common.Utilities.ajax("/api/WeekPublication/Hasten", ko.toJSON(self.WeekPublication), function (response) {
-                        if (response.RecordCount >= 1) {
-                            app.message("已发送！");
-                        }
-                        else {
-                            throw response.data;
-                        }
-                    }, function (e) {
-                        app.message(e);
-                    });
-                } catch (e) {
-                    app.message(e);
-                }
-            };
-            //已解决
-            self.solveEvent = function () {
-                try {
-                    if (Common.Utilities.isEmpty(self.WeekPublication.SolveDatetime())) {
-                        self.WeekPublication.SolveDatetime((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                    }
-                    self.WeekPublication.Closed("Yes");
-                    self.saveEvent();
-
-
-
-
-                } catch (e) {
-                    app.message(e);
-                }
-            };
-            //确认
-            self.confirmEvent = function () {
-                try {
-                    self.WeekPublication.DocStatus("Close");
-                    self.saveEvent();
+                    var options = {
+                        userId: app.user.userId(),
+                        companyId: app.user.company(),
+                        objectType: self.WeekPublication.ObjectType(),
+                        reportPars: [
+                            {
+                                'PlainData': '{DocEntry}',
+                                'ParameterValue': self.WeekPublication.DocEntry(),
+                            }
+                        ]
+                    };
+                    Common.BusinessLogic.print(options);
+                    app.loading(false);
                 } catch (e) {
                     app.message(e);
                 }

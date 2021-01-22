@@ -19,6 +19,7 @@
                             <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===true">删除</button>
                             <!-- /ko -->
                             <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()===true">保存</button>
+                            <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
 
 
                         </div>
@@ -76,10 +77,8 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody data-bind="foreach:WeekPublication.WeekPublicationLines">
-                                                    <!-- && $data.EmergencyRating() ==='1'"-->
-                                                    <tr data-bind="visible:$data.Closed()==='Yes'">
+                                                    <tr data-bind="visible:$data.Closed()==='Yes' && $data.EmergencyRating() ===1">
                                                         <th width="30" data-bind="text:$index()+1"></th>
-
                                                         <td width="76">
                                                             <input type="text" class="input-xs" data-bind="value:ProjectName,valueUpdate:'afterkeydown'" />
                                                         </td>
@@ -136,8 +135,7 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody data-bind="foreach:WeekPublication.WeekPublicationLines">
-                                                    <!--data-bind="visible:$data.Closed()==='Yes' && $data.EmergencyRating() >'1'"-->
-                                                    <tr>
+                                                    <tr data-bind="visible:$data.Closed()==='Yes'&& $data.EmergencyRating()>1">
                                                         <th width="30" data-bind="text:$index()+1"></th>
 
                                                         <td width="76">
@@ -196,7 +194,6 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody data-bind="foreach:WeekPublication.WeekPublicationLines">
-                                                    <!--data-bind="visible:$data.Closed()==='Yes' && $data.EmergencyRating() >'1'"-->
                                                     <tr data-bind="visible:$data.Closed()==='No'">
                                                         <th width="30" data-bind="text:$index()+1"></th>
 
