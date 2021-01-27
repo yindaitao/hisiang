@@ -505,8 +505,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
-                                    self.Customer.UIStatus("Modify");
+                               
                                     if (options.Method === "Search") {
                                         self.isSave(false);
                                         app.loading(false);
@@ -516,7 +515,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
-                                    self.initialize();
                                     app.loading(false);
                                     //if (options.callback) {
                                     //    console.log(options.callback);
@@ -2052,7 +2050,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    obj.ServiceId(selectedData.UserCode);
+                                    obj.ServiceId(selectedData.UserId);
                                     obj.Service(selectedData.UserName);
                                 },
                                 noSelectedValueCallBack: function () {
@@ -2091,7 +2089,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    obj.ServiceId(response.data[0].UserCode);
+                                    obj.ServiceId(response.data[0].UserId);
                                     obj.Service(response.data[0].UserName);
                                 } else {
                                     self.selectEmployeeCustomerEvent(obj, conditions);
