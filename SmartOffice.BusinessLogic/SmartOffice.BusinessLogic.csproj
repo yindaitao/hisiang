@@ -142,6 +142,7 @@
     <Compile Include="V_FI_AccoManager.cs" />
     <Compile Include="V_FI_FinModelManager.cs" />
     <Compile Include="V_ReimbursementManager.cs" />
+    <Compile Include="WeekPublicationManager.cs" />
     <Compile Include="WorkReportManager.cs" />
     <Compile Include="SalaryBaseItemManager.cs" />
     <Compile Include="SalaryItemManager.cs" />

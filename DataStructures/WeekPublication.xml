@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<DataStructure>
+  <TableStructure>
+    <Table  Name="WeekPublication" Description="WeekPublication" Type="Document"  ClassName="WeekPublication">
+      <Field Name="DocEntry" Description="单据编号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="DocNum" Description="单据行号" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="CreatorId" Description="创建人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Creator" Description="创建人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="CreatorId"  RightField="UserId"/>
+      <Field Name="CreateDate" Description="创建时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="UpdatorId" Description="更新人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Updator" Description="更新人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="UpdatorId"  RightField="UserId"/>
+      <Field Name="UpdateDate" Description="更新时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Version" Description="数据版本" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Canceled" Description="取消" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Canceled" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="Closed" Description="关闭" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Closed" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="DocStatus" Description="单据状态" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emDocStatus" Description="单据状态">
+          <ValidValue Name="Open" Value="O" Description="未清"/>
+          <ValidValue Name="Close" Value="C" Description="已清"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="Remarks" Description="备注" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+      <Field Name="CompanyId" Description="公司编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="CompanyName" Description="公司名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
+    </Table>
+
+    <!--明细子表-->
+    <Table Name="WeekPublicationLine" Description="明细" Type="DocumentLine"  ClassName="WeekPublicationLine" CollectionClassName="WeekPublicationLines">
+      <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="LineNum" Description="行号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="ObjType" Description="对象" DbType="nvarchar(30)" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="VisOrder" Description="顺序号" DbType="int" DefaultValue="" PropertyName="VisibleOrder" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Version" Description="数据版本" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Remarks" Description="备注" DbType="ntext" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+      <Field Name="LineStatus" Description="行状态" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emLineStatus" Description="单据状态">
+          <ValidValue Name="Open" Value="O" Description="未清"/>
+          <ValidValue Name="Close" Value="C" Description="已清"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="Closed" Description="关闭" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="Canceled" Description="取消" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Canceled" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="ProjectName" Description="项目名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+
+      <Field Name="EmergencyRating" Description="紧急等级" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+
+      <Field Name="QuestionType" Description="问题类型" DbType="nvarchar(200)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Caption" Description="标题" DbType="nvarchar(200)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Description" Description="问题描述" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+      <Field Name="CompanyId" Description="公司编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="CompanyName" Description="公司名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
+
+      <Field Name="SolverSureId" Description="实际解决人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="SolverSureName" Description="实际解决人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="SolverSureId"  RightField="UserId"/>
+
+      <Field Name="StartWorkDatetime" Description="发现时间" DbType="datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+
+      <Field Name="SolverId" Description="解决人" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="SolverName" Description="解决人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="SolverId"  RightField="UserId"/>
+      <Field Name="SolveDatetime" Description="解决时间" DbType="datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      
+    </Table>
+  </TableStructure>
+  <ObjectStructure>
+    <Object ObjectType="Document" ObjectCode="WeekPublication" ObjectName="WeekPublication" TableName="WeekPublication" NameSpace="WeekPublication" IsLog="Yes">
+      <ChildTables>
+        <ChildTable ParentTableName="WeekPublication" ChildTableName="WeekPublicationLine">
+          <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>
+        </ChildTable>
+      </ChildTables>
+    </Object>
+  </ObjectStructure>
+</DataStructure>

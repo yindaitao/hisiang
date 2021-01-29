@@ -28,7 +28,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
             self.CustomerList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [];
+            self.Conditions = [{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }];
 
             //ViewModel初始化
             self.initialize = function () {
@@ -58,7 +58,8 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
                             Sorts: [
-                                { FieldName: "UpdateDate", type: "Descending" }
+                                { FieldName: "UpdateDate", type: "Descending" },
+                                { FieldName: "CreateDate", type: "Descending" }
                             ]
 
                         },

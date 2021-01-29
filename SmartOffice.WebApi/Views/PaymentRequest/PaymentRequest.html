@@ -27,6 +27,7 @@
                                 || baseFrom()==='approveNote' -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:copyEvent,enable:isSave()===false&&PaymentRequest.UIStatus()!=='New'">复制</button>
                                 <!-- ko if:PaymentRequest.Approve()==='Yes'&&PaymentRequest.Closed()==='Yes'&&PaymentRequest.DocStatus()==='Close'&&PaymentRequest.FinalState()!=='Finish'-->
                                 <!-- ko if:PaymentRequest.IsWaitInvoice()==='Yes' && PaymentRequest.UIStatus()!=='New' -->
                                 <button type="button" class="btn btn-warning btn-sm" data-bind="click:InvoiceUploaderEvent">保存发票信息</button>

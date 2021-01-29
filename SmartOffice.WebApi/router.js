@@ -59,6 +59,7 @@
         CustomerListViewModel: "Views/Customer/CustomerListViewModel",
         ContactListViewModel: "Views/Contact/ContactListViewModel",
         QuestionListViewModel: "Views/Question/QuestionListViewModel",
+        WeekPublicationListViewModel: "Views/WeekPublication/WeekPublicationListViewModel",
         AreaListViewModel: "Views/Area/AreaListViewModel",
         CountryListViewModel: "Views/Country/CountryListViewModel",
         ProvinceListViewModel: "Views/Province/ProvinceListViewModel",
@@ -143,6 +144,7 @@ define([
     'CustomerListViewModel',
     'ContactListViewModel',
     'QuestionListViewModel',
+    'WeekPublicationListViewModel',
     'AreaListViewModel',
     'CountryListViewModel',
     'ProvinceListViewModel',
@@ -226,6 +228,7 @@ define([
     CustomerListViewModel,
     ContactListViewModel,
     QuestionListViewModel,
+    WeekPublicationListViewModel,
     AreaListViewModel,
     CountryListViewModel,
     ProvinceListViewModel,
@@ -929,6 +932,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Question/QuestionList.html",
                         factory: QuestionListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "WeekPublicationList":
+                    //周报
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/WeekPublication/WeekPublicationList.html",
+                        factory: WeekPublicationListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

@@ -26,34 +26,27 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
+                                            <th width="200" data-field="CustName">名称</th>
                                             <th width="50" data-field="ProvinceName">省</th>
                                             <th width="50" data-field="CityName">市</th>
-                                            <th width="70" data-field="CustCode">编码</th>
-                                            <th width="200" data-field="CustName">名称</th>
-                                            <th width="240" data-field="OfficeAddress">办公地址</th>
                                             <th width="50" data-field="Activated">活动</th>
                                             <th width="120" data-field="Remarks">备注</th>
                                             <th width="60" data-field="Creator">创建人</th>
-                                            <th width="100" data-field="CreateDate">创建时间</th>
+                                            <th width="160" data-field="CreateDate">创建时间</th>
                                             <th width="60" data-field="Updator">更新人</th>
-                                            <th width="100" data-field="UpdateDate">更新时间</th>
+                                            <th width="160" data-field="UpdateDate">更新时间</th>
 
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:CustomerList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <td width="50" data-bind="text:ProvinceName"></td>
-                                            <td width="50" data-bind="text:CityName"></td>
 
-                                            <td width="70">
-                                                <a href="#" data-bind="text:CustCode,click:$parent.showDetail"></a>
-                                            </td>
                                             <td width="200">
                                                 <a href="#" data-bind="text:CustName,click:$parent.showDetail"></a>
                                             </td>
-                                            <td width="240" data-bind="text:OfficeAddress"></td>
-
+                                            <td width="50" data-bind="text:ProvinceName"></td>
+                                            <td width="50" data-bind="text:CityName"></td>
                                             <td width="50">
                                                 <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
@@ -62,9 +55,9 @@
 
                                             <td width="120" data-bind="text:Remarks"></td>
                                             <td width="60" data-bind="text:Creator"></td>
-                                            <td width="100" data-bind="text:CreateDate"></td>
+                                            <td width="160" data-bind="text:CreateDate"></td>
                                             <td width="60" data-bind="text:Updator"></td>
-                                            <td width="100" data-bind="text:UpdateDate"></td>
+                                            <td width="160" data-bind="text:UpdateDate"></td>
 
                                         </tr>
                                     </tbody>

@@ -650,6 +650,12 @@
     <Compile Include="V_Payment\V_PaymentLines.cs" />
     <Compile Include="V_Reimbursement\IV_Reimbursement.cs" />
     <Compile Include="V_Reimbursement\V_Reimbursement.cs" />
+    <Compile Include="WeekPublication\IWeekPublication.cs" />
+    <Compile Include="WeekPublication\IWeekPublicationLine.cs" />
+    <Compile Include="WeekPublication\IWeekPublicationLines.cs" />
+    <Compile Include="WeekPublication\WeekPublication.cs" />
+    <Compile Include="WeekPublication\WeekPublicationLine.cs" />
+    <Compile Include="WeekPublication\WeekPublicationLines.cs" />
     <Compile Include="WorkRecord\IWorkRecord.cs" />
     <Compile Include="WorkRecord\WorkRecord.cs" />
     <Compile Include="WorkReport\IWorkReport.cs" />
