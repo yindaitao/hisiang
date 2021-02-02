@@ -849,6 +849,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                                 { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "OR", BracketOpenNum: 1 },
                                 { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketCloseNum: 1 },
                             ];
@@ -1228,6 +1229,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                                     { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "OR", BracketOpenNum: 1 },
                                     { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketCloseNum: 1 },
 
@@ -1291,6 +1293,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 app.loading(true);
                                 var conditions = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                                     { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "AND" },
                                     { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: 1 },
                                     { FieldName: "Code", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND", BracketCloseNum: 1 },

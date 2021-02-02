@@ -48,6 +48,7 @@ define(['Enumerator', 'FI_AccoModel','FI_AccoViewModel'],
                     });
 
                     //gridView 加载数据
+                    self.Conditions.push({ FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() });
                     self.FI_AccoListGridView.dataLoading({
                         url: "api/FI_Acco/GetRecords",
                         model: myModel.FI_Acco,
