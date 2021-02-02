@@ -300,7 +300,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 科目名称
         /// </summary>
-        [PropertyMapping(FieldName = "ActName", DbType = typeof(String), IsLink = true, LinkTable = "FI_Acco", ShowField = "Name", LeftField = "ActCode,InvCompanyId", RightField = "Code,InvCompanyId")]
+        [PropertyMapping(FieldName = "ActName", DbType = typeof(String), IsLink = true, LinkTable = "FI_Acco", ShowField = "Name", LeftField = "ActCode,InvCompanyId,CompanyId", RightField = "Code,InvCompanyId,CompanyId")]
         public System.String ActName
         {
             get { return this.GetPropertyValue<System.String>("ActName"); }

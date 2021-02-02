@@ -191,11 +191,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 客服/客服团队
         /// </summary>
-        [PropertyMapping(FieldName = "ServiceId", DbType = typeof(String))]
-        public System.String ServiceId
+        [PropertyMapping(FieldName = "ServiceId", DbType = typeof(Int32))]
+        public System.Int32? ServiceId
         {
-            get { return this.GetPropertyValue<System.String>("ServiceId"); }
-            set { this.SetPropertyValue<System.String>("ServiceId", value); }
+            get { return this.GetPropertyValue<System.Int32?>("ServiceId"); }
+            set { this.SetPropertyValue<System.Int32?>("ServiceId", value); }
         }
         
         /// <summary>

@@ -54,7 +54,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 客服/客服团队
         /// </summary>
-        System.String  ServiceId { get; set; }
+        System.Int32?  ServiceId { get; set; }
         
         /// <summary>
         /// 客服/客服团队名称
