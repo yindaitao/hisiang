@@ -255,6 +255,7 @@ namespace SmartOffice.WindowsServices.U8
                     newNode.SelectSingleNode("//currency").InnerText = line.Currency;
                     newNode.SelectSingleNode("//unit_price").InnerText = getValue(line.UnitPrice);
                     newNode.SelectSingleNode("//exchange_rate2").InnerText = getValue(line.ExchRate);
+                    newNode.SelectSingleNode("//primary_credit_amount").InnerText = getValue(line.FcMoney);  //贷方原币
                     newNode.SelectSingleNode("//debit_quantity").InnerText = getValue(line.Quantity);
                     newNode.SelectSingleNode("//auxiliary_accounting/item[@name='dept_id']").InnerText = line.OrganizationCode;
                     newNode.SelectSingleNode("//auxiliary_accounting/item[@name='personnel_id']").InnerText = line.Indivi;

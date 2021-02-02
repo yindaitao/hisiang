@@ -488,6 +488,46 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 原币金额
+        /// </summary>
+        [PropertyMapping(FieldName = "FcMoney", DbType = typeof(Decimal))]
+        public System.Decimal FcMoney
+        {
+            get { return this.GetPropertyValue<System.Decimal>("FcMoney"); }
+            set { this.SetPropertyValue<System.Decimal>("FcMoney", value); }
+        }
+
+        /// <summary>
+        /// 币种
+        /// </summary>
+        [PropertyMapping(FieldName = "FcCurrency", DbType = typeof(String))]
+        public System.String FcCurrency
+        {
+            get { return this.GetPropertyValue<System.String>("FcCurrency"); }
+            set { this.SetPropertyValue<System.String>("FcCurrency", value); }
+        }
+
+        /// <summary>
+        /// 兑换汇率
+        /// </summary>
+        [PropertyMapping(FieldName = "ExchRate", DbType = typeof(Decimal))]
+        public System.Decimal ExchRate
+        {
+            get { return this.GetPropertyValue<System.Decimal>("ExchRate"); }
+            set { this.SetPropertyValue<System.Decimal>("ExchRate", value); }
+        }
+
+        /// <summary>
+        /// 汇兑损益
+        /// </summary>
+        [PropertyMapping(FieldName = "ExchangeLoss", DbType = typeof(Decimal))]
+        public System.Decimal ExchangeLoss
+        {
+            get { return this.GetPropertyValue<System.Decimal>("ExchangeLoss"); }
+            set { this.SetPropertyValue<System.Decimal>("ExchangeLoss", value); }
+        }
+
+        /// <summary>
         /// 所属公司Id
         /// </summary>
         [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String))]
