@@ -260,7 +260,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 父级名称
         /// </summary>
-        [PropertyMapping(FieldName = "FatherName", DbType = typeof(String), IsLink = true, LinkTable = "FI_Acco", ShowField = "Name", LeftField = "FatherCode,InvCompanyId", RightField = "Code,InvCompanyId")]
+        [PropertyMapping(FieldName = "FatherName", DbType = typeof(String), IsLink = true, LinkTable = "FI_Acco", ShowField = "Name", LeftField = "FatherCode,InvCompanyId,CompanyId", RightField = "Code,InvCompanyId,CompanyId")]
         public System.String FatherName
         {
             get { return this.GetPropertyValue<System.String>("FatherName"); }

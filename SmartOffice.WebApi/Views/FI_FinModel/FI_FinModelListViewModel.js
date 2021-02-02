@@ -50,6 +50,7 @@ define(['Enumerator', 'FI_FinModelModel', 'FI_FinModelViewModel'],
                     });
 
                     //gridView 加载数据
+                    self.Conditions.push({ FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() });
                     self.FI_FinModelListGridView.dataLoading({
                         url: "api/V_FI_FinModel/GetRecords",
                         model: myFI_FinModelModel.FI_FinModel,
