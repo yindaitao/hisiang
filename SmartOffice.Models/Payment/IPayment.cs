@@ -158,6 +158,26 @@ namespace SmartOffice.Models
         System.Decimal Amount { get; set; }
 
         /// <summary>
+        /// 原币金额
+        /// </summary>
+        System.Decimal FcMoney { get; set; }
+
+        /// <summary>
+        /// 手续费币种
+        /// </summary>
+        System.String FcCurrency { get; set; }
+
+        /// <summary>
+        /// 兑换汇率
+        /// </summary>
+        System.Decimal ExchRate { get; set; }
+
+        /// <summary>
+        /// 汇兑损益
+        /// </summary>
+        System.Decimal ExchangeLoss { get; set; }
+
+        /// <summary>
         /// 所属公司Id
         /// </summary>
         System.String InvCompanyId { get; set; }

@@ -56,6 +56,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             case "Copy"://复制来的
                                 {
                                     Common.Utilities.InitNewObject(myModel.FI_FinModel, ko.toJS(options.baseObject), self.FI_FinModel);
+                                    self.FI_FinModel.CompanyId(app.user.company());
                                     self.FI_FinModel.UIStatus("New");
                                     for (var i = 0; i < self.FI_FinModel.FI_FinModel_Postings().length; i++) {
                                         self.FI_FinModel.FI_FinModel_Postings()[i].UIStatus("New");
