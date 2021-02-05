@@ -1368,6 +1368,66 @@ define([], function() {
                 }
             }, self.Amount);
 
+            //汇兑损益
+            self.ExchangeLoss = ko.observable(entity.ExchangeLoss);
+            self.ExchangeLoss.subscribe(function (oldValue) {
+                //todo
+            }, self.ExchangeLoss, "beforeChange");
+            self.ExchangeLoss.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ExchangeLosss);
+
+            //原币金额
+            self.FcMoney = ko.observable(entity.FcMoney);
+            self.FcMoney.subscribe(function (oldValue) {
+                //todo
+            }, self.FcMoney, "beforeChange");
+            self.FcMoney.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.FcMoney);
+
+            //手续费币种
+            self.FcCurrency = ko.observable(entity.FcCurrency);
+            self.FcCurrency.subscribe(function (oldValue) {
+                //todo
+            }, self.FcCurrency, "beforeChange");
+            self.FcCurrency.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.FcCurrency);
+
+            //兑换汇率
+            self.ExchRate = ko.observable(entity.ExchRate);
+            self.ExchRate.subscribe(function (oldValue) {
+                //todo
+            }, self.ExchRate, "beforeChange");
+            self.ExchRate.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ExchRate);
+
             //所属公司Id
             self.InvCompanyId = ko.observable(entity.InvCompanyId);
             self.InvCompanyId.subscribe(function(oldValue) {
