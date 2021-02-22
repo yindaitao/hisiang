@@ -53,13 +53,17 @@
                                             <th width="20">#</th>
                                             <th width="70" data-field="DocEntry">审批单号</th>
                                             <th width="70" data-field="BusinessOrderNo">申请单号</th>
+                                            <th width="160" data-field="DocDate">报销日期</th>
                                             <th width="100" data-field="BusinessTypeName">业务类型</th>
                                             <th width="70" data-field="ApproveStatus" data-emtype="Yes" data-emname="emApproveStatus">审批状态</th>
+                                            <th width="70" data-field="CostTypeName">费用类型</th>
+                                            <th width="100" data-field="ReimTypeName">费用明细</th>
                                             <th width="100" data-field="ref3">收款人</th>
-                                            <th width="100" data-field="ref1">金额</th>
+                                            <th width="100" data-field="ref1">报销金额</th>
+                                            <th width="100" data-field="Amount">需支付金额</th>
                                             <th width="100" data-field="ref4">货币/未清金额</th>
-                                            <th width="100" data-field="ref5">付款地区</th>
                                             <th width="100" data-field="OriginatorName">申请人</th>
+                                            <th width="100" data-field="ref5">付款地区</th>
                                             <th width="100" data-field="Creator">审批人</th>
                                             <th width="180" data-field="UpdateDate">审批时间</th>
                                             <th width="180" data-field="CreateDate">创建时间</th>
@@ -74,16 +78,20 @@
                                             <td width="70">
                                                 <a href="#" data-bind="text:BusinessOrderNo,click:$parent.showDetail"></a>
                                             </td>
+                                            <td width="160" data-bind="text:DocDate"></td>
                                             <td width="100" data-bind="text:BusinessTypeName"></td>
                                             <td width="70">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emApproveStatus,optionsText:'Name',optionsValue:'Code',value:ApproveStatus" />
                                             </td>
+                                            <td width="70" data-bind="text:CostTypeName"></td>
+                                            <td width="100" data-bind="text:ReimTypeName"></td>
                                             <td width="100" data-bind="text:ref3"></td>
                                             <td width="100" data-bind="text:ref1"></td>
+                                            <td width="100" data-bind="text:Amount"></td>
                                             <td width="100" data-bind="text:ref4"></td>
-                                            <td width="100" data-bind="text:ref5"></td>
                                             <td width="100" data-bind="text:OriginatorName"></td>
+                                            <td width="100" data-bind="text:ref5"></td>
                                             <td width="100" data-bind="text:Creator"></td>
                                             <td width="180" data-bind="text:UpdateDate"></td>
                                             <td width="180" data-bind="text:CreateDate"></td>
