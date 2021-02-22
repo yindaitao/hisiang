@@ -32,8 +32,14 @@ namespace SmartOffice.BusinessLogic
 
                 var content = approveContent(entity);
                 flowEntity.RequestContent = content;
-
+                //需支付金额
                 flowEntity.ref1 = entity.ReimbursementAmount.ToString();
+                flowEntity.DocDate = entity.DocDate.ToString("yyyy-MM-dd HH:mm:ss");
+                flowEntity.CostTypeName = entity.CostTypeName;
+                if (entity.ReimbursementRequestLines.Count() > 0) {
+                    flowEntity.ReimTypeName = entity.ReimbursementRequestLines.FirstOrDefault().ReimbursementTypeName;
+                }
+                flowEntity.Amount = entity.Amount.ToString();
                 var bp = MagicBoxSystemUtilities.GetBusinessObject<IBusinessPartner>(new BusinessObjectParser(), "BPCode", entity.BPCode);
                 if (bp != null)
                 {

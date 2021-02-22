@@ -157,9 +157,30 @@ namespace MagicBox.Models
         System.String ref5 { get; set; }
 
         /// <summary>
+        /// 报销日期--FRP类型单据不一定展示
+        /// </summary>
+        System.String DocDate { get; set; }
+
+        /// <summary>
+        /// 费用类型--FRP类型单据不一定展示
+        /// </summary>
+        System.String CostTypeName { get; set; }
+
+        /// <summary>
+        /// 费用明细--FRP类型单据不一定展示
+        /// </summary>
+        System.String ReimTypeName { get; set; }
+
+        /// <summary>
+        /// 需支付金额--FRP类型单据不一定展示
+        /// </summary>
+        System.String Amount { get; set; }
+
+        /// <summary>
         /// 附件名称
         /// </summary>
         System.String AttachmentName { get; set; }
+
 
         /// <summary>
         /// 附件路径

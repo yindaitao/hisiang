@@ -453,6 +453,46 @@ namespace MagicBox.Models
         }
 
         /// <summary>
+        /// 报销日期--FRP类型单据不一定展示
+        /// </summary>
+        [PropertyMapping(FieldName = "DocDate", DbType = typeof(String))]
+        public System.String DocDate
+        {
+            get { return this.GetPropertyValue<System.String>("DocDate"); }
+            set { this.SetPropertyValue<System.String>("DocDate", value); }
+        }
+
+        /// <summary>
+        /// 费用类型--FRP类型单据不一定展示
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String))]
+        public System.String CostTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeName"); }
+            set { this.SetPropertyValue<System.String>("CostTypeName", value); }
+        }
+
+        /// <summary>
+        /// 费用明细--FRP类型单据不一定展示
+        /// </summary>
+        [PropertyMapping(FieldName = "ReimTypeName", DbType = typeof(String))]
+        public System.String ReimTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("ReimTypeName"); }
+            set { this.SetPropertyValue<System.String>("ReimTypeName", value); }
+        }
+
+        /// <summary>
+        /// 需支付金额--FRP类型单据不一定展示
+        /// </summary>
+        [PropertyMapping(FieldName = "Amount", DbType = typeof(String))]
+        public System.String Amount
+        {
+            get { return this.GetPropertyValue<System.String>("Amount"); }
+            set { this.SetPropertyValue<System.String>("Amount", value); }
+        }
+
+        /// <summary>
         /// 附件名称
         /// </summary>
         [PropertyMapping(FieldName = "AttachmentName", DbType = typeof(String))]
