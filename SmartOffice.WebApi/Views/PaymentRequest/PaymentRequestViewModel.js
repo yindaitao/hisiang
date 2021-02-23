@@ -1187,10 +1187,11 @@ define(['Enumerator', 'PaymentRequestModel'],
                         self.PaymentRequest.Creator(app.user.userName());
                         self.PaymentRequest.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                         self.PaymentRequest.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                        //如果不清除这三个字段，复制出来的单据会获取到被复制的单据的修改时间，修改人
+                        //如果不清除这三个字段，复制出来的单据会获取到被复制的单据的修改时间，修改人；申请单的凭单备注不可编辑，所以值不需要带过来
                         self.PaymentRequest.Updator("");
                         self.PaymentRequest.UpdatorId("");
                         self.PaymentRequest.UpdateDate("");
+                        self.PaymentRequest.Remarks("");
 
                         self.PaymentRequest.CompanyId(app.user.company());
                         self.PaymentRequest.CompanyName(app.user.companyname());
