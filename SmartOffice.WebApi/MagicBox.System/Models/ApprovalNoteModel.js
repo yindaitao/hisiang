@@ -730,11 +730,11 @@ define([], function () {
             }, self.ReimTypeName);
 
             //需支付金额--FRP类型单据不一定展示
-            self.Amount = ko.observable(entity.Amount);
-            self.Amount.subscribe(function (oldValue) {
+            self.PayAmount = ko.observable(entity.PayAmount);
+            self.PayAmount.subscribe(function (oldValue) {
                 //todo
-            }, self.Amount, "beforeChange");
-            self.Amount.subscribe(function (newValue) {
+            }, self.PayAmount, "beforeChange");
+            self.PayAmount.subscribe(function (newValue) {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
@@ -742,7 +742,7 @@ define([], function () {
                         myModel.Status(true);
                     }
                 }
-            }, self.Amount);
+            }, self.PayAmount);
 
             //附件名称
             self.AttachmentName = ko.observable(entity.AttachmentName);

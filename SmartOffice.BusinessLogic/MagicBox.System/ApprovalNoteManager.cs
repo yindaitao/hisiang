@@ -342,7 +342,7 @@ namespace MagicBox.BusinessLogic
                                         approveNote.ReimTypeName = Entity.ReimTypeName;
                                         approveNote.DocDate = Entity.DocDate;
                                         approveNote.CostTypeName = Entity.CostTypeName;
-                                        approveNote.Amount = Entity.Amount;
+                                        approveNote.PayAmount = Entity.Amount;
 
                                         Logger.Writer($"审批模板:【{approveStageCode}】");
                                         Logger.Writer($"审批阶段:【{approvalTemp.Code}】");
@@ -1146,7 +1146,7 @@ namespace MagicBox.BusinessLogic
                 approveNote.DocDate = sourceApproveNoteEntity.DocDate;
                 approveNote.ReimTypeName = sourceApproveNoteEntity.ReimTypeName;
                 approveNote.CostTypeName = sourceApproveNoteEntity.CostTypeName;
-                approveNote.Amount = sourceApproveNoteEntity.Amount;
+                approveNote.PayAmount = sourceApproveNoteEntity.PayAmount;
 
                 var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
                 if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);

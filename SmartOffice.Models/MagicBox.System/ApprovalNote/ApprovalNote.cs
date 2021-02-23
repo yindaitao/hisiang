@@ -485,11 +485,11 @@ namespace MagicBox.Models
         /// <summary>
         /// 需支付金额--FRP类型单据不一定展示
         /// </summary>
-        [PropertyMapping(FieldName = "Amount", DbType = typeof(String))]
-        public System.String Amount
+        [PropertyMapping(FieldName = "PayAmount", DbType = typeof(String))]
+        public System.String PayAmount
         {
-            get { return this.GetPropertyValue<System.String>("Amount"); }
-            set { this.SetPropertyValue<System.String>("Amount", value); }
+            get { return this.GetPropertyValue<System.String>("PayAmount"); }
+            set { this.SetPropertyValue<System.String>("PayAmount", value); }
         }
 
         /// <summary>

@@ -174,7 +174,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 需支付金额--FRP类型单据不一定展示
         /// </summary>
-        System.String Amount { get; set; }
+        System.String PayAmount { get; set; }
 
         /// <summary>
         /// 附件名称
