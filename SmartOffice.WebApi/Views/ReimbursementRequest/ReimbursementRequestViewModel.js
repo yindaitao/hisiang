@@ -1704,10 +1704,11 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         self.ReimbursementRequest.Creator(app.user.userName());
                         self.ReimbursementRequest.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                         self.ReimbursementRequest.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                        //如果不清除这三个字段，复制出来的单据会获取到被复制的单据的修改时间，修改人
+                        //如果不清除这三个字段，复制出来的单据会获取到被复制的单据的修改时间，修改人；申请单的凭单备注不可编辑，所以值不需要带过来
                         self.ReimbursementRequest.Updator("");
                         self.ReimbursementRequest.UpdatorId("");
                         self.ReimbursementRequest.UpdateDate("");
+                        self.ReimbursementRequest.Remarks("");
 
                         self.ReimbursementRequest.CompanyId(app.user.company());
                         self.ReimbursementRequest.CompanyName(app.user.companyname());
