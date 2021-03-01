@@ -505,7 +505,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                               
+                                    Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
                                     if (options.Method === "Search") {
                                         self.isSave(false);
                                         app.loading(false);
@@ -1023,9 +1023,10 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
 
                 //查看企业公开的信息
                 self.showCompanyOpenInfo = function () {
-                    var result = Common.Utilities.ajaxAsync("api/Customer/ShowCompanyOpenInfo", self.Customer.CustName());
-                    console.log(result);
-                    var url = "https://aiqicha.baidu.com/company_detail_" + result.data;
+                    //var result = Common.Utilities.ajaxAsync("api/Customer/ShowCompanyOpenInfo", self.Customer.CustName());
+                    //console.log(result);
+                    //var url = "https://aiqicha.baidu.com/company_detail_" + result.data;
+                    var url = "https://aiqicha.baidu.com/m/s?q=" + self.Customer.CustName() + "&t=0&VNK=d6b40bfa";
                     window.open(url, "_black");
                 }
             }
