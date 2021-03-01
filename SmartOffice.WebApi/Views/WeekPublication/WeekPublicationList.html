@@ -29,7 +29,7 @@
                                             <th width="23">
                                                 <input type="checkbox">
                                             </th>
-                                            <th width="50" data-field="DocEntry">单据编号</th>
+                                            <th width="80" data-field="DocEntry">单据编号</th>
                                             <th width="120" data-field="Remarks">备注</th>
                                             <th width="60" data-field="Creator">创建人</th>
                                             <th width="150" data-field="CreateDate">创建时间</th>
@@ -43,7 +43,9 @@
                                             <th width="23">
                                                 <input type="checkbox" data-bind="checked:Choosed">
                                             </th>
-                                            <td width="50" data-bind="text:DocEntry,click:$parent.openDetail"></td>
+                                            <td width="80">
+                                                <a href="#" data-bind="text:DocEntry,click:$parent.openDetail"></a>
+                                            </td>
                                             <td width="120" data-bind="text:Remarks"></td>
                                             <td width="60" data-bind="text:Creator"></td>
                                             <td width="150" data-bind="text:CreateDate"></td>
