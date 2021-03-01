@@ -57,6 +57,7 @@ namespace SmartOffice.BusinessLogic
                             || (accountCode == "100213" && InvCompany == "9")  //宁波欧元--- 海翔  
                             || (accountCode == "100209" && InvCompany == "29")  //宁波银行（欧元）(100209)   思捷
                             || (accountCode == "100204" && InvCompany == "30")  //宁波银行（欧元）(100204)   嘉恒翔
+                            || (accountCode == "100206" && InvCompany == "26")  //宁波银行（人民币）(100206)   上海
                             )
                         {
                             //前五行不解析，直接跳过
@@ -239,13 +240,13 @@ namespace SmartOffice.BusinessLogic
                             )
                         {
                             //前两行不解析，直接跳过
-                            if (row.RowIndex < 3) continue;
+                            if (row.RowIndex < 5) continue;
                             #region 解析列数据
                             var impo = entity.BankAccountLines.New();
                             impo.LineNum = entity.BankAccountLines.Count();
                             var rowNum = row.RowIndex.InnerText;
-                            #region 交易日期:Col-C
-                            var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "C" + row.RowIndex).FirstOrDefault();
+                            #region 交易日期:Col-A
+                            var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
                             var BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                             BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                             if (string.IsNullOrEmpty(BaseCode))

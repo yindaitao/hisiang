@@ -7,6 +7,7 @@ var Enumerator = {
         { Code: "NBCNY", Value: "100210", Name: "海翔 宁波银行（人民币）(100210)" },
         { Code: "NBCNYJHX", Value: "100202", Name: "嘉恒翔 宁波银行（人民币）(100202)" },
         { Code: "NBCNYSJ", Value: "100206", Name: "思捷 宁波银行（人民币）(100206)" },
+        { Code: "NBCNYSH", Value: "100206", Name: "上海 宁波银行（人民币）(100206)" },
         { Code: "NBUSD", Value: "100211", Name: "海翔 宁波银行（美元）(100211)" },
         { Code: "NBUSDJHX", Value: "100203", Name: "嘉恒翔 宁波银行（美元）(100203)" },
         { Code: "NBUSDSJ", Value: "100207", Name: "思捷 宁波银行（美元）(100207)" },
