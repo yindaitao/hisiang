@@ -32,6 +32,13 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.RequestContent = content;
 
                 flowEntity.ref1 = entity.ReimbursementAmount.ToString();//报销金额
+                flowEntity.DocDate = entity.DocDate.ToString("yyyy-MM-dd HH:mm:ss");
+                flowEntity.CostTypeName = entity.CostTypeName;
+                if (entity.BusinessTravelRequestLines.Count() > 0)
+                {
+                    flowEntity.ReimTypeName = entity.BusinessTravelRequestLines.FirstOrDefault().ReimbursementTypeName;
+                }
+                flowEntity.Amount = entity.Amount.ToString();
             }
             catch (Exception ex)
             {

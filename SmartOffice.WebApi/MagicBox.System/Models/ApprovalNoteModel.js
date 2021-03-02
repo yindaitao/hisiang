@@ -684,6 +684,66 @@ define([], function () {
                 }
             }, self.ref5);
 
+            //报销日期--FRP类型单据不一定展示
+            self.DocDate = ko.observable(entity.DocDate);
+            self.DocDate.subscribe(function (oldValue) {
+                //todo
+            }, self.DocDate, "beforeChange");
+            self.DocDate.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.DocDate);
+
+            //费用类型--FRP类型单据不一定展示
+            self.CostTypeName = ko.observable(entity.CostTypeName);
+            self.CostTypeName.subscribe(function (oldValue) {
+                //todo
+            }, self.CostTypeName, "beforeChange");
+            self.CostTypeName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.CostTypeName);
+
+            //费用明细--FRP类型单据不一定展示
+            self.ReimTypeName = ko.observable(entity.ReimTypeName);
+            self.ReimTypeName.subscribe(function (oldValue) {
+                //todo
+            }, self.ReimTypeName, "beforeChange");
+            self.ReimTypeName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ReimTypeName);
+
+            //需支付金额--FRP类型单据不一定展示
+            self.PayAmount = ko.observable(entity.PayAmount);
+            self.PayAmount.subscribe(function (oldValue) {
+                //todo
+            }, self.PayAmount, "beforeChange");
+            self.PayAmount.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.PayAmount);
+
             //附件名称
             self.AttachmentName = ko.observable(entity.AttachmentName);
             self.AttachmentName.subscribe(function (oldValue) {
