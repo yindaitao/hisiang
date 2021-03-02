@@ -24,6 +24,19 @@ namespace SmartOffice.WindowsServices.Alert
             var db = MagicBox.Database.DatabaseFactory.CreateDatabase();
             if (alert.AlertType == emAlertType.Alert)
             {
+                #region 设置邮件地址
+                if (alert.IsDynaEAddr == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                {
+                    var dtEAddr = db.ExecuteDataTable(alert.EmailAddress);
+                    string EAddrs = "";
+                    foreach (DataRow item in dtEAddr.Rows)
+                    {
+                        EAddrs += item.RowError[0].ToString() + ",";
+                    }
+                    EAddrs.Remove(EAddrs.Length - 1);
+                    alert.EmailAddress = EAddrs;
+                }
+                #endregion
                 #region 需要提醒内容
                 if (alert.ShowType == emShowType.Matrix)
                 {
