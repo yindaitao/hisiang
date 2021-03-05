@@ -32,6 +32,10 @@ namespace SmartOffice.BusinessLogic
                 var content = approveContent(entity);
                 flowEntity.RequestContent = content;
                 flowEntity.ref1 = entity.Amount.ToString();
+                flowEntity.DocDate = entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss");
+                flowEntity.CostTypeName = entity.CostTypeName;
+                //借款没有费用明细
+                flowEntity.Amount = entity.Amount.ToString();
             }
             catch (Exception ex)
             {

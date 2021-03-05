@@ -293,6 +293,17 @@ namespace MagicBox.Models
         }
 
         /// <summary>
+        /// 是否动态邮件地址
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsDynaEAddr", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emYesOrNo IsDynaEAddr
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsDynaEAddr"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsDynaEAddr", value); }
+        }
+
+        /// <summary>
         /// 邮件地址（多个请用分号分隔）
         /// </summary>
         [PropertyMapping(FieldName = "EmailAddress", DbType = typeof(String))]

@@ -25,7 +25,8 @@
                                 <!-- /ko -->
                                 <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No' && Reimbursement.IsJE()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave && Reimbursement.IsPayment() !== 'Yes'">保 存</button>
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:Reimbursement.IsPayment() !== 'Yes'">作废</button>
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <!--,enable:Reimbursement.IsPayment() !== 'Yes'-->
                                 <!-- /ko -->
                                 <!--ko if:Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No' && (Reimbursement.Amount() === 0 || Reimbursement.PayType() === 'NoPayment') --><!--只有需支付金额为0或者支付方式选择了“无需支付”的时候才能点击完结-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent,enable:Reimbursement.IsPayment() !== 'Yes'">完 结</button>

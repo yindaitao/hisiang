@@ -339,6 +339,10 @@ namespace MagicBox.BusinessLogic
                                         approveNote.ref5 = Entity.ref5;
                                         approveNote.AttachmentName = Entity.AttachmentName;
                                         approveNote.AttachmentPath = Entity.AttachmentPath;
+                                        approveNote.ReimTypeName = Entity.ReimTypeName;
+                                        approveNote.DocDate = Entity.DocDate;
+                                        approveNote.CostTypeName = Entity.CostTypeName;
+                                        approveNote.PayAmount = Entity.Amount;
 
                                         Logger.Writer($"审批模板:【{approveStageCode}】");
                                         Logger.Writer($"审批阶段:【{approvalTemp.Code}】");
@@ -1139,6 +1143,10 @@ namespace MagicBox.BusinessLogic
                 approveNote.ref5 = sourceApproveNoteEntity.ref5;
                 approveNote.AttachmentName = sourceApproveNoteEntity.AttachmentName;
                 approveNote.AttachmentPath = sourceApproveNoteEntity.AttachmentPath;
+                approveNote.DocDate = sourceApproveNoteEntity.DocDate;
+                approveNote.ReimTypeName = sourceApproveNoteEntity.ReimTypeName;
+                approveNote.CostTypeName = sourceApproveNoteEntity.CostTypeName;
+                approveNote.PayAmount = sourceApproveNoteEntity.PayAmount;
 
                 var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
                 if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
@@ -1468,6 +1476,12 @@ namespace MagicBox.BusinessLogic
         public string ref3 { get; set; }
         public string ref4 { get; set; }
         public string ref5 { get; set; }
+
+        //报销日期，费用类型，费用明细，需支付金额
+        public string DocDate { get; set; }
+        public string CostTypeName { get; set; }
+        public string ReimTypeName { get; set; }
+        public string Amount { get; set; }
 
 
         /// <summary>

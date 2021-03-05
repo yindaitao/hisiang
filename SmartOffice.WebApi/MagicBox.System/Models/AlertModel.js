@@ -174,6 +174,8 @@ define([], function () {
 				}
 			}, self.isEmail);
 
+			
+
 			//邮件地址（多个请用逗号分隔）
 			self.EmailAddress = ko.observable(entity.EmailAddress);
 			self.EmailAddress.subscribe(function (oldValue) {
@@ -622,6 +624,21 @@ define([], function () {
 					}
 				}
 			}, self.isRunning);
+
+			//是否动态邮件地址
+			self.IsDynaEAddr = ko.observable(entity.IsDynaEAddr);
+			self.IsDynaEAddr.subscribe(function (oldValue) {
+				//todo
+			}, self.IsDynaEAddr, "beforeChange");
+			self.IsDynaEAddr.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsDynaEAddr);
 
 			//邮件地址（多个请用分号分隔）
 			self.EmailAddress = ko.observable(entity.EmailAddress);
