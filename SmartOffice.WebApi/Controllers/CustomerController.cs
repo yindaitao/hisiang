@@ -28,7 +28,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new CustomerManager();
-                return manager.GetNewCode();
+                return manager.GetNewCode_LR();
             }
             catch (Exception ex)
             {
