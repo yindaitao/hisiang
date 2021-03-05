@@ -25,7 +25,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
             //
             self.modelKey = ko.observable(options.modelId);
 
-            //Model
+            //ModelSalaryStatus
             var myModel = new SalaryStatusModel();
 
             //
