@@ -150,7 +150,7 @@ define(['Enumerator', 'JournalEntryModel', 'JournalEntryCashFlowViewModel'],
                         self.JournalEntry.Year((new Date()).format("yyyy"));
                         self.JournalEntry.Period((new Date()).format("M"));
                         self.JournalEntry.DocDate((new Date()).format("yyyy-MM-dd"));
-                        self.JournalEntry.Enter(app.user.userName());
+                        self.JournalEntry.Enter(app.user.userName()); selectPaymentTypeNameEvent
 
                         //加载测算数据
                         var cri = {
