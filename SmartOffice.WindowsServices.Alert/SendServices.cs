@@ -31,10 +31,9 @@ namespace SmartOffice.WindowsServices.Alert
                     string EAddrs = "";
                     foreach (DataRow item in dtEAddr.Rows)
                     {
-                        EAddrs += item.RowError[0].ToString() + ",";
+                        EAddrs += item[0].ToString() + ",";
                     }
-                    EAddrs.Remove(EAddrs.Length - 1);
-                    alert.EmailAddress = EAddrs;
+                    alert.EmailAddress = EAddrs.Remove(EAddrs.Length - 1);
                 }
                 #endregion
                 #region 需要提醒内容
