@@ -181,16 +181,31 @@
                                                 </div>
                                                 <!-- /ko -->
                                             </div>
-                                            <!-- ko if:Alert.AlertUserType()==='ByEmail' -->
-                                            <div class="col-sm-2 text-right">
-                                                <label class="control-label">邮件地址</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <input class="form-control input-xs" type="text" placeholder="邮件地址（多个地址请用分号分隔）" data-bind="value:Alert.EmailAddress,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                            <!-- /ko -->
+
                                         </div>
                                     </div>
+                                    <!-- ko if:Alert.AlertUserType()==='ByEmail' -->
+                                    <div class="row">
+                                        <div class="row">
+                                            <div class="col-sm-6 bg-success text-danger">
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsDynaEAddr',
+                                                                                          bindTrueValue:'Yes',
+                                                                                          bindField:Alert.IsDynaEAddr,
+                                                                  bindTitle:'是否动态设置邮件地址（SQL获取邮件地址）第一列必须是邮件地址'">
+                                                </my-inputcheckbox>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1">
+                                            <label class="control-label">邮件地址</label>
+                                        </div>
+
+                                        <div class="col-sm-8">
+                                            <!--<input class="form-control input-xs" type="text" placeholder="邮件地址（多个地址请用分号分隔）" data-bind="value:Alert.EmailAddress,valueUpdate:'afterkeydown'" />-->
+                                            <textarea class="form-control input-xs" rows="3" placeholder="邮件内容"
+                                                      data-bind="value:Alert.EmailAddress,valueUpdate:'afterkeydown'"></textarea>
+                                        </div>
+                                    </div>
+                                    <!-- /ko -->
 
                                     <div class="row">
                                         <div class="col-sm-12">

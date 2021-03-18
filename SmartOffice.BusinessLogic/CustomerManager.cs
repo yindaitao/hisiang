@@ -101,6 +101,38 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 返回一个新的编码
+        /// </summary>
+        /// <returns></returns>
+        public string GetNewCode_LR()
+        {
+            var parser = new BusinessObjectParser();
+            var cri = new Criteria();
+            var sort = cri.Sorts.New();
+            sort.FieldName = "CreateDate";
+            sort.type = SortType.Descending;
+            cri.PageIndex = 1;
+            cri.RowsPerPage = 1;
+            cri.LoadChildren = emLoadChildren.Load;
+
+            //var con = cri.Conditions.New();
+            //con.FieldName = "CustCode";
+            //con.Operation = emOperateSymbol.EQUAL;
+            //con.ConditionValue = "aaaaaaaaa";
+            //con.Relationship = Relationship.AND;
+
+            var result = parser.Search<ICustomer>(cri);
+            if (!result.ResultFlag)
+            {
+                throw new Exception(result.ResultMessage);
+            }
+            var CutMode = result.BusinessObjects.FirstOrDefault();
+            var NewCount = CutMode.CustCode.Substring(1);
+            var NewCode = "C" + (Convert.ToInt32(NewCount) + 1).ToString("00000");
+            return NewCode;
+        }
+
+        /// <summary>
         /// 根据当前用户获取数据
         /// </summary>
         /// <param name="request"></param>

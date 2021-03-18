@@ -102,6 +102,11 @@ namespace MagicBox.Models
         MagicBoxEnumerator.emYesOrNo isRunning { get; set; }
 
         /// <summary>
+        /// 是否动态邮件地址
+        /// </summary>
+        MagicBoxEnumerator.emYesOrNo IsDynaEAddr { get; set; }
+        
+        /// <summary>
         /// 邮件地址（多个请用分号分隔）
         /// </summary>
         System.String EmailAddress { get; set; }
