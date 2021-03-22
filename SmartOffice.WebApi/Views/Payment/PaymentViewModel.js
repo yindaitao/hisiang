@@ -25,6 +25,8 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
             //有需要保存的数据
             self.isSave = myModel.Status;
 
+            self.isAccounting = ko.observable(true);
+
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
@@ -141,6 +143,36 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
 
                             //self.sum.costAmountTotal(self.Payment.Amount());
                             //self.sum.costQtyTotal(1);
+
+                            if (self.Payment.IsJE() === 'No') {
+                                if (self.Payment.ReimbursementType() === 'Internal') {
+                                    //只有付款单完结后才会生成对应的收款单，完结后没有记账按钮
+                                    //1.付款单没有完结没有记账，判断付款单记账公司和收款公司对应记账公司
+                                    if (self.Payment.FinalState() !== 'Finish') {
+                                        var criteri = {
+                                            type: "Search",
+                                            Parameter: {
+                                                LoadChildren: "NoLoad",
+                                                Conditions: [
+                                                    { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: self.Payment.BPCode(), Relationship: "AND" },
+                                                    { FieldName: "BPType", Operation: "EQUAL", ConditionValue: 'B' }
+                                                ]
+                                            }
+                                        };
+                                        Common.Utilities.ajax("api/BusinessPartner/GetRecords", JSON.stringify(criteri), function (response) {
+                                            if (response.RecordCount >= 1) {
+                                                if (response.data[0].InvCompanyId === self.Payment.InvCompanyId()) {
+                                                    self.isAccounting(false);
+                                                    return false;
+                                                }
+                                            }
+                                        }, function (e) {
+                                            app.message(e);
+                                        });
+                                    }
+                                }
+
+                            }
 
                             //费用明细
                             for (var i in self.Payment.PaymentDetailLines()) {
