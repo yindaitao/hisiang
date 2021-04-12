@@ -59,18 +59,24 @@
     <Compile Include="AliInvoiceServiceTests.cs" />
     <Compile Include="BaiduInvoiceServiceTests.cs" />
     <Compile Include="ConvertExTests.cs" />
+    <Compile Include="NbTests.cs" />
     <Compile Include="UnitTest1.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="VoucherTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="config.ini" />
     <None Include="packages.config" />
     <None Include="temp.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\MagicBox.Bank\MagicBox.Bank.csproj">
+      <Project>{D7B1E214-0ECB-4397-BD98-5FC67D957BA1}</Project>
+      <Name>MagicBox.Bank</Name>
+    </ProjectReference>
     <ProjectReference Include="..\MagicBox.InvoiceParserSerivces\MagicBox.InvoiceParserSerivces.csproj">
       <Project>{2A95B34C-E43B-42F7-A49B-A1F27F4CDB36}</Project>
       <Name>MagicBox.InvoiceParserSerivces</Name>
