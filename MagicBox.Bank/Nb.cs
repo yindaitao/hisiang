@@ -95,6 +95,8 @@ namespace MagicBox.Bank
 
         public class queryAccDetailRef : queryAccountRef
         {
+            public string beginAmt { get; set; }
+            public string endAmt { get; set; }
             public string queryType { get; set; }
         }
 
@@ -245,7 +247,7 @@ namespace MagicBox.Bank
             public string rcvName { set; get; }
             public string isTellRcv { set; get; }
             public string rcvMobile { set; get; }
-            public string amt { set; get; }
+            public decimal amt { set; get; }
             public string difBank { set; get; }
             public string areaSign { set; get; }
             public string purpose { set; get; }
@@ -255,15 +257,30 @@ namespace MagicBox.Bank
 
         }
 
+        public enum emBusinessCode
+        {
+            /// <summary>
+            /// 代发工资
+            /// </summary>
+            nis_smart_wage,
+            /// <summary>
+            /// 批量转账
+            /// </summary>
+            nis_batch_transfer,
+            /// <summary>
+            /// 费用报销
+            /// </summary>
+            nis_smart_expense
 
+        }
         public class batchTransferRef
         {
             public string batchSerialNo { set; get; }
-            public string businessCode { set; get; }
+            public emBusinessCode businessCode { set; get; }
             public string custId { set; get; }
-            public string totalNumber { set; get; }
+            public int totalNumber { set; get; }
             public string showFlag { set; get; }
-            public string totalAmt { set; get; }
+            public decimal totalAmt { set; get; }
             public List<batchTransferData> transferDtls { get; set; }
         }
 
