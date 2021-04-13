@@ -208,7 +208,7 @@ namespace MagicBox.Bank
             public string rcvMobile { get; set; }
             public string difBank { get; set; }
             public string areaSign { get; set; }
-            public string amt { get; set; }
+            public decimal amt { get; set; }
             public string isTellRcv { get; set; }
             public string isForIndividual { get; set; }
             public string custId { get; set; }
@@ -221,7 +221,7 @@ namespace MagicBox.Bank
         /// 单笔转账
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<Object> singleTransfer(singleTransferRef query)
+        public static QueryResult<QueryResult_Data> singleTransfer(singleTransferRef query)
         {
             init();
             var obj = new
@@ -230,7 +230,7 @@ namespace MagicBox.Bank
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
             var result = NbcbSDK.send("", "singleTransfer ", "singleTransfer", json);
-            return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<Object>>(result);
+            return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<QueryResult_Data>>(result);
         }
         #endregion
 
