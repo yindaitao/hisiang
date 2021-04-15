@@ -67,6 +67,10 @@
   <ItemGroup>
     <None Include="App.config" />
     <None Include="config.ini" />
+    <None Include="conf\aa13bdb5-83f4-4792-8474-e7080c0fde2f.cer" />
+    <None Include="conf\ce32c2bd-5c73-49b8-b43b-cd7bc8ca50ec.cer" />
+    <None Include="conf\openca.cer" />
+    <None Include="conf\public-rsa.cer" />
     <None Include="packages.config" />
     <None Include="temp.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

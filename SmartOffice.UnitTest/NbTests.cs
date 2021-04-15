@@ -16,10 +16,10 @@ namespace MagicBox.Bank.Tests
         {
             var result = Nb.queryAccount(new Nb.queryAccountRef
             {
-                cusId = "0000212055",
-                bankAccList = new string[] { "12010122000852557", "390111000920007036" },
-                beginDate = "2020-05-08",
-                endDate = "2020-05-08",
+                custId = "0000156566",
+                bankAccList = new string[] { "77010122000031318" },
+                beginDate = "",
+                endDate = "",
                 pageSize = "100",
                 currentPage = "1"
             });
@@ -32,7 +32,7 @@ namespace MagicBox.Bank.Tests
         {
             var result = Nb.queryAccDetail(new Nb.queryAccDetailRef
             {
-                cusId = "0000070401",
+                custId = "0000070401",
                 bankAccList = new string[] { "12010122000114789" },
                 beginDate = "2019-11-01",
                 endDate = "",
@@ -80,7 +80,7 @@ namespace MagicBox.Bank.Tests
                 isSubscribe = null,
                 difBank = "1",
                 areaSign = "1",
-                amt = "1000",
+                amt = 1000,
                 wishPayTime = null,
                 isTellRcv = null,
                 rcvMobile = null,

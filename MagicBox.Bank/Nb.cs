@@ -16,8 +16,9 @@ namespace MagicBox.Bank
         {
             string path = System.IO.Path.GetFullPath("../..");//获取项目根目录
             string configName = "/config.ini";
-            string privateKey = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCiPizjrxztp1ZzJYlkeercm2JG6e9jkuW7+o/8G/n9GCqqrTCTqnMSp92aVRFIyASMyT3UsAxMDA0lTT3jkWk7Bo7zuimXIDGRsyVeyMUzbtInn2NLCPufyOLqSHkDDfy+Y46ND1X2TjJ1xmxDSc6HeDHHfMhcU/UemcliMYMAJXQVXptJ4eYH7i5Gr40xYfXRN9ujWT35IRyB8rveRmsZlKAccnkrQoz3gBOpLC0UVRoPGoSVb8q1vA8ORamFh5+3oNuxC3ax3lvX7DzN2G5pg7TLgGTfj1Zd4+XxrMpzJpInun/zG1D5ko+3/cU8651Tz3nUTgcTVY2mtmu3EFSpAgMBAAECggEAehnk2q2tTcYEL8BuOCnw8XoXalsgiIXDU8dsmUXMzAdmBPE2f8tlswKWqlGfInE1y2agm/KqLolbU1lgXGXRFlUHPLI8Hrph089JLp5WmzCqBJvVtGDcThJ3g+5q9DuQnRB79fk2rpmHLE/apoFjZ1yzyfhFKgcdkJwYjUfJ2U8g0puF3WDiacOEvB7+a/vybyBBqyZp00dQaPo8Fg/LdUjM9gCi9ExI3hwg3RdQ0KYTfWigIJ+EcLdidH3zzmmmGkxOvZ9kwsVbn2c225TnUnEYV9GJFVzTLwCVmHaQcQ2US25/7e9CWhuPNJhjBsPEQnmfI5G5ccsKbHbm37h+qQKBgQDqnSlvwHu2rxbz0s/+Gn1lPuJS10RgyrqV98WYiud7U3VK1XhlxLQxnBflHu3vJ/uvLItwqjUEYMSbUDzifzKBIp2k6tVkZn7knAo8VJc1I3aqqe03tM+Kn7bvwpFjPv5AokdoAifo/7VIte4IoGsi5j8EZijixaouC7KgvX7CSwKBgQCxCDKNObPAR6aKOwzmOHEI+PcTX4I4Y2NsXksiBCKV2aMK/6xpjlwg8UTUivgG4nZRHLtqnM4FNPwA0UnaV2i53kHQoL8QfMDrFvQ/9/lXtqN2kFlB6dlhsaMKLANDXw+i6V7lV9a4/aS3VmWbwA/vYFxOyXB9kfDxt6NZQBlMWwKBgQDOoyGt1cCgxFHY6qJa0gYDuIEqKYOGJMh18cbNdfovuvAhuybRq5Bx6WN6X+V8sKCSRw+BachMVNaVXPRjIVjgOBbU/Ch6x3OX8n9pZ6/OE7Ae3I+cctog5E8BmULoQME7ODLgPpXcN+v5YJOIcZIrKNP0Ee6M3T/oUlFAFeahRQKBgBNc0iqgJQjizVRRIRgNFE/m6x8zUwrX1AgGSDFwQlghdbO+Qx1IdMslmGGm0XnvSwGUIuuGOwJWyTlNqsY2yT2LEae/7SXgfzk3SX+1n4/4aeiN4TVUXnJQ+4QhTDoSK6Ol4rsy4ElbdKiYyoQ+fX+xCmeToLobPD8z1qnsWNgBAoGAZyLM8HAlWlbDQuSpLZdAqrKy0wY0eA2nXJBz53ygf/PaMvbMhgAv8T4l7e+xOWw7ShuIWWK2dwu2stdujdA36xWkKGrPGSh6dqKe5HUGYoOUviy0XaQF6sPLc3wanr6B+rFX3XrdlqnKVyU40tBsQQCgnTqqwueGOtw/uvX9eJs="; //沙箱
-            NbcbSDK.init(path, configName, privateKey);
+            string privateKey = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCObgsyOe/6mcUdFhrYxMMFMNZqK3Y4YWgAidtksVWdgIAMmTObPuYaYh+5XENrFZ2+C5mFAVZsI51QUJKhWVBdjG6xrV9/S+0eh7TzXoC0Ijq5YAmfVLDxRbbFjEXu90f4ze3Rc8DZyyWdS9Q2fU1H7Uh9tvh35WYQ7hfcFT7vbrDd3gq0AeKuoUzHiWp2RvY6pzV3PwhYez++6jrizDm5ZZy1Moq9zVverB7jdBN3KUVlOyJ1Y78B2OMjWtTUp6NivhQi+Vwhue2wEWxPSWdbI9MDyBw6+iEGuv9QRWzHPX9bKfjuFtAO7Ol9aEPDS6HCTcZMu2OS8513NGiyR00pAgMBAAECggEAIVcXHdm8GDBYmNdsz2M3t4ZYGqAz2zzJ6J5ckfSE8wp6bviJwQR3PqPLg0taqL11oF/8vsqyXTv0/jDuMgDDNDLEUqkf2p9+URA5RmLPw9rjXjNh7T8Y8FF+WD3evPJ7kX069zWeZh0MoAZ5FYw9Q+ICfxMOlJpJSxtA0I7UnZ01I/ZpaZouPUP7eTtpo8HMFpBGsA96JF/or7f5rqxUEN5PZXAlin56h8c9xP10WfxBfdU2uJKrfg8iuIjJqR97xKBEDmpIvhhZFhiU1wSSsm1XrmiIMqnn4dbHpP012VtpOSjGY/o19E+8FzT9yjgBCd4/+3DSaelBSBRxaUcnRQKBgQDHglzRTAEBTHpc4jtX11pb7WJZ2yh3RCa0q0IjbYibInohERCn4uPAriEVrsskMEae+tF8Rxc8M+QHuSYjC4nkXgl86Am+VGzDCDez698crhokgwGEHNNmf295h2waFQxHkmwDCYrxyckbcZx5VJ8QgGV3/yVFOWWkNayrJUDLzwKBgQC2wjj+zNoEr7G/GTRTjFxTrNTD12RgUlKfiqjRtgK+W9+2yQCUIWH4quo6WJE3YBs+1gi4UtIkTw5CQ6ZQqr4uBUFrlN/6T2CjP1fpJ8STJh7KDtTNOu9mrdTmsQ4kHMDJK9CKf1PqtcjNYSq92LmyLwM5mWqzWvH19oZ/VBy9hwKBgFBJ0BySX50sL9oNWSBilASGpZvPrJtCm+j9OqKTQ/RajZedDHzjvBAgg0P8kdfAbcsw2PkQivM5Vr0c75IO5LE4fsz7fGBSDWr3daM8ew9JqU+kQQnvp8uJ4UyhCQn+CnELJdibEIV5VStsLzJMsa6sXSlLTq5rCNJqn1BIr6jVAoGBAKYwSXnSODLovX5j4gRTb6WbVULdO+anFYEEqu1AUJBfpThm4YLSNG/Wo/X4kdzEJSJnqThL/9GKnhG9yKA0E4pvtwSoNWA+DEeGk19ujT+t+3OMNxCFFivNyPsaaByIlPqaQCGhFWMqePXh9Ob8DCiuvYUEMFX2Tm53BekFSLlDAoGAOPBm6Gc/IXFdYGKayBXZFwX4SHaYGDBlr6/Dyd7S9gkH0uiIQEihXxkELVHL2fd95vizkRXm2euevFpgOjYKfn3fiuoYRI9q6EFGJxc7vs2GkYlLKJrkiWOVBUrINHDQC/G1UkF/NfBdQUfZ6OAk1yUpma6l2zToLDvzwSrwUfc="; //沙箱
+            var flag = NbcbSDK.init(path, configName, privateKey);
+            Console.Write(flag);
         }
 
         #region 账户信息查询接口
@@ -27,7 +28,7 @@ namespace MagicBox.Bank
         /// </summary>
         public class queryAccountRef
         {
-            public string cusId { get; set; }
+            public string custId { get; set; }
             public string[] bankAccList { get; set; }
             public string beginDate { get; set; }
             public string endDate { get; set; }
