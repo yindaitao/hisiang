@@ -91,8 +91,8 @@ namespace MagicBox.Bank.Tests
 
             });
             Assert.IsTrue(result.Data.retCode == "0000");
-            var result2 = querySingleTransferResultTest2(serialNo);
-            Assert.IsTrue(result2 == "0000");
+            //var result2 = querySingleTransferResultTest2(serialNo);
+            //Assert.IsTrue(result2 == "0000");
         }
         private string querySingleTransferResultTest2(string value)
         {

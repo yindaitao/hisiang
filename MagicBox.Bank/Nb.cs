@@ -191,6 +191,56 @@ namespace MagicBox.Bank
         }
         #endregion
 
+        #region 获取下载地址通用接口
+        public enum emTradeType
+        {
+            /// <summary>
+            /// 回单
+            /// </summary>
+            RECEIPT,
+            /// <summary>
+            /// 明细
+            /// </summary>
+            DETAIL,
+            /// <summary>
+            /// 联行号
+            /// </summary>
+            BANKNO,
+            /// <summary>
+            /// 对账单
+            /// </summary>
+            BILLSTATEMENT
+        }
+
+        public class getGeneralDownloadUrlRef
+        {
+            public string custId { set; get; }
+            public string downloadNo { set; get; }
+            public emTradeType tradeType { set; get; }
+        }
+        public class getCeneralDownloadUrlResult : QueryResult_Data
+        {
+            public string downloadUrl { set; get; }
+            public string TransState { set; get; }
+            public string transMsg { set; get; }
+
+        }
+        /// <summary>
+        /// 获取下载地址通用接口
+        /// </summary>
+        /// <returns></returns>
+        public static QueryResult<getCeneralDownloadUrlResult> getGeneralDownloadUrl(getGeneralDownloadUrlRef query)
+        {
+            init();
+            var obj = new
+            {
+                Data = query
+            };
+            var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+            var result = NbcbSDK.send("", "downLoad", "getGeneralDownloadUrl", json);
+            return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<getCeneralDownloadUrlResult>>(result);
+        }
+        #endregion
         #region  单笔转账
 
         public class singleTransferRef
@@ -230,7 +280,7 @@ namespace MagicBox.Bank
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send("", "singleTransfer ", "singleTransfer", json);
+            var result = NbcbSDK.send("", "singleTransfer", "singleTransfer", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<QueryResult_Data>>(result);
         }
         #endregion
@@ -309,7 +359,7 @@ namespace MagicBox.Bank
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send("", "batchTransfer ", "batchTransfer ", json);
+            var result = NbcbSDK.send("", "batchTransfer", "batchTransfer ", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<batchTransferResult>>(result);
         }
         #endregion
@@ -347,7 +397,7 @@ namespace MagicBox.Bank
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send("", "singleTransfer ", "querySingleTransferResult", json);
+            var result = NbcbSDK.send("", "singleTransfer", "querySingleTransferResult", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<querySingleTransferResultResult>>(result);
         }
         #endregion
@@ -386,7 +436,7 @@ namespace MagicBox.Bank
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send("", "batchTransfer ", "queryBatchTransferResult", json);
+            var result = NbcbSDK.send("", "batchTransfer", "queryBatchTransferResult", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<queryBatchTransferResultResult>>(result);
         }
         #endregion
