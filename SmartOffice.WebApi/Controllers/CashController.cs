@@ -99,7 +99,30 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new CashManager();
-                return manager.GetOpenOrder(request , CurrentUserId);
+                return manager.GetOpenOrder(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取银行水单
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Cash/GetReceipBankResult")]
+        public WebApiResponse GetReceipBank(Cash Entity)
+        {
+            try
+            {
+                var files = System.Configuration.ConfigurationManager.AppSettings["files"].ToString();
+                var folder = System.Web.HttpContext.Current.Request.PhysicalApplicationPath + files;
+                var manager = new CashManager();
+                return manager.GetReceiptBank(Entity, folder);
             }
             catch (Exception ex)
             {

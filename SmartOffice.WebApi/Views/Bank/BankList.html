@@ -45,6 +45,8 @@
                                             <th width="150" data-field="VoucherRoleO">支-凭证编码规则</th>
                                             <th width="150" data-field="ActCode">科目代码</th>
                                             <th width="150" data-field="ActName">科目名称</th>
+                                            <th width="120" data-field="BankFinanceCode">银行财资客户号</th>
+                                            <th width="120" data-field="BankCorpCode">银行财资单位代码</th>
                                             <th width="120" data-field="Remarks">备注</th>
                                             <th width="80" data-field="Activated" data-emtype="Yes" data-emname="emYesOrNo">可用</th>
                                             <th width="80" data-field="Creator">创建人</th>
@@ -133,6 +135,15 @@
                                                                                    ,changedEvent:$parent.changeActCodeEvent.bind($data,$data)">
                                                 </my-inputselectbox>
                                             </td>
+                                            <td width="120">
+                                                <input type="text" placeholder="银行财资客户号" class="form-control input-sm"
+                                                       data-bind="value:BankFinanceCode,valueUpdate: 'afterkeydown'">
+                                            </td>
+                                            <td width="120">
+                                                <input type="text" placeholder="银行财资单位代码" class="form-control input-sm"
+                                                       data-bind="value:BankCorpCode,valueUpdate: 'afterkeydown'">
+                                            </td>
+
                                             <td width="120">
                                                 <input type="text" placeholder="备注" class="form-control input-sm"
                                                        data-bind="value:Remarks,valueUpdate: 'afterkeydown'">

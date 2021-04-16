@@ -101,6 +101,16 @@ namespace SmartOffice.Models
         /// </summary>
         System.String InvOrganizationName { get; set; }
 
+        /// <summary>
+        /// 银行财资客户号
+        /// </summary>
+        System.String BankFinanceCode { get; set; }
+
+        /// <summary>
+        /// 银行财资单位代码
+        /// </summary>
+        System.String BankCorpCode { get; set; }
+
         #endregion
         #region Collection
 

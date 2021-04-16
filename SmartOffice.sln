@@ -92,6 +92,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26
 		DataStructures\Finance\Borrow.xml = DataStructures\Finance\Borrow.xml
 		DataStructures\Finance\BusinessObjectDateField.xml = DataStructures\Finance\BusinessObjectDateField.xml
 		DataStructures\Finance\BusinessTravel.xml = DataStructures\Finance\BusinessTravel.xml
+		DataStructures\Finance\Cash.xml = DataStructures\Finance\Cash.xml
 		DataStructures\Finance\Collection.xml = DataStructures\Finance\Collection.xml
 		DataStructures\Finance\Deplete.xml = DataStructures\Finance\Deplete.xml
 		DataStructures\Finance\DepleteDetails.xml = DataStructures\Finance\DepleteDetails.xml
@@ -107,11 +108,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26
 		DataStructures\Finance\JESettingCashFlow.xml = DataStructures\Finance\JESettingCashFlow.xml
 		DataStructures\Finance\JournalEntry.xml = DataStructures\Finance\JournalEntry.xml
 		DataStructures\Finance\Payment.xml = DataStructures\Finance\Payment.xml
+		DataStructures\Finance\PePrePayment.xml = DataStructures\Finance\PePrePayment.xml
 		DataStructures\Finance\PettyCash.xml = DataStructures\Finance\PettyCash.xml
 		DataStructures\Finance\PettyCashDetail.xml = DataStructures\Finance\PettyCashDetail.xml
 		DataStructures\Finance\ReceiptInvoice.xml = DataStructures\Finance\ReceiptInvoice.xml
 		DataStructures\Finance\Reimbursement.xml = DataStructures\Finance\Reimbursement.xml
 		DataStructures\Finance\Repayment.xml = DataStructures\Finance\Repayment.xml
+		DataStructures\Finance\V_FI_JournalEntry.xml = DataStructures\Finance\V_FI_JournalEntry.xml
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Request", "Request", "{1789D315-32BF-4C30-AD5D-035AAAC5FF8E}"

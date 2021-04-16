@@ -64,48 +64,72 @@ namespace SmartOffice.BusinessLogic
                      *  2、调用银行支付接口，实现自动付款功能
                      *  vincent by 2021-04-13 23:43
                      */
-                    var cri = new Criteria();
-                    var con = cri.Conditions.New();
-                    con.FieldName = "Currency";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = "CNY";
-                    con.Relationship = Relationship.AND;
-                    con = cri.Conditions.New();
-                    con.FieldName = "BankName";
-                    con.Operation = emOperateSymbol.CONTAIN;
-                    con.ConditionValue = "宁波";
-                    var bankInfoResult = parser.Search<IBank>(cri);
-                    if (bankInfoResult.ResultFlag == false) throw new Exception(bankInfoResult.ResultMessage);
-                    if (bankInfoResult.BusinessObjects.Where(key => key.Code == Entity.BankCode).Count() > 0)
+                    var bankInfoResult = getNbBank(Entity, parser);
+                    if (bankInfoResult.Where(key => key.Code == Entity.BankCode).Count() > 0)
                     {
-                        var transferEntry = new MagicBox.Bank.Nb.singleTransferRef
+                        var serialNo = DateTime.Now.ToString("yyyyMMdd") + Entity.DocEntry.ToString("D8");//交易流水号
+                        var bankFinanceCode = bankInfoResult.FirstOrDefault().BankFinanceCode;//客户号
+                        var corpCode = bankInfoResult.FirstOrDefault().BankCorpCode;//客户代码
+
+                        var transferEntry = new MagicBox.Bank.Nb.singleTransferRef();
+
+                        transferEntry.custId = bankFinanceCode;//必须为财资系统十位集团客户号
+                        transferEntry.serialNo = serialNo;//交易流水号
+                        transferEntry.corpCode = corpCode;//单位code
+                        transferEntry.payAcc = Entity.BankAccount;// "77010122000031318";//付款账号
+                        transferEntry.rcvAcc = Entity.AccountCode;// "6223160014441539";//收款账号
+                        transferEntry.rcvName = Entity.AccountName;// "石佛寺";//收款账号
+                        if (Entity.RecAccType == Enumerator.emRecAccType.Company)
                         {
-                            custId = "0000070401",//必须为财资系统十位集团客户号
-                            serialNo = DateTime.Now.ToString("YYYYMMdd") + Entity.DocEntry.ToString("########"),
-                            corpCode = "1000",//单位code
-                            payAcc = Entity.BankAccount,// "77010122000031318",//付款账号
-                            rcvAcc = Entity.AccountCode,// "6223160014441539",//收款账号
-                            rcvName = Entity.AccountName,// "石佛寺",//收款账号
-                            rcvBankName = Entity.Bank,// "宁波银行股份有限公司",//收款账号
-                            rcvBankNo = null,//收款账号
-                            amt = Entity.Amount,//金额
-                            purpose = Entity.OtherTip,//用途
-                            remark = Entity.Remarks,
-                            difBank = "1",
-                            areaSign = "1",
-                            isSubscribe = null,
-                            wishPayTime = null,
-                            isTellRcv = null,
-                            rcvMobile = null,
-                            isForIndividual = null,
-                            subaAccountSerial = null
-                        };
+                            //对公业务
+                            transferEntry.rcvBankName = Entity.Bank;// "宁波银行股份有限公司";//收款账号
+                            transferEntry.rcvBankNo = null;//收款账号
+                            transferEntry.isForIndividual = "0";//对公对私标识;1 对私 0 对公
+                        }
+                        else
+                        {
+                            transferEntry.isForIndividual = "1";//对公对私标识;1 对私 0 对公
+                        }
+                        transferEntry.amt = Entity.Amount;//金额
+                        #region 获取用途
+                        var purpose = new List<string>();
+                        foreach (var line in Entity.CashLines)
+                        {
+                            var cri_v = new Criteria();
+                            var con_v = cri_v.Conditions.New();
+                            con_v.FieldName = "DocEntry";
+                            con_v.Operation = emOperateSymbol.EQUAL;
+                            con_v.ConditionValue = Entity.DocEntry;
+                            con_v.Relationship = Relationship.AND;
+                            con_v = cri_v.Conditions.New();
+                            con_v.FieldName = "LineNum";
+                            con_v.Operation = emOperateSymbol.EQUAL;
+                            con_v.ConditionValue = line.LineNum;
+                            var result_v = parser.Search<IV_CashLine>(cri_v);
+                            if (result_v.ResultFlag == false) throw new Exception(result_v.ResultMessage);
+                            var value = result_v.BusinessObjects.FirstOrDefault().ReimbursementTypeName;
+                            if (purpose.Contains(value) == false) purpose.Add(value);
+                        }
+                        #endregion
+                        transferEntry.purpose = purpose.ToJson().Replace("\"", "").Replace("[", "").Replace("]", "");//用途
+                        transferEntry.remark = Entity.OtherTip;
+                        transferEntry.difBank = "1";//是否同行转账??????????????????????????????????
+                        transferEntry.areaSign = "1";//同城异地标识?????????????????????????????????
+                        transferEntry.isSubscribe = null;//是否预约支付
+                        transferEntry.wishPayTime = null;//预约转账时间
+                        transferEntry.isTellRcv = null;//是否短信通知收款人
+                        transferEntry.rcvMobile = null;//收款方手机号
+                        transferEntry.subaAccountSerial = null; //子户序号
 
                         var bankResult = MagicBox.Bank.Nb.singleTransfer(transferEntry);
                         if (bankResult != null && bankResult.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResult.Data.retCode == "0000")
                         {
                             successfully = true;
 
+                            //回写银行交易流水号
+                            Entity.BankSerialNo = serialNo;
+                            var result_c = parser.Save(Entity);
+                            if (result_c.ResultFlag == false) throw new Exception(result_c.ResultMessage);
                         }
                         else
                         {
@@ -460,6 +484,33 @@ namespace SmartOffice.BusinessLogic
             };
         }
 
+        /// <summary>
+        /// 获取银行信息
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <param name="parser"></param>
+        /// <returns></returns>
+        private IList<IBank> getNbBank(Cash Entity, BusinessObjectParser parser)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "Currency";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "CNY";
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "BankName";
+            con.Operation = emOperateSymbol.CONTAIN;
+            con.ConditionValue = "宁波";
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "Code";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = Entity.BankCode;
+            var bankInfoResult = parser.Search<IBank>(cri);
+            if (bankInfoResult.ResultFlag == false) throw new Exception(bankInfoResult.ResultMessage);
+            return bankInfoResult.BusinessObjects;
+        }
 
         /// <summary>
         /// 保存发票信息
@@ -656,6 +707,87 @@ namespace SmartOffice.BusinessLogic
                 RecordCount = response_Count,
                 data = response.BusinessObjects
             };
+        }
+
+        /// <summary>
+        /// 获取银行水单
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="fileName"></param>
+        /// <returns></returns>
+        public WebApiResponse GetReceiptBank(Cash entity, string folder)
+        {
+            var parser = new BusinessObjectParser();
+            var custId = getNbBank(entity, parser).FirstOrDefault().BankFinanceCode;
+            var query = new MagicBox.Bank.Nb.queryReceiptRef();
+            query.custId = custId;
+            /*
+             * 只能为：0，1，2，3
+             * 0：erp批次编号查询 1：:单账户查询 2：多账户查询 3: erp单笔付款编号查询或批次明细编号查询
+             */
+            query.queryFlag = "3";
+            query.serialNo = entity.BankSerialNo;
+
+            var resultReceipt = MagicBox.Bank.Nb.queryReceipt(query);
+            if (resultReceipt != null && resultReceipt.Head.Txn_Rsp_Cd_Dsc == "000000" && resultReceipt.Data.retCode == "0000")
+            {
+
+
+                var downloadQuery = new MagicBox.Bank.Nb.getGeneralDownloadUrlRef();
+                downloadQuery.custId = custId;
+                downloadQuery.downloadNo = resultReceipt.Data.downloadNo;
+                /*
+                 * RECEIPT：回单
+                 * DETAIL：明细
+                 * BANKNO：联行号
+                 * BILLSTATEMENT:对账单
+                 * 
+                 */
+                downloadQuery.tradeType = MagicBox.Bank.Nb.emTradeType.RECEIPT;
+                var resultDownload = MagicBox.Bank.Nb.getGeneralDownloadUrl(downloadQuery);
+                if (resultDownload != null && resultDownload.Head.Txn_Rsp_Cd_Dsc == "000000" && resultDownload.Data.retCode == "0000")
+                {
+                    if (resultDownload.Data.TransState == "0")
+                    {
+                        var url = resultDownload.Data.downloadUrl;
+                        #region 下载银行水单
+                        var fileName = folder + "\\" + entity.BankSerialNo + ".zip";
+                        MagicBox.Common.WebApi.WebApiMethod.DownloadFile(url, fileName);
+                        entity.Enclosure = fileName;
+                        entity.EnclosureName = entity.BankSerialNo + ".zip";
+                        var result = parser.Save<ICash>(entity);
+                        if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                        #endregion
+                        return new WebApiResponse { data = "successfully", RecordCount = 1 };
+                    }
+                    else
+                    {
+                        throw new Exception("调用宁波银行接口返回错误：" + resultDownload.Data.transMsg);
+                    }
+                }
+                else
+                {
+                    if (resultDownload == null)
+                    {
+                        throw new Exception("调用宁波银行接口无任何反馈，请联系管理员");
+                    }
+                    else
+                    {
+                        throw new Exception(resultDownload.Head.Txn_Rsp_Inf + " \r\n " + resultDownload.Data.retMsg);
+                    }
+                }
+            }
+            else
+            {
+                if (resultReceipt == null)
+                {
+                    throw new Exception("调用宁波银行接口无任何反馈，请联系管理员");
+                }
+                else
+                {
+                    throw new Exception(resultReceipt.Head.Txn_Rsp_Inf + " \r\n " + resultReceipt.Data.retMsg);
+                }
+            }
         }
     }
 }

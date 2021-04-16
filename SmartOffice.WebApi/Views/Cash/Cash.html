@@ -17,7 +17,7 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:Cash.Canceled()!=='Yes' -->
-                                <!-- ko if:(Cash.Closed()==='No' && Cash.DocStatus()==='Open'&&Cash.Canceled()==='No') -->
+                                <!-- ko if:(Cash.Closed()==='No' && Cash.DocStatus()==='Open'&&Cash.Canceled()==='No' && Cash.UIStatus()!=='New') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">付 款</button>-->
                                 <!-- /ko -->
@@ -25,6 +25,9 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent ,enable:isSave">付 款</button>
                                 <!-- /ko -->
                                 <!-- ko if:(Cash.Closed()==='Yes' && Cash.DocStatus()==='Close'&&Cash.Canceled()==='No') -->
+                                <!-- ko if:Common.Utilities.isEmpty(Cash.BankSerialNo())===false -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:getReceiptBankResult ,enable:isSave">下载付款回单</button>
+                                <!-- /ko -->
                                 <!-- ko if:!Common.Utilities.isEmpty(Cash.JournalEntry()) || (Common.Utilities.isEmpty(Cash.JournalEntry()) && Cash.IsJE() === 'No') -->
                                 <!--记账了，但没有财务凭证号，说明是业务单直接完结记账的，就不显示了-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Cash.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
@@ -81,91 +84,36 @@
                                         </div>
                                     </div>
                                     <!--<div class="row">
-        <div class="col-sm-5">
-            <div class="col-sm-5">
-                <label class="control-label">报销类型</label>
-            </div>
-            <div class="col-sm-7">
-                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Cash.ReimbursementType())}">
-                    <select class="form-control input-xs"
-                            data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
-                                optionsValue:'Code',
-                                value:Cash.ReimbursementType,
-                                optionsCaption:'请选择',
-                                ,event: {change: selectChange.bind(Cash.ReimbursementType(),Cash.ReimbursementType())}" />
-                </div>
-            </div>
-        </div>
-        <div class="col-sm-7" data-bind="visible:Cash.ReimbursementType()==='Share'||Cash.ReimbursementType()==='Other'">
-            <div class="col-sm-4 text-right">
-                <label class="control-label">分摊类型</label>
-            </div>
-            <div class="col-sm-8">
-                <div class="input-class">
-                    <select class="form-control input-xs"
-                            data-bind="options:Enumerator.emShareType
-                                ,optionsText:'Name',optionsValue:'Code'
-                                ,value:Cash.ShareType
-                                ,optionsCaption:'请选择',enable:Cash.ReimbursementType()!=='Other'" />
-                </div>
-            </div>
-        </div>
-    </div>-->
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">记账公司</label>
-                                        </div>
-                                        <div class="col-sm-10" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Cash.InvCompanyId())}">
-                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                               ,bindField:Cash.InvCompanyName
-                                                               ,bindTitle:'记账公司'
-                                                               ,selectEvent:selectCompanyEvent.bind(Cash,Cash,null)
-                                                               ,changedEvent:changeCompanyEvent.bind(Cash,Cash)">
-                                            </my-inputselectbox>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <!--<div class="col-sm-5">
-            <div class="col-sm-5">
-                <label class="control-label">费用类型</label>
-            </div>
-            <div class="col-sm-7">
-                <div class="input-class">
-                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                   ,bindField:Cash.CostTypeName
-                                   ,bindTitle:'费用类型'
-                                   ,selectEvent:selectCostTypeNameEvent.bind(Cash,Cash,null)
-                                   ,changedEvent:changeCostTypeNameEvent.bind(Cash,Cash)">
-                    </my-inputselectbox>
-                </div>
-            </div>
-        </div>-->
-                                        <div class="col-sm-12">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">支付方式</label>
+                                        <div class="col-sm-5">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">报销类型</label>
                                             </div>
-                                            <div class="col-sm-10">
-                                                <!--与用友同步的支付方式-->
-                                                <!--<div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Cash.PaymentName())}">-->
-                                                <div class="input-class" data-bind="">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                                        ,bindField:Cash.PaymentTypeName
-                                                                                        ,bindTitle:'支付方式'
-                                                                                        ,selectEvent:selectPaymentTypeNameEvent.bind(Cash,Cash,null)
-                                                                                        ,changedEvent:changePaymentTypeNameEvent.bind(Cash,Cash)">
-                                                    </my-inputselectbox>
+                                            <div class="col-sm-7">
+                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Cash.ReimbursementType())}">
+                                                    <select class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Cash.ReimbursementType,
+                                                                optionsCaption:'请选择',
+                                                                ,event: {change: selectChange.bind(Cash.ReimbursementType(),Cash.ReimbursementType())}" />
                                                 </div>
-                                                <!--<div class="input-class">
-                    <select class="form-control input-xs"
-                            data-bind="options:Enumerator.emPayType
-                        ,optionsText:'Name',optionsValue:'Code'
-                        ,value:Cash.PayType
-                        ,optionsCaption:'请选择'" />
-                </div>-->
                                             </div>
                                         </div>
-                                    </div>
-
+                                        <div class="col-sm-7" data-bind="visible:Cash.ReimbursementType()==='Share'||Cash.ReimbursementType()==='Other'">
+                                            <div class="col-sm-4 text-right">
+                                                <label class="control-label">分摊类型</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class">
+                                                    <select class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emShareType
+                                                                ,optionsText:'Name',optionsValue:'Code'
+                                                                ,value:Cash.ShareType
+                                                                ,optionsCaption:'请选择',enable:Cash.ReimbursementType()!=='Other'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>-->
                                     <div class="row">
                                         <div class="col-sm-2">
                                             <label class="control-label">所属部门</label>
@@ -180,6 +128,54 @@
                                         </div>
                                     </div>
 
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">记账公司</label>
+                                        </div>
+                                        <div class="col-sm-10" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Cash.InvCompanyId())}">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:Cash.InvCompanyName
+                                                               ,bindTitle:'记账公司'
+                                                               ,selectEvent:selectCompanyEvent.bind(Cash,Cash,null)
+                                                               ,changedEvent:changeCompanyEvent.bind(Cash,Cash)">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">支付方式</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <!--与用友同步的支付方式-->
+                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Cash.PaymentTypeCode())}">
+                                                    <div class="input-class" data-bind="">
+                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                                        ,bindField:Cash.PaymentTypeName
+                                                                                        ,bindTitle:'支付方式'
+                                                                                        ,selectEvent:selectPaymentTypeNameEvent.bind(Cash,Cash,null)
+                                                                                        ,changedEvent:changePaymentTypeNameEvent.bind(Cash,Cash)">
+                                                        </my-inputselectbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">账户类型</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Cash.RecAccType())}">
+                                                    <select class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emRecAccType
+                                                            ,optionsText:'Name',optionsValue:'Code'
+                                                            ,value:Cash.RecAccType
+                                                            ,optionsCaption:'请选择'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <!-- ko if:Cash.Amount() > 0 -->
                                     <div class="row">
                                         <div class="col-sm-2">
@@ -191,7 +187,7 @@
                                                                ,bindTitle:'收款公司'
                                                                ,selectEvent:selectBusinessNameEvent.bind(Cash,Cash,null)
                                                                ,changedEvent:changeBusinessNameEvent.bind(Cash,Cash)
-                                                               ,enable:OrderDisable()===false">
+                                                               ,enable:OrderDisable()===false && Cash.RecAccType()==='Company'">
                                             </my-inputselectbox>
                                         </div>
                                     </div>
@@ -248,6 +244,7 @@
                                         </div>
                                     </div>
                                     <!-- /ko -->
+
                                     <div class="row">
                                         <!-- ko if:Cash.Amount() > 0 && Cash.PaymentType() !== 'NoNeedPay'-->
                                         <div class="col-sm-4 text-right">
@@ -357,13 +354,13 @@
                                                                 <td width="70">
                                                                     <a href="#" data-bind="text:$data.BaseNum,click:$parent.openDetail"></a>
                                                                     <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-BaseOrder-'+($index()+1)
-                       ,bindField:$data.BaseEntry
-                       ,bindTitle:'选择单据'
-                       ,selectEvent:$parent.selectOrder.bind($data,$data,null)
-                       ,changedEvent:$parent.changeReiEvent.bind($data,$data)
-                       ,enable:false
-                       ">
-        </my-inputselectbox>-->
+                                                                                   ,bindField:$data.BaseEntry
+                                                                                   ,bindTitle:'选择单据'
+                                                                                   ,selectEvent:$parent.selectOrder.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeReiEvent.bind($data,$data)
+                                                                                   ,enable:false
+                                                                                   ">
+                                                                    </my-inputselectbox>-->
                                                                 </td>
                                                                 <td width="80" data-bind="text:ReimbursementTypeName"></td>
                                                                 <td width="80" data-bind="text:Amount"></td>

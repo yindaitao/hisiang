@@ -2,6 +2,12 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //收款账户类型
+    emRecAccType: ko.observableArray([
+        { Code: "Company", Value: "C", Name: "对公", },
+        { Code: "Person", Value: "P", Name: "个人", },
+    ]),
+
     //客户阶段
     emMilestone: ko.observableArray([
         { Code: "M01", Value: "M01", Name: "线索", },
