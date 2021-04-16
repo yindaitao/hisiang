@@ -11,12 +11,13 @@ namespace MagicBox.Bank.Tests
     [TestClass()]
     public class NbTests
     {
+        private string custId = "0000156566";
         [TestMethod()]
         public void queryAccountTest()
         {
             var result = Nb.queryAccount(new Nb.queryAccountRef
             {
-                custId = "0000156566",
+                custId = custId,
                 bankAccList = new string[] { "77010122000031318" },
                 beginDate = "",
                 endDate = "",
@@ -32,15 +33,15 @@ namespace MagicBox.Bank.Tests
         {
             var result = Nb.queryAccDetail(new Nb.queryAccDetailRef
             {
-                custId = "0000070401",
-                bankAccList = new string[] { "12010122000114789" },
-                beginDate = "2019-11-01",
+                custId = custId,
+                bankAccList = new string[] { "77010122000031318" },
+                beginDate = "",
                 endDate = "",
                 pageSize = "100",
                 currentPage = "1",
-                queryType = "1",
-                beginAmt = "0",
-                endAmt = "1000000",
+                queryType = "0",
+                beginAmt = "",
+                endAmt = "",
             });
 
             Assert.Fail();
@@ -65,16 +66,17 @@ namespace MagicBox.Bank.Tests
         [TestMethod()]
         public void singleTransferTest()
         {
+            var serialNo = DateTime.Now.ToString("yyyyMMdd") + GenerateRandomCode(8);
             var result = Nb.singleTransfer(new Nb.singleTransferRef
             {
-                custId = "0000070401",
-                serialNo = DateTime.Now.ToString("YYYYMMdd") + GenerateRandomCode(8),
+                custId = custId,
+                serialNo = serialNo,
                 corpCode = "1000",
-                rcvAcc = "6223160014441539",
                 payAcc = "77010122000031318",
-                rcvBankName = "宁波银行股份有限公司",
+                rcvAcc = "75200122000010790",
+                rcvBankName = "宁波银行股份有限公司昆山高新技术开发区支行",
                 rcvBankNo = null,
-                rcvName = "石佛寺",
+                rcvName = "794590849",
                 purpose = "test",
                 remark = null,
                 isSubscribe = null,
@@ -84,11 +86,31 @@ namespace MagicBox.Bank.Tests
                 wishPayTime = null,
                 isTellRcv = null,
                 rcvMobile = null,
-                isForIndividual = null,
+                isForIndividual = "0",//对公对私标识,1公;0私；
                 subaAccountSerial = null
 
             });
-            Assert.Fail();
+            Assert.IsTrue(result.Data.retCode == "0000");
+            var result2 = querySingleTransferResultTest2(serialNo);
+            Assert.IsTrue(result2 == "0000");
+        }
+        private string querySingleTransferResultTest2(string value)
+        {
+            var result = Nb.querySingleTransferResult(new Nb.querySingleTransferResultRef
+            {
+                custId = custId,
+                serialNo = value
+            });
+
+            return result.Data.retCode;
+        }
+
+        [TestMethod()]
+        public void querySingleTransferResultTest()
+        {
+            string value = "2021041667653038";
+            var result = querySingleTransferResultTest2(value);
+            Assert.IsTrue(result == "0000");
         }
 
         [TestMethod()]
