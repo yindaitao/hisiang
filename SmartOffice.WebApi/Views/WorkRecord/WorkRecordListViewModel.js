@@ -97,6 +97,7 @@ define(['Enumerator', 'WorkRecordModel', 'WorkRecordViewModel', 'DataAuthorizati
                 var cols = function () {
                     var cols = [
                         { label: '打卡用户', name: 'UserName', index: 'UserName', width: 70, frozen: true, source: { Code: "UserName", Name: "打卡用户", emType: "No", emName: "", IsSEDatetime: 'No' } },
+                        { label: '记账公司', name: 'InvCompanyShortName', index: 'InvCompanyShortName', width: 80, frozen: true, editable: true, source: { Code: "InvCompanyShortName", Name: "记账公司", emType: "No", emName: "", IsSEDatetime: 'No' } },
                         { label: '打卡时间', name: 'CheckDatetime', index: 'CheckDatetime', width: 187, frozen: true, editable: true, source: { Code: "CheckDatetime", Name: "打卡时间", emType: "No", emName: "", IsSEDatetime: 'Yes' } },
                         { label: '用户主键', name: 'UserId', index: 'UserId', width: 187, frozen: false, editable: false, hidden: true },
                         { label: 'UI状态', name: 'UIStatus', index: 'UIStatus', width: 187, frozen: false, editable: false, hidden: true },
