@@ -774,6 +774,17 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 是否是同行
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "difBank", DbType = typeof(String))]
+        public Enumerator.emYesOrNo? difBank
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo?>("difBank"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo?>("difBank", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

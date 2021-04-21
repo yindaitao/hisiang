@@ -12,6 +12,7 @@ namespace MagicBox.Bank.Tests
     public class NbTests
     {
         private string custId = "0000156566";
+        private string corpCode = string.Empty;
         [TestMethod()]
         public void queryAccountTest()
         {
@@ -25,7 +26,8 @@ namespace MagicBox.Bank.Tests
                 currentPage = "1"
             });
 
-            Assert.Fail();
+            Assert.IsTrue(result.Data.retCode == "0000");
+            corpCode = result.Data.list.FirstOrDefault().corpCode;
         }
 
         [TestMethod()]
@@ -71,7 +73,7 @@ namespace MagicBox.Bank.Tests
             {
                 custId = custId,
                 serialNo = serialNo,
-                corpCode = "1000",
+                corpCode = corpCode,// "1000",
                 payAcc = "77010122000031318",
                 rcvAcc = "75200122000010790",
                 rcvBankName = "宁波银行股份有限公司昆山高新技术开发区支行",

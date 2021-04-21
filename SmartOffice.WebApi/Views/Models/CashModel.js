@@ -1403,6 +1403,21 @@ define([], function () {
 				}
 			}, self.BankSerialNo);
 
+			//是否是同行
+			self.difBank = ko.observable(entity.difBank);
+			self.difBank.subscribe(function (oldValue) {
+				//todo
+			}, self.difBank, "beforeChange");
+			self.difBank.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.difBank);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

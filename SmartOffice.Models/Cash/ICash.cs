@@ -296,6 +296,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String BankSerialNo { get; set; }
 
+        /// <summary>
+        /// 是否是同行
+        /// </summary>
+        Enumerator.emYesOrNo?  difBank { get; set; }
+
         #endregion
         #region Collection
 

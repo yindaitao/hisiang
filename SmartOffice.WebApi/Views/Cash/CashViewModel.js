@@ -399,6 +399,10 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                             return false;
                         }
 
+                        if (self.Cash.RecAccType() === 'Company' && Common.Utilities.isEmpty(self.Cash.difBank())) {
+                            app.message("请选择同行还是跨行？");
+                            return false;
+                        }
                     }
 
                     self.DoSave(callback);

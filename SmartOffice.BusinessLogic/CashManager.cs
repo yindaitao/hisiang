@@ -67,6 +67,13 @@ namespace SmartOffice.BusinessLogic
                     var bankInfoResult = getNbBank(Entity, parser);
                     if (bankInfoResult.Where(key => key.Code == Entity.BankCode).Count() > 0)
                     {
+                        #region 判断宁波银行的同行跨行是否填写
+                        if (Entity.difBank == null)
+                        {
+                            throw new Exception("请选择同行还是跨行");
+                        }
+                        #endregion
+
                         var serialNo = DateTime.Now.ToString("yyyyMMdd") + Entity.DocEntry.ToString("D8");//交易流水号
                         var bankFinanceCode = bankInfoResult.FirstOrDefault().BankFinanceCode;//客户号
                         var corpCode = bankInfoResult.FirstOrDefault().BankCorpCode;//客户代码
@@ -114,7 +121,7 @@ namespace SmartOffice.BusinessLogic
                         transferEntry.purpose = purpose.ToJson().Replace("\"", "").Replace("[", "").Replace("]", "");//用途
                         transferEntry.remark = Entity.OtherTip;
                         transferEntry.difBank = "1";//是否同行转账??????????????????????????????????
-                        transferEntry.areaSign = "1";//同城异地标识?????????????????????????????????
+                        transferEntry.areaSign = "1";//同城异地标识(付款账户是宁波银行的不无要求，其他行的手续费会不一样。)
                         transferEntry.isSubscribe = null;//是否预约支付
                         transferEntry.wishPayTime = null;//预约转账时间
                         transferEntry.isTellRcv = null;//是否短信通知收款人
@@ -467,8 +474,6 @@ namespace SmartOffice.BusinessLogic
                     }
                 }
                 #endregion
-
-
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }

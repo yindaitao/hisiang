@@ -14,7 +14,7 @@ namespace MagicBox.Bank
     {
         private static void init()
         {
-            string path = System.IO.Path.GetFullPath("../..");//获取项目根目录
+            string path = System.AppDomain.CurrentDomain.BaseDirectory;// System.IO.Path.GetFullPath("../..");//获取项目根目录
             string configName = "/config.ini";
             string privateKey = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCObgsyOe/6mcUdFhrYxMMFMNZqK3Y4YWgAidtksVWdgIAMmTObPuYaYh+5XENrFZ2+C5mFAVZsI51QUJKhWVBdjG6xrV9/S+0eh7TzXoC0Ijq5YAmfVLDxRbbFjEXu90f4ze3Rc8DZyyWdS9Q2fU1H7Uh9tvh35WYQ7hfcFT7vbrDd3gq0AeKuoUzHiWp2RvY6pzV3PwhYez++6jrizDm5ZZy1Moq9zVverB7jdBN3KUVlOyJ1Y78B2OMjWtTUp6NivhQi+Vwhue2wEWxPSWdbI9MDyBw6+iEGuv9QRWzHPX9bKfjuFtAO7Ol9aEPDS6HCTcZMu2OS8513NGiyR00pAgMBAAECggEAIVcXHdm8GDBYmNdsz2M3t4ZYGqAz2zzJ6J5ckfSE8wp6bviJwQR3PqPLg0taqL11oF/8vsqyXTv0/jDuMgDDNDLEUqkf2p9+URA5RmLPw9rjXjNh7T8Y8FF+WD3evPJ7kX069zWeZh0MoAZ5FYw9Q+ICfxMOlJpJSxtA0I7UnZ01I/ZpaZouPUP7eTtpo8HMFpBGsA96JF/or7f5rqxUEN5PZXAlin56h8c9xP10WfxBfdU2uJKrfg8iuIjJqR97xKBEDmpIvhhZFhiU1wSSsm1XrmiIMqnn4dbHpP012VtpOSjGY/o19E+8FzT9yjgBCd4/+3DSaelBSBRxaUcnRQKBgQDHglzRTAEBTHpc4jtX11pb7WJZ2yh3RCa0q0IjbYibInohERCn4uPAriEVrsskMEae+tF8Rxc8M+QHuSYjC4nkXgl86Am+VGzDCDez698crhokgwGEHNNmf295h2waFQxHkmwDCYrxyckbcZx5VJ8QgGV3/yVFOWWkNayrJUDLzwKBgQC2wjj+zNoEr7G/GTRTjFxTrNTD12RgUlKfiqjRtgK+W9+2yQCUIWH4quo6WJE3YBs+1gi4UtIkTw5CQ6ZQqr4uBUFrlN/6T2CjP1fpJ8STJh7KDtTNOu9mrdTmsQ4kHMDJK9CKf1PqtcjNYSq92LmyLwM5mWqzWvH19oZ/VBy9hwKBgFBJ0BySX50sL9oNWSBilASGpZvPrJtCm+j9OqKTQ/RajZedDHzjvBAgg0P8kdfAbcsw2PkQivM5Vr0c75IO5LE4fsz7fGBSDWr3daM8ew9JqU+kQQnvp8uJ4UyhCQn+CnELJdibEIV5VStsLzJMsa6sXSlLTq5rCNJqn1BIr6jVAoGBAKYwSXnSODLovX5j4gRTb6WbVULdO+anFYEEqu1AUJBfpThm4YLSNG/Wo/X4kdzEJSJnqThL/9GKnhG9yKA0E4pvtwSoNWA+DEeGk19ujT+t+3OMNxCFFivNyPsaaByIlPqaQCGhFWMqePXh9Ob8DCiuvYUEMFX2Tm53BekFSLlDAoGAOPBm6Gc/IXFdYGKayBXZFwX4SHaYGDBlr6/Dyd7S9gkH0uiIQEihXxkELVHL2fd95vizkRXm2euevFpgOjYKfn3fiuoYRI9q6EFGJxc7vs2GkYlLKJrkiWOVBUrINHDQC/G1UkF/NfBdQUfZ6OAk1yUpma6l2zToLDvzwSrwUfc="; //沙箱
             var flag = NbcbSDK.init(path, configName, privateKey);
@@ -216,6 +216,7 @@ namespace MagicBox.Bank
         {
             public string custId { set; get; }
             public string downloadNo { set; get; }
+
             public emTradeType tradeType { set; get; }
         }
         public class getCeneralDownloadUrlResult : QueryResult_Data
@@ -236,7 +237,7 @@ namespace MagicBox.Bank
             {
                 Data = query
             };
-            var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+            var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj, new Newtonsoft.Json.Converters.StringEnumConverter());
             var result = NbcbSDK.send("", "downLoad", "getGeneralDownloadUrl", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<getCeneralDownloadUrlResult>>(result);
         }
@@ -257,8 +258,17 @@ namespace MagicBox.Bank
             public string remark { get; set; }
             public string isSubscribe { get; set; }
             public string rcvMobile { get; set; }
+
+            /// <summary>
+            /// 是否同行转账
+            /// </summary>
             public string difBank { get; set; }
+
+            /// <summary>
+            /// 同城异地标识(付款账户是宁波银行的不无要求，其他行的手续费会不一样。)
+            /// </summary>
             public string areaSign { get; set; }
+
             public decimal amt { get; set; }
             public string isTellRcv { get; set; }
             public string isForIndividual { get; set; }
