@@ -758,8 +758,10 @@ namespace SmartOffice.BusinessLogic
                         #region 下载银行水单
                         var fileName = folder + "\\" + entity.BankSerialNo + ".zip";
                         MagicBox.Common.WebApi.WebApiMethod.DownloadFile(url, fileName);
-                        entity.Enclosure = fileName;
-                        entity.EnclosureName = entity.BankSerialNo + ".zip";
+                        //entity.Enclosure = fileName;
+                        //entity.EnclosureName = entity.BankSerialNo + ".zip";
+                        ////
+                        entity.Attachments = System.Configuration.ConfigurationManager.AppSettings["files"].ToString() + "/" + entity.BankSerialNo + ".zip";
                         var result = parser.Save<ICash>(entity);
                         if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                         #endregion

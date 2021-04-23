@@ -26,7 +26,9 @@
                                 <!-- /ko -->
                                 <!-- ko if:(Cash.Closed()==='Yes' && Cash.DocStatus()==='Close'&&Cash.Canceled()==='No') -->
                                 <!-- ko if:Common.Utilities.isEmpty(Cash.BankSerialNo())===false -->
+                                <!-- ko if:Common.Utilities.isEmpty(Cash.Attachments())-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:getReceiptBankResult ,enable:isSave">下载付款回单</button>
+                                <!-- /ko -->
                                 <!-- /ko -->
                                 <!-- ko if:!Common.Utilities.isEmpty(Cash.JournalEntry()) || (Common.Utilities.isEmpty(Cash.JournalEntry()) && Cash.IsJE() === 'No') -->
                                 <!--记账了，但没有财务凭证号，说明是业务单直接完结记账的，就不显示了-->
@@ -413,7 +415,7 @@
 
 
                             <div class="row">
-                                <div class="col-sm-2 col-sm-offset-6">
+                                <div class="col-sm-4 col-sm-offset-4">
                                     <div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(Cash.Attachments())">
                                         <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'},visible:Common.Utilities.isEmpty(Cash.Attachments())"
                                                    params="element:'HtmlStringTemplate-upload'
@@ -422,11 +424,11 @@
                                                                                 ,successCallback:uploadComplatedEvent">
                                         </my-upload>
                                     </div>
-                                    <div data-bind="visible:Common.Utilities.isEmpty(Cash.Attachments())===false">
+                                    <div class="row" data-bind="visible:Common.Utilities.isEmpty(Cash.Attachments())===false">
                                         <div class="col-sm-3 text-right">
                                             <label class="control-label">水单</label>
                                         </div>
-                                        <div class="col-sm-5 Bankreceipt">
+                                        <div class="col-sm-5">
                                             <my-fileuri data-bind="visible:Common.Utilities.isEmpty(Cash.Attachments())===false"
                                                         params="element:'HtmlStringTemplate-fileuri',
                                                                                                 bindFileName:'查看水单',
