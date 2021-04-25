@@ -36,7 +36,8 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.ref1 = entity.ReimbursementAmount.ToString();
                 flowEntity.DocDate = entity.DocDate.ToString("yyyy-MM-dd HH:mm:ss");
                 flowEntity.CostTypeName = entity.CostTypeName;
-                if (entity.ReimbursementRequestLines.Count() > 0) {
+                if (entity.ReimbursementRequestLines.Count() > 0)
+                {
                     flowEntity.ReimTypeName = entity.ReimbursementRequestLines.FirstOrDefault().ReimbursementTypeName;
                 }
                 flowEntity.Amount = entity.Amount.ToString();
@@ -216,7 +217,7 @@ namespace SmartOffice.BusinessLogic
         {
 
             var prepepayList = new List<SmartOffice.Common.PeprepaymentRepay>();
-            foreach (var line in entity.ReimbursementRequestPrepaymentLines)
+            foreach (var line in entity.ReimbursementRequestPrepaymentLines.Where(l => l.UIStatus != Enumerator.emUIStatus.Delete))
             {
                 var rb = new SmartOffice.Common.PeprepaymentRepay
                 {
@@ -258,7 +259,6 @@ namespace SmartOffice.BusinessLogic
         /// <param name="entity"></param>
         private void checkRePayment(BusinessObjectParser parser, ReimbursementRequest entity)
         {
-
             var borrowList = new List<SmartOffice.Common.RepaymentBorrow>();
             foreach (var line in entity.ReimbursementRequestRepaymentLines.Where(l => l.UIStatus != Enumerator.emUIStatus.Delete))
             {
