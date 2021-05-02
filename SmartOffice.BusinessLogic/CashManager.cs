@@ -120,7 +120,7 @@ namespace SmartOffice.BusinessLogic
                         #endregion
                         transferEntry.purpose = purpose.ToJson().Replace("\"", "").Replace("[", "").Replace("]", "");//用途
                         transferEntry.remark = Entity.OtherTip;
-                        transferEntry.difBank = "1";//是否同行转账??????????????????????????????????
+                        transferEntry.difBank = Entity.difBank == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes ? "1" : "0";//是否同行转账??????????????????????????????????
                         transferEntry.areaSign = "1";//同城异地标识(付款账户是宁波银行的不无要求，其他行的手续费会不一样。)
                         transferEntry.isSubscribe = null;//是否预约支付
                         transferEntry.wishPayTime = null;//预约转账时间
@@ -147,7 +147,7 @@ namespace SmartOffice.BusinessLogic
                             }
                             else
                             {
-                                throw new Exception(bankResult.Head.Txn_Rsp_Inf + " \r\n " + bankResult.Data.retMsg);
+                                throw new Exception("银行处理错误\r\n交易描述：" + bankResult.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + bankResult.Data.retMsg);
                             }
                         }
                     }
