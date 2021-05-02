@@ -720,7 +720,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="entity"></param>
         /// <param name="fileName"></param>
         /// <returns></returns>
-        public WebApiResponse GetReceiptBank(Cash entity, string folder)
+        public WebApiResponse GetReceiptBankDoc(Cash entity, string folder)
         {
             var parser = new BusinessObjectParser();
             var custId = getNbBank(entity, parser).FirstOrDefault().BankFinanceCode;
@@ -780,7 +780,7 @@ namespace SmartOffice.BusinessLogic
                     }
                     else
                     {
-                        throw new Exception(resultDownload.Head.Txn_Rsp_Inf + " \r\n " + resultDownload.Data.retMsg);
+                        throw new Exception("银行处理错误\r\n交易描述：" + resultDownload.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + resultDownload.Data.retMsg);
                     }
                 }
             }
@@ -792,7 +792,7 @@ namespace SmartOffice.BusinessLogic
                 }
                 else
                 {
-                    throw new Exception(resultReceipt.Head.Txn_Rsp_Inf + " \r\n " + resultReceipt.Data.retMsg);
+                    throw new Exception("银行处理错误\r\n交易描述：" + resultReceipt.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + resultReceipt.Data.retMsg);
                 }
             }
         }

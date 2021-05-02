@@ -122,7 +122,7 @@ namespace SmartOffice.Controllers
                 var files = System.Configuration.ConfigurationManager.AppSettings["files"].ToString();
                 var folder = System.Web.HttpContext.Current.Request.PhysicalApplicationPath + files;
                 var manager = new CashManager();
-                return manager.GetReceiptBank(Entity, folder);
+                return manager.GetReceiptBankDoc(Entity, folder);
             }
             catch (Exception ex)
             {
