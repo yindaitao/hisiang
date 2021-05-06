@@ -17,7 +17,7 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:Cash.Canceled()!=='Yes' -->
-                                <!-- ko if:(Cash.Closed()==='No' && Cash.DocStatus()==='Open'&&Cash.Canceled()==='No') -->
+                                <!-- ko if:app.user.userName().indexOf('管理员')>0 -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">付 款</button>-->
                                 <!-- /ko -->
