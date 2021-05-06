@@ -242,6 +242,7 @@ namespace MagicBox.Bank
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<getCeneralDownloadUrlResult>>(result);
         }
         #endregion
+
         #region  单笔转账
 
         public class singleTransferRef
@@ -534,7 +535,6 @@ namespace MagicBox.Bank
         }
         #endregion
     }
-
 
     #region result
     public class QueryResult_Head
