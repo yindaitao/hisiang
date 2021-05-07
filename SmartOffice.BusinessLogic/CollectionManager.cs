@@ -53,8 +53,8 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse GetOpenCollectList(WebApiRequest request, int currentUserId)
         {
+            //var parser = new BusinessObjectParser();
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            cri = new Criteria();
             var con = cri.Conditions.New();
             con.FieldName = "Canceled";
             con.Operation = emOperateSymbol.EQUAL;
@@ -85,8 +85,20 @@ namespace SmartOffice.BusinessLogic
             con.ConditionValue = "-999";
             con.Relationship = Relationship.AND;
 
-            var response = Search(cri);
-            return response;
+            return Search(cri);
+
+            //var results = parser.Search<Collection>(cri);
+            //if (!results.ResultFlag)
+            //{
+            //    throw new Exception(results.ResultMessage);
+            //}
+            //var ct = parser.SearchCounter<Collection>(cri);
+
+            //return new WebApiResponse
+            //{
+            //    data=results.BusinessObjects,
+            //    RecordCount = ct
+            //};
             //return GetRecordsForCurrentUser(cri, currentUserId);
         }
 

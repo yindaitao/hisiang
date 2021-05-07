@@ -419,7 +419,11 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
-                                callback();
+
+                                if (callback) {
+
+                                    callback();
+                                }
                                 console.log("保存");
                                 dataloading(response.data.DocEntry);
                                 if (options.Method === "Search") {

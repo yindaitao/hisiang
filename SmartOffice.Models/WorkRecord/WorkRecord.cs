@@ -320,7 +320,37 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("UserName"); }
             set { this.SetPropertyValue<System.String>("UserName", value); }
         }
+
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "InvCompanyId", LeftField = "UserId", RightField = "UserId")]
+        public System.String InvCompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
+        }
+
+        /// <summary>
+        /// 记账公司名称
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompany", ShowField = "ACName", LeftField = "InvCompanyId", RightField = "ACCode")]
+        public System.String InvCompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
+        }
         
+        /// <summary>
+        /// 记账公司名称
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyShortName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompany", ShowField = "ShortName", LeftField = "InvCompanyId", RightField = "ACCode")]
+        public System.String InvCompanyShortName
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyShortName"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyShortName", value); }
+        }
+
         /// <summary>
         /// 打卡时间（年月日时分秒）
         /// </summary>

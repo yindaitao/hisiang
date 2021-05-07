@@ -1152,10 +1152,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 isSingle: false,
                                 title: "未清的收款单",
                                 searchField: "名称",
-                                primaryKey: "DocEntry",
+                                primaryKey: "DocNum",
                                 init: {
                                     fields: [
-                                        { name: "DocEntry", description: "收款单号", width: 100 },
+                                        { name: "DocNum", description: "收款单号", width: 100 },
                                         { name: "CreateDate", description: "收款日期", width: 80 },
                                         { name: "Amount", description: "收款金额", width: 100 },
                                         { name: "OpenAmount", description: "未清金额", width: 100 },
@@ -1167,6 +1167,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.DocNum = ko.observable(entity.DocNum);
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
                                     myself.OpenAmount = ko.observable(entity.OpenAmount);

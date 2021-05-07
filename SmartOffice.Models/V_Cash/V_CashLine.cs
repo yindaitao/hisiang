@@ -31,7 +31,7 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
-        }
+        }       
 
         /// <summary>
         /// 行号
@@ -41,6 +41,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Int32>("LineNum"); }
             set { this.SetPropertyValue<System.Int32>("LineNum", value); }
+        }
+
+        /// <summary>
+        /// 数据版本
+        /// </summary>
+        [PropertyMapping(FieldName = "Version", DbType = typeof(Int32))]
+        public System.Int32 Version
+        {
+            get { return this.GetPropertyValue<System.Int32>("Version"); }
+            set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
 
         /// <summary>
@@ -131,6 +141,52 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
+        }
+
+        /// <summary>
+        /// UI状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        public Enumerator.emUIStatus UIStatus
+        {
+            get
+            {
+                var uistatus = Enumerator.emUIStatus.Original;
+                switch ((this as IBusinessObjectStatus).Status)
+                {
+                    case emBusinessObjectStatus.Original:
+                        uistatus = Enumerator.emUIStatus.Original;
+                        break;
+                    case emBusinessObjectStatus.New:
+                        uistatus = Enumerator.emUIStatus.New;
+                        break;
+                    case emBusinessObjectStatus.Update:
+                        uistatus = Enumerator.emUIStatus.Modify;
+                        break;
+                    case emBusinessObjectStatus.Delete:
+                        uistatus = Enumerator.emUIStatus.Delete;
+                        break;
+                }
+                return uistatus;
+            }
+            set
+            {
+                switch (value)
+                {
+                    case Enumerator.emUIStatus.New:
+                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.New;
+                        break;
+                    case Enumerator.emUIStatus.Delete:
+                        (this as IBusinessObjectBase).Delete();
+                        break;
+                    case Enumerator.emUIStatus.Modify:
+                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
+                        break;
+                    case Enumerator.emUIStatus.Original:
+                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Original;
+                        break;
+                }
+            }
         }
 
         #endregion
