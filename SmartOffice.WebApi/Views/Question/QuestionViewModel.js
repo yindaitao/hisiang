@@ -285,6 +285,15 @@ define(['Enumerator', 'QuestionModel'],
                     if (Common.Utilities.isEmpty(self.Question.SolveDatetime())) {
                         self.Question.SolveDatetime((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                     }
+                    if (Common.Utilities.isEmpty(self.Question.SolverId())) {//指定解决人
+                        self.Question.SolverId(app.user.userId());
+                        self.Question.SolverName(app.user.userName());
+                    }
+                    if (Common.Utilities.isEmpty(self.Question.SolverSureId())) {//实际解决人
+                        self.Question.SolverSureId(app.user.userId());
+                        self.Question.SolverSureName(app.user.userName());
+                    }
+
                     self.Question.Closed("Yes");
                     self.saveEvent();
 
