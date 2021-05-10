@@ -139,7 +139,7 @@ define(['Enumerator', 'QuestionModel'],
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.DiscoverDatetime((new Date()).format("yyyy-MM-dd HH:mm:ss"));
-
+                bindUIModel.StartWorkDatetime((new Date()).format("yyyy-MM-dd HH:mm:ss"));
             }
 
 
