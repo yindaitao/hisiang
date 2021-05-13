@@ -26,6 +26,12 @@ var Enumerator = {
         { Code: "GSCNYSH2", Value: "100203", Name: "上海 工行第一支行(100203)" },
     ]),
 
+    //收款账户类型
+    emRecAccType: ko.observableArray([
+        { Code: "Company", Value: "C", Name: "对公", },
+        { Code: "Person", Value: "P", Name: "个人", },
+    ]),
+
     //客户阶段
     emMilestone: ko.observableArray([
         { Code: "M01", Value: "M01", Name: "线索", },

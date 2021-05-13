@@ -460,6 +460,36 @@ define([], function () {
                 }
             }, self.ActName);
 
+			//银行财资客户号
+			self.BankFinanceCode = ko.observable(entity.BankFinanceCode);
+			self.BankFinanceCode.subscribe(function (oldValue) {
+				//todo
+			}, self.BankFinanceCode, "beforeChange");
+			self.BankFinanceCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BankFinanceCode);
+
+			//银行财资单位代码
+			self.BankCorpCode = ko.observable(entity.BankCorpCode);
+			self.BankCorpCode.subscribe(function (oldValue) {
+				//todo
+			}, self.BankCorpCode, "beforeChange");
+			self.BankCorpCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BankCorpCode);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

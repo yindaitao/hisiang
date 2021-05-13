@@ -67,18 +67,38 @@
     <Compile Include="BaiduInvoiceServiceTests.cs" />
     <Compile Include="BankAccountTests.cs" />
     <Compile Include="ConvertExTests.cs" />
+    <Compile Include="NbTests.cs" />
     <Compile Include="UnitTest1.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="VoucherTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="config.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="conf\aa13bdb5-83f4-4792-8474-e7080c0fde2f.cer">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="conf\ce32c2bd-5c73-49b8-b43b-cd7bc8ca50ec.cer">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="conf\openca.cer">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="conf\public-rsa.cer">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="packages.config" />
     <None Include="temp.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\MagicBox.Bank\MagicBox.Bank.csproj">
+      <Project>{D7B1E214-0ECB-4397-BD98-5FC67D957BA1}</Project>
+      <Name>MagicBox.Bank</Name>
+    </ProjectReference>
     <ProjectReference Include="..\MagicBox.InvoiceParserSerivces\MagicBox.InvoiceParserSerivces.csproj">
       <Project>{2A95B34C-E43B-42F7-A49B-A1F27F4CDB36}</Project>
       <Name>MagicBox.InvoiceParserSerivces</Name>

@@ -60,6 +60,14 @@
       </Field>
 
       <Field Name="DocDate" Description="最晚付款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+
+      <Field Name="RecAccType" Description="收款账户类型" DbType="char" PSize="1" SSize="" DefaultValue="C" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emRecAccType" Description="收款账户类型">
+          <ValidValue Name="Company" Value="C" Description="对公"/>
+          <ValidValue Name="Person" Value="P" Description="个人"/>
+        </ValidDataType>
+      </Field>
+
       <Field Name="BPCode" Description="业务伙伴编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="BPName" Description="业务伙伴名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="BusinessPartner" ShowField="BPName" LeftField="BPCode"  RightField="BPCode"/>
       <Field Name="Bank" Description="开户银行" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
@@ -179,6 +187,15 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
+
+      <Field Name="BankSerialNo" Description="银行交易流水号" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="difBank" Description="是否是同行" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      
     </Table>
     <!--出纳明细-->
     <Table Name="CashLine" Description="出纳明细" Type="DocumentLine"  ClassName="CashLine" CollectionClassName="CashLines">

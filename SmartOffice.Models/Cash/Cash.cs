@@ -751,7 +751,39 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsWaitInvoice"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsWaitInvoice", value); }
         }
-        
+
+        /// <summary>
+        /// 收款账户类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "RecAccType", DbType = typeof(String), DefaultValue = "C")]
+        public Enumerator.emRecAccType RecAccType
+        {
+            get { return this.GetPropertyValue<Enumerator.emRecAccType>("RecAccType"); }
+            set { this.SetPropertyValue<Enumerator.emRecAccType>("RecAccType", value); }
+        }
+
+        /// <summary>
+        /// 银行交易流水号
+        /// </summary>
+        [PropertyMapping(FieldName = "BankSerialNo", DbType = typeof(String))]
+        public System.String BankSerialNo
+        {
+            get { return this.GetPropertyValue<System.String>("BankSerialNo"); }
+            set { this.SetPropertyValue<System.String>("BankSerialNo", value); }
+        }
+
+        /// <summary>
+        /// 是否是同行
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "difBank", DbType = typeof(String))]
+        public Enumerator.emYesOrNo? difBank
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo?>("difBank"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo?>("difBank", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

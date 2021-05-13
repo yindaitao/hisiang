@@ -92,6 +92,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26
 		DataStructures\Finance\Borrow.xml = DataStructures\Finance\Borrow.xml
 		DataStructures\Finance\BusinessObjectDateField.xml = DataStructures\Finance\BusinessObjectDateField.xml
 		DataStructures\Finance\BusinessTravel.xml = DataStructures\Finance\BusinessTravel.xml
+		DataStructures\Finance\Cash.xml = DataStructures\Finance\Cash.xml
 		DataStructures\Finance\Collection.xml = DataStructures\Finance\Collection.xml
 		DataStructures\Finance\Deplete.xml = DataStructures\Finance\Deplete.xml
 		DataStructures\Finance\DepleteDetails.xml = DataStructures\Finance\DepleteDetails.xml
@@ -107,11 +108,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26
 		DataStructures\Finance\JESettingCashFlow.xml = DataStructures\Finance\JESettingCashFlow.xml
 		DataStructures\Finance\JournalEntry.xml = DataStructures\Finance\JournalEntry.xml
 		DataStructures\Finance\Payment.xml = DataStructures\Finance\Payment.xml
+		DataStructures\Finance\PePrePayment.xml = DataStructures\Finance\PePrePayment.xml
 		DataStructures\Finance\PettyCash.xml = DataStructures\Finance\PettyCash.xml
 		DataStructures\Finance\PettyCashDetail.xml = DataStructures\Finance\PettyCashDetail.xml
 		DataStructures\Finance\ReceiptInvoice.xml = DataStructures\Finance\ReceiptInvoice.xml
 		DataStructures\Finance\Reimbursement.xml = DataStructures\Finance\Reimbursement.xml
 		DataStructures\Finance\Repayment.xml = DataStructures\Finance\Repayment.xml
+		DataStructures\Finance\V_FI_JournalEntry.xml = DataStructures\Finance\V_FI_JournalEntry.xml
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Request", "Request", "{1789D315-32BF-4C30-AD5D-035AAAC5FF8E}"
@@ -227,6 +230,23 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.Approve.Gushan"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.WindowsServices.BakEveryUserDaySchedule", "SmartOffice.WindowsServices.BakEveryUserDaySchedule\SmartOffice.WindowsServices.BakEveryUserDaySchedule.csproj", "{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MagicBox.Bank", "MagicBox.Bank\MagicBox.Bank.csproj", "{D7B1E214-0ECB-4397-BD98-5FC67D957BA1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Bank", "Bank", "{F2688EA0-FD19-4E70-922D-A4FF49EB360F}"
+	ProjectSection(SolutionItems) = preProject
+		Dlls\Bank\config.ini = Dlls\Bank\config.ini
+		Dlls\Bank\log4net.dll = Dlls\Bank\log4net.dll
+		Dlls\Bank\Nbcb.Cobp.SDK.dll = Dlls\Bank\Nbcb.Cobp.SDK.dll
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "conf", "conf", "{215BCCE1-AF16-4C56-9D04-82FC6A017670}"
+	ProjectSection(SolutionItems) = preProject
+		Dlls\Bank\conf\aa13bdb5-83f4-4792-8474-e7080c0fde2f.cer = Dlls\Bank\conf\aa13bdb5-83f4-4792-8474-e7080c0fde2f.cer
+		Dlls\Bank\conf\ce32c2bd-5c73-49b8-b43b-cd7bc8ca50ec.cer = Dlls\Bank\conf\ce32c2bd-5c73-49b8-b43b-cd7bc8ca50ec.cer
+		Dlls\Bank\conf\openca.cer = Dlls\Bank\conf\openca.cer
+		Dlls\Bank\conf\public-rsa.cer = Dlls\Bank\conf\public-rsa.cer
+	EndProjectSection
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.EDI.U8", "SmartOffice.EDI.U8\SmartOffice.EDI.U8.csproj", "{A1EB03A8-5E88-40B1-A229-248FB83F055F}"
 EndProject
 Global
@@ -279,6 +299,10 @@ Global
 		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FE29170F-8CAD-4611-8CBC-A7C0D82F11AA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D7B1E214-0ECB-4397-BD98-5FC67D957BA1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D7B1E214-0ECB-4397-BD98-5FC67D957BA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D7B1E214-0ECB-4397-BD98-5FC67D957BA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D7B1E214-0ECB-4397-BD98-5FC67D957BA1}.Release|Any CPU.Build.0 = Release|Any CPU
 		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -297,6 +321,8 @@ Global
 		{69AA744B-543F-4777-9408-BB4F1C9294E1} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
 		{DA203CB3-844C-4E16-8095-135C15ED574E} = {0F3C4D88-A23F-4373-AF60-4B2770CE6412}
 		{645C0CC3-8EC9-4242-A7A8-5E6F8B702BD4} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
+		{F2688EA0-FD19-4E70-922D-A4FF49EB360F} = {0F3C4D88-A23F-4373-AF60-4B2770CE6412}
+		{215BCCE1-AF16-4C56-9D04-82FC6A017670} = {F2688EA0-FD19-4E70-922D-A4FF49EB360F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {666CEBB7-804C-4C55-83FC-7CFACC6C4C2A}

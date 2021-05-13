@@ -285,10 +285,25 @@ namespace SmartOffice.Models
         /// 后补发票
         /// </summary>
         Enumerator.emYesOrNo  IsWaitInvoice { get; set; }
-        
+
+        /// <summary>
+        /// 收款账户类型
+        /// </summary>
+        Enumerator.emRecAccType  RecAccType { get; set; }
+
+        /// <summary>
+        /// 银行交易流水号
+        /// </summary>
+        System.String BankSerialNo { get; set; }
+
+        /// <summary>
+        /// 是否是同行
+        /// </summary>
+        Enumerator.emYesOrNo?  difBank { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 出纳明细集合
         /// </summary>

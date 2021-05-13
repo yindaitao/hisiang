@@ -10,6 +10,22 @@ namespace SmartOffice
     {
 
         /// <summary>
+        /// 收款账户类型
+        /// </summary>
+        public enum emRecAccType
+        {
+
+            [Value("C")]
+            [Description("对公")]
+            Company,
+
+            [Value("P")]
+            [Description("个人")]
+            Person,
+
+        }
+
+        /// <summary>
         /// 客户阶段
         /// </summary>
         public enum emMilestone

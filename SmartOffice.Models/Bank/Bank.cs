@@ -308,6 +308,26 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 银行财资客户号
+        /// </summary>
+        [PropertyMapping(FieldName = "BankFinanceCode", DbType = typeof(String))]
+        public System.String BankFinanceCode
+        {
+            get { return this.GetPropertyValue<System.String>("BankFinanceCode"); }
+            set { this.SetPropertyValue<System.String>("BankFinanceCode", value); }
+        }
+
+        /// <summary>
+        /// 银行财资单位代码
+        /// </summary>
+        [PropertyMapping(FieldName = "BankCorpCode", DbType = typeof(String))]
+        public System.String BankCorpCode
+        {
+            get { return this.GetPropertyValue<System.String>("BankCorpCode"); }
+            set { this.SetPropertyValue<System.String>("BankCorpCode", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

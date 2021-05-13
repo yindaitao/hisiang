@@ -235,6 +235,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\MagicBox.Bank\MagicBox.Bank.csproj">
+      <Project>{d7b1e214-0ecb-4397-bd98-5fc67d957ba1}</Project>
+      <Name>MagicBox.Bank</Name>
+    </ProjectReference>
     <ProjectReference Include="..\SmartOffice.ExternalApproveServices\SmartOffice.ExternalApproveServices.csproj">
       <Project>{2ca8c652-5ce0-4477-bb86-5f5e261cc1bc}</Project>
       <Name>SmartOffice.ExternalApproveServices</Name>
