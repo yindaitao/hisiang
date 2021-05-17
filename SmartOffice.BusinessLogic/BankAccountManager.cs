@@ -186,7 +186,7 @@ namespace SmartOffice.BusinessLogic
                             {
                                 throw new Exception("【交易日期】不能为空！行号：" + rowNum);
                             }
-                            String DocEntry = Convert.ToDateTime(BaseCode).ToString("yyyy-MM-dd hh:mm:ss").Replace("-","").Replace(":","").Replace(" ","");
+                            String DocEntry = Convert.ToDateTime(BaseCode).ToString("yyyy-MM-dd hh:mm:ss").Replace("-","").Replace(":","").Replace(" ","")+accountCode+InvCompany;
                             impo.SerialNum = DocEntry;
                             #endregion
                             #region 借方金额:Col-F
