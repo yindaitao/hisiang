@@ -16,7 +16,7 @@ namespace MagicBox.Bank
         {
             string path = System.AppDomain.CurrentDomain.BaseDirectory;// System.IO.Path.GetFullPath("../..");//获取项目根目录
             string configName = "/config.ini";
-            string privateKey = "MIGTAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBHkwdwIBAQQgILeB4PWWDi9zkrIBHKDJ8SmlQunkWdtx7irKRPhP3YegCgYIKoEcz1UBgi2hRANCAAR5oo/ycM3iPotrptElhmmSYUX+tBmKy3XLE9uL3oY/rtOIzxV3tSFHQh8zSgWYL5o7EMgQahAWYcOT4cx7N0y/"; //沙箱
+            string privateKey = "MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC5Tok4pv3LEFZIGCnqe+IkPFE0d2dRCxAnWVdyKbVQwITAiA5YulIsEhUuIRYUtRW5So8aqCbwt/JQExcoURiBlygStm7+oUsW9Ev/jUfrPByQHCOSxAQCOeQJ1awp4v8kaYGssCRVUpY5sXxX2yvPcByLtwmhUCaT9f1AHIk26J7SY7sBJdBtKdOer0xisCPPOEPchWxFJBjl8lhdV71/O/r/dRS8JzQ5ysnYHWc6l5BMwn46etDsz2KBtqJfFuGUsDAPuA/ZKL8SleyIwbCQO65Kqxfefpcxao9N9g0rRXHY8eX3TxORXTfXA+PtTImubCtZ7G6LHtVXj4otbHdzAgMBAAECggEAKlBRqzsOlvDrEtlZsO6K7AVN8bIWSH5DOQkAm9QEUCU16xTmWcJqAyA57+ekOCRFiqMI3GhrQ+ptDXXegtlJxEW049j+rWw9TkeIlxk2w/Nc/lc+lEPoOm3nsYs2HfZ0lmb1Mm6iTU1nelMZ9qHYdiy+h/TK4SgBNyYjpyEdAAloN1M/FkM8tg2j9KLpzBpNuWinTwWOmC1dEBCwiRRUwUx9nJIB/nPJ7Sw+cypFkpZr2OrtPgxIS8WFcD/HglMMA8fiPOLebmKQEJE820Ila8u+7UeurU8V9l5v8nuly1UFeIaFISsnkAupaOL7KzuYLwMdyeV3+jY+F0KHEO3ykQKBgQDyg6QMOdFRNHD2mRccruZZD7BNkpHXhe7h5V+chb4kvSWq/ngppi7LkSq1eZ1YxmVnQ7rBe3FjGudA52i4Sx+0DfXOa+pbUiWNs+c22DuuORIrhH0tlY75zT9NyijnL9RRF8JOX3e3jS9IwGi575OLVXnPld9fke3cRxSBYSc4yQKBgQDDnIHi/w7Jv/61moJvu2HAscVcx6uI4SXmfcfOIhE1cZRSNaYGOeF6whO1m9lkOov/Iq1GYt/sKxHD3NP/+P79X8uSvVvjwRtFbwOaOZk1TU5P1I452QdfB68XR7Idf2e9Y+dkJFDNvMox3O7h9/74Lb9ZnDSTrLQ5/gvWBI0IWwKBgFcapypo/eCP2F8KH34C5+NnOiiyk0V46pMiYpQCiYgCk+v12E0FTlt5eYCS/Mvs/nD3p7Vk1BYHjLYIJ9nBydJPDVGl+xfvymM6EbrmMZFjGD6fKKLdy+u3J5yWFtjqmfTCdtzVd1drE2erDDJ0dWcfPVAtAXz/GhL7SMcrkP3ZAoGAW20ADD+YAtXYz7p6soxLIQw1qaqtUtmgpD0vsPmdP3RplY77nTdaWszw91XzYnQ20LW9dQNrk2+B6yCAechALd6jQF9+3lF4VJiRf3jiUdZi/s7i9sioOFNYE7Jv3neY3h0enmCW38IYYvvXLwiBRC/lmpV2wXrb9ar2jz4rSLcCgYArItgUAInaqAnFaK+JTZIEE9ld0xxFwWQK1mI8dgLKUixUbgD9PTzsYDhHk622nqr7qTMkdqoOZojrGooFRTuwacKracx5xzYqgAmBxUDx2vmDpPaUeXxet7WKy9hVOYW1jhnzk0bBw5Zc/8HVFr4sOSgRzOE1php2o2pDUiqEww=="; //沙箱
             var flag = NbcbSDK.init(path, configName, privateKey);
             Console.Write(flag);
         }
@@ -87,8 +87,23 @@ namespace MagicBox.Bank
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+
             var result = NbcbSDK.send("", "accInfo", "queryAccount", json);
+
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<queryAccountResult>>(result);
+        }
+        #endregion
+
+        #region demo拉出来的代码随便测试
+        public static void asd() 
+        {
+            init();
+
+            //完整JSON
+            String dataJson = "{\"Head\":{\"Rqs_Jrnl_No\":\"22222222\",\"Page\":\"3\"},\"Data\":{\"sgnt\":\"1111\",\"aa\":[{\"bbb\":\"bbb\"},{\"ccc\":\"ccc\"}]}}";
+            //String dataJson = "{\"Data\":{\"sgnt\":\"1111\"}}";
+            // 发送请求并获取响应
+            string res = NbcbSDK.send("", "productid", "getGeneralDownloadUrl", dataJson);
         }
         #endregion
 

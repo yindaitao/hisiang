@@ -18,7 +18,7 @@ namespace SmartOffice.WindowsServices.U8.Tests
         public void RunTest()
         {
             var bat = new BankAccount();
-            bat.Run();
+            //bat.Run();
             Assert.Fail();
         }
 

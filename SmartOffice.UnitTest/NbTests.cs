@@ -11,7 +11,7 @@ namespace MagicBox.Bank.Tests
     [TestClass()]
     public class NbTests
     {
-        private string custId = "0000156566";
+8        private string custId = "9000222922";
         private string corpCode = string.Empty;
         [TestMethod()]
         public void queryAccountTest()
@@ -19,10 +19,10 @@ namespace MagicBox.Bank.Tests
             var result = Nb.queryAccount(new Nb.queryAccountRef
             {
                 custId = custId,
-                bankAccList = new string[] { "77010122000031318" },
+                bankAccList = new string[] { "77010122000936758"},
                 beginDate = "",
                 endDate = "",
-                pageSize = "100",
+                pageSize = "10",
                 currentPage = "1"
             });
 
@@ -47,6 +47,12 @@ namespace MagicBox.Bank.Tests
             });
 
             Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void asd()
+        {
+            Nb.asd();
         }
 
         /// <summary>

@@ -89,6 +89,7 @@
     <None Include="conf\public-rsa.cer">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Include="log4net.config" />
     <None Include="packages.config" />
     <None Include="temp.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -96,7 +97,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MagicBox.Bank\MagicBox.Bank.csproj">
-      <Project>{D7B1E214-0ECB-4397-BD98-5FC67D957BA1}</Project>
+      <Project>{d7b1e214-0ecb-4397-bd98-5fc67d957ba1}</Project>
       <Name>MagicBox.Bank</Name>
     </ProjectReference>
     <ProjectReference Include="..\MagicBox.InvoiceParserSerivces\MagicBox.InvoiceParserSerivces.csproj">
