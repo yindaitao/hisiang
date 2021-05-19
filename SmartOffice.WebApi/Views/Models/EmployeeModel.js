@@ -1576,6 +1576,36 @@ define([], function () {
 					}
 				}
 			}, self.EmergencyPhone);
+
+			//紧急联系人2
+			self.EmergencyContact2 = ko.observable(entity.EmergencyContact2);
+			self.EmergencyContact.subscribe(function (oldValue) {
+				//todo
+			}, self.EmergencyContact2, "beforeChange");
+			self.EmergencyContact2.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EmergencyContact2);
+
+			//紧急联系人电话2
+			self.EmergencyPhone2 = ko.observable(entity.EmergencyPhone2);
+			self.EmergencyPhone.subscribe(function (oldValue) {
+				//todo
+			}, self.EmergencyPhone2, "beforeChange");
+			self.EmergencyPhone2.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EmergencyPhone2);
 			
 			//招聘渠道
 			self.RecruitChannel = ko.observable(entity.RecruitChannel);

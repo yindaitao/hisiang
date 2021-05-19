@@ -484,7 +484,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 紧急联系人
+        /// 紧急联系人1
         /// </summary>
         [PropertyMapping(FieldName = "EmergencyContact", DbType = typeof(String))]
         public System.String EmergencyContact
@@ -494,7 +494,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 紧急联系人电话
+        /// 紧急联系人电话1
         /// </summary>
         [PropertyMapping(FieldName = "EmergencyPhone", DbType = typeof(String))]
         public System.String EmergencyPhone
@@ -502,7 +502,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("EmergencyPhone"); }
             set { this.SetPropertyValue<System.String>("EmergencyPhone", value); }
         }
-        
+
+        /// <summary>
+        /// 紧急联系人2
+        /// </summary>
+        [PropertyMapping(FieldName = "EmergencyContact2", DbType = typeof(String))]
+        public System.String EmergencyContact2
+        {
+            get { return this.GetPropertyValue<System.String>("EmergencyContact2"); }
+            set { this.SetPropertyValue<System.String>("EmergencyContact2", value); }
+        }
+
+        /// <summary>
+        /// 紧急联系人电话2
+        /// </summary>
+        [PropertyMapping(FieldName = "EmergencyPhone2", DbType = typeof(String))]
+        public System.String EmergencyPhone2
+        {
+            get { return this.GetPropertyValue<System.String>("EmergencyPhone2"); }
+            set { this.SetPropertyValue<System.String>("EmergencyPhone2", value); }
+        }
+
         /// <summary>
         /// 招聘渠道
         /// </summary>
