@@ -796,7 +796,11 @@ namespace SmartOffice.BusinessLogic
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
                 throw ex;
             }
-
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = Entity
+            };
         }
         /// <summary>
         /// 获取银行信息

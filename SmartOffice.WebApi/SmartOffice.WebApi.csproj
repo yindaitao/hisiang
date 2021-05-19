@@ -1185,6 +1185,7 @@
     <Content Include="conf\ce32c2bd-5c73-49b8-b43b-cd7bc8ca50ec.cer" />
     <Content Include="conf\openca.cer" />
     <Content Include="conf\public-rsa.cer" />
+    <Content Include="log4net.config" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <Content Include="template\考勤表模板.xlsx" />
     <Content Include="Scripts\splitter\Jquery.Element.ResizeEx.js" />
