@@ -145,6 +145,7 @@ namespace SmartOffice.BusinessLogic
                 try
                 {
                     parser.BeginTransaction();
+                    checkInvalid(parser, entity);
                     SaveInApprove(parser, entity, currentUserId);
 
                     //检查发票是否存在
@@ -167,7 +168,61 @@ namespace SmartOffice.BusinessLogic
                 throw ex;
             }
         }
+        /// <summary>
+        /// 检查单据是否作废
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="entity"></param>
+        private void checkInvalid(BusinessObjectParser parser, ReimbursementRequest entity)
+        {
+            var prepepayList = new List<SmartOffice.Common.PeprepaymentRepay>();
 
+            if (entity.CostTypeCode != null)
+            {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "Code";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.CostTypeCode;
+                con.Relationship = Relationship.AND;
+
+                con = cri.Conditions.New();
+                con.FieldName = "Activated";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = 'Y';
+                con.Relationship = Relationship.AND;
+
+                var result = parser.Search<CostType>(cri);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+
+                if (result.BusinessObjects.Count == 0)
+                {
+                    throw new Exception("费用类型不存在，请检查");
+                }
+            }
+            foreach (var ivn in entity.ReimbursementRequestLines)
+            {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "ReimbursementTypeCode";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = ivn.ReimbursementTypeCode;
+                con.Relationship = Relationship.AND;
+
+                con = cri.Conditions.New();
+                con.FieldName = "Activated";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = 'Y';
+                con.Relationship = Relationship.AND;
+
+                var result = parser.Search<ReimbursementType>(cri);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                if (result.BusinessObjects.Count == 0)
+                {
+                    throw new Exception("费用名称不存在，请检查");
+                }
+            }
+        }
         /// <summary>
         /// /检查单据信息
         /// </summary>
