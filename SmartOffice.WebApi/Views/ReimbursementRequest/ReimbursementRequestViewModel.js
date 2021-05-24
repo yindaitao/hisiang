@@ -605,11 +605,18 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 }
                             }
                             if (self.ReimbursementRequest.IsRepaymentCollect() === "Yes") {
+                                if (self.ReimbursementRequest.ReimbursementType() !== "Internal") {
+                                    app.message("报销类型请选择内部往来费用");
+                                    return false;
+                                }
+                            }
+                            if (self.ReimbursementRequest.IsRepaymentCollect() === "Yes") {
                                 if (self.ReimbursementRequest.ReimbursementRequestCollectionLines().length <= 0) {
                                     app.message("请添加冲收款明细");
                                     return false;
                                 }
                             }
+                            
                         }
                         //验证明细内容-报销明细
                         {
@@ -1935,6 +1942,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     confirm: function () {
                                         var thisSelf = this;
                                         var element = $(treeId + ".tree .selectedItem");
+
                                         var line = ko.dataFor(element[0]);
                                         obj.InvOrganizationCode(line.code());
                                         obj.InvOrganizationName(line.name());
