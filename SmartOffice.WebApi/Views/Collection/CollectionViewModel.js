@@ -61,6 +61,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                 writeOffPrepaymentTotal: ko.observable(0),
             }
 
+           
             var flagData = ko.observable(false);
 
             //ViewModel初始化
@@ -122,7 +123,12 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 break;
                         }
                     }
-
+                    self.Collection.VatRate.subscribe(function (newValue) {
+                        Computing();
+                    });
+                    self.Collection.Amount.subscribe(function (newValue) {
+                        Computing();
+                    });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
@@ -203,7 +209,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                     app.message(e);
                 }
             };
-
+           
             var dataloading = function (value) {
                 var docEntry = value ? value : options.baseObject.DocEntry();
                 var criteria = {
@@ -241,6 +247,18 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                 });
             }
 
+            //计算税额
+            var Computing = function () {
+                var State1 = self.WriteOffForCollectionGridView.loading();
+                var State = self.CollectionLineGridView.loading();
+                var State2 = self.CollectionLineGridView1.loading();
+                if (flagData() === true && State === false && State1 === false && State2 === false) {
+                    var vatRate = Number(self.Collection.VatRate()).Digits2();
+                    var AmountBefVat = Number(self.Collection.Amount() / (1 + vatRate )).Digits2();
+                    self.Collection.AmountVat(Number(self.Collection.Amount() - AmountBefVat).Digits2());
+
+                }
+            }
             //关闭
             self.closing = function (data, event) {
                 self.isSave(false);
@@ -995,7 +1013,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                             app.message(e);
                         }
                     };
-
+                    
                     //值改变时触发
                     self.changeCompanyEvent = function (obj, value) {
                         try {
@@ -1231,6 +1249,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                             app.loading(false);
                         }
                     }
+                   
                 }
 
                 /////////////收款公司/////////////////////////////////////////////////////////
@@ -1903,7 +1922,6 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 app.message(e);
                             }
                         };
-
                         //执行人的值改变时触发
                         self.changeVatEvent = function (line, value) {
                             try {
