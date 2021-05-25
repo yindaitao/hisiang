@@ -518,7 +518,10 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                         self.Collection.CollectionLines().push(line);
                     });
 
-                    self.Collection.OpenAmount(self.Collection.Amount() - self.sum.writeOffPrepaymentTotal());
+
+                    //收款金额-税费
+                    //self.Collection.OpenAmount(self.Collection.Amount() - self.sum.writeOffPrepaymentTotal());
+                    self.Collection.OpenAmount(self.Collection.Amount() - self.Collection.AmountVat());
                     console.log(self.Collection.OpenAmount());
 
                     Common.Utilities.ajax("api/Collection/Save", ko.toJSON(self.Collection),
