@@ -263,21 +263,23 @@ define(['Enumerator', 'ApprovalTemplateModel'],
 
             //创建人
             //添加行
+            //发起人查询时由user更换为employee
             self.newLine = function () {
                 try {
 
                     var conds = [
-                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", },
+                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND"},
+                        { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND"}
                     ];
                     var args = {
-                        url: "api/User/GetUsers",
+                        url: "api/Employee/GetRecords",
                         //isSingle: true,
                         title: "请选择流程发起人",
                         searchField: "名称",
-                        primaryKey: "UserId",
+                        primaryKey: "CreatorId",
                         init: {
                             fields: [
-                                { name: "UserName", description: "用户名称", width: 150 },
+                                { name: "EmployeeName", description: "用户名称", width: 150 },
                                 { name: "OrganizationName", description: "组织机构", width: 250 },
                                 { name: "UserId", description: "用户编码", width: 80 },
                             ]
@@ -285,7 +287,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                         model: function (User) {
                             var myself = this;
                             myself.Choosed = ko.observable(false);
-                            myself.UserName = ko.observable(User.UserName);
+                            myself.EmployeeName = ko.observable(User.EmployeeName);
                             myself.OrganizationName = ko.observable(User.OrganizationName);
                             myself.UserId = ko.observable(User.UserId);
                         },
@@ -311,7 +313,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                                     Remarks: null,
                                     UIStatus: "New",
                                     UserId: selectedData.UserId,
-                                    UserName: selectedData.UserName,
+                                    UserName: selectedData.EmployeeName,
                                     OrganizationName: selectedData.OrganizationName
                                 }, false);
                             }
