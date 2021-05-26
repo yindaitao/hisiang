@@ -1464,6 +1464,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 //除了离职员工外
                                 array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
                                 array.push({ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" });
+                                array.push({ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "W", Relationship: "AND" });
                             }
                             ko.utils.arrayForEach(obj, function (item, index) {
 
