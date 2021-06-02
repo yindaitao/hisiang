@@ -1461,7 +1461,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         var eachOrganization = function (obj, array) {
                             if (array === undefined) {
                                 array = [];
-                                //除了离职员工外
+                                //除了离职员工外 修改条件时，要把下面拼括号的index也改了
                                 array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
                                 array.push({ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" });
                                 array.push({ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "W", Relationship: "AND" });
@@ -1527,7 +1527,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                             if (res.length > 0) {
                                                                 var conds = eachOrganization(res);
                                                                 if (conds.length > 0) {
-                                                                    conds[2]["BracketOpenNum"] = 1;
+                                                                    conds[3]["BracketOpenNum"] = 1;
                                                                     conds[conds.length - 1]["BracketCloseNum"] = 1;
                                                                 }
 
