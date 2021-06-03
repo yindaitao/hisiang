@@ -98,7 +98,7 @@ define(['Enumerator', '/components/MagicBox/tree/js/tree.js'],
 
                 //debugger
                 line.Activated("No");
-                line.UIStatus("Modify");
+                line.UIStatus("Delete");
 
                 Common.Utilities.ajax("api/Menu/Save", ko.toJSON(line), function (response) {
                     if (response.RecordCount >= 1) {
