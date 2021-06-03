@@ -810,10 +810,60 @@ namespace MagicBox.BusinessLogic
                                     message = "【" + BusinessObject + "】【" + sourceAppNoteEntity.BusinessOrderNo.ToString() + "】已审批完成";
 
                                     #region     申请预付款、借款，发送微信消息至【王敏】
+
                                     ApprovalNote wxxx = new ApprovalNote();
-                                    wxxx = sourceAppNoteEntity;
-                                    //wxxx.CreatorId = 192;
+                                    wxxx.ApprovalComments = sourceAppNoteEntity.ApprovalComments;
+                                    wxxx.ApprovalStage = sourceAppNoteEntity.ApprovalStage;
+                                    wxxx.ApprovalStageName = sourceAppNoteEntity.ApprovalStageName;
+                                    wxxx.ApprovalTime = sourceAppNoteEntity.ApprovalTime;
+                                    wxxx.Approver = sourceAppNoteEntity.Approver;
+                                    wxxx.ApproverName = sourceAppNoteEntity.ApproverName;
+                                    wxxx.ApproveStatus = sourceAppNoteEntity.ApproveStatus;
+                                    wxxx.ApproveType = sourceAppNoteEntity.ApproveType;
+                                    wxxx.AssemblyName = sourceAppNoteEntity.AssemblyName;
+                                    wxxx.AttachmentName = sourceAppNoteEntity.AttachmentName;
+                                    wxxx.AttachmentPath = sourceAppNoteEntity.AttachmentPath;
+                                    wxxx.BusienssObjectHtml = sourceAppNoteEntity.BusinessObjectName;
+                                    wxxx.BusinessObjectType = sourceAppNoteEntity.BusinessObjectType;
+                                    wxxx.BusinessOrderKey = sourceAppNoteEntity.BusinessOrderKey;
+                                    wxxx.BusinessOrderNo = sourceAppNoteEntity.BusinessOrderNo;
+                                    wxxx.BusinessType = sourceAppNoteEntity.BusinessType;
+                                    wxxx.BusinessTypeName = sourceAppNoteEntity.BusinessTypeName;
+                                    wxxx.Canceled = sourceAppNoteEntity.Canceled;
+                                    wxxx.Closed = sourceAppNoteEntity.Closed;
+                                    wxxx.CompanyId = sourceAppNoteEntity.CompanyId;
+                                    wxxx.CompanyName = sourceAppNoteEntity.CompanyName;
+                                    wxxx.ContentType = sourceAppNoteEntity.ContentType;
+                                    wxxx.CostTypeName = sourceAppNoteEntity.CostTypeName;
+                                    wxxx.CreateDate = sourceAppNoteEntity.CreateDate;
+                                    wxxx.Creator = sourceAppNoteEntity.Creator;
+                                    wxxx.CreatorId = sourceAppNoteEntity.CreatorId;
+                                    wxxx.DocDate = sourceAppNoteEntity.DocDate;
+                                    wxxx.DocEntry = sourceAppNoteEntity.DocEntry;
+                                    wxxx.DocNum = sourceAppNoteEntity.DocNum;
+                                    wxxx.DocStatus = sourceAppNoteEntity.DocStatus;
+                                    wxxx.isCarbonCopy = sourceAppNoteEntity.isCarbonCopy;
+                                    wxxx.ObjectType = sourceAppNoteEntity.ObjectType;
                                     wxxx.Originator = 192;
+                                    wxxx.OriginatorName = sourceAppNoteEntity.OriginatorName;
+                                    wxxx.PayAmount = sourceAppNoteEntity.PayAmount;
+                                    wxxx.ref1 = sourceAppNoteEntity.ref1;
+                                    wxxx.ref2 = sourceAppNoteEntity.ref2;
+                                    wxxx.ref3 = sourceAppNoteEntity.ref3;
+                                    wxxx.ref4 = sourceAppNoteEntity.ref4;
+                                    wxxx.ref5 = sourceAppNoteEntity.ref5;
+                                    wxxx.ReimTypeName = sourceAppNoteEntity.ReimTypeName;
+                                    wxxx.Remarks = sourceAppNoteEntity.Remarks;
+                                    wxxx.RequestContent = sourceAppNoteEntity.RequestContent;
+                                    //wxxx.TableName = sourceAppNoteEntity.TableName;
+                                    wxxx.TempApproverList = sourceAppNoteEntity.TempApproverList;
+                                    wxxx.TempCarbonCopyList = sourceAppNoteEntity.TempCarbonCopyList;
+                                    wxxx.Template= sourceAppNoteEntity.Template;
+                                    wxxx.UIStatus = sourceAppNoteEntity.UIStatus;
+                                    wxxx.UpdateDate = sourceAppNoteEntity.UpdateDate;
+                                    wxxx.Updator = sourceAppNoteEntity.Updator;
+                                    wxxx.UpdatorId = sourceAppNoteEntity.UpdatorId;
+                                    wxxx.Version = sourceAppNoteEntity.Version;
 
 
                                     if (sourceAppNoteEntity.BusinessObjectName == "PePrePaymentRequest")
