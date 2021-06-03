@@ -23,7 +23,7 @@ namespace MagicBox.BusinessLogic
     /// </summary>
     /// <param name="approveStatus"></param>
     /// <param name="entity"></param>
-    public delegate void DelegateApproveNoticeExternal(MagicBoxEnumerator.emApproveStatus approveStatus, IApprovalNote entity,Boolean last);
+    public delegate void DelegateApproveNoticeExternal(MagicBoxEnumerator.emApproveStatus approveStatus, IApprovalNote entity, Boolean last);
 
     /// <summary>
     /// 审核阶段
@@ -808,6 +808,28 @@ namespace MagicBox.BusinessLogic
 
                                     var BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", (bo as IField).ObjectType).ObjectName;
                                     message = "【" + BusinessObject + "】【" + sourceAppNoteEntity.BusinessOrderNo.ToString() + "】已审批完成";
+
+                                    #region     申请预付款、借款，发送微信消息至【王敏】
+                                    ApprovalNote wxxx = new ApprovalNote();
+                                    wxxx = sourceAppNoteEntity;
+                                    //wxxx.CreatorId = 192;
+                                    wxxx.Originator = 192;
+
+
+                                    if (sourceAppNoteEntity.BusinessObjectName == "PePrePaymentRequest")
+                                    {
+                                        var subjectppr = "申请单" + wxxx.BusinessOrderNo + "已审批通过！";
+                                        SendMessageToWechat(wxxx, subjectppr, "审批通过");
+                                    }
+                                    if (sourceAppNoteEntity.BusinessObjectName == "BorrowRequest")
+                                    {
+                                        var subjectppr = "借款单" + wxxx.BusinessOrderNo + "已审批通过！";
+                                        SendMessageToWechat(wxxx, subjectppr, "审批通过");
+                                    }
+                                    #endregion
+
+
+
                                 }
                                 #endregion
                                 #region 系统外单据流程
@@ -816,7 +838,7 @@ namespace MagicBox.BusinessLogic
                                     //调用一个回写方法
                                     Logger.Writer("进入系统外单据流程的回调函数");
                                     Boolean last = true;
-                                    ApproveNoticeExternalEvent.Invoke(MagicBoxEnumerator.emApproveStatus.Approved, sourceAppNoteEntity,last);
+                                    ApproveNoticeExternalEvent.Invoke(MagicBoxEnumerator.emApproveStatus.Approved, sourceAppNoteEntity, last);
                                 }
                                 #endregion
                                 #endregion

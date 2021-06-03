@@ -11,7 +11,7 @@ namespace MagicBox.Bank.Tests
     [TestClass()]
     public class NbTests
     {
-8        private string custId = "9000222922";
+        private string custId = "9000222922";
         private string corpCode = string.Empty;
         [TestMethod()]
         public void queryAccountTest()
