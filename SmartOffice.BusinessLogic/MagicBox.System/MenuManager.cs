@@ -206,10 +206,10 @@ namespace MagicBox.BusinessLogic
         /// <param name="Keyvalue">部门OrgCode</param>
         /// <param name="parent"></param>
         /// <returns></returns>
-        public IList<TreeModule> GetAllMenuTree(int CurrentUserId, string parent = "-1")
+        public IList<TreeModule> GetAllMenuTree(int CurrentUserId, string ParentId)
         {
             var user = UserManager.GetUser(CurrentUserId);
-            string strSql = "exec Sys_GetMenuTree '" + parent + "','" + user.CompanyId + "','" + CurrentUserId + "'";
+            string strSql = "exec Sys_GetMenuTree '" + ParentId + "','" + user.CompanyId + "','" + CurrentUserId + "'";
             var parser = new BusinessObjectParser();
             var tab = parser.ExecuteDataTable(strSql);
             if (tab == null || tab.Rows.Count <= 0)
