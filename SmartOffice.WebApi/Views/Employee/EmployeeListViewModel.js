@@ -154,7 +154,7 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                     $("#" + self.modelId + "-jgridTableBody").jqGrid({
                         url: "api/Employee/GetRecords",
                         postData: initParams([
-                            { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L" }
+                            /*{ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L" }*/
                         ]),
                         datatype: "json",
                         mtype: "POST",

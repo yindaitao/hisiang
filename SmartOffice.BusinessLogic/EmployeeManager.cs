@@ -127,6 +127,23 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 根据当前用户获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetOnWorkEmployeeList(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            var con = cri.Conditions.New();
+            con.FieldName = "EmployeeStatus";
+            con.Operation = emOperateSymbol.NOT_EQUAL;
+            con.ConditionValue = "L";
+            con.Relationship = Relationship.AND;
+            return base.GetRecordsForCompany(cri, currentUserId);
+        }
+
+        /// <summary>
         /// 获取指定员工
         /// </summary>
         /// <param name="userId"></param>

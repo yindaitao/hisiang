@@ -35,6 +35,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\Meeting.xml = DataStructures\Meeting.xml
 		DataStructures\MeetingRoom.xml = DataStructures\MeetingRoom.xml
 		DataStructures\Notice.xml = DataStructures\Notice.xml
+		DataStructures\Question.xml = DataStructures\Question.xml
 		DataStructures\RecruitRequest.xml = DataStructures\RecruitRequest.xml
 		DataStructures\ReimbursementType.xml = DataStructures\ReimbursementType.xml
 		DataStructures\Role.xml = DataStructures\Role.xml
@@ -42,6 +43,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\TempFilePath.xml = DataStructures\TempFilePath.xml
 		DataStructures\Vat.xml = DataStructures\Vat.xml
 		DataStructures\VehicleManagement.xml = DataStructures\VehicleManagement.xml
+		DataStructures\WeekPublication.xml = DataStructures\WeekPublication.xml
+		DataStructures\WorkReport.xml = DataStructures\WorkReport.xml
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SqlScript", "SqlScript", "{81D795EC-7BCF-400B-A7B7-5D60BB3731CC}"
@@ -177,13 +180,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Staff", "Staff", "{69AA744B
 		DataStructures\Staff\LeaveJobRequest.xml = DataStructures\Staff\LeaveJobRequest.xml
 		DataStructures\Staff\Punish.xml = DataStructures\Staff\Punish.xml
 		Question.xml = Question.xml
+		DataStructures\Staff\Recruit.xml = DataStructures\Staff\Recruit.xml
 		DataStructures\Staff\RecruitRequest.xml = DataStructures\Staff\RecruitRequest.xml
 		DataStructures\Staff\Reward.xml = DataStructures\Staff\Reward.xml
 		DataStructures\Staff\SalaryAdjust.xml = DataStructures\Staff\SalaryAdjust.xml
 		DataStructures\Staff\StaffContract.xml = DataStructures\Staff\StaffContract.xml
 		DataStructures\Staff\Transfer.xml = DataStructures\Staff\Transfer.xml
 		DataStructures\Staff\UsersSystemSettings.xml = DataStructures\Staff\UsersSystemSettings.xml
-		WorkReport.xml = WorkReport.xml
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.WindowsServices.Alert", "SmartOffice.WindowsServices.Alert\SmartOffice.WindowsServices.Alert.csproj", "{481F03FF-2A81-4386-9251-9DBAF2E8F938}"

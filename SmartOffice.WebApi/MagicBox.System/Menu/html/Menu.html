@@ -4,13 +4,14 @@
         <div class="viewform-dialog">
             <div class="viewform-content">
                 <div class="viewform-header">
-                    <button type="button" class="close" aria-hidden="true" data-bind="click: closing">&times;</button>
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
                     <h4 class="viewform-title" id="HtmlStringTemplateFormTitle">菜单管理</h4>
                 </div>
                 <div class="viewform-body" style="width:800px;">
-                    <button type="button" class="btn btn-default" data-bind="click:AddMenu">添加</button>
-                    <button type="button" class="btn btn-default" data-bind="click:EditNode">编辑</button>
-                    <button type="button" class="btn btn-default" data-bind="click:DeleteNode">删除</button>
+                    <button type="button" class="btn btn-default" data-bind="click:AddMenu,enable:isSave">添加</button>
+                    <button type="button" class="btn btn-default" data-bind="click:DeleteNode,enable:isSave">删除</button>
                     <button type="button" class="btn btn-default" data-bind="click:SaveNode,enable:isSave">保存</button>
                     <hr />
                     <div class="menu-frame">
@@ -44,17 +45,7 @@
                                     </script>
                                 </div>
                             </div>
-                            <div class="col-sm-1">
-                                <div class="row menu-middle-frame">
-                                    <div class="row">
-                                        <button type="button" class="btn" data-bind="visible:nodeLength() > 1 ,click:up">上</button>
-                                    </div>
-                                    <div class="row">
-                                        <button type="button" class="btn" data-bind="visible:nodeLength() > 1 ,click:down">下</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-6 col-sm-offset-1">
                                 <div style="height:455px;max-height:455px;overflow:auto;">
                                     <div class="menu-right-frame margin-right-10">
                                         <div class="form-group">
@@ -71,7 +62,7 @@
                                         </div>
                                         <div class="form-group">
                                             <label for="txtName">上级菜单</label>
-                                            <input type="text" class="form-control input-sm" disabled placeholder="上级菜单" data-bind="value:ParentName,valueUpdate:'afterkeydown'" />
+                                            <input type="text" class="form-control input-sm" placeholder="上级菜单" data-bind="value:editor.Parent,valueUpdate:'afterkeydown'" />
                                         </div>
                                         <div class="form-group">
                                             <label for="txtName">菜单数据</label>

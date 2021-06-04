@@ -1594,6 +1594,21 @@ define([], function () {
                 }
             }, self.InvoiceQty);
 
+            //税额
+            self.AmountVat = ko.observable(entity.AmountVat);
+            self.AmountVat.subscribe(function (oldValue) {
+                //todo
+            }, self.AmountVat, "beforeChange");
+            self.AmountVat.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.AmountVat);
+            
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {
