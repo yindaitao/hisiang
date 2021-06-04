@@ -33,8 +33,11 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
             //编辑者
             self.editor = new myModel.Menu({});
 
+            self.isPc = ko.observable(true);
+
             //存放选中节点
             self.SelectNode = ko.observable({});
+
             self.closing = function (data, event) {
                 var args = {
                     modelId: self.modelId,
@@ -63,8 +66,13 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
             };
 
             self.RefreshTreeView = function (parentMenuId) {
+                if (parentMenuId === "-1") {
+                    self.isPc(true);
+                } else {
+                    self.isPc(false);
+                }
                 app.loading(true);
-                Common.Utilities.ajax("api/Menu/GetAllMenuTree", JSON.stringify(""), function (response) {
+                Common.Utilities.ajax("api/Menu/GetAllMenuTree", JSON.stringify(parentMenuId), function (response) {
                     self.TreeView.initializer({
                         TreeId: self.modelId + "-ztreeselect",
                         view: { selectedMulti: false },
@@ -128,7 +136,11 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                         if (response.RecordCount >= 1) {
                             myModel.Status(false);
                             toastr.success('保存成功!');
-                            self.RefreshTreeView();
+                            if (self.isPc()) {
+                                self.RefreshTreeView("-1");
+                            } else {
+                                self.RefreshTreeView("-2");
+                            }
                             app.loading(false);
                         }
                         else {
