@@ -712,20 +712,20 @@ namespace SmartOffice.BusinessLogic
                 var bankInfoResult = getNbBank(modelPayment, parser);
                 if (bankInfoResult.Where(key => key.Code == modelPayment.BankCode).Count() > 0)
                 {
-                    //var bankResult = MagicBox.Bank.Nb.querySingleTransferResult(new MagicBox.Bank.Nb.querySingleTransferResultRef
-                    //{
-                    //    custId = "9000222922",
-                    //    serialNo = modelPayment.BankSerialNo
-                    //});
+                    var bankResult = MagicBox.Bank.Nb.querySingleTransferResult(new MagicBox.Bank.Nb.querySingleTransferResultRef
+                    {
+                        custId = "9000222922",
+                        serialNo = modelPayment.BankSerialNo
+                    });
 
-                    //if (bankResult.Data.transferDtl.status != "-3")
-                    //{
-                    //    return new WebApiResponse
-                    //    {
-                    //        RecordCount = 0,
-                    //        data = "财资系统中单据状态不是【审批打回，交易关闭】，不能取消付款"
-                    //    };
-                    //}
+                    if (bankResult.Data.transferDtl.status != "-3")
+                    {
+                        return new WebApiResponse
+                        {
+                            RecordCount = 0,
+                            data = "财资系统中单据状态不是【审批打回，交易关闭】，不能取消付款"
+                        };
+                    }
 
                     modelPayment.BankSerialNo = "";
                     modelPayment.InvoiceQty += 1;
@@ -995,28 +995,25 @@ namespace SmartOffice.BusinessLogic
                     transferEntry.rcvMobile = null;//收款方手机号
                     transferEntry.subaAccountSerial = null; //子户序号
 
-                    //var bankResult = MagicBox.Bank.Nb.singleTransfer(transferEntry);
-                    //if (bankResult != null && bankResult.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResult.Data.retCode == "0000")
-                    //{
-                    //    successfully = true;
-
-                    //    //回写银行交易流水号
-                    //    Entity.BankSerialNo = serialNo;
+                    var bankResult = MagicBox.Bank.Nb.singleTransfer(transferEntry);
+                    if (bankResult != null && bankResult.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResult.Data.retCode == "0000")
+                    {
+                        //回写银行交易流水号
+                        Entity.BankSerialNo = serialNo;
                         var result_c = parser.Save(Entity);
-                    //    if (result_c.ResultFlag == false) throw new Exception(result_c.ResultMessage);
-                    //}
-                    //else
-                    //{
-                    //    successfully = false;
-                    //    if (bankResult == null)
-                    //    {
-                    //        throw new Exception("调用宁波银行接口无任何反馈，请联系管理员");
-                    //    }
-                    //    else
-                    //    {
-                    //        throw new Exception("银行处理错误\r\n交易描述：" + bankResult.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + bankResult.Data.retMsg);
-                    //    }
-                    //}
+                        if (result_c.ResultFlag == false) throw new Exception(result_c.ResultMessage);
+                    }
+                    else
+                    {
+                        if (bankResult == null)
+                        {
+                            throw new Exception("调用宁波银行接口无任何反馈，请联系管理员");
+                        }
+                        else
+                        {
+                            throw new Exception("银行处理错误\r\n交易描述：" + bankResult.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + bankResult.Data.retMsg);
+                        }
+                    }
                 }
                  parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
 
