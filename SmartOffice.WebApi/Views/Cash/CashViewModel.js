@@ -792,7 +792,92 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                         app.message(e);
                     }
                 };
+
+
+                //银行付款
+                self.BankHandle = function () {
+                    try {
+                        if (Common.Utilities.isEmpty(self.Cash.BankAccount())) {
+                            app.message("付款时账户信息不能为空，请检查", "ERROR");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Cash.difBank())) {
+                            app.message("付款时是否为同行账户不能为空，请检查", "ERROR");
+                            return false;
+                        }
+                        app.loading(true);
+                        $.ajax({
+                            url: "/api/Cash/NbBankCash",
+                            type: "POST",
+                            dataType: "json",
+                            contentType: "application/json",
+                            data: ko.toJSON(self.Cash),
+                        }).done(function (response) {
+                            //刷新model
+                           // Common.Utilities.InitNewObject(response.data);
+
+                            if (response.RecordCount >= 1) {
+                                Common.Utilities.InitNewObject(myModel.Cash, response.data, self.Cash);
+                                self.isSave(false);
+                                app.loading(false);
+                                //保存以后操作可用
+                                app.message("保存成功！");
+                            } else {
+                                app.loading(false);
+                                app.message(response.data);
+                                return false;
+                            }
+                            
+                        }).fail(function (error) {
+                            app.loading(false);
+                            app.message(error);
+                        });
+
+
+                    } catch (e) {
+                        app.message(e, "ERROR");
+                    }
+                }
+
+
+                //取消宁波银行付款
+                self.CancelNbCash = function () {
+                    try {
+
+                        app.loading(true);
+                        $.ajax({
+                            url: "/api/Cash/CancelNbCash",
+                            type: "POST",
+                            dataType: "json",
+                            contentType: "application/json",
+                            data: JSON.stringify(self.Cash.DocEntry()),
+                        }).done(function (response) {
+                            if (response.RecordCount > 0) {
+                                //刷新model
+                                Common.Utilities.InitNewObject(myModel.Cash, response.data, self.Cash);
+                                
+                                self.isSave(false);
+                                app.loading(false);
+                                //保存以后操作可用
+                                app.message("保存成功！");
+                            }
+                            else {
+                                app.loading(false);
+                                app.message(response.data);
+                                return false;
+                            }
+                        }).fail(function (error) {
+                            app.loading(false);
+                            app.message(error);
+                        });
+
+
+                    } catch (e) {
+                        app.message(e, "ERROR");
+                    }
+                }
             }
+
 
             //漏斗事件
             {

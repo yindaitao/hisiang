@@ -17,33 +17,40 @@
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
                                 <!--ko if:Cash.Canceled()!=='Yes' -->
-                                    <!-- ko if:app.user.userName().indexOf('管理员')>0 -->
-                                    
-                                    <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                    <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">付 款</button>-->
-                                    <!-- /ko -->
-                                    <!-- ko if:(Cash.Closed()!=='Yes' && Cash.DocStatus()!=='Close'&&Cash.Canceled()!=='Yes') -->
-                                    <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent ,enable:isSave">付 款</button>
-                                    <!-- /ko -->
-                                    <!-- ko if:(Cash.Closed()==='Yes' && Cash.DocStatus()==='Close'&&Cash.Canceled()==='No') -->
-                                        <!-- ko if:!Common.Utilities.isEmpty(Cash.JournalEntry()) || (Common.Utilities.isEmpty(Cash.JournalEntry()) && Cash.IsJE() === 'No') -->
-                                        <!--记账了，但没有财务凭证号，说明是业务单直接完结记账的，就不显示了-->
-                                        <button type="button" class="btn btn-default btn-sm" data-bind="text:Cash.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
-                                        <!-- /ko -->
+                                <!-- ko if:app.user.userName().indexOf('管理员')>0 -->
 
-                                    <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">付 款</button>-->
+                                <!-- /ko -->
+                                <!-- ko if:(Cash.Closed()!=='Yes' && Cash.DocStatus()!=='Close'&&Cash.Canceled()!=='Yes') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent ,enable:isSave">付 款</button>
+                                <!-- /ko -->
+                                <!-- ko if:(Cash.Closed()==='Yes' && Cash.DocStatus()==='Close'&&Cash.Canceled()==='No') -->
+                                <!-- ko if:!Common.Utilities.isEmpty(Cash.JournalEntry()) || (Common.Utilities.isEmpty(Cash.JournalEntry()) && Cash.IsJE() === 'No') -->
+                                <!--记账了，但没有财务凭证号，说明是业务单直接完结记账的，就不显示了-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="text:Cash.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
+                                <!-- /ko -->
+                                <!-- ko if:!Cash.BankSerialNo() -->
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:BankHandle ,enable:isSave()===false">银行付款</button>
+                                <!-- /ko -->
+                                <!-- ko if:Cash.BankSerialNo()  -->
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:CancelNbCash ,enable:isSave()===false">取消宁波银行付款</button>
+                                <!-- /ko -->
 
-                                        <!-- ko if:Cash.IsWaitInvoice()==='Yes' && Cash.UIStatus()!=='New' -->
-                                        <button type="button" class="btn btn-warning btn-sm" data-bind="click:InvoiceUploaderEvent">保存发票信息</button>
-                                        <!-- /ko -->
-                                    <!-- /ko -->
-                                    <!-- ko if:(Cash.Closed()==='No' && Cash.DocStatus()==='Open'&&Cash.Canceled()==='No' && Cash.UIStatus()!=='New') -->
-                                        <!-- ko if:Common.Utilities.isEmpty(Cash.BankSerialNo())===false -->
-                                            <!-- ko if:Common.Utilities.isEmpty(Cash.Attachments())-->
-                                            <button type="button" class="btn btn-default btn-sm" data-bind="click:getReceiptBankResult ,enable:isSave">下载付款回单</button>
-                                            <!-- /ko -->
-                                        <!-- /ko -->
-                                    <!-- /ko -->
+
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
+
+                                <!-- ko if:Cash.IsWaitInvoice()==='Yes' && Cash.UIStatus()!=='New' -->
+                                <button type="button" class="btn btn-warning btn-sm" data-bind="click:InvoiceUploaderEvent">保存发票信息</button>
+                                <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- ko if:(Cash.Closed()==='No' && Cash.DocStatus()==='Open'&&Cash.Canceled()==='No' && Cash.UIStatus()!=='New') -->
+                                <!-- ko if:Common.Utilities.isEmpty(Cash.BankSerialNo())===false -->
+                                <!-- ko if:Common.Utilities.isEmpty(Cash.Attachments())-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:getReceiptBankResult ,enable:isSave">下载付款回单</button>
+                                <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- /ko -->
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">

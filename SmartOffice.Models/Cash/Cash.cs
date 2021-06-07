@@ -785,6 +785,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 付款次数
+        /// </summary>
+        [PropertyMapping(FieldName = "PayCount", DbType = typeof(Int32))]
+        public System.Int32 PayCount
+        {
+            get { return this.GetPropertyValue<System.Int32>("PayCount"); }
+            set { this.SetPropertyValue<System.Int32>("PayCount", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -830,7 +840,7 @@ namespace SmartOffice.Models
             }
         }
         #endregion
-        #region Collection
+                        #region Collection
         
         /// <summary>
         /// 出纳明细集合
