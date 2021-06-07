@@ -27,7 +27,7 @@
                                             <th width="30">#</th>
                                             <th width="70" data-field="DocEntry">申请单号</th>
                                             <th width="80" data-field="CostTypeName">费用类型</th>
-                                            <th width="80" data-field="ReimbursementType" data-emtype="Yes" data-emname="emReimbursementType">报销类型</th>
+                                            <th width="80" data-field="ReimbursementType">报销类型</th>
                                             <th width="80" data-field="ReimbursementAmount">报销金额</th>
                                             <th width="80" data-field="Amount">需支付金额</th>
                                             <th width="70" data-field="ApproveStatus" data-emtype="Yes" data-emname="emApproveStatus">审批状态</th>
@@ -50,10 +50,7 @@
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
                                             </td>
                                             <td width="80" data-bind="text:CostTypeName"></td>
-                                            <td width="80">
-                                                <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',optionsValue:'Code',value:ReimbursementType" />
-                                            </td>
+                                            <td width="80" data-bind="text:ReimbursementTypeName"></td>
                                             <td width="80" data-bind="text:ReimbursementAmount"></td>
                                             <td width="80" data-bind="text:Amount"></td>
                                             <td width="70">

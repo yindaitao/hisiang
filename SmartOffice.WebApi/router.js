@@ -64,6 +64,7 @@
         CountryListViewModel: "Views/Country/CountryListViewModel",
         ProvinceListViewModel: "Views/Province/ProvinceListViewModel",
         CityListViewModel: "Views/City/CityListViewModel",
+        ProjectListViewModel: "Views/Project/ProjectListViewModel",
         CountyListViewModel: "Views/County/CountyListViewModel",
         SourceListViewModel: "Views/Source/SourceListViewModel",
         PropertyListViewModel: "Views/Property/PropertyListViewModel",
@@ -148,6 +149,7 @@ define([
     'CountryListViewModel',
     'ProvinceListViewModel',
     'CityListViewModel',
+    'ProjectListViewModel',
     'CountyListViewModel',
     'SourceListViewModel',
     'PropertyListViewModel',
@@ -231,6 +233,7 @@ define([
     CountryListViewModel,
     ProvinceListViewModel,
     CityListViewModel,
+    ProjectListViewModel,
     CountyListViewModel,
     SourceListViewModel,
     PropertyListViewModel,
@@ -989,6 +992,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/City/CityList.html",
                         factory: CityListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "ProjectList":
+                    //项目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Project/ProjectList.html",
+                        factory: ProjectListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

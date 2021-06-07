@@ -1952,7 +1952,7 @@ define([], function () {
 					}
 				}
 			}, self.DocDate);
-			
+
 			//报销类型
 			self.ReimbursementType = ko.observable(entity.ReimbursementType);
 			self.ReimbursementType.subscribe(function (oldValue) {
@@ -1960,14 +1960,29 @@ define([], function () {
 			}, self.ReimbursementType, "beforeChange");
 			self.ReimbursementType.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
+					if (self.UIStatus() === "Original") {
 						self.UIStatus("Modify");
 						self.Status(true);
 						myModel.Status(true);
 					}
 				}
 			}, self.ReimbursementType);
-			
+
+			//报销类型名称
+			self.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
+			self.ReimbursementTypeName.subscribe(function (oldValue) {
+				//todo
+			}, self.ReimbursementTypeName, "beforeChange");
+			self.ReimbursementTypeName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ReimbursementTypeName);
+
 			//分摊类型
 			self.ShareType = ko.observable(entity.ShareType);
 			self.ShareType.subscribe(function (oldValue) {

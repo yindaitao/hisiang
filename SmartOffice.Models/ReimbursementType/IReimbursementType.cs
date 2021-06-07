@@ -27,16 +27,6 @@ namespace SmartOffice.Models
         System.String  ReimbursementTypeCode { get; set; }
         
         /// <summary>
-        /// 名称
-        /// </summary>
-        System.String  ReimbursementTypeName { get; set; }
-        
-        /// <summary>
-        /// 类型
-        /// </summary>
-        Enumerator.emReimbursementType  DataType { get; set; }
-        
-        /// <summary>
         /// 费用类型
         /// </summary>
         Enumerator.emCostType?  Type { get; set; }

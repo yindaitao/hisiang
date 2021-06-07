@@ -48,8 +48,6 @@ namespace SmartOffice.BusinessLogic
 
         private string approveContent(BusinessTravelRequest entity)
         {
-            var ReimbursementType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emReimbursementType), entity.ReimbursementType);
-
             #region wechat message template
             var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
             var creator = UserManager.GetUser(entity.CreatorId).UserName;
@@ -65,7 +63,7 @@ namespace SmartOffice.BusinessLogic
             var PersonName = "";
             if (!string.IsNullOrEmpty(entity.EmployeePersonId))
             {
-                PersonName = " "+entity.EmployeePersonName;
+                PersonName = " " + entity.EmployeePersonName;
             }
             else
             {
@@ -75,7 +73,7 @@ namespace SmartOffice.BusinessLogic
             //审核内容
             var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
-报销类型：{ReimbursementType}+{PersonName};
+报销类型：{entity.ReimbursementTypeName}+{PersonName};
 费用明细：{entity.CostTypeName}
 出差事由：{entity.Reasons}{days}
 {amountString}

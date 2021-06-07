@@ -57,15 +57,8 @@
       </Field>
       <Field Name="DocDate" Description="报销日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
 
-      <Field Name="ReimbursementType" Description="报销类型" DbType="char" PSize="1" SSize="" DefaultValue="P" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emReimbursementType" Description="报销类型">
-          <ValidValue Name="Person" Value="P" Description="私人费用"/>
-          <ValidValue Name="Share" Value="S" Description="分摊费用"/>
-          <ValidValue Name="Other" Value="O" Description="部门费用"/>
-          <ValidValue Name="Internal" Value="T" Description="内部往来费用"/>
-          <ValidValue Name="Union" Value="U" Description="工会会费"/>
-        </ValidDataType>
-      </Field>
+      <Field Name="ReimbursementType" Description="报销类型" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="ReimbursementTypeName" Description="报销类型名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Project" ShowField="Name" LeftField="ReimbursementType"  RightField="Code"/>
 
       <Field Name="ShareType" Description="分摊类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emShareType" Description="分摊类型">

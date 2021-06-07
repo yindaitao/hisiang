@@ -171,7 +171,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel', 'batchFina
 
                                     //gridView 加载数据
                                     self.ReimbursementListGridView.dataLoading({
-                                        url: "api/V_Reimbursement/GetRecords",
+                                        url: "api/Reimbursement/GetRecords",
                                         model: myReimbursementModel.Reimbursement,
                                         models: self.ReimbursementList,
                                         data: {
@@ -216,7 +216,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel', 'batchFina
                     //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.ReimbursementListGridView.dataLoading({
-                        url: "api/V_Reimbursement/GetRecords",
+                        url: "api/Reimbursement/GetRecords",
                         model: myReimbursementModel.Reimbursement,
                         models: self.ReimbursementList,
                         data: {
@@ -240,7 +240,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel', 'batchFina
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.ReimbursementListGridView.dataLoading({
-                        url: "api/V_Reimbursement/GetRecords",
+                        url: "api/Reimbursement/GetRecords",
                         model: myReimbursementModel.Reimbursement,
                         models: self.ReimbursementList,
                         data: {
@@ -262,7 +262,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel', 'batchFina
                 self.Conditions = cons;
                 //gridView 加载数据
                 self.ReimbursementListGridView.dataLoading({
-                    url: "api/V_Reimbursement/GetRecords",
+                    url: "api/Reimbursement/GetRecords",
                     model: myReimbursementModel.Reimbursement,
                     models: self.ReimbursementList,
                     data: {

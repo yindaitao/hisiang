@@ -481,7 +481,8 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                         if (location.protocol === "https:") {
                             protocal = "wss://";
                         }
-                        self.socket = new WebSocket(protocal + window.location.hostname + ':' + window.location.port + "/Handler.ashx?query=" + query);
+                        var port = window.location.port === "" ? "" : ':' + window.location.port;
+                        self.socket = new WebSocket(protocal + window.location.hostname + port + "/Handler.ashx?query=" + query);
                     }
                     catch (e) {
                         alert("浏览器不支持，请使用【Chrome - 谷歌浏览器】！");

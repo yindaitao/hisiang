@@ -59,6 +59,7 @@ namespace SmartOffice.BusinessLogic
         {
             var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
             var creator = UserManager.GetUser(entity.CreatorId).UserName;
+            #region PayType
             var PayTypeName = "";
             if (entity.PayType == Enumerator.emPayType.ToRequestUser)
             {
@@ -104,27 +105,10 @@ namespace SmartOffice.BusinessLogic
             {
                 PayTypeName = "无需支付";
             }
-            var ReimbursementTypeNAME = "";
-            if (entity.ReimbursementType == Enumerator.emReimbursementType.Person)
-            {
-                ReimbursementTypeNAME = "私人费用";
-            }
-            else if (entity.ReimbursementType == Enumerator.emReimbursementType.Share)
-            {
-                ReimbursementTypeNAME = "分摊费用";
-            }
-            else if (entity.ReimbursementType == Enumerator.emReimbursementType.Other)
-            {
-                ReimbursementTypeNAME = "部门费用";
-            }
-            else if (entity.ReimbursementType == Enumerator.emReimbursementType.Internal)
-            {
-                ReimbursementTypeNAME = "内部往来费用";
-            }
-            else if (entity.ReimbursementType == Enumerator.emReimbursementType.Union)
-            {
-                ReimbursementTypeNAME = "工会会费";
-            }
+            #endregion
+
+            var ReimbursementTypeNAME = MagicBoxSystemUtilities.GetBusinessObject<IProject>(new BusinessObjectParser(), "Name", entity.ReimbursementType);
+
             var PersonName = "";
             if (!string.IsNullOrEmpty(entity.EmployeePersonId))
             {
@@ -159,7 +143,7 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse ApproveingSave(PaymentRequest Entity, int currentUserId)
         {
             var amount = Entity.Amount.ToString();
-            return ApproveingSave(Entity, currentUserId, approveContent,amount);
+            return ApproveingSave(Entity, currentUserId, approveContent, amount);
         }
 
         /// <summary>

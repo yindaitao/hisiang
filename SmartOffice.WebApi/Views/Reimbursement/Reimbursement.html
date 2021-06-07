@@ -95,16 +95,17 @@
                                                             <label class="control-label">报销类型</label>
                                                         </div>
                                                         <div class="col-sm-8">
-                                                            <div class="input-class">
-                                                                <select class="form-control input-xs"
-                                                                        data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
-                                                                optionsValue:'Code',
-                                                                value:Reimbursement.ReimbursementType,
-                                                                optionsCaption:'请选择'" />
+                                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Reimbursement.ReimbursementType())}">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:Reimbursement.ReimbursementTypeName
+                                                                   ,bindTitle:'报销类型'
+                                                                   ,selectEvent:selectReimbursementTypeNameEvent.bind(Reimbursement,Reimbursement,null)
+                                                                   ,changedEvent:changeReimbursementTypeNameEvent.bind(Reimbursement,Reimbursement)">
+                                                                </my-inputselectbox>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <!-- ko if:Reimbursement.ReimbursementType()==='Person' -->
+                                                    <!-- ko if:Reimbursement.ReimbursementType()==='P' -->
                                                     <div class="col-md-6">
                                                         <div class="col-sm-4">
                                                             <label class="control-label">姓名</label>
@@ -124,7 +125,7 @@
                                                     </div>
                                                     <!-- /ko -->
                                                 </div>
-                                                <div class="row" data-bind="visible:Reimbursement.ReimbursementType()==='Share'||Reimbursement.ReimbursementType()==='Other'">
+                                                <div class="row" data-bind="visible:Reimbursement.ReimbursementType()==='S'||Reimbursement.ReimbursementType()==='O'">
                                                     <div class="col-sm-2">
                                                         <label class="control-label">分摊类型</label>
                                                     </div>
@@ -134,7 +135,7 @@
                                                                     data-bind="options:Enumerator.emShareType
                                                                 ,optionsText:'Name',optionsValue:'Code'
                                                                 ,value:Reimbursement.ShareType
-                                                                ,optionsCaption:'请选择',enable:Reimbursement.ReimbursementType()!=='Other'" />
+                                                                ,optionsCaption:'请选择',enable:Reimbursement.ReimbursementType()!=='O'" />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -423,7 +424,7 @@
                                 <li data-bind="visible:Reimbursement.IsRepaymentCollect() === 'Yes'">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo-3">需支付单据</a>
                                 </li>
-                                <li data-bind="visible:(Reimbursement.ReimbursementType()==='Share'||Reimbursement.ReimbursementType()==='Other')&&isDividing()">
+                                <li data-bind="visible:(Reimbursement.ReimbursementType()==='S'||Reimbursement.ReimbursementType()==='O')&&isDividing()">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                 </li>
 
@@ -713,7 +714,7 @@
 
                                 <!--分摊明细-->
                                 <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade"
-                                     data-bind="visible:(Reimbursement.ReimbursementType()==='Share'||Reimbursement.ReimbursementType()==='Other')&&isDividing()">
+                                     data-bind="visible:(Reimbursement.ReimbursementType()==='S'||Reimbursement.ReimbursementType()==='O')&&isDividing()">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div id="HtmlStringTemplate-gridview3" class="ReimbursementLines-gridview">

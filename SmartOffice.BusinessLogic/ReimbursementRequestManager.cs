@@ -56,7 +56,6 @@ namespace SmartOffice.BusinessLogic
 
         private string approveContent(ReimbursementRequest entity)
         {
-            var ReimbursementType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emReimbursementType), entity.ReimbursementType);
             #region 车辆信息
             var vehicaleInfo = string.Empty;
             if (string.IsNullOrEmpty(entity.VehicleCode) == false)
@@ -92,19 +91,18 @@ namespace SmartOffice.BusinessLogic
                 PersonName = "";
             }
             #endregion
-            var PayTypeName = "";
+            var detailRemark = "";
             foreach (var item in entity.ReimbursementRequestLines)
             {
-                PayTypeName = "";
-                PayTypeName = item.ReimbursementTypeName;
+                detailRemark += item.ReimbursementTypeName + " - " + item.Remarks + "\\r\\n";
             }
             //审核内容
             var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
-报销类型：{ReimbursementType}+{PersonName}
+报销类型：{entity.ReimbursementTypeName}+{PersonName}
 费用类型：{entity.CostTypeName}{vehicaleInfo}
 {amountString}
-费用明细：{PayTypeName}
+费用明细：{detailRemark}
 备注：{entity.Remarks} - {entity.OperatingRemarks}
 申请人：{creator}
 所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}

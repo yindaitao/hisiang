@@ -1814,6 +1814,105 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                     }
                 }
 
+                /////////////报销类型/////////////////////////////////////////////////////////
+                {
+                    //费用类型
+                    self.selectReimbursementTypeNameEvent = function (obj, conditions) {
+                        try {
+                            //先清空一下
+                            obj.ReimbursementType(null);
+                            obj.ShareType(null);
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Project/GetRecords",
+                                isSingle: true,
+                                title: "报销类型",
+                                searchField: "名称",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Name", description: "名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.ReimbursementType(selectedData.Code);
+                                    obj.ReimbursementTypeName(selectedData.Name);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.ReimbursementType(null);
+                                        obj.ReimbursementTypeName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeReimbursementTypeNameEvent = function (obj, value) {
+                        try {
+                            //重新选择时清空一下之前的值
+                            obj.ReimbursementType(null);
+                            obj.ShareType(null);
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.ReimbursementType(null);
+                                obj.ReimbursementTypeName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Project/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.ReimbursementType(response.data[0].Code);
+                                    obj.ReimbursementTypeName(response.data[0].Name);
+                                } else {
+                                    self.selectReimbursementTypeNameEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.ReimbursementType(null);
+                                obj.ReimbursementTypeName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
                 /////////////费用车辆/////////////////////////////////////////////////////////
                 {
                     //选择

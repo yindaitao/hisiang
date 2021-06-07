@@ -644,8 +644,6 @@
     <Compile Include="V_Payment\V_Payment.cs" />
     <Compile Include="V_Payment\V_PaymentLine.cs" />
     <Compile Include="V_Payment\V_PaymentLines.cs" />
-    <Compile Include="V_Reimbursement\IV_Reimbursement.cs" />
-    <Compile Include="V_Reimbursement\V_Reimbursement.cs" />
     <Compile Include="WeekPublication\IWeekPublication.cs" />
     <Compile Include="WeekPublication\IWeekPublicationLine.cs" />
     <Compile Include="WeekPublication\IWeekPublicationLines.cs" />

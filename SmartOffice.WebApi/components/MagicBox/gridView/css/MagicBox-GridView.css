@@ -218,3 +218,9 @@
 .MagicBox-GridView tbody td .row * {
     width: auto !important;
 }
+
+.MagicBox-GridView table > tbody td select {
+    border: none !important;
+    margin-left: -4px;
+    width: 109%;
+}

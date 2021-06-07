@@ -34,18 +34,9 @@
                                             </th>
                                             <th width="100" data-field="Code">代码</th>
                                             <th width="100" data-field="Name">名称</th>
-                                            <th width="80" data-field="ForeignName">英文名称</th>
-                                            
-                                            <th width="80" data-field="ProvinceName">省份</th>
-                                            
-
-
-                                            <!--<th width="80" data-field="Used" data-emtype="Yes" data-emname="emYesOrNo">已使用</th>-->
-
-
-
-
-
+                                            <th width="80" data-field="ref1">参考1</th>                                            
+                                            <th width="80" data-field="ref2">参考2</th>
+                                            <th width="80" data-field="ref3">参考3</th>
                                             <th width="120" data-field="Remarks">备注</th>
                                             <th width="80" data-field="Activated" data-emtype="Yes" data-emname="emYesOrNo">可用</th>
                                             <th width="80" data-field="Creator">创建人</th>
@@ -72,29 +63,19 @@
                                             </td>
 
                                             <td width="80">
-                                                <input type="text" placeholder="英文名称" class="form-control input-sm"
-                                                       data-bind="value:ForeignName,valueUpdate: 'afterkeydown'">
+                                                <input type="text" placeholder="参考1" class="form-control input-sm"
+                                                       data-bind="value:ref1,valueUpdate: 'afterkeydown'">
                                             </td>
 
-
-
-                                            
-                                            
                                             <td width="80">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-'+$index
-                                                                   ,bindField:ProvinceName
-                                                                   ,bindTitle:'省份'
-                                                                   ,selectEvent:$parent.selectProvinceNameEvent.bind($data,$data,null)
-                                                                   ,changedEvent:$parent.changeProvinceNameEvent.bind($data,$data)"></my-inputselectbox>
+                                                <input type="text" placeholder="参考2" class="form-control input-sm"
+                                                       data-bind="value:ref2,valueUpdate: 'afterkeydown'">
                                             </td>
 
-
-                                            <!--<td width="80">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Used" />
-                                            </td>-->
-
-
+                                            <td width="80">
+                                                <input type="text" placeholder="参考3" class="form-control input-sm"
+                                                       data-bind="value:ref3,valueUpdate: 'afterkeydown'">
+                                            </td>
 
                                             <td width="120">
                                                 <input type="text" placeholder="备注" class="form-control input-sm"

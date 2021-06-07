@@ -86,58 +86,58 @@ define(['Enumerator', '/components/MagicBox/tree/js/tree.js'],
             }
             //刪除
             self.deleteReportEvent = function () {
-                //debugger;
-                var treeId = "#" + self.modelId + "-MenuBusinesstree";
+                app.message("确认要删除此报表?", "Yes", function (confirm) {
+                    if (confirm) {
+                        //ToDo
+                        //debugger;
+                        var treeId = "#" + self.modelId + "-MenuBusinesstree";
 
-                var thisSelf = this;
-                var element = $(treeId + ".tree .selectedItem");
-                var line = ko.dataFor(element[0]);
-                console.log(line);
-                var Code = line.Code();
+                        var element = $(treeId + ".tree .selectedItem");
+                        var line = ko.dataFor(element[0]);
 
+                        line.Activated("No");
+                        line.UIStatus("Delete");
 
-                //debugger
-                line.Activated("No");
-                line.UIStatus("Delete");
-
-                Common.Utilities.ajax("api/Menu/Save", ko.toJSON(line), function (response) {
-                    if (response.RecordCount >= 1) {
-
-                        var ReportManager = response.data[0];
-
-
-                        Common.Utilities.ajax("api/ReportViewer/GetReports", ko.toJSON(ReportManager), function (response) {
+                        Common.Utilities.ajax("api/Menu/Save", ko.toJSON(line), function (response) {
                             if (response.RecordCount >= 1) {
 
-                                var flagMenu = ko.observable(false);
-                                /*------------------------------------*/
-                                MagicBox.Tree.initializer("#" + self.modelId + "-MenuBusinesstree");
-                                //加载菜单
-                                Common.Utilities.ajax("api/ReportView/GetMenuTree", null, function (result) {
+                                var ReportManager = response.data[0];
 
-                                    ko.mapping.fromJS(result, {}, self.treeMenu);
-                                    flagMenu(true);
-                                }, function (error) {
-                                    app.message(error);
-                                });
-                                /*------------------------------------*/
-                                ko.computed(function () {
-                                    if (flagMenu()) {
-                                        app.loading(false);
-                                    } else {
-                                        app.loading(true);
+
+                                Common.Utilities.ajax("api/ReportViewer/GetReports", ko.toJSON(ReportManager), function (response) {
+                                    if (response.RecordCount >= 1) {
+
+                                        var flagMenu = ko.observable(false);
+                                        /*------------------------------------*/
+                                        MagicBox.Tree.initializer("#" + self.modelId + "-MenuBusinesstree");
+                                        //加载菜单
+                                        Common.Utilities.ajax("api/ReportView/GetMenuTree", null, function (result) {
+
+                                            ko.mapping.fromJS(result, {}, self.treeMenu);
+                                            flagMenu(true);
+                                        }, function (error) {
+                                            app.message(error);
+                                        });
+                                        /*------------------------------------*/
+                                        ko.computed(function () {
+                                            if (flagMenu()) {
+                                                app.loading(false);
+                                            } else {
+                                                app.loading(true);
+                                            }
+                                        });
                                     }
+                                    else {
+                                        throw response.data;
+                                    }
+                                }, function (e) {
+                                    app.message(e);
                                 });
                             }
-                            else {
-                                throw response.data;
-                            }
-                        }, function (e) {
-                            app.message(e);
+                        }, function (error) {
+                            throw error;
                         });
                     }
-                }, function (error) {
-                    throw error;
                 });
             }
 

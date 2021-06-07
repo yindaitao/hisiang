@@ -28,7 +28,7 @@ namespace SmartOffice.Controllers
         {
             try
             {
-                var manager = new V_ReimbursementManager();
+                var manager = new ReimbursementManager();
                 return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)

@@ -454,18 +454,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Currency"); }
             set { this.SetPropertyValue<System.String>("Currency", value); }
         }
-        
+
         /// <summary>
         /// 报销类型
         /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "ReimbursementType", DbType = typeof(String), DefaultValue = "P")]
-        public Enumerator.emReimbursementType ReimbursementType
+        [PropertyMapping(FieldName = "ReimbursementType", DbType = typeof(String))]
+        public System.String ReimbursementType
         {
-            get { return this.GetPropertyValue<Enumerator.emReimbursementType>("ReimbursementType"); }
-            set { this.SetPropertyValue<Enumerator.emReimbursementType>("ReimbursementType", value); }
+            get { return this.GetPropertyValue<System.String>("ReimbursementType"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementType", value); }
         }
-        
+
+        /// <summary>
+        /// 报销类型名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "Project", ShowField = "Name", LeftField = "ReimbursementType", RightField = "Code")]
+        public System.String ReimbursementTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeName", value); }
+        }
+
         /// <summary>
         /// 分摊类型
         /// </summary>

@@ -118,10 +118,15 @@ namespace SmartOffice.Models
         System.String ContractTerm { get; set; }
 
         /// <summary>
-        /// 类型
+        /// 报销类型
         /// </summary>
-        Enumerator.emReimbursementType?  ReimbursementType { get; set; }
-        
+        System.String ReimbursementType { get; set; }
+
+        /// <summary>
+        /// 报销类型名称
+        /// </summary>
+        System.String ReimbursementTypeName { get; set; }
+
         /// <summary>
         /// 分摊类型
         /// </summary>
