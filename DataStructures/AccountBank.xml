@@ -7,6 +7,7 @@
       <Field Name="Province" Description="省" DbType="nvarchar" PSize="255" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="City" Description="市" DbType="nvarchar" PSize="255" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Banktype" Description="银行类型" DbType="nvarchar" PSize="255" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="255" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
    </Table>
   </TableStructure>
   <ObjectStructure>

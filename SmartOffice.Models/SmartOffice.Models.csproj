@@ -68,6 +68,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccountBank\AccountBank.cs" />
+    <Compile Include="AccountBank\IAccountBank.cs" />
     <Compile Include="AccountingCompany\AccountingCompany.cs" />
     <Compile Include="AccountingCompany\AccountingCompanyPaymentTypeLine.cs" />
     <Compile Include="AccountingCompany\AccountingCompanyPaymentTypeLines.cs" />

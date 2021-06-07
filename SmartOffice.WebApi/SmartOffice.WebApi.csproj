@@ -1286,6 +1286,7 @@
   <ItemGroup>
     <Compile Include="ApplicationOAuthProvider.cs" />
     <Compile Include="Controllers\AccountingCompanyController.cs" />
+    <Compile Include="Controllers\AccountBankController.cs" />
     <Compile Include="Controllers\BusinessObjectDateFieldController.cs" />
     <Compile Include="Controllers\CashController.cs" />
     <Compile Include="Controllers\FI_AccoController.cs" />
