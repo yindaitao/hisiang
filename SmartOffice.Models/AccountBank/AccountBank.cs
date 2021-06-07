@@ -26,21 +26,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 银行名称
         /// </summary>
-        [PropertyMapping(FieldName = "Bankname", DbType = typeof(String), IsPrimary = true)]
-        public System.String Bankname
+        [PropertyMapping(FieldName = "BankName", DbType = typeof(String), IsPrimary = true)]
+        public System.String BankName
         {
-            get { return this.GetPropertyValue<System.String>("Bankname"); }
-            set { this.SetPropertyValue<System.String>("Bankname", value); }
+            get { return this.GetPropertyValue<System.String>("BankName"); }
+            set { this.SetPropertyValue<System.String>("BankName", value); }
         }
         
         /// <summary>
         /// 联行号
         /// </summary>
-        [PropertyMapping(FieldName = "Associatedbanknumber", DbType = typeof(String))]
-        public System.String Associatedbanknumber
+        [PropertyMapping(FieldName = "AssociatedBankNumber", DbType = typeof(String))]
+        public System.String AssociatedBankNumber
         {
-            get { return this.GetPropertyValue<System.String>("Associatedbanknumber"); }
-            set { this.SetPropertyValue<System.String>("Associatedbanknumber", value); }
+            get { return this.GetPropertyValue<System.String>("AssociatedBankNumber"); }
+            set { this.SetPropertyValue<System.String>("AssociatedBankNumber", value); }
         }
         
         /// <summary>

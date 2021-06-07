@@ -14,12 +14,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 银行名称
         /// </summary>
-        System.String  Bankname { get; set; }
+        System.String BankName { get; set; }
         
         /// <summary>
         /// 联行号
         /// </summary>
-        System.String  Associatedbanknumber { get; set; }
+        System.String AssociatedBankNumber { get; set; }
         
         /// <summary>
         /// 省
