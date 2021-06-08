@@ -801,10 +801,15 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                             app.message("付款时账户信息不能为空，请检查", "ERROR");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Cash.difBank())) {
-                            app.message("付款时是否为同行账户不能为空，请检查", "ERROR");
-                            return false;
+                        if (self.Cash.RecAccType() === 'Company') {
+                            if (Common.Utilities.isEmpty(self.Cash.difBank())) {
+                                app.message("付款时是否为同行账户不能为空，请检查", "ERROR");
+                                return false;
+                            }
+                        } else {
+                           //self.Cash.difBank("N");
                         }
+                        
                         app.loading(true);
                         $.ajax({
                             url: "/api/Cash/NbBankCash",
