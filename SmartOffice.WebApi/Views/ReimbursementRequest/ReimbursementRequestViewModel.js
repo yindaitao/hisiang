@@ -435,7 +435,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     prepayBalanceflagData(true);
                     return;
                 }
-                
+
             }
             var OpenCollect = function (val1) {
                 if (!Common.Utilities.isEmpty(val1)) {
@@ -616,7 +616,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     return false;
                                 }
                             }
-                            
+
                         }
                         //验证明细内容-报销明细
                         {
@@ -755,8 +755,21 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 return false;
                             }
                         }
+                        //验证是否勾选后补发票并进行提示
+                        if (self.ReimbursementRequest.IsWaitInvoice() === 'Yes') {
+                            app.message("如本月内无法取得发票，请填写“预付款申请”，待取得发票后在填写“报销申请”冲抵预付款", "YesNo", function (result) {
+                                if (result) {
+                                    app.loading(false);
+                                    return false;
+                                } else {
+                                    self.DoSave();
+                                }
+                            });
+                        } else {
+                            self.DoSave();
+                        }
 
-                        self.DoSave();
+                       
                     } catch (e) {
                         app.message(e);
                     }

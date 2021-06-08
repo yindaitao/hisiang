@@ -822,7 +822,8 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                            // Common.Utilities.InitNewObject(response.data);
 
                             if (response.RecordCount >= 1) {
-                                Common.Utilities.InitNewObject(myModel.Cash, response.data, self.Cash);
+                                // Common.Utilities.InitNewObject(myModel.Cash, response.data, self.Cash);
+                                dataloading(response.data.DocEntry());
                                 self.isSave(false);
                                 app.loading(false);
                                 //保存以后操作可用
