@@ -272,10 +272,6 @@ namespace SmartOffice.Models
         System.Int32  InvoiceQty { get; set; }
 
         /// <summary>
-        /// 付款次数
-        /// </summary>
-        System.Int32? PayCount { get; set; }
-        /// <summary>
         /// 附件
         /// </summary>
         System.String  Enclosure { get; set; }
