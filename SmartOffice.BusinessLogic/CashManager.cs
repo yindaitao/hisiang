@@ -728,7 +728,7 @@ namespace SmartOffice.BusinessLogic
                     }
 
                     modelPayment.BankSerialNo = "";
-                    modelPayment.InvoiceQty += 1;
+                    modelPayment.PayCount += 1;
                     var resSave = Save(modelPayment, CurrentUserId,parser);
                     if (resSave.RecordCount != 1) { throw (new Exception(resSave.data.ToString())); }
                     parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
