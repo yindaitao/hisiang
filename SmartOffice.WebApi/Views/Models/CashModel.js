@@ -1418,6 +1418,23 @@ define([], function () {
 				}
 			}, self.difBank);
 
+			//付款次数
+			self.PayCount = ko.observable(entity.PayCount);
+			self.PayCount.subscribe(function (oldValue) {
+				//todo
+			}, self.PayCount, "beforeChange");
+			self.PayCount.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.PayCount);
+
+
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

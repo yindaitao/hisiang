@@ -33,7 +33,6 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
             //列表1【付款明细】
             self.CashLineGridView = new MagicBox.GridView();
 
-
             //借款余额
             self.borrowBalance = ko.observable(0);
 
@@ -222,6 +221,8 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                 bindUIModel.InvOrganizationName(app.user.organizationname());
 
                 bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Cash"));
+
+                bindUIModel.PayCount(Common.Utilities("Cash"));
             };
 
             //事件处理
@@ -823,7 +824,7 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
 
                             if (response.RecordCount >= 1) {
                                 // Common.Utilities.InitNewObject(myModel.Cash, response.data, self.Cash);
-                                dataloading(response.data.DocEntry());
+                                dataloading(response.data.DocEntry);
                                 self.isSave(false);
                                 app.loading(false);
                                 //保存以后操作可用
@@ -1666,6 +1667,7 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                         myself.JobTitle = ko.observable(entity.JobTitle);
                                         myself.BankCard = ko.observable(entity.BankCard);
                                         myself.BankName = ko.observable(entity.BankName);
+
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",

@@ -371,7 +371,15 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("ContractEntry"); }
             set { this.SetPropertyValue<System.Int32?>("ContractEntry", value); }
         }
-
+        /// <summary>
+        ///付款次数PayCount
+        /// </summary>
+        [PropertyMapping(FieldName = "PayCount", DbType = typeof(Int32))]
+        public System.Int32? PayCount
+        {
+            get { return this.GetPropertyValue<System.Int32?>("PayCount"); }
+            set { this.SetPropertyValue<System.Int32?>("PayCount", value); }
+        }
         /// <summary>
         /// 合同编码
         /// </summary>
