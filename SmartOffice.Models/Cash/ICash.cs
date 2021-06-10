@@ -301,6 +301,10 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emYesOrNo?  difBank { get; set; }
 
+        /// <summary>
+        /// 付款次数
+        /// </summary>
+        System.Int32 PayCount { get; set; }
         #endregion
         #region Collection
 
