@@ -69,28 +69,12 @@ namespace MagicBox.Controllers
 
         [HttpPost]
         [Route("api/Menu/GetAllMenuTree")]
-        public List<TreeModule> GetAllMenuTree([FromBody]string Keyvalue)
+        public List<TreeModule> GetAllMenuTree([FromBody]string parentId)
         {
             try
             {
                 var manager = new MenuManager();
-                return manager.GetAllMenuTree(CurrentUserId, Keyvalue).ToList();
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        [Zip]
-        [HttpPost]
-        [Route("api/Menu/GetAllMenu1111")]
-        public List<TreeMenu> GetAllMenu1111()
-        {
-            try
-            {
-                var manager = new MenuManager();
-                return manager.GetTreeMenu().ToList();
+                return manager.GetAllMenuTree(CurrentUserId,parentId).ToList();
             }
             catch (Exception ex)
             {

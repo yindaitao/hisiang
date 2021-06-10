@@ -189,7 +189,8 @@ namespace MagicBox.BusinessLogic
                     MenuDataType = menu.MenuDataType,
                     MenuDataCode = menu.MenuDataCode,
                     Icon = menu.Icon,
-                    Remarks = menu.Remarks
+                    Remarks = menu.Remarks,
+                    Version = menu.Version
                 };
                 GetTreeMenu(treeMenu.children, menu.Code, cons);
                 treeList.Add(treeMenu);
@@ -205,10 +206,10 @@ namespace MagicBox.BusinessLogic
         /// <param name="Keyvalue">部门OrgCode</param>
         /// <param name="parent"></param>
         /// <returns></returns>
-        public IList<TreeModule> GetAllMenuTree(int CurrentUserId, string Keyvalue, string parent = "-1")
+        public IList<TreeModule> GetAllMenuTree(int CurrentUserId, string ParentId)
         {
             var user = UserManager.GetUser(CurrentUserId);
-            string strSql = "exec P_GetMenuTree '" + parent + "','" + user.CompanyId + "','" + Keyvalue + "'";
+            string strSql = "exec Sys_GetMenuTree '" + ParentId + "','" + user.CompanyId + "','" + CurrentUserId + "'";
             var parser = new BusinessObjectParser();
             var tab = parser.ExecuteDataTable(strSql);
             if (tab == null || tab.Rows.Count <= 0)
