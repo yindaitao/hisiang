@@ -47,12 +47,10 @@
     <Reference Include="MagicBox.BusinessLogic">
       <HintPath>..\Dlls\MagicBox.BusinessLogic.dll</HintPath>
     </Reference>
-    <Reference Include="MagicBox.Common, Version=2.0.6129.27924, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
+    <Reference Include="MagicBox.Common">
       <HintPath>..\Dlls\MagicBox.Common.dll</HintPath>
     </Reference>
-    <Reference Include="MagicBox.Core, Version=3.0.7495.33039, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
+    <Reference Include="MagicBox.Core">
       <HintPath>..\Dlls\MagicBox.Core.dll</HintPath>
     </Reference>
     <Reference Include="MagicBox.Database">
