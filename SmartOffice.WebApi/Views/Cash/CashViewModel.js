@@ -810,7 +810,14 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                         } else {
                            //self.Cash.difBank("N");
                         }
-                        
+                        //付款时判断银行账户是否有空格
+                        if (self.Cash.BankAccount() !== "") {
+                            var flag = self.Cash.BankAccount().indexOf(" ");
+                            if (flag !== -1) {
+                                app.message("银行账户/币种不能有空格，请检查");
+                                return false;
+                            }
+                        }
                         app.loading(true);
                         $.ajax({
                             url: "/api/Cash/NbBankCash",
