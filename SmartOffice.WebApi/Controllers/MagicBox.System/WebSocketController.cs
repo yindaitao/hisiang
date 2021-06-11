@@ -12,6 +12,7 @@ namespace MagicBox.Controllers
     /// <summary>
     /// WebSocket
     /// </summary>
+    [NoLog]
     [Authorize]
     public class WebSocketController : ApiControllerManager
     {

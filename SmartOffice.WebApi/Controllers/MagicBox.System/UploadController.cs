@@ -1,7 +1,5 @@
 ﻿using MagicBox.BusinessLogic;
-using MagicBox.Core;
 using MagicBox.Log;
-using MagicBox.Models;
 using MagicBox.WebApi;
 using Newtonsoft.Json;
 using System;
@@ -23,11 +21,12 @@ namespace MagicBox.Controllers
     /// <summary>
     /// 上传文件
     /// </summary>
+    [NoLog]
     [Authorize]
     public class UploadController : ApiControllerManager
     {
         #region upload
-       
+
         /// <summary>
         /// 上传任意文件
         /// </summary>
@@ -254,7 +253,7 @@ namespace MagicBox.Controllers
         [Zip]
         [HttpPost]
         [Route("api/Upload/deleteFile")]
-        public HttpResponseMessage deleteFile([FromBody]string filePath)
+        public HttpResponseMessage deleteFile([FromBody] string filePath)
         {
             try
             {
