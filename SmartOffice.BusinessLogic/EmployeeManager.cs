@@ -135,7 +135,9 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse GetOnWorkEmployeeList(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            var con = cri.Conditions.New();
+            var con = cri.Conditions.LastOrDefault();
+            if (con != null) con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
             con.FieldName = "EmployeeStatus";
             con.Operation = emOperateSymbol.NOT_EQUAL;
             con.ConditionValue = "L";
