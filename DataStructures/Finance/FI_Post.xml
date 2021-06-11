@@ -3,12 +3,12 @@
   <TableStructure>
     <Table  Name="FI_Post" Description="财务基础信息" Type="Document"  ClassName="FI_Post">
       <Field Name="DocEntry" Description="单据编号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>      
-      <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="CreatorId" Description="创建人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="Creator" Description="创建人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="CreatorId"  RightField="UserId"/>
+      <Field Name="Creator" Description="创建人名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="CreatorId"  RightField="UserId"/>
       <Field Name="CreateDate" Description="创建时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="UpdatorId" Description="更新人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="Updator" Description="更新人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="UpdatorId"  RightField="UserId"/>
+      <Field Name="Updator" Description="更新人名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="UpdatorId"  RightField="UserId"/>
       <Field Name="UpdateDate" Description="更新时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Version" Description="数据版本" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       

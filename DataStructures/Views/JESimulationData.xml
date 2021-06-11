@@ -2,11 +2,11 @@
 <DataStructure>
   <TableStructure>
     <Table  Name="JESimulationData" Description="报销财务费用确认" Type="Simple"  ClassName="JESimulationData">
-      <Field Name="CompanyId" Description="付费的客户公司Id" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="InvCompanyId" Description="所属公司Id" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="CompanyId" Description="付费的客户公司Id" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="InvCompanyId" Description="所属公司Id" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ObjType" Description="单据类型" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="DocEntry" Description="单据号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="AcctCode" Description="编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="AcctCode" Description="编码" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="AcctName" Description="名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Debit" Description="金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Credit" Description="金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>

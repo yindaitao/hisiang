@@ -129,7 +129,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 代码
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String), IsPrimary = true, IsAutoCode = true)]
         public System.String ReimbursementTypeCode
         {
             get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
