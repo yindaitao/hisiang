@@ -2,7 +2,6 @@
 using MagicBox.Common.WebApi;
 using MagicBox.Models;
 using MagicBox.WebApi;
-using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +14,7 @@ namespace SmartOffice.WebApi.Controllers.MagicBox.System
     /// <summary>
     /// 消息记录
     /// </summary>
+    [Authorize]
     public class MessageRecordsController : ApiControllerManager
     {
         /// <summary>
