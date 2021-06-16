@@ -728,7 +728,7 @@ namespace SmartOffice.BusinessLogic
                     }
 
                     modelPayment.BankSerialNo = "";
-                    modelPayment.InvoiceQty += 1;
+                    modelPayment.PayCount += 1;
                     var resSave = Save(modelPayment, CurrentUserId,parser);
                     if (resSave.RecordCount != 1) { throw (new Exception(resSave.data.ToString())); }
                     parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
@@ -774,9 +774,12 @@ namespace SmartOffice.BusinessLogic
                 if (bankInfoResult.Where(key => key.Code == Entity.BankCode).Count() > 0)
                 {
                     #region 判断宁波银行的同行跨行是否填写
-                    if (Entity.difBank == null)
+                    if (Entity.difBank.Equals("Company"))
                     {
-                        throw new Exception("请选择同行还是跨行");
+                        if (Entity.difBank == null)
+                        {
+                            throw new Exception("请选择同行还是跨行");
+                        }
                     }
                     #endregion
 
