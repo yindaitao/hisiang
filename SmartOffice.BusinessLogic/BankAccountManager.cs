@@ -43,6 +43,7 @@ namespace SmartOffice.BusinessLogic
                 #region 解析数据
                 try
                 {
+                    bool flag = false;
                     foreach (Row row in wsheet.Descendants<Row>())
                     {
                         var accountCode = MagicBox.Common.ConvertEx.GetEnumValue(entity.AccountCode);
@@ -383,8 +384,26 @@ namespace SmartOffice.BusinessLogic
                         #region 工行（人民币）(100201) 嘉恒翔
                         if (accountCode == "100201" && InvCompany == "30" )
                         {
+                            #region 2021年6月16日 刘睿 找到第一列是日期的 再解析
                             //前两行不解析，直接跳过
-                            if (row.RowIndex < 3) continue;
+                            //if (row.RowIndex < 3) continue;
+                            var StartCell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                            var StartCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, StartCell);
+                            if (StartCode == "日期")
+                            {
+                                flag = true;
+                                continue;
+                            }
+                            if (!flag && row.RowIndex > wsheet.Descendants<Row>().Count())
+                            {
+                                throw new Exception("没有【日期】列");
+                            }
+                                if (!flag)
+                            {
+                                continue;
+                            }
+                            #endregion
+                            
                             #region 解析列数据
                             var impo = entity.BankAccountLines.New();
                             impo.LineNum = entity.BankAccountLines.Count();
@@ -392,7 +411,6 @@ namespace SmartOffice.BusinessLogic
                             #region 交易日期:Col-A
                             var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
                             var BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                             if (string.IsNullOrEmpty(BaseCode))
                             {
                                 throw new Exception("【交易日期】不能为空！行号：" + rowNum);
