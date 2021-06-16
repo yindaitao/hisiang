@@ -757,12 +757,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         }
                         //验证是否勾选后补发票并进行提示
                         if (self.ReimbursementRequest.IsWaitInvoice() === 'Yes') {
-                            app.message("如本月内无法取得发票，请填写“预付款申请”，待取得发票后在填写“报销申请”冲抵预付款", "YesNo", function (result) {
+                            app.message("如本月内无法取得发票，请填写“预付款申请”，待取得发票后在填写“报销申请”冲抵预付款,是否继续？", "YesNo", function (result) {
                                 if (result) {
+                                    self.DoSave();
+                                } else {
                                     app.loading(false);
                                     return false;
-                                } else {
-                                    self.DoSave();
                                 }
                             });
                         } else {
