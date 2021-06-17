@@ -37,17 +37,18 @@
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:CancelNbCash ,enable:isSave()===false">取消宁波银行付款</button>
                                 <!-- /ko -->
 
-
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
 
                                 <!-- ko if:Cash.IsWaitInvoice()==='Yes' && Cash.UIStatus()!=='New' -->
                                 <button type="button" class="btn btn-warning btn-sm" data-bind="click:InvoiceUploaderEvent">保存发票信息</button>
                                 <!-- /ko -->
                                 <!-- /ko -->
+                                <!-- ko if:Cash.BankSerialNo()  -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:getReceiptBankResult ,enable:isSave()===false">下载付款回单</button>
+                                <!-- /ko -->
                                 <!-- ko if:(Cash.Closed()==='Yes' && Cash.DocStatus()==='Close'&&Cash.Canceled()==='No' && Cash.UIStatus()!=='New') -->
                                 <!-- ko if:Common.Utilities.isEmpty(Cash.BankSerialNo())===false -->
                                 <!-- ko if:Common.Utilities.isEmpty(Cash.Attachments())-->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:getReceiptBankResult ,enable:isSave()===false">下载付款回单</button>
                                 <!-- /ko -->
                                 <!-- /ko -->
                                 <!-- /ko -->
