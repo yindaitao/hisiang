@@ -149,7 +149,7 @@ namespace SmartOffice.BusinessLogic
                                     }
                                 }
                                 #endregion
-                                
+
                                 break;
                             case "BusinessTravel":
                                 //var cri_BT = new Criteria();
@@ -671,8 +671,8 @@ namespace SmartOffice.BusinessLogic
                     }
                 }
                 #endregion
-                
-                
+
+
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
@@ -729,7 +729,7 @@ namespace SmartOffice.BusinessLogic
 
                     modelPayment.BankSerialNo = "";
                     modelPayment.PayCount += 1;
-                    var resSave = Save(modelPayment, CurrentUserId,parser);
+                    var resSave = Save(modelPayment, CurrentUserId, parser);
                     if (resSave.RecordCount != 1) { throw (new Exception(resSave.data.ToString())); }
                     parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                     return resSave;
@@ -784,27 +784,32 @@ namespace SmartOffice.BusinessLogic
                     #endregion
 
                     var serialNo = DateTime.Now.ToString("yyyyMMdd") + Entity.DocEntry.ToString("D8") + Entity.PayCount.ToString("D2");//交易流水号 日期+单号+付款次数
-                   //var serialNo = DateTime.Now.ToString("yyyyMMdd") + Entity.DocEntry.ToString("D8");//交易流水号
+                                                                                                                                       //var serialNo = DateTime.Now.ToString("yyyyMMdd") + Entity.DocEntry.ToString("D8");//交易流水号
                     var bankFinanceCode = bankInfoResult.FirstOrDefault().BankFinanceCode;//客户号
                     var corpCode = bankInfoResult.FirstOrDefault().BankCorpCode;//客户代码
 
                     var transferEntry = new MagicBox.Bank.Nb.singleTransferRef();
-                    
+
                     transferEntry.custId = bankFinanceCode;//必须为财资系统十位集团客户号
                     transferEntry.serialNo = serialNo;//交易流水号
                     transferEntry.corpCode = corpCode;//单位code
                     transferEntry.payAcc = Entity.BankAccount;// "77010122000031318";//付款账号
                     transferEntry.rcvAcc = Entity.AccountCode;// "6223160014441539";//收款账号
                     transferEntry.rcvName = Entity.AccountName;// "石佛寺";//收款账号
-                    if (Entity.RecAccType == Enumerator.emRecAccType.Company)
+
+                    #region 用途
+                    if (!String.IsNullOrEmpty(Entity.Remarks))//付款单有备注 按备注来
                     {
-                        //对公业务
-                        transferEntry.rcvBankName = Entity.Bank;// "宁波银行股份有限公司";//收款账号
-                        transferEntry.rcvBankNo = null;//收款账号
-                        transferEntry.isForIndividual = "0";//对公对私标识;1 对私 0 对公
-                         //对公的 付款单单据编号； 发票号码1，发票号码2；发票项目名称
+                        transferEntry.purpose = Entity.Remarks.Replace("\n", "").Replace("\r", "");//用途
+                        transferEntry.remark = Entity.Remarks.Replace("\n", "").Replace("\r", ""); //备注
+                    }
+                    else
+                    {
+
+
                         string Invs = "";
                         string InvItems = "";
+
                         foreach (var item in Entity.CashLines)
                         {
                             int count = 0;
@@ -825,10 +830,10 @@ namespace SmartOffice.BusinessLogic
                                         count = 0;
                                         foreach (var iteml in Rei.ReimbursementLines)
                                         {
-                                            if (count < 6) 
+                                            if (count < 6)
                                             {
-                                            Invs += iteml.InvoiceNo + ",";
-                                            InvItems = Entity.CostTypeName;
+                                                Invs += iteml.InvoiceNo + ",";
+                                                InvItems = Entity.CostTypeName;
                                             }
                                         }
                                         break;
@@ -868,12 +873,12 @@ namespace SmartOffice.BusinessLogic
                                             if (count < 6)
                                             {
                                                 Invs += itemp.InvoiceNo + ",";
-                                            InvItems = Entity.CostTypeName;
+                                                InvItems = Entity.CostTypeName;
                                             }
                                         }
                                         break;
                                 }
-                                
+
                             }
                             else
                             {
@@ -932,16 +937,16 @@ namespace SmartOffice.BusinessLogic
                                         count = 0;
                                         foreach (var itemp in Reip.PaymentDetailLines)
                                         {
-                                            if (count < 6) {
-                                            Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
-                                                 }
+                                            if (count < 6)
+                                            {
+                                                Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
+                                            }
                                             count++;
                                         }
                                         break;
                                 }
                             }
                         }
-
                         if (String.IsNullOrEmpty(Invs))//也可能没有发票
                         {
                             string remark = Entity.DocNum;
@@ -956,40 +961,46 @@ namespace SmartOffice.BusinessLogic
                             transferEntry.purpose = remark;//用途
                         }
                     }
+                    #endregion
+
+                    if (Entity.RecAccType == Enumerator.emRecAccType.Company)
+                    {
+                        //对公业务
+                        transferEntry.rcvBankName = Entity.Bank;// "宁波银行股份有限公司";//收款账号
+                        transferEntry.rcvBankNo = null;//收款账号
+                        transferEntry.isForIndividual = "0";//对公对私标识;1 对私 0 对公
+                                                            //对公的 付款单单据编号； 发票号码1，发票号码2；发票项目名称
+                    }
                     else
                     {
                         transferEntry.isForIndividual = "1";//对公对私标识;1 对私 0 对公
-                        //个人的 付款单单据编号
-                        transferEntry.remark = Entity.DocNum;
-                        transferEntry.purpose = Entity.DocNum;//用途
                     }
-                    if (!String.IsNullOrEmpty(Entity.Remarks))//付款单有备注 按备注来
-                    {
-                        transferEntry.purpose = Entity.Remarks;//用途
-                    }
+
+
                     transferEntry.amt = Entity.Amount;//金额
-                    #region 获取用途
-                    var purpose = new List<string>();
-                    foreach (var line in Entity.CashLines)
-                    {
-                        var cri_v = new Criteria();
-                        var con_v = cri_v.Conditions.New();
-                        con_v.FieldName = "DocEntry";
-                        con_v.Operation = emOperateSymbol.EQUAL;
-                        con_v.ConditionValue = Entity.DocEntry;
-                        con_v.Relationship = Relationship.AND;
-                        con_v = cri_v.Conditions.New();
-                        con_v.FieldName = "LineNum";
-                        con_v.Operation = emOperateSymbol.EQUAL;
-                        con_v.ConditionValue = line.LineNum;
-                        var result_v = parser.Search<IV_CashLine>(cri_v);
-                        if (result_v.ResultFlag == false) throw new Exception(result_v.ResultMessage);
-                        var value = result_v.BusinessObjects.FirstOrDefault().ReimbursementTypeName;
-                        if (purpose.Contains(value) == false) purpose.Add(value);
-                    }
+                    #region /////获取用途
+                    //var purpose = new List<string>();
+                    //foreach (var line in Entity.CashLines)
+                    //{
+                    //    var cri_v = new Criteria();
+                    //    var con_v = cri_v.Conditions.New();
+                    //    con_v.FieldName = "DocEntry";
+                    //    con_v.Operation = emOperateSymbol.EQUAL;
+                    //    con_v.ConditionValue = Entity.DocEntry;
+                    //    con_v.Relationship = Relationship.AND;
+                    //    con_v = cri_v.Conditions.New();
+                    //    con_v.FieldName = "LineNum";
+                    //    con_v.Operation = emOperateSymbol.EQUAL;
+                    //    con_v.ConditionValue = line.LineNum;
+                    //    var result_v = parser.Search<IV_CashLine>(cri_v);
+                    //    if (result_v.ResultFlag == false) throw new Exception(result_v.ResultMessage);
+                    //    var value = result_v.BusinessObjects.FirstOrDefault().ReimbursementTypeName;
+                    //    if (purpose.Contains(value) == false) purpose.Add(value);
+                    //}
+                    //transferEntry.purpose = purpose.ToJson().Replace("\"", "").Replace("[", "").Replace("]", "");//用途
+                    //transferEntry.remark = Entity.OtherTip.Replace("\n", "").Replace("\r", "");
+
                     #endregion
-                    transferEntry.purpose = purpose.ToJson().Replace("\"", "").Replace("[", "").Replace("]", "");//用途
-                    transferEntry.remark = Entity.OtherTip;
                     transferEntry.difBank = Entity.difBank == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes ? "1" : "0";//是否同行转账??????????????????????????????????
                     transferEntry.areaSign = "1";//同城异地标识(付款账户是宁波银行的不无要求，其他行的手续费会不一样。)
                     transferEntry.isSubscribe = null;//是否预约支付
@@ -1018,7 +1029,7 @@ namespace SmartOffice.BusinessLogic
                         }
                     }
                 }
-                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
 
                 return new WebApiResponse()
                 {

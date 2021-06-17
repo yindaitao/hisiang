@@ -222,6 +222,7 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
 
                 bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Cash"));
 
+                bindUIModel.difBank("No");
                 bindUIModel.PayCount(1);
             };
 
