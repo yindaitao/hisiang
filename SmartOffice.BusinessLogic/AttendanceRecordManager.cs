@@ -193,30 +193,36 @@ namespace SmartOffice.BusinessLogic
         /// <param name="ARDate">生成年月</param>
         /// <param name="currentUserId">当前操作人Id</param>
         /// <returns></returns>
-        public WebApiResponse CreateAttendanceRecord(string ARDate, int currentUserId)
+        public WebApiResponse CreateAttendanceRecord(string ARDate, int currentUserId, string CompanyId)
         {
             try
             {
                 var parser = new BusinessObjectParser();
                 var cri = new Criteria();
                 var con = cri.Conditions.New();
-                con.FieldName = "UserId";
+                con.FieldName = "Activated";
                 con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = currentUserId;
-                var seaUserInfo = parser.Search<IUser>(cri);
-                if (!seaUserInfo.ResultFlag)
-                {
-                    throw new Exception("数据异常:" + seaUserInfo.ResultMessage.ToString());
-                }
-                var UEntity = seaUserInfo.BusinessObjects.FirstOrDefault();
+                con.ConditionValue = "Y";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = CompanyId;
+                var seaUserInfo = parser.Search<ISchedule>(cri);
+                if (seaUserInfo.ResultFlag == false) throw new Exception(seaUserInfo.ResultMessage);
 
-                #region 查询组织架构下所有用户
-                List<User> listUser = new List<User>();
-                var response = new UserManager().GetUserListForOrganization(UEntity.CompanyId);
-                if (response.RecordCount > 0)
+
+                #region 获取参与排班的人员
+                var listUser = new List<IUser>();
+                foreach (var schecule in seaUserInfo.BusinessObjects)
                 {
-                    listUser = Newtonsoft.Json.JsonConvert.DeserializeObject<List<User>>(Newtonsoft.Json.JsonConvert.SerializeObject(response.data).ToString());
+                    foreach (var line in schecule.ScheduleLines)
+                    {
+                        listUser.Add(UserManager.GetUser(line.UserId));
+                    }
+
                 }
+
                 string allUserId = string.Empty;
                 foreach (var item in listUser)
                 {
@@ -233,7 +239,7 @@ namespace SmartOffice.BusinessLogic
                 #endregion
 
                 #region 执行存储过程
-                string strSql = @"exec SP_AttendanceRecordTotalLine '" + UEntity.CompanyId + "','" + allUserId + "','M','" + Convert.ToDateTime(ARDate + "-01").ToString("yyyy-MM") + "'," + currentUserId + "";
+                string strSql = @"exec SP_AttendanceRecordTotalLine '" + CompanyId + "','" + allUserId + "','M','" + Convert.ToDateTime(ARDate + "-01").ToString("yyyy-MM") + "'," + currentUserId + "";
                 DataTable Tab = parser.ExecuteDataTable(strSql);
                 #endregion
 

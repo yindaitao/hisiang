@@ -4,12 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         AttendanceRecordModel: "Views/Models/AttendanceRecordModel",
-        DataAuthorizationModel: "MagicBox.System/Models/DataAuthorizationModel",
         AttendanceRecordDetailLineViewModel: "Views/AttendanceRecord/AttendanceRecordDetailLineViewModel"
     }
 });
-define(['Enumerator', 'AttendanceRecordModel','DataAuthorizationModel', 'AttendanceRecordDetailLineViewModel'],
-    function (Enumerator, AttendanceRecordModel, DataAuthorizationModel, AttendanceRecordDetailLineViewModel) {
+define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewModel'],
+    function (Enumerator, AttendanceRecordModel, AttendanceRecordDetailLineViewModel) {
         var AttendanceRecordViewModel = function (app, options) {
             var self = this;
 
@@ -58,12 +57,6 @@ define(['Enumerator', 'AttendanceRecordModel','DataAuthorizationModel', 'Attenda
                 return result;
             });
 
-            //数据权限
-            var myDataAuthor = new DataAuthorizationModel();
-
-            //数据权限对象
-            self.DataAuthorization = new myDataAuthor.DataAuthorization({});
-
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -95,7 +88,6 @@ define(['Enumerator', 'AttendanceRecordModel','DataAuthorizationModel', 'Attenda
 
                     });
 
-                    self.ValidateDataAuthorization();
                 } catch (e) {
                     app.message(e);
                 }
@@ -103,36 +95,6 @@ define(['Enumerator', 'AttendanceRecordModel','DataAuthorizationModel', 'Attenda
 
             //按钮事件
             {
-                /*HR作废*/
-                {
-                    self.ValidateDataAuthorization = function () {
-                        var criteria = {
-                            type: "Search",
-                            Parameter: {
-                                Conditions: [
-                                    { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                                    { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "AttendanceRecord", Relationship: "AND" },
-                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
-                                ]
-                            }
-                        };
-                        Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria), function (response) {
-                            if (response.RecordCount >= 1) {
-                                Common.Utilities.InitNewObject(myDataAuthor.DataAuthorization, response.data[0], self.DataAuthorization);
-                            }
-                        }, function (error) {
-                            throw error;
-                        });
-                    };
-                    self.APIController = function (obj) {
-                        self[obj()]();
-                    };
-                    self.HRCancel = function () {
-                        //self.Leave.ISHRCancel("Yes");
-                        //self.cancelEvent();
-                    };
-                }
-
                 //明细查看按钮
                 self.showDetail = function (value) {
                     try {

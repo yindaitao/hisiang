@@ -51,14 +51,7 @@
                                     <div class="col-sm-8">
                                         <button type="button" class="btn btn-default btn-sm" data-bind="click:CreateAttendanceRecord">考勤统计</button>
                                         <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:CreateNullAttendanceRecord">手动维护</button>-->
-                                        <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:SaveBtnClickNew,enable:isSave">保存</button>-->
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <div class="row">
-                                            <div class="col-sm-1" data-bind="foreach:DataAuthorization.DataButtonAuthorizations">
-                                                <button type="button" data-bind="click:$parent.APIController.bind($data.BtnFunction,$data.BtnFunction),text:$data.BtnName,attr:{'class':$data.BtnClass()}">保 存</button>
-                                            </div>
-                                        </div>
+                                        <button type="button" class="btn btn-default btn-sm" data-bind="click:SaveBtnClickNew,enable:isSave">保存</button>
                                     </div>
                                 </div>
                             </div>

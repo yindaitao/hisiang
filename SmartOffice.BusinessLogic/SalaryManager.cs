@@ -792,7 +792,9 @@ namespace SmartOffice.BusinessLogic
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var salary = result.BusinessObjects.FirstOrDefault();
             if (salary == null) throw new Exception($"【{YearMonth}】未生成薪资数据，请生成薪资数据");
-            var dt = parser.ExecuteDataTable($"EXEC SP_SalaryShowByAccountingCompany '{user.CompanyId}','{InvCompanyId}','{SalaryType}','{YearMonth}','{KeyValue}','{CurrentUserId}'");
+            SalaryType = SalaryType == "Salary" ? "S" : "I";
+            var sql = $"EXEC SP_SalaryShowByAccountingCompany '{user.CompanyId}','{InvCompanyId}','{ SalaryType}','{YearMonth}','{KeyValue}','{CurrentUserId}'";
+            var dt = parser.ExecuteDataTable(sql);
             ReportResult rrt = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
             foreach (Field item in rrt.fields)
             {
@@ -943,8 +945,9 @@ namespace SmartOffice.BusinessLogic
         {
             var user = UserManager.GetUser(CurrentUserId);
             var parser = new BusinessObjectParser();
+            var sql = $"EXEC SP_SALARYCALCULATE '{user.CompanyId}','{Solution}','{YearMonth}'";
             //计算薪资
-            var resultDT = parser.ExecuteDataTable($"EXEC SP_SALARYCALCULATE '{user.CompanyId}','{Solution}','{YearMonth}'");
+            var resultDT = parser.ExecuteDataTable(sql);
             if (resultDT.Columns[0].ColumnName == "ErrorNumber")
             {
                 throw new Exception(resultDT.Rows[0]["ErrorMessage"].ToString());
@@ -1260,7 +1263,7 @@ namespace SmartOffice.BusinessLogic
             return new WebApiResponse() { RecordCount = 0, data = null };
         }
 
-        public MemoryStream DownLoad(WebApiRequest request,int CurrentUserId)
+        public MemoryStream DownLoad(WebApiRequest request, int CurrentUserId)
         {
             try
             {

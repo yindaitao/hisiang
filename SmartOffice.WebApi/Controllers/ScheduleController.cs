@@ -67,24 +67,5 @@ namespace SmartOffice.WebApi.Controllers
             }
         }
 
-        /// <summary>
-        /// 获取单据下一个编号
-        /// </summary>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpGet]
-        [Route("api/Schedule/GetMaxDocEntry")]
-        public int GetMaxDocEntry()
-        {
-            try
-            {
-                var manager = new ScheduleManager();
-                return manager.GetMaxDocEntry();
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
     }
 }

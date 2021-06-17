@@ -239,31 +239,6 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new SalaryManager();
-                //var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.ToString());
-                //如果已经生成,直接查询
-                //var user = UserManager.GetUser(CurrentUserId);
-                //var cri = new Criteria();
-                //var con = cri.Conditions.New();
-                //con.FieldName = "CompanyId";
-                //con.Operation = emOperateSymbol.EQUAL;
-                //con.ConditionValue = user.CompanyId;
-                //con.Relationship = Relationship.AND;
-                //con = cri.Conditions.New();
-                //con.FieldName = "Year";
-                //con.Operation = emOperateSymbol.EQUAL;
-                //con.ConditionValue = Convert.ToDateTime(request.date + "-01").ToString("yyyy");
-                //con.Relationship = Relationship.AND;
-                //con = cri.Conditions.New();
-                //con.FieldName = "Month";
-                //con.Operation = emOperateSymbol.EQUAL;
-                //con.ConditionValue = Convert.ToDateTime(request.date + "-01").ToString("MM");
-                //con.Relationship = Relationship.AND;
-                //con = cri.Conditions.New();
-                //con.FieldName = "SolutionId";
-                //con.Operation = emOperateSymbol.EQUAL;
-                //con.ConditionValue = request.solution;
-                //var parser = new BusinessObjectParser();
-                //var ret = parser.Search<Salary>(cri);
                 var idxNum = 0;
                 foreach (var item in request)
                 {

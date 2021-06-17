@@ -180,7 +180,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new AttendanceRecordManager();
-                return manager.CreateAttendanceRecord(Entity.ARDate, CurrentUserId);
+                return manager.CreateAttendanceRecord(Entity.ARDate, CurrentUserId, BranchId);
             }
             catch (Exception ex)
             {

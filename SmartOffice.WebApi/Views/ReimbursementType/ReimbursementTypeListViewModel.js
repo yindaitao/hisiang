@@ -118,7 +118,7 @@ define(['Enumerator', 'ReimbursementTypeModel'],
                                 //line.UIStatus("Delete");
                                 Common.Utilities.ajax("api/ReimbursementType/Save", ko.toJSON(cacheArr), function (response) {
                                     self.ReimbursementTypeGridView.refresh();
-                                    toastr.success('删除成功!');app.loading(false);
+                                    toastr.success('删除成功!'); app.loading(false);
                                     app.loading(false);
                                 }, function (error) {
                                     app.message(error);
@@ -157,7 +157,7 @@ define(['Enumerator', 'ReimbursementTypeModel'],
                     for (var item in sp) {
                         //debugger;
 
-                        if (Common.Utilities.isEmpty(sp[item].ReimbursementTypeCode()) || Common.Utilities.isEmpty(sp[item].ReimbursementTypeName())) {
+                        if (Common.Utilities.isEmpty(Common.Utilities.isEmpty(sp[item].ReimbursementTypeName()))) {
                             app.message("项目编号与项目名称不能为空！！");
                             return;
                         }
@@ -180,7 +180,7 @@ define(['Enumerator', 'ReimbursementTypeModel'],
                         self.ReimbursementTypeGridView.refresh();
 
                         app.loading(false);
-                        toastr.success('保存成功!');app.loading(false);
+                        toastr.success('保存成功!'); app.loading(false);
                     }, function (error) {
                         app.message(error);
                     });

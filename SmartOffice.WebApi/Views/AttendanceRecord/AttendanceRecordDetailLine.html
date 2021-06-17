@@ -55,66 +55,64 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="100">姓名</th>
                                             <th width="100">年月</th>
-                                            <td width="70">是否在职</td>
-                                            <td width="70">是否工作日</td>
-                                            <td width="70">工作日名称</td>
-                                            <td width="70">上班打卡时间</td>
-                                            <td width="70">下班打卡时间</td>
-                                            <td width="70">病假</td>
-                                            <th width="70">事假</th>
-                                            <th width="70">带薪假</th>
-                                            <th width="70">旷工</th>
-                                            <th width="70">迟到</th>
-                                            <th width="70">早退</th>
-                                            <th width="70">国内出差</th>
-                                            <th width="70">国外出差</th>
+                                            <td width="50">在职</td>
+                                            <td width="50">工作日</td>
+                                            <td width="60">类型</td>
+                                            <td width="180">上班打卡时间</td>
+                                            <td width="180">下班打卡时间</td>
+                                            <td width="50">病假</td>
+                                            <th width="50">事假</th>
+                                            <th width="50">带薪假</th>
+                                            <th width="50">旷工</th>
+                                            <th width="50">迟到</th>
+                                            <th width="50">早退</th>
+                                            <th width="50">国内出差</th>
+                                            <th width="50">国外出差</th>
                                             <th width="80">应出勤</th>
                                             <th width="100">实际出勤</th>
-                                            <th width="70">延时(小时)</th>
-                                            <th width="70">费用(次数)</th>
-                                            <th width="70">周末(小时)</th>
-                                            <th width="70">费用(次数)</th>
-                                            <th width="70">法定(小时)</th>
-                                            <th width="70">费用(次数)</th>
+                                            <th width="50">延时(小时)</th>
+                                            <th width="50">费用(次数)</th>
+                                            <th width="50">周末(小时)</th>
+                                            <th width="50">费用(次数)</th>
+                                            <th width="50">法定(小时)</th>
+                                            <th width="50">费用(次数)</th>
                                             <!--<th width="100">餐补(次数)</th>-->
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:AttendanceRecord.AttendanceRecordTotalLines">
                                         <tr>
                                             <th width="30" data-bind="text:$index()+1"></th>
-                                            <td width="100" data-bind="text:UserName"></td>
                                             <td width="100" data-bind="text:ARDate"></td>
 
-                                            <td width="70">
+                                            <td width="50">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsOnJob" />
                                             </td>
-                                            <td width="70" data-bind="text:SickLeave">
+                                            <td width="50" data-bind="text:SickLeave">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsWorkDate" />
                                             </td>
-                                            <td width="70" data-bind="text:WorkDateText"></td>
-                                            <td width="70" data-bind="text:FirstCheckDate"></td>
-                                            <td width="70" data-bind="text:SecondCheckDate"></td>
+                                            <td width="60" data-bind="text:WorkDateText"></td>
+                                            <td width="180" data-bind="text:FirstCheckDate"></td>
+                                            <td width="180" data-bind="text:SecondCheckDate"></td>
 
-                                            <td width="70" data-bind="text:SickLeave"></td>
-                                            <td width="70" data-bind="text:PersonalLeave"></td>
-                                            <td width="70" data-bind="text:SalaryLeave"></td>
-                                            <td width="70" data-bind="text:Absence"></td>
-                                            <td width="70" data-bind="text:Late"></td>
-                                            <td width="70" data-bind="text:Early"></td>
-                                            <td width="70" data-bind="text:DomesticGooutDays"></td>
-                                            <td width="70" data-bind="text:AbroadGooutDays"></td>
-                                            <td width="80" data-bind="text:StandardAttendanceCount"></td>
-                                            <td width="120" data-bind="text:ActualAttendanceCount"></td>
-                                            <td width="120" data-bind="text:GExtraWorkHours"></td>
-                                            <td width="120" data-bind="text:GExtraWorkMeal"></td>
-                                            <td width="120" data-bind="text:RExtraWorkHours"></td>
-                                            <td width="120" data-bind="text:RExtraWorkMeal"></td>
-                                            <td width="120" data-bind="text:HExtraWorkHours"></td>
-                                            <td width="120" data-bind="text:HExtraWorkMeal"></td>
+                                            <td width="50" data-bind="text:SickLeave"></td>
+                                            <td width="50" data-bind="text:PersonalLeave"></td>
+                                            <td width="50" data-bind="text:SalaryLeave"></td>
+                                            <td width="50" data-bind="text:Absence"></td>
+                                            <td width="50" data-bind="text:Late"></td>
+                                            <td width="50" data-bind="text:Early"></td>
+                                            <td width="50" data-bind="text:DomesticGooutDays"></td>
+                                            <td width="50" data-bind="text:AbroadGooutDays"></td>
+                                            <td width="50" data-bind="text:StandardAttendanceCount"></td>
+                                            <td width="50" data-bind="text:ActualAttendanceCount"></td>
+                                            <td width="50" data-bind="text:GExtraWorkHours"></td>
+                                            <td width="50" data-bind="text:GExtraWorkMeal"></td>
+                                            <td width="50" data-bind="text:RExtraWorkHours"></td>
+                                            <td width="50" data-bind="text:RExtraWorkMeal"></td>
+                                            <td width="50" data-bind="text:HExtraWorkHours"></td>
+                                            <td width="50" data-bind="text:HExtraWorkMeal"></td>
                                             <!--<td width="120" data-bind="text:ExtraWorkTotalMeal"></td>-->
                                         </tr>
                                     </tbody>
