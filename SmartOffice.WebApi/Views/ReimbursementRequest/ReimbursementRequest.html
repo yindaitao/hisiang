@@ -402,18 +402,13 @@
                                                             <th width="30" data-bind="text:$index()+1"></th>
 
                                                             <td width="100">
-                                                                <div data-bind="visible:($index()+1)===1">
-                                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName-'+($index()+1)
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName-'+($index()+1)
                                                                                    ,bindField:ReimbursementTypeName
                                                                                    ,bindTitle:'费用名称'
                                                                                    ,selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)
                                                                                    ,enable: $parent.OrderDisable()===false">
-                                                                    </my-inputselectbox>
-                                                                </div>
-                                                                <div data-bind="visible:($index()+1)>1">
-                                                                    <input type="text" class="input-xs" data-bind="value:ReimbursementTypeName" disabled />
-                                                                </div>
+                                                                </my-inputselectbox>
                                                             </td>
                                                             <td width="70">
                                                                 <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">

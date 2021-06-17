@@ -738,23 +738,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             app.message("需支付金额不能小于冲收款总金额");
                             return false;
                         }
-                        //验证明细表格是否有其他（费用名称）
-                        {
-                            var ReimbursementType = "";
-                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestLines(), function (item, index) {
-                                if (index === 0) {
-                                    ReimbursementType = item.ReimbursementTypeCode();
-                                }
-                                if (ReimbursementType !== item.ReimbursementTypeCode()) {
-                                    app.message("费用明细不允许选择多种费用名称");
-                                    isNull = true;
-                                    return false;
-                                }
-                            });
-                            if (isNull) {
-                                return false;
-                            }
-                        }
+                       
 
                         self.DoSave();
                     } catch (e) {
@@ -2725,8 +2709,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     primaryKey: "ReimbursementTypeName",
                                     init: {
                                         fields: [
-                                            { name: "ReimbursementTypeCode", description: "代码", width: 70 },
-                                            { name: "ReimbursementTypeName", description: "名称", width: 140 }
+                                            { name: "ReimbursementTypeName", description: "名称", width: 200 }
                                         ]
                                     },
                                     model: function (entity) {
@@ -2742,9 +2725,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     selectedCallBack: function (selectedData) {
                                         line.ReimbursementTypeCode(selectedData.ReimbursementTypeCode);
                                         line.ReimbursementTypeName(selectedData.ReimbursementTypeName);
-                                        if (self.ReimbursementRequest.ReimbursementRequestLines().length > 1) {
-                                            self.changeReim(line);
-                                        }
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -2785,9 +2765,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     if (response.RecordCount === 1) {
                                         line.ReimbursementTypeCode(response.data[0].ReimbursementTypeCode);
                                         line.ReimbursementTypeName(response.data[0].ReimbursementTypeName);
-                                        if (self.ReimbursementRequest.ReimbursementRequestLines().length > 1) {
-                                            self.changeReim(line);
-                                        }
                                     }
                                 } else {
                                     line.ReimbursementTypeCode(null);
@@ -2799,15 +2776,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 app.message(e);
                             } finally {
                                 app.loading(false);
-                            }
-                        }
-                        //费用名称改变时统一
-                        self.changeReim = function (line) {
-                            if (self.ReimbursementRequest.ReimbursementRequestLines().length > 1) {
-                                for (var m in self.ReimbursementRequest.ReimbursementRequestLines()) {
-                                    self.ReimbursementRequest.ReimbursementRequestLines()[m].ReimbursementTypeCode(line.ReimbursementTypeCode());
-                                    self.ReimbursementRequest.ReimbursementRequestLines()[m].ReimbursementTypeName(line.ReimbursementTypeName());
-                                }
                             }
                         }
                     }
