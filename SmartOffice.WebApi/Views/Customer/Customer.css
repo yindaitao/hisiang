@@ -38,5 +38,5 @@
 }
 
 .customer-panel-tab {
-    height: 319px;
+    height: 319px !important;
 }

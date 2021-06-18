@@ -66,7 +66,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             self.ContractListGridView = new MagicBox.GridView();
 
             //文本框绑定ko
-            self.aaa = ko.observable("");
+            self.eventContent = ko.observable("");
 
             //合同列表绑定ko
             self.ContractList = ko.observableArray([]);
@@ -259,15 +259,14 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
 
                         //执行成功
                         function (response1) {
-                            if (response1.RecordCount < 1) { self.aaa("无数据"); }
+                            if (response1.RecordCount < 1) { self.eventContent("无数据"); }
                             if (response1.RecordCount >= 1) {
-                                console.log(response1);
                                 //Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
                                 let strContent = "";
                                 ko.utils.arrayForEach(response1.data, function (item, index) {
                                     strContent = "[" + item.RecordDate + "]" + item.Content + strContent;
                                 });
-                                self.aaa(strContent);
+                                self.eventContent(strContent);
 
                             }
                             else {
