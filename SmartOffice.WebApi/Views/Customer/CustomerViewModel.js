@@ -264,7 +264,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                 //Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
                                 let strContent = "";
                                 ko.utils.arrayForEach(response1.data, function (item, index) {
-                                    strContent = "[" + item.RecordDate + "]" + item.Content + strContent;
+                                    strContent = "<strong>[" + item.RecordDate + "]</strong>" + item.Content + strContent;
                                 });
                                 self.eventContent(strContent);
 
