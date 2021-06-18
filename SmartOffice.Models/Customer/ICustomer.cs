@@ -212,11 +212,6 @@ namespace SmartOffice.Models
         System.String  Level { get; set; }
 
         /// <summary>
-        /// 客户阶段
-        /// </summary>
-        Enumerator.emMilestone? Milestone { get; set; }
-
-        /// <summary>
         /// 公司成立时间
         /// </summary>
         System.DateTime?  RegDate { get; set; }

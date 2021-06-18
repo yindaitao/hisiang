@@ -512,17 +512,6 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
-        /// 客户阶段
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Milestone", DbType = typeof(String))]
-        public Enumerator.emMilestone? Milestone
-        {
-            get { return this.GetPropertyValue<Enumerator.emMilestone?>("Milestone"); }
-            set { this.SetPropertyValue<Enumerator.emMilestone?>("Milestone", value); }
-        }
-
-        /// <summary>
         /// 公司成立时间
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]

@@ -149,7 +149,8 @@ namespace SmartOffice.BusinessLogic
             }
             var parser = new BusinessObjectParser();
 
-            checkNameInfo(entity, parser);
+            if (entity.UIStatus == Enumerator.emUIStatus.New) checkNameInfo(entity, parser);
+
             return base.Save(entity, currentUserId);
         }
 

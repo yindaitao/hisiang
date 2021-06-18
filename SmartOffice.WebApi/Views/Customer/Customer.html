@@ -17,13 +17,16 @@
                             <div class="col-sm-12">
 
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:ContactNewCustomerEvent,enable:isSave()===false">跟 踪</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="enable:isSave()===false">添加报价</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="enable:isSave()===false">订 单</button>
+                                <button type="button" class="btn btn-success btn-sm" data-bind="click:ContactNewCustomerEvent,enable:isSave()===false">跟 踪</button>
+                                <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:ContactNewContractEvent,enable:isSave()===false">新建线索</button>
+                                <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:ContactNewContractEvent,enable:isSave()===false">新建商机</button>
+                                <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:ContactNewContractEvent,enable:isSave()===false">添加合同</button>
-
+                                <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
                             </div>
                         </div>
                         <hr>
@@ -49,376 +52,426 @@
                                         </div>
                                         <div class="col-md-8">
                                             <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Customer.CustName())}">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="名称" data-bind="value:Customer.CustName,valueUpdate:'afterkeydown'" />
+                                                <input class="form-control input-text input-xs" type="text" placeholder="名称" data-bind="value:Customer.CustName,valueUpdate:'afterkeydown',disable:Customer.UIStatus()!=='New'" />
                                             </div>
                                         </div>
                                     </div>
+
                                     <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="row">
-                                                <div class="col-sm-3">
-                                                    <label class="control-label">简称</label>
-                                                </div>
-                                                <div class="col-sm-9">
-                                                    <input class="form-control input-text input-xs" type="text" placeholder="简称" data-bind="value:Customer.ShortName,valueUpdate:'afterkeydown'" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-8">
-                                            <div class="row">
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">英文名称</label>
-                                                </div>
-                                                <div class="col-sm-10">
-                                                    <input class="form-control input-text input-xs" type="text" placeholder="英文名称" data-bind="value:Customer.ForgenName,valueUpdate:'afterkeydown'" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-4">
-                                            <div class="col-sm-6">
-                                                <label class="control-label">业务伙伴类型</label>
-                                            </div>
-                                            <div class="col-sm-6">
-                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Customer.CustomerType())}">
-                                                    <select class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emCustomerType,optionsText:'Name',
+                                        <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                            <li class="active">
+                                                <a href="#HtmlStringTemplate-tab1-tabinfo">主要信息</a>
+                                            </li>
+                                            <li>
+                                                <a href="#HtmlStringTemplate-tab2-tabinfo">次要信息</a>
+                                            </li>
+                                        </ul>
+
+                                        <div class="tab-content">
+
+                                            <div id="HtmlStringTemplate-tab1-tabinfo" class="tab-pane fade in active">
+                                                <div class="panel-tab customer-panel-tab">
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            <div class="row">
+                                                                <div class="col-sm-3">
+                                                                    <label class="control-label">简称</label>
+                                                                </div>
+                                                                <div class="col-sm-9">
+                                                                    <input class="form-control input-text input-xs" type="text" placeholder="简称" data-bind="value:Customer.ShortName,valueUpdate:'afterkeydown'" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-8">
+                                                            <div class="row">
+                                                                <div class="col-sm-2">
+                                                                    <label class="control-label">英文名称</label>
+                                                                </div>
+                                                                <div class="col-sm-10">
+                                                                    <input class="form-control input-text input-xs" type="text" placeholder="英文名称" data-bind="value:Customer.ForgenName,valueUpdate:'afterkeydown'" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-4">
+                                                            <div class="col-sm-6">
+                                                                <label class="control-label">业务伙伴类型</label>
+                                                            </div>
+                                                            <div class="col-sm-6">
+                                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Customer.CustomerType())}">
+                                                                    <select class="form-control input-xs"
+                                                                            data-bind="options:Enumerator.emCustomerType,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Customer.CustomerType,
                                                                 optionsCaption:'请选择'" />
 
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-8">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="公司类型说明" data-bind="value:Customer.CustomerTypeRemark,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="row text-right">
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">客户阶段</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emMilestone,optionsText:'Name',
-                                                                optionsValue:'Code',
-                                                                value:Customer.Milestone,
-                                                                optionsCaption:'请选择'" />
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">客户等级</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="客户等级" data-bind="value:Customer.Level,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row text-right">
-                                        <div class="row">
-                                            <div class="col-sm-6">
-                                                <div class="col-sm-4">
-                                                    <label class="control-label">所属行业</label>
-                                                </div>
-                                                <div class="col-sm-8">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-8">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="公司类型说明" data-bind="value:Customer.CustomerTypeRemark,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="row text-right">
+                                                        <div class="col-sm-6">
+                                                            <div class="col-sm-4">
+                                                                <label class="control-label">客户等级</label>
+                                                            </div>
+                                                            <div class="col-sm-8">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="客户等级" data-bind="value:Customer.Level,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row text-right">
+                                                        <div class="row">
+                                                            <div class="col-sm-6">
+                                                                <div class="col-sm-4">
+                                                                    <label class="control-label">所属行业</label>
+                                                                </div>
+                                                                <div class="col-sm-8">
 
-                                                    <div class="input-class">
-                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-IndustryName'
+                                                                    <div class="input-class">
+                                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-IndustryName'
                                                                                    ,bindField:Customer.IndustryName
                                                                                    ,bindTitle:'所属行业'
                                                                                    ,selectEvent:selectIndustryEvent.bind(Customer,Customer,null)
                                                                                    ,changedEvent:changeIndustryEvent.bind(Customer,Customer)">
-                                                        </my-inputselectbox>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-6">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="行业说明" data-bind="value:Customer.IndustryRemark,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-6">
-                                                <div class="col-sm-4">
-                                                    <label class="control-label">客户来源</label>
-                                                </div>
-                                                <div class="col-sm-8">
+                                                                        </my-inputselectbox>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-6">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="行业说明" data-bind="value:Customer.IndustryRemark,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-sm-6">
+                                                                <div class="col-sm-4">
+                                                                    <label class="control-label">客户来源</label>
+                                                                </div>
+                                                                <div class="col-sm-8">
 
-                                                    <div class="input-class">
-                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SourceName'
+                                                                    <div class="input-class">
+                                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SourceName'
                                                                                    ,bindField:Customer.SourceName
                                                                                    ,bindTitle:'客户来源'
                                                                                    ,selectEvent:selectSourceEvent.bind(Customer,Customer,null)
                                                                                    ,changedEvent:changeSourceEvent.bind(Customer,Customer)">
-                                                        </my-inputselectbox>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-6">
-                                                <div class="col-sm-4">
-                                                    <label class="control-label">地区</label>
-                                                </div>
-                                                <div class="col-sm-8">
-                                                    <div class="input-class">
-                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AreaName'
+                                                                        </my-inputselectbox>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-6">
+                                                                <div class="col-sm-4">
+                                                                    <label class="control-label">地区</label>
+                                                                </div>
+                                                                <div class="col-sm-8">
+                                                                    <div class="input-class">
+                                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-AreaName'
                                                                                    ,bindField:Customer.AreaName
                                                                                    ,bindTitle:'地区'
                                                                                    ,selectEvent:selectAreaEvent.bind(Customer,Customer,null)
                                                                                    ,changedEvent:changeAreaEvent.bind(Customer,Customer)">
-                                                        </my-inputselectbox>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-6">
-                                                <div class="col-sm-4">
-                                                    <label class="control-label">国家</label>
-                                                </div>
-                                                <div class="col-sm-8">
-                                                    <div class="input-class">
-                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CountryName'
+                                                                        </my-inputselectbox>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-sm-6">
+                                                                <div class="col-sm-4">
+                                                                    <label class="control-label">国家</label>
+                                                                </div>
+                                                                <div class="col-sm-8">
+                                                                    <div class="input-class">
+                                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CountryName'
                                                                                    ,bindField:Customer.CountryName
                                                                                    ,bindTitle:'国家'
                                                                                    ,selectEvent:selectCountryEvent.bind(Customer,Customer,null)
                                                                                    ,changedEvent:changeCountryEvent.bind(Customer,Customer)">
-                                                        </my-inputselectbox>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-6">
-                                                <div class="col-sm-4">
-                                                    <label class="control-label">省</label>
-                                                </div>
-                                                <div class="col-sm-8">
-                                                    <div class="input-class">
-                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ProvinceName'
+                                                                        </my-inputselectbox>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-6">
+                                                                <div class="col-sm-4">
+                                                                    <label class="control-label">省</label>
+                                                                </div>
+                                                                <div class="col-sm-8">
+                                                                    <div class="input-class">
+                                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ProvinceName'
                                                                                    ,bindField:Customer.ProvinceName
                                                                                    ,bindTitle:'省'
                                                                                    ,selectEvent:selectProvinceEvent.bind(Customer,Customer,null)
                                                                                    ,changedEvent:changeProvinceEvent.bind(Customer,Customer)">
-                                                        </my-inputselectbox>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-6">
-                                                <div class="col-sm-4">
-                                                    <label class="control-label">市</label>
-                                                </div>
-                                                <div class="col-sm-8">
-                                                    <div class="input-class">
-                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CityName'
+                                                                        </my-inputselectbox>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-sm-6">
+                                                                <div class="col-sm-4">
+                                                                    <label class="control-label">市</label>
+                                                                </div>
+                                                                <div class="col-sm-8">
+                                                                    <div class="input-class">
+                                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CityName'
                                                                                    ,bindField:Customer.CityName
                                                                                    ,bindTitle:'市'
                                                                                    ,selectEvent:selectCityEvent.bind(Customer,Customer,null)
                                                                                    ,changedEvent:changeCityEvent.bind(Customer,Customer)">
-                                                        </my-inputselectbox>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-6">
-                                                <div class="col-sm-4">
-                                                    <label class="control-label">县</label>
-                                                </div>
-                                                <div class="col-sm-8">
-                                                    <div class="input-class">
-                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CountyName'
+                                                                        </my-inputselectbox>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-6">
+                                                                <div class="col-sm-4">
+                                                                    <label class="control-label">县</label>
+                                                                </div>
+                                                                <div class="col-sm-8">
+                                                                    <div class="input-class">
+                                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CountyName'
                                                                                    ,bindField:Customer.CountyName
                                                                                    ,bindTitle:'县'
                                                                                    ,selectEvent:selectCountyEvent.bind(Customer,Customer,null)
                                                                                    ,changedEvent:changeCountyEvent.bind(Customer,Customer)">
-                                                        </my-inputselectbox>
+                                                                        </my-inputselectbox>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row">
+                                                        <div class="col-sm-2 text-right">
+                                                            <label class="control-label">公司简介</label>
+                                                        </div>
+                                                        <div class="col-sm-10">
+                                                            <textarea class="form-control input-xs" rows="4" data-bind="value:Customer.Introduction,valueUpdate:'afterkeydown'" placeholder="公司简介"></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-2 text-right">
+                                                            <label class="control-label">办公地址</label>
+                                                        </div>
+                                                        <div class="col-sm-10">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="办公地址" data-bind="value:Customer.OfficeAddress,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="row text-right">
+                                                        <div class="col-sm-8">
+                                                            <div class="col-sm-3 text-right">
+                                                                <label class="control-label">网站</label>
+                                                            </div>
+                                                            <div class="col-sm-8">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="网站" data-bind="value:Customer.SiteWeb,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4">
+                                                            <div class="col-sm-4">
+                                                                <label class="control-label">客服</label>
+                                                            </div>
+                                                            <div class="col-sm-8">
+
+                                                                <div class="input-class">
+                                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-Service'
+                                                                                   ,bindField:Customer.Service
+                                                                                   ,bindTitle:'客服'
+                                                                                   ,selectEvent:selectEmployeeCustomerEvent.bind(Customer,Customer,null)
+                                                                                   ,changedEvent:changeEmployeeCustomerEvent.bind(Customer,Customer)">
+                                                                    </my-inputselectbox>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="row text-right">
+                                                        <div class="col-sm-6">
+                                                            <div class="col-sm-4">
+                                                                <label class="control-label">业务负责人</label>
+                                                            </div>
+                                                            <div class="col-sm-7">
+                                                                <input class="form-control input-text input-xs" readonly disabled type="text" placeholder="业务负责人" data-bind="value:Customer.Owner,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <div class="col-sm-4">
+                                                                <label class="control-label">指派时间</label>
+                                                            </div>
+                                                            <div class="col-sm-8">
+                                                                <input class="form-control input-text input-xs" readonly disabled type="text" placeholder="指派时间" data-bind="value:Customer.AssignDate,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="row text-right">
-                                        <div class="col-sm-2">
+                                            <div id="HtmlStringTemplate-tab2-tabinfo" class="tab-pane fade">
+                                                <div class="panel-tab  customer-panel-tab">
+                                                    <div class="row text-right">
+                                                        <div class="col-sm-2">
 
-                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:Customer.isMarket,
                                                           bindTitle:'上市'">
-                                            </my-inputcheckbox>
+                                                            </my-inputcheckbox>
 
-                                        </div>
-                                        <div class="col-sm-5">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">上市地点</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="上市地点" data-bind="value:Customer.MarketCity,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-5">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">上市板块</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="上市板块" data-bind="value:Customer.MarketType,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-3">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">母公司</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <div class="input-class">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-GroupName'
+                                                        </div>
+                                                        <div class="col-sm-5">
+                                                            <div class="col-sm-4">
+                                                                <label class="control-label">上市地点</label>
+                                                            </div>
+                                                            <div class="col-sm-7">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="上市地点" data-bind="value:Customer.MarketCity,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-5">
+                                                            <div class="col-sm-4">
+                                                                <label class="control-label">上市板块</label>
+                                                            </div>
+                                                            <div class="col-sm-8">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="上市板块" data-bind="value:Customer.MarketType,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-3">
+                                                            <div class="col-sm-4">
+                                                                <label class="control-label">母公司</label>
+                                                            </div>
+                                                            <div class="col-sm-8">
+                                                                <div class="input-class">
+                                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-GroupName'
                                                                                    ,bindField:Customer.GroupCode
                                                                                    ,bindTitle:'母公司'
                                                                                    ,selectEvent:selectCustomerEvent.bind(Customer,Customer,null)
                                                                                    ,changedEvent:changeCustomerEvent.bind(Customer,Customer)">
-                                                    </my-inputselectbox>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="名称" data-bind="value:Customer.GroupName,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                        <div class="col-sm-3">
-                                            <div class="input-class">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                    </my-inputselectbox>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="名称" data-bind="value:Customer.GroupName,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                        <div class="col-sm-3">
+                                                            <div class="input-class">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                                    ,bindField:Customer.GroupCountryName
                                                                                    ,bindTitle:'母公司所在国家'
                                                                                    ,selectEvent:selectParentCountryEvent.bind(Customer,Customer,null)
                                                                                    ,changedEvent:changeParentCountryEvent.bind(Customer,Customer)">
-                                                </my-inputselectbox>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">注册日期</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                                </my-inputselectbox>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-6">
+                                                            <div class="col-sm-3">
+                                                                <label class="control-label">注册日期</label>
+                                                            </div>
+                                                            <div class="col-sm-8">
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
                                                        bindField:Customer.RegDate,bindTitle:'注册日期'">
-                                                </my-inputdatebox>
+                                                                </my-inputdatebox>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <div class="col-sm-2">
+                                                                <label class="control-label">法人</label>
+                                                            </div>
+                                                            <div class="col-sm-10">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="法人" data-bind="value:Customer.Corporation,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row text-right">
+                                                        <div class="col-sm-8">
+                                                            <div class="col-sm-3">
+                                                                <label class="control-label">信用代码</label>
+                                                            </div>
+                                                            <div class="col-sm-9">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="信用代码" data-bind="value:Customer.UniqueCode,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4">
+                                                            <div class="col-sm-6">
+                                                                <label class="control-label">注册资金</label>
+                                                            </div>
+                                                            <div class="col-sm-6">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="注册资金" data-bind="value:Customer.Capital,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-2">
+                                                            <label class="control-label">公司经营范围</label>
+                                                        </div>
+                                                        <div class="col-sm-10">
+                                                            <textarea class="form-control input-xs" rows="4" data-bind="value:Customer.BusinessScope,valueUpdate:'afterkeydown'" placeholder="公司经营范围"></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row text-right">
+                                                        <div class="col-sm-6">
+                                                            <div class="col-sm-3">
+                                                                <label class="control-label">联系人</label>
+                                                            </div>
+                                                            <div class="col-sm-9">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="联系人" data-bind="value:Customer.CntPerson,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <div class="col-sm-3">
+                                                                <label class="control-label">电话</label>
+                                                            </div>
+                                                            <div class="col-sm-9">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="公司电话" data-bind="value:Customer.Tel,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-2">
+                                                            <label class="control-label">注册地址</label>
+                                                        </div>
+                                                        <div class="col-sm-10">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="注册地址" data-bind="value:Customer.RegAddress,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="row text-right">
+                                                        <div class="col-sm-5">
+                                                            <div class="col-sm-3">
+                                                                <label class="control-label">邮箱</label>
+                                                            </div>
+                                                            <div class="col-sm-9">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="电子邮件" data-bind="value:Customer.Email,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-6">
+                                                            <div class="col-sm-3">
+                                                                <label class="control-label">人员规模</label>
+                                                            </div>
+                                                            <div class="col-sm-8">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="人员规模" data-bind="value:Customer.CompanyScale,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <div class="col-sm-6">
+                                                                <label class="control-label">营业收入（万元）</label>
+                                                            </div>
+                                                            <div class="col-sm-6">
+                                                                <input class="form-control input-text input-xs" type="text" placeholder="营业收入（万元）" data-bind="value:Customer.Revenue,valueUpdate:'afterkeydown'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">法人</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="法人" data-bind="value:Customer.Corporation,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row text-right">
-                                        <div class="col-sm-8">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">信用代码</label>
-                                            </div>
-                                            <div class="col-sm-9">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="信用代码" data-bind="value:Customer.UniqueCode,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <div class="col-sm-6">
-                                                <label class="control-label">注册资金</label>
-                                            </div>
-                                            <div class="col-sm-6">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="注册资金" data-bind="value:Customer.Capital,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">公司经营范围</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <textarea class="form-control input-xs" rows="4" data-bind="value:Customer.BusinessScope,valueUpdate:'afterkeydown'" placeholder="公司经营范围"></textarea>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">公司简介</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <textarea class="form-control input-xs" rows="4" data-bind="value:Customer.Introduction,valueUpdate:'afterkeydown'" placeholder="公司简介"></textarea>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">注册地址</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="注册地址" data-bind="value:Customer.RegAddress,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">办公地址</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="办公地址" data-bind="value:Customer.OfficeAddress,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="row text-right">
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">联系人</label>
-                                            </div>
-                                            <div class="col-sm-9">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="联系人" data-bind="value:Customer.CntPerson,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">电话</label>
-                                            </div>
-                                            <div class="col-sm-9">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="公司电话" data-bind="value:Customer.Tel,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row text-right">
-                                        <div class="col-sm-7">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">网站</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="网站" data-bind="value:Customer.SiteWeb,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-5">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">邮箱</label>
-                                            </div>
-                                            <div class="col-sm-9">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="电子邮件" data-bind="value:Customer.Email,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">人员规模</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="人员规模" data-bind="value:Customer.CompanyScale,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-5">
-                                                <label class="control-label">营业收入（万元）</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="营业收入（万元）" data-bind="value:Customer.Revenue,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
 
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="col-sm-5">
                                     <div class="row">
@@ -454,50 +507,13 @@
                                             <div class="col-sm-12">
                                                 <div>
                                                     <!--<textarea class="form-control input-xs" rows="25" placeholder="行为记录" readonly data-bind="html:aaa"></textarea>-->
-                                                    <div data-bind="html:aaa" style="min-height: 460px;background-color: gainsboro;overflow-y:auto;"></div>
+                                                    <div data-bind="html:aaa" style="min-height: 305px;background-color: gainsboro;overflow-y:auto;"></div>
                                                     <!--<my-richeditor id="HtmlStringTemplate-richeditor-123"
                                                                    params="element:'HtmlStringTemplate-richeditor'
                                                                ,bindText:aaa">
                                                     </my-richeditor>-->
                                                 </div>
 
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="row text-right">
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-5">
-                                                <label class="control-label">业务负责人</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <input class="form-control input-text input-xs" readonly disabled type="text" placeholder="业务负责人" data-bind="value:Customer.Owner,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">指派时间</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <input class="form-control input-text input-xs" readonly disabled type="text" placeholder="指派时间" data-bind="value:Customer.AssignDate,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row text-right">
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-5">
-                                                <label class="control-label">客服</label>
-                                            </div>
-                                            <div class="col-sm-7">
-
-                                                <div class="input-class">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-Service'
-                                                                                   ,bindField:Customer.Service
-                                                                                   ,bindTitle:'客服'
-                                                                                   ,selectEvent:selectEmployeeCustomerEvent.bind(Customer,Customer,null)
-                                                                                   ,changedEvent:changeEmployeeCustomerEvent.bind(Customer,Customer)">
-                                                    </my-inputselectbox>
-                                                </div>
                                             </div>
                                         </div>
                                     </div>

@@ -325,7 +325,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             //上传文件
             self.uploadComplatedEvent = function (obj, files) {
                 try {
-                    console.log(files);
                     obj.UploadRoute(files[0].filePath);
                     obj.UploadName(files[0].rawFileName);
                 } catch (e) {
@@ -365,22 +364,24 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                     } catch (e) {
                         app.messagee(e);
                     }
-                },
+                };
 
-                    //删除事件
-                    self.deleteEvent = function () {
-                        try {
-                            app.message("确认要作废此数据？", "YesNo", function (result) {
-                                if (result) {
-                                    app.loading(true);
-                                    self.Customer.UIStatus("Delete");
-                                    self.saveEvent();
-                                }
-                            });
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
+                //删除事件
+                self.deleteEvent = function () {
+                    try {
+                        app.message("确认要删除此数据？", "YesNo", function (result) {
+                            if (result) {
+                                app.loading(true);
+                                self.Customer.UIStatus("Delete");
+                                self.saveEvent();
+                                self.isSave(false);
+                                self.closing();
+                            }
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
 
                 //客户添加合同页面
                 self.ContactNewContractEvent = function () {
@@ -514,7 +515,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                         options.Models.splice(0, 0, new myModel.Customer(response.data));
                                         self.isSave(false);
                                     }
-                                    toastr.success('保存成功!');
+                                    toastr.success('操作成功!');
                                     app.loading(false);
                                     //if (options.callback) {
                                     //    console.log(options.callback);
