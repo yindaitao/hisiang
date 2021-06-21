@@ -226,6 +226,8 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                 bindUIModel.PayCount(1);
             };
 
+
+            var comp
             //事件处理
             {
 
@@ -809,7 +811,7 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                 return false;
                             }
                         } else {
-                           //self.Cash.difBank("N");
+                            //self.Cash.difBank("N");
                         }
                         //付款时判断银行账户是否有空格
                         if (self.Cash.BankAccount() !== "") {
@@ -828,7 +830,7 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                             data: ko.toJSON(self.Cash),
                         }).done(function (response) {
                             //刷新model
-                           // Common.Utilities.InitNewObject(response.data);
+                            // Common.Utilities.InitNewObject(response.data);
 
                             if (response.RecordCount >= 1) {
                                 // Common.Utilities.InitNewObject(myModel.Cash, response.data, self.Cash);
@@ -842,7 +844,7 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                 app.message(response.data);
                                 return false;
                             }
-                            
+
                         }).fail(function (error) {
                             app.loading(false);
                             app.message(error);
@@ -870,7 +872,7 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                             if (response.RecordCount > 0) {
                                 //刷新model
                                 Common.Utilities.InitNewObject(myModel.Cash, response.data, self.Cash);
-                                
+
                                 self.isSave(false);
                                 app.loading(false);
                                 //保存以后操作可用
@@ -935,6 +937,8 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                 selectedCallBack: function (selectedData) {
                                     obj.InvCompanyId(selectedData.ACCode);
                                     obj.InvCompanyName(selectedData.ACName);
+                                    obj.PaymentTypeCode(null);
+                                    obj.PaymentTypeName(null);
                                     self.Cash.CashLines([]);
                                 },
                                 noSelectedValueCallBack: function () {
@@ -976,6 +980,8 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                 if (response.RecordCount === 1) {
                                     obj.InvCompanyId(response.data[0].ACCode);
                                     obj.InvCompanyName(response.data[0].ACName);
+                                    obj.PaymentTypeCode(null);
+                                    obj.PaymentTypeName(null);
                                 } else {
                                     self.selectCompanyEvent(obj, conditions);
                                 }
@@ -991,6 +997,20 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                             app.loading(false);
                         }
                     }
+
+                    //记账公司监控 123123123 Cash.Closed()!=='Yes' && Cash.DocStatus()!=='Close'&&Cash.Canceled()!=='Yes'
+                    //ko.computed(function () {
+                    //    var State = self.CashLineGridView.loading();
+                    //    if (State === false ) {
+                    //        //支付方式
+                    //        self.Cash.InvCompanyName.subscribe(function (newValue) {
+                    //            self.Cash.PaymentTypeCode(null);
+                    //            self.Cash.PaymentTypeName(null);
+                    //            app.message("点击了修改" + newValue);
+                    //        });
+
+                    //    }
+                    //});
                 }
 
                 /////////////所属部门/////////////////////////////////////////////////////////

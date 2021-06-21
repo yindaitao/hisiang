@@ -1029,6 +1029,10 @@ namespace SmartOffice.BusinessLogic
                         }
                     }
                 }
+                else
+                {
+                    throw new Exception("不是宁波银行或币种不是CNY");
+                }
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
 
                 return new WebApiResponse()
