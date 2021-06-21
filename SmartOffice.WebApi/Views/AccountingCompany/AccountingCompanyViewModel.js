@@ -220,10 +220,10 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                                     //    app.message(error);
                                     //});
                                     //self.closing();
-                                    //app.loading(false);
-                                    //if (options.callback) {
-                                    //    options.callback();
-                                    //}
+                                    app.loading(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                 }
                                 else {
                                     app.message(response.data);
