@@ -119,6 +119,7 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                     //监控子表集合，判断是否有删除行的行为
                     {
                         //总计金额
+                        //总计金额
                         ko.computed(function () {
                             console.log("line computed");
 
@@ -136,7 +137,6 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                             for (var i = 0; i < self.Cash.CashLines().length; i++) {
                                 var line = self.Cash.CashLines()[i];
                                 self.sum.LineAmountTotal((self.sum.LineAmountTotal() + line.Amount()).Digits2());
-                                self.Cash.Amount(self.sum.LineAmountTotal());
                             }
 
                             //if (self.Cash.Amount() > 0 && self.Cash.PaymentType() === 'NoNeedPay') {
@@ -147,6 +147,9 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                             //记录状态
                             var uiStatus = self.Cash.UIStatus();
                             var status = self.Cash.Status();
+
+
+                            self.Cash.Amount(self.sum.LineAmountTotal());
 
                             //回写状态
                             self.Cash.UIStatus(uiStatus);
