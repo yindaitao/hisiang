@@ -1009,23 +1009,34 @@ namespace SmartOffice.BusinessLogic
                     transferEntry.rcvMobile = null;//收款方手机号
                     transferEntry.subaAccountSerial = null; //子户序号
 
-                    var bankResult = MagicBox.Bank.Nb.singleTransfer(transferEntry);
-                    if (bankResult != null && bankResult.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResult.Data.retCode == "0000")
+                    if(transferEntry.custId==null || transferEntry.custId == "")
                     {
-                        //回写银行交易流水号
-                        Entity.BankSerialNo = serialNo;
-                        var result_c = parser.Save(Entity);
-                        if (result_c.ResultFlag == false) throw new Exception(result_c.ResultMessage);
+                        throw new Exception("财资系统十位集团客户号不能为空，请检查");
+                    }
+                    else if (transferEntry.corpCode == null || transferEntry.corpCode == "")
+                    {
+                        throw new Exception("银行财资单位代码不能为空，请检查");
                     }
                     else
                     {
-                        if (bankResult == null)
+                        var bankResult = MagicBox.Bank.Nb.singleTransfer(transferEntry);
+                        if (bankResult != null && bankResult.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResult.Data.retCode == "0000")
                         {
-                            throw new Exception("调用宁波银行接口无任何反馈，请联系管理员");
+                            //回写银行交易流水号
+                            Entity.BankSerialNo = serialNo;
+                            var result_c = parser.Save(Entity);
+                            if (result_c.ResultFlag == false) throw new Exception(result_c.ResultMessage);
                         }
                         else
                         {
-                            throw new Exception("银行处理错误\r\n交易描述：" + bankResult.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + bankResult.Data.retMsg);
+                            if (bankResult == null)
+                            {
+                                throw new Exception("调用宁波银行接口无任何反馈，请联系管理员");
+                            }
+                            else
+                            {
+                                throw new Exception("银行处理错误\r\n交易描述：" + bankResult.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + bankResult.Data.retMsg);
+                            }
                         }
                     }
                 }
