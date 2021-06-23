@@ -566,6 +566,16 @@
     <Compile Include="Salary\Salary.cs" />
     <Compile Include="Salary\SalaryLine.cs" />
     <Compile Include="Salary\SalaryLines.cs" />
+    <Compile Include="SalesSolution\ISalesSolution.cs" />
+    <Compile Include="SalesSolution\ISalesSolutionContent.cs" />
+    <Compile Include="SalesSolution\ISalesSolutionContents.cs" />
+    <Compile Include="SalesSolution\ISalesSolutionStage.cs" />
+    <Compile Include="SalesSolution\ISalesSolutionStages.cs" />
+    <Compile Include="SalesSolution\SalesSolution.cs" />
+    <Compile Include="SalesSolution\SalesSolutionContent.cs" />
+    <Compile Include="SalesSolution\SalesSolutionContents.cs" />
+    <Compile Include="SalesSolution\SalesSolutionStage.cs" />
+    <Compile Include="SalesSolution\SalesSolutionStages.cs" />
     <Compile Include="ScheduleChangingPlan\IScheduleChangingPlan.cs" />
     <Compile Include="ScheduleChangingPlan\ScheduleChangingPlan.cs" />
     <Compile Include="Schedule\ExtraLongLatLine.cs" />

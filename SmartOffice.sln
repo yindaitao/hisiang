@@ -206,6 +206,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CRM", "CRM", "{645C0CC3-8EC
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\CRM\Area.xml = DataStructures\CRM\Area.xml
 		DataStructures\CRM\Authority.xml = DataStructures\CRM\Authority.xml
+		DataStructures\CRM\Case.xml = DataStructures\CRM\Case.xml
+		DataStructures\CRM\Chance.xml = DataStructures\CRM\Chance.xml
 		DataStructures\CRM\City.xml = DataStructures\CRM\City.xml
 		DataStructures\CRM\Contact.xml = DataStructures\CRM\Contact.xml
 		DataStructures\CRM\Contract.xml = DataStructures\CRM\Contract.xml
@@ -217,6 +219,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CRM", "CRM", "{645C0CC3-8EC
 		DataStructures\CRM\Property.xml = DataStructures\CRM\Property.xml
 		DataStructures\CRM\Province.xml = DataStructures\CRM\Province.xml
 		DataStructures\CRM\Remind.xml = DataStructures\CRM\Remind.xml
+		DataStructures\CRM\SalesSolution.xml = DataStructures\CRM\SalesSolution.xml
 		DataStructures\CRM\Source.xml = DataStructures\CRM\Source.xml
 	EndProjectSection
 EndProject

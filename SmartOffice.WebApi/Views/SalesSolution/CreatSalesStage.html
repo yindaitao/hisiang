@@ -1,0 +1,66 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">新建销售阶段</h4>
+                </div>
+
+                <div class="viewform-body small">
+                    <div class="CreatSalesSolution-frame">
+                        <div class="row">
+                            <div class="col-sm-8">
+                                <div class="col-sm-2">
+                                    <label class="control-label">阶段名称</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="阶段名称" data-bind="value:SalesSolutionStage.Stage,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-2">
+                                    <label class="control-label">分值</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="分值" data-bind="value:SalesSolutionStage.Rate,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <label class="control-label">阶段描述</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <div class="input-class">
+                                    <textarea class="form-control input-xs" rows="5" data-bind="value:SalesSolutionStage.Remarks,valueUpdate:'afterkeydown'" placeholder="阶段描述"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <div class="row">
+                        <div class="col-sm-6 text-left">
+                            <button type="button" class="btn btn-success" data-bind="click:saveEvent ,enable:isSave">保存</button>
+                        </div>
+                        <div class="col-sm-6 text-right">
+                            <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

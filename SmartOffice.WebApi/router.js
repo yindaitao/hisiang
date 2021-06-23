@@ -84,6 +84,7 @@
         FI_FinModelListViewModel: "Views/FI_FinModel/FI_FinModelListViewModel",
         FI_PrjItemListViewModel: "Views/FI_PrjItem/FI_PrjItemListViewModel",
         CashListViewModel: "Views/Cash/CashListViewModel",
+        SalesSolutionViewModel: "Views/SalesSolution/SalesSolutionViewModel",
     }
 });
 define([
@@ -169,6 +170,7 @@ define([
     'FI_FinModelListViewModel',
     'FI_PrjItemListViewModel',
     'CashListViewModel',
+    'SalesSolutionViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -252,7 +254,8 @@ define([
     FI_AccoListViewModel,
     FI_FinModelListViewModel,
     FI_PrjItemListViewModel,
-    CashListViewModel
+    CashListViewModel,
+    SalesSolutionViewModel
 ) {
     return new function () {
         var self = this;
@@ -908,6 +911,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Customer/CustomerList.html",
                         factory: CustomerListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "SalesSolution":
+                    //销售方案
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/SalesSolution/SalesSolution.html",
+                        factory: SalesSolutionViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

@@ -658,6 +658,7 @@
     <Content Include="Views\Models\RemainSalaryHolidayLogModel.js" />
     <Content Include="Views\Models\RewardModel.js" />
     <Content Include="Views\Models\SalaryComputeViewModel.js" />
+    <Content Include="Views\Models\SalesSolutionModel.js" />
     <Content Include="Views\Models\ScheduleChangingPlanModel.js" />
     <Content Include="Views\Models\SystemLogModel.js" />
     <Content Include="Views\Models\UsersSystemSettingsModel.js" />
@@ -687,6 +688,13 @@
     <Content Include="Views\PePrePayment\PePrePaymentList.html" />
     <Content Include="Views\PePrePayment\PePrePaymentListViewModel.js" />
     <Content Include="Views\PePrePayment\PePrePaymentViewModel.js" />
+    <Content Include="Views\SalesSolution\CreatSalesStage.html" />
+    <Content Include="Views\SalesSolution\CreatSalesSolution.html" />
+    <Content Include="Views\SalesSolution\CreatSalesStageViewModel.js" />
+    <Content Include="Views\SalesSolution\CreatSalesSolutionViewModel.js" />
+    <Content Include="Views\SalesSolution\SalesSolution.css" />
+    <Content Include="Views\SalesSolution\SalesSolution.html" />
+    <Content Include="Views\SalesSolution\SalesSolutionViewModel.js" />
     <Content Include="Views\Project\Project.css" />
     <Content Include="Views\Project\ProjectList.html" />
     <Content Include="Views\Project\ProjectListViewModel.js" />
@@ -1306,6 +1314,7 @@
     <Compile Include="Controllers\MagicBox.System\DepBaseAuthorizationController.cs" />
     <Compile Include="Controllers\PePrePaymentController.cs" />
     <Compile Include="Controllers\PePrePaymentRequestController.cs" />
+    <Compile Include="Controllers\SalesSolutionController.cs" />
     <Compile Include="Controllers\ProjectController.cs" />
     <Compile Include="Controllers\PropertyController.cs" />
     <Compile Include="Controllers\ProvinceController.cs" />
