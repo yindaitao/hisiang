@@ -718,21 +718,24 @@ namespace SmartOffice.BusinessLogic
                         serialNo = modelPayment.BankSerialNo
                     });
 
-                    if (bankResult.Data.transferDtl.status != "-3")
+                    if (bankResult.Data.transferDtl.status == "-3" || bankResult.Data.transferDtl.status == "2")
+                    {
+                        modelPayment.BankSerialNo = "";
+                        modelPayment.PayCount += 1;
+                        var resSave = Save(modelPayment, CurrentUserId, parser);
+                        if (resSave.RecordCount != 1) { throw (new Exception(resSave.data.ToString())); }
+                        parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                        return resSave;
+                    }
+                    else
                     {
                         return new WebApiResponse
                         {
                             RecordCount = 0,
-                            data = "财资系统中单据状态不是【审批打回，交易关闭】，不能取消付款"
+                            data = "财资系统中单据状态不是【审批打回，交易关闭】或【交易失败】，不能取消付款"
                         };
                     }
-
-                    modelPayment.BankSerialNo = "";
-                    modelPayment.PayCount += 1;
-                    var resSave = Save(modelPayment, CurrentUserId, parser);
-                    if (resSave.RecordCount != 1) { throw (new Exception(resSave.data.ToString())); }
-                    parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
-                    return resSave;
+                   
                 }
                 else
                 {
