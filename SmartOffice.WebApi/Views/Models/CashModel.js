@@ -1192,7 +1192,37 @@ define([], function () {
 					}
 				}
 			}, self.Commiession);
-			
+
+			//汇兑损益
+			self.ExchangeLoss = ko.observable(entity.ExchangeLoss);
+			self.ExchangeLoss.subscribe(function (oldValue) {
+				//todo
+			}, self.ExchangeLoss, "beforeChange");
+			self.ExchangeLoss.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ExchangeLosss);
+
+			//兑换汇率
+			self.ExchRate = ko.observable(entity.ExchRate);
+			self.ExchRate.subscribe(function (oldValue) {
+				//todo
+			}, self.ExchRate, "beforeChange");
+			self.ExchRate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ExchRate);
+
 			//支付水单
 			self.Attachments = ko.observable(entity.Attachments);
 			self.Attachments.subscribe(function (oldValue) {
