@@ -457,6 +457,9 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
                                 case "Report"://报表
                                     ReportsViewerRegister(menu.MenuDataCode, menu.Name);
                                     break;
+                                case "Menu"://功能菜单
+                                    window.open(menu.MenuDataCode);
+                                    break;
                             }
                         }
                         else {

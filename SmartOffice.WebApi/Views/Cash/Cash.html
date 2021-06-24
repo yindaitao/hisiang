@@ -345,6 +345,22 @@
                                     </div>
                                     <!-- /ko -->
                                     <!-- /ko -->
+                                    <div class="row">
+                                        <div class="col-sm-4 text-right">
+                                            <label class="control-label">兑换汇率</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input class="form-control input-xs" type="text" placeholder="兑换汇率" data-bind="value:Cash.ExchRate,enable:{requireVerification:Cash.UIStatus === 'New'}">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-4 text-right">
+                                            <label class="control-label">汇兑损益</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input class="form-control input-xs" type="text" placeholder="汇兑损益" data-bind="value:Cash.ExchangeLoss,enable:{requireVerification:Cash.UIStatus === 'New'}">
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 

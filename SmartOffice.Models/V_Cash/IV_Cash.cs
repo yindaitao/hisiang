@@ -228,6 +228,16 @@ namespace SmartOffice.Models
         System.Decimal? Commiession { get; set; }
 
         /// <summary>
+        /// 兑换汇率
+        /// </summary>
+        System.Decimal ExchRate { get; set; }
+
+        /// <summary>
+        /// 汇兑损益
+        /// </summary>
+        System.Decimal ExchangeLoss { get; set; }
+
+        /// <summary>
         /// 支付水单
         /// </summary>
         System.String Attachments { get; set; }

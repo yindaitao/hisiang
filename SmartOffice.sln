@@ -36,6 +36,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\Meeting.xml = DataStructures\Meeting.xml
 		DataStructures\MeetingRoom.xml = DataStructures\MeetingRoom.xml
 		DataStructures\Notice.xml = DataStructures\Notice.xml
+		DataStructures\Question.xml = DataStructures\Question.xml
 		DataStructures\RecruitRequest.xml = DataStructures\RecruitRequest.xml
 		DataStructures\ReimbursementType.xml = DataStructures\ReimbursementType.xml
 		DataStructures\Role.xml = DataStructures\Role.xml
@@ -43,6 +44,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\TempFilePath.xml = DataStructures\TempFilePath.xml
 		DataStructures\Vat.xml = DataStructures\Vat.xml
 		DataStructures\VehicleManagement.xml = DataStructures\VehicleManagement.xml
+		DataStructures\WeekPublication.xml = DataStructures\WeekPublication.xml
+		DataStructures\WorkReport.xml = DataStructures\WorkReport.xml
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SqlScript", "SqlScript", "{81D795EC-7BCF-400B-A7B7-5D60BB3731CC}"

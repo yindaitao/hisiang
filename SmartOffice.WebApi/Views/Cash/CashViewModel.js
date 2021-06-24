@@ -118,6 +118,7 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                     //监控子表集合，判断是否有删除行的行为
                     {
                         //总计金额
+                        //总计金额
                         ko.computed(function () {
                             console.log("line computed");
 

@@ -638,6 +638,28 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 兑换汇率
+        /// </summary>
+        [PropertyMapping(FieldName = "ExchRate", DbType = typeof(Decimal))]
+        public System.Decimal ExchRate
+        {
+            get { return this.GetPropertyValue<System.Decimal>("ExchRate"); }
+            set { this.SetPropertyValue<System.Decimal>("ExchRate", value); }
+        }
+
+        /// <summary>
+        /// 汇兑损益
+        /// </summary>
+        [PropertyMapping(FieldName = "ExchangeLoss", DbType = typeof(Decimal))]
+        public System.Decimal ExchangeLoss
+        {
+            get { return this.GetPropertyValue<System.Decimal>("ExchangeLoss"); }
+            set { this.SetPropertyValue<System.Decimal>("ExchangeLoss", value); }
+        }
+
+
+
+        /// <summary>
         /// 支付水单
         /// </summary>
         [PropertyMapping(FieldName = "Attachments", DbType = typeof(String))]
