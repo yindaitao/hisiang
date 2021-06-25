@@ -33,7 +33,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new EmployeeManager();
-                return manager.GetOnWorkEmployeeList(request, CurrentUserId);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {
