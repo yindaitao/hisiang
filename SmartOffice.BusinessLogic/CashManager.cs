@@ -902,13 +902,17 @@ namespace SmartOffice.BusinessLogic
                                         {
                                             if (count < 6)
                                             {
-                                                if (iteml.InvoiceNo.Length >= 2) 
+                                                if (iteml.InvoiceNo != null)
                                                 {
-                                                    Invs += iteml.InvoiceNo.Substring(iteml.InvoiceNo.Length - 2) + ",";
-                                                }
-                                                else
-                                                {
-                                                    Invs += iteml.InvoiceNo + ",";
+                                                    if (iteml.InvoiceNo.Length >= 2)
+                                                    {
+                                                        Invs += iteml.InvoiceNo.Substring(iteml.InvoiceNo.Length - 2) + ",";
+                                                    }
+                                                    else
+                                                    {
+                                                        Invs += iteml.InvoiceNo + ",";
+                                                    }
+
                                                 }
                                             }
                                             count++;
@@ -929,15 +933,19 @@ namespace SmartOffice.BusinessLogic
                                         {
                                             if (count < 6)
                                             {
-                                                if (itembt.InvoiceNo.Length >= 2)
+                                                if (itembt.InvoiceNo != null)
                                                 {
-                                                    Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
+                                                    if (itembt.InvoiceNo.Length >= 2)
+                                                    {
+                                                        Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
+                                                    }
+                                                    else
+                                                    {
+                                                        Invs += itembt.InvoiceNo + ",";
+                                                    }
+                                                    //Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
                                                 }
-                                                else
-                                                {
-                                                    Invs += itembt.InvoiceNo + ",";
-                                                }
-                                                //Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
+                                                
                                             }
                                             count++;
                                         }
@@ -957,15 +965,19 @@ namespace SmartOffice.BusinessLogic
                                         {
                                             if (count < 6)
                                             {
-                                                if (itemp.InvoiceNo.Length >= 2)
+                                                if (itemp.InvoiceNo != null)
                                                 {
-                                                    Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
+                                                    if (itemp.InvoiceNo.Length >= 2)
+                                                    {
+                                                        Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
+                                                    }
+                                                    else
+                                                    {
+                                                        
+                                                    }
+                                                    //Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
                                                 }
-                                                else
-                                                {
-                                                    Invs += itemp.InvoiceNo + ",";
-                                                }
-                                                //Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
+
                                             }
                                             count++;
                                         }
