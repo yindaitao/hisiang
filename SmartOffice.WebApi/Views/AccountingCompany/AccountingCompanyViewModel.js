@@ -276,6 +276,8 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                             VisibleOrder: Common.Utilities.GetNextLineNum(self.AccountingCompany.AccountingCompanyPaymentTypeLines().concat(DeleteDataList)),
                             PaymentTypeCode: "",
                             PaymentTypeName: "",
+                            PaymentDefault: "否",
+                            CollectionDefault: "否",
                             UIStatus: "New",
                             ObjectType: "AccountingCompany"
                         });

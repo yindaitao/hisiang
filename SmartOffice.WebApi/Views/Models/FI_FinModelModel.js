@@ -788,7 +788,7 @@ define([], function () {
                     }
                 }
             }, self.LineRef5);
-
+            
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {
@@ -804,6 +804,36 @@ define([], function () {
                     myModel.Status(true);
                 }
             }, self.UIStatus);
+            
+            //结算方式
+            self.SettType = ko.observable(entity.SettType);
+            self.SettType.subscribe(function (oldValue) {
+                //todo
+            }, self.SettType, "beforeChange");
+            self.SettType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.SettType);
+
+            //结算方式名称
+            self.SettTypeName = ko.observable(entity.SettTypeName);
+            self.SettTypeName.subscribe(function (oldValue) {
+                //todo
+            }, self.SettTypeName, "beforeChange");
+            self.SettTypeName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.SettTypeName);
 
             /***************************************************************************/
 

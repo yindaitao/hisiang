@@ -135,7 +135,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("PaymentTypeName"); }
             set { this.SetPropertyValue<System.String>("PaymentTypeName", value); }
         }
-        
+        /// <summary>
+        /// 支出默认
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "PaymentDefault", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo PaymentDefault
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("PaymentDefault"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("PaymentDefault", value); }
+        }
+        /// <summary>
+        /// 收入默认
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "CollectionDefault", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo CollectionDefault
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("CollectionDefault"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("CollectionDefault", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

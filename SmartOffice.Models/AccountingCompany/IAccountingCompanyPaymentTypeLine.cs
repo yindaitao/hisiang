@@ -40,10 +40,20 @@ namespace SmartOffice.Models
         /// 支付方式名称
         /// </summary>
         System.String PaymentTypeName { get; set; }
-        
+
+        /// <summary>
+        /// 支出默认
+        /// </summary>
+        Enumerator.emYesOrNo PaymentDefault { get; set; }
+
+        /// <summary>
+        /// 收入默认
+        /// </summary>
+        Enumerator.emYesOrNo CollectionDefault { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }
