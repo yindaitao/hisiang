@@ -801,6 +801,27 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                 selectedCallBack: function (selectedData) {
                                     obj.InvCompanyId(selectedData.ACCode);
                                     obj.InvCompanyName(selectedData.ACName);
+                                    //self.selectPaymentTypeNameEvent(selectedData, "");
+                                    var conds_zffs = [
+                                        { FieldName: "ACCode", Operation: "EQUAL", ConditionValue: selectedData.ACCode, Relationship: "AND" },
+                                        { FieldName: "PaymentDefault", Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" },
+                                    ];
+                                    //获取执行人
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: conds_zffs
+                                        }
+                                    };
+                                    var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetPaymentList", criteria);
+                                    if (response.RecordCount === 1) {
+                                        obj.PaymentTypeCode(response.data[0].PaymentTypeCode);
+                                        obj.PaymentTypeName(response.data[0].PaymentTypeName);
+                                    } else {
+                                        obj.PaymentTypeCode(null);
+                                        obj.PaymentTypeName(null);
+                                    }
                                     self.Cash.CashLines([]);
                                 },
                                 noSelectedValueCallBack: function () {
@@ -842,6 +863,26 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                 if (response.RecordCount === 1) {
                                     obj.InvCompanyId(response.data[0].ACCode);
                                     obj.InvCompanyName(response.data[0].ACName);
+                                    var conds_zffs = [
+                                        { FieldName: "ACCode", Operation: "EQUAL", ConditionValue: selectedData.ACCode, Relationship: "AND" },
+                                        { FieldName: "PaymentDefault", Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" },
+                                    ];
+                                    //获取执行人
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: conds_zffs
+                                        }
+                                    };
+                                    var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetPaymentList", criteria);
+                                    if (response.RecordCount === 1) {
+                                        obj.PaymentTypeCode(response.data[0].PaymentTypeCode);
+                                        obj.PaymentTypeName(response.data[0].PaymentTypeName);
+                                    } else {
+                                        obj.PaymentTypeCode(null);
+                                        obj.PaymentTypeName(null);
+                                    }
                                 } else {
                                     self.selectCompanyEvent(obj, conditions);
                                 }
