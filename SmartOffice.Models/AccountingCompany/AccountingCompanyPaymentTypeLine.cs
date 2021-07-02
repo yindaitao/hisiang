@@ -135,6 +135,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("PaymentTypeName"); }
             set { this.SetPropertyValue<System.String>("PaymentTypeName", value); }
         }
+
         /// <summary>
         /// 支出默认
         /// </summary>
@@ -145,6 +146,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("PaymentDefault"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("PaymentDefault", value); }
         }
+
         /// <summary>
         /// 收入默认
         /// </summary>

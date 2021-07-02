@@ -1720,7 +1720,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 //复制
                 self.copyEvent = function () {
                     try {
-                        self.ReimbursementRequest.UIStatus("New");
+                            self.ReimbursementRequest.UIStatus("New");
                         self.ReimbursementRequest.DocEntry(Common.Utilities.GetMaxDocEntry("ReimbursementRequest"));
                         self.ReimbursementRequest.CreatorId(app.user.userId());
                         self.ReimbursementRequest.Creator(app.user.userName());
@@ -1754,11 +1754,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             var line = self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[i];
                             line.UIStatus("New");
                         }
-                        for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestDividingLines().length; i++) {
-                            var line = self.ReimbursementRequest.ReimbursementRequestDividingLines()[i];
-                            line.UIStatus("New");
+                        //分摊
+                        if (self.ReimbursementRequest.ReimbursementType() === 'Share' && self.isDividing()) {
+                            for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestDividingLines().length; i++) {
+                                var line = self.ReimbursementRequest.ReimbursementRequestDividingLines()[i];
+                                line.UIStatus("New");
+                            }
+                        } else {
+                            self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                         }
-
                     } catch (e) {
                         app.message(e);
                     }
