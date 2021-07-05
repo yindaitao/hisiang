@@ -186,20 +186,28 @@
                                 </div>
 
                             </div>
-                            <!-- ko if:Leave.Attachment()!=="" && Leave.Attachment()!== null -->
                             <div class="row">
                                 <div class="col-sm-2">
-                                    <label class="control-label">附件查看</label>
+                                    <label class="control-label">文件上传</label>
                                 </div>
-                                <div class="col-sm-9">
-                                    <div class="input-class">
-                                        <!--<img class="form-control input-xs" src='/ImagesBox/20200211204532.jpg' rows="8" placeholder="请假事由"></img>-->
-                                        <img class="chat-user-icon" data-bind="attr:{src:Leave.Attachment}" alt="..." style="max-height:30%;max-width:100%;border-radius:50%;border:1px solid #808080;">
+                                <div class="col-sm-2 Bankreceipt" data-bind="visible:Common.Utilities.isEmpty(Leave.Attachment())">
+                                    <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'},visible:Common.Utilities.isEmpty(Leave.Attachment())"
+                                               params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'文件上传'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                    </my-upload>
+                                </div>
+                                <div data-bind="visible:Common.Utilities.isEmpty(Leave.Attachment())===false">
+                                    <div class="col-sm-4 Bankreceipt">
+                                        <my-fileuri data-bind="visible:Common.Utilities.isEmpty(Leave.Attachment())===false"
+                                                    params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:'文件查看',
+                                                                                                bindFilePath:Leave.Attachment">
+                                        </my-fileuri>
                                     </div>
                                 </div>
-
                             </div>
-                            <!--/ko-->
                             <div class="row">
                                 <div class="col-sm-2">
                                     <div class="col-sm-5">
