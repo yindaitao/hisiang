@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Web.Http;
 using static SmartOffice.Common;
 
+
 namespace SmartOffice.Controllers
 {
     /// <summary>
@@ -56,7 +57,46 @@ namespace SmartOffice.Controllers
             }
         }
 
+        /// <summary>
+        /// 宁波银行付款
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        [Route("api/Cash/NbBankCash")]
+        [HttpPost]
+        public WebApiResponse NbBankPayment(Cash entity)
+        {
+            try
+            {
+                var manager = new CashManager();
+                return manager.BankPayment(entity, Convert.ToInt32(User.Identity.Name));
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
 
+        /// <summary>
+        /// 取消宁波银行付款
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        [Route("api/Cash/CancelNbCash")]
+        [HttpPost]
+        public WebApiResponse CancelNbCash([FromBody] int DocEntry)
+        {
+            try
+            {
+                var manager = new CashManager();
+                return manager.CancelNbCash(DocEntry, Convert.ToInt32(User.Identity.Name));
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+    
         /// <summary>
         /// 保存
         /// </summary>
@@ -99,7 +139,30 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new CashManager();
-                return manager.GetOpenOrder(request , CurrentUserId);
+                return manager.GetOpenOrder(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取银行水单
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Cash/GetReceipBankResult")]
+        public WebApiResponse GetReceipBank(Cash Entity)
+        {
+            try
+            {
+                var files = System.Configuration.ConfigurationManager.AppSettings["files"].ToString();
+                var folder = System.Web.HttpContext.Current.Request.PhysicalApplicationPath + files;
+                var manager = new CashManager();
+                return manager.GetReceiptBankDoc(Entity, folder);
             }
             catch (Exception ex)
             {

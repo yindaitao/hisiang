@@ -152,7 +152,7 @@ define(['Enumerator', 'PerformanceModel'],
                     try {
 
                         var conds = [
-                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", },
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                         ];
                         var args = {
                             url: "api/Employee/GetRecords",

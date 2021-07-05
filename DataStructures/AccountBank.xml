@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<DataStructure>
+  <TableStructure>
+    <Table  Name="AccountBank" Description="开户行" Type="Simple"  ClassName="AccountBank">
+      <Field Name="Bankname" Description="银行名称" DbType="nvarchar" PSize="255" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Associatedbanknumber" Description="联行号" DbType="nvarchar" PSize="255" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Province" Description="省" DbType="nvarchar" PSize="255" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="City" Description="市" DbType="nvarchar" PSize="255" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Banktype" Description="银行类型" DbType="nvarchar" PSize="255" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="255" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+   </Table>
+  </TableStructure>
+  <ObjectStructure>
+    <Object ObjectType="Simple" ObjectCode="AccountBank" ObjectName="开户行" TableName="AccountBank" NameSpace="AccountBank" IsLog="">
+      <ChildTables>
+      </ChildTables>
+    </Object>
+  </ObjectStructure>
+</DataStructure>

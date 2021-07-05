@@ -22,7 +22,8 @@ var myButtonFileViewModel = function (params) {
         try {
 
             var input = $(element).next();
-
+            input.val("");
+            $(input).unbind("change");
             //input框变化时
             input.change(function (event) {
                 try {

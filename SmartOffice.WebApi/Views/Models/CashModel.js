@@ -1402,7 +1402,69 @@ define([], function () {
 					}
 				}
 			}, self.IsWaitInvoice);
-					
+
+			//收款账户类型
+			self.RecAccType = ko.observable(entity.RecAccType);
+			self.RecAccType.subscribe(function (oldValue) {
+				//todo
+			}, self.RecAccType, "beforeChange");
+			self.RecAccType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.RecAccType);
+
+			//银行交易流水号
+			self.BankSerialNo = ko.observable(entity.BankSerialNo);
+			self.BankSerialNo.subscribe(function (oldValue) {
+				//todo
+			}, self.BankSerialNo, "beforeChange");
+			self.BankSerialNo.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BankSerialNo);
+
+			//是否是同行
+			self.difBank = ko.observable(entity.difBank);
+			self.difBank.subscribe(function (oldValue) {
+				//todo
+			}, self.difBank, "beforeChange");
+			self.difBank.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.difBank);
+
+			//付款次数
+			self.PayCount = ko.observable(entity.PayCount);
+			self.PayCount.subscribe(function (oldValue) {
+				//todo
+			}, self.PayCount, "beforeChange");
+			self.PayCount.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.PayCount);
+
+
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

@@ -68,6 +68,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccountBank\AccountBank.cs" />
+    <Compile Include="AccountBank\IAccountBank.cs" />
     <Compile Include="AccountingCompany\AccountingCompany.cs" />
     <Compile Include="AccountingCompany\AccountingCompanyPaymentTypeLine.cs" />
     <Compile Include="AccountingCompany\AccountingCompanyPaymentTypeLines.cs" />
@@ -98,6 +100,12 @@
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHoliday.cs" />
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLine.cs" />
     <Compile Include="AvailableRemainHoliday\IAvailableRemainHolidayLines.cs" />
+    <Compile Include="BankAccount\BankAccount.cs" />
+    <Compile Include="BankAccount\BankAccountLine.cs" />
+    <Compile Include="BankAccount\BankAccountLines.cs" />
+    <Compile Include="BankAccount\IBankAccount.cs" />
+    <Compile Include="BankAccount\IBankAccountLine.cs" />
+    <Compile Include="BankAccount\IBankAccountLines.cs" />
     <Compile Include="BD_AcctPeriod\BD_AcctPeriod.cs" />
     <Compile Include="BD_AcctPeriod\IBD_AcctPeriod.cs" />
     <Compile Include="BusinessObjectDateField\BusinessObjectDateField.cs" />

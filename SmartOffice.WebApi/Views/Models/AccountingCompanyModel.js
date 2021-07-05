@@ -218,6 +218,7 @@ define([], function () {
 					}
 				}
 			}, self.PaymentDefault);
+			
 
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

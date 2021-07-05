@@ -2,6 +2,36 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //银行及科目
+    emAccountCode: ko.observableArray([
+        { Code: "NBCNY", Value: "100210", Name: "海翔 宁波银行（人民币）(100210)" },
+        { Code: "NBCNYJHX", Value: "100202", Name: "嘉恒翔 宁波银行（人民币）(100202)" },
+        { Code: "NBCNYSJ", Value: "100206", Name: "思捷 宁波银行（人民币）(100206)" },
+        { Code: "NBCNYSH", Value: "100206", Name: "上海 宁波银行（人民币）(100206)" },
+        { Code: "NBUSD", Value: "100211", Name: "海翔 宁波银行（美元）(100211)" },
+        { Code: "NBUSDJHX", Value: "100203", Name: "嘉恒翔 宁波银行（美元）(100203)" },
+        { Code: "NBUSDSJ", Value: "100207", Name: "思捷 宁波银行（美元）(100207)" },
+        { Code: "NBEUR", Value: "100213", Name: "海翔 宁波银行（欧元）(100213)" },
+        { Code: "NBEURJHX", Value: "100204", Name: "嘉恒翔 宁波银行（欧元）(100204)" },
+        { Code: "NBEURSJ", Value: "100209", Name: "思捷 宁波银行（欧元）(100209)" },
+        { Code: "JTCNY", Value: "100201", Name: "交行（人民币）(100201)(除嘉恒翔)" },
+        { Code: "JTUSD", Value: "100202", Name: "交行（外币）(100202)(海翔,思捷,武汉)" },
+        { Code: "JTCNYGZ", Value: "100205", Name: "广州 交行（人民币）(100205)" },
+        { Code: "JTUSDGZ", Value: "100206", Name: "广州 交行（外币）(100206)" },
+        { Code: "JTEUR", Value: "100205", Name: "海翔 交行（欧元）(100205)" },
+        { Code: "JTEURSJ", Value: "100204", Name: "思捷 交行（欧元）(100204)" },
+        { Code: "GSCNYJSJ", Value: "100205", Name: "思捷 工行（人民币）(100205)" },
+        { Code: "GSCNYJHX", Value: "100201", Name: "嘉恒翔 工行（人民币）(100201)" },
+        { Code: "GSCNYSH1", Value: "100202", Name: "上海 工行人民广场支行(100202)" },
+        { Code: "GSCNYSH2", Value: "100203", Name: "上海 工行第一支行(100203)" },
+    ]),
+
+    //收款账户类型
+    emRecAccType: ko.observableArray([
+        { Code: "Company", Value: "C", Name: "对公", },
+        { Code: "Person", Value: "P", Name: "个人", },
+    ]),
+
     //客户阶段
     emMilestone: ko.observableArray([
         { Code: "M01", Value: "M01", Name: "线索", },
@@ -144,7 +174,6 @@ var Enumerator = {
         { Code: "Yes", Value: "Y", Name: "是", },
         { Code: "No", Value: "N", Name: "否", },
     ]),
-
     //
     emNoOrYes: ko.observableArray([
         { Code: "No", Value: "N", Name: "否", },
@@ -762,6 +791,7 @@ var Enumerator = {
         { Code: "Temporary", Value: "T", Name: "代垫、暂支单", },
         { Code: "Other", Value: "O", Name: "其他", },
     ]),
+
     //离职原因
     emTermReason: ko.observableArray([
         { Code: "GRYY", Value: "1", Name: "个人原因", },

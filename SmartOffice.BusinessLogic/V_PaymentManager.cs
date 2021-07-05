@@ -18,5 +18,6 @@ namespace SmartOffice.BusinessLogic
     public class V_PaymentManager : DocumentData<V_Payment>
     {
 
+        
     }
 }

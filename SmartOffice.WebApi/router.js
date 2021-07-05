@@ -78,6 +78,7 @@
         RewardListViewModel: "Views/Reward/RewardListViewModel",
         LeaveJobRequestListViewModel: "Views/LeaveJobRequest/LeaveJobRequestListViewModel",
         EveryUserDayScheduleLogListViewModel: "Views/EveryUserDayScheduleLog/EveryUserDayScheduleLogListViewModel",
+        BankAccount: "Views/BankAccount/BankAccount",
         BD_AcctPeriodListViewModel: "Views/BD_AcctPeriod/BD_AcctPeriodListViewModel",
         FI_AccoListViewModel: "Views/FI_Acco/FI_AccoListViewModel",
         FI_FinModelListViewModel: "Views/FI_FinModel/FI_FinModelListViewModel",
@@ -162,6 +163,7 @@ define([
     'RewardListViewModel',
     'LeaveJobRequestListViewModel',
     'EveryUserDayScheduleLogListViewModel',
+    'BankAccount',
     'BD_AcctPeriodListViewModel',
     'FI_AccoListViewModel',
     'FI_FinModelListViewModel',
@@ -245,6 +247,7 @@ define([
     RewardListViewModel,
     LeaveJobRequestListViewModel,
     EveryUserDayScheduleLogListViewModel,
+    BankAccount,
     BD_AcctPeriodListViewModel,
     FI_AccoListViewModel,
     FI_FinModelListViewModel,
@@ -1278,6 +1281,19 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Cash/CashList.html",
                         factory: CashListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                    break; 
+                case "BankAccount":
+                    //银行对账表
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/BankAccount/BankAccount.html",
+                        factory: BankAccount,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

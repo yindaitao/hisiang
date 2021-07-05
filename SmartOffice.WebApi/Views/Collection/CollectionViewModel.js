@@ -422,7 +422,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                             self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
                                         }
                                     });
-                                     //收款开票模块还没有正式开始使用，所以先注释掉
+                                    //收款开票模块还没有正式开始使用，所以先注释掉
                                     //if (parseInt(self.Collection.Amount()) !== parseInt(self.InvoiceAmount()) && self.Collection.Invoice() === 'Yes') {
                                     //    app.message("收款金额和开票金额不符，请检查");
                                     //    return false;

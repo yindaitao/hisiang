@@ -1,0 +1,201 @@
+﻿require.config({
+    //版本号 => 日期
+    urlArgs: "bust=" + (new Date()).getTime(),
+    paths: {
+        Enumerator: "Common/Enumerator",
+        BankAccountModel: "Views/Models/BankAccountModel",
+    },
+});
+
+define(['Enumerator', 'BankAccountModel'],
+    function (Enumerator, BankAccountModel) {
+        var BankAccountViewModel = function (app, options) {
+            var self = this;
+
+            //模块信息
+            self.myName = "BankAccountInfo";
+
+            //模块Id
+            self.modelId = options.modelId;
+
+            //Model
+            var myBankAccountModel = new BankAccountModel();
+
+            ////有需要保存的数据
+            self.isSave = true;
+
+            self.BankAccount = new myBankAccountModel.BankAccount({});
+
+            self.initialize = function () {
+                try {
+                    CreateNewObject(myBankAccountModel.BankAccount, "", self.BankAccount);
+                    app.loading(false);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+
+            self.closing = function (data, event) {
+                var args = {
+                    modelId: self.modelId,
+                };
+                app.BankAccountClose(args);
+            };
+
+
+            //新对象初始化赋值
+            var CreateNewObject = function (jsModel, data, bindUIModel) {
+                Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
+                bindUIModel.UIStatus("New");
+                bindUIModel.CreatorId(app.user.userId());
+                bindUIModel.Creator(app.user.userName());
+                bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.CompanyId(app.user.company());
+                bindUIModel.CompanyName(app.user.companyname());
+
+                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.Enter(app.user.userName());
+            };
+
+
+            {
+                //导入成功事件
+                self.ImportSuccessEvent = function (file, value) {
+                    if (file.RecordCount > 0) {
+                        toastr.success("导入成功");
+                    } else {
+                        toastr.error(file.data);
+                    }
+                };
+                //先保存BankAccount主表
+                self.ImportEXCEL = function (files, arg2, arg3, arg4) {
+                    try {
+                        app.loading(true);
+                        var curr = self.BankAccount.AccountCode().substring(2,5);
+                        self.BankAccount.Currency(curr);
+                        console.log(self.BankAccount.Currency());
+                        if (Common.Utilities.isEmpty(self.BankAccount.InvCompanyId()) || Common.Utilities.isEmpty(self.BankAccount.AccountCode())) {
+                            app.message("请确认已选择记账公司和银行科目");
+                            app.loading(false);
+                            return;
+                        }
+                        Common.Utilities.upload("/api/BankAccount/ImportEXCEL", files[0], "bankEntity", ko.toJSON(self.BankAccount), function (res) {
+                            if (res.RecordCount >= 1) {
+                                app.message("导入成功，登陆用友系统，检查数据是否同步");
+                            }
+                            else {
+                                app.message(res);
+                            }
+                        }, function (e) {
+                            app.message(e);
+                        });
+                    } catch (e) {
+                        app.loading(false);
+                        app.message(e);
+                    }
+                }
+            }
+
+            //漏斗选择器
+            {
+                /////////////记账公司/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectCompanyEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/AccountingCompany/GetRecords",
+                                isSingle: true,
+                                title: "记账公司",
+                                searchField: "记账公司名称",
+                                primaryKey: "ACName",
+                                init: {
+                                    fields: [
+                                        { name: "ShortName", description: "简称", width: 100 },
+                                        { name: "ACName", description: "记账公司名称", width: 250 },
+                                        { name: "FSType", description: "财务系统", width: 100 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ACCode = ko.observable(entity.ACCode);
+                                    myself.ACName = ko.observable(entity.ACName);
+                                    myself.ShortName = ko.observable(entity.ShortName);
+                                    myself.FSType = ko.observable(entity.FSType);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.InvCompanyId(selectedData.ACCode);
+                                    obj.InvCompanyName(selectedData.ACName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.InvCompanyId(null);
+                                        obj.InvCompanyName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeCompanyEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "ACName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.InvCompanyId(response.data[0].ACCode);
+                                    obj.InvCompanyName(response.data[0].ACName);
+                                } else {
+                                    self.selectCompanyEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+            }
+
+        }
+        return BankAccountViewModel;
+    });

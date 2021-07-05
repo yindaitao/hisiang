@@ -1,0 +1,76 @@
+﻿using MagicBox.Common.WebApi;
+using MagicBox.Log;
+using MagicBox.WebApi;
+using SmartOffice.Models;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+
+namespace SmartOffice.EDI.U8
+{
+    /// <summary>
+    /// 银行信息
+    /// </summary>
+    public class BankAccountController : ApiControllerManager
+    {
+        [HttpPost]
+        [Route("api/BankAccount/CreateBankAccount")]
+        public WebApiResponse CreateBankAccount(BankAccount bankAccount)
+        {
+            try
+            {
+                var conn = ConfigurationManager.ConnectionStrings[bankAccount.InvCompanyId].ConnectionString;
+                var db = MagicBox.Database.DatabaseFactory.CreateDatabase(conn);
+
+                var sql = string.Empty;
+                foreach (var line in bankAccount.BankAccountLines)
+                {
+                    int bd_c = -1;
+                    decimal? mmoney = null;
+                    if (line.Debit == 0)
+                    {
+                        // "借";//方向            填写“借”或“贷”	
+                        bd_c = 1;
+                        mmoney = line.Credit;
+                    }
+                    else
+                    {
+                        bd_c = 0;
+                        mmoney = line.Debit;
+                    }
+                    sql += $@"insert into rp_bankrecp(ddate,ccode,csettle,cn_id,bd_c,mmoney,iflag,ibegin,bdelete,mbalance,cexch_name) 
+                                values('{line.BusinessDate.Value:yyyy-MM-dd}', '{ MagicBox.Common.ConvertEx.GetEnumValue(bankAccount.AccountCode)}', Null, '{line.SerialNum}', {bd_c}, {mmoney}, Null, 2, 0, 0, Null)" + "\r\n";
+
+                }
+                Logger.Writer(sql);
+                try
+                {
+                    var result = db.ExecuteNonQuery(sql);
+                    return new WebApiResponse
+                    {
+                        RecordCount = 1,
+                        data = result.ToString()
+                    };
+                }
+                catch (Exception ex)
+                {
+                    return new WebApiResponse
+                    {
+                        RecordCount = 0,
+                        data = ex.Message
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+
+            }
+        }
+
+    }
+}

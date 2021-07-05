@@ -143,9 +143,49 @@ define(['Enumerator', 'EmployeeModel'],
                                         console.log(time + "..." + self.Employee.ComapnyAge());
                                     }
                                 }
-
                                 // }
+                                //计算年龄
+                                if (!Common.Utilities.isEmpty(self.Employee.Birthday())) {
+                                    var strBirthdayArr = self.Employee.Birthday().split("-");
+                                    var birthYear = strBirthdayArr[0];
+                                    var birthMonth = strBirthdayArr[1];
+                                    var birthDay = strBirthdayArr[2];
 
+                                    var d = new Date();
+                                    var nowYear = d.getFullYear();
+                                    var nowMonth = d.getMonth() + 1;
+                                    var nowDay = d.getDate();
+
+                                    if (nowYear === birthYear) {
+                                        self.Employee.Age(0);//同年 则为0岁
+                                    }
+                                    else {
+                                        var ageDiff = nowYear - birthYear; //年之差
+                                        if (ageDiff > 0) {
+                                            if (nowMonth === birthMonth) {
+                                                var dayDiff = nowDay - birthDay;//日之差
+                                                if (dayDiff < 0) {
+                                                    self.Employee.Age(ageDiff - 1);
+                                                }
+                                                else {
+                                                    self.Employee.Age(ageDiff);
+                                                }
+                                            }
+                                            else {
+                                                var monthDiff = nowMonth - birthMonth;//月之差
+                                                if (monthDiff < 0) {
+                                                    self.Employee.Age(ageDiff - 1);
+                                                }
+                                                else {
+                                                    self.Employee.Age(ageDiff);
+                                                }
+                                            }
+                                        }
+                                        else {
+                                            self.Employee.Age(0);
+                                        }
+                                    }
+                                }
                             });
                         }
 
@@ -722,6 +762,75 @@ define(['Enumerator', 'EmployeeModel'],
                     }
                 }
 
+                {
+                    //汇报对象
+                    self.selectBankEvent = function (obj, conditions) {
+                        try {
+                            var args = {
+                                url: "api/AccountBank/GetRecords",
+                                isSingle: true,
+                                title: "开户行",
+                                searchField: "开户行",
+                                primaryKey: "BankName",
+                                init: {
+                                    fields: [
+                                        { name: "BankName", description: "开户行", width: 280 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.BankName = ko.observable(entity.BankName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.BankName(selectedData.BankName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeBankEvent = function (obj, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/AccountBank/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.BankName(response.data[0].BankName);
+                                } else {
+                                    self.selectBankEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.BankName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
                 /////////////用户编码/////////////////////////////////////////////////////////
                 {
                     //用户编码

@@ -1274,7 +1274,16 @@
                                                     <label class="control-label">开户行</label>
                                                 </div>
                                                 <div class="col-sm-9">
-                                                    <input class="form-control input-text input-xs" type="text" placeholder="开户行" data-bind="value:Employee.BankName,valueUpdate:'afterkeydown'" />
+                                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="开户行" data-bind="value:Employee.BankName,valueUpdate:'afterkeydown'" />-->
+
+                                                    <div class="input-class" data-bind="">
+                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:Employee.BankName
+                                                               ,bindTitle:'开户行'
+                                                               ,selectEvent:selectBankEvent.bind(Employee,Employee,null)
+                                                               ,changedEvent:changeBankEvent.bind(Employee,Employee,null)">
+                                                        </my-inputselectbox>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="col-sm-2">
