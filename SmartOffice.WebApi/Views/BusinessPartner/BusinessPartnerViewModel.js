@@ -509,7 +509,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                         try {
                             app.loading(true);
                             var conditions = [
-                                { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value }
+                                { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: obj.Bank() }
                             ];
                             //获取执行人
                             var criteria = {
@@ -525,7 +525,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                                     obj.Bank(response.data[0].BankName);
                                 } else {
                                     self.selectBankEvent(obj, conditions);
-                                } selectBankEvent
+                                } 
                             } else {
                                 obj.Bank(null);
                                 app.message("您输入的值不存在，请重新输入");
