@@ -100,6 +100,12 @@
 
 
       <Field Name="Attachment" Description="附件" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+     <Field Name="ReceiveMsg" Description="确认提醒" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="ReceiveMsg" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
     </Table>
   </TableStructure>
   <ObjectStructure>

@@ -641,6 +641,21 @@ define([], function () {
 				}
 			}, self.Attachment);
 
+			//是否接收提醒
+			self.ReceiveMsg = ko.observable(entity.ReceiveMsg);
+			self.ReceiveMsg.subscribe(function (oldValue) {
+				//todo
+			}, self.ReceiveMsg, "beforeChange");
+			self.ReceiveMsg.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ReceiveMsg);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {
