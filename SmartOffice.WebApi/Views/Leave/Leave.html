@@ -64,13 +64,13 @@
                                     </div>
                                 </div>
                                 <!--<div class="col-sm-6 text-right">
-                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsChangeShifts'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:Leave.IsChangeShifts
-                                                      ,bindTitle:'是否加班倒休'
-                                                      ,bindClick:IsChangeShiftsChecked.bind($element,$context)">
-                                    </my-inputcheckbox>
-                                </div>-->
+            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsChangeShifts'
+                              ,bindTrueValue:'Yes'
+                              ,bindField:Leave.IsChangeShifts
+                              ,bindTitle:'是否加班倒休'
+                              ,bindClick:IsChangeShiftsChecked.bind($element,$context)">
+            </my-inputcheckbox>
+        </div>-->
                             </div>
                             <div class="row">
                                 <div class="col-sm-2">
@@ -181,12 +181,25 @@
                                 </div>
                                 <div class="col-sm-9">
                                     <div class="input-class">
-                                        <textarea class="form-control input-xs" rows="4" data-bind="value:Leave.Cause,valueUpdate:'afterkeydown'" placeholder="请假事由"></textarea>
+                                        <textarea class="form-control" rows="4" data-bind="value:Leave.Cause,valueUpdate:'afterkeydown'" placeholder="请假事由"></textarea>
                                     </div>
                                 </div>
 
                             </div>
+                            <!-- ko if:Leave.Attachment()!=="" && Leave.Attachment()!== null -->
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">附件查看</label>
+                                </div>
+                                <div class="col-sm-9">
+                                    <div class="input-class">
+                                        <!--<img class="form-control input-xs" src='/ImagesBox/20200211204532.jpg' rows="8" placeholder="请假事由"></img>-->
+                                        <img class="chat-user-icon" data-bind="attr:{src:Leave.Attachment}" alt="..." style="max-height:30%;max-width:100%;border-radius:50%;border:1px solid #808080;">
+                                    </div>
+                                </div>
 
+                            </div>
+                            <!--/ko-->
                             <div class="row">
                                 <div class="col-sm-2">
                                     <div class="col-sm-5">
