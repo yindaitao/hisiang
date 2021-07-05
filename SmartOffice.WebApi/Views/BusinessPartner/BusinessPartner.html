@@ -185,7 +185,7 @@
                                                                     <tr>
                                                                         <th width="30">序号</th>
                                                                         <th width="100">简码</th>
-                                                                        <th width="120">开户银行</th>
+                                                                        <th width="165">开户银行</th>
                                                                         <th width="80">开户名</th>
                                                                         <th width="100">账号</th>
                                                                         <th width="100">币种</th>
@@ -201,8 +201,13 @@
                                                                         <td width="100">
                                                                             <input type="text" class="input-xs" data-bind="value:Name,valueUpdate:'afterkeydown'" />
                                                                         </td>
-                                                                        <td width="120">
-                                                                            <input type="text" class="input-xs" data-bind="value:Bank,valueUpdate:'afterkeydown'" />
+                                                                        <td width="165">
+                                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                                   ,bindField:Bank
+                                                                                   ,bindTitle:'开户行'
+                                                                                   ,selectEvent:$parent.selectBankEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeBankEvent.bind($data,$data,null)">
+                                                                            </my-inputselectbox>
                                                                         </td>
                                                                         <td width="100">
                                                                             <input type="text" class="input-xs" data-bind="value:AccountName,valueUpdate:'afterkeydown'" />

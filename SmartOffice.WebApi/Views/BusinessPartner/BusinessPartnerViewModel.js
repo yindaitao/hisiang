@@ -468,6 +468,78 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                         }
                     };
                 }
+
+                {
+                    //汇报对象
+                    self.selectBankEvent = function (obj, conditions) {
+                        try {
+                            var args = {
+                                url: "api/AccountBank/GetRecords",
+                                isSingle: true,
+                                title: "开户行",
+                                searchField: "开户行",
+                                primaryKey: "BankName",
+                                init: {
+                                    fields: [
+                                        { name: "BankName", description: "开户行", width: 280 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.BankName = ko.observable(entity.BankName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.Bank(selectedData.BankName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeBankEvent = function (obj, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/AccountBank/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.Bank(response.data[0].BankName);
+                                } else {
+                                    self.selectBankEvent(obj, conditions);
+                                } selectBankEvent
+                            } else {
+                                obj.Bank(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+
             }
 
         };
