@@ -693,7 +693,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     //水单上传文件
                     self.uploadComplatedEvent = function (fileObject) {
                         try {
-                            obj.Attachments(fileObject[0].filePath);
+                            self.Payment.Attachments(fileObject[0].filePath);
                         } catch (e) {
                             app.message(e);
                         }
