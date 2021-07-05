@@ -16,16 +16,19 @@
                 <div class="viewform-body small">
                     <div class="StaffContract-frame">
                         <div class="row">
-                            <div class="col-sm-6">
+                            <div class="col-sm-7">
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave()">保 存</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:copyEvent,enable:isSave()===false&&StaffContract.UIStatus()!=='New'">复制</button>
+                                <!-- ko if:StaffContract.ReceiveMsg()==='No'-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:ReceiveEvent,enable:isSave()===false">提醒确认</button>
+                                <!-- /ko -->
                                 <!-- ko if:StaffContract.Approve()==='No'||Common.Utilities.isEmpty(StaffContract.Approve())||(StaffContract.Approve()==='Yes'&&StaffContract.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
                                 <!-- /ko -->
                             </div>
-                            <div class="col-sm-6 text-right">
+                            <div class="col-sm-5 text-right">
                                 <!-- ko if:StaffContract.Approve()==='Yes'&&StaffContract.ApproveStatus()==='Pending'-->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
