@@ -214,11 +214,11 @@ define(['Enumerator', 'StaffContractModel'],
                         app.message(e);
                     }
                 }
-                //确认提醒
+                //确认提醒 点击设置未已确认状态
                 self.ReceiveEvent = function () {
                     try {
                         app.loading(true);
-                        self.StaffContract.ReceiveMsg("Yes");
+                        self.StaffContract.IsReceive("Yes");
                         Common.Utilities.ajax("api/StaffContract/Save", ko.toJSON(self.StaffContract),
                             //执行成功
                             function (response) {

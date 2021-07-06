@@ -438,11 +438,11 @@ namespace SmartOffice.Models
         /// 确认消息
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "ReceiveMsg", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo ReceiveMsg
+        [PropertyMapping(FieldName = "IsReceive", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsReceive
         {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("ReceiveMsg"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("ReceiveMsg", value); }
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsReceive"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsReceive", value); }
         }
         /// <summary>
         /// UI状态

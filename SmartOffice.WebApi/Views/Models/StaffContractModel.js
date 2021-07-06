@@ -545,7 +545,7 @@ define([], function () {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
 						self.Status(true);
-						self.ReceiveMsg("No");
+						self.IsReceive("No");
 						myModel.Status(true);
 					}
 				}
@@ -642,11 +642,11 @@ define([], function () {
 			}, self.Attachment);
 
 			//是否接收提醒
-			self.ReceiveMsg = ko.observable(entity.ReceiveMsg);
-			self.ReceiveMsg.subscribe(function (oldValue) {
+			self.IsReceive = ko.observable(entity.IsReceive);
+			self.IsReceive.subscribe(function (oldValue) {
 				//todo
-			}, self.ReceiveMsg, "beforeChange");
-			self.ReceiveMsg.subscribe(function (newValue) {
+			}, self.IsReceive, "beforeChange");
+			self.IsReceive.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original") {
 						self.UIStatus("Modify");
@@ -654,7 +654,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.ReceiveMsg);
+			}, self.IsReceive);
 
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

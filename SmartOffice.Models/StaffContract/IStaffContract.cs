@@ -133,7 +133,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 确认接收
         /// </summary>
-        Enumerator.emYesOrNo ReceiveMsg { get; set; }
+        Enumerator.emYesOrNo IsReceive { get; set; }
 
         #endregion
         #region Collection
