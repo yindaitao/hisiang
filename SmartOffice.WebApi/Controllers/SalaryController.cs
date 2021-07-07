@@ -164,7 +164,7 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new SalaryManager();
                 var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
-                return manager.GetSalaryDetailByAccountingCompany(CurrentUserId, entity.solution, entity.date, entity.keyvalue, entity.InvCompanyId, entity.SalaryType);
+                return manager.GetSalaryDetailByAccountingCompany(CurrentUserId, entity.solution, entity.date, entity.keyvalue, entity.InvCompanyId, entity.SalaryType, entity.SalarySolutionId);
             }
             catch (Exception ex)
             {
@@ -617,6 +617,7 @@ namespace SmartOffice.WebApi.Controllers
         public string keyvalue { get; set; }
         public string InvCompanyId { get; set; }
         public string SalaryType { get; set; }
+        public string SalarySolutionId { get; set; }
     }
 
     public class RemarkDetailParam
