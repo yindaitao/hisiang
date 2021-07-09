@@ -20,7 +20,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave()">保 存</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:copyEvent,enable:isSave()===false&&StaffContract.UIStatus()!=='New'">复制</button>
-                                <!-- ko if:StaffContract.ReceiveMsg()==='No'-->
+                                <!-- ko if:StaffContract.IsReceive()==='No'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:ReceiveEvent,enable:isSave()===false">提醒确认</button>
                                 <!-- /ko -->
                                 <!-- ko if:StaffContract.Approve()==='No'||Common.Utilities.isEmpty(StaffContract.Approve())||(StaffContract.Approve()==='Yes'&&StaffContract.ApproveStatus()==='Rejected')-->
