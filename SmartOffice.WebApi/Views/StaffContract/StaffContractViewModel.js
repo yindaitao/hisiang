@@ -214,6 +214,41 @@ define(['Enumerator', 'StaffContractModel'],
                         app.message(e);
                     }
                 }
+                //确认提醒 点击设置未已确认状态
+                self.ReceiveEvent = function () {
+                    try {
+                        app.loading(true);
+                        self.StaffContract.IsReceive("Yes");
+                        Common.Utilities.ajax("api/StaffContract/Save", ko.toJSON(self.StaffContract),
+                            //执行成功
+                            function (response) {
+                                if (response.RecordCount >= 1) {
+                                    dataloading(response.data.DocEntry);
+                                    if (options.Method === "Search") {
+                                        if (options.callback) {
+                                            options.callback();
+                                        }
+                                    }
+                                    else {
+                                        options.Models.splice(0, 0, new myModel.StaffContract(response.data));
+                                        self.isSave(false);
+                                    }
+                                    toastr.success('确认成功!');
+                                    app.loading(false);
+                                }
+                                else {
+                                    app.message(response.data);
+                                }
+                            },
+                            //执行错误
+                            function (e) {
+                                app.message(e);
+                            }
+                        );
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
 
                 //提交审批
                 self.submitApproveEvent = function () {

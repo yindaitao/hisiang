@@ -175,10 +175,19 @@ namespace SmartOffice.Models
         /// 行参考5
         /// </summary>
         System.String  LineRef5 { get; set; }
-        
+
+        /// <summary>
+        /// 结算方式
+        /// </summary>
+        System.String SettType { get; set; }
+        /// <summary>
+        /// 结算方式名称
+        /// </summary>
+        System.String SettTypeName { get; set; }
         #endregion
+
         #region Collection
-		
+
         #endregion
     }
 }

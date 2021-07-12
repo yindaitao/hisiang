@@ -64,13 +64,13 @@
                                     </div>
                                 </div>
                                 <!--<div class="col-sm-6 text-right">
-                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsChangeShifts'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:Leave.IsChangeShifts
-                                                      ,bindTitle:'是否加班倒休'
-                                                      ,bindClick:IsChangeShiftsChecked.bind($element,$context)">
-                                    </my-inputcheckbox>
-                                </div>-->
+            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsChangeShifts'
+                              ,bindTrueValue:'Yes'
+                              ,bindField:Leave.IsChangeShifts
+                              ,bindTitle:'是否加班倒休'
+                              ,bindClick:IsChangeShiftsChecked.bind($element,$context)">
+            </my-inputcheckbox>
+        </div>-->
                             </div>
                             <div class="row">
                                 <div class="col-sm-2">
@@ -181,12 +181,32 @@
                                 </div>
                                 <div class="col-sm-9">
                                     <div class="input-class">
-                                        <textarea class="form-control input-xs" rows="4" data-bind="value:Leave.Cause,valueUpdate:'afterkeydown'" placeholder="请假事由"></textarea>
+                                        <textarea class="form-control" rows="4" data-bind="value:Leave.Cause,valueUpdate:'afterkeydown'" placeholder="请假事由"></textarea>
                                     </div>
                                 </div>
-
                             </div>
-
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">文件上传</label>
+                                </div>
+                                <div class="col-sm-2 Bankreceipt" data-bind="visible:Common.Utilities.isEmpty(Leave.Attachment())">
+                                    <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'},visible:Common.Utilities.isEmpty(Leave.Attachment())"
+                                               params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'文件上传'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                    </my-upload>
+                                </div>
+                                <div data-bind="visible:Common.Utilities.isEmpty(Leave.Attachment())===false">
+                                    <div class="col-sm-4 Bankreceipt">
+                                        <my-fileuri data-bind="visible:Common.Utilities.isEmpty(Leave.Attachment())===false"
+                                                    params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:'文件查看',
+                                                                                                bindFilePath:Leave.Attachment">
+                                        </my-fileuri>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="row">
                                 <div class="col-sm-2">
                                     <div class="col-sm-5">

@@ -122,6 +122,10 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
             self.currentInvCompanyId = ko.observable("");
             self.currentInvCompanyName = ko.observable("");
 
+            //薪酬方案
+            self.SalarySolutionName = ko.observable("");
+            self.SalarySolutionId = ko.observable("");
+
             //记账公司
             self.currentInvCompanyIdSS = ko.observable("");
             self.currentInvCompanyNameSS = ko.observable("");
@@ -200,7 +204,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         var hheader = $("#" + self.modelId + "-StatusPanelRow").height();
                         var hfooter = $("#" + self.modelId + "-ToolBarPanelRow").height();
                         $("#" + self.modelId + "-jgridTableBody").setGridHeight(h1 - hheader - hfooter - 66);
-                        $("#" + self.modelId + "-jgridTableBody").setGridWidth($("#" + self.modelId + "Form").width() - 22);
+                        $("#" + self.modelId + "-jgridTableBody").setGridWidth($("#" + self.modelId + "Form").width() - 25);
                     });
                 } catch (e) {
                     app.message(e);
@@ -230,6 +234,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 //}
                                 else if (item.Name === '私人记账') {
                                     colModels.push({ name: '私人记账', index: '私人记账', width: 80, align: "center", frozen: true, source: { Code: "私人记账", Name: "私人记账", emType: "No", emName: "", IsSEDatetime: 'No' } });
+                                }
+                                else if (item.Name === '薪酬方案') {
+                                    colModels.push({ name: '薪酬方案', index: '薪酬方案', width: 118, align: "center", frozen: true, source: { Code: "薪酬方案", Name: "薪酬方案", emType: "No", emName: "", IsSEDatetime: 'No' } });
                                 }
                                 else if (item.Name === '工号' || item.Name === '部门' || item.Name === '记账公司' || item.Name === '记账人' || item.Name === '公司') {
                                     colModels.push({ name: item.Name, index: item.Name, width: 80, align: "center", frozen: true, hidden: true, source: { Code: item.Name, Name: item.Name, emType: "No", emName: "", IsSEDatetime: 'No' } });
@@ -267,6 +274,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         cols = [
                             { name: '员工', index: '员工', width: 60, frozen: true },
                             { name: '部门名称', index: '部门名称', width: 118, frozen: true },
+                            { name: '薪酬方案', index: '薪酬方案', width: 118, frozen: true },
                             { name: '私人记账', index: '私人记账', width: 80, align: "center", frozen: true }
                         ];
                         data = [];
@@ -285,7 +293,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         rownumbers: true,
                         shrinkToFit: false,
                         gridview: true,
-                        multiselect: false,
+                        multiselect: true,
                         autoScroll: false,
                         altRows: true,//隔行换色
                         footerrow: true,
@@ -307,8 +315,11 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     else if (Name === '部门名称') {
                                         _row[Name] = "";
                                     }
-                                    else if (Name === '私人记账') {
+                                    else if (Name === '薪酬方案') {
                                         _row[Name] = "合计:";
+                                    }
+                                    else if (Name === '私人记账') {
+                                        _row[Name] = "";
                                     }
                                     else if (Name === '工号' || Name === '部门' || Name === '记账公司' || Name === '记账人' || Name === '备注' || Name === '公司') {
                                         //colModels.push({ name: item.Name, index: item.Name, width: 80, align: "center", frozen: true, hidden: true });
@@ -350,7 +361,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     var obj = {
                         InvCompanyId: self.currentInvCompanyId(),
                         date: self.currentYearMonth(),
-                        SalaryType: self.currentSalaryType()
+                        SalaryType: self.currentSalaryType(),
+                        SalarySolutionId: self.SalarySolutionId()
+
                     };
                     self.GetRecordsList(obj); //重新载入 
                 };
@@ -427,13 +440,15 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             toastr.warning("请选择记账公司");
                             return false;
                         }
+                        
                         //获取薪资状态表数据
                         getSalaryStatusData(value);
 
                         var obj = {
                             InvCompanyId: self.currentInvCompanyId(),
                             date: value,
-                            SalaryType: self.currentSalaryType()
+                            SalaryType: self.currentSalaryType(),
+                            SalarySolutionId: self.SalarySolutionId()
                         };
                         app.loading(true);
                         self.GetRecordsList(obj);
@@ -569,7 +584,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             InvCompanyId: self.currentInvCompanyId(),
                             date: self.currentYearMonth(),
                             SalaryType: self.currentSalaryType(),
-                            keyvalue: self.KeyValue()
+                            keyvalue: self.KeyValue(),
+                            SalarySolutionId: self.SalarySolutionId()
                         };
                         self.GetRecordsList(obj);
 
@@ -813,6 +829,16 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 self.editSomebodySalaryEvent = function myfunction() {
                     try {
                         app.loading(true);
+
+                        
+                        //var ids = $("#" + self.modelId + "-jgridTableBody").jqGrid("getGridParam", "selarrrow");
+
+                        //if (ids.length > 1) {
+                        //    toastr.warning("请按个人进行查看");
+                        //    app.loading(false);
+                        //    return false;
+                        //}
+
                         var args = {
                             app: app,
                             modelForm: true,
@@ -1435,7 +1461,12 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 /*打开普通报销-开始*/
                                 //打开原始单据
                                 var AimArrData = []; var AimArrData1 = []; var RemarksText = ""; var RemarksText1 = "";
-                                self.results().forEach(function (item, index) {
+                                //self.results().forEach(function (item, index) {
+                                    var ids = $("#" + self.modelId + "-jgridTableBody").jqGrid("getGridParam", "selarrrow");
+                                    //遍历访问这个集合
+                                    $(ids).each(function (index, id) {
+                                        var item = $("#" + self.modelId + "-jgridTableBody").jqGrid('getRowData', id);
+                                        
                                     if (item["私人记账"] === "否") {
                                         var newItem = {};
                                         ko.utils.arrayForEach([selectedData], function (_item, _index) {
@@ -1493,6 +1524,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                         }
                                     }
                                     //}
+
                                 });
                                 if (AimArrData.length <= 0 && AimArrData1.length <= 0) {
                                     toastr.error("没有可分摊数据");
@@ -2106,7 +2138,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     var obj = {
                                         InvCompanyId: self.currentInvCompanyId(),
                                         date: self.currentYearMonth(),
-                                        SalaryType: self.currentSalaryType()
+                                        SalaryType: self.currentSalaryType(),
+                                        SalarySolutionId: self.SalarySolutionId()
                                     };
                                     self.GetRecordsList(obj);
                                     //报表没有参数
@@ -2177,7 +2210,121 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     }
                 };
             }
+            /////////////选择薪酬方案/////////////////////////////////////////////////////////
+            {
+                //薪酬方案
+                self.selectSalarySolutionEvent = function (obj, conditions) {
+                    try {
+                        var conds = [
+                            { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                        ];
+                        if (conditions) {
+                            conds = conditions;
+                        }
+                        var args = {
+                            url: "api/SalarySolution/GetRecordsByAuthor",
+                            isSingle: true,
+                            title: "薪酬方案",
+                            searchField: "薪酬方案名称",
+                            primaryKey: "ACName",
+                            init: {
+                                fields: [
+                                    { name: "Code", description: "序号", width: 100 },
+                                    { name: "Name", description: "薪酬方案名称", width: 300 }
+                                ]
+                            },
+                            model: function (entity) {
+                                var myself = this;
+                                myself.Choosed = ko.observable(false);
+                                myself.Code = ko.observable(entity.DocEntry);
+                                myself.Name = ko.observable(entity.SolutionName);
+                            },
+                            searchCriteria: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds
+                            },
+                            selectedCallBack: function (selectedData) {
+                                self.SalarySolutionName(selectedData.Name);
+                                self.SalarySolutionId(selectedData.Code);
+                                if (Common.Utilities.isEmpty(self.currentYearMonth()) === false) {
+                                    self.fields([]);
+                                    self.results([]);
 
+                                    var obj = {
+                                        InvCompanyId: self.currentInvCompanyId(),
+                                        date: self.currentYearMonth(),
+                                        SalaryType: self.currentSalaryType(),
+                                        SalarySolutionId: self.SalarySolutionId()
+                                    };
+                                    self.GetRecordsList(obj);
+                                    //报表没有参数
+                                    /*var args = {
+                                        url: "api/Salary/GetSalaryDetailByAccountingCompany",
+                                        type: "POST",
+                                        dataType: "json",
+                                        contentType: "application/json",
+                                        data: JSON.stringify(obj),
+                                        issum: true
+                                    };
+                                    self.SalaryGridView.dataLoading(args);*/
+                                    //self.CalcSumNum();
+                                }
+                            },
+                            noSelectedValueCallBack: function () {
+                                if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    self.SalarySolutionId(null);
+                                    self.SalarySolutionName(null);
+                                }
+                            }
+                        };
+                        Common.ChooseFormList.show(app, args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //值改变时触发
+                self.changeSalarySolutionEvent = function (obj, value) {
+                    try {
+                        if (Common.Utilities.isEmpty(value)) {
+                            self.SalarySolutionId(null);
+                            self.SalarySolutionName(null);
+                            return;
+                        }
+                        app.loading(true);
+                        var conditions = [
+                            { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                            { FieldName: "SolutionName", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND"}
+                        ];
+                        //获取执行人
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conditions,
+                            },
+                        };
+                        var response = Common.Utilities.ajaxAsync("api/SalarySolution/GetRecordsByAuthor", criteria);
+                        if (response.RecordCount >= 1) {
+                            if (response.RecordCount === 1) {
+                                self.SalarySolutionId(response.data[0].DocEntry);
+                                self.SalarySolutionName(response.data[0].SolutionName);
+                            } else {
+                                self.selectSalarySolutionEvent(null, conditions);
+                            }
+                        } else {
+                            self.SalarySolutionId(null);
+                            self.SalarySolutionName(null);
+                            app.message("您输入的值不存在，请重新输入");
+                        }
+                    }
+                    catch (e) {
+                        app.message(e);
+                    } finally {
+                        app.loading(false);
+                    }
+                };
+            }
             /////////////选择所属记账公司-发送工资条用/////////////////////////////////////////////////////////
             {
                 //记账公司

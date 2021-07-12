@@ -433,7 +433,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Attachment"); }
             set { this.SetPropertyValue<System.String>("Attachment", value); }
         }
-        
+
+        /// <summary>
+        /// 确认消息
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsReceive", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsReceive
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsReceive"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsReceive", value); }
+        }
         /// <summary>
         /// UI状态
         /// </summary>

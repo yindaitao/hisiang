@@ -23,13 +23,13 @@ namespace SmartOffice.BusinessLogic
             try
             {
                 var parser = new BusinessObjectParser();
-                var cril = MagicBoxSystemUtilities.AdpaterCriteria(request);
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "ACCode";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = cril.Conditions[0].ConditionValue;
-                con.Relationship = Relationship.AND;
+                var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                //var cri = new Criteria();
+                //var con = cri.Conditions.New();
+                //con.FieldName = "ACCode";
+                //con.Operation = emOperateSymbol.EQUAL;
+                //con.ConditionValue = cril.Conditions[0].ConditionValue;
+                //con.Relationship = Relationship.AND;
                 var result = parser.Search<AccountingCompanyPaymentTypeLine>(cri);
 
                 if (!result.ResultFlag)

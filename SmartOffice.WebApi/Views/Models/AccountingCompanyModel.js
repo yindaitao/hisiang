@@ -188,7 +188,38 @@ define([], function () {
 					}
 				}
 			}, self.PaymentTypeName);
-					
+
+			//收入默认
+			self.CollectionDefault = ko.observable(entity.CollectionDefault);
+			self.CollectionDefault.subscribe(function (oldValue) {
+				//todo
+			}, self.CollectionDefault, "beforeChange");
+			self.CollectionDefault.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CollectionDefault);
+
+			//支出默认
+			self.PaymentDefault = ko.observable(entity.PaymentDefault);
+			self.PaymentDefault.subscribe(function (oldValue) {
+				//todo
+			}, self.PaymentDefault, "beforeChange");
+			self.PaymentDefault.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.PaymentDefault);
+			
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

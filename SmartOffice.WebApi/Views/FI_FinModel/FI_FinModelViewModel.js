@@ -1387,6 +1387,100 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 app.message(e);
                             }
                         };
+
+                        //结算方式
+                        self.selectLineSettTypeEvent = function (line, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "ACCode", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "AND"},
+
+                                ];
+                                if (conditions) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/AccountingCompany/GetPaymentList",
+                                    isSingle: true,
+                                    title: "科目",
+                                    searchField: "代码",
+                                    primaryKey: "Code",
+                                    init: {
+                                        fields: [
+                                            { name: "PaymentTypeCode", description: "支付方式编码", width: 110 },
+                                            { name: "PaymentTypeName", description: "支付方式名称", width: 110 }
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.PaymentTypeCode = ko.observable(entity.PaymentTypeCode);
+                                        myself.PaymentTypeName = ko.observable(entity.PaymentTypeName);
+                                       
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        line.SettType(selectedData.PaymentTypeCode);
+                                        line.SettTypeName(selectedData.PaymentTypeName);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            line.SettType(null);
+                                            line.SettTypeName(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+
+                        //值改变时触发
+                        self.changeLineSettTypeEvent = function (line, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    line.SettType(null);
+                                    line.SettTypeName(null);
+                                    return;
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "ACCode", Operation: "EQUAL", ConditionValue: self.FI_FinModel.InvCompanyId(), Relationship: "AND" },
+
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions,
+                                    },
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetPaymentList", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        line.SettType(response.data[0].PaymentTypeCode);
+                                        line.SettTypeName(response.data[0].PaymentTypeName);
+                                    } else {
+                                        self.selectLineSettTypeEvent(line, conditions);
+                                    }
+                                } else {
+                                    line.SettType(null);
+                                    line.SettTypeName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        }
+
                     }
                     /////////////行 金额///////////////////////////////////////////////////////
                     {

@@ -412,7 +412,20 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                     line.BillDate(self.BillDate());
                 }
             }
-
+            //键盘输入
+            //金额
+            {
+                self.AmountViewBlur = function (data, e) {
+                    console.log(data.Credit())  
+                    if (data.Credit() === "") {
+                        data.Credit(0);
+                    }
+                    if (data.Debit() === "") {
+                        data.Debit(0);
+                    }
+                    return true;
+                }
+            }
 
 
 
