@@ -1460,13 +1460,15 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             selectedCallBack: function (selectedData) {
                                 /*打开普通报销-开始*/
                                 //打开原始单据
-                                var AimArrData = []; var AimArrData1 = []; var RemarksText = ""; var RemarksText1 = "";
+                                var AimArrData = []; var AimArrData1 = []; var RemarksText = ""; var RemarksText1 = ""; var spliceID = "";
+
                                 //self.results().forEach(function (item, index) {
                                     var ids = $("#" + self.modelId + "-jgridTableBody").jqGrid("getGridParam", "selarrrow");
                                     //遍历访问这个集合
                                     $(ids).each(function (index, id) {
                                         var item = $("#" + self.modelId + "-jgridTableBody").jqGrid('getRowData', id);
-                                        
+                                        spliceID+="," +item["工号"];
+
                                     if (item["私人记账"] === "否") {
                                         var newItem = {};
                                         ko.utils.arrayForEach([selectedData], function (_item, _index) {
@@ -1597,7 +1599,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 RemarksText1 = "【" + self.currentYearMonth() + FYType + "】";// + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
                                 try {
                                     app.loading(true);
-                                    self.selectInvCompanyNew(obj, AimArrData, AimArrData1, RemarksText, RemarksText1, CTCode, CTName, RTCode, RTName, Type, selectedData.IsRemarkDetail, selectedData.FieldCode);
+                                    self.selectInvCompanyNew(obj, AimArrData, AimArrData1, RemarksText, RemarksText1, CTCode, CTName, RTCode, RTName, Type, selectedData.IsRemarkDetail, selectedData.FieldCode, spliceID);
                                     return false;
 
                                 } catch (e) {
@@ -1691,7 +1693,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                                 /*拆分备注明细*/
                                                 var detailRemark = "";
                                                 if (IsRemarkDetail === "Yes") {
-                                                    var retRD = Common.Utilities.ajaxAsync("api/Salary/GetRemarkDetail", { SolutionId: self.currentSolutionId(), Year: self.currentYearMonth().toString().split('-')[0], Month: self.currentYearMonth().toString().split('-')[1], CompanyId: app.user.company(), InvCompanyId: Arr[0]["记账公司"], FieldCode: FieldCode });
+                                                    var retRD = Common.Utilities.ajaxAsync("api/Salary/GetRemarkDetail", { SolutionId: self.currentSolutionId(), Year: self.currentYearMonth().toString().split('-')[0], Month: self.currentYearMonth().toString().split('-')[1], CompanyId: app.user.company(), InvCompanyId: Arr[0]["记账公司"], FieldCode: FieldCode, spliceID });
                                                     if (retRD.RecordCount > 0) {
                                                         detailRemark = retRD.data.NormalRemark;
                                                     }
@@ -1732,7 +1734,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                                 /*拆分备注明细*/
                                                 detailRemark = "";
                                                 if (IsRemarkDetail === "Yes") {
-                                                    var retRD1 = Common.Utilities.ajaxAsync("api/Salary/GetRemarkDetail", { SolutionId: self.currentSolutionId(), Year: self.currentYearMonth().toString().split('-')[0], Month: self.currentYearMonth().toString().split('-')[1], CompanyId: app.user.company(), InvCompanyId: Arr[0]["记账公司"], FieldCode: FieldCode });
+                                                    var retRD1 = Common.Utilities.ajaxAsync("api/Salary/GetRemarkDetail", { SolutionId: self.currentSolutionId(), Year: self.currentYearMonth().toString().split('-')[0], Month: self.currentYearMonth().toString().split('-')[1], CompanyId: app.user.company(), InvCompanyId: Arr[0]["记账公司"], FieldCode: FieldCode, spliceID});
                                                     if (retRD1.RecordCount > 0) {
                                                         detailRemark = retRD1.data.PrivateRemark;
                                                     }
@@ -1821,7 +1823,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 };
 
                 //跳过选择记账公司(2.0)
-                self.selectInvCompanyNew = function (obj, AimArrData, AimArrData1, RemarksText, RemarksText1, CTCode, CTName, RTCode, RTName, Type, IsRemarkDetail, FieldCode) {
+                self.selectInvCompanyNew = function (obj, AimArrData, AimArrData1, RemarksText, RemarksText1, CTCode, CTName, RTCode, RTName, Type, IsRemarkDetail, FieldCode, spliceID) {
                     try {
                         var RequestRemark = ""; var Arr = [];
                         RequestRemark = "";
@@ -1838,7 +1840,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 /*拆分备注明细*/
                                 var detailRemark = "";
                                 if (IsRemarkDetail === "Yes") {
-                                    var retRD = Common.Utilities.ajaxAsync("api/Salary/GetRemarkDetail", { SolutionId: "", Year: self.currentYearMonth().toString().split('-')[0], Month: self.currentYearMonth().toString().split('-')[1], CompanyId: app.user.company(), InvCompanyId: self.currentInvCompanyId(), FieldCode: FieldCode, SalaryType: self.currentSalaryType() });
+                                    var retRD = Common.Utilities.ajaxAsync("api/Salary/GetRemarkDetail", { SolutionId: "", Year: self.currentYearMonth().toString().split('-')[0], Month: self.currentYearMonth().toString().split('-')[1], CompanyId: app.user.company(), InvCompanyId: self.currentInvCompanyId(), FieldCode: FieldCode, SalaryType: self.currentSalaryType(), spliceID });
                                     if (retRD.RecordCount > 0) {
                                         detailRemark = retRD.data.NormalRemark;
                                     }
@@ -1879,7 +1881,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 /*拆分备注明细*/
                                 detailRemark = "";
                                 if (IsRemarkDetail === "Yes") {
-                                    var retRD1 = Common.Utilities.ajaxAsync("api/Salary/GetRemarkDetail", { SolutionId: "", Year: self.currentYearMonth().toString().split('-')[0], Month: self.currentYearMonth().toString().split('-')[1], CompanyId: app.user.company(), InvCompanyId: self.currentInvCompanyId(), FieldCode: FieldCode, SalaryType: self.currentSalaryType() });
+                                    var retRD1 = Common.Utilities.ajaxAsync("api/Salary/GetRemarkDetail", { SolutionId: "", Year: self.currentYearMonth().toString().split('-')[0], Month: self.currentYearMonth().toString().split('-')[1], CompanyId: app.user.company(), InvCompanyId: self.currentInvCompanyId(), FieldCode: FieldCode, SalaryType: self.currentSalaryType() ,spliceID});
                                     if (retRD1.RecordCount > 0) {
                                         detailRemark = retRD1.data.PrivateRemark;
                                     }
