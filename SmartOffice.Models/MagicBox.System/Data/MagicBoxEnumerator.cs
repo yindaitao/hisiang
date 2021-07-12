@@ -433,6 +433,9 @@ namespace MagicBox
             [Description("本人数据")]
             Self,
 
+            [Value("B")]
+            [Description("薪酬方案")]
+            SalaryPlan,
         }
     }
 }
