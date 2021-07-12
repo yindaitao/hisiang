@@ -260,27 +260,27 @@ namespace MagicBox.BusinessLogic
             con.Relationship = Relationship.AND;
             var ret = parser.Search<SalaryAuthorLine>(cri);
             if (ret.ResultFlag == false) throw new Exception(ret.ResultMessage);
-            var cri1 = new Criteria();
+            cri = new Criteria();
             foreach (var sal in ret.BusinessObjects)
             {
-                con = cri1.Conditions.New();
+                con = cri.Conditions.New();
                 con.FieldName = "DocEntry";
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = sal.DocEntry;
                 con.Relationship = Relationship.OR;
             }
-            var ret1 = parser.Search<SalarySolutionLine>(cri1);
+            var ret1 = parser.Search<SalarySolutionLine>(cri);
             if (ret1.ResultFlag == false) throw new Exception(ret1.ResultMessage);
-            var cri2 = new Criteria();
+            cri = new Criteria();
             foreach (var ssl in ret1.BusinessObjects)
             {
-                con = cri2.Conditions.New();
+                con = cri.Conditions.New();
                 con.FieldName = "EmployeeId";
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = ssl.EmployeeId;
                 con.Relationship = Relationship.OR;
             }
-            var ret2 = parser.Search<Employee>(cri2);
+            var ret2 = parser.Search<Employee>(cri);
             if (ret2.ResultFlag == false) throw new Exception(ret2.ResultMessage);
             if (ret2.ResultFlag)
             {
