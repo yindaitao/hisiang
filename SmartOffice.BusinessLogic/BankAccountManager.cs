@@ -384,7 +384,7 @@ namespace SmartOffice.BusinessLogic
                         #region 工行（人民币）(100201) 嘉恒翔
                         if (accountCode == "100201" && InvCompany == "30" )
                         {
-                            #region 2021年6月16日 刘睿 找到第一列是日期的 再解析
+                            #region 2021年6月16日 刘睿 找到第一行是日期的 再解析
                             //前两行不解析，直接跳过
                             //if (row.RowIndex < 3) continue;
                             var StartCell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
@@ -436,38 +436,58 @@ namespace SmartOffice.BusinessLogic
                             String DocEntry = Convert.ToDateTime(BaseCode).ToString("yyyy-MM-dd hh:mm:ss").Replace("-", "").Replace(":", "").Replace(" ", "");
                             impo.SerialNum = DocEntry;
                             #endregion
-                            #region 借方金额:Col-G
-                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "G" + row.RowIndex).FirstOrDefault();
+
+                            #region 对方户名:Col-E
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "E" + row.RowIndex).FirstOrDefault();
                             BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                            impo.Debit = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+
+                            impo.OtherAccontName = BaseCode;
                             #endregion
-                            #region 贷方金额:Col-F
+
+                            #region 对方账号:Col-F
                             ocell = row.Descendants<Cell>().Where(c => c.CellReference == "F" + row.RowIndex).FirstOrDefault();
                             BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-
-                            impo.Credit = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                            impo.OtherAccont = BaseCode;
                             #endregion
-                            #region 余额:Col-H
-                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "H" + row.RowIndex).FirstOrDefault();
-                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
 
-                            impo.Balance = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                            #endregion
-                            #region 摘要:Col-E
-                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "E" + row.RowIndex).FirstOrDefault();
+                            #region 摘要:Col-G
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "G" + row.RowIndex).FirstOrDefault();
                             BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
 
                             impo.AbstractContent = BaseCode;
                             #endregion
-                            //EXCEL用途
-                            #region 备注:Col-D
-                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "D" + row.RowIndex).FirstOrDefault();
+
+                            #region 借方金额:Col-H
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "H" + row.RowIndex).FirstOrDefault();
                             BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                            impo.Remarks = BaseCode;
+                            impo.Debit = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
                             #endregion
+                            #region 贷方金额:Col-I
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "I" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+
+                            impo.Credit = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                            #endregion
+                            #region 余额:Col-J
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "J" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+
+                            impo.Balance = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                            #endregion
+                            
+                            //EXCEL用途
+                            //#region 备注:Col-D
+                            //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "D" + row.RowIndex).FirstOrDefault();
+                            //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            //impo.Remarks = BaseCode;
+                            //#endregion
                             #region 币种
                             impo.Currency = entity.Currency;
                             #endregion
+
+                            
+
+                            
 
                             #endregion
                         }
