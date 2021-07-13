@@ -35,7 +35,7 @@ define(['Enumerator', 'OrganizationModel'],
                             Parameter: {
                                 LoadChildren: "NoLoad",
                                 Conditions: [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                     { FieldName: "Code", Operation: "EQUAL", ConditionValue: options.baseObject.Code() },
                                 ],
                             },
