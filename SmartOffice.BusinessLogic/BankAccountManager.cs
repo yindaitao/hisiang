@@ -44,6 +44,7 @@ namespace SmartOffice.BusinessLogic
                 try
                 {
                     bool flag = false;
+                    string BankAcct = "";
                     foreach (Row row in wsheet.Descendants<Row>())
                     {
                         var accountCode = MagicBox.Common.ConvertEx.GetEnumValue(entity.AccountCode);
@@ -398,7 +399,7 @@ namespace SmartOffice.BusinessLogic
                             {
                                 throw new Exception("没有【日期】列");
                             }
-                                if (!flag)
+                            if (!flag)
                             {
                                 continue;
                             }
@@ -507,17 +508,23 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             var cri = new Criteria();
             var con = cri.Conditions.New();
-            con.FieldName = "SerialNum";
+            con.FieldName = "InvCompanyId";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = entity.BankAccountLines.FirstOrDefault().SerialNum;
+            con.ConditionValue = entity.InvCompanyId;
             con.Relationship = Relationship.AND;
             con = cri.Conditions.New();
-            con.FieldName = "Currency";
+            con.FieldName = "AccountCode";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = entity.BankAccountLines.FirstOrDefault().Currency;
-            var resultSearch = parser.Search<BankAccountLine>(cri);
+            con.ConditionValue = entity.AccountCode;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "CompanyId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.CompanyId;
+            var resultSearch = parser.Search<BankAccount>(cri);
             if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
-            if (resultSearch.BusinessObjects.Count() > 0) throw new Exception("EXCEL的数据已导入系统中，无需重复导入");
+            var YMMatch = resultSearch.BusinessObjects.Where(a => a.CreateDate.Year == entity.CreateDate.Year && a.CreateDate.Month == entity.CreateDate.Month);
+            if (YMMatch.Count() > 0) throw new Exception("EXCEL的数据已导入系统中，无需重复导入");
 
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(entity);
             var ediurl = ConfigurationManager.AppSettings["EDI-U8"];
