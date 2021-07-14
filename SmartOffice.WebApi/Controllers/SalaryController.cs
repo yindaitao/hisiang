@@ -563,7 +563,7 @@ namespace SmartOffice.WebApi.Controllers
         public WebApiResponse GetRemarkDetail(RemarkDetailParam entity)
         {
             var manager = new SalaryManager();
-            return manager.GetRemarkDetail(entity.SolutionId, entity.Year, entity.Month, entity.CompanyId, entity.InvCompanyId, entity.FieldCode, entity.SalaryType);
+            return manager.GetRemarkDetail(entity.SolutionId, entity.Year, entity.Month, entity.CompanyId, entity.InvCompanyId, entity.FieldCode, entity.SalaryType,entity.spliceID);
         }
 
         /// <summary>
@@ -629,6 +629,7 @@ namespace SmartOffice.WebApi.Controllers
         public string InvCompanyId { get; set; }
         public string FieldCode { get; set; }
         public string SalaryType { get; set; }
+        public string spliceID { get; set; }
 
     }
 

@@ -1204,9 +1204,13 @@ namespace SmartOffice.BusinessLogic
         /// <param name="InvCompanyId"></param>
         /// <param name="FieldCode"></param>
         /// <returns></returns>
-        public WebApiResponse GetRemarkDetail(string SolutionId, string Year, string Month, string CompanyId, string InvCompanyId, string FieldCode, string SalaryType)
+        public WebApiResponse GetRemarkDetail(string SolutionId, string Year, string Month, string CompanyId, string InvCompanyId, string FieldCode, string SalaryType,string spliceID)
         {
-            string strSql = "exec P_GetRemarkDetails '" + SolutionId + "','" + Year + "','" + Month + "','" + CompanyId + "','" + InvCompanyId + "','" + FieldCode + "','" + SalaryType + "'";
+            if (spliceID != "")
+            {
+                spliceID = spliceID.Substring(1, spliceID.Length-1);
+            }
+            string strSql = "exec P_GetRemarkDetails '" + SolutionId + "','" + Year + "','" + Month + "','" + CompanyId + "','" + InvCompanyId + "','" + FieldCode + "','" + SalaryType + "','"+ spliceID+"'";
             var parser = new BusinessObjectParser();
             var ret = parser.ExecuteDataTable(strSql);
             if (ret == null || ret.Rows.Count <= 0)
