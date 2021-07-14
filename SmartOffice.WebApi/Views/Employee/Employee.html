@@ -169,7 +169,7 @@
                                                                         ,bindField:Employee.OrganizationName
                                                                         ,bindTitle:'所属部门'
                                                                         ,selectEvent:selectDepartmentEvent.bind(Employee,Employee,null)
-                                                                        ,changedEvent:changeDepartmentEvent.bind(Employee,Employee)">
+                                                                        ,changedEvent:changeDepartmentEvent.bind(Employee,$data)">
                                                     </my-inputselectbox>
                                                 </div>
                                             </div>
@@ -1281,7 +1281,7 @@
                                                                ,bindField:Employee.BankName
                                                                ,bindTitle:'开户行'
                                                                ,selectEvent:selectBankEvent.bind(Employee,Employee,null)
-                                                               ,changedEvent:changeBankEvent.bind(Employee,Employee,null)">
+                                                               ,changedEvent:changeBankEvent.bind(Employee,$data)">
                                                         </my-inputselectbox>
                                                     </div>
                                                 </div>
