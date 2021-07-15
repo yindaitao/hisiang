@@ -304,8 +304,25 @@ namespace SmartOffice.BusinessLogic
                         if ((accountCode == "100205" && InvCompany == "29") //工商人民币--- 思捷
                             )
                         {
+                            #region 2021年6月16日 刘睿 找到第一行是日期的 再解析
                             //前两行不解析，直接跳过
-                            if (row.RowIndex < 5) continue;
+                            //if (row.RowIndex < 5) continue;
+                            var StartCell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                            var StartCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, StartCell);
+                            if (StartCode == "日期")
+                            {
+                                flag = true;
+                                continue;
+                            }
+                            if (!flag && row.RowIndex > wsheet.Descendants<Row>().Count())
+                            {
+                                throw new Exception("没有【日期】列");
+                            }
+                            if (!flag)
+                            {
+                                continue;
+                            }
+                            #endregion
                             #region 解析列数据
                             var impo = entity.BankAccountLines.New();
                             impo.LineNum = entity.BankAccountLines.Count();
