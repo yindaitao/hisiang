@@ -529,7 +529,7 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                                 },
                                 selectedCallBack: function (selectedData) {
                                     for (var i = 0; i < self.Schedule.ScheduleLines().length; i++) {
-                                        if (self.Schedule.ScheduleLines()[i].UIStatus() === "New") {
+                                        if (self.Schedule.ScheduleLines()[i].UIStatus() !== "Delete") {
                                             if (self.Schedule.ScheduleLines()[i].UserId() === selectedData.UserId) {
                                                 app.message("人员信息重复!");
                                                 return;
