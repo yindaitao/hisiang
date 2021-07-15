@@ -725,7 +725,7 @@ define(['Enumerator', 'EmployeeModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                                { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
@@ -815,12 +815,12 @@ define(['Enumerator', 'EmployeeModel'],
                             var response = Common.Utilities.ajaxAsync("api/AccountBank/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    obj.BankName(response.data[0].BankName);
+                                    obj.Employee.BankName(response.data[0].BankName);
                                 } else {
                                     self.selectBankEvent(obj, conditions);
                                 }
                             } else {
-                                obj.BankName(null);
+                                obj.Employee.BankName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -1245,8 +1245,8 @@ define(['Enumerator', 'EmployeeModel'],
                     //清理选择部门
                     self.changeDepartmentEvent = function (obj, value) {
                         if (Common.Utilities.isEmpty(value)) {
-                            obj.InvOrganizationCode(null);
-                            obj.InvOrganizationName(null);
+                            obj.Employee.OrganizationCode(null);
+                            obj.Employee.OrganizationName(null);
                             return;
                         }
                         app.loading(true);
@@ -1265,15 +1265,15 @@ define(['Enumerator', 'EmployeeModel'],
                         var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
                         if (response.RecordCount >= 1) {
                             if (response.RecordCount === 1) {
-                                obj.InvOrganizationCode(response.data[0].Code);
-                                obj.InvOrganizationName(response.data[0].Name);
+                                obj.Employee.OrganizationCode(response.data[0].Code);
+                                obj.Employee.OrganizationName(response.data[0].Name);
                                 app.loading(false);
                             } else {
                                 self.selectDepartmentEvent(obj, conditions);
                             }
                         } else {
-                            obj.InvOrganizationCode(null);
-                            obj.InvOrganizationName(null);
+                            obj.Employee.OrganizationCode(null);
+                            obj.Employee.OrganizationName(null);
                             app.message("您输入的值不存在，请重新输入");
                         }
                     }
