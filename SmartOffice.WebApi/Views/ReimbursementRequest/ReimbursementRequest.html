@@ -180,7 +180,7 @@
                                                                 ,optionsText:'Name',optionsValue:'Code'
                                                                 ,value:ReimbursementRequest.ShareType
                                                                 ,optionsCaption:'请选择',enable:ReimbursementRequest.ReimbursementType()!=='Other'
-                                                                ,click:changeShareType" />
+                                                                ,event:{ change:changeShareType() }" />
                                             </div>
                                         </div>
                                     </div>
@@ -221,7 +221,8 @@
                                                                ,bindField:ReimbursementRequest.InvOrganizationName
                                                                ,bindTitle:'所属部门'
                                                                ,selectEvent:selectDepartmentEvent.bind(ReimbursementRequest,ReimbursementRequest,null)
-                                                               ,changedEvent:changeDepartmentEvent.bind(ReimbursementRequest,ReimbursementRequest)">
+                                                               ,changedEvent:changeDepartmentEvent.bind(ReimbursementRequest,ReimbursementRequest)
+                                                               ,enable:IOOrderDisable()===true">
                                             </my-inputselectbox>
                                         </div>
                                     </div>

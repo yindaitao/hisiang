@@ -30,6 +30,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
+            //所属部门
+            self.IOOrderDisable = ko.observable(true);
+
             //分摊费用的权限控制
             self.isDividing = ko.observable(true);
 
@@ -399,7 +402,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             //回写状态
                             self.ReimbursementRequest.UIStatus(uiStatus);
                             self.ReimbursementRequest.Status(status);
-
+  
                         });
                     }
 
@@ -540,38 +543,71 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         app.loading(true);
                         //保存前验证
                         {
-                            
-                            if (self.ReimbursementRequest.InvOrganizationCode() === "seajet") {
-                                if (self.ReimbursementRequest.ShareType() !== "All") {
-                                    app.message("所属公司不允许是总公司，请检查分摊类型");
+                            if (self.ReimbursementRequest.ReimbursementType() === "Other") {
+                                if (self.ReimbursementRequest.InvOrganizationCode() === "seajet") {
+                                    app.message("部门费用时所属部门不允许是总公司");
                                     return false;
-                                }
-                            } else {
-                                var criteria = {
-                                    type: "Search",
-                                    Parameter: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: [
-                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                            { FieldName: "Code", Operation: "EQUAL", ConditionValue: self.ReimbursementRequest.InvOrganizationCode() }
-                                        ],
-                                    },
-                                };
-                                var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
-                                if (response.RecordCount >= 1) {
-                                    if (response.RecordCount === 1) {
-                                        if (response.data[0].ParentId==="-1") {
-                                            app.message("所属部门不能为顶级节点，请重新选择");
-                                            return false;
-                                        }
-                                    }
                                 } else {
-                                    app.message("所属部门不存在，请检查");
-                                    return false;
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: [
+                                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                { FieldName: "Code", Operation: "EQUAL", ConditionValue: self.ReimbursementRequest.InvOrganizationCode() }
+                                            ],
+                                        },
+                                    };
+                                    var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                                    if (response.RecordCount >= 1) {
+                                        if (response.RecordCount === 1) {
+                                            if (response.data[0].ParentId === "-1") {
+                                                app.message("部门费用时所属部门不允许是总公司");
+                                                return false;
+                                            }
+                                        }
+                                    } else {
+                                        app.message("所属部门不存在，请检查");
+                                        return false;
+                                    }
                                 }
+                            }
+                            
+                            //if (self.ReimbursementRequest.InvOrganizationCode() === "seajet") {
+                            //    if (self.ReimbursementRequest.ShareType() !== "All") {
+                            //        app.message("所属部门不允许是总公司，请检查分摊类型");
+                            //        return false;
+                            //    }
+                            //} else {
+                            //    var criteria = {
+                            //        type: "Search",
+                            //        Parameter: {
+                            //            LoadChildren: "NoLoad",
+                            //            Conditions: [
+                            //                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            //                { FieldName: "Code", Operation: "EQUAL", ConditionValue: self.ReimbursementRequest.InvOrganizationCode() }
+                            //            ],
+                            //        },
+                            //    };
+                            //    var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                            //    if (response.RecordCount >= 1) {
+                            //        if (response.RecordCount === 1) {
+                            //            if (response.data[0].ParentId==="-1") {
+                            //                app.message("所属部门不能为顶级节点，请重新选择");
+                            //                return false;
+                            //            }
+                            //        }
+                            //    } else {
+                            //        app.message("所属部门不存在，请检查");
+                            //        return false;
+                            //    }
                                
 
-                            }
+                            //}
+
+
+
+
                             if (Common.Utilities.isEmpty(self.ReimbursementRequest.ReimbursementType())) {
                                 app.message("请选择报销类型");
                                 return false;
@@ -1361,6 +1397,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     //下拉款值改变时，将分摊明细表清空
                     self.selectChange = function (value) {
                         try {
+                            self.IOOrderDisable(true);
+
                             if (value !== "Share") {
                                 self.ReimbursementRequest.ShareType("");
                                 DeleteDataList3 = [];
@@ -1374,10 +1412,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         console.log("reimbursementRequestDividing.UIStatus() === 'New'");
                                         console.log(self.ReimbursementRequest.ReimbursementRequestDividingLines());
                                     }
-
                                 });
                                 self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
-                            } else {
+                            } else if (value !== "Other") {
+                                self.IOOrderDisable(false);//其他类型不显示所属部门，不考虑其状态
+                            }
+                            else {
                                 console.log("不需要清空分摊明细");
 
                             }
@@ -1385,14 +1425,92 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             app.message(e);
                         }
                     }
+                    //获取所有人员
+                    self.AddApportionment = function( value){
+                        {
+                            Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(value),
+                                function (res) {
+                                    if (res.length > 0) {
+                                        var conds = eachOrganization(res);
+                                        if (conds.length > 0) {
+                                            conds[3]["BracketOpenNum"] = 1;
+                                            conds[conds.length - 1]["BracketCloseNum"] = 1;
+                                        }
+
+                                        //获取组织下的人员
+                                        {
+                                            var criteria = {
+                                                type: "Search",
+                                                Parameter: {
+                                                    LoadChildren: "NoLoad",
+                                                    Conditions: conds
+                                                }
+                                            };
+
+                                            Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
+                                                function (res) {
+                                                    if (res.RecordCount > 0) {
+                                                        var avgAmount = (self.ReimbursementRequest.ReimbursementAmount() / res.RecordCount).Digits2();
+                                                        var sumAvgAmount = 0.0;
+                                                        //自动添加行
+                                                        ko.utils.arrayForEach(res.data, function (item, index) {
+                                                            if (res.RecordCount === (index + 1)) {
+                                                                avgAmount = (self.ReimbursementRequest.ReimbursementAmount() - sumAvgAmount).Digits2();
+                                                            }
+                                                            self.ReimbursementRequestLineGridView3.addRow({
+                                                                DocEntry: self.ReimbursementRequest.DocEntry(),
+                                                                LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                                VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                                //InvCompanyCode: item.CompanyId,
+                                                                //InvCompanyName: item.CompanyName,
+                                                                InvOrganizationCode: item.OrganizationCode,
+                                                                InvOrganizationName: item.OrganizationName,
+                                                                EmployeeId: item.EmployeeId,
+                                                                EmployeeName: item.EmployeeName,
+                                                                Count: 1,
+                                                                Amount: avgAmount,
+                                                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                                                UIStatus: "New"
+                                                            });
+                                                            sumAvgAmount += avgAmount;
+                                                        });
+
+                                                        app.loading(false);
+                                                    }
+                                                    else {
+                                                        toastr.warning('部门下员工数据不存在!');
+                                                        app.loading(false);
+                                                    }
+                                                },
+                                                function (err) {
+                                                    app.message(err);
+                                                });
+                                        }
+
+
+                                    }
+                                },
+                                function (err) {
+                                    app.message(err);
+                                });
+                        }
+                    }
+
+
                     //分摊类型为全员分摊
                     self.changeShareType = function () {
                         if (self.ReimbursementRequest.ShareType() === "All") {
                             self.ReimbursementRequest.InvOrganizationCode("seajet");
                             self.ReimbursementRequest.InvOrganizationName("总公司");
-                        } else {
+                            self.AddApportionment('seajet');
+
+                            self.IOOrderDisable(false);
+
+                        } else{
                             self.ReimbursementRequest.InvOrganizationCode(null);
                             self.ReimbursementRequest.InvOrganizationName(null);
+                            self.IOOrderDisable(true);
+                            self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                         }
                     }
 
@@ -1567,76 +1685,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                 var line = ko.dataFor(element[0]);
 
                                                 app.loading(true);
-
-                                                //获取当前部门下的部门
-                                                {
-                                                    Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(line.code()),
-                                                        function (res) {
-                                                            if (res.length > 0) {
-                                                                var conds = eachOrganization(res);
-                                                                if (conds.length > 0) {
-                                                                    conds[3]["BracketOpenNum"] = 1;
-                                                                    conds[conds.length - 1]["BracketCloseNum"] = 1;
-                                                                }
-
-                                                                //获取组织下的人员
-                                                                {
-                                                                    var criteria = {
-                                                                        type: "Search",
-                                                                        Parameter: {
-                                                                            LoadChildren: "NoLoad",
-                                                                            Conditions: conds
-                                                                        }
-                                                                    };
-
-                                                                    Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
-                                                                        function (res) {
-                                                                            if (res.RecordCount > 0) {
-                                                                                var avgAmount = (self.ReimbursementRequest.ReimbursementAmount() / res.RecordCount).Digits2();
-                                                                                var sumAvgAmount = 0.0;
-                                                                                //自动添加行
-                                                                                ko.utils.arrayForEach(res.data, function (item, index) {
-                                                                                    if (res.RecordCount === (index + 1)) {
-                                                                                        avgAmount = (self.ReimbursementRequest.ReimbursementAmount() - sumAvgAmount).Digits2();
-                                                                                    }
-                                                                                    self.ReimbursementRequestLineGridView3.addRow({
-                                                                                        DocEntry: self.ReimbursementRequest.DocEntry(),
-                                                                                        LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                                                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                                                                        //InvCompanyCode: item.CompanyId,
-                                                                                        //InvCompanyName: item.CompanyName,
-                                                                                        InvOrganizationCode: item.OrganizationCode,
-                                                                                        InvOrganizationName: item.OrganizationName,
-                                                                                        EmployeeId: item.EmployeeId,
-                                                                                        EmployeeName: item.EmployeeName,
-                                                                                        Count: 1,
-                                                                                        Amount: avgAmount,
-                                                                                        DocDate: (new Date()).format("yyyy-MM-dd"),
-                                                                                        UIStatus: "New"
-                                                                                    });
-                                                                                    sumAvgAmount += avgAmount;
-                                                                                });
-
-                                                                                app.loading(false);
-                                                                            }
-                                                                            else {
-                                                                                toastr.warning('部门下员工数据不存在!');
-                                                                                app.loading(false);
-                                                                            }
-                                                                        },
-                                                                        function (err) {
-                                                                            app.message(err);
-                                                                        });
-                                                                }
-
-
-                                                            }
-                                                        },
-                                                        function (err) {
-                                                            app.message(err);
-                                                        });
-                                                }
-
+                                               
+                                                self.AddApportionment(line.code());
+                                                
                                                 thisSelf.closing();
                                             },
                                             cancel: function () {
