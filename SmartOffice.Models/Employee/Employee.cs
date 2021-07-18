@@ -825,7 +825,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("OfficalStartDate"); }
             set { this.SetPropertyValue<System.DateTime?>("OfficalStartDate", value); }
         }
-        
+
+        /// <summary>
+        /// 试用期薪酬
+        /// </summary>
+        [PropertyMapping(FieldName = "TrialSalary", DbType = typeof(Decimal))]
+        public System.Decimal? TrialSalary
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("TrialSalary"); }
+            set { this.SetPropertyValue<System.Decimal?>("TrialSalary", value); }
+        }
+
         /// <summary>
         /// 角色/岗位
         /// </summary>

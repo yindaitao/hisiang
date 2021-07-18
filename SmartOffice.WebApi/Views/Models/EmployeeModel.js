@@ -2041,7 +2041,22 @@ define([], function () {
 					}
 				}
 			}, self.OfficalStartDate);
-			
+
+			//试用期薪酬
+			self.TrialSalary = ko.observable(entity.TrialSalary);
+			self.TrialSalary.subscribe(function (oldValue) {
+				//todo
+			}, self.TrialSalary, "beforeChange");
+			self.TrialSalary.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.TrialSalary);
+
 			//角色/岗位
 			self.RoleId = ko.observable(entity.RoleId);
 			self.RoleId.subscribe(function (oldValue) {

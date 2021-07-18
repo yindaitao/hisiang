@@ -352,6 +352,11 @@ namespace SmartOffice.Models
         System.DateTime? OfficalStartDate { get; set; }
 
         /// <summary>
+        /// 试用期薪酬
+        /// </summary>
+        System.Decimal? TrailSalary { get; set; }
+
+        /// <summary>
         /// 角色/岗位
         /// </summary>
         System.String RoleId { get; set; }

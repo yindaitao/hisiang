@@ -281,7 +281,8 @@
                                                        bindField:Employee.StartDate,bindTitle:'入职日期'"></my-inputdatebox>
                                                         </div>
                                                     </div>
-                                                </div> <div class="col-md-4">
+                                                </div>
+                                                <div class="col-md-4">
                                                     <div class="col-sm-4">
                                                         <label class="control-label">试用周期</label>
                                                     </div>
@@ -302,8 +303,6 @@
                                                 </div>
                                             </div>
                                         </div>
-
-
 
                                         <div class="row">
                                             <div class="col-md-12">
@@ -585,10 +584,10 @@
                                                 <div class="col-md-12">
                                                     <div class="col-md-4">
                                                         <div class="col-sm-4">
-                                                            
+
                                                         </div>
                                                         <div class="col-sm-7">
-                                                            
+
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
@@ -1299,6 +1298,18 @@
                                                 </div>
                                             </div>
                                         </div>
+
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">试用期薪资</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="试用期薪资" data-bind="value:Employee.TrialSalary,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+
                                         <hr />
                                         <div class="row">
                                             <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEventSalary">添加行</button>
