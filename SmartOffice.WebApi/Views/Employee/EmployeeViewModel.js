@@ -344,20 +344,12 @@ define(['Enumerator', 'EmployeeModel'],
                                     dataloading(response.data.EmployeeId);
                                     DeleteDataList = [];
                                     Common.Utilities.InitNewObject(myModel.Employee, response.data, self.Employee);
-                                    if (options.Method === "Search") {
-                                        self.isSave(false);
-                                        app.loading(false);
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.Employee(response.data));
-                                        self.isSave(false);
-                                    }
+                                   
                                     toastr.success('保存成功!');
                                     app.loading(false);
-
-                                    //if (options.callback) {
-                                    //    options.callback();
-                                    //}
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                     //提示关注公众号二维码
                                     if (!Common.Utilities.isEmpty(response.data.UserId) && Suatus === 'New') {
                                         app.message("是否生成关注公众号的二维码？", "YesNo", function (result) {
@@ -467,7 +459,7 @@ define(['Enumerator', 'EmployeeModel'],
                             BusinessObjectName: "Employee",
                             BusinessObjectType: EmployeeViewModel,
                             html: "Views/Employee/Employee.html",
-                            Models: options.Models,
+                            Models: self.Models,
                             baseObject: self.Employee,
                             callback: function () {
                                 options.callback();

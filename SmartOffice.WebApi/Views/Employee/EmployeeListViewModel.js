@@ -190,7 +190,8 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                                             html: "Views/Employee/Employee.html",
                                             Models: self.EmployeeList,
                                             baseObject: item,
-                                            from: "EmployeeList"
+                                            from: "EmployeeList",
+                                            callback: self.refreshEvent1
                                         };
                                         Common.Utilities.show(args);
                                     } catch (e) {
