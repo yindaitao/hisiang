@@ -653,6 +653,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     try {
                         app.loading(true);
                         var arr = [];
+                        var solutions = "";
                         ko.utils.arrayForEach(self.SalarySolutionViewList(), function (item, index) {
                             if (item.Choosed() === 'Yes') {
                                 var obj = {
@@ -660,6 +661,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     date: self.currentYearMonth2(),
                                     SalaryType: item.SalaryType()
                                 };
+                                solutions += ","+item.DocEntry();
                                 arr.push(obj);
                             }
                         });
@@ -706,7 +708,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
 
                         var strContent = "";
                         var obj = {
-                            solution: '',
+                            solution: solutions.substring(1, solutions.length),
                             SalaryType: '',
                             date: self.currentYearMonth2()
                         };
