@@ -2161,6 +2161,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         if (selectedData.Type !== 'Share') {
                                             obj.ShareType(null);
                                         }
+                                        if (selectedData.ShareType === "All") {
+                                            obj.InvOrganizationCode("seajet");
+                                            obj.InvOrganizationName("总公司");
+                                            self.AddApportionment('seajet');
+                                            self.IOOrderDisable(false);
+                                        }
                                     }
                                 },
                                 noSelectedValueCallBack: function () {
@@ -2170,6 +2176,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         obj.CostTypeType(null);
                                         obj.ReimbursementType(null);
                                         obj.ShareType(null);
+                                        obj.InvOrganizationCode(null);
+                                        obj.InvOrganizationName(null);
+                                        self.IOOrderDisable(true);
+                                        self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                                     }
                                 }
                             };
@@ -2191,6 +2201,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 obj.CostTypeType(null);
                                 obj.ReimbursementType(null);
                                 obj.ShareType(null);
+                                self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                                 return;
                             }
                             app.loading(true);
@@ -2217,6 +2228,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     }
                                     if (!Common.Utilities.isEmpty(response.data[0].ShareType)) {
                                         obj.ShareType(response.data[0].ShareType);
+                                        if (response.data[0].ShareType === "All") {
+                                            obj.InvOrganizationCode("seajet");
+                                            obj.InvOrganizationName("总公司");
+                                            self.AddApportionment('seajet');
+                                            self.IOOrderDisable(false);
+                                        }
                                     }
                                 } else {
                                     self.selectCostTypeNameEvent(obj, conditions);
@@ -2227,6 +2244,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 obj.CostTypeType(null);
                                 obj.ReimbursementType(null);
                                 obj.ShareType(null);
+                                obj.InvOrganizationCode(null);
+                                obj.InvOrganizationName(null);
+                                self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
