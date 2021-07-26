@@ -354,7 +354,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 试用期薪酬
         /// </summary>
-        System.Decimal? TrailSalary { get; set; }
+        System.Decimal? TrialSalary { get; set; }
 
         /// <summary>
         /// 角色/岗位
