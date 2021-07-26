@@ -175,10 +175,11 @@
                                                                             <!--<input type="text" class="input-xs" data-bind="value:AcctName,valueUpdate:'afterkeydown'">-->
                                                                         </td>
                                                                         <td width="80">
-                                                                            <input type="text" class="input-xs" data-bind="value:Debit,valueUpdate:'afterkeydown',enable:$parent.OrderEdit()" />
+                                                                            <input type="text" class="input-xs" data-bind="value:Debit,valueUpdate:'afterkeydown',event:{blur:$parent.AmountViewBlur}" />
                                                                         </td>
                                                                         <td width="80">
-                                                                            <input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown',enable:$parent.OrderEdit()" />
+                                                                            <!--<input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown',enable:$parent.OrderEdit()" />-->
+                                                                            <input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown',event:{blur:$parent.AmountViewBlur}" />
                                                                         </td>
                                                                         <td width="80">
                                                                             <a data-bind="text:FI_JournalEntry_Prjs().length > 0 || IsPrj() === 'Yes'?'现金流':'',click:$parent.showPrjEvent.bind($data,$data,null)"></a>

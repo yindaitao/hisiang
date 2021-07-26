@@ -64,6 +64,37 @@ define(['Enumerator', 'EmployeeModel'],
                                     flagData(true);
                                 }
                                 break;
+                            case "Copy"://复制来的
+                                {
+                                    Common.Utilities.InitNewObject(myModel.Employee, ko.toJS(options.baseObject), self.Employee);
+                                    self.Employee.CompanyId(app.user.company());
+                                    self.Employee.UIStatus("New");
+                                    self.Employee.Activated("Yes");
+                                    self.Employee.CreatorId(app.user.userId());
+                                    self.Employee.Creator(app.user.userName());
+                                    self.Employee.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                                    self.Employee.CompanyName(app.user.companyname());
+                                    self.Employee.EmployeeId(null);
+                                    self.Employee.EmployeeName(null);
+                                    self.Employee.ForeignName(null);
+                                    self.Employee.Mobile1(null);
+                                    self.Employee.Account(null);
+                                    self.Employee.OfficeEmail(null);
+                                    for (var i = 0; i < self.Employee.EmployeeWorkingLines().length; i++) {
+                                        self.Employee.EmployeeWorkingLines()[i].UIStatus("New");
+                                    }
+                                    for (var i = 0; i < self.Employee.EmployeeEduLines().length; i++) {
+                                        self.Employee.EmployeeEduLines()[i].UIStatus("New");
+                                    }
+                                    for (var i = 0; i < self.Employee.EmployeeSalaryChangeLogs().length; i++) {
+                                        self.Employee.EmployeeSalaryChangeLogs()[i].UIStatus("New");
+                                    }
+                                    for (var i = 0; i < self.Employee.EmployeeSalarys().length; i++) {
+                                        self.Employee.EmployeeSalarys()[i].UIStatus("New");
+                                    }
+                                    flagData(true);
+                                }
+                                break;
                             case "Search"://根据单据号加载
                                 {
                                     dataloading();
@@ -173,7 +204,7 @@ define(['Enumerator', 'EmployeeModel'],
                     type: "Search",
                     Parameter: {
                         Conditions: [
-                            { FieldName: "EmployeeId", Operation: "EQUAL", ConditionValue: employee }
+                            { FieldName: "EmployeeId", Operation: "EQUAL", ConditionValue: employee, Relationship: "AND"}
                         ]
                     }
                 };
@@ -265,19 +296,28 @@ define(['Enumerator', 'EmployeeModel'],
                             self.Employee.EmployeeSalarys().push(line);
                         });
 
-
                         Common.Utilities.ajax("api/Employee/Save", ko.toJSON(self.Employee),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
                                     var Suatus = self.Employee.UIStatus();
                                     dataloading(response.data.EmployeeId);
-                                    if (options.callback) {
-                                        options.callback();
+                                    DeleteDataList = [];
+                                    Common.Utilities.InitNewObject(myModel.Employee, response.data, self.Employee);
+                                    if (options.Method === "Search") {
+                                        self.isSave(false);
+                                        app.loading(false);
+                                    }
+                                    else {
+                                        options.Models.splice(0, 0, new myModel.Employee(response.data));
+                                        self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
                                     app.loading(false);
 
+                                    //if (options.callback) {
+                                    //    options.callback();
+                                    //}
                                     //提示关注公众号二维码
                                     if (!Common.Utilities.isEmpty(response.data.UserId) && Suatus === 'New') {
                                         app.message("是否生成关注公众号的二维码？", "YesNo", function (result) {
@@ -377,7 +417,27 @@ define(['Enumerator', 'EmployeeModel'],
                         app.message(e);
                     }
                 };
-
+                //复制
+                self.copyEvent = function () {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            Method: "Copy",
+                            BusinessObjectName: "Employee",
+                            BusinessObjectType: EmployeeViewModel,
+                            html: "Views/Employee/Employee.html",
+                            Models: options.Models,
+                            baseObject: self.Employee,
+                            callback: function () {
+                                options.callback();
+                            }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
                 //gridview添加行删除行处理
                 {
                     //被删除行的集合
@@ -475,7 +535,7 @@ define(['Enumerator', 'EmployeeModel'],
                 //gridview3（薪资）
                 {
                     //被删除行的集合
-                    var DeleteDataList3 = [];
+      var DeleteDataList3 = [];
 
                     //添加行
                     self.newLineEventSalary = function () {

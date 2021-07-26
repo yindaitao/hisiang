@@ -145,6 +145,12 @@ var Enumerator = {
         { Code: "No", Value: "N", Name: "否", },
     ]),
 
+    //
+    emNoOrYes: ko.observableArray([
+        { Code: "No", Value: "N", Name: "否", },
+        { Code: "Yes", Value: "Y", Name: "是", },
+    ]),
+
     //展示方式
     emMessageType: ko.observableArray([
         { Code: "System", Value: "S", Name: "系统消息", },

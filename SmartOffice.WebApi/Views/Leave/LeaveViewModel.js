@@ -518,6 +518,16 @@ define(['Enumerator', 'LeaveModel', 'DataAuthorizationModel', 'RemainSalaryHolid
                     }
                 };
 
+                //上传文件
+                self.uploadComplatedEvent = function (fileObject) {
+                    try {
+                        console.log(fileObject);
+                        self.Leave.Attachment(fileObject[0].filePath);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
                 //绑定事件IsChangeShiftsChecked
                 self.IsChangeShiftsChecked = function (param1, param2) {
                     if (self.Leave.IsChangeShifts() === 'Yes') {

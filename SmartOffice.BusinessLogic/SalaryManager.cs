@@ -773,7 +773,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="InvCompanyId"></param>
         /// <param name="SalaryType"></param>
         /// <returns></returns>
-        public ReportResult GetSalaryDetailByAccountingCompany(int CurrentUserId, string Solution, string YearMonth, string KeyValue, string InvCompanyId, string SalaryType)
+        public ReportResult GetSalaryDetailByAccountingCompany(int CurrentUserId, string Solution, string YearMonth, string KeyValue, string InvCompanyId, string SalaryType,string SalarySolutionId)
         {
             var user = UserManager.GetUser(CurrentUserId);
             var cri = new Criteria();
@@ -792,11 +792,11 @@ namespace SmartOffice.BusinessLogic
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var salary = result.BusinessObjects.FirstOrDefault();
             if (salary == null) throw new Exception($"【{YearMonth}】未生成薪资数据，请生成薪资数据");
-            var dt = parser.ExecuteDataTable($"EXEC SP_SalaryShowByAccountingCompany '{user.CompanyId}','{InvCompanyId}','{SalaryType}','{YearMonth}','{KeyValue}','{CurrentUserId}'");
+            var dt = parser.ExecuteDataTable($"EXEC SP_SalaryShowByAccountingCompany '{user.CompanyId}','{InvCompanyId}','{SalaryType}','{YearMonth}','{KeyValue}','{CurrentUserId}','{SalarySolutionId}'");
             ReportResult rrt = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
             foreach (Field item in rrt.fields)
             {
-                if (item.Name == "工号" || item.Name == "员工" || item.Name == "部门" || item.Name == "部门名称" || item.Name == "记账公司" || item.Name == "公司" || item.Name == "私人记账" || item.Name == "记账人" || item.Name == "备注")
+                if (item.Name == "工号" || item.Name == "员工" || item.Name == "部门" || item.Name == "部门名称" || item.Name == "记账公司" || item.Name == "公司" || item.Name == "私人记账" || item.Name == "记账人" || item.Name == "备注"|| item.Name == "薪酬计算")
                 {
                     item.issum = false;
                 }
@@ -1204,9 +1204,13 @@ namespace SmartOffice.BusinessLogic
         /// <param name="InvCompanyId"></param>
         /// <param name="FieldCode"></param>
         /// <returns></returns>
-        public WebApiResponse GetRemarkDetail(string SolutionId, string Year, string Month, string CompanyId, string InvCompanyId, string FieldCode, string SalaryType)
+        public WebApiResponse GetRemarkDetail(string SolutionId, string Year, string Month, string CompanyId, string InvCompanyId, string FieldCode, string SalaryType,string spliceID)
         {
-            string strSql = "exec P_GetRemarkDetails '" + SolutionId + "','" + Year + "','" + Month + "','" + CompanyId + "','" + InvCompanyId + "','" + FieldCode + "','" + SalaryType + "'";
+            if (spliceID != "")
+            {
+                spliceID = spliceID.Substring(1, spliceID.Length-1);
+            }
+            string strSql = "exec P_GetRemarkDetails '" + SolutionId + "','" + Year + "','" + Month + "','" + CompanyId + "','" + InvCompanyId + "','" + FieldCode + "','" + SalaryType + "','"+ spliceID+"'";
             var parser = new BusinessObjectParser();
             var ret = parser.ExecuteDataTable(strSql);
             if (ret == null || ret.Rows.Count <= 0)
