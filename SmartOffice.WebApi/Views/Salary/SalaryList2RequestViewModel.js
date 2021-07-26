@@ -406,17 +406,42 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
             //按钮事件
             {
                 //获取薪资状态表数据
-                var getSalaryStatusData = function (value) {
+                var getSalaryStatusData = function (value, str1) {
+
+                    var cond = [
+                        { FieldName: "Year", Operation: "EQUAL", ConditionValue: value.substr(0, 4), Relationship: "AND" },
+                        { FieldName: "Month", Operation: "EQUAL", ConditionValue: value.substr(value.length - 2, 2), Relationship: "AND" }
+                    ];
+                    //添加记账公司的条件
+                    if (self.currentInvCompanyName() !== "" || self.currentInvCompanyName() !== null) {
+                        cond.push({ FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.currentInvCompanyId(), Relationship: "AND" });
+                    }
+                    //添加薪酬方案
+                    if (str1 !== "") {
+                        str1 = str1 + ''; var str = str1.substr(1, str1.length).split(',')
+                        if (str.length === 1) {
+                            cond.push({ FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalarySolutionId(), Relationship: "AND" });
+                        } else if (str.length >= 2) {
+                            for (var i = 0; i < str.length; i++) {
+                                if (i === 0) {
+                                    cond.push({ FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: str[i], Relationship: "OR", BracketOpenNum: 1 });
+                                } if (i === str.length - 1) {
+                                    cond.push({ FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: str[i], Relationship: "AND", BracketCloseNum: 1 });
+                                } else {
+                                    cond.push({ FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: str[i], Relationship: "OR" });
+                                }
+                            }
+                        }
+                    }
                     var criteria = {
                         type: options.Method,
                         Parameter: {
                             LoadChild: 'Load',
-                            Conditions: [
-                                { FieldName: "Year", Operation: "EQUAL", ConditionValue: value.substr(0, 4), Relationship: "AND" },
-                                { FieldName: "Month", Operation: "EQUAL", ConditionValue: value.substr(value.length - 2, 2), Relationship: "AND" }
-                            ]
+                            Conditions: cond
                         }
                     };
+
+
                     Common.Utilities.ajax("api/Salary/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
 
@@ -446,7 +471,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         }
 
                         //获取薪资状态表数据
-                        getSalaryStatusData(value);
+                        if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType()) ) {
+                            getSalaryStatusData(value, self.SalarySolutionId());
+                        }
 
                         var obj = {
                             InvCompanyId: self.currentInvCompanyId(),
@@ -520,8 +547,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     try {
 
                         //获取薪资状态表数据
-                        getSalaryStatusData(value);
-
+                        if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType())) {
+                            getSalaryStatusData(value, self.SalarySolutionId());
+                        }
                         //var obj = {
                         //    InvCompanyId: self.currentSolutionId(),
                         //    date: value,
@@ -582,8 +610,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             return false;
                         }
                         //获取薪资状态表数据
-                        getSalaryStatusData(self.currentYearMonth());
-
+                        if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType())) {
+                            getSalaryStatusData(self.currentYearMonth(), self.SalarySolutionId());
+                        }
                         var obj = {
                             InvCompanyId: self.currentInvCompanyId(),
                             date: self.currentYearMonth(),
@@ -921,7 +950,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                             if (response.RecordCount >= 1) {
                                                 toastr.success("提交审批成功");
                                                 //获取薪资状态表数据
-                                                getSalaryStatusData(self.currentYearMonth2());
+                                                if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType())) {
+                                                    getSalaryStatusData(self.currentYearMonth2(), self.SalarySolutionId());
+                                                }
                                             }
                                             else {
                                                 app.message(response.data);
@@ -1531,7 +1562,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                             }
                                         }
                                     });
-                                }else {
+                                } else {
                                     $(ids).each(function (index, id) {
                                         var item = $("#" + self.modelId + "-jgridTableBody").jqGrid('getRowData', id);
                                         spliceID += "," + item["工号"];
@@ -2134,7 +2165,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         return false;
                     }
                     //获取薪资状态表数据
-                    getSalaryStatusData(self.currentYearMonth());
+                    if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType())) {
+                        getSalaryStatusData(self.currentYearMonth(), self.SalarySolutionId());
+                    }
 
                     var obj = {
                         InvCompanyId: self.currentInvCompanyId(),
@@ -2209,7 +2242,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     self.results([]);
 
                                     //获取薪资状态表数据
-                                    getSalaryStatusData(self.currentYearMonth());
+                                    if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType())) {
+                                        getSalaryStatusData(self.currentYearMonth(), self.SalarySolutionId());
+                                    }
 
                                     var obj = {
                                         InvCompanyId: self.currentInvCompanyId(),
@@ -2253,7 +2288,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             return;
                         }
                         //获取薪资状态表数据
-                        getSalaryStatusData(self.currentYearMonth());
+                        if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType())) {
+                            getSalaryStatusData(self.currentYearMonth(), self.SalarySolutionId());
+                        }
 
                         app.loading(true);
                         var conditions = [
@@ -2334,6 +2371,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     self.SalarySolutionName(SalarySolutionNames.substring(1, SalarySolutionNames.length));
                                     self.SalarySolutionId(SalarySolutionIds.substring(1, SalarySolutionIds.length));
                                 } else {
+                                    SalarySolutionNames += "," + selectedData[0].Name;
+                                    SalarySolutionIds += "," + selectedData[0].Code;
                                     self.SalarySolutionName(selectedData[0].Name);
                                     self.SalarySolutionId(selectedData[0].Code);
                                 }
@@ -2342,7 +2381,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     self.results([]);
 
                                     //获取薪资状态表数据
-                                    getSalaryStatusData(self.currentYearMonth());
+                                    if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType()) && !Common.Utilities.isEmpty(self.SalarySolutionId())) {
+                                        getSalaryStatusData(self.currentYearMonth(), SalarySolutionIds);
+                                    }
 
                                     var obj = {
                                         InvCompanyId: self.currentInvCompanyId(),
@@ -2387,7 +2428,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             return;
                         }
                         //获取薪资状态表数据
-                        getSalaryStatusData(self.currentYearMonth());
+                        if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType()) && !Common.Utilities.isEmpty(self.SalarySolutionId())) {
+                            getSalaryStatusData(self.currentYearMonth(), self.SalarySolutionId());
+                        }
 
                         app.loading(true);
                         var conditions = [
