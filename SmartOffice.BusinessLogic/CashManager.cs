@@ -835,9 +835,21 @@ namespace SmartOffice.BusinessLogic
                                         {
                                             if (count < 6)
                                             {
-                                                Invs += iteml.InvoiceNo + ",";
+                                                if (iteml.InvoiceNo != null)
+                                                {
+                                                    if (iteml.InvoiceNo.Length >= 2)
+                                                    {
+                                                        Invs += iteml.InvoiceNo.Substring(iteml.InvoiceNo.Length - 2) + ",";
+                                                    }
+                                                    else
+                                                    {
+                                                        Invs += iteml.InvoiceNo + ",";
+                                                    }
+
+                                                }
                                                 InvItems = Entity.CostTypeName;
                                             }
+                                            count++;
                                         }
                                         break;
                                     case "BusinessTravel":
@@ -855,9 +867,20 @@ namespace SmartOffice.BusinessLogic
                                         {
                                             if (count < 6)
                                             {
-                                                Invs += itembt.InvoiceNo + ",";
+                                                if (itembt.InvoiceNo != null)
+                                                {
+                                                    if (itembt.InvoiceNo.Length >= 2)
+                                                    {
+                                                        Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
+                                                    }
+                                                    else
+                                                    {
+                                                        Invs += itembt.InvoiceNo + ",";
+                                                    }
+                                                }
                                                 InvItems = Entity.CostTypeName;
                                             }
+                                            count++;
                                         }
                                         break;
                                     case "Payment":
@@ -875,9 +898,21 @@ namespace SmartOffice.BusinessLogic
                                         {
                                             if (count < 6)
                                             {
-                                                Invs += itemp.InvoiceNo + ",";
+                                                if (itemp.InvoiceNo != null)
+                                                {
+                                                    if (itemp.InvoiceNo.Length >= 2)
+                                                    {
+                                                        Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
+                                                    }
+                                                    else
+                                                    {
+                                                        Invs += itemp.InvoiceNo + ",";
+                                                    }
+
+                                                }
                                                 InvItems = Entity.CostTypeName;
                                             }
+                                            count++;
                                         }
                                         break;
                                 }
