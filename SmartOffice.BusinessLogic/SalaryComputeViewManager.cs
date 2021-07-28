@@ -180,6 +180,36 @@ namespace SmartOffice.BusinessLogic
                         item.Year = SelectYear;
                         item.Month = SelectMonth;
                     }
+                    //if (ret2.BusinessObjects.Count > 1)
+                    //{
+                    //    var listline = ret2.BusinessObjects.ToList();
+                    //    foreach (var itemline in listline)//查询到多条进行循环赋值，如果有一条是审批中则跳出
+                    //    {
+                    //        if (itemline.ApproveStatus.ToString() == "P")
+                    //        {
+                    //            item.Approve = itemline.Approve;
+                    //            item.ApproveStatus = itemline.ApproveStatus;
+                    //            item.ApproveComments = itemline.ApproveComments;
+                    //            item.IsMake = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    //            item.STRemarks = itemline.Remarks;
+                    //            item.Year = SelectYear;
+                    //            item.Month = SelectMonth;
+                    //            break;
+                    //        }
+                    //        else
+                    //        {
+                    //            item.Approve = itemline.Approve;
+                    //            item.ApproveStatus = itemline.ApproveStatus;
+                    //            item.ApproveComments = itemline.ApproveComments;
+                    //            item.IsMake = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    //            item.STRemarks = itemline.Remarks;
+                    //            item.Year = SelectYear;
+                    //            item.Month = SelectMonth;
+                    //        }
+                    //    }
+                    //}
+                    //else
+                    //{
                     var stEntity = ret2.BusinessObjects.FirstOrDefault();
                     if (stEntity == null || string.IsNullOrEmpty(stEntity.DocEntry.ToString()))
                     {
@@ -200,6 +230,7 @@ namespace SmartOffice.BusinessLogic
                         item.Year = SelectYear;
                         item.Month = SelectMonth;
                     }
+                    //}
                 }
                 response = new WebApiResponse() { RecordCount = _list.Count, data = _list };
             }
