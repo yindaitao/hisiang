@@ -1510,7 +1510,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             self.ReimbursementRequest.InvOrganizationCode(null);
                             self.ReimbursementRequest.InvOrganizationName(null);
                             self.IOOrderDisable(true);
-                            self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
+                            //self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                         }
                     }
 
