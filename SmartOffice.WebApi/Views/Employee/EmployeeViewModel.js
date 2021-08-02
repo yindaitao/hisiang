@@ -80,6 +80,8 @@ define(['Enumerator', 'EmployeeModel'],
                                     self.Employee.Mobile1(null);
                                     self.Employee.Account(null);
                                     self.Employee.OfficeEmail(null);
+                                    self.Employee.Updator(null);
+                                    self.Employee.UpdateDate(null);
                                     for (var i = 0; i < self.Employee.EmployeeWorkingLines().length; i++) {
                                         self.Employee.EmployeeWorkingLines()[i].UIStatus("New");
                                     }
