@@ -195,6 +195,14 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                 }
+                                //如果税率和金额不为空，计算不含税金额和税额
+                                if (!Common.Utilities.isEmpty(line.Amount()) && !Common.Utilities.isEmpty(line.VatRate())) {
+                                    line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                    line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                } else {
+                                    line.AmountVat(null);
+                                    line.AmountBeforeVat(null);
+                                }
                             }
 
                             //分摊明细
@@ -1696,12 +1704,18 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                         line.VatCode(selectedData.Code);
                                         line.VatName(selectedData.Name);
                                         line.VatRate(selectedData.Rate);
+                                        if (!Common.Utilities.isEmpty(line.Amount())) {
+                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                        }
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                             line.VatCode(null);
                                             line.VatName(null);
                                             line.VatRate(null);
+                                            line.AmountVat(null);
+                                            line.AmountBeforeVat(null);
                                         }
                                     }
                                 };
@@ -1739,6 +1753,10 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                         line.VatCode(response.data[0].Code);
                                         line.VatName(response.data[0].Name);
                                         line.VatRate(response.data[0].Rate);
+                                        if (!Common.Utilities.isEmpty(line.Amount())) {
+                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                        }
                                     } else {
                                         self.selectedVatEvent(line, conditions);
                                     }
@@ -1746,6 +1764,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     line.VatCode(null);
                                     line.VatName(null);
                                     line.VatRate(null);
+                                    line.AmountVat(null);
+                                    line.AmountBeforeVat(null);
                                     app.message("您输入的值不存在，请重新输入");
                                 }
                             }
