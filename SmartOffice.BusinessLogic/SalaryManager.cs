@@ -66,6 +66,7 @@ namespace SmartOffice.BusinessLogic
             SaveInApprove(parser, entity, CurrentUserId);
             try
             {
+                var s = 0;
                 var criSS = new Criteria();
                 var conSS = criSS.Conditions.New();
                 conSS.FieldName = "Year";
@@ -86,7 +87,15 @@ namespace SmartOffice.BusinessLogic
                 conSS.FieldName = "InvCompanyId";
                 conSS.Operation = emOperateSymbol.EQUAL;
                 conSS.ConditionValue = entity.InvCompanyId;
+                conSS = criSS.Conditions.New();
+                conSS.FieldName = "SolutionId";
+                conSS.Operation = emOperateSymbol.EQUAL;
+                conSS.ConditionValue = entity.SolutionId;
                 var retSS = parser.Search<SalaryStatus>(criSS);
+                if (s==0)
+                {
+                    throw new Exception("查询数据异常:" + retSS.ResultMessage.ToString());
+                }
                 if (!retSS.ResultFlag)
                 {
                     throw new Exception("查询数据异常:" + retSS.ResultMessage.ToString());
