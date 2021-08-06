@@ -19,9 +19,9 @@
                                 <!--ko if:PePrePayment.Canceled()!=='Yes' -->
                                 <!-- ko if:(PePrePayment.Closed()==='No' && PePrePayment.DocStatus()==='Open'&&PePrePayment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>-->
                                 <!-- /ko -->
-                                <!-- ko if:(PePrePayment.Closed()==='Yes' && PePrePayment.DocStatus()==='Close'&&PePrePayment.Canceled()==='No') -->
+                                <!--ko if:( (PePrePayment.IsJE()==='No' && PePrePayment.FinalState() !== 'Finish') || (PePrePayment.IsJE()==='Yes' && !Common.Utilities.isEmpty(PePrePayment.JournalEntry()))  ) -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:PePrePayment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- /ko -->

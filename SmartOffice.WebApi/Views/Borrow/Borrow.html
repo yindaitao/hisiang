@@ -19,7 +19,8 @@
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
-                                <!-- ko if:(Borrow.Closed()==='Yes' && Borrow.DocStatus()==='Close'&&Borrow.Canceled()==='No') -->
+                                <!--ko if:( (Borrow.IsJE()==='No' && Borrow.FinalState() !== 'Finish') || (Borrow.IsJE()==='Yes' && !Common.Utilities.isEmpty(Borrow.JournalEntry()))  ) -->
+                                <!--未完结 且没记账（初始化状态）|| 在当前页面记账 -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Borrow.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- /ko -->
