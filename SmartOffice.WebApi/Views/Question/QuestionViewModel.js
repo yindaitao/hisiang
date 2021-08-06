@@ -313,7 +313,59 @@ define(['Enumerator', 'QuestionModel'],
                     app.message(e);
                 }
             };
+            //发现时间 开始解决时间 -对应分钟  因为有时候处理的比较着急，处理完了才开始记问题
+            self.shi = function () {
+                try {
+                    var CurTime = new Date(self.Question.DiscoverDatetime());
+                    CurTime = new Date(CurTime.getTime() + 1000 * -600);
+                    self.Question.DiscoverDatetime(CurTime.format("yyyy-MM-dd HH:mm:ss"));
 
+                    CurTime = new Date(self.Question.StartWorkDatetime());
+                    CurTime = new Date(CurTime.getTime() + 1000 * -600);
+                    self.Question.StartWorkDatetime(CurTime.format("yyyy-MM-dd HH:mm:ss"));
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+            self.ershi = function () {
+                try {
+                    var CurTime = new Date(self.Question.DiscoverDatetime());
+                    CurTime = new Date(CurTime.getTime() + 1000 * -1200);
+                    self.Question.DiscoverDatetime(CurTime.format("yyyy-MM-dd HH:mm:ss"));
+
+                    CurTime = new Date(self.Question.StartWorkDatetime());
+                    CurTime = new Date(CurTime.getTime() + 1000 * -1200);
+                    self.Question.StartWorkDatetime(CurTime.format("yyyy-MM-dd HH:mm:ss"));
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+            self.sanshi = function () {
+                try {
+                    var CurTime = new Date(self.Question.DiscoverDatetime());
+                    CurTime = new Date(CurTime.getTime() + 1000 * -1800);
+                    self.Question.DiscoverDatetime(CurTime.format("yyyy-MM-dd HH:mm:ss"));
+
+                    CurTime = new Date(self.Question.StartWorkDatetime());
+                    CurTime = new Date(CurTime.getTime() + 1000 * -1800);
+                    self.Question.StartWorkDatetime(CurTime.format("yyyy-MM-dd HH:mm:ss"));
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+            self.xiaoshi = function () {
+                try {
+                    var CurTime = new Date(self.Question.DiscoverDatetime());
+                    CurTime = new Date(CurTime.getTime() + 1000 * -3600);
+                    self.Question.DiscoverDatetime(CurTime.format("yyyy-MM-dd HH:mm:ss"));
+
+                    CurTime = new Date(self.Question.StartWorkDatetime());
+                    CurTime = new Date(CurTime.getTime() + 1000 * -3600);
+                    self.Question.StartWorkDatetime(CurTime.format("yyyy-MM-dd HH:mm:ss"));
+                } catch (e) {
+                    app.message(e);
+                }
+            };
             //漏斗
             {
                 /////////////提出人/////////////////////////////////////////////////////////
