@@ -9,11 +9,12 @@
         ContactViewModel: "Views/Contact/ContactViewModel",
         EventViewModel: "Views/Event/EventViewModel",
         ContactListViewModel: "Views/Contact/ContactListViewModel",
-        ContractListModel: "Views/Contract/ContractListViewModel"
+        ContractListModel: "Views/Contract/ContractListViewModel",
+        ChanceListViewModel: "Views/Chance/ChanceListViewModel"
     }
 });
-define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel', 'ContractViewModel', 'ContractListViewModel', 'ContractModel'],
-    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel, ContractViewModel, ContractListViewModel, ContractModel) {
+define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel', 'ContractViewModel', 'ContractListViewModel', 'ChanceListViewModel', 'ContractModel'],
+    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel, ContractViewModel, ContractListViewModel, ChanceListViewModel, ContractModel) {
         var CustomerViewModel = function (app, options) {
             var self = this;
 
@@ -71,6 +72,12 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             //合同列表绑定ko
             self.ContractList = ko.observableArray([]);
 
+            //线索列表
+            self.ChanceListGridView = new MagicBox.GridView();
+
+            //线索列表
+            self.ChanceList = ko.observableArray([]);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -106,7 +113,8 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                             self.contactDataLoading();
                                             //此客户下合同
                                             self.ContractListDataLoading();
-
+                                            //此客户下线索
+                                            self.ChanceListDataLoading();
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -176,6 +184,15 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             //models: self.ContactList,
                         });
 
+                        //gridView 初始化 线索列表
+                        self.ChanceListGridView.initializer({
+                            objectName: "ChanceListGridView",
+                            tableId: self.modelId + "-ChanceList-gridview",
+                            //isNavigator: false
+                            //model: myContractModel.Contract,
+                            //models: self.ContactList,
+                        });
+
 
                         //gridView 加载数据状态
                         ko.computed(function () {
@@ -221,6 +238,38 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             //
                             ko.utils.arrayForEach(response.data, function (item, index) {
                                 self.ContractList.push(item);
+
+                            });
+                            /**/
+                        }
+
+                    }, function (error) {
+                        throw error;
+                    });
+
+                } catch (e) {
+                    /**/
+                }
+            };
+
+            //查询线索
+            self.ChanceListDataLoading = function () {
+                try {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.Customer.CustCode(), Relationship: "AND" },
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'Customer', Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/Chance/GetRecords", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            //
+                            ko.utils.arrayForEach(response.data, function (item, index) {
+                                self.ChanceList.push(item);
 
                             });
                             /**/
@@ -303,6 +352,23 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 }
             };
 
+            self.showChanceDetail = function (line) {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "CustomerSeach",
+                        BusinessObjectName: "Chance",
+                        BusinessObjectType: ChanceViewModel,
+                        html: "Views/Chance/Chance.html",
+                        Models: self.ChanceList,
+                        baseObject: line
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
 
             //关闭
             self.closing = function (data, event) {

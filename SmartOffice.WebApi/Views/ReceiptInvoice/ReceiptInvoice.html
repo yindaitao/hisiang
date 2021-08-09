@@ -471,6 +471,9 @@
                                                             <th width="80">单位</th>
                                                             <th width="80">数量</th>
                                                             <th width="100">开票金额</th>
+                                                            <th width="180">开票类型</th>
+                                                            <th width="80">不含税金额</th>
+                                                            <th width="60">税额</th>
                                                             <th width="100">备注</th>
                                                         </tr>
                                                     </thead>
@@ -494,6 +497,15 @@
                                                             </td>
                                                             <td width="100">
                                                                 <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="180">
+                                                                <input type="text" class="input-xs" data-bind="value:VatName,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="80">
+                                                                <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="60">
+                                                                <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
                                                             </td>
                                                         </tr>
                                                     </tbody>

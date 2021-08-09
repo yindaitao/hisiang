@@ -135,7 +135,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
         }
-        
+
+        /// <summary>
+        /// 未清金额
+        /// </summary>
+        [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal))]
+        public System.Decimal OpenAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("OpenAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("OpenAmount", value); }
+        }
+
         /// <summary>
         /// 日期
         /// </summary>

@@ -69,7 +69,7 @@ define(['Enumerator', 'ContractModel'],
                                     self.Contract.BPName(options.baseObject.bpn);
                                     self.Contract.BaseEntry(options.baseObject.bpc);
                                     self.Contract.ShortName(options.baseObject.bpsn);
-                                    
+
                                     flagData(true);
                                 }
                                 break;
@@ -265,6 +265,11 @@ define(['Enumerator', 'ContractModel'],
                         DeleteDataList.forEach(function (line) {
                             self.Contract.ContractPaymentTerms().push(line);
                         });
+
+                        self.Contract.ContractPaymentTerms().forEach(function (line) {
+                            line.OpenAmount(line.Amount());
+                        });
+
                         Common.Utilities.ajax("api/Contract/Save", ko.toJSON(self.Contract),
                             //执行成功
                             function (response) {

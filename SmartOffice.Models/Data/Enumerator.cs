@@ -9,6 +9,58 @@ namespace SmartOffice
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
 
+        /// <summary>
+        /// 线索状态
+        /// </summary>
+        public enum emChanceStatus
+        {
+
+            [Value("TBC")]
+            [Description("等确认")]
+            ToBeConfirmed,
+
+            [Value("Invalid")]
+            [Description("有效")]
+            Valid,
+
+            [Value("Invalid")]
+            [Description("无效")]
+            Invalid,
+
+        }
+
+        /// <summary>
+        /// 预计采购时间
+        /// </summary>
+        public enum emPurTime
+        {
+
+            [Value("1")]
+            [Description("一个月内")]
+            OneMonth,
+
+            [Value("2")]
+            [Description("三个月内")]
+            ThreeMonth,
+
+            [Value("3")]
+            [Description("半年内")]
+            HalfYear,
+
+            [Value("4")]
+            [Description("一年内")]
+            OneYear,
+
+            [Value("5")]
+            [Description("两年内")]
+            TwoYear,
+
+            [Value("6")]
+            [Description("不确定")]
+            Inconclusive,
+
+        }
+
         public enum emSex
         {
 

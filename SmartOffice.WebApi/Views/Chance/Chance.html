@@ -1,0 +1,447 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">合同</h4>
+                </div>
+
+                <div class="viewform-body small">
+                    <div class="Chance-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+                               
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                             
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <!--ko if:Chance.BaseType()==="BusinessPartner"-->
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">业务伙伴</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                       ,bindField:Chance.ShortName
+                                       ,bindTitle:'简称'
+                                       ,selectEvent:selectBusinessPartnerEvent.bind(Chance,Chance,null)
+                                       ,changedEvent:changeBusinessPartnerEvent.bind(Chance,Chance)
+                                       ,enable:OrderDisable()===false">
+                </my-inputselectbox>-->
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="公司简码" data-bind="value:Chance.ShortName,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-5">
+                                    <div class="input-class">
+                                        <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                       ,bindField:Chance.BPName
+                                       ,bindTitle:'业务伙伴名称'
+                                       ,selectEvent:selectBusinessPartnerEvent.bind(Chance,Chance,null)
+                                       ,changedEvent:changeBusinessPartnerEvent.bind(Chance,Chance)
+                                       ,enable:OrderDisable()===false">
+                </my-inputselectbox>-->
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="公司名称" data-bind="value:Chance.BPName,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="col-sm-4 text-right">
+                                        <label class="control-label">状态</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emChanceStatus,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Chance.ChanceStatus,
+                                                                optionsCaption:'请选择',
+
+                                                " />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- /ko -->
+                            <!--ko if:Chance.BaseType()==="Customer"-->
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">业务伙伴</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="公司简码" data-bind="value:Chance.CustShortName,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-5">
+                                    <div class="input-class">
+
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="公司名称" data-bind="value:Chance.CustName,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="col-sm-4 text-right">
+                                        <label class="control-label">状态</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emChanceStatus,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Chance.ChanceStatus,
+                                                                optionsCaption:'请选择',
+
+                                                " />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- /ko -->
+
+
+
+
+
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">合同编码</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Chance.ChanceCode())}">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="合同编码" data-bind="value:Chance.ChanceCode,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-5">
+                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Chance.ChanceName())}">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="合同名称" data-bind="value:Chance.ChanceName,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">签订日期</label>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <div class="input-class">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-RegDate'
+                                                             ,bindField:Chance.RegDate
+                                                             ,bindTitle:'签订日期'">
+                                            </my-inputdatebox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">合同开始时间</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <div class="input-class">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-StartDate',
+                                                       bindField:Chance.StartDate,bindTitle:'合同开始时间'"></my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">合同结束时间</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <div class="input-class">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-EndDate',
+                                                       bindField:Chance.EndDate,bindTitle:'合同结束时间'"></my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">合同类型</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="合同类型" data-bind="value:Chance.ChanceType,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">合同期限</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="合同期限" data-bind="value:Chance.ChanceLenght,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">甲方名称</label>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="甲方名称" data-bind="value:Chance.First,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">乙方名称</label>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="乙方名称" data-bind="value:Chance.Second,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">签约人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="甲方签约人信息" data-bind="value:Chance.FirstContent,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">签约人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="乙方签约人信息" data-bind="value:Chance.SecondContent,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">税率类型</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectboxVatName'
+                                                                   ,bindField:Chance.VatName
+                                                                   ,bindTitle:'税率'
+                                                                   ,selectEvent:selectedVatEvent.bind(Chance,Chance,null)
+                                                                   ,changedEvent:changeVatEvent.bind(Chance,Chance)">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">税率</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="税率" data-bind="value:Chance.VatRate,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">总金额</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="number" placeholder="总金额" data-bind="value:Chance.SumAmount,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <!-- ko if:Common.Utilities.isEmpty(Chance.Attachment()) -->
+                                <!--<div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(Chance.Attachment())">-->
+                                <div class="col-sm-4">
+                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Chance.Attachment())"
+                                               params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'合同文件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent.bind(Chance,Chance)">
+                                    </my-upload>
+                                </div>
+                                <!-- /ko -->
+                                <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(Chance.Attachment())===false">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">合同附件</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <!--<a data-bind="text:Chance.Attachment,attr:{href:Chance.FilePath()},visible:Common.Utilities.isEmpty(Chance.Attachment())===false" target="view_window"></a>-->
+                                        <div data-bind="visible:Common.Utilities.isEmpty(Chance.Attachment())===false">
+                                            <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:Chance.Attachment,
+                                                    bindFilePath:Chance.FilePath">
+                                            </my-fileuri>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                    <li class="active">
+                                        <a href="#HtmlStringTemplate-term-tabinfo">合同条款</a>
+                                    </li>
+                                    <li>
+                                        <a href="#HtmlStringTemplate-payment-tabinfo">付款信息</a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content">
+                                    <div id="HtmlStringTemplate-term-tabinfo" class="tab-pane fade in active">
+                                        <div class="panel-tab Chance-panel-tab">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <textarea class="form-control input-xs" rows="10" placeholder="合同条款"
+                                                              data-bind="value:Chance.ChanceTerm,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="HtmlStringTemplate-payment-tabinfo" class="tab-pane fade">
+                                        <div class="panel-tab Chance-panel-tab">
+                                            <div class="row">
+                                                <div class="row">
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                                </div>
+                                                <hr />
+                                                <div id="HtmlStringTemplate-gridview" class="ChanceTerm-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="20">#</th>
+                                                                <th width="100">条款</th>
+                                                                <th width="100">金额</th>
+                                                                <th width="100">日期</th>
+                                                                <th width="100">其他说明</th>
+                                                                <th width="100">备注</th>
+
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="_tbody" data-bind="foreach:Chance.ChancePaymentTerms">
+                                                            <tr>
+                                                                <th width="20" data-bind="text:$index()+1"></th>
+
+                                                                <td width="100">
+                                                                    <input type="text" class="input-xs" data-bind="value:Term,valueUpdate:'afterkeydown'" />
+                                                                </td>
+                                                                <td width="100">
+                                                                    <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" />
+                                                                </td>
+                                                                <td width="100">
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-Payment-'+($index()+1)
+                                                                                                         ,bindField:Payment
+                                                                                                         ,bindTitle:'日期'
+                                                                                                         ">
+                                                                    </my-inputdatebox>
+                                                                </td>
+                                                                <td width="100">
+                                                                    <input type="text" class="input-xs" data-bind="value:Content,valueUpdate:'afterkeydown'" />
+                                                                </td>
+                                                                <td width="100">
+                                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                                </td>
+
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">备注</label>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="input-class">
+                                        <textarea class="form-control input-xs" rows="4" data-bind="value:Chance.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Chance.Creator,valueUpdate:'afterkeydown'">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Chance.CreateDate,valueUpdate:'afterkeydown'">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Chance.Updator,valueUpdate:'afterkeydown'">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Chance.UpdateDate,valueUpdate:'afterkeydown'">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="viewform-footer">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

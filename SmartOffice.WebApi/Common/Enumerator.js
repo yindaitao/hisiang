@@ -2,6 +2,23 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //线索状态
+    emChanceStatus: ko.observableArray([
+        { Code: "ToBeConfirmed", Value: "TBC", Name: "等确认", },
+        { Code: "Valid", Value: "Invalid", Name: "有效", },
+        { Code: "Invalid", Value: "Invalid", Name: "无效", },
+    ]),
+
+    //预计采购时间
+    emPurTime: ko.observableArray([
+        { Code: "OneMonth", Value: "1", Name: "一个月内", },
+        { Code: "ThreeMonth", Value: "2", Name: "三个月内", },
+        { Code: "HalfYear", Value: "3", Name: "半年内", },
+        { Code: "OneYear", Value: "4", Name: "一年内", },
+        { Code: "TwoYear", Value: "5", Name: "两年内", },
+        { Code: "Inconclusive", Value: "6", Name: "不确定", },
+    ]),
+
     //执行方式
     emExecuteMonthd: ko.observableArray([
         { Code: "ONCE", Value: "1", Name: "一次罚", },

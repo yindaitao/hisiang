@@ -315,6 +315,9 @@
                                                             <th width="80">单位</th>
                                                             <th width="80">数量</th>
                                                             <th width="100">金额</th>
+                                                            <th width="180">开票类型</th>
+                                                            <th width="80">不含税金额</th>
+                                                            <th width="60">税额</th>
                                                             <th width="100">备注</th>
                                                         </tr>
                                                     </thead>
@@ -336,6 +339,21 @@
                                                             <td width="100">
                                                                 <input type="text" data-bind="value:Amount,valueUpdate:'afterkeydown'">
                                                             </td>
+                                                            <td width="180">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
+                                                                                   ,bindField:VatName
+                                                                                   ,bindTitle:'发票类型'
+                                                                                   ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false">
+                                                                </my-inputselectbox>
+                                                            </td>
+                                                            <td width="80">
+                                                                <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
+                                                            <td width="60">
+                                                                <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            </td>
                                                             <td width="100">
                                                                 <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
                                                             </td>
@@ -343,6 +361,12 @@
                                                     </tbody>
                                                     <tfoot>
                                                         <tr>
+                                                            <td colspan="5"></td>
+                                                            <td data-bind="text:sum.amountTotal"></td>
+                                                            <td></td>
+                                                            <td data-bind="text:sum.AmountBeforeVatTotal"></td>
+                                                            <td data-bind="text:sum.AmountVatTotal"></td>
+                                                            <td></td>
                                                         </tr>
                                                     </tfoot>
                                                 </table>

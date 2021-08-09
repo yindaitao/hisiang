@@ -20,7 +20,12 @@ namespace SmartOffice.Models
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
-        
+
+        /// <summary>
+        /// 未清金额
+        /// </summary>
+        System.Decimal OpenAmount { get; set; }
+
         /// <summary>
         /// 日期
         /// </summary>

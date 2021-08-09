@@ -568,6 +568,11 @@
     <Content Include="Views\CollectionRequest\CollectionRequestList.html" />
     <Content Include="Views\CollectionRequest\CollectionRequestListViewModel.js" />
     <Content Include="Views\CollectionRequest\CollectionRequestViewModel.js" />
+    <Content Include="Views\Chance\Chance.css" />
+    <Content Include="Views\Chance\Chance.html" />
+    <Content Include="Views\Chance\ChanceList.html" />
+    <Content Include="Views\Chance\ChanceListViewModel.js" />
+    <Content Include="Views\Chance\ChanceViewModel.js" />
     <Content Include="Views\EveryUserDayScheduleLog\EveryUserDayScheduleLog.css" />
     <Content Include="Views\EveryUserDayScheduleLog\EveryUserDayScheduleLogList.html" />
     <Content Include="Views\EveryUserDayScheduleLog\EveryUserDayScheduleLogListViewModel.js" />
@@ -638,6 +643,7 @@
     <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
     <Content Include="Views\Models\BD_AcctPeriodModel.js" />
     <Content Include="Views\Models\CashModel.js" />
+    <Content Include="Views\Models\ChanceModel.js" />
     <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\EveryUserDayScheduleLogModel.js" />
     <Content Include="Views\Models\FI_AccoModel.js" />

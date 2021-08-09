@@ -35,10 +35,35 @@ namespace SmartOffice.Models
         /// 开票金额
         /// </summary>
         System.Decimal  Amount { get; set; }
-        
+
+        /// <summary>
+        /// 发票类型
+        /// </summary>
+        System.String VatCode { get; set; }
+
+        /// <summary>
+        /// 发票类型名称
+        /// </summary>
+        System.String VatName { get; set; }
+
+        /// <summary>
+        /// 税率
+        /// </summary>
+        System.Decimal? VatRate { get; set; }
+
+        /// <summary>
+        /// 不含税金额
+        /// </summary>
+        System.Decimal? AmountBeforeVat { get; set; }
+
+        /// <summary>
+        /// 税额
+        /// </summary>
+        System.Decimal? AmountVat { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

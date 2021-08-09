@@ -25,7 +25,8 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="70" data-field="DocEntry">申请单号</th>
+                                            <th width="50" data-field="DocEntry">申请单号</th>
+                                            <th width="160" data-field="BPName">收款公司</th>
                                             <th width="80" data-field="InvoiceStatus" data-emtype="Yes" data-emname="emInvoiceStatus">应收发票状态</th>
                                             <th width="80" data-field="isFirstMoney" data-emtype="Yes" data-emname="emInvoiceTP">开票类型</th>
                                             <th width="80" data-field="Amount">总计</th>
@@ -34,7 +35,6 @@
                                             <th width="80" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
                                             <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">单据状态</th>
                                             <th width="100" data-field="BranchName">开票公司</th>
-                                            <th width="160" data-field="BPName">收款公司</th>
                                             <th width="120" data-field="Remarks">备注</th>
                                             <th width="60" data-field="Creator">创建人</th>
                                             <th width="80" data-field="CreateDate">创建时间</th>
@@ -43,8 +43,11 @@
                                     <tbody data-bind="foreach:ReceiptInvoiceRequestList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <td width="80">
+                                            <td width="50">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="160">
+                                                <a href="#" data-bind="text:BPName,click:$parent.showDetail"></a>
                                             </td>
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"
@@ -69,7 +72,6 @@
                                                         data-bind="options:Enumerator.emDocStatus,optionsText:'Name',optionsValue:'Code',value:DocStatus" />
                                             </td>
                                             <td width="100" data-bind="text:BranchName"></td>
-                                            <td width="160" data-bind="text:BPName"></td>
                                             <td width="120" data-bind="text:Remarks"></td>
                                             <td width="60" data-bind="text:Creator"></td>
                                             <td width="80" data-bind="text:CreateDate"></td>

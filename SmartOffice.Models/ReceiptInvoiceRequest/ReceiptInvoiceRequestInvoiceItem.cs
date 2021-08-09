@@ -165,7 +165,57 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
         }
-        
+
+        /// <summary>
+        /// 发票类型
+        /// </summary>
+        [PropertyMapping(FieldName = "VatCode", DbType = typeof(String), DefaultValue = "1")]
+        public System.String VatCode
+        {
+            get { return this.GetPropertyValue<System.String>("VatCode"); }
+            set { this.SetPropertyValue<System.String>("VatCode", value); }
+        }
+
+        /// <summary>
+        /// 发票类型名称
+        /// </summary>
+        [PropertyMapping(FieldName = "VatName", DbType = typeof(String), IsLink = true, LinkTable = "Vat", ShowField = "Name", LeftField = "VatCode", RightField = "Code")]
+        public System.String VatName
+        {
+            get { return this.GetPropertyValue<System.String>("VatName"); }
+            set { this.SetPropertyValue<System.String>("VatName", value); }
+        }
+
+        /// <summary>
+        /// 税率
+        /// </summary>
+        [PropertyMapping(FieldName = "VatRate", DbType = typeof(Decimal))]
+        public System.Decimal? VatRate
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("VatRate"); }
+            set { this.SetPropertyValue<System.Decimal?>("VatRate", value); }
+        }
+
+        /// <summary>
+        /// 不含税金额
+        /// </summary>
+        [PropertyMapping(FieldName = "AmountBeforeVat", DbType = typeof(Decimal))]
+        public System.Decimal? AmountBeforeVat
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("AmountBeforeVat"); }
+            set { this.SetPropertyValue<System.Decimal?>("AmountBeforeVat", value); }
+        }
+
+        /// <summary>
+        /// 税额
+        /// </summary>
+        [PropertyMapping(FieldName = "AmountVat", DbType = typeof(Decimal))]
+        public System.Decimal? AmountVat
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("AmountVat"); }
+            set { this.SetPropertyValue<System.Decimal?>("AmountVat", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

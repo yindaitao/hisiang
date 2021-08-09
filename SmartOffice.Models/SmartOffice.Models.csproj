@@ -108,6 +108,8 @@
     <Compile Include="Cash\ICash.cs" />
     <Compile Include="Cash\ICashLine.cs" />
     <Compile Include="Cash\ICashLines.cs" />
+    <Compile Include="Chance\Chance.cs" />
+    <Compile Include="Chance\IChance.cs" />
     <Compile Include="CollectionRequest\CollectionRequest.cs" />
     <Compile Include="CollectionRequest\CollectionRequestLine.cs" />
     <Compile Include="CollectionRequest\CollectionRequestLines.cs" />

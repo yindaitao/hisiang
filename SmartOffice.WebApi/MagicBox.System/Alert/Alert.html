@@ -187,7 +187,7 @@
                                     <!-- ko if:Alert.AlertUserType()==='ByEmail' -->
                                     <div class="row">
                                         <div class="row">
-                                            <div class="col-sm-6 bg-success text-danger">
+                                            <div class="col-sm-12 bg-success text-danger">
                                                 <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsDynaEAddr',
                                                                                           bindTrueValue:'Yes',
                                                                                           bindField:Alert.IsDynaEAddr,
@@ -196,10 +196,11 @@
                                             </div>
                                         </div>
                                         <div class="col-sm-1">
-                                            <label class="control-label">邮件地址</label>
+                                            <label class="control-label">邮件</label>
+                                            <label class="control-label">地址</label>
                                         </div>
 
-                                        <div class="col-sm-8">
+                                        <div class="col-sm-11">
                                             <!--<input class="form-control input-xs" type="text" placeholder="邮件地址（多个地址请用分号分隔）" data-bind="value:Alert.EmailAddress,valueUpdate:'afterkeydown'" />-->
                                             <textarea class="form-control input-xs" rows="3" placeholder="邮件内容"
                                                       data-bind="value:Alert.EmailAddress,valueUpdate:'afterkeydown'"></textarea>
@@ -233,20 +234,16 @@
                                                     </div>
                                                     <div class="row">
                                                         <div class="row">
-                                                            <div class="col-sm-4">
+                                                            <div class="col-sm-12">
                                                                 <label class="text-danger">邮件内容</label>
-                                                            </div>
-                                                            <div class="col-sm-8">
-                                                                <label class="text-danger">附件表格</label>
+                                                                <textarea class="form-control input-xs" rows="4" placeholder="邮件内容"
+                                                                          data-bind="value:Alert.EmailContent,valueUpdate:'afterkeydown'"></textarea>
                                                             </div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col-sm-4">
-                                                                <textarea class="form-control input-xs" rows="14" placeholder="邮件内容"
-                                                                          data-bind="value:Alert.EmailContent,valueUpdate:'afterkeydown'"></textarea>
-                                                            </div>
-                                                            <div class="col-sm-8">
-                                                                <textarea class="form-control input-xs" rows="14" placeholder="附件表格"
+                                                            <div class="col-sm-12">
+                                                                <label class="text-danger">附件表格</label>
+                                                                <textarea class="form-control input-xs" rows="7" placeholder="附件表格"
                                                                           data-bind="value:Alert.QueryString,valueUpdate:'afterkeydown'"></textarea>
                                                             </div>
                                                         </div>
