@@ -125,7 +125,7 @@
 
                             </div>
                             <div class="row">
-                                <div class="col-sm-4">
+                                <div class="col-sm-4"  data-bind="css:{requireVerification:Common.Utilities.isEmpty(FI_Acco.FatherCode())}">
                                     <div class="col-sm-4">
                                         <label class="control-label">父级编码</label>
                                     </div>
@@ -136,7 +136,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-4">
+                                <div class="col-sm-4"  data-bind="css:{requireVerification:Common.Utilities.isEmpty(FI_Acco.FatherName())}">
                                     <div class="col-sm-4">
                                         <label class="control-label">父级名称</label>
                                     </div>
@@ -206,7 +206,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-2">
+                                <div class="col-sm-2"  data-bind="css:{requireVerification:Common.Utilities.isEmpty(FI_Acco.Final())}">
                                     <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-Invoice'
                                                       ,bindTrueValue:'Yes'
                                                       ,bindField:FI_Acco.Final
