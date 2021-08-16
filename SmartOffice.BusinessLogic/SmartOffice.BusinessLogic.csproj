@@ -90,6 +90,7 @@
     <Compile Include="AuthorityManager.cs" />
     <Compile Include="BusinessObjectDateFieldManager.cs" />
     <Compile Include="Common\PePreobj.cs" />
+    <Compile Include="ChanceManager.cs" />
     <Compile Include="PePrePaymentManager.cs" />
     <Compile Include="PePrePaymentRequestManager.cs" />
     <Compile Include="SalesSolutionManager.cs" />

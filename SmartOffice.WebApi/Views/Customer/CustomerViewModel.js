@@ -9,12 +9,12 @@
         ContactViewModel: "Views/Contact/ContactViewModel",
         EventViewModel: "Views/Event/EventViewModel",
         ContactListViewModel: "Views/Contact/ContactListViewModel",
-        ContractListModel: "Views/Contract/ContractListViewModel",
-        ChanceListViewModel: "Views/Chance/ChanceListViewModel"
+        //ContractListModel: "Views/Contract/ContractListViewModel",
+        ChanceViewModel: "Views/Chance/ChanceViewModel"
     }
 });
-define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel', 'ContractViewModel', 'ContractListViewModel', 'ChanceListViewModel', 'ContractModel'],
-    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel, ContractViewModel, ContractListViewModel, ChanceListViewModel, ContractModel) {
+define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel', 'ContractViewModel', 'ChanceViewModel', 'ContractModel'],
+    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel, ContractViewModel, ChanceViewModel, ContractModel) {
         var CustomerViewModel = function (app, options) {
             var self = this;
 
@@ -472,7 +472,37 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         Common.Utilities.show(args);
 
                     } catch (e) {
-                        /**/
+                        app.message(e);
+                    }
+
+                }
+
+                //客户添加线索
+                self.NewChanceEvent = function () {
+                    try {
+                        console.log("结过");
+                        var bpn = self.Customer.CustName();
+                        var bpc = self.Customer.CustCode();
+                        var bpsn = self.Customer.ShortName();
+                        var basetype = "Customer";
+                        var obje = { bpn: bpn, bpc: bpc, bpsn: bpsn, basetype: basetype };
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "Chance",
+                            BusinessObjectType: ChanceViewModel,
+                            html: "Views/Chance/Chance.html",
+                            Method: "Customer",//New And Search
+                            Models: self.ChanceList,
+                            baseObject: obje,
+                            callback: function () {
+                                //self.ContactListGridView.refresh();
+                            }
+                        };
+                        Common.Utilities.show(args);
+
+                    } catch (e) {
+                        app.message(e);
                     }
 
                 }
