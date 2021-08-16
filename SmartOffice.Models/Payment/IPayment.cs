@@ -120,7 +120,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        System.String ReimbursementType { get; set; }
+        Enumerator.emCostType? ReimbursementType { get; set; }
 
         /// <summary>
         /// 报销类型名称
