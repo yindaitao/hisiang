@@ -310,6 +310,27 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                     baseObject: BaseObj
                                 };
                                 break;
+                            case "PePrePayment":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "PePrePayment",
+                                    BusinessObjectType: requirejs("PePrePaymentViewModel"),
+                                    html: "Views/PePrePayment/PePrePayment.html",
+                                    baseObject: BaseObj
+                                };
+                                break;
+
+                            case "Borrow":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Borrow",
+                                    BusinessObjectType: requirejs("BorrowViewModel"),
+                                    html: "Views/Borrow/Borrow.html",
+                                    baseObject: BaseObj
+                                };
+                                break;
 
                             default:
                         }
