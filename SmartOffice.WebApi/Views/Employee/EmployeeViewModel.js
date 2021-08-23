@@ -311,7 +311,7 @@ define(['Enumerator', 'EmployeeModel'],
                                         Account: ko.observable(self.Employee.Account()),
                                         DefaultPassword: ko.observable(ret.data)
                                     };
-                                    self.OpenQrcodeForm(response.data, Content);
+                                    self.OpenQrcodeForm(response.data, Content, userid);
                                 } else {
                                     toastr.error("获取二维码数据失败");
                                 }
@@ -325,7 +325,7 @@ define(['Enumerator', 'EmployeeModel'],
                 };
 
                 //打开二维码窗体
-                self.OpenQrcodeForm = function (Url, DefaultPassword) {
+                self.OpenQrcodeForm = function (Url, DefaultPassword, userid) {
                     var htmlContent = Common.Utilities.getHtmlString("Platform/QRCode.html");
                     //使用正则全部匹配
                     var reg = new RegExp("HtmlStringTemplate", "g");
@@ -354,6 +354,7 @@ define(['Enumerator', 'EmployeeModel'],
                                         });
                                     }
                                     catch (e) {
+                                        console.log(e);
                                         clearInterval(_self.intvalue);
                                         _self.closing();
                                     }

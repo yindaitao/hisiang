@@ -357,7 +357,7 @@ MagicBox.GridView = function () {
         $("#" + parameters.tableId + " .MagicBox-GridView-foot").append("<table><tfoot><tr></tr></tfoot></table>");
         //如果没有foot模板，则去掉多余空间
         if (parameters.gridObject.columnfoots.length <= 0) {
-            $("#" + parameters.tableId).attr("style", "padding-bottom : 57px;");
+            $("#" + parameters.tableId).attr("style", "padding-bottom : 65px;");
             $("#" + parameters.tableId + " .MagicBox-GridView-foot").css("height", "0");
         }
         for (var col in parameters.gridObject.columnfoots) {
@@ -406,7 +406,7 @@ MagicBox.GridView = function () {
             if (parameters.gridObject.columnfoots.length <= 0) {
                 $("#" + parameters.tableId).attr("style", "padding-bottom : 27px;");
             } else {
-                $("#" + parameters.tableId).attr("style", "padding-bottom : 57px;");
+                $("#" + parameters.tableId).attr("style", "padding-bottom : 65px;");
             }
             $("#" + parameters.tableId + " .page").attr("style", "padding-top : 0;")
             $("#" + parameters.tableId + " .page").css("height", "0");

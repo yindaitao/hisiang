@@ -905,7 +905,7 @@ define([
                     });
                     break;
                 case "CustomerList":
-                    //客户
+                    //客户管理(CRM)
                     app.register({
                         modelId: modelId,
                         modelType: ModelCode,
@@ -913,7 +913,21 @@ define([
                         factory: CustomerListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
-                        }
+                        },
+                        baseObject: null
+                    });
+                    break;
+                case "CustomerOKList":
+                    //客户管理（已签约客户）
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Customer/CustomerList.html",
+                        factory: CustomerListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        },
+                        baseObject: { IsContract: function () { return "Yes"; } }
                     });
                     break;
                 case "SalesSolution":

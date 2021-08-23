@@ -20,27 +20,31 @@
     position: relative;
     overflow: hidden;
     padding-bottom: 87px;
-    border: 1px solid #ddd;
+    border: 0.2px solid #a7dfff;
 }
 
     .MagicBox-GridView .MagicBox-GridView-title {
-        border-bottom: 1px solid #ddd;
+        border-bottom: 0.2px solid #a7dfff;
         background-color: lightgray;
     }
 
     .MagicBox-GridView .MagicBox-GridView-title,
     .MagicBox-GridView .MagicBox-GridView-foot {
-        height: 29px;
+        height: 34px;
     }
 
     .MagicBox-GridView tr {
-        height: 25px;
+        height: 30px;
     }
 
     .MagicBox-GridView .MagicBox-GridView-title thead,
     .MagicBox-GridView .MagicBox-GridView-foot tfoot {
         position: absolute;
     }
+
+        .MagicBox-GridView .MagicBox-GridView-title thead tr th div {
+            text-align: center;
+        }
 
     .MagicBox-GridView .MagicBox-GridView-body {
         height: 100%;
@@ -53,7 +57,7 @@
 
     .MagicBox-GridView tbody td div * {
         width: 100%;
-        height: 25px;
+        height: 30px;
         /*display: block;
         left: 0;
         top: 0;*/
@@ -78,7 +82,7 @@
         }
 
         .MagicBox-GridView tbody td div .input-group .btn-glyphicon {
-            padding-top: 5px;
+            padding-top: 8px;
         }
 
     .MagicBox-GridView tbody td input[type="text"] {
@@ -87,11 +91,11 @@
     }
 
     .MagicBox-GridView .page {
-        height: 29px;
+        height: 34px;
         display: flexbox;
         display: flex;
         align-items: center;
-        border-top: 1px solid #ddd;
+        border-top: 0.2px solid #a7dfff;
     }
 
     .MagicBox-GridView table {
@@ -105,7 +109,7 @@
 
         .MagicBox-GridView table > thead th {
             position: relative;
-            border-right: 1px solid #ddd;
+            border-right: 0.2px solid #a7dfff;
         }
 
         .MagicBox-GridView table > tbody tr:nth-child(2n+1) {
@@ -114,14 +118,14 @@
 
         .MagicBox-GridView table > tbody td {
             position: relative;
-            border-right: 1px solid #ddd;
-            border-bottom: 1px solid #ddd;
+            border-right: 0.2px solid #a7dfff;
+            border-bottom: 0.2px solid #a7dfff;
         }
 
         .MagicBox-GridView table > tfoot td {
             position: relative;
-            border-top: 1px solid #ddd;
-            border-right: 1px solid #ddd;
+            border-top: 0.2px solid #a7dfff;
+            border-right: 0.2px solid #a7dfff;
         }
 
         .MagicBox-GridView table > thead > tr > th,
@@ -132,11 +136,11 @@
         }
 
             .MagicBox-GridView table > tbody > tr > td > div {
-                height: 25px;
+                height: 30px;
             }
 
                 .MagicBox-GridView table > tbody > tr > td > div > * {
-                    line-height: 25px;
+                    line-height: 30px;
                     vertical-align: middle;
                 }
 

@@ -120,7 +120,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        Enumerator.emCostType? ReimbursementType { get; set; }
+        System.String ReimbursementType { get; set; }
 
         /// <summary>
         /// 报销类型名称
@@ -130,12 +130,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 分摊类型
         /// </summary>
-        Enumerator.emShareType?  ShareType { get; set; }
-        
+        Enumerator.emShareType? ShareType { get; set; }
+
         /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emPayType  PayType { get; set; }
+        Enumerator.emPayType PayType { get; set; }
 
         /// <summary>
         /// 支付方式代码
@@ -146,7 +146,7 @@ namespace SmartOffice.Models
         /// 支付方式名称
         /// </summary>
         System.String PaymentTypeName { get; set; }
-       
+
         /// <summary>
         /// 是否需要开票
         /// </summary>
@@ -306,7 +306,7 @@ namespace SmartOffice.Models
         /// 发票附件名称
         /// </summary>
         System.String EnclosureName { get; set; }
-        
+
         /// <summary>
         /// 后补发票
         /// </summary>
@@ -340,7 +340,7 @@ namespace SmartOffice.Models
         /// 付款单明细集合
         /// </summary>
         IPaymentDetailLines PaymentDetailLines { get; }
-		
+
         /// <summary>
         /// 付款申请分摊指定明细集合
         /// </summary>

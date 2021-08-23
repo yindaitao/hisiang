@@ -44,3 +44,11 @@
 .Chance-gridview {
     height: 305px;
 }
+
+.yiqianyue {
+    float: right;
+    position: absolute;
+    z-index: 1000;
+    top: -30px;
+    right: 30px;
+}

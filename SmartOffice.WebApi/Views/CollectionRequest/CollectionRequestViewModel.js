@@ -369,7 +369,7 @@ define(['Enumerator', 'CollectionRequestModel'],
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.ObjType = ko.observable(entity.ObjType);
+                                    myself.ObjType = ko.observable(entity.ObjectType);
                                     myself.Amount = ko.observable(entity.Amount);
                                     myself.OpenAmount = ko.observable(entity.OpenAmount);
                                     myself.PayDate = ko.observable(entity.PayDate);
@@ -384,7 +384,7 @@ define(['Enumerator', 'CollectionRequestModel'],
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-
+                                    console.log(selectedData);
                                     self.CollectionRequestLineGridView.addRow({
                                         DocEntry: self.CollectionRequest.DocEntry(),
                                         LineNum: Common.Utilities.GetNextLineNum(self.CollectionRequest.CollectionRequestLines().concat(DeleteDataList)),

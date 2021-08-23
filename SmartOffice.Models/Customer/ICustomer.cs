@@ -37,6 +37,11 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo  Used { get; set; }
 
         /// <summary>
+        /// 已成交客户
+        /// </summary>
+        Enumerator.emYesOrNo IsContract { get; set; }
+
+        /// <summary>
         /// 负责人/负责团队
         /// </summary>
         System.String  OwnerId { get; set; }

@@ -916,7 +916,22 @@ define([], function () {
 					}
 				}
 			}, self.Used);
-			
+
+			//已成交客户
+			self.IsContract = ko.observable(entity.IsContract);
+			self.IsContract.subscribe(function (oldValue) {
+				//todo
+			}, self.IsContract, "beforeChange");
+			self.IsContract.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsContract);
+
 			//负责人/负责团队
 			self.OwnerId = ko.observable(entity.OwnerId);
 			self.OwnerId.subscribe(function (oldValue) {

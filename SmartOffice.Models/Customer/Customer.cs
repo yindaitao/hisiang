@@ -158,6 +158,17 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 已成交客户
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsContract", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsContract
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsContract"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsContract", value); }
+        }
+
+        /// <summary>
         /// 负责人/负责团队
         /// </summary>
         [PropertyMapping(FieldName = "OwnerId", DbType = typeof(String))]

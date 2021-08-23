@@ -133,7 +133,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                         Parameter: {
                             Conditions: [
                                 { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.BusinessPartner.BPCode(), Relationship: "AND" },
-                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'BusinessPartner', Relationship: "AND" },
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'Vonder', Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
                             ]
                         }
@@ -344,7 +344,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                         var bpn = self.BusinessPartner.BPName();
                         var bpc = self.BusinessPartner.BPCode();
                         var bpsn = self.BusinessPartner.ShortName();
-                        var basetype = "BusinessPartner";
+                        var basetype = "Vonder";
                         var obje = { bpn: bpn, bpc: bpc, bpsn: bpsn, basetype: basetype };
                         app.loading(true);
                         var args = {

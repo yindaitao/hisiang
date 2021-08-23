@@ -62,7 +62,7 @@ define(['Enumerator', 'ContractModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "BusinessPartner"://businesspartner创建订单
+                            case "Vonder"://businesspartner创建订单
                                 {
                                     CreateNewObject(myModel.Contract, "", self.Contract);
                                     self.Contract.BaseType(options.baseObject.basetype);
