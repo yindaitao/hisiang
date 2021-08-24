@@ -1335,7 +1335,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 };
                             } else if (obj.CustType() === 'OtherOffice') {
                                 args = {
-                                    url: "api/Customer/GetRecords",
+                                    url: "api/Customer/GetRecords_NoAu",
                                     isSingle: true,
                                     title: "客户公司",
                                     searchField: "公司名称",
@@ -1373,7 +1373,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                             },
                                         };
 
-                                        Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(crib), function (res) {
+                                        Common.Utilities.ajax("api/Customer/GetRecords_NoAu", JSON.stringify(crib), function (res) {
                                             if (res.RecordCount >= 1) {
                                                 obj.Bank(res.data[0].CustomerInvoices[0].Bank);
                                                 obj.AccountName(res.data[0].CustomerInvoices[0].Name);
