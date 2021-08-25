@@ -521,11 +521,11 @@ define([], function () {
 			}, self.CntTel);
 			
 			//附件（文件、电话录音、内容图片）
-			self.Attachments = ko.observable(entity.Attachments);
-			self.Attachments.subscribe(function (oldValue) {
+			self.Attachment = ko.observable(entity.Attachment);
+			self.Attachment.subscribe(function (oldValue) {
 				//todo
-			}, self.Attachments, "beforeChange");
-			self.Attachments.subscribe(function (newValue) {
+			}, self.Attachment, "beforeChange");
+			self.Attachment.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -533,7 +533,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Attachments);
+			}, self.Attachment);
+			
+			//文件路径
+			self.FilePath = ko.observable(entity.FilePath);
+			self.FilePath.subscribe(function (oldValue) {
+				//todo
+			}, self.FilePath, "beforeChange");
+			self.FilePath.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.FilePath);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

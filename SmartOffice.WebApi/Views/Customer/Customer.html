@@ -29,7 +29,9 @@
                                 <button type="button" class="btn btn-info btn-sm" data-bind="click:ContactNewCustomerEvent,enable:isSave()===false">跟 踪</button>
                                 <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
                                 <button type="button" class="btn btn-success btn-sm" data-bind="click:ContactNewCustomerEvent,enable:isSave()===false">标记为签约客户</button>
+                                <!-- ko if:Customer.IsContract() === 'Yes'-->
                                 <div class="yiqianyue"><img style="height:100px" src="../../Images/yiqianyue.png" /></div>
+                                <!-- /ko -->
                             </div>
                         </div>
                         <hr>

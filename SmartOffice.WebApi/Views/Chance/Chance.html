@@ -17,15 +17,178 @@
                     <div class="Chance-frame">
                         <div class="row">
                             <div class="col-sm-6">
-                               
+
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
-                             
+                                <button type="button" class="btn btn-success btn-sm" data-bind="click:saveEvent ,enable:isSave">有效</button>
+                                <button type="button" class="btn btn-danger btn-sm" data-bind="click:saveEvent ,enable:isSave">无效</button>
+                                <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
+                                <button type="button" class="btn btn-danger btn-sm" data-bind="click:saveEvent ,enable:isSave">转商机</button>
+
                             </div>
                         </div>
                         <hr>
-                        <div class="row">
-                          
+                        <div class="row" data-bind="allDisable:OrderDisable">
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">线索名称</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="线索名称" data-bind="value:Chance.ChanceName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">线索来源</label>
+                                        </div>
+                                        <div class="col-sm-8">
+
+                                            <div class="input-class">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SourceName'
+                                                                                   ,bindField:Chance.SourceName
+                                                                                   ,bindTitle:'线索来源'
+                                                                                   ,selectEvent:selectSourceEvent.bind(Chance,Chance,null)
+                                                                                   ,changedEvent:changeSourceEvent.bind(Chance,Chance)">
+                                                </my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">联系人</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="联系人" data-bind="value:Chance.Contract,valueUpdate:'afterkeydown'" />
+                                        </div>
+
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">职务</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="职务" data-bind="value:Chance.Postion,valueUpdate:'afterkeydown'" />
+                                        </div>
+
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">联系电话</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="联系电话" data-bind="value:Chance.CntTel,valueUpdate:'afterkeydown'" />
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">线索描述</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <textarea class="form-control input-xs" rows="4" data-bind="value:Chance.Content,valueUpdate:'afterkeydown'" placeholder="线索描述"></textarea>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-4">
+
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:Chance.IsConfirm,
+                                                          bindTitle:'客户是否立项'">
+                                        </my-inputcheckbox>
+
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-4">
+
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:Chance.IsBudget,
+                                                          bindTitle:'是否有预算'">
+                                        </my-inputcheckbox>
+
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">预算金额</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="预算金额" data-bind="value:Chance.Budget,valueUpdate:'afterkeydown'" />
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">预计采购时间</label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emPurTime,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Chance.PurTime,
+                                                                optionsCaption:'请选择',
+
+                                                " />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">跟进人</label>
+                                    </div>
+                                    <div class="col-sm-2">
+
+                                        <div class="input-class">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-Service'
+                                                                                   ,bindField:Chance.DirectorName
+                                                                                   ,bindTitle:'跟进人'
+                                                                                   ,selectEvent:selectEmployeeChanceEvent.bind(Chance,Chance,null)
+                                                                                   ,changedEvent:changeEmployeeChanceEvent.bind(Chance,Chance)">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <!-- ko if:Common.Utilities.isEmpty(Chance.Attachment()) -->
+                                    <!--<div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(Chance.Attachment())">-->
+                                    <div class="col-sm-4">
+                                        <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Chance.Attachment())"
+                                                   params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent.bind(Chance,Chance)">
+                                        </my-upload>
+                                    </div>
+                                    <!-- /ko -->
+                                    <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(Chance.Attachment())===false">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">附件</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <!--<a data-bind="text:Chance.Attachment,attr:{href:Chance.FilePath()},visible:Common.Utilities.isEmpty(Chance.Attachment())===false" target="view_window"></a>-->
+                                            <div data-bind="visible:Common.Utilities.isEmpty(Chance.Attachment())===false">
+                                                <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:Chance.Attachment,
+                                                    bindFilePath:Chance.FilePath">
+                                                </my-fileuri>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-2">
