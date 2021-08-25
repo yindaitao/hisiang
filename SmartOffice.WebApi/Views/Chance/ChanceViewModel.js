@@ -51,6 +51,27 @@ define(['Enumerator', 'ChanceModel'],
                                     flagData(true);
                                 }
                                 break;
+                            case "CustomerSeach":
+                                {
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry, Relationship: "AND" }
+                                            ]
+                                        }
+                                    };
+                                    Common.Utilities.ajax("api/Chance/GetRecords", JSON.stringify(criteria), function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.Chance, response.data[0], self.Chance);
+                                        }
+                                        flagData(true);
+                                    }, function (error) {
+                                        flagData(false);
+                                        app.message(error);
+                                    });
+                                }
+                                break;
                             default:// "Search"://根据单据号加载
                                 {
                                     dataloading();
