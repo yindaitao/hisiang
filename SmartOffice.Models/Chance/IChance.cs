@@ -114,7 +114,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 附件（文件、电话录音、内容图片）
         /// </summary>
-        System.String  Attachments { get; set; }
+        System.String  Attachment { get; set; }
+        
+        /// <summary>
+        /// 文件路径
+        /// </summary>
+        System.String  FilePath { get; set; }
         
         #endregion
         #region Collection

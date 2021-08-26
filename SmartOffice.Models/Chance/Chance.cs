@@ -355,11 +355,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 附件（文件、电话录音、内容图片）
         /// </summary>
-        [PropertyMapping(FieldName = "Attachments", DbType = typeof(String))]
-        public System.String Attachments
+        [PropertyMapping(FieldName = "Attachment", DbType = typeof(String))]
+        public System.String Attachment
         {
-            get { return this.GetPropertyValue<System.String>("Attachments"); }
-            set { this.SetPropertyValue<System.String>("Attachments", value); }
+            get { return this.GetPropertyValue<System.String>("Attachment"); }
+            set { this.SetPropertyValue<System.String>("Attachment", value); }
+        }
+        
+        /// <summary>
+        /// 文件路径
+        /// </summary>
+        [PropertyMapping(FieldName = "FilePath", DbType = typeof(String))]
+        public System.String FilePath
+        {
+            get { return this.GetPropertyValue<System.String>("FilePath"); }
+            set { this.SetPropertyValue<System.String>("FilePath", value); }
         }
         
         /// <summary>

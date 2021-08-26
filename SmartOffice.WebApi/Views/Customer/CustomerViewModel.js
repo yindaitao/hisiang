@@ -480,12 +480,10 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 //客户添加线索
                 self.NewChanceEvent = function () {
                     try {
-                        console.log("结过");
                         var bpn = self.Customer.CustName();
                         var bpc = self.Customer.CustCode();
-                        var bpsn = self.Customer.ShortName();
                         var basetype = "Customer";
-                        var obje = { bpn: bpn, bpc: bpc, bpsn: bpsn, basetype: basetype };
+                        var obje = { bpn: bpn, bpc: bpc, basetype: basetype };
                         app.loading(true);
                         var args = {
                             app: app,
