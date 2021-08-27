@@ -33,7 +33,7 @@ define(['Enumerator', 'ChanceModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-
+                
                     //初始化数据
                     {
                         switch (options.Method) {

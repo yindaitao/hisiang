@@ -14,28 +14,11 @@
                 <div class="viewform-body">
                     <div class="SalesSolution">
 
-                        <!-- ko if:SalesSolution.SalesSolutionStages().length <= 0 -->
-
-                        <div class="row">
-                            <div class="col-sm-4 col-sm-offset-4">
-                                <button type="button" class="btn btn-success btn-block" data-bind="click:addSalesStageEvent">添加销售阶段</button>
-                            </div>
-                        </div>
-
-                        <!-- /ko -->
                         <!-- ko if:SalesSolution.SalesSolutionStages().length > 0 -->
 
                         <div class="row">
 
-                            <div class="col-sm-4">
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <button type="button" class="btn btn-success btn-block" data-bind="click:addSalesStageEvent">添加销售阶段</button>
-                                    </div>
-                                    <div class="col-sm-4 col-sm-offset-1">
-                                        <button type="button" class="btn btn-danger btn-block">移除</button>
-                                    </div>
-                                </div>
+                            <div class="col-sm-4">                               
                                 <div class="row">
                                     <div class="list-group">
                                         <!-- ko foreach:SalesSolution.SalesSolutionStages -->
@@ -61,24 +44,29 @@
                                     <div class="col-sm-4 col-sm-offset-1">
                                         <button type="button" class="btn btn-success btn-block" data-bind="click:addSalesContentEvent">添加销售内容</button>
                                     </div>
-                                    <div class="col-sm-2 col-sm-offset-2">
-                                        <button type="button" class="btn btn-danger btn-block">移除</button>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <label class="control-label"  data-bind="text:currentSalesStage.Stage">1111111111111111111</label>
+                                        <span data-bind="text:JSON.stringify(currentSalesStage)"></span>
                                     </div>
                                 </div>
-
                                 <!-- ko foreach:currentSalesContents -->
                                 <div class="row">
                                     <div class="row">
                                         <div class="col-sm-2 text-right">
-                                            <span data-bind="text:ParentLineNum"></span>
                                             <label class="control-label">事项</label>
+                                            <span data-bind="text:LineNum"></span>
                                         </div>
                                         <div class="col-sm-7">
                                             <input class="form-control input-text input-xs" type="text" placeholder="事项" data-bind="value:Item,valueUpdate:'afterkeydown'" />
                                         </div>
+                                        <div class="col-sm-3 text-right">
+                                            <button type="button" class="btn btn-xs btn-danger">移除</button>
+                                        </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-sm-10 col-sm-offset-2">
+                                        <div class="col-sm-7 col-sm-offset-2">
                                             <textarea rows="3" class="form-control input-text input-xs" type="text" placeholder="内容" data-bind="value:Content,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
@@ -94,8 +82,31 @@
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: saveEvent">保存方案</button>
-                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                    <div class="col-sm-6 text-left">
+                        <!-- ko if:SalesSolution.SalesSolutionStages().length <= 0 -->
+
+                        <div class="row">
+                            <div class="col-sm-4 col-sm-offset-4">
+                                <button type="button" class="btn btn-success btn-block" data-bind="click:addSalesStageEvent">添加销售阶段</button>
+                            </div>
+                        </div>
+
+                        <!-- /ko -->
+                        <!-- ko if:SalesSolution.SalesSolutionStages().length > 0 -->
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-success btn-block" data-bind="click:addSalesStageEvent">添加销售阶段</button>
+                            </div>
+                            <div class="col-sm-4 col-sm-offset-1">
+                                <button type="button" class="btn btn-danger btn-block">移除</button>
+                            </div>
+                        </div>
+                        <!-- /ko -->
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="btn btn-default" data-bind="click: saveEvent">保存方案</button>
+                        <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                    </div>
                 </div>
             </div>
         </div>
