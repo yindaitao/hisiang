@@ -418,14 +418,15 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     }
                     //添加薪酬方案
                     if (str1 !== "") {
-                        str1 = str1 + ''; var str = str1.substr(1, str1.length).split(',')
+                        str1 = str1 + '';
+                        var str = str1.split(',')
                         if (str.length === 1) {
                             cond.push({ FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalarySolutionId(), Relationship: "AND" });
                         } else if (str.length >= 2) {
                             for (var i = 0; i < str.length; i++) {
                                 if (i === 0) {
                                     cond.push({ FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: str[i], Relationship: "OR", BracketOpenNum: 1 });
-                                } if (i === str.length - 1) {
+                                } else if (i === str.length - 1) {
                                     cond.push({ FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: str[i], Relationship: "AND", BracketCloseNum: 1 });
                                 } else {
                                     cond.push({ FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: str[i], Relationship: "OR" });
