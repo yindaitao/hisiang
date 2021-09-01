@@ -19,13 +19,17 @@ namespace SmartOffice
             [Description("等确认")]
             ToBeConfirmed,
 
-            [Value("Invalid")]
+            [Value("Valid")]
             [Description("有效")]
             Valid,
 
             [Value("Invalid")]
             [Description("无效")]
             Invalid,
+
+            [Value("Case")]
+            [Description("已转商机")]
+            Case,
 
         }
 

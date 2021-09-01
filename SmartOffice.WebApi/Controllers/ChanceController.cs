@@ -16,25 +16,6 @@ namespace SmartOffice.Controllers
     {
 
         /// <summary>
-        /// 获取单据下一个编号
-        /// </summary>
-        /// <returns></returns>
-        [HttpGet]
-        [Route("api/Chance/GetMaxDocEntry")]
-        public int GetMaxDocEntry()
-        {
-            try
-            {
-                var manager = new CollectionManager();
-                return manager.GetMaxDocEntry();
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
         /// 获取数据
         /// </summary>
         /// <param name="request"></param>

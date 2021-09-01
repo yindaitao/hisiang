@@ -41,8 +41,9 @@
       <Field Name="ChanceStatus" Description="线索状态" DbType="nvarchar(200)" PSize="" SSize="" DefaultValue="TBC" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emChanceStatus" Description="线索状态">
           <ValidValue Name="ToBeConfirmed" Value="TBC" Description="等确认"/>
-          <ValidValue Name="Valid" Value="Invalid" Description="有效"/>
+          <ValidValue Name="Valid" Value="Valid" Description="有效"/>
           <ValidValue Name="Invalid" Value="Invalid" Description="无效"/>
+          <ValidValue Name="Case" Value="Case" Description="已转商机"/>
         </ValidDataType>
       </Field>
 
@@ -82,7 +83,7 @@
       <Field Name="Contract" Description="联系人" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Postion" Description="联系人职务" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="CntTel" Description="联系电话" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
-      
+
 
       <Field Name="Attachment" Description="附件（文件、电话录音、内容图片）" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="FilePath" Description="文件路径" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>

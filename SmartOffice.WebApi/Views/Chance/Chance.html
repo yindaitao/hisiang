@@ -20,10 +20,10 @@
 
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
-                                <button type="button" class="btn btn-success btn-sm" data-bind="click:saveEvent ,enable:isSave">有效</button>
-                                <button type="button" class="btn btn-danger btn-sm" data-bind="click:saveEvent ,enable:isSave">无效</button>
+                                <button type="button" class="btn btn-primary btn-sm" data-bind="click:toValidEvent ,enable:isSave()===false && Chance.ChanceStatus()==='TBC'">有效</button>
+                                <button type="button" class="btn btn-primary btn-sm" data-bind="click:toInvalidEvent ,enable:isSave()===false && Chance.ChanceStatus()==='TBC'">无效</button>
                                 <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
-                                <button type="button" class="btn btn-danger btn-sm" data-bind="click:saveEvent ,enable:isSave">转商机</button>
+                                <button type="button" class="btn btn-success btn-sm" data-bind="click:toCaseEvent,visible:isSave()===false && Chance.ChanceStatus()==='Valid'">转商机</button>
 
                             </div>
                         </div>

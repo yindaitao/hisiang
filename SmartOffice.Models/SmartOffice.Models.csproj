@@ -102,6 +102,16 @@
     <Compile Include="BD_AcctPeriod\IBD_AcctPeriod.cs" />
     <Compile Include="BusinessObjectDateField\BusinessObjectDateField.cs" />
     <Compile Include="BusinessObjectDateField\IBusinessObjectDateField.cs" />
+    <Compile Include="Case\Case.cs" />
+    <Compile Include="Case\CaseContent.cs" />
+    <Compile Include="Case\CaseContents.cs" />
+    <Compile Include="Case\CaseStage.cs" />
+    <Compile Include="Case\CaseStages.cs" />
+    <Compile Include="Case\ICase.cs" />
+    <Compile Include="Case\ICaseContent.cs" />
+    <Compile Include="Case\ICaseContents.cs" />
+    <Compile Include="Case\ICaseStage.cs" />
+    <Compile Include="Case\ICaseStages.cs" />
     <Compile Include="Cash\Cash.cs" />
     <Compile Include="Cash\CashLine.cs" />
     <Compile Include="Cash\CashLines.cs" />

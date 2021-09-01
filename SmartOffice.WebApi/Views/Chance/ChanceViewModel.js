@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ChanceModel: "Views/Models/ChanceModel"
+        ChanceModel: "Views/Models/ChanceModel",
+        CaseViewModel: "Views/Case/CaseViewModel"
     }
 });
-define(['Enumerator', 'ChanceModel'],
-    function (Enumerator, ChanceModel) {
+define(['Enumerator', 'ChanceModel', 'CaseViewModel'],
+    function (Enumerator, ChanceModel, CaseViewModel) {
         var ChanceViewModel = function (app, options) {
             var self = this;
 
@@ -33,7 +34,7 @@ define(['Enumerator', 'ChanceModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                
+
                     //初始化数据
                     {
                         switch (options.Method) {
@@ -42,7 +43,7 @@ define(['Enumerator', 'ChanceModel'],
                                     CreateNewObject(myModel.Chance, "", self.Chance);
                                     flagData(true);
                                 }
-                                break;   
+                                break;
                             case "Customer"://Customer创建订单
                                 {
                                     CreateNewObject(myModel.Chance, "", self.Chance);
@@ -204,7 +205,7 @@ define(['Enumerator', 'ChanceModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-
+                        console.log("save");
                         Common.Utilities.ajax("api/Chance/Save", ko.toJSON(self.Chance),
                             //执行成功
                             function (response) {
@@ -235,6 +236,44 @@ define(['Enumerator', 'ChanceModel'],
                         app.message(e);
                     }
                 };
+
+                //有效事件
+                self.toValidEvent = function () {
+                    self.Chance.ChanceStatus("Valid");
+                    self.saveEvent();
+                }
+
+                //无效事件
+                self.toInvalidEvent = function () {
+                    self.Chance.ChanceStatus("Invalid");
+                    self.saveEvent();
+                }
+
+                //线索转商机
+                self.toCaseEvent = function () {
+                    try {
+                        var baseObject = { docentry: self.Chance.DocEntry(), basetype: self.Chance.BaseType(), baseEntry: self.Chance.BaseEntry() };
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "Case",
+                            BusinessObjectType: CaseViewModel,
+                            html: "Views/Case/Case.html",
+                            Method: "Chance",//New And Search
+                            //Models: self.CaseList,
+                            baseObject: baseObject,
+                            callback: function () {
+                                //self.ContactListGridView.refresh();
+                            }
+                        };
+                        Common.Utilities.show(args);
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+
+                }
+
 
                 //提交审批
                 self.submitApproveEvent = function () {
@@ -442,6 +481,7 @@ define(['Enumerator', 'ChanceModel'],
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(entity.UserId);
                                     myself.UserCode = ko.observable(entity.UserCode);
                                     myself.UserName = ko.observable(entity.UserName);
 

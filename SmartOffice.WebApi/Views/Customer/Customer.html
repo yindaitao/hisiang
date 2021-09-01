@@ -361,36 +361,27 @@
                                             </div>
                                             <div id="HtmlStringTemplate-tab4-tabinfo" class="tab-pane fade">
                                                 <div class="panel-tab  customer-panel-tab">
-                                                    <div id="HtmlStringTemplate-ChanceList-gridview" class="Chance-gridview">
+                                                    <div id="HtmlStringTemplate-CaseList-gridview" class="Case-gridview">
                                                         <table>
                                                             <thead>
                                                                 <tr>
                                                                     <th width="30">序号</th>
-                                                                    <th width="180">线索名称</th>
-                                                                    <th width="100">线索状态</th>
-                                                                    <th width="100">线索来源</th>
+                                                                    <th width="200">主题</th>
                                                                     <th width="100">跟单人</th>
 
                                                                 </tr>
                                                             </thead>
-                                                            <tbody data-bind="foreach:ChanceList">
+                                                            <tbody data-bind="foreach:CaseList">
                                                                 <tr>
                                                                     <th width="30" data-bind="text:$index()+1"></th>
 
 
-                                                                    <td width="180">
-                                                                        <a href="#" data-bind="text:ChanceName,click:$parent.showChanceDetail"></a>
+                                                                    <td width="200">
+                                                                        <a href="#" data-bind="text:Subject,click:$parent.showCaseDetail"></a>
                                                                     </td>
 
                                                                     <td width="100">
-                                                                        <select class="form-control input-xs" readonly disabled="disabled"
-                                                                                data-bind="options:Enumerator.emChanceStatus,optionsText:'Name',optionsValue:'Code',value:ChanceStatus" />
-                                                                    </td>
-                                                                    <td width="100">
-                                                                        <input type="text" class="input-xs" readonly disabled="disabled" data-bind="value:SourceName" />
-                                                                    </td>
-                                                                    <td width="100">
-                                                                        <input type="text" class="input-xs" readonly disabled="disabled" data-bind="value:DirectorName" />
+                                                                        <input type="text" class="input-xs" readonly disabled="disabled" data-bind="value:Creator" />
                                                                     </td>
                                                                 </tr>
                                                             </tbody>

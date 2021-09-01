@@ -643,6 +643,7 @@
     <Content Include="Views\LeaveJobRequest\LeaveJobRequestViewModel.js" />
     <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
     <Content Include="Views\Models\BD_AcctPeriodModel.js" />
+    <Content Include="Views\Models\CaseModel.js" />
     <Content Include="Views\Models\CashModel.js" />
     <Content Include="Views\Models\ChanceModel.js" />
     <Content Include="Views\Models\CollectionRequestModel.js" />
@@ -695,6 +696,9 @@
     <Content Include="Views\PePrePayment\PePrePaymentList.html" />
     <Content Include="Views\PePrePayment\PePrePaymentListViewModel.js" />
     <Content Include="Views\PePrePayment\PePrePaymentViewModel.js" />
+    <Content Include="Views\Case\Case.css" />
+    <Content Include="Views\Case\Case.html" />
+    <Content Include="Views\Case\CaseViewModel.js" />
     <Content Include="Views\SalesSolution\CreatSalesStage.html" />
     <Content Include="Views\SalesSolution\CreatSalesSolution.html" />
     <Content Include="Views\SalesSolution\CreatSalesStageViewModel.js" />
@@ -1295,6 +1299,7 @@
     <Compile Include="Controllers\AccountingCompanyController.cs" />
     <Compile Include="Controllers\BusinessObjectDateFieldController.cs" />
     <Compile Include="Controllers\CashController.cs" />
+    <Compile Include="Controllers\CaseController.cs" />
     <Compile Include="Controllers\ChanceController.cs" />
     <Compile Include="Controllers\FI_AccoController.cs" />
     <Compile Include="Controllers\BD_AcctPeriodController.cs" />

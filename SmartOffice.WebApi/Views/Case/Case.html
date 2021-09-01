@@ -1,0 +1,157 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate" data-bind="text:'商机 - '+ Case.BaseType()">销售过程</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="Case">                      
+                        <!-- ko if:Case.CaseStages().length > 0 -->
+
+                        <div class="row">
+
+                            <div class="col-sm-4">
+                                <div class="row">
+                                    <div class="list-group">
+                                        <!-- ko foreach:Case.CaseStages -->
+                                        <div class="panel panel-default" style="cursor:pointer;" data-bind="click:$parent.selectedSalesStageEvent,css:{selectedItem:$parent.currentSalesStage.LineNum() === $data.LineNum()}">
+
+                                            <div class="panel-heading">
+                                                <h2 class="panel-title"><span class="label label-info" data-bind="text:$index"></span><strong data-bind="text:Stage"></strong> </h2>
+                                            </div>
+
+                                            <div class="panel-body" data-bind="text:Remarks">
+                                                Panel content
+                                            </div>
+                                        </div>
+
+                                        <!-- /ko -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-8">
+                                <!-- ko if:currentSalesStage.LineNum() -->
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <h2 class="text-center" data-bind="text:currentSalesStage.Stage"></h2>
+                                        <h4 class="text-center" data-bind="text:currentSalesStage.Remarks"></h4>
+                                    </div>
+                                </div>
+                                <!-- /ko -->
+                                <!-- ko foreach:currentSalesContents -->
+                                <div class="row">
+                                    <div class="row">
+                                        <div class="col-sm-2 text-right">
+                                            <span data-bind="text:LineNum"></span>
+                                            <label class="control-label">事项</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <input class="form-control input-text input-xs" type="text" disabled placeholder="事项" data-bind="value:Item,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                        <div class="col-sm-3">
+
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:IsToDo,
+                                                          bindTitle:'必需执行事项'">
+                                            </my-inputcheckbox>
+
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-7 col-sm-offset-2">
+                                            <textarea rows="3" class="form-control input-text input-xs" disabled type="text" placeholder="内容" data-bind="value:Content,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="col-sm-5 text-right">
+                                                <label class="control-label">事项类型</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emEventType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:EventType,
+                                                                optionsCaption:'请选择'" />
+
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="col-sm-5 text-right">
+                                                <label class="control-label">时间</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:RecordDate,bindTitle:'时间'">
+                                                </my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2 text-right">
+                                            <label class="control-label">沟通内容</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <textarea rows="3" class="form-control input-text input-xs" type="text" placeholder="内容" data-bind="value:ToDoContent,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <!-- ko if:Common.Utilities.isEmpty(Attachment()) -->
+                                            <!--<div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(Attachment())">-->
+                                            <div class="col-sm-4">
+                                                <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Attachment())"
+                                                           params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
+                                                </my-upload>
+                                            </div>
+                                            <!-- /ko -->
+                                            <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(Attachment())===false">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">附件</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <!--<a data-bind="text:Attachment,attr:{href:FilePath()},visible:Common.Utilities.isEmpty(Attachment())===false" target="view_window"></a>-->
+                                                    <div data-bind="visible:Common.Utilities.isEmpty(Attachment())===false">
+                                                        <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                    bindFileName:Attachment,
+                                                    bindFilePath:FilePath">
+                                                        </my-fileuri>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                </div>
+                                <!-- /ko -->
+                            </div>
+
+
+                        </div>
+
+                        <!-- /ko -->
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <div class="col-sm-6 text-left">
+
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="btn btn-default" data-bind="click: saveEvent">保存方案</button>
+                        <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

@@ -5,8 +5,9 @@ var Enumerator = {
     //线索状态
     emChanceStatus: ko.observableArray([
         { Code: "ToBeConfirmed", Value: "TBC", Name: "等确认", },
-        { Code: "Valid", Value: "Invalid", Name: "有效", },
+        { Code: "Valid", Value: "Valid", Name: "有效", },
         { Code: "Invalid", Value: "Invalid", Name: "无效", },
+        { Code: "Case", Value: "Case", Name: "已转商机", },
     ]),
 
     //预计采购时间

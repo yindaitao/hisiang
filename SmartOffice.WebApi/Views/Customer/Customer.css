@@ -41,7 +41,7 @@
     height: 319px !important;
 }
 
-.Chance-gridview {
+.Chance-gridview, .Case-gridview {
     height: 305px;
 }
 

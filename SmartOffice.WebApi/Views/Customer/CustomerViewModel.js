@@ -9,12 +9,12 @@
         ContactViewModel: "Views/Contact/ContactViewModel",
         EventViewModel: "Views/Event/EventViewModel",
         ContactListViewModel: "Views/Contact/ContactListViewModel",
-        //ContractListModel: "Views/Contract/ContractListViewModel",
-        ChanceViewModel: "Views/Chance/ChanceViewModel"
+        ChanceViewModel: "Views/Chance/ChanceViewModel",
+        CaseViewModel: "Views/Case/CaseViewModel"
     }
 });
-define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel', 'ContractViewModel', 'ChanceViewModel', 'ContractModel'],
-    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel, ContractViewModel, ChanceViewModel, ContractModel) {
+define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'EventViewModel', 'ContractViewModel', 'ChanceViewModel', 'ContractModel', 'CaseViewModel',],
+    function (Enumerator, CustomerModel, ContactModel, ContactViewModel, EventViewModel, ContractViewModel, ChanceViewModel, ContractModel, CaseViewModel) {
         var CustomerViewModel = function (app, options) {
             var self = this;
 
@@ -78,6 +78,14 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             //线索列表
             self.ChanceList = ko.observableArray([]);
 
+
+            //商机列表
+            self.CaseListGridView = new MagicBox.GridView();
+
+            //商机列表
+            self.CaseList = ko.observableArray([]);
+
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -115,6 +123,8 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                             self.ContractListDataLoading();
                                             //此客户下线索
                                             self.ChanceListDataLoading();
+                                            //此客户下商机
+                                            self.CaseListDataLoading();
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -188,6 +198,15 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         self.ChanceListGridView.initializer({
                             objectName: "ChanceListGridView",
                             tableId: self.modelId + "-ChanceList-gridview",
+                            //isNavigator: false
+                            //model: myContractModel.Contract,
+                            //models: self.ContactList,
+                        });
+
+                        //gridView 初始化 线索列表
+                        self.CaseListGridView.initializer({
+                            objectName: "CaseListGridView",
+                            tableId: self.modelId + "-CaseList-gridview",
                             //isNavigator: false
                             //model: myContractModel.Contract,
                             //models: self.ContactList,
@@ -284,6 +303,38 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 }
             };
 
+            //查询线索
+            self.CaseListDataLoading = function () {
+                try {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.Customer.CustCode(), Relationship: "AND" },
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'Customer', Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/Case/GetRecords", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            //
+                            ko.utils.arrayForEach(response.data, function (item, index) {
+                                self.CaseList.push(item);
+
+                            });
+                            /**/
+                        }
+
+                    }, function (error) {
+                        throw error;
+                    });
+
+                } catch (e) {
+                    /**/
+                }
+            };
+
             self.contactDataLoading = function () {
                 //gridView 加载数据
                 self.ContactGridView.dataLoading({
@@ -362,6 +413,24 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         BusinessObjectType: ChanceViewModel,
                         html: "Views/Chance/Chance.html",
                         Models: self.ChanceList,
+                        baseObject: line
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            self.showCaseDetail = function (line) {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "CustomerSeach",
+                        BusinessObjectName: "Case",
+                        BusinessObjectType: CaseViewModel,
+                        html: "Views/Case/Case.html",
+                        Models: self.CaseList,
                         baseObject: line
                     };
                     Common.Utilities.show(args);

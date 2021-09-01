@@ -14,7 +14,7 @@ namespace SmartOffice.BusinessLogic
     /// <summary>
     /// 线索
     /// </summary>
-    public class ChanceManager : MasterData<Chance>
+    public class ChanceManager : DocumentData<Chance>
     {
 
     }

@@ -89,6 +89,7 @@
     <Compile Include="BacklogManager.cs" />
     <Compile Include="AuthorityManager.cs" />
     <Compile Include="BusinessObjectDateFieldManager.cs" />
+    <Compile Include="CaseManager.cs" />
     <Compile Include="Common\PePreobj.cs" />
     <Compile Include="ChanceManager.cs" />
     <Compile Include="PePrePaymentManager.cs" />
