@@ -8,3 +8,17 @@
 .CreatSalesSolution-frame {
     width: 500px;
 }
+
+.event-stage {
+    float: right;
+    position: relative;
+    top: -44px;
+}
+
+.panel-heading {
+    height: 42px;
+}
+
+.selectedItem {
+    border: 2px solid red;
+}

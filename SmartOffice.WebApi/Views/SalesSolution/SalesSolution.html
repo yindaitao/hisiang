@@ -18,15 +18,26 @@
 
                         <div class="row">
 
-                            <div class="col-sm-4">                               
+                            <div class="col-sm-4">
                                 <div class="row">
                                     <div class="list-group">
                                         <!-- ko foreach:SalesSolution.SalesSolutionStages -->
-                                        <span class="badge" data-bind="text:LineNum"></span>
-                                        <div class="panel panel-default" style="cursor:pointer;" data-bind="click:$parent.selectedSalesStageEvent">
+                                        <div class="panel panel-default" style="cursor:pointer;" data-bind="click:$parent.selectedSalesStageEvent,css:{selectedItem:$parent.currentSalesStage.LineNum() === $data.LineNum()}">
+
                                             <div class="panel-heading">
-                                                <h3 class="panel-title" data-bind="text:Stage">Panel title</h3>
-                                                <span class="badge" data-bind="text:Rate"></span>
+                                                <h2 class="panel-title"><strong data-bind="text:Stage"></strong> </h2>                                                
+                                            </div>
+                                            <div class="event-stage">
+                                                <div class="text-right">
+                                                    <button type="button" disabled style="cursor:default" class="btn btn-xs btn-primary">分值<span data-bind="text:Rate"></span></button>
+                                                    <button type="button" class="btn btn-xs btn-warning" data-bind="click: $parent.modifyStageEvent.bind($data,$data)">改</button>
+                                                    <button type="button" class="btn btn-xs btn-danger" data-bind="click: $parent.deleteStageEvent.bind($data,$data)">删</button>
+                                                </div>
+                                                <!-- ko if:$parent.currentSalesStage.LineNum() -->
+                                                <div class="text-right">
+                                                    <button type="button" class="btn btn-success btn-block btn-xs" data-bind="click:$parent.addSalesContentEvent.bind($data)">添加销售内容</button>
+                                                </div>
+                                                <!-- /ko -->
                                             </div>
 
                                             <div class="panel-body" data-bind="text:Remarks">
@@ -39,18 +50,14 @@
                                 </div>
                             </div>
                             <div class="col-sm-8">
-
-                                <div class="row">
-                                    <div class="col-sm-4 col-sm-offset-1">
-                                        <button type="button" class="btn btn-success btn-block" data-bind="click:addSalesContentEvent">添加销售内容</button>
-                                    </div>
-                                </div>
+                                <!-- ko if:currentSalesStage.LineNum() -->
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <label class="control-label"  data-bind="text:currentSalesStage.Stage">1111111111111111111</label>
-                                        <span data-bind="text:JSON.stringify(currentSalesStage)"></span>
+                                        <h2 class="text-center" data-bind="text:currentSalesStage.Stage"></h2>
+                                        <h4 class="text-center" data-bind="text:currentSalesStage.Remarks"></h4>
                                     </div>
                                 </div>
+                                <!-- /ko -->
                                 <!-- ko foreach:currentSalesContents -->
                                 <div class="row">
                                     <div class="row">
@@ -96,9 +103,6 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <button type="button" class="btn btn-success btn-block" data-bind="click:addSalesStageEvent">添加销售阶段</button>
-                            </div>
-                            <div class="col-sm-4 col-sm-offset-1">
-                                <button type="button" class="btn btn-danger btn-block">移除</button>
                             </div>
                         </div>
                         <!-- /ko -->

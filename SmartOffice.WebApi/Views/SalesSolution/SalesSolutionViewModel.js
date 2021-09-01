@@ -34,7 +34,7 @@ define(['Enumerator', 'SalesSolutionModel', 'CreatSalesSolutionViewModel', 'Crea
             //销售方案
             self.SalesSolutionStages = ko.observableArray(); // = new mySalesSolutionModel.SalesSolution({});
 
-            self.currentSalesStage = {};
+            self.currentSalesStage = new mySalesSolutionModel.SalesSolutionStage({});
 
             self.currentSalesContents = ko.observableArray();
 
@@ -135,12 +135,8 @@ define(['Enumerator', 'SalesSolutionModel', 'CreatSalesSolutionViewModel', 'Crea
             //选择销售阶段事件
             self.selectedSalesStageEvent = function (stage, event) {
                 try {
-                    console.log(stage);
-                    console.log(event);
-                    self.currentSalesStage = {};
-                    self.currentSalesStage = stage;
+                    ko.mapping.fromJS(stage, {}, self.currentSalesStage);
 
-                    console.log(self.currentSalesStage.LineNum());
                     self.currentSalesContents([]);
                     ko.mapping.fromJS(stage.SalesSolutionContents, {}, self.currentSalesContents);
 
@@ -157,8 +153,9 @@ define(['Enumerator', 'SalesSolutionModel', 'CreatSalesSolutionViewModel', 'Crea
 
 
             //添加销售内容
-            self.addSalesContentEvent = function () {
+            self.addSalesContentEvent = function (stage, e) {
                 try {
+                    console.log("添加销售内容");
                     var line = new mySalesSolutionModel.SalesSolutionContent({
                         Code: self.SalesSolution.Code(),
                         LineNum: self.currentSalesStage.SalesSolutionContents().length,
@@ -168,6 +165,8 @@ define(['Enumerator', 'SalesSolutionModel', 'CreatSalesSolutionViewModel', 'Crea
                     });
                     self.currentSalesContents.push(line);
                     self.currentSalesStage.SalesSolutionContents.push(line);
+                    stage.SalesSolutionContents.push(line);
+                    e.stopPropagation();//阻止事件冒泡
                 } catch (e) {
                     app.message(e);
                 }
@@ -177,9 +176,12 @@ define(['Enumerator', 'SalesSolutionModel', 'CreatSalesSolutionViewModel', 'Crea
             self.saveEvent = function (myself, event, callback) {
                 try {
                     app.loading(true);
+                    salesSolutionStageDeleteLines.forEach(function (line) {
+                        self.SalesSolution.SalesSolutionStages().push(line);
+                    });
                     Common.Utilities.ajax("api/SalesSolution/Save", ko.toJSON(self.SalesSolution), function (response) {
-                        toastr.success('保存成功!');
                         self.initialize();
+                        toastr.success('保存成功!');
                         app.loading(false);
                     }, function (error) {
                         app.message(error);
@@ -188,6 +190,50 @@ define(['Enumerator', 'SalesSolutionModel', 'CreatSalesSolutionViewModel', 'Crea
                     app.message(e);
                 }
             }
+
+            var salesSolutionStageDeleteLines = [];
+            self.deleteStageEvent = function (stage, event) {
+                try {
+                    app.message("确认要删除【" + stage.Stage() + "】项目", "YesNo", function (result) {
+                        if (result) {
+                            stage.UIStatus("Delete");
+                            stage.SalesSolutionContents().forEach(function (item, index) {
+                                item.UIStatus("Delete");
+                            });
+                            self.SalesSolution.SalesSolutionStages.remove(stage);
+                            salesSolutionStageDeleteLines.push(stage);
+                            self.isSave(true);
+                        }
+                    });
+
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            self.modifyStageEvent = function () {
+                try {
+                    //添加销售阶段
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        modelForm: true,
+                        BusinessObjectName: "CreatSalesStage",
+                        BusinessObjectType: CreatSalesStageViewModel,
+                        html: "Views/SalesSolution/CreatSalesStage.html",
+                        Method: "Search",
+                        Models: null,
+                        baseObject: { Code: self.SalesSolution.Code, StageLines: self.SalesSolution.SalesSolutionStages },
+                        callback: function (line) {
+                            self.SalesSolution.SalesSolutionStages.push(line);
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
 
             //关闭
             self.closing = function (data, event) {
@@ -200,6 +246,7 @@ define(['Enumerator', 'SalesSolutionModel', 'CreatSalesSolutionViewModel', 'Crea
                         if (result) {
 
                             app.SalesSolutionClose(args);
+
                         }
                     });
                 }
