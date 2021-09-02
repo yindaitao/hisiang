@@ -9,12 +9,19 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate" data-bind="text:'商机 - '+ Case.BaseType()">销售过程</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate" data-bind="text:'商机 - '+ Case.Subject() + ' - 销售过程'"></h4>
                 </div>
                 <div class="viewform-body">
-                    <div class="Case">                      
+                    <div class="Case">    
+                        <div class="row">
+                            <div class="col-sm-1">
+                                <label class="control-label">商机主题</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input class="form-control input-text input-xs" type="text" placeholder="商机主题" data-bind="value:Case.Subject,valueUpdate:'afterkeydown'" />
+                            </div>
+                        </div>
                         <!-- ko if:Case.CaseStages().length > 0 -->
-
                         <div class="row">
 
                             <div class="col-sm-4">
@@ -24,7 +31,7 @@
                                         <div class="panel panel-default" style="cursor:pointer;" data-bind="click:$parent.selectedSalesStageEvent,css:{selectedItem:$parent.currentSalesStage.LineNum() === $data.LineNum()}">
 
                                             <div class="panel-heading">
-                                                <h2 class="panel-title"><span class="label label-info" data-bind="text:$index"></span><strong data-bind="text:Stage"></strong> </h2>
+                                                <h2 class="panel-title"><span class="label label-warning" style=" top: -2px; position: relative; right: 10px;" data-bind="text:$index()+1"></span><strong data-bind="text:Stage"></strong> </h2>
                                             </div>
 
                                             <div class="panel-body" data-bind="text:Remarks">
@@ -49,7 +56,7 @@
                                 <div class="row">
                                     <div class="row">
                                         <div class="col-sm-2 text-right">
-                                            <span data-bind="text:LineNum"></span>
+                                            <span  class="label label-success" data-bind="text:LineNum"></span>
                                             <label class="control-label">事项</label>
                                         </div>
                                         <div class="col-sm-7">
@@ -71,11 +78,11 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-5 text-right">
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-6 text-right">
                                                 <label class="control-label">事项类型</label>
                                             </div>
-                                            <div class="col-sm-7">
+                                            <div class="col-sm-6">
                                                 <select class="form-control input-xs"
                                                         data-bind="options:Enumerator.emEventType,optionsText:'Name',
                                                                 optionsValue:'Code',
@@ -85,10 +92,10 @@
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
-                                            <div class="col-sm-5 text-right">
+                                            <div class="col-sm-2 text-right">
                                                 <label class="control-label">时间</label>
                                             </div>
-                                            <div class="col-sm-7">
+                                            <div class="col-sm-8">
                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
                                                        bindField:RecordDate,bindTitle:'时间'">
                                                 </my-inputdatebox>
@@ -137,7 +144,6 @@
 
 
                         </div>
-
                         <!-- /ko -->
                     </div>
                 </div>
@@ -146,7 +152,7 @@
 
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-bind="click: saveEvent">保存方案</button>
+                        <button type="button" class="btn btn-success" data-bind="click: saveEvent,enable:isSave">保存</button>
                         <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
                     </div>
                 </div>

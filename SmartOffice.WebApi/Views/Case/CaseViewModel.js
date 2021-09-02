@@ -131,9 +131,6 @@ define(['Enumerator', 'CaseModel'],
             self.saveEvent = function (myself, event, callback) {
                 try {
                     app.loading(true);
-                    CaseStageDeleteLines.forEach(function (line) {
-                        self.Case.CaseStages().push(line);
-                    });
                     Common.Utilities.ajax("api/Case/Save", ko.toJSON(self.Case), function (response) {
                         self.initialize();
                         toastr.success('保存成功!');
@@ -141,26 +138,6 @@ define(['Enumerator', 'CaseModel'],
                     }, function (error) {
                         app.message(error);
                     });
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
-            var CaseStageDeleteLines = [];
-            self.deleteStageEvent = function (stage, event) {
-                try {
-                    app.message("确认要删除【" + stage.Stage() + "】项目", "YesNo", function (result) {
-                        if (result) {
-                            stage.UIStatus("Delete");
-                            stage.CaseContents().forEach(function (item, index) {
-                                item.UIStatus("Delete");
-                            });
-                            self.Case.CaseStages.remove(stage);
-                            CaseStageDeleteLines.push(stage);
-                            self.isSave(true);
-                        }
-                    });
-
                 } catch (e) {
                     app.message(e);
                 }
