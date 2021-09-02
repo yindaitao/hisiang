@@ -22,6 +22,27 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]   
         [HttpPost]
+        [Route("api/Contract/GetRecords_NoAuth")]
+        public WebApiResponse GetRecords_NoAuth(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ContractManager();
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取数据（客户主数据）
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]   
+        [HttpPost]
         [Route("api/Contract/GetRecords")]
         public WebApiResponse GetRecords(WebApiRequest request)
         {

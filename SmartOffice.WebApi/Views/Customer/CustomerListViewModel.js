@@ -88,8 +88,9 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                 var args = {
                     modelId: options.modelId,
                 };
+                console.log("dddd");
                 if (options.modelType === "CustomerOKList") {
-                    app.CustomerOKList(args);
+                    app.CustomerOKListClose(args);
                 } else {
                     app.CustomerListClose(args);
 

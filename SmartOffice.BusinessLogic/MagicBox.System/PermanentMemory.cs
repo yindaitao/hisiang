@@ -555,10 +555,10 @@ namespace MagicBox.BusinessLogic
                                     newObj.IsWaitInvoice = request.IsWaitInvoice;
                                     newObj.OtherTip = request.OtherTip;
                                     newObj.EmployeePersonId = request.EmployeePersonId;
-                                    newObj.FcMoney = request.FcMoney;
-                                    newObj.FcCurrency = request.FcCurrency;
-                                    newObj.ExchRate = request.ExchRate;
-                                    newObj.ExchangeLoss = request.ExchangeLoss;
+                                    //newObj.FcMoney = request.FcMoney;
+                                    //newObj.FcCurrency = request.FcCurrency;
+                                    //newObj.ExchRate = request.ExchRate;
+                                    //newObj.ExchangeLoss = request.ExchangeLoss;
                                     #region 序列号
                                     var serial = new SerialNumberManager();
                                     var serialResult = serial.GetDocSerialNumber("FK", parser);

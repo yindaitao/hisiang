@@ -708,21 +708,21 @@ define(['Enumerator', 'CollectionRequestModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-
+                                { FieldName: "IsContract", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/Customer/GetRecords",
+                                url: "api/Customer/GetRecords_NoAu",    
                                 isSingle: true,
                                 title: "客户列表",
                                 searchField: "客户名称",
                                 primaryKey: "CustName",
                                 init: {
                                     fields: [
-                                        { name: "CustCode", description: "客户编码", width: 80 },
-                                        { name: "CustName", description: "客户名称", width: 250 }
+                                        { name: "CustName", description: "客户名称", width: 250 },
+                                        { name: "CustCode", description: "客户编码", width: 80 }
                                     ]
                                 },
                                 model: function (entity) {
@@ -771,6 +771,7 @@ define(['Enumerator', 'CollectionRequestModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "IsContract", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
@@ -781,7 +782,7 @@ define(['Enumerator', 'CollectionRequestModel'],
                                     Conditions: conditions
                                 }
                             };
-                            var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords_NoAu", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
 
@@ -827,7 +828,7 @@ define(['Enumerator', 'CollectionRequestModel'],
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/Contract/GetRecords",
+                                url: "api/Contract/GetRecords_NoAuth",
                                 isSingle: true,
                                 title: "合同 清单",
                                 searchField: "合同名称",
@@ -903,7 +904,7 @@ define(['Enumerator', 'CollectionRequestModel'],
                                     Conditions: conditions
                                 }
                             };
-                            var response = Common.Utilities.ajaxAsync("api/Contract/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/Contract/GetRecords_NoAuth", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     obj.ContractEntry(response.data[0].DocEntry);
