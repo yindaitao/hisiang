@@ -117,7 +117,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 基础单据类型
+        /// 单据类型
         /// </summary>
         [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]
         public System.String BaseType
@@ -127,7 +127,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 单据号
+        /// 单据编码
         /// </summary>
         [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(String))]
         public System.String BaseEntry
@@ -147,13 +147,54 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 未清金额
+        /// 开票公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal))]
-        public System.Decimal? OpenAmount
+        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String), IsLink = true, LinkTable = "ReceiptInvoice", ShowField = "BranchId", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String InvCompanyId
         {
-            get { return this.GetPropertyValue<System.Decimal?>("OpenAmount"); }
-            set { this.SetPropertyValue<System.Decimal?>("OpenAmount", value); }
+            get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
+        }
+        
+        /// <summary>
+        /// 开票公司名称
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompany", ShowField = "ACName", LeftField = "InvCompanyId", RightField = "ACCode")]
+        public System.String InvCompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
+        }
+        
+        /// <summary>
+        /// 发票类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "InvoiceType", DbType = typeof(String), LinkTable = "ReceiptInvoice", ShowField = "InvoiceType", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public Enumerator.emInvoice? InvoiceType
+        {
+            get { return this.GetPropertyValue<Enumerator.emInvoice?>("InvoiceType"); }
+            set { this.SetPropertyValue<Enumerator.emInvoice?>("InvoiceType", value); }
+        }
+        
+        /// <summary>
+        /// 发票抬头
+        /// </summary>
+        [PropertyMapping(FieldName = "InvoiceTitle", DbType = typeof(String), IsLink = true, LinkTable = "ReceiptInvoice", ShowField = "InvoiceTitle", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String InvoiceTitle
+        {
+            get { return this.GetPropertyValue<System.String>("InvoiceTitle"); }
+            set { this.SetPropertyValue<System.String>("InvoiceTitle", value); }
+        }
+        
+        /// <summary>
+        /// 发票备注
+        /// </summary>
+        [PropertyMapping(FieldName = "InvoiceRemarks", DbType = typeof(String), IsLink = true, LinkTable = "ReceiptInvoice", ShowField = "Remarks", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String InvoiceRemarks
+        {
+            get { return this.GetPropertyValue<System.String>("InvoiceRemarks"); }
+            set { this.SetPropertyValue<System.String>("InvoiceRemarks", value); }
         }
         
         /// <summary>

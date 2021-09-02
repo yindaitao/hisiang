@@ -137,20 +137,20 @@ namespace SmartOffice.BusinessLogic
                                     {
                                         #region 收款回写
                                         var collectEntity = GetCollectionInfo(item.BaseEntry, parser);
-                                        collectEntity.OpenAmount += item.Amount;
+                                        //collectEntity.OpenAmount += item.Amount;
                                         collectEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Open;
                                         collectEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                                        if (collectEntity.OpenAmount > collectEntity.Amount)
-                                        {
-                                            throw new Exception($"回写收款单时失败，未清金额大于借款单金额，请检查，单号：【{item.BaseEntry}】");
-                                        }
+                                        //if (collectEntity.OpenAmount > collectEntity.Amount)
+                                        //{
+                                        //    throw new Exception($"回写收款单时失败，未清金额大于借款单金额，请检查，单号：【{item.BaseEntry}】");
+                                        //}
                                         var _retSaveCollection = parser.Save<ICollection>(collectEntity);
                                         if (_retSaveCollection.ResultFlag == false) throw new Exception("错误:" + _retSaveCollection.ResultMessage);
                                         #endregion
                                     }
                                 }
                                 #endregion
-                                
+
                                 break;
                             case "BusinessTravel":
                                 //var cri_BT = new Criteria();
@@ -344,7 +344,7 @@ namespace SmartOffice.BusinessLogic
                 }
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-                
+
                 #region 完结
                 if (method == emSaveMethod.Finish)
                 {
@@ -353,7 +353,7 @@ namespace SmartOffice.BusinessLogic
                     if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
                     {
                         PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser
-                                    , (decimal)(Entity.Commiession == null?0: Entity.Commiession)
+                                    , (decimal)(Entity.Commiession == null ? 0 : Entity.Commiession)
                                     , Entity.Remarks);
                     }
                     #endregion
@@ -458,16 +458,16 @@ namespace SmartOffice.BusinessLogic
                                     {
                                         #region 收款回写
                                         var collectEntity = GetCollectionInfo(item.BaseEntry, parser);
-                                        collectEntity.OpenAmount -= item.Amount;
-                                        if (collectEntity.OpenAmount < 0)
-                                        {
-                                            throw new Exception("本次冲销金额大于未清金额，请检查");
-                                        }
-                                        if (collectEntity.OpenAmount == 0)
-                                        {
-                                            collectEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                                            collectEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                        }
+                                        //collectEntity.OpenAmount -= item.Amount;
+                                        //if (collectEntity.OpenAmount < 0)
+                                        //{
+                                        //    throw new Exception("本次冲销金额大于未清金额，请检查");
+                                        //}
+                                        //if (collectEntity.OpenAmount == 0)
+                                        //{
+                                        collectEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                        collectEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                        //}
                                         var _retSaveCollection = parser.Save<ICollection>(collectEntity);
                                         if (_retSaveCollection.ResultFlag == false) throw new Exception("错误:" + _retSaveCollection.ResultMessage);
                                         #endregion
@@ -668,7 +668,7 @@ namespace SmartOffice.BusinessLogic
                     #endregion
                 }
                 #endregion
-                
+
 
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
@@ -807,20 +807,20 @@ namespace SmartOffice.BusinessLogic
                 }
                 #endregion
                 collection.CompanyId = Entity.CompanyId;
-                collection.BaseEntry = Entity.DocEntry.ToString();
-                collection.BaseType = Entity.ObjectType;
+                //collection.BaseEntry = Entity.DocEntry.ToString();
+                //collection.BaseType = Entity.ObjectType;
                 collection.CreateDate = Convert.ToDateTime(Entity.UpdateDate);
                 collection.CreatorId = Convert.ToInt32(Entity.UpdatorId);
                 collection.DocDate = Entity.DocDate;
                 collection.BPCode = searResult1A.BPCode;//付款公司
                 collection.BPName = searResult1A.BPName;
-                collection.AccountCode = Entity.AccountCode;
-                collection.AccountName = Entity.AccountName;
-                collection.Bank = Entity.Bank;
-                collection.Currency = Entity.Currency;
-                collection.CostTypeCode = Entity.CostTypeCode;
-                collection.CostTypeName = Entity.CostTypeName;
-                collection.CostTypeType = Entity.CostTypeType;
+                //collection.AccountCode = Entity.AccountCode;
+                //collection.AccountName = Entity.AccountName;
+                //collection.Bank = Entity.Bank;
+                //collection.Currency = Entity.Currency;
+                //collection.CostTypeCode = Entity.CostTypeCode;
+                //collection.CostTypeName = Entity.CostTypeName;
+                //collection.CostTypeType = Entity.CostTypeType;
                 collection.ContractEntry = Entity.ContractEntry;
                 collection.ContractCode = Entity.ContractCode;
                 collection.ContractName = Entity.ContractName;
@@ -836,7 +836,7 @@ namespace SmartOffice.BusinessLogic
                 collection.Attachments = Entity.Attachments;
                 //生成的收款单获取对应付款单的备注
                 collection.Remarks = Entity.Remarks;
-                collection.OtherTip = Entity.OtherTip;
+                //collection.OtherTip = Entity.OtherTip;
 
                 var cm = new CollectionManager();
                 return cm.Save(collection, currentUserId, parser);
@@ -854,7 +854,7 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse GetOpenOrder(WebApiRequest request ,int currentUserId)
+        public WebApiResponse GetOpenOrder(WebApiRequest request, int currentUserId)
         {
 
             var parser = new BusinessObjectParser();
@@ -876,7 +876,8 @@ namespace SmartOffice.BusinessLogic
                 throw new Exception(response.ResultMessage);
             }
             var response_Count = parser.SearchCounter<V_OpenOrder4Payment>(criteria);
-            return new WebApiResponse { 
+            return new WebApiResponse
+            {
                 RecordCount = response_Count,
                 data = response.BusinessObjects
             };

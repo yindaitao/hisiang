@@ -67,20 +67,20 @@ namespace SmartOffice.BusinessLogic
                 }
                 #endregion
                 collection.CompanyId = Entity.CompanyId;
-                collection.BaseEntry = Entity.DocEntry.ToString();
-                collection.BaseType = Entity.ObjectType;
+                //collection.BaseEntry = Entity.DocEntry.ToString();
+                //collection.BaseType = Entity.ObjectType;
                 collection.CreateDate = Convert.ToDateTime(Entity.UpdateDate);
                 collection.CreatorId = Convert.ToInt32(Entity.UpdatorId);
                 collection.DocDate = Entity.DocDate;
                 collection.BPCode = searResult1A.BPCode;//付款公司
                 collection.BPName = searResult1A.BPName;
-                collection.AccountCode = Entity.AccountCode;
-                collection.AccountName = Entity.AccountName;
-                collection.Bank = Entity.Bank;
-                collection.Currency = Entity.Currency;
-                collection.CostTypeCode = Entity.CostTypeCode;
-                collection.CostTypeName = Entity.CostTypeName;
-                collection.CostTypeType = Entity.CostTypeType;
+                //collection.AccountCode = Entity.AccountCode;
+                //collection.AccountName = Entity.AccountName;
+                //collection.Bank = Entity.Bank;
+                //collection.Currency = Entity.Currency;
+                //collection.CostTypeCode = Entity.CostTypeCode;
+                //collection.CostTypeName = Entity.CostTypeName;
+                //collection.CostTypeType = Entity.CostTypeType;
                 collection.ContractEntry = Entity.ContractEntry;
                 collection.ContractCode = Entity.ContractCode;
                 collection.ContractName = Entity.ContractName;
@@ -96,7 +96,7 @@ namespace SmartOffice.BusinessLogic
                 collection.Attachments = Entity.Attachments;
                 //生成的收款单获取对应付款单的备注
                 collection.Remarks = Entity.Remarks;
-                collection.OtherTip = Entity.OtherTip;
+                //collection.OtherTip = Entity.OtherTip;
 
                 var cm = new CollectionManager();
                 return cm.Save(collection, currentUserId, parser);

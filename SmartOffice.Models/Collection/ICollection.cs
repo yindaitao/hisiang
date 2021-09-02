@@ -7,7 +7,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 收款单
     /// </summary>
-    public interface ICollection : IBusinessObjectBase , IDocument, IApprove
+    public interface ICollection : IBusinessObjectBase , IDocument
     {
         #region properties
         
@@ -20,6 +20,26 @@ namespace SmartOffice.Models
         /// 更新人名称
         /// </summary>
         System.String  Updator { get; set; }
+        
+        /// <summary>
+        /// 审批
+        /// </summary>
+        Enumerator.emYesOrNo  Approve { get; set; }
+        
+        /// <summary>
+        /// 审批状态
+        /// </summary>
+        Enumerator.emApproveStatus?  ApproveStatus { get; set; }
+        
+        /// <summary>
+        /// 审批意见
+        /// </summary>
+        System.String  ApproveComments { get; set; }
+        
+        /// <summary>
+        /// 审批流水号
+        /// </summary>
+        System.Int32?  ApproveNoteEntry { get; set; }
         
         /// <summary>
         /// 审批次数
@@ -57,41 +77,6 @@ namespace SmartOffice.Models
         System.String  BPName { get; set; }
         
         /// <summary>
-        /// 开户银行
-        /// </summary>
-        System.String  Bank { get; set; }
-        
-        /// <summary>
-        /// 开户名
-        /// </summary>
-        System.String  AccountName { get; set; }
-        
-        /// <summary>
-        /// 账号
-        /// </summary>
-        System.String  AccountCode { get; set; }
-        
-        /// <summary>
-        /// 币种
-        /// </summary>
-        System.String  Currency { get; set; }
-        
-        /// <summary>
-        /// 费用类型Code
-        /// </summary>
-        System.String  CostTypeCode { get; set; }
-        
-        /// <summary>
-        /// 费用类型名称
-        /// </summary>
-        System.String  CostTypeName { get; set; }
-        
-        /// <summary>
-        /// 费用类型类型
-        /// </summary>
-        System.String  CostTypeType { get; set; }
-        
-        /// <summary>
         /// 合同Id
         /// </summary>
         System.Int32?  ContractEntry { get; set; }
@@ -120,47 +105,12 @@ namespace SmartOffice.Models
         /// 是否需要开票
         /// </summary>
         Enumerator.emYesOrNo  Invoice { get; set; }
-
-        /// <summary>
-        /// 是否冲预付款
-        /// </summary>
-        Enumerator.emYesOrNo IsHasPrepayLine { get; set; }
-
-        /// <summary>
-        /// 客户类型
-        /// </summary>
-        Enumerator.emCustType?  CustType { get; set; }
-        
-        /// <summary>
-        /// 未清金额
-        /// </summary>
-        System.Decimal?  OpenAmount { get; set; }
         
         /// <summary>
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
-
-        ///// <summary>
-        ///// 原币金额
-        ///// </summary>
-        //System.Decimal FcMoney { get; set; }
-
-        ///// <summary>
-        ///// 手续费币种
-        ///// </summary>
-        //System.String FcCurrency { get; set; }
-
-        ///// <summary>
-        ///// 兑换汇率
-        ///// </summary>
-        //System.Decimal ExchRate { get; set; }
-
-        ///// <summary>
-        ///// 汇兑损益
-        ///// </summary>
-        //System.Decimal ExchangeLoss { get; set; }
-
+        
         /// <summary>
         /// 所属公司Id
         /// </summary>
@@ -181,21 +131,6 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  InvOrganizationName { get; set; }
         
-        /// <summary>
-        /// 基础单据类型
-        /// </summary>
-        System.String  BaseType { get; set; }
-        
-        /// <summary>
-        /// 基础单据
-        /// </summary>
-        System.String  BaseEntry { get; set; }
-
-        /// <summary>
-        /// 基础单据DocNum（数据库没有这个字段）
-        /// </summary>
-        System.String BaseDocNum { get; set; }
-
         /// <summary>
         /// 支付方式
         /// </summary>
@@ -251,54 +186,14 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  JournalEntry { get; set; }
         
-        /// <summary>
-        /// 发票类型
-        /// </summary>
-        System.String  VatCode { get; set; }
-        
-        /// <summary>
-        /// 发票类型名称
-        /// </summary>
-        System.String  VatName { get; set; }
-        
-        /// <summary>
-        /// 税率
-        /// </summary>
-        System.Decimal?  VatRate { get; set; }
-        
-        /// <summary>
-        /// 发票日期
-        /// </summary>
-        System.DateTime?  InvoiceDate { get; set; }
-        
-        /// <summary>
-        /// 发票号
-        /// </summary>
-        System.String  InvoiceNo { get; set; }
-        
-        /// <summary>
-        /// 单据张数
-        /// </summary>
-        System.Int32  InvoiceQty { get; set; }
-
-        /// <summary>
-        /// 其他提示
-        /// </summary>
-        System.String OtherTip { get; set; }
-       
         #endregion
         #region Collection
-
+		
         /// <summary>
         /// 收款开票单据集合
         /// </summary>
         ICollectionSources CollectionSources { get; }
-
-        /// <summary>
-        /// 收款冲预付款
-        /// </summary>
-        ICollectionLines CollectionLines { get; }
-
+		
         #endregion
     }
 }

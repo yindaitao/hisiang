@@ -116,15 +116,7 @@ namespace SmartOffice.BusinessLogic
             try
             {
                 parser.BeginTransaction();
-                #region 重新获取凭证号，并做更新
-                if (method == emSaveMethod.Finish)
-                {
-                    if (Entity.Amount > 0 && Entity.CollectionType != Enumerator.emCollectionType.NoNeedPay)
-                    {
-                        BankVoucherNoIn<ICollection>(Entity, parser);
-                    }
-                }
-                #endregion
+              
                 #region 序列号
                 var serial = new SerialNumberManager();
                 var serialResult = serial.GetDocSerialNumber(Entity.ObjectType, parser);
@@ -136,39 +128,7 @@ namespace SmartOffice.BusinessLogic
                 #endregion
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-                if (Entity.BaseEntry != "-999" && Entity.BaseType == "CollectionRequest")
-                {
-                    //#region write back request order
-                    //var cri = new Criteria();
-                    //var con = cri.Conditions.New();
-                    //con.FieldName = "DocEntry";
-                    //con.ConditionType = emConditionType.FieldValue;
-                    //con.Operation = emOperateSymbol.EQUAL;
-                    //con.ConditionValue = Entity.BaseEntry;
-                    //con.Relationship = Relationship.AND;
-                    //var searResult = parser.Search<ICollectionRequest>(cri);
-                    //if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
-                    //#endregion
-                    //var requestEntity = searResult.BusinessObjects.FirstOrDefault();
-                    //if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
-                    //#region 作废
-                    //if (method == emSaveMethod.Canceled)
-                    //{
-                    //    requestEntity.FinalState = Enumerator.emFinalState.Delete;
-                    //    requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                    //}
-                    //#endregion
-                    //#region 完结(处理业务请求单据)
-                    //if (method == emSaveMethod.Finish)
-                    //{
-                    //    requestEntity.Attachments = Entity.Attachments;
-                    //    requestEntity.FinalState = Enumerator.emFinalState.Finish;
-                    //    requestEntity.PayDate = Entity.PayDate;
-                    //    var secResult = parser.Save<ICollectionRequest>(requestEntity);
-                    //    if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
-                    //}
-                    //#endregion
-                }
+             
                 #region 完结
                 if (method == emSaveMethod.Finish)
                 {
@@ -200,29 +160,6 @@ namespace SmartOffice.BusinessLogic
                         var _retSaveBorrow = parser.Save<IReceiptInvoice>(receiptInvoiceEntity);
                         if (_retSaveBorrow.ResultFlag == false) throw new Exception("错误:" + _retSaveBorrow.ResultMessage);
                         #endregion
-                    }
-                    #endregion
-                    #region 有冲预付款，重新计算预付款剩余情况
-                    if (Entity.IsHasPrepayLine == Enumerator.emYesOrNo.Yes)
-                    {
-                        foreach (var item in Entity.CollectionLines)
-                        {
-                            #region 预付款回写
-                            var pepreEntity = GetPePrePaymentInfo(item.BaseEntry, parser);
-                            pepreEntity.OpenAmount -= item.Amount;
-                            if (pepreEntity.OpenAmount < 0)
-                            {
-                                throw new Exception("本次还款金额大于未还金额，请检查");
-                            }
-                            if (pepreEntity.OpenAmount == 0)
-                            {
-                                pepreEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                                pepreEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                            }
-                            var _retSavePePrePayment = parser.Save<IPePrePayment>(pepreEntity);
-                            if (_retSavePePrePayment.ResultFlag == false) throw new Exception("错误:" + _retSavePePrePayment.ResultMessage);
-                            #endregion
-                        }
                     }
                     #endregion
                     #region 使用备用金

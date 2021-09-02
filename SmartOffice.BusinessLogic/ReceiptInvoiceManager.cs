@@ -34,7 +34,8 @@ namespace SmartOffice.BusinessLogic
                 {
                     Entity.OpenAmount -= Entity.Amount;
                 }
-                else if(Entity.isFirstMoney == Enumerator.emInvoiceTP.Ticket) {
+                else if (Entity.isFirstMoney == Enumerator.emInvoiceTP.Ticket)
+                {
                     Entity.OpenAmount = Entity.Amount;
                 }
                 var result = parser.Save(Entity);
@@ -80,16 +81,16 @@ namespace SmartOffice.BusinessLogic
                         var collectionEntity = searResultl.BusinessObjects.FirstOrDefault();
                         if (collectionEntity == null) throw new Exception("申请单据不存在，请检查");
 
-                        collectionEntity.OpenAmount -= item.OpenAmount;
-                        if (collectionEntity.OpenAmount < 0)
-                        {
-                            throw new Exception("本次开票金额大于收款未清金额，请检查");
-                        }
-                        if (collectionEntity.OpenAmount == 0)
-                        {
-                            collectionEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                            collectionEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                        }
+                        //collectionEntity.OpenAmount -= item.OpenAmount;
+                        //if (collectionEntity.OpenAmount < 0)
+                        //{
+                        //    throw new Exception("本次开票金额大于收款未清金额，请检查");
+                        //}
+                        //if (collectionEntity.OpenAmount == 0)
+                        //{
+                        collectionEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                        collectionEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        //}
                         var _retSaveBorrow = parser.Save<ICollection>(collectionEntity);
                         if (_retSaveBorrow.ResultFlag == false) throw new Exception("错误:" + _retSaveBorrow.ResultMessage);
                         #endregion

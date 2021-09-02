@@ -126,12 +126,8 @@
     <Compile Include="CollectionRequest\ICollectionRequest.cs" />
     <Compile Include="CollectionRequest\ICollectionRequestLine.cs" />
     <Compile Include="CollectionRequest\ICollectionRequestLines.cs" />
-    <Compile Include="Collection\CollectionLine.cs" />
-    <Compile Include="Collection\CollectionLines.cs" />
     <Compile Include="Collection\CollectionSource.cs" />
     <Compile Include="Collection\CollectionSources.cs" />
-    <Compile Include="Collection\ICollectionLine.cs" />
-    <Compile Include="Collection\ICollectionLines.cs" />
     <Compile Include="Collection\ICollectionSource.cs" />
     <Compile Include="Collection\ICollectionSources.cs" />
     <Compile Include="Customer\CustomerUpload.cs" />
