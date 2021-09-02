@@ -92,13 +92,27 @@
                                             </div>
                                             <div class="row">
                                                 <div class="col-sm-2">
+                                                    <label class="control-label">客户</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:Collection.BPName
+                                                               ,bindTitle:'客户'
+                                                               ,selectEvent:selectCustomerEvent.bind(Collection,Collection,null)
+                                                               ,changedEvent:changeCustomerEvent.bind(Collection,Collection)
+                                                               ,enable:OrderDisable()===false">
+                                                    </my-inputselectbox>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-2">
                                                     <label class="control-label">收款金额</label>
                                                 </div>
                                                 <div class="col-sm-10">
                                                     <input class="form-control input-xs" type="text" placeholder="收款金额" data-bind="value:Collection.Amount,enable:{requireVerification:Collection.UIStatus === 'New'},valueUpdate:'keypress'">
                                                 </div>
                                             </div>
-                                           
+
                                             <div class="row">
                                                 <div class="col-sm-2">
                                                     <label class="control-label">支付方式</label>
@@ -111,20 +125,6 @@
                                                         ,value:Collection.PayType
                                                         ,optionsCaption:'请选择'" />
                                                     </div>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">客户</label>
-                                                </div>
-                                                <div class="col-sm-10">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                               ,bindField:Collection.BPName
-                                                               ,bindTitle:'客户'
-                                                               ,selectEvent:selectCustomerEvent.bind(Collection,Collection,null)
-                                                               ,changedEvent:changeCustomerEvent.bind(Collection,Collection)
-                                                               ,enable:OrderDisable()===false">
-                                                    </my-inputselectbox>
                                                 </div>
                                             </div>
                                             <!-- ko if:Common.Utilities.isEmpty(Collection.BaseType()) || Collection.BaseType()==='-999' -->
