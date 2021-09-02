@@ -736,7 +736,11 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                     }
                 }
 
-
+                //标记为签约客户
+                self.CooperateEvent = function () {
+                    self.Customer.IsContract("Yes");
+                    self.saveEvent();
+                }
 
                 //gridview添加行删除行处理
                 {

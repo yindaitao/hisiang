@@ -308,16 +308,6 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                         isNull = true;
                                         return false;
                                     }
-                                    if (Common.Utilities.isEmpty(data.Standard())) {
-                                        app.message("发票项目,第" + (index + 1) + "行，请填写规格型号");
-                                        isNull = true;
-                                        return false;
-                                    }
-                                    if (Common.Utilities.isEmpty(data.MeasuringUnit())) {
-                                        app.message("发票项目,第" + (index + 1) + "行，请填写单位");
-                                        isNull = true;
-                                        return false;
-                                    }
                                     if (Common.Utilities.isEmpty(data.Num())) {
                                         app.message("发票项目,第" + (index + 1) + "行，请填写数量");
                                         isNull = true;
@@ -1090,22 +1080,23 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "IsContract", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 
                             ];
                             if (conditions) {
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/Customer/GetRecords",
+                                url: "api/Customer/GetRecords_NoAu",
                                 isSingle: true,
                                 title: "客户公司",
                                 searchField: "公司名称",
                                 primaryKey: "CustName",
                                 init: {
                                     fields: [
+                                        { name: "CustName", description: "公司名称", width: 250 },
                                         { name: "CustCode", description: "公司编码", width: 80 },
-                                        { name: "ShortName", description: "公司简称", width: 120 },
-                                        { name: "CustName", description: "公司名称", width: 250 }
+                                        { name: "ShortName", description: "公司简称", width: 120 }
                                     ]
                                 },
                                 model: function (entity) {
@@ -1134,19 +1125,25 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                         },
                                     };
 
-                                    Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(cri), function (res) {
+                                    Common.Utilities.ajax("api/Customer/GetRecords_NoAu", JSON.stringify(cri), function (res) {
                                         if (res.RecordCount >= 1) {
                                             obj.Bank(res.data[0].CustomerInvoices[0].Bank);
                                             obj.CardNo(res.data[0].CustomerInvoices[0].Account);
                                             obj.TaxNo(res.data[0].CustomerInvoices[0].UniqueCode);
                                             obj.InvoiceTitle(res.data[0].CustomerInvoices[0].Name);
                                             obj.AddressTel(res.data[0].CustomerInvoices[0].Address);
+                                            obj.ExpressContact(res.data[0].CustomerConsignees[0].Name);
+                                            obj.ExpressTel(res.data[0].CustomerConsignees[0].Tel);
+                                            obj.ExpressAddress(res.data[0].CustomerConsignees[0].Address);
                                         } else {
                                             obj.Bank(null);
                                             obj.CardNo(null);
                                             obj.TaxNo(null);
                                             obj.InvoiceTitle(null);
                                             obj.AddressTel(null);
+                                            obj.ExpressContact(null);
+                                            obj.ExpressTel(null);
+                                            obj.ExpressAddress(null);
                                         }
                                     }, function (error) {
                                         app.message(error);
@@ -1177,6 +1174,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "IsContract", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "CustName", Operation: "CONTAIN", ConditionValue: value },
                             ];
                             //获取执行人
@@ -1187,7 +1185,7 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords_NoAu", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     obj.BPCode(response.data[0].CustCode);
@@ -1204,19 +1202,26 @@ define(['Enumerator', 'ReceiptInvoiceRequestModel'],
                                         },
                                     };
 
-                                    Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(cri), function (res) {
+                                    Common.Utilities.ajax("api/Customer/GetRecords_NoAu", JSON.stringify(cri), function (res) {
                                         if (res.RecordCount >= 1) {
                                             obj.Bank(res.data[0].CustomerInvoices[0].Bank);
                                             obj.CardNo(res.data[0].CustomerInvoices[0].Account);
                                             obj.TaxNo(res.data[0].CustomerInvoices[0].UniqueCode);
                                             obj.InvoiceTitle(res.data[0].CustomerInvoices[0].Name);
                                             obj.AddressTel(res.data[0].CustomerInvoices[0].Address);
+
+                                            obj.ExpressContact(res.data[0].CustomerConsignees[0].Name);
+                                            obj.ExpressTel(res.data[0].CustomerConsignees[0].Tel);
+                                            obj.ExpressAddress(res.data[0].CustomerConsignees[0].Address);
                                         } else {
                                             obj.Bank(null);
                                             obj.CardNo(null);
                                             obj.TaxNo(null);
                                             obj.InvoiceTitle(null);
                                             obj.AddressTel(null);
+                                            obj.ExpressContact(null);
+                                            obj.ExpressTel(null);
+                                            obj.ExpressAddress(null);
                                         }
                                     }, function (error) {
                                         app.message(error);

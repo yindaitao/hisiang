@@ -927,7 +927,7 @@ define([
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         },
-                        baseObject: { IsContract: function () { return "Yes"; } }
+                        baseObject: { IsContract: function () { return "Y"; } }
                     });
                     break;
                 case "SalesSolution":

@@ -179,12 +179,12 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                 if (line1.UIStatus() !== "Delete") {
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line1.Amount())).Digits2());
 
-                                    self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
-                                    self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
+                                    self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line1.AmountBeforeVat())).Digits2());
+                                    self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line1.AmountVat())).Digits2());
                                     //如果税率和金额不为空，计算不含税金额和税额
-                                    if (!Common.Utilities.isEmpty(line.Amount()) && !Common.Utilities.isEmpty(line.VatRate())) {
-                                        line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
-                                        line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                    if (!Common.Utilities.isEmpty(line1.Amount()) && !Common.Utilities.isEmpty(line1.VatRate())) {
+                                        line1.AmountVat(Common.Convert.ToDouble(line1.Amount() - line1.Amount() / (1 + line1.VatRate())).Digits2());
+                                        line1.AmountBeforeVat(Common.Convert.ToDouble(line1.Amount() / (1 + line1.VatRate())).Digits2());
                                     }
 
                                 }

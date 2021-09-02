@@ -26,9 +26,9 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
 
             //绑定对象到UI
             self.CustomerList = ko.observableArray();
-
+            console.log("CustomerListViewModel");
             //通用查询条件
-            if (options.baseObject === null) {
+            if (!options.baseObject) {
                 self.Conditions = [
                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                 ];
@@ -88,7 +88,12 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                app.CustomerListClose(args);
+                if (options.modelType === "CustomerOKList") {
+                    app.CustomerOKList(args);
+                } else {
+                    app.CustomerListClose(args);
+
+                }
             };
 
 
