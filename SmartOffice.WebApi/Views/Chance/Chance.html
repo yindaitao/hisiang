@@ -17,14 +17,27 @@
                     <div class="Chance-frame">
                         <div class="row">
                             <div class="col-sm-6">
-
+                                <!-- ko if:Chance.ChanceStatus() === 'TBC'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <!-- /ko -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <!-- ko if:Chance.ChanceStatus() === 'TBC'-->
                                 <button type="button" class="btn btn-primary btn-sm" data-bind="click:toValidEvent ,enable:isSave()===false && Chance.ChanceStatus()==='TBC'">有效</button>
                                 <button type="button" class="btn btn-primary btn-sm" data-bind="click:toInvalidEvent ,enable:isSave()===false && Chance.ChanceStatus()==='TBC'">无效</button>
                                 <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
+                                <!-- /ko -->
                                 <button type="button" class="btn btn-success btn-sm" data-bind="click:toCaseEvent,visible:isSave()===false && Chance.ChanceStatus()==='Valid'">转商机</button>
-
+                                <!-- ko if:Chance.ChanceStatus() !== 'TBC'-->
+                                <!-- ko if:Chance.ChanceStatus() === 'Valid'-->
+                                <div class="yiqianyue"><img style="height:100px" src="../../Images/youxiao.png" /></div>
+                                <!-- /ko -->
+                                <!-- ko if:Chance.ChanceStatus() === 'Invalid'-->
+                                <div class="yiqianyue"><img style="height:100px" src="../../Images/wuxiao.png" /></div>
+                                <!-- /ko -->
+                                <!-- ko if:Chance.ChanceStatus() === 'Case'-->
+                                <div class="yiqianyue"><img style="height:100px" src="../../Images/yizhuanhua.png" /></div>
+                                <!-- /ko -->
+                                <!-- /ko -->
                             </div>
                         </div>
                         <hr>

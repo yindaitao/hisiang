@@ -229,7 +229,10 @@
     <Content Include="Images\MP\man.png" />
     <Content Include="Images\MP\userbg.png" />
     <Content Include="Images\Person.png" />
+    <Content Include="Images\wuxiao.png" />
     <Content Include="Images\yiqianyue.png" />
+    <Content Include="Images\yizhuanhua.png" />
+    <Content Include="Images\youxiao.png" />
     <Content Include="MagicBox.System\Alert\Alert.css" />
     <Content Include="MagicBox.System\Alert\Alert.html" />
     <Content Include="MagicBox.System\Alert\AlertList.html" />

@@ -86,14 +86,19 @@ define(['Enumerator', 'ChanceModel', 'CaseViewModel'],
                     ko.computed(function () {
                         //var State = self.ChanceLineGridView.loading();
                         if (flagData() === true) {// && State === false) {
+                            if ((self.Chance.ChanceStatus() !== "ToBeConfirmed")
+                            ) {
+                                self.OrderDisable(true);
+                            } else {
+                                self.OrderDisable(false);
 
+                            }
                             app.loading(false);
                         }
                         else {
                             app.loading(true);
                         }
                     });
-
 
                     /*=================================================================================*/
                     //TODO
