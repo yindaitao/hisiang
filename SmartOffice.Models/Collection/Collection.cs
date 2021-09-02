@@ -718,15 +718,15 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("VatRate"); }
             set { this.SetPropertyValue<System.Decimal?>("VatRate", value); }
         }
-        /// <summary>
-        /// 税额
-        /// </summary>
-        [PropertyMapping(FieldName = "AmountVat", DbType = typeof(Decimal))]
-        public System.Decimal AmountVat
-        {
-            get { return this.GetPropertyValue<System.Decimal>("AmountVat"); }
-            set { this.SetPropertyValue<System.Decimal>("AmountVat", value); }
-        }
+        ///// <summary>
+        ///// 税额
+        ///// </summary>
+        //[PropertyMapping(FieldName = "AmountVat", DbType = typeof(Decimal))]
+        //public System.Decimal AmountVat
+        //{
+        //    get { return this.GetPropertyValue<System.Decimal>("AmountVat"); }
+        //    set { this.SetPropertyValue<System.Decimal>("AmountVat", value); }
+        //}
 
         /// <summary>
         /// 发票日期
