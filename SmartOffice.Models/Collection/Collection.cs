@@ -281,11 +281,11 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BPCode"); }
             set { this.SetPropertyValue<System.String>("BPCode", value); }
         }
-        
+
         /// <summary>
         /// 业务伙伴名称
         /// </summary>
-        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "V_Collection_BPName", ShowField = "BPName", LeftField = "DocEntry", RightField = "DocEntry")]
         public System.String BPName
         {
             get { return this.GetPropertyValue<System.String>("BPName"); }
