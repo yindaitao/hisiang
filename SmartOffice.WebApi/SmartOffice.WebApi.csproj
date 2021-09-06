@@ -242,8 +242,6 @@
     <Content Include="MagicBox.System\ApprovalProcess\ApproveComments.html" />
     <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorization.css" />
     <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorization.html" />
-    <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorizationList.html" />
-    <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorizationListViewModel.js" />
     <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorizationViewModel.js" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecords.css" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecordsList.html" />

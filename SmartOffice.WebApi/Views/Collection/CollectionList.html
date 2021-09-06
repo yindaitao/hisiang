@@ -34,14 +34,11 @@
                                                 </my-inputcheckbox>
                                             </th>
                                             <th width="80" data-field="DocNum">单据编号</th>
-                                            <th width="80" data-field="BaseEntry">申请单号</th>
                                             <th width="100" data-field="DocDate">单据日期</th>
                                             <th width="70" data-field="FinalState" data-emtype="Yes" data-emname="emFinalState">完结状态</th>
                                             <th width="80" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
                                             <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">单据状态</th>
                                             <th width="80" data-field="Amount">金额</th>
-                                            <th width="80" data-field="OpenAmount">未清金额</th>
-                                            <th width="80" data-field="CostTypeName">费用类型</th>
                                             <th width="80" data-field="CollectionType" data-emtype="Yes" data-emname="emCollectionType">从哪里付</th>
                                             <th width="100" data-field="BankName">付款账户</th>
                                             <th width="160" data-field="BPName">付款公司</th>
@@ -66,15 +63,7 @@
                                                 </my-inputcheckbox>
                                             </td>
                                             <td width="80">
-                                                <a href="#" data-bind="text:DocNum,click:$parent.showDetail"></a>
-                                            </td>
-                                            <td width="80" data-bind="text:BaseEntry">
-                                                <!-- ko if:BaseEntry() !== '-999' -->
-                                                <input class="form-control input-xs" readonly disabled data-bind="value:BaseEntry,enable:false" />
-                                                <!-- /ko -->
-                                                <!-- ko if:BaseEntry() === '-999' -->
-                                                <input class="form-control input-xs" readonly disabled data-bind="value:'',enable:false" />
-                                                <!-- /ko -->
+                                                <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
                                             </td>
                                             <td width="100" data-bind="text:DocDate"></td>
                                             <td width="70">
@@ -90,8 +79,6 @@
                                                         data-bind="options:Enumerator.emDocStatus,optionsText:'Name',optionsValue:'Code',value:DocStatus" />
                                             </td>
                                             <td width="80" data-bind="text:Amount"></td>
-                                            <td width="80" data-bind="text:OpenAmount"></td>
-                                            <td width="80" data-bind="text:CostTypeName"></td>
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emCollectionType,optionsText:'Name',optionsValue:'Code',value:CollectionType" />

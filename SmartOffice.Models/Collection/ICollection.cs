@@ -104,7 +104,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 是否需要开票
         /// </summary>
-        Enumerator.emYesOrNo  Invoice { get; set; }
+        Enumerator.emYesOrNo IsOpneInvoice { get; set; }
         
         /// <summary>
         /// 金额

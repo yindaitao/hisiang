@@ -20,7 +20,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <!-- ko if:(Collection.Closed()==='No' && Collection.DocStatus()==='Open'&&Collection.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent">完 结</button>
                                 <!-- /ko -->
                                 <!-- ko if:(Collection.Closed()==='Yes' && Collection.DocStatus()==='Close'&&Collection.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Collection.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
@@ -157,7 +157,7 @@
                                     </div>
 
                                     <div class="row">
-                                        <!-- ko if:Collection.Amount() > 0 && Collection.CollectionType() !== 'NoNeedPay'-->
+                                        <!-- ko if:Collection.Amount() > 0-->
                                         <div class="col-sm-4 text-right">
                                             <label class="control-label">凭证号</label>
                                         </div>
@@ -171,33 +171,31 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-4 text-right">
-                                            <label class="control-label">处理日期</label>
+                                            <label class="control-label">收款日期</label>
                                         </div>
                                         <div class="col-sm-8">
                                             <div>
                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
-                                                       bindField:Collection.PayDate,bindTitle:'处理日期'">
+                                                       bindField:Collection.PayDate,bindTitle:'收款日期'">
                                                 </my-inputdatebox>
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- ko if:Collection.CollectionType() !== 'NoNeedPay'-->
                                     <div class="row">
                                         <div class="col-sm-4 text-right">
-                                            <label class="control-label">受理账户</label>
+                                            <label class="control-label">收款账户</label>
                                         </div>
                                         <div class="col-sm-8">
                                             <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(Collection.BankCode())}">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                         ,bindField:Collection.BankName
-                                                                        ,bindTitle:'受理账户'
+                                                                        ,bindTitle:'收款账户'
                                                                         ,selectEvent:selectedBankNameEvent.bind(null,null)
                                                                         ,changedEvent:changeBankNameEvent
                                                                         ,enable:OrderDisable()===false"></my-inputselectbox>
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- ko if:OtherCash()===false -->
                                     <div class="row">
                                         <div class="col-sm-4 text-right">
                                             <label class="control-label">银行账户/币种</label>
@@ -210,17 +208,15 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-sm-5 text-right">
-                                            <label class="control-label">收款银行手续费/RMB</label>
-                                        </div>
-
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-xs isNumber" type="text" placeholder="手续费" data-bind="value:Collection.Commiession">
+                                        <div class="col-sm-10">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-Invoice'
+                                                      ,bindTrueValue:'Yes'
+                                                      ,bindField:Collection.IsOpneInvoice
+                                                      ,bindTitle:'未开票'
+                                                      ,enable:OrderDisable()===false">
+                                            </my-inputcheckbox>
                                         </div>
                                     </div>
-                                    <!-- /ko -->
-                                    <!-- /ko -->
-
                                 </div>
                             </div>
                             <div class="row">
@@ -239,7 +235,7 @@
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
                                                 </div>
                                                 <hr />
-                                                <div id="HtmlStringTemplate-gridview" class="CollectionLines-gridview">
+                                                <div id="HtmlStringTemplate-gridview" class="CollectionSource-gridview">
                                                     <table>
                                                         <thead>
                                                             <tr>
@@ -254,7 +250,7 @@
                                                                 <th width="100">备注</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody data-bind="foreach:Collection.CollectionLines">
+                                                        <tbody data-bind="foreach:Collection.CollectionSources">
                                                             <tr>
                                                                 <th width="30" data-bind="text:$index()+1"></th>
                                                                 <td width="50">
@@ -281,7 +277,7 @@
                                                         <tfoot>
                                                             <tr>
                                                                 <td colspan="4"></td>
-                                                                <td data-bind="text:sum.costAmountTotal"></td>
+                                                                <td data-bind="text:sum.amountTotal"></td>
                                                                 <td colspan="4"></td>
                                                             </tr>
                                                         </tfoot>

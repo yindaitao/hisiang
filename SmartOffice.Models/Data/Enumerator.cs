@@ -649,10 +649,6 @@ namespace SmartOffice
             [Description("备用金")]
             OtherCash,
 
-            [Value("NP")]
-            [Description("无需支付")]
-            NoNeedPay,
-
         }
 
         /// <summary>

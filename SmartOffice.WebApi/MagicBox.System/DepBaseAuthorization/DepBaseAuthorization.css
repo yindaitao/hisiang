@@ -1,24 +1,4 @@
 ﻿
-.DepBaseAuthorizationList {
-    width: 700px;
-}
-
-.DepBaseAuthorizationList-gridview {
-    height: 460px;
-}
-
-.DepBaseAuthorization-panel-tab{
-    height: 240px;
-}
-
-.DepBaseAuthorization-frame {
-    width: 700px;
-}
-
-.DepBaseAuthorization-line-gridview {
-    height: 172px;
-}
-
-.DepBaseAuthorization-tab {
-    height: 185px;
+.Auth-OrganizationList-gridview {
+    height: 410px;
 }

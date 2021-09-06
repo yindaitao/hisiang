@@ -24,7 +24,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
             var myModel = new CollectionModel();
 
             //列表1【收款开票明细】
-            self.CollectionLineGridView = new MagicBox.GridView();
+            self.CollectionSourceGridView = new MagicBox.GridView();
            
             //业务冲销明细Model
             var myDetailModel = new WriteOffForCollectionModel();
@@ -57,8 +57,8 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                     //gridView 初始化
                     {
                         //gridView 初始化【收款开票单据明细】
-                        self.CollectionLineGridView.initializer({
-                            objectName: "CollectionLineGridView",
+                        self.CollectionSourceGridView.initializer({
+                            objectName: "CollectionSource",
                             tableId: self.modelId + "-gridview",
                             isNavigator: false,
                             model: myModel.CollectionSource,
@@ -91,16 +91,10 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 break;
                         }
                     }
-                    self.Collection.VatRate.subscribe(function (newValue) {
-                        Computing();
-                    });
-                    self.Collection.Amount.subscribe(function (newValue) {
-                        Computing();
-                    });
-
+                 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.CollectionLineGridView.loading();
+                        var State = self.CollectionSourceGridView.loading();
                         if (flagData() === true && State === false) {
                             if (self.Collection.Canceled() === "Yes"//单据已取消
                                 || self.Collection.DocStatus() === "Close"//单据已关闭
@@ -109,13 +103,6 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                             } else {
                                 self.OrderDisable(false);
 
-                            }
-
-                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager"
-                                || (self.Collection.CreatorId() !== undefined && self.Collection.CreatorId().toString() === app.user.userId())) {
-                                self.isDividing(true);
-                            } else {
-                                self.isDividing(false);
                             }
 
                             app.loading(false);
@@ -133,29 +120,15 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                         ko.computed(function () {
 
                             self.sum.amountTotal(0);
-                            self.sum.writeOffPrepayment(0);
-                            self.sum.writeOffPrepaymentTotal(0);
 
                             //来源单据明细
                             for (var i in self.Collection.CollectionSources()) {
                                 var line = self.Collection.CollectionSources()[i];
                                 if (line.UIStatus() !== "Delete") {
-                                    self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.OpenAmount())).Digits2());
+                                    self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                 }
                             }
-                            //冲预付款
-                            for (var i in self.Collection.CollectionLines()) {
-                                var line = self.Collection.CollectionLines()[i];
-                                if (line.UIStatus() !== "Delete") {
-                                    self.sum.writeOffPrepayment((self.sum.writeOffPrepayment() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
-                                    self.sum.writeOffPrepaymentTotal((self.sum.writeOffPrepaymentTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
-                                }
-                            }
-                            self.sum.amount(0);//总冲销金额
-                            ko.utils.arrayForEach(self.WriteOffForCollectionList(), function (item, index) {
-                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.Amount())).Digits2());
-                            });
-
+                         
                             //记录状态
                             var uiStatus = self.Collection.UIStatus();
                             var status = self.Collection.Status();
@@ -189,22 +162,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                 };
                 Common.Utilities.ajax("api/Collection/GetCollectionList", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
-                        Common.Utilities.InitNewObject(myModel.Collection, response.data[0], self.Collection);
-                        //表格加载数据
-                        self.WriteOffForCollectionGridView.dataLoading({
-                            url: "api/WriteOffForCollection/GetRecords",
-                            model: myDetailModel.WriteOffForCollection,
-                            models: self.WriteOffForCollectionList,
-                            data: {
-                                LoadChildren: "NoLoad",
-                                Conditions: [
-                                    { FieldName: "CollectionEntry", Operation: "EQUAL", ConditionValue: self.Collection.DocEntry(), Relationship: "AND" },
-                                ],
-                                Sorts: [
-                                    { FieldName: "DocEntry", type: "Descending" }
-                                ]
-                            },
-                        });
+                        Common.Utilities.InitNewObject(myModel.Collection, response.data[0], self.Collection);                      
                     }
                     flagData(true);
                 }, function (error) {
@@ -275,31 +233,10 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
 
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                //bindUIModel.InvOrganizationCode(app.user.organization());
-                //bindUIModel.InvOrganizationName(app.user.organizationname());
-                bindUIModel.BaseType("-999");
-                bindUIModel.BaseEntry("-999");
 
-
-                var criteria = {
-                    type: "Search",
-                    Parameter: {
-                        Conditions: [
-                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
-                        ]
-                    },
-
-                };
-                Common.Utilities.ajax("api/Initialize/GetInitialize", JSON.stringify(criteria), function (response) {
-                    if (response.RecordCount >= 1) {
-
-                        bindUIModel.InvOrganizationCode(response.data[0].CollDefaultOrgCode);
-                        bindUIModel.InvOrganizationName(response.data[0].CollDefaultOrgName);
-                    }
-                }, function (error) {
-                    app.message(error);
-                });
-
+                bindUIModel.InvOrganizationCode(app.user.organization());
+                bindUIModel.InvOrganizationName(app.user.organizationname());
+              
             };
 
             //事件处理
@@ -424,11 +361,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                             if (Common.Utilities.isEmpty(self.Collection.PayType())) {
                                 app.message("请选择支付方式");
                                 return false;
-                            }
-                            if (Common.Utilities.isEmpty(self.Collection.CostTypeCode())) {
-                                app.message("请选择费用类型");
-                                return false;
-                            }
+                            }                        
                             if (Common.Utilities.isEmpty(self.Collection.InvCompanyId())) {
                                 app.message("请选择所属分公司");
                                 return false;
@@ -466,17 +399,6 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                     DeleteDataList.forEach(function (line) {
                         self.Collection.CollectionSources().push(line);
                     });
-
-                    //子对象删除行处理
-                    DeleteDataList1.forEach(function (line) {
-                        self.Collection.CollectionLines().push(line);
-                    });
-
-
-                    //收款金额-税费
-                    //self.Collection.OpenAmount(self.Collection.Amount() - self.sum.writeOffPrepaymentTotal());
-                    self.Collection.OpenAmount(self.Collection.Amount() - self.Collection.AmountVat());
-                    console.log(self.Collection.OpenAmount());
 
                     Common.Utilities.ajax("api/Collection/Save", ko.toJSON(self.Collection),
                         //执行成功
@@ -622,7 +544,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
-                                        self.CollectionLineGridView.addRow({
+                                        self.CollectionSourceGridView.addRow({
                                             DocEntry: self.Collection.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.Collection.CollectionSources().concat(DeleteDataList)),
                                             VisibleOrder: Common.Utilities.GetNextLineNum(self.Collection.CollectionSources().concat(DeleteDataList)),
@@ -652,7 +574,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                     //删除行
                     self.deleteSourceEvent = function () {
                         try {
-                            var line = self.CollectionLineGridView.selectedRow;
+                            var line = self.CollectionSourceGridView.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
                                 app.message("未选中任何行");
                                 return;
@@ -664,7 +586,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 self.Collection.UIStatus("Modify");
                             }
                             self.isSave(true);
-                            self.CollectionLineGridView.deleteRow();
+                            self.CollectionSourceGridView.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
@@ -680,14 +602,14 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                     self.newLineEvent = function () {
                         try {
 
-                            if (Common.Utilities.isEmpty(self.Collection.CustCode())) {
+                            if (Common.Utilities.isEmpty(self.Collection.BPCode())) {
                                 app.message("请选择客户，再选择合同信息");
                                 return;
                             }
 
                             var conds = [
                                 { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: self.Collection.CustCode(), Relationship: "AND" },
+                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: self.Collection.BPCode(), Relationship: "AND" },
                                 { FieldName: "OpenAmount", Operation: "GRATER_THAN", ConditionValue: 0, Relationship: "AND" },
                             ];
                             var args = {
@@ -727,11 +649,10 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    console.log(selectedData);
-                                    self.CollectionLineGridView.addRow({
+                                    self.CollectionSourceGridView.addRow({
                                         DocEntry: self.Collection.DocEntry(),
-                                        LineNum: Common.Utilities.GetNextLineNum(self.Collection.CollectionLines().concat(DeleteDataList)),
-                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.Collection.CollectionLines().concat(DeleteDataList)),
+                                        LineNum: Common.Utilities.GetNextLineNum(self.Collection.CollectionSources().concat(DeleteDataList)),
+                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.Collection.CollectionSources().concat(DeleteDataList)),
                                         BaseType: selectedData.ObjType,
                                         BaseEntry: selectedData.DocEntry,
                                         InvoiceDate: selectedData.PayDate,
@@ -755,7 +676,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                     //删除行
                     self.deleteLineEvent = function () {
                         try {
-                            var line = self.CollectionLineGridView.selectedRow;
+                            var line = self.CollectionSourceGridView.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
                                 app.message("未选中任何行");
                                 return;
@@ -767,7 +688,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 self.Collection.UIStatus("Modify");
                             }
                             self.isSave(true);
-                            self.CollectionLineGridView.deleteRow();
+                            self.CollectionSourceGridView.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }

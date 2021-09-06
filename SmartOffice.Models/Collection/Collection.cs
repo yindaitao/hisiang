@@ -275,7 +275,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 业务伙伴名称
         /// </summary>
-        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "Customer", ShowField = "CustName", LeftField = "BPCode", RightField = "CustCode")]
         public System.String BPName
         {
             get { return this.GetPropertyValue<System.String>("BPName"); }
@@ -337,11 +337,11 @@ namespace SmartOffice.Models
         /// 是否需要开票
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Invoice", DbType = typeof(String), DefaultValue = "Y")]
-        public Enumerator.emYesOrNo Invoice
+        [PropertyMapping(FieldName = "IsOpneInvoice", DbType = typeof(String), DefaultValue = "Y")]
+        public Enumerator.emYesOrNo IsOpneInvoice
         {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Invoice"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Invoice", value); }
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsOpneInvoice"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsOpneInvoice", value); }
         }
         
         /// <summary>
