@@ -112,15 +112,7 @@ namespace SmartOffice.Controllers
         {
             try
             {
-                var manager = new CollectionManager();
-                if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
-                {
-                    return manager.Save(Entity, CurrentUserId, emSaveMethod.Canceled);//作废处理
-                }
-                if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No && Entity.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && Entity.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close)
-                {
-                    return manager.Save(Entity, CurrentUserId, emSaveMethod.Finish);//完结处理
-                }
+                var manager = new CollectionManager();              
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)

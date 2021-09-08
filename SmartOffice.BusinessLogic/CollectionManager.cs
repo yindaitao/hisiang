@@ -24,7 +24,7 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse GetCollectionList(WebApiRequest request, int currentUserId)
         {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);           
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             return GetRecordsForCompany(cri, currentUserId);
         }
 
@@ -110,13 +110,13 @@ namespace SmartOffice.BusinessLogic
         /// <param name="currentUserId">当前用户</param>
         /// <param name="method">多态标志：1、作废    2、完结</param>
         /// <returns></returns>
-        public WebApiResponse Save(Collection Entity, int currentUserId, emSaveMethod method)
+        public WebApiResponse Save(Collection Entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
             try
             {
                 parser.BeginTransaction();
-              
+
                 #region 序列号
                 var serial = new SerialNumberManager();
                 var serialResult = serial.GetDocSerialNumber(Entity.ObjectType, parser);
@@ -126,11 +126,23 @@ namespace SmartOffice.BusinessLogic
                     var saveSerial = serial.SaveDocSerialNumber(parser, Entity.ObjectType, Entity.DocNum);
                 }
                 #endregion
+                var invoiceAmount = Entity.CollectionSources.Sum(key => key.Amount);
+                if (invoiceAmount > 0)
+                {
+                    Entity.IsOpneInvoice = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    Entity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                    Entity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                }
+                if (invoiceAmount > 0 && invoiceAmount != Entity.Amount)
+                {
+                    throw new Exception("收款金额和开票金额不相等，请检查");
+                }
+
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-             
+
                 #region 完结
-                if (method == emSaveMethod.Finish)
+                if (Entity.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && Entity.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close)
                 {
                     #region 重新计算收款开票剩余未清
                     foreach (var item in Entity.CollectionSources)

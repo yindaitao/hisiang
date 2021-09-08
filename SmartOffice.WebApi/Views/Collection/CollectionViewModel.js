@@ -1201,6 +1201,127 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                     };
                 }
 
+                /////////////合同/////////////////////////////////////////////////////////
+                {
+                    //合同
+                    self.selectContractNameEvent = function (obj, conditions) {
+                        try {
+                            if (Common.Utilities.isEmpty(obj.BPCode())) {
+                                app.message("请选择客户，再选择合同信息");
+                                return;
+                            }
+                            var conds = [
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "ContractStatus", Operation: "EQUAL", ConditionValue: "R", Relationship: "AND" },
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Customer", Relationship: "AND" },
+                                { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Contract/GetRecords_NoAuth",
+                                isSingle: true,
+                                title: "合同 清单",
+                                searchField: "合同名称",
+                                primaryKey: "ContractName",
+                                init: {
+                                    fields: [
+                                        { name: "ContractCode", description: "合同编码", width: 80 },
+                                        { name: "ContractName", description: "合同名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.ContractCode = ko.observable(entity.ContractCode);
+                                    myself.ContractName = ko.observable(entity.ContractName);
+                                    myself.ContractTerm = ko.observable(entity.ContractTerm);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.ContractEntry(selectedData.DocEntry);
+                                    obj.ContractCode(selectedData.ContractCode);
+                                    obj.ContractName(selectedData.ContractName);
+                                    obj.ContractTerm(selectedData.ContractTerm);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.ContractEntry(null);
+                                        obj.ContractCode(null);
+                                        obj.ContractName(null);
+                                        obj.ContractTerm(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeContractNameEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.ContractEntry(null);
+                                obj.ContractCode(null);
+                                obj.ContractName(null);
+                                obj.ContractTerm(null);
+                                return;
+                            }
+
+                            if (Common.Utilities.isEmpty(obj.BPCode())) {
+                                app.message("请选择客户，再选择合同信息");
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "ContractStatus", Operation: "EQUAL", ConditionValue: "R", Relationship: "AND" },
+                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Customer", Relationship: "AND" },
+                                { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Contract/GetRecords_NoAuth", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.ContractEntry(response.data[0].DocEntry);
+                                    obj.ContractCode(response.data[0].ContractCode);
+                                    obj.ContractName(response.data[0].ContractName);
+                                    obj.ContractTerm(response.data[0].ContractTerm);
+                                } else {
+                                    self.selectContractNameEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.ContractEntry(null);
+                                obj.ContractCode(null);
+                                obj.ContractName(null);
+                                obj.ContractTerm(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
                 /////////////账户信息/////////////////////////////////////////////////////////
                 {
                     //账户信息

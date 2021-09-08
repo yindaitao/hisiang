@@ -654,21 +654,6 @@ define([], function () {
 				}
 			}, self.Remarks);
 			
-			//最终状态
-			self.FinalState = ko.observable(entity.FinalState);
-			self.FinalState.subscribe(function (oldValue) {
-				//todo
-			}, self.FinalState, "beforeChange");
-			self.FinalState.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.FinalState);
-			
 			//单据日期
 			self.DocDate = ko.observable(entity.DocDate);
 			self.DocDate.subscribe(function (oldValue) {

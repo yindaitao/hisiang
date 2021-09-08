@@ -57,11 +57,6 @@ namespace SmartOffice.Models
         System.String  CompanyName { get; set; }
         
         /// <summary>
-        /// 最终状态
-        /// </summary>
-        Enumerator.emFinalState  FinalState { get; set; }
-        
-        /// <summary>
         /// 单据日期
         /// </summary>
         System.DateTime  DocDate { get; set; }
