@@ -189,7 +189,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         self.ContractListGridView.initializer({
                             objectName: "ContractListGridView",
                             tableId: self.modelId + "-contractlists-gridview",
-                            //isNavigator: false
+                            isNavigator: false
                             //model: myContractModel.Contract,
                             //models: self.ContactList,
                         });
@@ -198,7 +198,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         self.ChanceListGridView.initializer({
                             objectName: "ChanceListGridView",
                             tableId: self.modelId + "-ChanceList-gridview",
-                            //isNavigator: false
+                            isNavigator: false
                             //model: myContractModel.Contract,
                             //models: self.ContactList,
                         });
@@ -207,7 +207,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         self.CaseListGridView.initializer({
                             objectName: "CaseListGridView",
                             tableId: self.modelId + "-CaseList-gridview",
-                            //isNavigator: false
+                            isNavigator: false
                             //model: myContractModel.Contract,
                             //models: self.ContactList,
                         });
