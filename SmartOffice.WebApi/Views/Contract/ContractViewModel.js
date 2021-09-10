@@ -106,7 +106,7 @@ define(['Enumerator', 'ContractModel'],
                                     });
                                 }
                                 break;
-                            case "BusinessSeach":
+                            case "VonderSeach":
                                 {
                                     console.log(options.baseObject);
                                     var criteria = {

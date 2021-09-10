@@ -98,7 +98,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                         self.ContractListGridView.initializer({
                             objectName: "ContractListGridView",
                             tableId: self.modelId + "-contractlists-gridview",
-                            //isNavigator: false
+                            isNavigator: false
                             //model: myContractModel.Contract,
                             //models: self.ContactList,
                         });
@@ -132,6 +132,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                         type: "Search",
                         Parameter: {
                             Conditions: [
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.BusinessPartner.BPCode(), Relationship: "AND" },
                                 { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'Vonder', Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
@@ -163,7 +164,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                     app.loading(true);
                     var args = {
                         app: app,
-                        Method: "BusinessSeach",
+                        Method: "VonderSeach",
                         BusinessObjectName: "Contract",
                         BusinessObjectType: ContractViewModel,
                         html: "Views/Contract/Contract.html",
@@ -352,7 +353,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                             BusinessObjectName: "Contract",
                             BusinessObjectType: ContractViewModel,
                             html: "Views/Contract/Contract.html",
-                            Method: "BusinessPartner",//New And Search
+                            Method: "Vonder",//New And Search
                             Models: self.ContractList,
                             baseObject: obje,
                             callback: function () {

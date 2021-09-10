@@ -246,6 +246,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         type: "Search",
                         Parameter: {
                             Conditions: [
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.Customer.CustCode(), Relationship: "AND" },
                                 { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'Customer', Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }

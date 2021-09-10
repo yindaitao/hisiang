@@ -230,7 +230,7 @@
                                             <div id="HtmlStringTemplate-contractlists-tabinfo" class="tab-pane fade">
                                                 <div class="panel-tab">
                                                     <div class="row">
-                                                        <div id="HtmlStringTemplate-contractlists-gridview" class="contractCustomerLines-gridview">
+                                                        <div id="HtmlStringTemplate-contractlists-gridview" class="BusinessPartnerStatements-gridview">
                                                             <table>
                                                                 <thead>
                                                                     <tr>
@@ -238,10 +238,11 @@
 
 
                                                                         <th width="50" data-field="DocEntry">编号</th>
-                                                                        <th width="100" data-field="ContractCode">合同编号</th>
-                                                                        <th width="120" data-field="ContractName">合同名称</th>
-                                                                        <th width="240" data-field="RegDate">合同签订时间</th>
-                                                                        <th width="100" data-field="ContractStatus" data-emtype="Yes" data-emname="emContractStatus">合同状态</th>
+                                                                        <th width="80" data-field="ContractCode">合同编号</th>
+                                                                        <th width="250" data-field="ContractName">合同名称</th>
+                                                                        <th width="100" data-field="SumAmount">金额</th>
+                                                                        <th width="120" data-field="RegDate">合同签订时间</th>
+                                                                        <th width="70" data-field="ContractStatus" data-emtype="Yes" data-emname="emContractStatus">合同状态</th>
 
                                                                     </tr>
                                                                 </thead>
@@ -253,10 +254,11 @@
                                                                             <a href="#" data-bind="text:DocEntry,click:$parent.showContractListDetail"></a>
                                                                         </td>
 
-                                                                        <td width="100" data-bind="text:ContractCode"></td>
-                                                                        <td width="120" data-bind="text:ContractName"></td>
-                                                                        <td width="240" data-bind="text:RegDate"></td>
-                                                                        <td width="100">
+                                                                        <td width="80" data-bind="text:ContractCode"></td>
+                                                                        <td width="250" data-bind="text:ContractName"></td>
+                                                                        <td width="100" data-bind="text:SumAmount"></td>
+                                                                        <td width="120" data-bind="text:RegDate"></td>
+                                                                        <td width="70">
                                                                             <select disabled class="form-control input-xs"
                                                                                     data-bind="options:Enumerator.emContractStatus,optionsText:'Name',optionsValue:'Code',value:ContractStatus" />
                                                                         </td>
