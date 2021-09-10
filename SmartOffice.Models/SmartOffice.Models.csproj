@@ -408,13 +408,9 @@
     <Compile Include="PaymentRequest\IPaymentRequest.cs" />
     <Compile Include="PaymentRequest\IPaymentRequestDetailLine.cs" />
     <Compile Include="PaymentRequest\IPaymentRequestDetailLines.cs" />
-    <Compile Include="PaymentRequest\IPaymentRequestDividingLine.cs" />
-    <Compile Include="PaymentRequest\IPaymentRequestDividingLines.cs" />
     <Compile Include="PaymentRequest\PaymentRequest.cs" />
     <Compile Include="PaymentRequest\PaymentRequestDetailLine.cs" />
     <Compile Include="PaymentRequest\PaymentRequestDetailLines.cs" />
-    <Compile Include="PaymentRequest\PaymentRequestDividingLine.cs" />
-    <Compile Include="PaymentRequest\PaymentRequestDividingLines.cs" />
     <Compile Include="Payment\IPayment.cs" />
     <Compile Include="Payment\IPaymentDetailLine.cs" />
     <Compile Include="Payment\IPaymentDetailLines.cs" />

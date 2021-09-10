@@ -36,11 +36,6 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.ref1 = entity.Amount.ToString();
 
                 flowEntity.DocDate = entity.DocDate.ToString("yyyy-MM-dd HH:mm:ss");
-                flowEntity.CostTypeName = entity.CostTypeName;
-                if (entity.PaymentRequestDetailLines.Count() > 0)
-                {
-                    flowEntity.ReimTypeName = entity.PaymentRequestDetailLines.FirstOrDefault().ReimbursementTypeName;
-                }
                 flowEntity.Amount = entity.Amount.ToString();
                 var bp = MagicBoxSystemUtilities.GetBusinessObject<IBusinessPartner>(new BusinessObjectParser(), "BPCode", entity.BPCode);
                 if (bp != null)
@@ -107,26 +102,13 @@ namespace SmartOffice.BusinessLogic
             }
             #endregion
 
-            var ReimbursementTypeNAME = MagicBoxSystemUtilities.GetBusinessObject<IProject>(new BusinessObjectParser(), "Name", entity.ReimbursementType);
-
-            var PersonName = "";
-            if (!string.IsNullOrEmpty(entity.EmployeePersonId))
-            {
-                PersonName = " - " + entity.EmployeePersonName;
-            }
-            else
-            {
-                PersonName = "";
-            }
             //审核内容
             var content = $@"{approveCount}付款申请：{entity.DocEntry.ToString()};
 付款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
 收款公司：{entity.BPName}
-费用类型：{entity.CostTypeName}
-报销类型：{ReimbursementTypeNAME}  {PersonName}
 支付方式：{PayTypeName}  
 需支付金额：{entity.Amount.ToString()}
-备注：{entity.Remarks} - {entity.OtherTip}
+备注：{entity.Remarks}
 申请人：{creator}
 记账公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
 提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}
@@ -157,78 +139,6 @@ namespace SmartOffice.BusinessLogic
         {
             var parser = new BusinessObjectParser();
             SaveInApprove(parser, entity, currentUserId);
-            return new WebApiResponse()
-            {
-                RecordCount = 1,
-                data = entity
-            };
-        }
-
-        /// <summary>
-        /// 保存发票信息
-        /// </summary>
-        /// <param name="entity"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        public WebApiResponse SaveInvoice(PaymentRequest entity, int currentUserId)
-        {
-            var parser = new BusinessObjectParser();
-            try
-            {
-                var invDic = new List<string>();
-                foreach (var inv in entity.InvoiceNo.Split(','))
-                {
-                    var cripr = new Criteria();
-                    var conpr = cripr.Conditions.New();
-                    conpr.FieldName = "InvoiceNo";
-                    conpr.Operation = emOperateSymbol.CONTAIN;
-                    conpr.ConditionValue = inv;
-                    var resultSearchPR = parser.Search<IPaymentRequest>(cripr);
-                    if (resultSearchPR.ResultFlag == false) throw new Exception(resultSearchPR.ResultMessage);
-                    var pr = resultSearchPR.BusinessObjects.FirstOrDefault();
-                    if (pr != null)
-                    {
-                        throw new Exception($"此发票已在系统中存在，不允许重复使用。发票号码为【{inv}】");
-                    }
-                }
-                parser.BeginTransaction();
-                var secResult = parser.Save<IPaymentRequest>(entity);
-                if (secResult.ResultFlag == false) throw new Exception("错误:" + secResult.ResultMessage);
-
-                #region 发票信息回写到报销申请单
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "BaseEntry";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = entity.DocEntry;
-                con.Relationship = Relationship.AND;
-                con = cri.Conditions.New();
-                con.FieldName = "BaseType";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = entity.ObjectType;
-                var resultSearch = parser.Search<IPayment>(cri);
-                if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
-                var payment = resultSearch.BusinessObjects.FirstOrDefault();
-                if (payment != null)
-                {
-                    payment.VatCode = entity.VatCode;
-                    payment.VatName = entity.VatName;
-                    payment.VatRate = entity.VatRate;
-                    payment.InvoiceDate = entity.InvoiceDate;
-                    payment.InvoiceNo = entity.InvoiceNo;
-                    payment.IsWaitInvoice = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                    var resultSave = parser.Save<IPayment>(payment);
-                    if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
-                }
-                #endregion
-
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
-            }
-            catch (Exception ex)
-            {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                throw ex;
-            }
             return new WebApiResponse()
             {
                 RecordCount = 1,

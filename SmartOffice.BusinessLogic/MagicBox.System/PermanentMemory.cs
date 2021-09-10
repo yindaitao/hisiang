@@ -525,11 +525,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.BaseType = request.ObjectType;
                                     newObj.BaseEntry = request.DocEntry.ToString();
                                     newObj.DocDate = request.DocDate;
-                                    newObj.ReimbursementType = request.ReimbursementType;
                                     newObj.Attachments = request.Attachments;
-                                    newObj.ShareType = request.ShareType;
-                                    newObj.CostTypeCode = request.CostTypeCode;
-                                    newObj.CostTypeType = request.CostTypeType;
                                     newObj.PayType = request.PayType;
                                     //newObj.PaymentCode = request.PaymentName;
                                     //newObj.PaymentName = request.PaymentName;
@@ -543,31 +539,6 @@ namespace MagicBox.BusinessLogic
                                     newObj.InvOrganizationCode = request.InvOrganizationCode;
                                     newObj.Invoice = request.Invoice;
                                     newObj.InvoiceFirst = request.InvoiceFirst;
-
-                                    newObj.VatCode = request.VatCode;
-                                    newObj.VatName = request.VatName;
-                                    newObj.VatRate = request.VatRate;
-                                    newObj.InvoiceDate = request.InvoiceDate;
-                                    newObj.InvoiceNo = request.InvoiceNo;
-                                    newObj.InvoiceQty = request.InvoiceQty;
-                                    newObj.Enclosure = request.Enclosure;
-                                    newObj.EnclosureName = request.EnclosureName;
-                                    newObj.IsWaitInvoice = request.IsWaitInvoice;
-                                    newObj.OtherTip = request.OtherTip;
-                                    newObj.EmployeePersonId = request.EmployeePersonId;
-                                    //newObj.FcMoney = request.FcMoney;
-                                    //newObj.FcCurrency = request.FcCurrency;
-                                    //newObj.ExchRate = request.ExchRate;
-                                    //newObj.ExchangeLoss = request.ExchangeLoss;
-                                    #region 序列号
-                                    var serial = new SerialNumberManager();
-                                    var serialResult = serial.GetDocSerialNumber("FK", parser);
-                                    if (serialResult.RecordCount == 1)
-                                    {
-                                        newObj.DocNum = serialResult.data.ToString();
-                                        var saveSerial = serial.SaveDocSerialNumber(parser, "FK", newObj.DocNum);
-                                    }
-                                    #endregion
                                     foreach (var oldLine in request.PaymentRequestDetailLines)
                                     {
                                         var newLine = newObj.PaymentDetailLines.New();
@@ -586,17 +557,6 @@ namespace MagicBox.BusinessLogic
                                         newLine.InvoiceCode = oldLine.InvoiceCode;
                                         newLine.AmountBeforeVat = oldLine.AmountBeforeVat;
                                         newLine.AmountVat = oldLine.AmountVat;
-                                    }
-                                    foreach (var item in request.PaymentRequestDividingLines)//分摊明细
-                                    {
-                                        var newItem = newObj.PaymentDividingLines.New();
-                                        newItem.LineNum = item.LineNum;
-                                        newItem.Remarks = item.Remarks;
-                                        newItem.Amount = item.Amount;
-                                        newItem.Count = item.Count;
-                                        newItem.InvOrganizationCode = item.InvOrganizationCode;
-                                        newItem.EmployeeId = item.EmployeeId;
-                                        newItem.DocDate = item.DocDate;
                                     }
                                     var result = parser.Save<IPayment>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);

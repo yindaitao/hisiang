@@ -29,38 +29,20 @@ define(['Enumerator', 'PaymentRequestModel'],
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
-            //分摊费用的权限控制
-            self.isDividing = ko.observable(true);
-
             //收款核销
             self.PaymentRequest = new myModel.PaymentRequest({});
 
             //列表1【发票明细】
             self.PaymentRequestLineGridView = new MagicBox.GridView();
 
-            //借款余额
-            self.borrowBalance = ko.observable(0);
-
-            self.isWaitInvoiceUploadFlag = ko.observable(false);
-
             //合计计算
             self.sum = {
-                //分摊明细数量
-                qtyTotal: ko.observable(0),
                 //分摊明细金额
                 amountTotal: ko.observable(0),
-                //费用明细金额
-                costAmountTotal: ko.observable(0),
                 //不含税金额
                 AmountBeforeVatTotal: ko.observable(0),
                 //税额
                 AmountVatTotal: ko.observable(0),
-                //费用明细单据张数
-                costQtyTotal: ko.observable(0),
-                //冲销明细
-                writeOffBorrowTotal: ko.observable(0),
-                //还款金额
-                writeOffAmountTotal: ko.observable(0)
             };
 
             var flagData = ko.observable(false);
@@ -101,16 +83,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 break;
                         }
 
-
-                        var borrowBalanceflagData = ko.observable(false);
-                        //获取借款余额
-                        Common.Utilities.ajax("api/Borrow/GetBorrowBalance", JSON.stringify(""), function (response) {
-                            self.borrowBalance(response.data);
-                            borrowBalanceflagData(true);
-                        }, function (error) {
-                            app.message(error);
-                        });
-
                     }
 
 
@@ -118,7 +90,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         var State = self.PaymentRequestLineGridView.loading();
-                        if (flagData() === true && borrowBalanceflagData() === true && State === false) {
+                        if (flagData() === true && State === false) {
                             if ((self.PaymentRequest.Canceled() === "Yes"//单据已取消
                                 || self.PaymentRequest.DocStatus() === "Close"//单据已关闭
                                 || (self.PaymentRequest.DocStatus() === "Open"
@@ -149,10 +121,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         ko.computed(function () {
                             console.log("line computed");
 
-                            self.sum.qtyTotal(0);
                             self.sum.amountTotal(0);
-                            self.sum.costAmountTotal(0);
-                            self.sum.costQtyTotal(0);
                             self.sum.AmountBeforeVatTotal(0);
                             self.sum.AmountVatTotal(0);
 
@@ -165,24 +134,10 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
                                         line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
                                     }
-                                    self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                     self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
-                                    self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                 }
-                            }
-                            //记录状态
-                            var uiStatus = self.PaymentRequest.UIStatus();
-                            var status = self.PaymentRequest.Status();
-
-
-                            self.PaymentRequest.Amount(self.sum.costAmountTotal().Digits2());
-
-
-                            //回写状态
-                            self.PaymentRequest.UIStatus(uiStatus);
-                            self.PaymentRequest.Status(status);
-
+                            }                           
                         });
                     }
 
@@ -246,9 +201,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.InvOrganizationCode(app.user.organization());
                 bindUIModel.InvOrganizationName(app.user.organizationname());
-
-                bindUIModel.InvoiceQty(1);
-
             };
 
             //事件处理
@@ -274,7 +226,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
-                        var isNull = false;
                         app.loading(true);
                         //保存前验证
                         {
