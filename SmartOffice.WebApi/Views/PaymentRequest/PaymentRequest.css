@@ -12,11 +12,7 @@
 }
 
 .PaymentRequestLines-gridview {
-    height: 150px;
-}
-
-.PaymentRequestStatements-gridview {
-    height: 150px;
+    height: 200px;
 }
 
 .PaymentRequestImage {
