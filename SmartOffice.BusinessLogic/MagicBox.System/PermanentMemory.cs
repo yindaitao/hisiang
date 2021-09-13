@@ -652,6 +652,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.InvCompanyId = request.InvCompanyId;
                                     newObj.InvOrganizationCode = request.InvOrganizationCode;
                                     newObj.OtherTip = request.OtherTip;
+                                    newObj.OpenAmount = request.Amount;
                                     #region 序列号
                                     var serial = new SerialNumberManager();
                                     var serialResult = serial.GetDocSerialNumber("PY", parser);
