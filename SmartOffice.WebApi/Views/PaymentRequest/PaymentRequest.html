@@ -27,16 +27,11 @@
                                 || baseFrom()==='approveNote' -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:copyEvent,enable:isSave()===false&&PaymentRequest.UIStatus()!=='New'">复制</button>
-                                <!-- ko if:PaymentRequest.Approve()==='Yes'&&PaymentRequest.Closed()==='Yes'&&PaymentRequest.DocStatus()==='Close'&&PaymentRequest.FinalState()!=='Finish'-->
-                                <!-- ko if:PaymentRequest.IsWaitInvoice()==='Yes' && PaymentRequest.UIStatus()!=='New' -->
-                                <button type="button" class="btn btn-warning btn-sm" data-bind="click:InvoiceUploaderEvent">保存发票信息</button>
-                                <!-- /ko -->
-                                <!-- /ko -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:copyEvent,enable:isSave()===false&&PaymentRequest.UIStatus()!=='New'">复制</button>                               
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">
-                                <!-- ko if:(PaymentRequest.Canceled()==='Yes'||PaymentRequest.FinalState()==='Delete')-->
+                                <!-- ko if:(PaymentRequest.Canceled()==='Yes')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
                                 <!--ko if:PaymentRequest.Canceled()==='No'-->
@@ -46,7 +41,7 @@
                                     <span class="glyphicon glyphicon-paperclip"></span>
                                 </button>
                                 <!-- /ko -->
-                                <!-- ko if:PaymentRequest.Approve()==='Yes'&&PaymentRequest.ApproveStatus()==='Approved'&&PaymentRequest.Closed()==='Yes'&&PaymentRequest.DocStatus()==='Close'&&PaymentRequest.FinalState()!=='Finish'-->
+                                <!-- ko if:PaymentRequest.Approve()==='Yes'&&PaymentRequest.ApproveStatus()==='Approved'&&PaymentRequest.Closed()==='Yes'&&PaymentRequest.DocStatus()==='Close'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
                                     审批意见
                                 </button>
@@ -54,12 +49,6 @@
                                 <!-- /ko -->
                                 <!-- ko if: PaymentRequest.ApproveStatus()==='Rejected'&&(PaymentRequest.Closed()==='No' && PaymentRequest.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
-                                    审批意见
-                                </button>
-                                <!-- /ko -->
-                                <!-- ko if:PaymentRequest.FinalState()==='Finish' -->
-                                <span class="label label-success label-tag-lg">已结案<span data-bind="text:PaymentRequest.PayDate"></span></span>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
                                     审批意见
                                 </button>
@@ -306,7 +295,7 @@
                                                                            ,uploadType:'invoice'
                                                                            ,autoClosedUploadForm:true
                                                                            ,successCallback:Common.BusinessLogic.uploadComplatedEvent.bind($data,$data)
-                                                                           ,enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')">
+                                                                           ,enable:$parent.OrderDisable()===false">
                                                                             </my-upload>
                                                                         </div>
                                                                         <div class="col-sm-6">
@@ -314,7 +303,7 @@
                                                                                        params="element:'HtmlStringTemplate-upload-'+$index()
                                                                            ,title:'手机上传'
                                                                            ,buttonClickEvent:Common.BusinessLogic.showUploaderQRCodeEvent.bind($data,$data)
-                                                                           ,enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')">
+                                                                           ,enable:($parent.OrderDisable()===false)">
                                                                             </my-upload>
                                                                         </div>
                                                                     </div>
@@ -334,7 +323,7 @@
                                                                                    ,bindTitle:'发票类型'
                                                                                    ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeVatEvent.bind($data,$data)
-                                                                                   ,enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')">
+                                                                                   ,enable:($parent.OrderDisable()===false)">
                                                                     </my-inputselectbox>
                                                                 </td>
 
@@ -342,23 +331,23 @@
                                                                     <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1)
                                                                                  ,bindField:InvoiceDate
                                                                                  ,bindTitle:'发票日期'
-                                                                                 ,enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')">
+                                                                                 ,enable:($parent.OrderDisable()===false)">
                                                                     </my-inputdatebox>
                                                                 </td>
                                                                 <td width="80">
-                                                                    <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')" />
+                                                                    <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false)" />
                                                                 </td>
                                                                 <td width="60">
-                                                                    <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')" />
+                                                                    <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false)" />
                                                                 </td>
                                                                 <td width="90">
-                                                                    <input type="text" class="input-xs" data-bind="value:InvoiceCode,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')" />
+                                                                    <input type="text" class="input-xs" data-bind="value:InvoiceCode,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false)" />
                                                                 </td>
                                                                 <td width="90">
-                                                                    <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')" />
+                                                                    <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false)" />
                                                                 </td>
                                                                 <td width="100">
-                                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')" />
+                                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false)" />
                                                                 </td>
                                                                 <td width="40">
                                                                     <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">

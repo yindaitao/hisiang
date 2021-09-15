@@ -302,7 +302,7 @@ namespace SmartOffice.BusinessLogic
                         var Pay_Molde = result_Pay.BusinessObjects.FirstOrDefault();
                         Pay_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                         Pay_Molde.JournalEntry = entity.DocEntry.ToString();
-                        Pay_Molde.FinModelEntry = entity.FinModelEntry;
+                        //Pay_Molde.FinModelEntry = entity.FinModelEntry;
                         var jeLine_Pay = entity.FI_JournalEntry_Lines.Where(s => s.LineRef4 == "KM_YFKM()");
                         if (jeLine_Pay.Count() > 0)//有应付科目，回写借款单
                         {
@@ -381,7 +381,7 @@ namespace SmartOffice.BusinessLogic
                                         var Cash_Pay_Molde = result_Cash_Pay.BusinessObjects.FirstOrDefault();
                                         Cash_Pay_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                                         Cash_Pay_Molde.JournalEntry = null;
-                                        Cash_Pay_Molde.FinModelEntry = entity.FinModelEntry;
+                                        //Cash_Pay_Molde.FinModelEntry = entity.FinModelEntry;
                                         var res_Save_Cash_Pay = parser.Save<Payment>(Cash_Pay_Molde);
                                         if (!res_Save_Cash_Pay.ResultFlag) throw new Exception(res_Save_Cash_Pay.ResultMessage);
                                     }

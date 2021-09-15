@@ -12,16 +12,6 @@ namespace SmartOffice.Models
         #region properties
         
         /// <summary>
-        /// 报销类型
-        /// </summary>
-        System.String  ReimbursementTypeCode { get; set; }
-        
-        /// <summary>
-        /// 报销类型名称
-        /// </summary>
-        System.String  ReimbursementTypeName { get; set; }
-        
-        /// <summary>
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }

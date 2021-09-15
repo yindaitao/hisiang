@@ -47,7 +47,7 @@ define(['Enumerator', 'PaymentInvoiceModel'],
                 //税额
                 AmountVatTotal: ko.observable(0)
             }
-
+            self.InvoiceAmount = ko.observable(0);
             var flagData = ko.observable(false);
 
             //ViewModel初始化
@@ -246,36 +246,17 @@ define(['Enumerator', 'PaymentInvoiceModel'],
                         app.loading(true);
                         //保存前验证
                         {
-                            if (Common.Utilities.isEmpty(self.PaymentInvoice.isFirstMoney())) {
-                                app.message("请选择开票类型");
-                                return false;
-                            }
                             if (Common.Utilities.isEmpty(self.PaymentInvoice.BPName())) {
                                 app.message("请选择客户公司");
                                 return false;
                             }
-                            if (Common.Utilities.isEmpty(self.PaymentInvoice.BranchName())) {
-                                app.message("请选择开票公司");
-                                return false;
-                            }
-                            if (Common.Utilities.isEmpty(self.PaymentInvoice.InvoiceType())) {
-                                app.message("请选择发票类型");
-                                return false;
-                            }
-                            if (Common.Utilities.isEmpty(self.PaymentInvoice.InvoiceTitle())) {
-                                app.message("请选择发票抬头");
-                                return false;
-                            }
-                            if (self.PaymentInvoice.Amount() === 0 && self.PaymentInvoice.PaymentInvoiceInvoiceItems().length <= 0 && self.PaymentInvoice.isFirstMoney === 'Ticket') {
-                                app.message("请添加发票项目");
-                                return false;
-                            }
+
                         }
                         //验证明细内容-发票项目明细
                         {
                             var isNull = false;
                             self.InvoiceAmount(0);
-                            $.each(self.PaymentInvoice.PaymentInvoiceInvoiceItems(), function (index, data) {
+                            $.each(self.PaymentInvoice.PaymentInvoiceLines(), function (index, data) {
                                 console.log(data);
                                 if (data.UIStatus() !== "Delete") {
                                     self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
@@ -436,14 +417,14 @@ define(['Enumerator', 'PaymentInvoiceModel'],
                             var conds = [
                                 { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-                                { FieldName: "OpenAmount", Operation: "GRATER_THAN", ConditionValue: "0", Relationship: "AND" },
+                                //{ FieldName: "OpenAmount", Operation: "GRATER_THAN", ConditionValue: "0", Relationship: "AND" },
                                 //{ FieldName: "BPCode", Operation: "EQUAL", ConditionValue: self.Collection.BPCode(), Relationship: "AND" },
                             ];
                             var args = {
                                 url: "api/PaymentRequest/GetRecords",
                                 isSingle: false,
-                                title: "未开票的收款单",
-                                searchField: "名称",
+                                title: "未开票的付款单",
+                                searchField: "收款单号",
                                 primaryKey: "DocEntry",
                                 init: {
                                     fields: [

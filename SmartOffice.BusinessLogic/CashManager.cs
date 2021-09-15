@@ -624,11 +624,7 @@ namespace SmartOffice.BusinessLogic
                                 Pay.PayDate = Entity.PayDate;
                                 Pay.BankCode = Entity.BankCode;
                                 Pay.BankAccount = Entity.BankAccount;
-                                Pay.CommiessionCurrency = Entity.CommiessionCurrency;
-                                if (Entity.CashLines.IndexOf(line) == 0)
-                                {
-                                    Pay.Commiession = Entity.Commiession == null ? 0 : (decimal)Entity.Commiession;
-                                }
+                               
                                 Pay.Attachments = Entity.Attachments;
                                 Pay.PayDate = Entity.PayDate;
                                 Pay.BPCode = Entity.BPCode;
@@ -641,7 +637,7 @@ namespace SmartOffice.BusinessLogic
                                 Pay.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
                                 Pay.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                                 Pay.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                                Pay.FinalState = Enumerator.emFinalState.Finish;
+
                                 var savePay = parser.Save<Payment>(Pay);
                                 if (savePay.ResultFlag == false) { throw new Exception("错误:" + savePay.ResultMessage); }
                                 //回写对应申请单据
@@ -655,7 +651,6 @@ namespace SmartOffice.BusinessLogic
                                 if (resP.ResultFlag == false) throw new Exception(resP.ResultMessage);
                                 var ReiP = resP.BusinessObjects.FirstOrDefault();
                                 ReiP.Attachments = Pay.Attachments;
-                                ReiP.FinalState = Enumerator.emFinalState.Finish;
                                 ReiP.PayDate = Pay.PayDate;
                                 var secResultPay = parser.Save<IPaymentRequest>(ReiP);
                                 if (secResultPay.ResultFlag == false) { throw new Exception("错误:" + secResultPay.ResultMessage); }

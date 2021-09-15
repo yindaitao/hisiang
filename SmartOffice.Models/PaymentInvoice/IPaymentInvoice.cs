@@ -92,16 +92,6 @@ namespace SmartOffice.Models
         System.Decimal?  OpenAmount { get; set; }
         
         /// <summary>
-        /// 基础单据类型
-        /// </summary>
-        System.String  BaseType { get; set; }
-        
-        /// <summary>
-        /// 基础单据
-        /// </summary>
-        System.String  BaseEntry { get; set; }
-        
-        /// <summary>
         /// 完结日期
         /// </summary>
         System.DateTime?  PayDate { get; set; }

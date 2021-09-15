@@ -314,26 +314,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 基础单据类型
-        /// </summary>
-        [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]
-        public System.String BaseType
-        {
-            get { return this.GetPropertyValue<System.String>("BaseType"); }
-            set { this.SetPropertyValue<System.String>("BaseType", value); }
-        }
-        
-        /// <summary>
-        /// 基础单据
-        /// </summary>
-        [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(String))]
-        public System.String BaseEntry
-        {
-            get { return this.GetPropertyValue<System.String>("BaseEntry"); }
-            set { this.SetPropertyValue<System.String>("BaseEntry", value); }
-        }
-        
-        /// <summary>
         /// 完结日期
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]

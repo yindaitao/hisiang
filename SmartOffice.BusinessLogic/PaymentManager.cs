@@ -148,15 +148,17 @@ namespace SmartOffice.BusinessLogic
                 #region 作废
                 if (method == emSaveMethod.Canceled)
                 {
-                    requestEntity.FinalState = Enumerator.emFinalState.Delete;
+                    requestEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    requestEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                     requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                 }
                 #endregion
                 #region 完结
                 if (method == emSaveMethod.Finish)
                 {
+                    requestEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    requestEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                     requestEntity.Attachments = Entity.Attachments;
-                    requestEntity.FinalState = Enumerator.emFinalState.Finish;
                     requestEntity.PayDate = Entity.PayDate;
                     var secResult = parser.Save<IPaymentRequest>(requestEntity);
                     if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
@@ -165,17 +167,12 @@ namespace SmartOffice.BusinessLogic
                     if (Entity.PaymentType == null) throw new Exception("请选择从哪个账户支付");
                     if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
                     {
-                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser
-                                                            , (decimal)(Entity.Commiession == null?0: Entity.Commiession)
-                                                            , Entity.Remarks);
+                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, (decimal)(Entity.Commiession == null ? 0 : Entity.Commiession), Entity.Remarks);
                     }
                     #endregion
-                    //如果记账公司和收款公司属于内部公司，收款公司无需再申请收款，直接自动生成收款单
-                    var receResult = AutoReceipt(Entity, currentUserId, parser);
-                    if (receResult.RecordCount < 0) throw new Exception(receResult.data.ToString());
                 }
                 #endregion
-                
+
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }

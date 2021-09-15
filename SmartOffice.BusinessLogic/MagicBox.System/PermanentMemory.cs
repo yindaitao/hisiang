@@ -531,6 +531,7 @@ namespace MagicBox.BusinessLogic
                                     //newObj.PaymentName = request.PaymentName;
                                     newObj.Amount = request.Amount;
                                     newObj.BPCode = request.BPCode;
+                                    newObj.ContractCode = request.ContractCode;
                                     newObj.Bank = request.Bank;
                                     newObj.AccountCode = request.AccountCode;
                                     newObj.AccountName = request.AccountName;
@@ -543,7 +544,6 @@ namespace MagicBox.BusinessLogic
                                     {
                                         var newLine = newObj.PaymentDetailLines.New();
                                         newLine.LineNum = oldLine.LineNum;
-                                        newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
                                         newLine.Remarks = oldLine.Remarks;
                                         newLine.Amount = oldLine.Amount;
                                         newLine.Count = oldLine.Count;
@@ -1413,7 +1413,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="approveStatus"></param>
         /// <param name="entity"></param>
-        private static void Manager_ApproveNoticeExternalEvent(Core.Data.Enumerator.emApproveStatus approveStatus, IApprovalNote entity,Boolean last)
+        private static void Manager_ApproveNoticeExternalEvent(Core.Data.Enumerator.emApproveStatus approveStatus, IApprovalNote entity, Boolean last)
         {
             try
             {

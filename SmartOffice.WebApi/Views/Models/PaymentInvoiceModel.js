@@ -1026,36 +1026,6 @@ define([], function () {
 				}
 			}, self.OpenAmount);
 			
-			//基础单据类型
-			self.BaseType = ko.observable(entity.BaseType);
-			self.BaseType.subscribe(function (oldValue) {
-				//todo
-			}, self.BaseType, "beforeChange");
-			self.BaseType.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.BaseType);
-			
-			//基础单据
-			self.BaseEntry = ko.observable(entity.BaseEntry);
-			self.BaseEntry.subscribe(function (oldValue) {
-				//todo
-			}, self.BaseEntry, "beforeChange");
-			self.BaseEntry.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.BaseEntry);
-			
 			//完结日期
 			self.PayDate = ko.observable(entity.PayDate);
 			self.PayDate.subscribe(function (oldValue) {
