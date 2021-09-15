@@ -159,7 +159,7 @@
 
       <Field Description="客户编码" Name="BPCode" IsNoNull="Yes" IsUniqueIndex="" IsIndex="Yes" IsUnionKey="" IsPrimaryKey="" PropertyName="" DefaultValue="" SSize="" PSize="50" DbType="nvarchar"/>
 
-      <Field Description="客户编码名称" Name="BPName" IsNoNull="Yes" IsUniqueIndex="" IsIndex="" IsUnionKey="" IsPrimaryKey="" PropertyName="" DefaultValue="" SSize="" PSize="50" DbType="nvarchar" RightField="CustomerId" LeftField="BPCode" ShowField="CustomerName" LinkTable="ICustomer" IsLink="Yes"/>
+      <Field Description="客户编码名称" Name="BPName" IsNoNull="Yes" IsUniqueIndex="" IsIndex="" IsUnionKey="" IsPrimaryKey="" PropertyName="" DefaultValue="" SSize="" PSize="50" DbType="nvarchar" RightField="CustomerId" LeftField="BPCode" ShowField="CustomerName" LinkTable="Customer" IsLink="Yes"/>
 
       <Field Description="总计" Name="Amount" IsNoNull="Yes" IsUniqueIndex="" IsIndex="Yes" IsUnionKey="" IsPrimaryKey="" PropertyName="" DefaultValue="" SSize="6" PSize="19" DbType="numeric"/>
       <Field Name="OpenAmount" Description="未清金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>

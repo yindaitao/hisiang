@@ -1,0 +1,21 @@
+﻿
+.PaymentInvoiceList {
+    width: 850px;
+}
+
+.PaymentInvoiceList-gridview {
+    height: 500px;
+}
+
+.PaymentInvoice-frame {
+    width: 800px;
+}
+
+.ReceiptInvoice-gridview {
+    height: 250px;
+}
+
+.PaymentInvoiceImage {
+    height: 92px !important;
+    width: 92px !important;
+}

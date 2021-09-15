@@ -7,19 +7,15 @@
 }
 
 .ReceiptInvoice-frame {
-    width: 950px;
-}
-
-.ReceiptInvoice-batch-frame {
-    width: 650px;
+    width: 800px;
 }
 
 .ReceiptInvoiceLines-gridview {
-    height: 150px;
+    height: 255px;
 }
 
-.ReceiptInvoiceStatements-gridview {
-    height: 150px;
+.receiptInvoice-panel {
+    height: 300px;
 }
 
 .ReceiptInvoiceImage {

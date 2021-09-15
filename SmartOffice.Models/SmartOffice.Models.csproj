@@ -405,6 +405,16 @@
     <Compile Include="Notice\Notice.cs" />
     <Compile Include="Notice\NoticeLine.cs" />
     <Compile Include="Notice\NoticeLines.cs" />
+    <Compile Include="PaymentInvoice\IPaymentInvoice.cs" />
+    <Compile Include="PaymentInvoice\IPaymentInvoiceLine.cs" />
+    <Compile Include="PaymentInvoice\IPaymentInvoiceLines.cs" />
+    <Compile Include="PaymentInvoice\IPaymentInvoiceSource.cs" />
+    <Compile Include="PaymentInvoice\IPaymentInvoiceSources.cs" />
+    <Compile Include="PaymentInvoice\PaymentInvoice.cs" />
+    <Compile Include="PaymentInvoice\PaymentInvoiceLine.cs" />
+    <Compile Include="PaymentInvoice\PaymentInvoiceLines.cs" />
+    <Compile Include="PaymentInvoice\PaymentInvoiceSource.cs" />
+    <Compile Include="PaymentInvoice\PaymentInvoiceSources.cs" />
     <Compile Include="PaymentRequest\IPaymentRequest.cs" />
     <Compile Include="PaymentRequest\IPaymentRequestDetailLine.cs" />
     <Compile Include="PaymentRequest\IPaymentRequestDetailLines.cs" />

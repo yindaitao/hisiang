@@ -40,18 +40,11 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
             //列表3【发票项目明细】
             self.ReceiptInvoiceLineGridView3 = new MagicBox.GridView();
 
-            //借款余额
-            self.borrowBalance = ko.observable(0);
-
             self.InvoiceAmount = ko.observable(0);
             self.InvoiceAmountl = ko.observable(0);
 
-            self.isWaitInvoiceUploadFlag = ko.observable(false);
-
             //合计计算
             self.sum = {
-                //分摊明细数量
-                qtyTotal: ko.observable(0),
                 //分摊明细金额
                 amountTotal: ko.observable(0),
                 //费用明细金额
@@ -61,11 +54,7 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                 //税额
                 AmountVatTotal: ko.observable(0),
                 //费用明细单据张数
-                costQtyTotal: ko.observable(0),
-                //冲销明细
-                writeOffBorrowTotal: ko.observable(0),
-                //还款金额
-                writeOffAmountTotal: ko.observable(0)
+                costQtyTotal: ko.observable(0)
             }
 
             var flagData = ko.observable(false);
@@ -157,20 +146,20 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                         ko.computed(function () {
                             console.log("line computed");
 
-                            self.sum.qtyTotal(0)
                             self.sum.amountTotal(0);
                             self.sum.costAmountTotal(0);
                             self.sum.AmountBeforeVatTotal(0);
                             self.sum.AmountVatTotal(0);
                             self.sum.costQtyTotal(0);
-                            self.sum.writeOffBorrowTotal(0);
-                            self.sum.writeOffAmountTotal(0);
 
                             //来源单据明细
-                            for (var i in self.ReceiptInvoice.ReceiptInvoiceSources()) {
-                                var line = self.ReceiptInvoice.ReceiptInvoiceSources()[i];
+                            for (var i in self.ReceiptInvoice.ReceiptInvoiceLines()) {
+                                var line = self.ReceiptInvoice.ReceiptInvoiceLines()[i];
                                 if (line.UIStatus() !== "Delete") {
-                                    self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.OpenAmount())).Digits2());
+                                    self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                    self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
+                                    self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
+
                                 }
                             }
                             //发票项目明细
@@ -179,24 +168,8 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                 if (line1.UIStatus() !== "Delete") {
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line1.Amount())).Digits2());
 
-                                    self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line1.AmountBeforeVat())).Digits2());
-                                    self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line1.AmountVat())).Digits2());
-                                    //如果税率和金额不为空，计算不含税金额和税额
-                                    if (!Common.Utilities.isEmpty(line1.Amount()) && !Common.Utilities.isEmpty(line1.VatRate())) {
-                                        line1.AmountVat(Common.Convert.ToDouble(line1.Amount() - line1.Amount() / (1 + line1.VatRate())).Digits2());
-                                        line1.AmountBeforeVat(Common.Convert.ToDouble(line1.Amount() / (1 + line1.VatRate())).Digits2());
-                                    }
-
                                 }
                             }
-
-                            //记录状态
-                            var uiStatus = self.ReceiptInvoice.UIStatus();
-                            var status = self.ReceiptInvoice.Status();
-
-                            //回写状态
-                            self.ReceiptInvoice.UIStatus(uiStatus);
-                            self.ReceiptInvoice.Status(status);
 
                         });
                     }
@@ -317,7 +290,7 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                             }
                                         }
                                         if (data.UIStatus() !== "Delete") {
-                                            
+
                                             self.InvoiceAmount(parseInt(self.InvoiceAmount()) + parseInt(data.Amount()));
 
                                         }
@@ -356,15 +329,15 @@ define(['Enumerator', 'ReceiptInvoiceModel', 'JournalEntryViewViewModel'],
                                 app.message("请添加发票明细");
                                 return false;
                             }
-                           
+
                         }
-                       
+
                         //分摊总金额是否等于报销总金额
                         //if ((self.ReceiptInvoice.ReceiptInvoiceAmount() - self.ReceiptInvoice.WriteOffAmount()).Digits2() !== self.ReceiptInvoice.Amount().Digits2()) {
                         //    app.message("报销金额 - 冲销金额 ！= 需支付金额");
                         //    return false;
                         //}
-                       
+
 
                         self.DoSave();
                     } catch (e) {

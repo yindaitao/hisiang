@@ -7,15 +7,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static SmartOffice.Common;
+using MagicBox.Log;
+using System.Data;
 
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 报销单
+    /// 付款开票
     /// </summary>
-    public class V_ReimbursementManager : DocumentData<V_Reimbursement>
+    public class PaymentInvoiceManager : DocumentData<PaymentInvoice>
     {
-
     }
 }

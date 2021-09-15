@@ -9,7 +9,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">收款开票</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">销项开票</h4>
                 </div>
                 <div class="viewform-body small">
                     <div class="ReceiptInvoice-frame">
@@ -52,107 +52,102 @@
                         </div>
                         <hr>
                         <div class="row" data-bind="allDisable:OrderDisable">
+
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-sm-12">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-sm-6">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">单据号</label>
+                                                    </div>
                                                     <div class="col-sm-6">
-                                                        <div class="col-sm-6">
-                                                            <label class="control-label">单据号</label>
-                                                        </div>
-                                                        <div class="col-sm-6">
-                                                            <div class="input-class">
-                                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:ReceiptInvoice.DocEntry,valueUpdate:'afterkeydown'" />
-                                                            </div>
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:ReceiptInvoice.DocEntry,valueUpdate:'afterkeydown'" />
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-6">
-                                                        <div class="col-sm-4">
-                                                            <label class="control-label">开票类型</label>
-                                                        </div>
-                                                        <div class="col-sm-8">
-                                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReceiptInvoice.isFirstMoney())}">
-                                                                <select class="form-control input-xs"
-                                                                        data-bind="options:Enumerator.emInvoiceTP
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">开票类型</label>
+                                                    </div>
+                                                    <div class="col-sm-8">
+                                                        <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReceiptInvoice.isFirstMoney())}">
+                                                            <select class="form-control input-xs"
+                                                                    data-bind="options:Enumerator.emInvoiceTP
                                                         ,optionsText:'Name',optionsValue:'Code'
                                                         ,value:ReceiptInvoice.isFirstMoney
                                                         ,optionsCaption:'请选择'" />
-                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="row">
-                                                    <div class="col-sm-3">
-                                                        <label class="control-label">客户公司</label>
-                                                    </div>
-                                                    <div class="col-sm-9">
-                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">客户</label>
+                                                </div>
+                                                <div class="col-sm-9">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                ,bindField:ReceiptInvoice.BPName
-                                                               ,bindTitle:'客户公司'
+                                                               ,bindTitle:'客户'
                                                                ,selectEvent:selectBusinessPartnerEvent.bind(ReceiptInvoice,ReceiptInvoice,null)
                                                                ,changedEvent:changeBusinessPartnerEvent.bind(ReceiptInvoice,ReceiptInvoice)
                                                                ,enable:OrderDisable()===false">
-                                                        </my-inputselectbox>
-                                                    </div>
+                                                    </my-inputselectbox>
                                                 </div>
-                                                <div class="row">
-                                                    <div class="col-sm-3">
-                                                        <label class="control-label">总计</label>
-                                                    </div>
-                                                    <div class="col-sm-9">
-                                                        <input class="form-control input-xs" type="text" placeholder="总计" data-bind="value:ReceiptInvoice.Amount,valueUpdate:'afterkeydown'">
-                                                    </div>
-                                                </div>
-
                                             </div>
-                                            <div class="col-sm-6">
-                                                <div class="row">
-                                                    <div class="col-sm-3">
-                                                        <label class="control-label">申请日期</label>
-                                                    </div>
-                                                    <div class="col-sm-9">
-                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="申请日期" data-bind="value:ReceiptInvoice.DocDate,valueUpdate:'afterkeydown'" />
-                                                    </div>
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">总计</label>
                                                 </div>
-                                                <div class="row">
-                                                    <div class="col-sm-3">
-                                                        <label class="control-label">开票状态</label>
-                                                    </div>
-                                                    <div class="col-sm-9">
-                                                        <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReceiptInvoice.InvoiceStatus())}">
-                                                            <select class="form-control input-xs"
-                                                                    data-bind="options:Enumerator.emInvoiceStatus
+                                                <div class="col-sm-9">
+                                                    <input class="form-control input-xs" type="text" placeholder="总计" data-bind="value:ReceiptInvoice.Amount,valueUpdate:'afterkeydown'">
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-sm-6 text-right">
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label">申请日期</label>
+                                                </div>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="申请日期" data-bind="value:ReceiptInvoice.DocDate,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label">开票状态</label>
+                                                </div>
+                                                <div class="col-sm-9">
+                                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReceiptInvoice.InvoiceStatus())}">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emInvoiceStatus
                                                         ,optionsText:'Name',optionsValue:'Code'
                                                         ,value:ReceiptInvoice.InvoiceStatus
                                                         ,optionsCaption:'请选择'" />
-                                                        </div>
                                                     </div>
                                                 </div>
-                                                <!--ko if:ReceiptInvoice.FinalState()==='Finish'-->
-                                                <div class="row">
-                                                    <div class="col-sm-3">
-                                                        <label class="control-label">未清金额</label>
-                                                    </div>
-                                                    <div class="col-sm-9">
-                                                        <input class="form-control input-xs" type="text" placeholder="未清金额" data-bind="value:ReceiptInvoice.OpenAmount,valueUpdate:'afterkeydown'">
-                                                    </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label">未清金额</label>
                                                 </div>
-                                                <!-- /ko -->
-
+                                                <div class="col-sm-9">
+                                                    <input class="form-control input-xs" type="text" placeholder="未清金额" data-bind="value:ReceiptInvoice.OpenAmount,valueUpdate:'afterkeydown'">
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-
                             <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
                                 <li class="active">
                                     <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">基本信息</a>
                                 </li>
-                                <li  data-bind="visible:ReceiptInvoice.isFirstMoney() === 'Ticket'">
+                                <li data-bind="visible:ReceiptInvoice.isFirstMoney() === 'Ticket'">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">发票明细</a>
                                 </li>
                                 <li data-bind="visible:ReceiptInvoice.isFirstMoney() === 'Payment'">
@@ -166,7 +161,7 @@
                             <div class="tab-content">
                                 <!-- 基本信息 -->
                                 <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active">
-                                    <div class="panel-tab">
+                                    <div class="panel-tab receiptInvoice-panel">
                                         <div class="row">
                                             <div class="col-sm-8">
                                                 <!--第一行-->
@@ -222,10 +217,10 @@
                                                 <!--第四行-->
                                                 <div class="row">
                                                     <div class="col-sm-2">
-                                                        <label class="control-label">注册地址</label>
+                                                        <label class="control-label">注册地址电话</label>
                                                     </div>
                                                     <div class="col-sm-10">
-                                                        <input class="form-control input-xs" type="text" placeholder="注册地址" data-bind="value:ReceiptInvoice.AddressTel,valueUpdate:'afterkeydown'">
+                                                        <input class="form-control input-xs" type="text" placeholder="注册地址电话" data-bind="value:ReceiptInvoice.AddressTel,valueUpdate:'afterkeydown'">
                                                     </div>
                                                 </div>
                                                 <!--第五行-->
@@ -279,13 +274,30 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <!--备注-->
-                                        <!--<div class="col-sm-4">
-                                            <div class="row">
-                                                <textarea class="form-control input-xs" rows="10" data-bind="value:ReceiptInvoice.InvoiceRemarks,valueUpdate:'afterkeydown'" placeholder="发票备注"></textarea>
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-11 col-sm-offset-1">
+                                                    <div class="row">
+                                                        <span data-bind="text:'发票抬头：'+ReceiptInvoice.InvoiceTitle()"></span>
+                                                        <br />
+                                                        <span data-bind="text:'纳税人识别号：'+ReceiptInvoice.TaxNo()"></span>
+                                                        <br />
+                                                        <span data-bind="text:'注册地址电话：'+ReceiptInvoice.AddressTel()"></span>
+                                                        <br />
+                                                        <span data-bind="text:'开户行：'+ReceiptInvoice.Bank()"></span>
+                                                        <br />
+                                                        <span data-bind="text:'账号：'+ReceiptInvoice.CardNo()"></span>
+                                                    </div>
+                                                    <hr />
+                                                    <div class="row">
+                                                        <span data-bind="text:'联系人：'+ReceiptInvoice.ExpressContact()"></span>
+                                                        <br />
+                                                        <span data-bind="text:'电话：'+ReceiptInvoice.ExpressTel()"></span>
+                                                        <br />
+                                                        <span data-bind="text:'快递地址：'+ReceiptInvoice.ExpressAddress()"></span>
+                                                    </div>
+                                                </div>
                                             </div>
-                                        </div>-->
+                                        </div>
                                     </div>
                                 </div>
                                 <!--发票明细-->
@@ -513,7 +525,7 @@
                                                         <tr>
                                                             <td colspan="5"></td>
                                                             <td data-bind="text:sum.amountTotal"></td>
-                                                            <td></td>
+                                                            <td colspan="4"></td>
                                                         </tr>
                                                     </tfoot>
                                                 </table>
@@ -528,12 +540,10 @@
                                 <div class="col-sm-8">
                                     <div class="col-sm-6">
                                         <div class="row">
-                                            <div class="col-sm-12">
+                                            <div class="col-sm-2">
                                                 <label class="control-label">备注</label>
                                             </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-12">
+                                            <div class="col-sm-10">
                                                 <textarea class="form-control input-xs" rows="3" data-bind="value:ReceiptInvoice.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                             </div>
                                         </div>

@@ -43,6 +43,7 @@
         AttendanceRecordViewModel: "Views/AttendanceRecord/AttendanceRecordViewModel",
         PaymentRequestListViewModel: "Views/PaymentRequest/PaymentRequestListViewModel",
         PaymentListViewModel: "Views/Payment/PaymentListViewModel",
+        PaymentInvoiceListViewModel: "Views/PaymentInvoice/PaymentInvoiceListViewModel",
         PePrePaymentRequestListViewModel: "Views/PePrePaymentRequest/PePrePaymentRequestListViewModel",
         PePrePaymentListViewModel: "Views/PePrePayment/PePrePaymentListViewModel",
         SalarySolutionListViewModel: "Views/SalarySolution/SalarySolutionListViewModel",
@@ -129,6 +130,7 @@ define([
     'AttendanceRecordViewModel',
     'PaymentRequestListViewModel',
     'PaymentListViewModel',
+    'PaymentInvoiceListViewModel',
     'PePrePaymentRequestListViewModel',
     'PePrePaymentListViewModel',
     'SalarySolutionListViewModel',
@@ -214,6 +216,7 @@ define([
     AttendanceRecordViewModel,
     PaymentRequestListViewModel,
     PaymentListViewModel,
+    PaymentInvoiceListViewModel,
     PePrePaymentRequestListViewModel,
     PePrePaymentListViewModel,
     SalarySolutionListViewModel,
@@ -779,6 +782,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Payment/PaymentList.html",
                         factory: PaymentListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "PaymentInvoiceList":
+                    //进项票
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/PaymentInvoice/PaymentInvoiceList.html",
+                        factory: PaymentInvoiceListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
