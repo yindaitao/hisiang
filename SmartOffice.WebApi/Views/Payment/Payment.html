@@ -22,10 +22,7 @@
                                 <!-- /ko -->
                                 <!--ko if:( (Payment.IsJE()==='No') || (Payment.IsJE()==='Yes' && !Common.Utilities.isEmpty(Payment.JournalEntry()))  ) -->
                                 <!--未完结 且没记账（初始化状态）|| 在当前页面记账 -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="text:Payment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent,enable:isAccounting()===true">记账</button>
-                                <!-- ko if:Payment.IsWaitInvoice()==='Yes' && Payment.UIStatus()!=='New' -->
-                                <button type="button" class="btn btn-warning btn-sm" data-bind="click:InvoiceUploaderEvent">保存发票信息</button>
-                                <!-- /ko -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="text:Payment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent,enable:isAccounting()===true">记账</button>                                
                                 <!-- /ko -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- /ko -->
