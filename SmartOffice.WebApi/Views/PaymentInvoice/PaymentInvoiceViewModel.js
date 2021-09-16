@@ -261,23 +261,17 @@ define(['Enumerator', 'PaymentInvoiceModel'],
                                 if (data.UIStatus() !== "Delete") {
                                     self.InvoiceAmount(self.InvoiceAmount() + data.Amount());
                                 }
-                                if (self.PaymentInvoice.isFirstMoney() === 'Ticket') {
-                                    if (Common.Utilities.isEmpty(data.InvoiceItemName())) {
-                                        app.message("发票项目,第" + (index + 1) + "行，请填写发票项目名称");
-                                        isNull = true;
-                                        return false;
-                                    }
-                                    if (Common.Utilities.isEmpty(data.Num())) {
-                                        app.message("发票项目,第" + (index + 1) + "行，请填写数量");
+                                    if (Common.Utilities.isEmpty(data.VatCode())) {
+                                        app.message("发票明细,第" + (index + 1) + "行，请填写发票类型");
                                         isNull = true;
                                         return false;
                                     }
                                     if (Common.Utilities.isEmpty(data.Amount())) {
-                                        app.message("发票项目,第" + (index + 1) + "行，请填写金额");
+                                        app.message("发票明细,第" + (index + 1) + "行，请填写金额");
                                         isNull = true;
                                         return false;
                                     }
-                                }
+                                
 
                             });
                             if (isNull) {
@@ -415,22 +409,23 @@ define(['Enumerator', 'PaymentInvoiceModel'],
                         try {
 
                             var conds = [
-                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-                                //{ FieldName: "OpenAmount", Operation: "GRATER_THAN", ConditionValue: "0", Relationship: "AND" },
-                                //{ FieldName: "BPCode", Operation: "EQUAL", ConditionValue: self.Collection.BPCode(), Relationship: "AND" },
+                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                                { FieldName: "OpenAmount", Operation: "GRATER_THAN", ConditionValue: "0", Relationship: "AND" },
+                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: self.PaymentInvoice.BPCode(), Relationship: "AND" },
                             ];
                             var args = {
-                                url: "api/PaymentRequest/GetRecords",
+                                url: "api/Payment/GetPaymentList",
                                 isSingle: false,
                                 title: "未开票的付款单",
-                                searchField: "收款单号",
+                                searchField: "付款单号",
                                 primaryKey: "DocEntry",
                                 init: {
                                     fields: [
                                         { name: "ObjectType", description: "单据类型", width: 100 },
-                                        { name: "DocEntry", description: "收款单号", width: 100 },
-                                        { name: "Amount", description: "收款金额", width: 100 },
+                                        { name: "DocEntry", description: "付款单号", width: 100 },
+                                        { name: "Amount", description: "付款金额", width: 100 },
+                                        { name: "OpenAmount", description: "未清金额", width: 100 },
                                         { name: "Remarks", description: "备注", width: 100 },
                                     ]
                                 },
@@ -440,6 +435,7 @@ define(['Enumerator', 'PaymentInvoiceModel'],
                                     myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
                                     myself.Amount = ko.observable(entity.Amount);
+                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
                                     myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
@@ -454,7 +450,7 @@ define(['Enumerator', 'PaymentInvoiceModel'],
                                             VisibleOrder: Common.Utilities.GetNextLineNum(self.PaymentInvoice.PaymentInvoiceSources().concat(DeleteDataList2)),
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
-                                            Amount: selectedData.Amount,
+                                            Amount: selectedData.OpenAmount,
                                             Remarks: selectedData.Remarks,
                                             UIStatus: "New"
                                         }, false);

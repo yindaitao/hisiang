@@ -110,7 +110,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             for (var i in self.Payment.PaymentDetailLines()) {
                                 var line = self.Payment.PaymentDetailLines()[i];
                                 if (line.UIStatus() !== "Delete") {
-                                   
+
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                     self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
@@ -210,10 +210,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                         return false;
                                     }
                                 }
-                                if (Common.Utilities.isEmpty(self.Payment.ReimbursementType())) {
-                                    app.message("请选择报销类型");
-                                    return false;
-                                }
                                 if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
                                     if (Common.Utilities.isEmpty(self.Payment.PayType())) {
                                         app.message("请选择支付方式");
@@ -232,13 +228,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     app.message("请选择所属部门");
                                     return false;
                                 }
-                                if (self.Payment.ReimbursementType() === "Share") {
-                                    if (self.Payment.PaymentDividingLines().length <= 0) {
-                                        app.message("请添加分摊明细");
-                                        return false;
-                                    }
-                                }
-
                                 app.loading(true);
                                 self.Payment.Canceled("No");
                                 self.Payment.Closed("Yes");
@@ -262,10 +251,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         //保存前验证
                         {
 
-                            if (Common.Utilities.isEmpty(self.Payment.ReimbursementType())) {
-                                app.message("请选择报销类型");
-                                return false;
-                            }
                             if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
                                 if (Common.Utilities.isEmpty(self.Payment.PayType())) {
                                     app.message("请选择支付方式");
@@ -285,12 +270,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 return false;
                             }
 
-                            if (self.Payment.ReimbursementType() === "Share") {
-                                if (self.Payment.PaymentDividingLines().length <= 0) {
-                                    app.message("请添加分摊明细");
-                                    return false;
-                                }
-                            }
 
                         }
 
@@ -298,11 +277,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         {
                             var isNull1 = false;
                             $.each(self.Payment.PaymentDetailLines(), function (index, data) {
-                                if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
-                                    app.message("费用明细,第" + (index + 1) + "行，请选择费用名称");
-                                    isNul1l = true;
-                                    return false;
-                                }
+                                
                                 if (Common.Utilities.isEmpty(data.Amount())) {
                                     app.message("费用明细,第" + (index + 1) + "行，请输入金额");
                                     isNull1 = true;
@@ -332,26 +307,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 return false;
                             }
                         }
-                        //验证明细内容-分摊明细
-                        {
-                            var isNull = false;
-                            ko.utils.arrayForEach(self.Payment.PaymentDividingLines(), function (data, index) {
-                                if (Common.Utilities.isEmpty(data.EmployeeId())) {
-                                    app.message("分摊明细,第" + (index + 1) + "行，请选择分摊人员");
-                                    isNull = true;
-                                    return false;
-                                }
-                                if (Common.Utilities.isEmpty(data.Amount())) {
-                                    app.message("分摊明细,第" + (index + 1) + "行，请输入分摊金额");
-                                    isNull = true;
-                                    return false;
-                                }
-                            });
-
-                            if (isNull) {
-                                return false;
-                            }
-                        }
+                        
 
                         self.DoSave();
                     } catch (e) {
@@ -363,8 +319,8 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                 self.DoSave = function () {
 
                     //子对象删除行处理
-                    DeleteDataList3.forEach(function (line) {
-                        self.Payment.PaymentDividingLines().push(line);
+                    DeleteDataList2.forEach(function (line) {
+                        self.Payment.PaymentDetailLines().push(line);
                     });
 
                     Common.Utilities.ajax("api/Payment/Save", ko.toJSON(self.Payment),
@@ -379,7 +335,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     }
                                 }
                                 else {
-                                    options.Models.splice(0, 0, new myModel.Borrow(response.data));
+                                    options.Models.splice(0, 0, new myModel.Payment(response.data));
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
@@ -467,29 +423,16 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     self.newLineEvent = function () {
                         try {
 
-                            if (Common.Utilities.GetNextLineNum(self.Payment.PaymentDetailLines().concat(DeleteDataList2)) <= 1) {
-                                self.PaymentLineGridView2.addRow({
-                                    DocEntry: self.Payment.DocEntry(),
-                                    LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentDetailLines().concat(DeleteDataList2)),
-                                    VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDetailLines().concat(DeleteDataList2)),
-                                    Currency: "CNY",
-                                    Count: 1,
-                                    UIStatus: "New",
-                                    ObjectType: "Payment"
-                                });
-                            } else if (Common.Utilities.GetNextLineNum(self.Payment.PaymentDetailLines().concat(DeleteDataList2)) > 1) {
-                                self.PaymentLineGridView2.addRow({
-                                    DocEntry: self.Payment.DocEntry(),
-                                    LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentDetailLines().concat(DeleteDataList2)),
-                                    VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDetailLines().concat(DeleteDataList2)),
-                                    ReimbursementTypeCode: self.Payment.PaymentDetailLines()[0].ReimbursementTypeCode(),
-                                    ReimbursementTypeName: self.Payment.PaymentDetailLines()[0].ReimbursementTypeName(),
-                                    Currency: "CNY",
-                                    Count: 1,
-                                    UIStatus: "New",
-                                    ObjectType: "Payment"
-                                });
-                            }
+                            self.PaymentLineGridView2.addRow({
+                                DocEntry: self.Payment.DocEntry(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentDetailLines().concat(DeleteDataList2)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDetailLines().concat(DeleteDataList2)),
+                                Currency: "CNY",
+                                Count: 1,
+                                UIStatus: "New",
+                                ObjectType: "Payment"
+                            });
+
                         } catch (e) {
                             app.message(e);
                         }
@@ -516,79 +459,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         }
                     }
                 }
-
-                //gridview(分摊明细)添加行删除行处理
-                {
-                    //被删除行的集合
-                    var DeleteDataList3 = [];
-
-                    //添加行
-                    self.newLineEvent3 = function () {
-                        try {
-                            self.PaymentLineGridView.addRow({
-                                DocEntry: self.Payment.DocEntry(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
-                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentDividingLines().concat(DeleteDataList3)),
-                                InvCompanyCode: app.user.company(),
-                                InvCompanyName: app.user.companyname(),
-                                DocDate: (new Date()).format("yyyy-MM-dd"),
-                                UIStatus: "New"
-                            });
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //删除行
-                    self.deleteLineEvent3 = function () {
-                        try {
-                            var line = self.PaymentLineGridView.selectedRow;
-                            if (Common.Utilities.isEmpty(line)) {
-                                app.message("未选中任何行");
-                                return;
-                            }
-                            //新添加的行可以直接删除，不需要传到后台
-                            if (line.UIStatus() !== "New") {
-                                line.UIStatus("Delete");
-                                DeleteDataList3.push(line);
-                                self.Payment.UIStatus("Modify");
-                            }
-                            self.isSave(true);
-                            self.PaymentLineGridView.deleteRow();
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    }
-
-
-                    //下拉款值改变时，将分摊明细表清空
-                    self.selectChange = function (value) {
-                        try {
-                            if (value !== "Share") {
-                                self.Payment.ShareType("");
-                                DeleteDataList3 = [];
-                                self.Payment.PaymentDividingLines().forEach(function (PaymentDividing) {
-                                    //var PaymentDividing = self.Payment.PaymentDividingLines()[a];
-                                    if (PaymentDividing.UIStatus() !== "New") {
-                                        PaymentDividing.UIStatus("Delete");
-                                        DeleteDataList3.push(PaymentDividing);
-                                        self.Payment.UIStatus("Modify");
-                                    } else {
-                                        console.log("PaymentDividing.UIStatus() === 'New'");
-                                    }
-
-                                });
-                                self.Payment.PaymentDividingLines([]);
-                            } else {
-                                console.log("不需要清空分摊明细");
-                            }
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    }
-
-                }
-
 
                 {
                     //水单上传文件

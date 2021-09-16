@@ -415,6 +415,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 未清金额
+        /// </summary>
+        [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal))]
+        public System.Decimal OpenAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("OpenAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("OpenAmount", value); }
+        }
+        
+        /// <summary>
         /// 所属公司Id
         /// </summary>
         [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String))]

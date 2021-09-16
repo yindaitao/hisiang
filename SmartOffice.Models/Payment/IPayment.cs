@@ -122,6 +122,11 @@ namespace SmartOffice.Models
         System.Decimal  Amount { get; set; }
         
         /// <summary>
+        /// 未清金额
+        /// </summary>
+        System.Decimal  OpenAmount { get; set; }
+        
+        /// <summary>
         /// 所属公司Id
         /// </summary>
         System.String  InvCompanyId { get; set; }
