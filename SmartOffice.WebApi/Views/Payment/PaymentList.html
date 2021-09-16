@@ -32,23 +32,17 @@
                                                           bindField:AllSelectedCheckbox">
                                                 </my-inputcheckbox>
                                             </th>
-                                            <th width="80" data-field="DocNum">单据编号</th>
-                                            <th width="80" data-field="BaseEntry">申请单号</th>
-                                            <th width="100" data-field="DocDate">最晚付款日期</th>
-                                            <th width="80" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
+                                            <th width="60" data-field="DocNum">单号</th>
+                                            <th width="260" data-field="BPName">供应商</th>
+                                            <th width="260" data-field="ContractName">合同</th>
+                                            <th width="80" data-field="Amount">金额</th>
+                                            <th width="80" data-field="OpenAmount">未支付金额</th>
+                                            <th width="160" data-field="DocDate">最晚付款日期</th>
+                                            <th width="60" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
                                             <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">单据状态</th>
-                                            <th width="80" data-field="Amount">需支付金额</th>
-                                            <th width="80" data-field="PaymentType" data-emtype="Yes" data-emname="emPaymentType">从哪里付</th>
-                                            <th width="100" data-field="BankName">付款账户</th>
-                                            <th width="160" data-field="BPName">收款公司</th>
-                                            <th width="160" data-field="VoucherNo">凭证号</th>
-                                            <th width="100" data-field="InvCompanyName">记账公司</th>
-                                            <th width="100" data-field="InvOrganizationName">所属部门</th>
-                                            <th width="120" data-field="Remarks">其他提示</th>
+                                            <th width="120" data-field="Remarks">备注</th>
                                             <th width="60" data-field="Creator">创建人</th>
                                             <th width="80" data-field="CreateDate">创建时间</th>
-                                            <th width="60" data-field="Updator">更新人</th>
-                                            <th width="80" data-field="UpdateDate">更新时间</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:PaymentList">
@@ -61,12 +55,17 @@
                                                           bindField:Choosed">
                                                 </my-inputcheckbox>
                                             </td>
-                                            <td width="80">
-                                                <a href="#" data-bind="text:DocNum,click:$parent.showDetail"></a>
+                                            <td width="60">
+                                                <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
                                             </td>
-                                            <td width="80" data-bind="text:BaseEntry"></td>
-                                            <td width="100" data-bind="text:DocDate"></td>
-                                            <td width="80">
+                                            <td width="260">
+                                                <a href="#" data-bind="text:BPName,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="260" data-bind="text:ContractName"></td>
+                                            <td width="80" data-bind="text:Amount"></td>
+                                            <td width="80" data-bind="text:OpenAmount"></td>
+                                            <td width="160" data-bind="text:DocDate"></td>
+                                            <td width="60">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Canceled" />
                                             </td>
@@ -74,21 +73,9 @@
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emDocStatus,optionsText:'Name',optionsValue:'Code',value:DocStatus" />
                                             </td>
-                                            <td width="80" data-bind="text:Amount"></td>
-                                            <td width="80">
-                                                <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emPaymentType,optionsText:'Name',optionsValue:'Code',value:PaymentType" />
-                                            </td>
-                                            <td width="100" data-bind="text:BankName"></td>
-                                            <td width="160" data-bind="text:BPName"></td>
-                                            <td width="160" data-bind="text:VoucherNo"></td>
-                                            <td width="100" data-bind="text:InvCompanyName"></td>
-                                            <td width="100" data-bind="text:InvOrganizationName"></td>
                                             <td width="120" data-bind="text:Remarks"></td>
                                             <td width="60" data-bind="text:Creator"></td>
                                             <td width="80" data-bind="text:CreateDate"></td>
-                                            <td width="60" data-bind="text:Updator"></td>
-                                            <td width="80" data-bind="text:UpdateDate"></td>
                                         </tr>
                                     </tbody>
                                 </table>

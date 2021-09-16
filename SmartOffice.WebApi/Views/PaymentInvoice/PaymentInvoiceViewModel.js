@@ -335,19 +335,6 @@ define(['Enumerator', 'PaymentInvoiceModel'],
 
                 }
 
-                //提交审批
-                self.submitApproveEvent = function () {
-                    try {
-                        app.loading(true);
-                        self.PaymentInvoice.Approve("Yes");
-                        self.PaymentInvoice.ApproveStatus("Pending");
-                        // self.PaymentInvoice.ApprovalCount(Common.Convert.ToInt(self.PaymentInvoice.ApprovalCount()) + 1);
-                        self.saveEvent();
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
                 //添加事件
                 self.newEvent = function () {
                     try {

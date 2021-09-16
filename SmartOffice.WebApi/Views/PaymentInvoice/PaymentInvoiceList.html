@@ -9,7 +9,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">付款开票列表</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">进项发票列表</h4>
                 </div>
                 <div class="viewform-body">
                     <div class="PaymentInvoiceList">
@@ -26,12 +26,11 @@
                                         <tr>
                                             <th width="30">#</th>
                                             <th width="50" data-field="DocEntry">单号</th>
-                                            <th width="160" data-field="BPName">供应商</th>
+                                            <th width="260" data-field="BPName">供应商</th>
+                                            <th width="80" data-field="Amount">金额</th>
+                                            <th width="80" data-field="OpenAmount">未清金额</th>
                                             <th width="80" data-field="InvoiceStatus" data-emtype="Yes" data-emname="emInvoiceStatus">发票状态</th>
                                             <th width="80" data-field="isFirstMoney" data-emtype="Yes" data-emname="emInvoiceTP">开票类型</th>
-                                            <th width="80" data-field="Amount">总计</th>
-                                            <th width="80" data-field="OpenAmount">未清金额</th>
-                                            <th width="70" data-field="ApproveStatus" data-emtype="Yes" data-emname="emApproveStatus">审批状态</th>
                                             <th width="80" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
                                             <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">单据状态</th>
                                             <th width="120" data-field="Remarks">备注</th>
@@ -45,9 +44,11 @@
                                             <td width="50">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
                                             </td>
-                                            <td width="160">
+                                            <td width="260">
                                                 <a href="#" data-bind="text:BPName,click:$parent.showDetail"></a>
                                             </td>
+                                            <td width="80" data-bind="text:Amount"></td>
+                                            <td width="80" data-bind="text:OpenAmount"></td>
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emInvoiceStatus,optionsText:'Name',optionsValue:'Code',value:InvoiceStatus" />
@@ -55,12 +56,6 @@
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emInvoiceTP,optionsText:'Name',optionsValue:'Code',value:isFirstMoney" />
-                                            </td>
-                                            <td width="80" data-bind="text:Amount"></td>
-                                            <td width="80" data-bind="text:OpenAmount"></td>
-                                            <td width="70">
-                                                <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emApproveStatus,optionsText:'Name',optionsValue:'Code',value:ApproveStatus" />
                                             </td>
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"

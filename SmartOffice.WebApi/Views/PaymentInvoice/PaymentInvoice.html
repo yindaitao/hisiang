@@ -9,7 +9,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">进项开票</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">进项发票</h4>
                 </div>
                 <div class="viewform-body">
                     <div class="PaymentInvoice-frame">
@@ -19,7 +19,6 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <!-- ko if:PaymentInvoice.Approve()==='No'||Common.Utilities.isEmpty(PaymentInvoice.Approve())||(PaymentInvoice.Approve()==='Yes'&&PaymentInvoice.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
                                 <!-- /ko -->
                                 <!-- ko if:PaymentInvoice.Approve()==='No'
                                 ||Common.Utilities.isEmpty(PaymentInvoice.Approve())

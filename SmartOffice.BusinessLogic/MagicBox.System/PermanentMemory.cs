@@ -531,7 +531,7 @@ namespace MagicBox.BusinessLogic
                                     //newObj.PaymentName = request.PaymentName;
                                     newObj.Amount = request.Amount;
                                     newObj.BPCode = request.BPCode;
-                                    newObj.ContractCode = request.ContractCode;
+                                    newObj.ContractEntry = request.ContractEntry;
                                     newObj.Bank = request.Bank;
                                     newObj.AccountCode = request.AccountCode;
                                     newObj.AccountName = request.AccountName;
