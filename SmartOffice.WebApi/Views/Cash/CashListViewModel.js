@@ -229,7 +229,7 @@ define(['Enumerator', 'PaymentModel', 'CashViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.PaymentListGridView.dataLoading({
-                        url: "api/Payment/GetPaymentList",
+                        url: "api/Cash/GetCashList",
                         model: myPaymentModel.Payment,
                         models: self.PaymentList,
                         data: {
