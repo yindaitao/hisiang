@@ -23,8 +23,9 @@
                                 <!-- /ko -->
                                 <!-- ko if:(PePrePayment.Closed()==='Yes' && PePrePayment.DocStatus()==='Close'&&PePrePayment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:PePrePayment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- /ko -->
+
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">
