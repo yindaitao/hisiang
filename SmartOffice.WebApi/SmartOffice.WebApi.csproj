@@ -217,6 +217,7 @@
     <Content Include="Global.asax" />
     <Content Include="Images\all.png" />
     <Content Include="Images\avatar.jpg" />
+    <Content Include="Images\bk.png" />
     <Content Include="Images\circle.png" />
     <Content Include="Images\comp.png" />
     <Content Include="Images\dep.png" />
