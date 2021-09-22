@@ -45,13 +45,24 @@
 
 #Login {
     /*background-color: snow !important;*/
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    background: url(/images/bk.png) bottom center/cover fixed;
 }
 
 .login {
     margin: 20% auto;
     width: 400px;
     float: none;
-    border-radius: 8px;
+    border-radius: 8px !important;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.form-signin .form-control {
+    padding: 15px;
+    font-size: 16px;
+    height: auto;
 }
 
 .User_password {

@@ -132,41 +132,19 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">报销类型</label>
+                                            <div class="col-sm-2">
+                                                <label class="control-label">项目</label>
                                             </div>
                                             <div class="col-sm-8">
                                                 <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReimbursementRequest.ReimbursementType())}">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                    ,bindField:ReimbursementRequest.ReimbursementTypeName
-                                                                   ,bindTitle:'报销类型'
+                                                                   ,bindTitle:'项目'
                                                                    ,selectEvent:selectReimbursementTypeNameEvent.bind(ReimbursementRequest,ReimbursementRequest,null)
                                                                    ,changedEvent:changeReimbursementTypeNameEvent.bind(ReimbursementRequest,ReimbursementRequest)">
                                                     </my-inputselectbox>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <!-- ko if:ReimbursementRequest.ReimbursementType()==='P' -->
-                                        <div class="col-md-6">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">姓名</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <div class="input-class">
-                                                    <!--<input class="form-control input-xs" type="text" placeholder="名称" data-bind="value:ReimbursementRequest.PersonName,valueUpdate:'afterkeydown'">-->
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-EmployeePersonName'
-                                                               ,bindField:ReimbursementRequest.EmployeePersonName
-                                                               ,bindTitle:'姓名'
-                                                               ,selectEvent:selectEmployeePersonNameEvent.bind(ReimbursementRequest,ReimbursementRequest,null)
-                                                               ,changedEvent:changeEmployeePersonName.bind(ReimbursementRequest,ReimbursementRequest)
-                                                               ,enable:OrderDisable()===false">
-                                                    </my-inputselectbox>
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- /ko -->
                                     </div>
                                     <div class="row" data-bind="visible:ReimbursementRequest.ReimbursementType()==='S'||ReimbursementRequest.ReimbursementType()==='O'">
                                         <div class="col-sm-2">
