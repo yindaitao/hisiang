@@ -452,7 +452,7 @@ namespace MagicBox.BusinessLogic
                 {
                     switch (Entity.DataPermissionRange)
                     {
-                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.SalaryPlan:
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.SalarySolution:
                             return GetRecordsForSalary(request, CurrentUserId, FieldName, EqualFieldName);
                         case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.ALL:
                             return GetRecords(request);

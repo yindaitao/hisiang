@@ -435,7 +435,7 @@ namespace MagicBox
 
             [Value("B")]
             [Description("薪酬方案")]
-            SalaryPlan,
+            SalarySolution,
         }
     }
 }

@@ -28,6 +28,7 @@
           <ValidValue Name="InvCompany" Value="I" Description="记账公司内数据"/>
           <ValidValue Name="Department" Value="D" Description="部门内数据"/>
           <ValidValue Name="Self" Value="S" Description="本人数据"/>
+          <ValidValue Name="SalarySolution" Value="B" Description="薪酬方案"/>
         </ValidDataType>
       </Field>
       <Field Name="ModulCode" Description="模块编码" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="ModulCode" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
