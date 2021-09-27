@@ -31,6 +31,16 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  InvOrganizationName { get; set; }
         
+        /// <summary>
+        /// 记账公司ID
+        /// </summary>
+        System.String  InvCompanyId { get; set; }
+        
+        /// <summary>
+        /// 记账公司简称
+        /// </summary>
+        System.String  InvCompanyShortName { get; set; }
+        
         #endregion
         #region Collection
 		
