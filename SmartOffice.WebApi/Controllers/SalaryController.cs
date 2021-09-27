@@ -43,6 +43,26 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取工资审批记录_权限
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/GetRecords_Auth")]
+        public WebApiResponse GetRecords_Auth(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalaryStatusManager();
+                return manager.GetRecords_SSAuth(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取工资列表
         /// </summary>
         /// <param name="request"></param>
@@ -481,12 +501,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         [Route("api/Salary/Approve")]
         [HttpPost]
-        public WebApiResponse Save(SalaryStatus Entity)
+        public WebApiResponse Save(List<SalaryStatus> Entitys)
         {
             try
             {
                 var manager = new SalaryStatusManager();
-                return manager.Save(Entity, CurrentUserId);
+                return manager.Save(Entitys, CurrentUserId);
             }
             catch (Exception ex)
             {

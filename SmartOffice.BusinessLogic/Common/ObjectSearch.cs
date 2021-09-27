@@ -211,24 +211,24 @@ namespace MagicBox.BusinessLogic
             return response;
         }
         /// <summary>
-        /// 获取薪酬方案所有数据
+        /// 获取薪酬方案所有员工数据
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        public WebApiResponse GetRecordsForSalary(WebApiRequest request, int currentUserId, string FieldName, string EqualFieldName)
+        public WebApiResponse GetRecordsForSalaryLine(WebApiRequest request, int currentUserId, string FieldName, string EqualFieldName)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            return GetRecordsForSalary(cri, currentUserId, FieldName, EqualFieldName, request.type);
+            return GetRecordsForSalaryLine(cri, currentUserId, FieldName, EqualFieldName, request.type);
         }
 
         /// <summary>
-        /// 获取薪酬方案所有数据
+        /// 获取薪酬方案所有员工数据
         /// </summary>
         /// <param name="cri"></param>
         /// <param name="currentUserId"></param>
         /// <param name="type"></param>
         /// <returns></returns>
-        public WebApiResponse GetRecordsForSalary(Criteria cri, int currentUserId, string FieldName, string EqualFieldName, RequestType? type = null)
+        public WebApiResponse GetRecordsForSalaryLine(Criteria cri, int currentUserId, string FieldName, string EqualFieldName, RequestType? type = null)
         {
             var parser = new BusinessObjectParser();
             var user = EmployeeManager.GetEmployee(currentUserId);
@@ -452,8 +452,8 @@ namespace MagicBox.BusinessLogic
                 {
                     switch (Entity.DataPermissionRange)
                     {
-                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.SalaryPlan:
-                            return GetRecordsForSalary(request, CurrentUserId, FieldName, EqualFieldName);
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.SalarySolutionLine:
+                            return GetRecordsForSalaryLine(request, CurrentUserId, FieldName, EqualFieldName);
                         case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.ALL:
                             return GetRecords(request);
                         case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.Company:

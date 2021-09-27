@@ -56,67 +56,88 @@ namespace SmartOffice.BusinessLogic
         /// <param name="entity"></param>
         /// <param name="CurrentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse Save(SalaryStatus entity, int CurrentUserId)
+        public WebApiResponse Save(List<SalaryStatus> entitys, int CurrentUserId)
         {
             var parser = new BusinessObjectParser();
-            entity.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-            entity.ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
+            foreach (var item in entitys)
+            {
+                item.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                item.ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
+            }
             //同步保存其他
             parser.BeginTransaction();
-            SaveInApprove(parser, entity, CurrentUserId);
             try
             {
-                var criSS = new Criteria();
-                var conSS = criSS.Conditions.New();
-                conSS.FieldName = "Year";
-                conSS.Operation = emOperateSymbol.EQUAL;
-                conSS.ConditionValue = entity.Year;
-                conSS.Relationship = Relationship.AND;
-                conSS = criSS.Conditions.New();
-                conSS.FieldName = "Month";
-                conSS.Operation = emOperateSymbol.EQUAL;
-                conSS.ConditionValue = entity.Month;
-                conSS.Relationship = Relationship.AND;
-                conSS = criSS.Conditions.New();
-                conSS.FieldName = "CompanyId";
-                conSS.Operation = emOperateSymbol.EQUAL;
-                conSS.ConditionValue = entity.CompanyId;
-                conSS.Relationship = Relationship.AND;
-                conSS = criSS.Conditions.New();
-                conSS.FieldName = "InvCompanyId";
-                conSS.Operation = emOperateSymbol.EQUAL;
-                conSS.ConditionValue = entity.InvCompanyId;
-                conSS.Relationship = Relationship.AND;
-                conSS = criSS.Conditions.New();
-                conSS.FieldName = "SolutionId";
-                conSS.Operation = emOperateSymbol.EQUAL;
-                conSS.ConditionValue = entity.SolutionId;
-                conSS.Relationship = Relationship.AND;
-                var retSS = parser.Search<SalaryStatus>(criSS);
-                if (!retSS.ResultFlag)
+                SaveInApprove(parser, entitys.FirstOrDefault(), CurrentUserId);
+
+                #region 2021年9月27日 刘睿 原来业务流程考虑不全，改成一次审批提交多个SalaryStatus 之前只提交一个的代码干掉 
+                //var criSS = new Criteria();
+                //var conSS = criSS.Conditions.New();
+                //conSS.FieldName = "Year";
+                //conSS.Operation = emOperateSymbol.EQUAL;
+                //conSS.ConditionValue = entity.Year;
+                //conSS.Relationship = Relationship.AND;
+                //conSS = criSS.Conditions.New();
+                //conSS.FieldName = "Month";
+                //conSS.Operation = emOperateSymbol.EQUAL;
+                //conSS.ConditionValue = entity.Month;
+                //conSS.Relationship = Relationship.AND;
+                //conSS = criSS.Conditions.New();
+                //conSS.FieldName = "CompanyId";
+                //conSS.Operation = emOperateSymbol.EQUAL;
+                //conSS.ConditionValue = entity.CompanyId;
+                //conSS.Relationship = Relationship.AND;
+                //conSS = criSS.Conditions.New();
+                //conSS.FieldName = "InvCompanyId";
+                //conSS.Operation = emOperateSymbol.EQUAL;
+                //conSS.ConditionValue = entity.InvCompanyId;
+                //var retSS = parser.Search<SalaryStatus>(criSS);
+                //if (!retSS.ResultFlag)
+                //{
+                //    throw new Exception("查询数据异常:" + retSS.ResultMessage.ToString());
+                //}
+                //foreach (var item in retSS.BusinessObjects.ToList())
+                //{
+                //    if (item.DocEntry != entity.DocEntry)
+                //    {
+                //        item.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                //        item.Approve = entity.Approve;
+                //        item.ApproveComments = entity.ApproveComments;
+                //        item.ApproveStatus = entity.ApproveStatus;
+                //        item.ApproveNoteEntry = entity.ApproveNoteEntry;
+                //        item.Canceled = entity.Canceled;
+                //        item.Closed = entity.Closed;
+                //        item.DocStatus = entity.DocStatus;
+                //        item.Remarks = entity.Remarks;
+                //        var ret = parser.Save<SalaryStatus>(item);
+                //        if (!ret.ResultFlag)
+                //        {
+                //            throw new Exception("异常:" + ret.ResultMessage.ToString());
+                //        }
+                //    }
+                //}
+                #endregion
+                #region 2021年9月27日 刘睿 改成一次审批提交多个SalaryStatus
+                for (int i = 1; i < entitys.Count; i++)//第一条已经保存过了
                 {
-                    throw new Exception("查询数据异常:" + retSS.ResultMessage.ToString());
-                }
-                foreach (var item in retSS.BusinessObjects.ToList())
-                {
-                    if (item.DocEntry != entity.DocEntry)
+                    var item = entitys[i];
+                    item.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                    item.Approve = entitys[0].Approve;
+                    item.ApproveComments = entitys[0].ApproveComments;
+                    item.ApproveStatus = entitys[0].ApproveStatus;
+                    item.ApproveNoteEntry = entitys[0].ApproveNoteEntry;
+                    item.Canceled = entitys[0].Canceled;
+                    item.Closed = entitys[0].Closed;
+                    item.DocStatus = entitys[0].DocStatus;
+                    item.Remarks = entitys[0].Remarks;
+                    var ret = parser.Save<SalaryStatus>(item);
+                    if (!ret.ResultFlag)
                     {
-                        item.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
-                        item.Approve = entity.Approve;
-                        item.ApproveComments = entity.ApproveComments;
-                        item.ApproveStatus = entity.ApproveStatus;
-                        item.ApproveNoteEntry = entity.ApproveNoteEntry;
-                        item.Canceled = entity.Canceled;
-                        item.Closed = entity.Closed;
-                        item.DocStatus = entity.DocStatus;
-                        item.Remarks = entity.Remarks;
-                        var ret = parser.Save<SalaryStatus>(item);
-                        if (!ret.ResultFlag)
-                        {
-                            throw new Exception("异常:" + ret.ResultMessage.ToString());
-                        }
+                        throw new Exception("异常:" + ret.ResultMessage.ToString());
                     }
                 }
+                #endregion
+
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
             catch (Exception ex)
@@ -128,7 +149,7 @@ namespace SmartOffice.BusinessLogic
             return new WebApiResponse()
             {
                 RecordCount = 1,
-                data = entity
+                data = entitys[0]
             };
         }
 
@@ -398,6 +419,87 @@ namespace SmartOffice.BusinessLogic
         }
 
 
+        /// <summary>
+        /// 根据用户薪资方案权限 获取工资表
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecords_SSAuth(WebApiRequest request, int currentUserId)
+        {
+            try
+            {
+                var parser = new BusinessObjectParser();
+                var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                var cri_SS = new Criteria();
+                var user = UserManager.GetUser(currentUserId);
+                if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+                {
+                    if (cri_SS.Conditions.Count > 0)
+                    {
+                        var lastCon = cri_SS.Conditions[cri_SS.Conditions.Count - 1];
+                        if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                        var con_SS = cri_SS.Conditions.New();
+                        con_SS.FieldName = "CompanyId";
+                        con_SS.Operation = emOperateSymbol.EQUAL;
+                        con_SS.ConditionValue = user.CompanyId;
+                        con_SS.Relationship = Relationship.AND;
+                    }
+                    else { }
+                }
+                var childCri = cri_SS.ChildCriterias.New();
+                childCri.BusinessObjectTypeName = "SalaryAuthorLine";
+                childCri.BusinessObjectSearchType = emChildBusinessObjectSearchType.Search;
+                var childcon = childCri.Conditions.New();
+                childcon.FieldName = "UserId";
+                childcon.Operation = emOperateSymbol.EQUAL;
+                childcon.ConditionValue = currentUserId;
+                var ret = parser.Search<ISalarySolution>(cri_SS);
+                if (!ret.ResultFlag)
+                {
+                    throw new Exception("异常:" + ret.ResultMessage.ToString());
+                }
+                if (ret.BusinessObjects.Count > 0)
+                {
+                    for (int i = 0; i < ret.BusinessObjects.Count; i++)
+                    {
+                        var item = ret.BusinessObjects[i];
+                        int MaxCount = ret.BusinessObjects.Count - 1;
+                        var con = cri.Conditions.New();
+                        con.FieldName = "SolutionId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.DocEntry;
+                        if (i == 0)//开始括号
+                        {
+                            con.BracketOpenNum = 1;
+                            con.Relationship = Relationship.OR;
+                        }
+                        if (i == MaxCount)//结束括号
+                        {
+                            con.BracketCloseNum = 1;
+                            con.Relationship = Relationship.AND;
+                        }
+                        if (i != 0 && i != MaxCount)//中间
+                        {
+                            con.Relationship = Relationship.OR;
+                        }
+                    }
+                }
+                else
+                {
+                    throw new Exception("无可查看的薪酬方案");
+                }
+                var res = parser.Search<SalaryStatus>(cri);
+                if (!res.ResultFlag)
+                {
+                    throw new Exception(res.ResultMessage);
+                }
+                return new WebApiResponse() { RecordCount = 1, data = res.BusinessObjects };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("异常:" + ex.Message.ToString());
+            }
+        }
     }
 
     /// <summary>
@@ -1269,6 +1371,7 @@ namespace SmartOffice.BusinessLogic
             }
             return new WebApiResponse() { RecordCount = 0, data = null };
         }
+
 
         public MemoryStream DownLoad(WebApiRequest request,int CurrentUserId)
         {
