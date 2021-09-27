@@ -653,6 +653,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     try {
                         app.loading(true);
                         var arr = [];
+                        var solutions = "";
                         ko.utils.arrayForEach(self.SalarySolutionViewList(), function (item, index) {
                             if (item.Choosed() === 'Yes') {
                                 var obj = {
@@ -660,6 +661,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     date: self.currentYearMonth2(),
                                     SalaryType: item.SalaryType()
                                 };
+                                solutions += "," + item.DocEntry();
                                 arr.push(obj);
                             }
                         });
@@ -679,7 +681,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     ko.utils.arrayForEach(strs1, function (item, index) {
 
                                         if (item.indexOf('##') > -1) {
-                                            self.OpenRemarkForm({ YearMonth: self.currentYearMonth2(), InvCompanyId: item.split('##')[1], Content: item.split('##')[0] });
+                                            self.OpenRemarkForm({ YearMonth: self.currentYearMonth2(), InvCompanyId: item.split('##')[1], Content: item.split('##')[0], ChoosedObj: arr  });
                                         } else {
                                             //self.OpenRemarkForm(item);
                                             //没有记账公司，直接跳过，无法确定唯一数据
@@ -689,7 +691,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     app.loading(false);
                                 } else {
                                     if (result1.data.indexOf('##') > -1) {
-                                        self.OpenRemarkForm({ YearMonth: self.currentYearMonth2(), InvCompanyId: result1.data.split('##')[1], Content: result1.data.split('##')[0] });
+                                        self.OpenRemarkForm({ YearMonth: self.currentYearMonth2(), InvCompanyId: result1.data.split('##')[1], Content: result1.data.split('##')[0], ChoosedObj: arr });
                                     } else {
                                         //self.OpenRemarkForm(item);
                                         //没有记账公司，直接跳过，无法确定唯一数据
@@ -706,7 +708,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
 
                         var strContent = "";
                         var obj = {
-                            solution: '',
+                            solution: solutions.substring(1, solutions.length),
                             SalaryType: '',
                             date: self.currentYearMonth2()
                         };
@@ -720,7 +722,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 ko.utils.arrayForEach(strs, function (item, index) {
 
                                     if (item.indexOf('##') > -1) {
-                                        self.OpenRemarkForm({ YearMonth: self.currentYearMonth2(), InvCompanyId: item.split('##')[1], Content: item.split('##')[0] });
+                                        self.OpenRemarkForm({ YearMonth: self.currentYearMonth2(), InvCompanyId: item.split('##')[1], Content: item.split('##')[0], ChoosedObj: arr });
                                     } else {
                                         //self.OpenRemarkForm(item);
                                         //没有记账公司，直接跳过，无法确定唯一数据
@@ -730,7 +732,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 self.SalaryStatus.Remarks(result.data);
                             } else {
                                 if (result.data.indexOf('##') > -1) {
-                                    self.OpenRemarkForm({ YearMonth: self.currentYearMonth2(), InvCompanyId: result.data.split('##')[1], Content: result.data.split('##')[0] });
+                                    self.OpenRemarkForm({ YearMonth: self.currentYearMonth2(), InvCompanyId: result.data.split('##')[1], Content: result.data.split('##')[0], ChoosedObj: arr });
                                 } else {
                                     //self.OpenRemarkForm(item);
                                     //没有记账公司，直接跳过，无法确定唯一数据
