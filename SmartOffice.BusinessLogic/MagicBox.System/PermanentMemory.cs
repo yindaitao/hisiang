@@ -1358,6 +1358,11 @@ namespace MagicBox.BusinessLogic
                             conSS.Operation = emOperateSymbol.EQUAL;
                             conSS.ConditionValue = requestEntity.CompanyId;
                             conSS.Relationship = Relationship.AND;
+                            conSS = criSS.Conditions.New();
+                            conSS.FieldName = "ApproveStatus";
+                            conSS.Operation = emOperateSymbol.EQUAL;
+                            conSS.ConditionValue = 'P';
+                            conSS.Relationship = Relationship.AND;
                             var retSS = parser.Search<SalaryStatus>(criSS);
                             if (!retSS.ResultFlag)
                             {
