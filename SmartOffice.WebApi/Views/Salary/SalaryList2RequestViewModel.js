@@ -39,7 +39,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
 
             //绑定对象到UI
             self.SalaryStatus = new myModel.SalaryStatus({});
-
+            self.Approve = ko.observable('Yes');
+            self.ApproveStatus = ko.observable();
             //
             self.SalaryComputeViewModel = new mySalaryComputeViewModel.SalaryComputeView({});
 
@@ -445,12 +446,38 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
 
                     Common.Utilities.ajax("api/Salary/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
-
+                            var PendingFlag = false;
+                            var ApprovedFlag = false;
+                            var RejectedFlag = false;
+                            self.Approve('Yes');
                             ko.utils.arrayForEach(response.data, function (item, index) {
                                 if (self.currentInvCompanyId() === item.InvCompanyId) {
                                     Common.Utilities.InitNewObject(myModel.SalaryStatus, item, self.SalaryStatus);
+                                    if (item.ApproveStatus === 'Pending') {
+                                        PendingFlag = true;
+                                    }
+                                    if (item.ApproveStatus === 'Rejected') {
+                                        RejectedFlag = true;
+                                    }
+                                    if (item.ApproveStatus === 'Approved') {
+                                        ApprovedFlag = true;
+                                    }
+                                    if (item.Approve === 'No') {
+                                        self.Approve('No');
+                                    }
                                 }
                             });
+                            //#region 2021年9月29日 刘睿 暂时先这么应付着 大概率SalaryStatus表要重新搞 太麻烦了
+                            if (ApprovedFlag) {
+                                self.ApproveStatus('Approved');
+                            }
+                            if (PendingFlag) {
+                                self.ApproveStatus('Pending');
+                            }
+                            if (RejectedFlag) {
+                                self.ApproveStatus('Rejected');
+                            }
+                            //#endregion
 
                         } else {
                             self.SalaryStatus.Approve("No");
@@ -2372,8 +2399,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     self.SalarySolutionName(SalarySolutionNames.substring(1, SalarySolutionNames.length));
                                     self.SalarySolutionId(SalarySolutionIds.substring(1, SalarySolutionIds.length));
                                 } else {
-                                    SalarySolutionNames += "," + selectedData[0].Name;
-                                    SalarySolutionIds += "," + selectedData[0].Code;
+                                    //SalarySolutionNames += "," + selectedData[0].Name;
+                                    //SalarySolutionIds += "," + selectedData[0].Code;
                                     self.SalarySolutionName(selectedData[0].Name);
                                     self.SalarySolutionId(selectedData[0].Code);
                                 }
@@ -2383,7 +2410,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
 
                                     //获取薪资状态表数据
                                     if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType()) && !Common.Utilities.isEmpty(self.SalarySolutionId())) {
-                                        getSalaryStatusData(self.currentYearMonth(), SalarySolutionIds);
+                                        getSalaryStatusData(self.currentYearMonth(), self.SalarySolutionId());
                                     }
 
                                     var obj = {

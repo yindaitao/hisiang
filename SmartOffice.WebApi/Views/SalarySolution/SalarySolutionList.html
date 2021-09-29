@@ -27,6 +27,9 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
+                                            <!-- ko if:app.user.userName().indexOf('管理员')>0 -->
+                                            <th width="40">编号</th>
+                                            <!-- /ko -->
                                             <th width="230" data-field="SolutionName">方案</th>
                                             <th width="130" data-field="SalaryType" data-emtype="Yes" data-emname="emSalaryType">类型</th>
                                             <th width="60" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
@@ -38,6 +41,11 @@
                                     <tbody data-bind="foreach:SalarySolutionList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
+                                            <!-- ko if:app.user.userName().indexOf('管理员')>0 -->
+                                            <td width="40">
+                                                <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
+                                            </td>
+                                            <!-- /ko -->
                                             <td width="130">
                                                 <a href="#" data-bind="text:SolutionName,click:$parent.showDetail"></a>
                                             </td>
