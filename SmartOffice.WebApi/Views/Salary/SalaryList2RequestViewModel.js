@@ -39,7 +39,8 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
 
             //绑定对象到UI
             self.SalaryStatus = new myModel.SalaryStatus({});
-
+            self.Approve = ko.observable('Yes');
+            self.ApproveStatus = ko.observable();
             //
             self.SalaryComputeViewModel = new mySalaryComputeViewModel.SalaryComputeView({});
 
@@ -334,6 +335,13 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             var rowData = $("#" + self.modelId + "-jgridTableBody").jqGrid("getRowData", rowId);
                             self.SelectRowItem = rowData;
                             self.IsSelectRow(true);
+                            self.SalaryStatus.ApproveStatus("Pending");
+                            //var ids = $("#" + self.modelId + "-jgridTableBody").jqGrid("getGridParam", "selarrrow");
+                            ////遍历访问这个集合
+                            //$(ids).each(function (index, id) {
+                            //    var item = $("#" + self.modelId + "-jgridTableBody").jqGrid('getRowData', id);
+                            //    spliceID += "," + item["工号"];
+                            //});
                         }
                     });
                     for (var i = 0; i <= data.length; i++) {
@@ -399,25 +407,77 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
             //按钮事件
             {
                 //获取薪资状态表数据
-                var getSalaryStatusData = function (value) {
+                var getSalaryStatusData = function (value, str1) {
+
+                    var cond = [
+                        { FieldName: "Year", Operation: "EQUAL", ConditionValue: value.substr(0, 4), Relationship: "AND" },
+                        { FieldName: "Month", Operation: "EQUAL", ConditionValue: value.substr(value.length - 2, 2), Relationship: "AND" }
+                    ];
+                    //添加记账公司的条件
+                    if (self.currentInvCompanyName() !== "" || self.currentInvCompanyName() !== null) {
+                        cond.push({ FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.currentInvCompanyId(), Relationship: "AND" });
+                    }
+                    //添加薪酬方案
+                    if (str1 !== "") {
+                        str1 = str1 + '';
+                        var str = str1.split(',')
+                        if (str.length === 1) {
+                            cond.push({ FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalarySolutionId(), Relationship: "AND" });
+                        } else if (str.length >= 2) {
+                            for (var i = 0; i < str.length; i++) {
+                                if (i === 0) {
+                                    cond.push({ FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: str[i], Relationship: "OR", BracketOpenNum: 1 });
+                                } else if (i === str.length - 1) {
+                                    cond.push({ FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: str[i], Relationship: "AND", BracketCloseNum: 1 });
+                                } else {
+                                    cond.push({ FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: str[i], Relationship: "OR" });
+                                }
+                            }
+                        }
+                    }
                     var criteria = {
                         type: options.Method,
                         Parameter: {
                             LoadChild: 'Load',
-                            Conditions: [
-                                { FieldName: "Year", Operation: "EQUAL", ConditionValue: value.substr(0, 4), Relationship: "AND" },
-                                { FieldName: "Month", Operation: "EQUAL", ConditionValue: value.substr(value.length - 2, 2), Relationship: "AND" }
-                            ]
+                            Conditions: cond
                         }
                     };
+
+
                     Common.Utilities.ajax("api/Salary/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
-
+                            var PendingFlag = false;
+                            var ApprovedFlag = false;
+                            var RejectedFlag = false;
+                            self.Approve('Yes');
                             ko.utils.arrayForEach(response.data, function (item, index) {
                                 if (self.currentInvCompanyId() === item.InvCompanyId) {
                                     Common.Utilities.InitNewObject(myModel.SalaryStatus, item, self.SalaryStatus);
+                                    if (item.ApproveStatus === 'Pending') {
+                                        PendingFlag = true;
+                                    }
+                                    if (item.ApproveStatus === 'Rejected') {
+                                        RejectedFlag = true;
+                                    }
+                                    if (item.ApproveStatus === 'Approved') {
+                                        ApprovedFlag = true;
+                                    }
+                                    if (item.Approve === 'No') {
+                                        self.Approve('No');
+                                    }
                                 }
                             });
+                            //#region 2021年9月29日 刘睿 暂时先这么应付着 大概率SalaryStatus表要重新搞 太麻烦了
+                            if (ApprovedFlag) {
+                                self.ApproveStatus('Approved');
+                            }
+                            if (PendingFlag) {
+                                self.ApproveStatus('Pending');
+                            }
+                            if (RejectedFlag) {
+                                self.ApproveStatus('Rejected');
+                            }
+                            //#endregion
 
                         } else {
                             self.SalaryStatus.Approve("No");
@@ -439,7 +499,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         }
 
                         //获取薪资状态表数据
-                        getSalaryStatusData(value);
+                        if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType()) ) {
+                            getSalaryStatusData(value, self.SalarySolutionId());
+                        }
 
                         var obj = {
                             InvCompanyId: self.currentInvCompanyId(),
@@ -513,8 +575,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                     try {
 
                         //获取薪资状态表数据
-                        getSalaryStatusData(value);
-
+                        if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType())) {
+                            getSalaryStatusData(value, self.SalarySolutionId());
+                        }
                         //var obj = {
                         //    InvCompanyId: self.currentSolutionId(),
                         //    date: value,
@@ -575,8 +638,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             return false;
                         }
                         //获取薪资状态表数据
-                        getSalaryStatusData(self.currentYearMonth());
-
+                        if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType())) {
+                            getSalaryStatusData(self.currentYearMonth(), self.SalarySolutionId());
+                        }
                         var obj = {
                             InvCompanyId: self.currentInvCompanyId(),
                             date: self.currentYearMonth(),
@@ -914,7 +978,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                             if (response.RecordCount >= 1) {
                                                 toastr.success("提交审批成功");
                                                 //获取薪资状态表数据
-                                                getSalaryStatusData(self.currentYearMonth2());
+                                                if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType())) {
+                                                    getSalaryStatusData(self.currentYearMonth2(), self.SalarySolutionId());
+                                                }
                                             }
                                             else {
                                                 app.message(response.data);
@@ -1462,72 +1528,138 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                 //self.results().forEach(function (item, index) {
                                 var ids = $("#" + self.modelId + "-jgridTableBody").jqGrid("getGridParam", "selarrrow");
                                 //遍历访问这个集合
-                                $(ids).each(function (index, id) {
-                                    var item = $("#" + self.modelId + "-jgridTableBody").jqGrid('getRowData', id);
-                                    spliceID += "," + item["工号"];
+                                //没有选择全部人员
+                                if (ids.length === 0) {
+                                    self.results().forEach(function (item, index) {
+                                        spliceID += "," + item["工号"];
 
-                                    if (item["私人记账"] === "否") {
-                                        var newItem = {};
-                                        ko.utils.arrayForEach([selectedData], function (_item, _index) {
-                                            newItem[_item.FieldName] = item[_item.FieldName];
-                                        });
-                                        var AimTotal = 0;
-                                        RemarksText = "";
-                                        for (var _item in newItem) {
-                                            AimTotal += parseFloat(newItem[_item]);
-                                            //RemarksText += _item + ',';
+                                        if (item["私人记账"] === "否") {
+                                            var newItem = {};
+                                            ko.utils.arrayForEach([selectedData], function (_item, _index) {
+                                                newItem[_item.FieldName] = item[_item.FieldName];
+                                            });
+                                            var AimTotal = 0;
+                                            RemarksText = "";
+                                            for (var _item in newItem) {
+                                                AimTotal += parseFloat(newItem[_item]);
+                                                //RemarksText += _item + ',';
+                                            }
+                                            if (AimTotal > 0) {
+                                                var _newItem = {};
+                                                _newItem["工号"] = item["工号"];
+                                                _newItem["员工"] = item["员工"];
+                                                _newItem["部门"] = item["部门"];
+                                                _newItem["部门名称"] = item["部门名称"];
+                                                _newItem["记账公司"] = item["记账公司"];
+                                                _newItem["公司"] = item["公司"];
+                                                _newItem["记账人"] = item["记账人"];
+                                                _newItem["CostTypeCode"] = Common.Utilities.isEmpty(selectedData.CostTypeCode) ? "" : selectedData.CostTypeCode;
+                                                _newItem["CostTypeName"] = Common.Utilities.isEmpty(selectedData.CostTypeName) ? "" : selectedData.CostTypeName;
+                                                _newItem["ReimbursementTypeCode"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeCode) ? "" : selectedData.ReimbursementTypeCode;
+                                                _newItem["ReimbursementTypeName"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeName) ? "" : selectedData.ReimbursementTypeName;
+                                                _newItem["Data"] = newItem;
+                                                AimArrData.push(_newItem);
+                                            }
                                         }
-                                        if (AimTotal > 0) {
-                                            var _newItem = {};
-                                            _newItem["工号"] = item["工号"];
-                                            _newItem["员工"] = item["员工"];
-                                            _newItem["部门"] = item["部门"];
-                                            _newItem["部门名称"] = item["部门名称"];
-                                            _newItem["记账公司"] = item["记账公司"];
-                                            _newItem["公司"] = item["公司"];
-                                            _newItem["记账人"] = item["记账人"];
-                                            _newItem["CostTypeCode"] = Common.Utilities.isEmpty(selectedData.CostTypeCode) ? "" : selectedData.CostTypeCode;
-                                            _newItem["CostTypeName"] = Common.Utilities.isEmpty(selectedData.CostTypeName) ? "" : selectedData.CostTypeName;
-                                            _newItem["ReimbursementTypeCode"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeCode) ? "" : selectedData.ReimbursementTypeCode;
-                                            _newItem["ReimbursementTypeName"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeName) ? "" : selectedData.ReimbursementTypeName;
-                                            _newItem["Data"] = newItem;
-                                            AimArrData.push(_newItem);
+                                        if (item["私人记账"] === "是") {
+                                            newItem = {};
+                                            ko.utils.arrayForEach([selectedData], function (_item, _index) {
+                                                newItem[_item.FieldName] = item[_item.FieldName];
+                                            });
+                                            var AimTotal1 = 0;
+                                            RemarksText1 = "";
+                                            for (var _item1 in newItem) {
+                                                AimTotal1 += parseFloat(newItem[_item1]);
+                                                //RemarksText1 += _item1 + ',';
+                                            }
+                                            if (AimTotal1 > 0) {
+                                                _newItem = {};
+                                                _newItem["工号"] = item["工号"];
+                                                _newItem["员工"] = item["员工"];
+                                                _newItem["部门"] = item["部门"];
+                                                _newItem["部门名称"] = item["部门名称"];
+                                                _newItem["记账公司"] = item["记账公司"];
+                                                _newItem["公司"] = item["公司"];
+                                                _newItem["记账人"] = item["记账人"];
+                                                _newItem["CostTypeCode"] = Common.Utilities.isEmpty(selectedData.CostTypeCode) ? "" : selectedData.CostTypeCode;
+                                                _newItem["CostTypeName"] = Common.Utilities.isEmpty(selectedData.CostTypeName) ? "" : selectedData.CostTypeName;
+                                                _newItem["ReimbursementTypeCode"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeCode) ? "" : selectedData.ReimbursementTypeCode;
+                                                _newItem["ReimbursementTypeName"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeName) ? "" : selectedData.ReimbursementTypeName;
+                                                _newItem["Data"] = newItem;
+                                                AimArrData1.push(_newItem);
+                                            }
                                         }
-                                    }
-                                    if (item["私人记账"] === "是") {
-                                        newItem = {};
-                                        ko.utils.arrayForEach([selectedData], function (_item, _index) {
-                                            newItem[_item.FieldName] = item[_item.FieldName];
-                                        });
-                                        var AimTotal1 = 0;
-                                        RemarksText1 = "";
-                                        for (var _item1 in newItem) {
-                                            AimTotal1 += parseFloat(newItem[_item1]);
-                                            //RemarksText1 += _item1 + ',';
-                                        }
-                                        if (AimTotal1 > 0) {
-                                            _newItem = {};
-                                            _newItem["工号"] = item["工号"];
-                                            _newItem["员工"] = item["员工"];
-                                            _newItem["部门"] = item["部门"];
-                                            _newItem["部门名称"] = item["部门名称"];
-                                            _newItem["记账公司"] = item["记账公司"];
-                                            _newItem["公司"] = item["公司"];
-                                            _newItem["记账人"] = item["记账人"];
-                                            _newItem["CostTypeCode"] = Common.Utilities.isEmpty(selectedData.CostTypeCode) ? "" : selectedData.CostTypeCode;
-                                            _newItem["CostTypeName"] = Common.Utilities.isEmpty(selectedData.CostTypeName) ? "" : selectedData.CostTypeName;
-                                            _newItem["ReimbursementTypeCode"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeCode) ? "" : selectedData.ReimbursementTypeCode;
-                                            _newItem["ReimbursementTypeName"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeName) ? "" : selectedData.ReimbursementTypeName;
-                                            _newItem["Data"] = newItem;
-                                            AimArrData1.push(_newItem);
-                                        }
-                                    }
-                                    //}
+                                    });
+                                } else {
+                                    $(ids).each(function (index, id) {
+                                        var item = $("#" + self.modelId + "-jgridTableBody").jqGrid('getRowData', id);
+                                        spliceID += "," + item["工号"];
 
-                                });
+                                        if (item["私人记账"] === "否") {
+                                            var newItem = {};
+                                            ko.utils.arrayForEach([selectedData], function (_item, _index) {
+                                                newItem[_item.FieldName] = item[_item.FieldName];
+                                            });
+                                            var AimTotal = 0;
+                                            RemarksText = "";
+                                            for (var _item in newItem) {
+                                                AimTotal += parseFloat(newItem[_item]);
+                                                //RemarksText += _item + ',';
+                                            }
+                                            if (AimTotal > 0) {
+                                                var _newItem = {};
+                                                _newItem["工号"] = item["工号"];
+                                                _newItem["员工"] = item["员工"];
+                                                _newItem["部门"] = item["部门"];
+                                                _newItem["部门名称"] = item["部门名称"];
+                                                _newItem["记账公司"] = item["记账公司"];
+                                                _newItem["公司"] = item["公司"];
+                                                _newItem["记账人"] = item["记账人"];
+                                                _newItem["CostTypeCode"] = Common.Utilities.isEmpty(selectedData.CostTypeCode) ? "" : selectedData.CostTypeCode;
+                                                _newItem["CostTypeName"] = Common.Utilities.isEmpty(selectedData.CostTypeName) ? "" : selectedData.CostTypeName;
+                                                _newItem["ReimbursementTypeCode"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeCode) ? "" : selectedData.ReimbursementTypeCode;
+                                                _newItem["ReimbursementTypeName"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeName) ? "" : selectedData.ReimbursementTypeName;
+                                                _newItem["Data"] = newItem;
+                                                AimArrData.push(_newItem);
+                                            }
+                                        }
+                                        if (item["私人记账"] === "是") {
+                                            newItem = {};
+                                            ko.utils.arrayForEach([selectedData], function (_item, _index) {
+                                                newItem[_item.FieldName] = item[_item.FieldName];
+                                            });
+                                            var AimTotal1 = 0;
+                                            RemarksText1 = "";
+                                            for (var _item1 in newItem) {
+                                                AimTotal1 += parseFloat(newItem[_item1]);
+                                                //RemarksText1 += _item1 + ',';
+                                            }
+                                            if (AimTotal1 > 0) {
+                                                _newItem = {};
+                                                _newItem["工号"] = item["工号"];
+                                                _newItem["员工"] = item["员工"];
+                                                _newItem["部门"] = item["部门"];
+                                                _newItem["部门名称"] = item["部门名称"];
+                                                _newItem["记账公司"] = item["记账公司"];
+                                                _newItem["公司"] = item["公司"];
+                                                _newItem["记账人"] = item["记账人"];
+                                                _newItem["CostTypeCode"] = Common.Utilities.isEmpty(selectedData.CostTypeCode) ? "" : selectedData.CostTypeCode;
+                                                _newItem["CostTypeName"] = Common.Utilities.isEmpty(selectedData.CostTypeName) ? "" : selectedData.CostTypeName;
+                                                _newItem["ReimbursementTypeCode"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeCode) ? "" : selectedData.ReimbursementTypeCode;
+                                                _newItem["ReimbursementTypeName"] = Common.Utilities.isEmpty(selectedData.ReimbursementTypeName) ? "" : selectedData.ReimbursementTypeName;
+                                                _newItem["Data"] = newItem;
+                                                AimArrData1.push(_newItem);
+                                            }
+                                        }
+                                        //}
+
+                                    });
+                                }
                                 if (AimArrData.length <= 0 && AimArrData1.length <= 0) {
-                                    toastr.error("没有可分摊数据");
-                                    return false;
+                                    self.results().forEach(function (item, index) {
+                                        toastr.error("没有可分摊数据");
+                                        return false;
+                                    });
                                 }
 
                                 //加载报销类型数据
@@ -2061,12 +2193,15 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                         return false;
                     }
                     //获取薪资状态表数据
-                    getSalaryStatusData(self.currentYearMonth());
+                    if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType())) {
+                        getSalaryStatusData(self.currentYearMonth(), self.SalarySolutionId());
+                    }
 
                     var obj = {
                         InvCompanyId: self.currentInvCompanyId(),
                         date: self.currentYearMonth(),
-                        SalaryType: self.currentSalaryType()
+                        SalaryType: self.currentSalaryType(),
+                        SalarySolutionId: self.SalarySolutionId()
                     };
                     app.loading(true);
                     self.GetRecordsList(obj);
@@ -2134,6 +2269,11 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     self.fields([]);
                                     self.results([]);
 
+                                    //获取薪资状态表数据
+                                    if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType())) {
+                                        getSalaryStatusData(self.currentYearMonth(), self.SalarySolutionId());
+                                    }
+
                                     var obj = {
                                         InvCompanyId: self.currentInvCompanyId(),
                                         date: self.currentYearMonth(),
@@ -2175,6 +2315,11 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             self.currentInvCompanyName(null);
                             return;
                         }
+                        //获取薪资状态表数据
+                        if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType())) {
+                            getSalaryStatusData(self.currentYearMonth(), self.SalarySolutionId());
+                        }
+
                         app.loading(true);
                         var conditions = [
                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -2254,12 +2399,19 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                                     self.SalarySolutionName(SalarySolutionNames.substring(1, SalarySolutionNames.length));
                                     self.SalarySolutionId(SalarySolutionIds.substring(1, SalarySolutionIds.length));
                                 } else {
-                                    self.SalarySolutionName(selectedData.Name);
-                                    self.SalarySolutionId(selectedData.Code);
+                                    //SalarySolutionNames += "," + selectedData[0].Name;
+                                    //SalarySolutionIds += "," + selectedData[0].Code;
+                                    self.SalarySolutionName(selectedData[0].Name);
+                                    self.SalarySolutionId(selectedData[0].Code);
                                 }
                                 if (Common.Utilities.isEmpty(self.currentYearMonth()) === false) {
                                     self.fields([]);
                                     self.results([]);
+
+                                    //获取薪资状态表数据
+                                    if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType()) && !Common.Utilities.isEmpty(self.SalarySolutionId())) {
+                                        getSalaryStatusData(self.currentYearMonth(), self.SalarySolutionId());
+                                    }
 
                                     var obj = {
                                         InvCompanyId: self.currentInvCompanyId(),
@@ -2303,6 +2455,11 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                             self.SalarySolutionName(null);
                             return;
                         }
+                        //获取薪资状态表数据
+                        if (!Common.Utilities.isEmpty(self.currentInvCompanyId()) && !Common.Utilities.isEmpty(self.currentSalaryType()) && !Common.Utilities.isEmpty(self.SalarySolutionId())) {
+                            getSalaryStatusData(self.currentYearMonth(), self.SalarySolutionId());
+                        }
+
                         app.loading(true);
                         var conditions = [
                             { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
