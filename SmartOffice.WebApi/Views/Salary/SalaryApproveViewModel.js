@@ -57,7 +57,7 @@ define(['Enumerator', 'SalaryStatusModel'],
                         if (i == 0)//开始括号
                         {
                             con.BracketOpenNum = 1;
-                            //con.Relationship = Relationship.OR;
+                            con.Relationship = 'OR';
                         }
                         if (i == maxCount)//结束括号
                         {
