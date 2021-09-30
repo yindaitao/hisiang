@@ -28,7 +28,8 @@
                                             <th width="60" data-field="PrjName">辅助项</th>
                                             <th width="160" data-field="PrjName">辅助项名称</th>
                                             <th width="160" data-field="PrjClassName">辅助项类别</th>
-
+                                            <th width="80">借方金额</th>
+                                            <th width="80">贷方金额</th>
                                             <th width="120" data-field="Remarks">备注</th>
                                         </tr>
                                     </thead>
@@ -44,7 +45,7 @@
                                                                                    ">
                                                 </my-inputselectbox>
                                                 <!--<input type="text" placeholder="辅助项" class="form-control input-sm"
-                                                       data-bind="value:PrjName,valueUpdate: 'afterkeydown'">-->
+               data-bind="value:PrjName,valueUpdate: 'afterkeydown'">-->
                                             </td>
                                             <td width="160">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-CashItem-'+($index()+1)
@@ -58,6 +59,13 @@
                                             <td width="160">
                                                 <input type="text" placeholder="辅助项类别" class="form-control input-sm"
                                                        data-bind="value:PrjClassName,valueUpdate: 'afterkeydown'">
+                                            </td>
+                                            <td width="80">
+                                                <input type="text" class="input-xs" data-bind="value:Debit,valueUpdate:'afterkeydown'" />
+                                            </td>
+                                            <td width="80">
+                                                <!--<input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown',enable:$parent.OrderEdit()" />-->
+                                                <input type="text" class="input-xs" data-bind="value:Credit,valueUpdate:'afterkeydown'" />
                                             </td>
                                             <td width="120">
                                                 <input type="text" placeholder="备注" class="form-control input-sm"
