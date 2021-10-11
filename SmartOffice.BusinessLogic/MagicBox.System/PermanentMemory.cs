@@ -1537,7 +1537,7 @@ namespace MagicBox.BusinessLogic
                         var instance = assembly.CreateInstance(type.FullName) as SmartOffice.ExternalApproveServices.IApproveService;
                         if (string.IsNullOrEmpty(entity.AttachmentName))
                         {
-                            instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), last, entity.ApprovalComments, null, null);
+                            instance.Run(entity.BusinessType, entity.BusinessOrderNo, entity.ApproveStatus.ToString(), last, entity.ApprovalComments, entity.Approver.ToString(), entity.ApprovalComments);
                         }
                         else
                         {
