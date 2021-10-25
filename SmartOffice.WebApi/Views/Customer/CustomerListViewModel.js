@@ -26,7 +26,11 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
 
             //绑定对象到UI
             self.CustomerList = ko.observableArray();
-            console.log("CustomerListViewModel");
+
+            self.NoSales = ko.observable();
+            self.HasSales = ko.observable('Yes');
+            self.customerName = ko.observable();
+
             //通用查询条件
             if (!options.baseObject) {
                 self.Conditions = [
@@ -88,7 +92,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                console.log("dddd");
+
                 if (options.modelType === "CustomerOKList") {
                     app.CustomerOKListClose(args);
                 } else {
@@ -125,30 +129,35 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    app.loading(true);
-                    //获取选中行的 DocEntry
-                    var Customer = self.CustomerListGridView.selectedRow;
-                    Customer.UIStatus("Delete");
-                    Common.Utilities.ajax("/api/Customer/Save", ko.toJSON(Customer), function (response) {
-                        if (response.RecordCount >= 1) {
+                    app.message("请确认是否要删除此数据？", "YesNo", function (result) {
+                        if (result) {
+                            app.loading(true);
+                            //获取选中行的 DocEntry
+                            var Customer = self.CustomerListGridView.selectedRow;
+                            Customer.UIStatus("Delete");
+                            Common.Utilities.ajax("/api/Customer/Save", ko.toJSON(Customer), function (response) {
+                                if (response.RecordCount >= 1) {
 
-                            //gridView 加载数据
-                            self.CustomerListGridView.dataLoading({
-                                url: "api/Customer/GetRecords",
-                                model: myCustomerModel.Customer,
-                                models: self.CustomerList,
-                                data: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: self.Conditions,
-                                },
+                                    //gridView 加载数据
+                                    self.CustomerListGridView.dataLoading({
+                                        url: "api/Customer/GetRecords",
+                                        model: myCustomerModel.Customer,
+                                        models: self.CustomerList,
+                                        data: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: self.Conditions,
+                                        },
+                                    });
+                                }
+                                else {
+                                    throw response.data;
+                                }
+                            }, function (e) {
+                                app.message(e);
                             });
                         }
-                        else {
-                            throw response.data;
-                        }
-                    }, function (e) {
-                        app.message(e);
                     });
+
                 } catch (e) {
                     app.message(e);
                 }
@@ -202,6 +211,43 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                     app.message(e);
                 }
             };
+
+            self.SearchCustomerEvent = function () {
+                try {
+                    console.log("SearchEventSearchEventSearchEventSearchEventSearchEventSearchEvent");
+                    var conds = [];
+                    var url = "";
+                    conds.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                    if (self.NoSales() === 'Yes' && self.HasSales() === 'No') {
+                        url = "api/Customer/GetRecords_NoAu";
+                        conds.push({ FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "AND" });
+                    }
+                    if (self.NoSales() === 'Yes' && self.HasSales() === 'Yes') {
+                        conds.push({ FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "OR" });
+                    }
+                    if (self.HasSales() === 'Yes') {
+                        url = "api/Customer/GetRecords";
+                    }
+                    conds.push({ FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "AND" });
+                    //gridView 加载数据
+                    self.CustomerListGridView.dataLoading({
+                        url: url,
+                        model: myCustomerModel.Customer,
+                        models: self.CustomerList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: conds,
+                            Sorts: [
+                                { FieldName: "UpdateDate", type: "Descending" },
+                                { FieldName: "CreateDate", type: "Descending" }
+                            ]
+                        }
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
 
             //advancedSearchEvent
             self.advancedSearchEvent = function (cons) {

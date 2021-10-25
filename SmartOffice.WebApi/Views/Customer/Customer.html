@@ -22,15 +22,25 @@
                                 <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:NewChanceEvent,enable:isSave()===false">新建线索</button>
                                 <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:ContactNewContractEvent,enable:isSave()===false">添加合同</button>
-                                <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
-                                <button type="button" class="btn btn-info btn-sm" data-bind="click:ContactNewCustomerEvent,enable:isSave()===false">跟 踪</button>
+                                <button type="button" class="btn btn-info btn-sm" data-bind="click:ContactNewCustomerEvent,enable:isSave()===false">跟踪/活动</button>
+
+                                <!-- ko if:!Common.Utilities.isEmpty(Customer.Owner())-->
                                 <!-- ko if:Customer.IsContract() !== 'Yes'-->
                                 <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
                                 <button type="button" class="btn btn-success btn-sm" data-bind="click:CooperateEvent,enable:isSave()===false">标记为签约客户</button>
                                 <!-- /ko -->
+                                <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:ContactNewContractEvent,enable:isSave()===false">添加合同</button>
                                 <!-- ko if:Customer.IsContract() === 'Yes'-->
                                 <div class="yiqianyue"><img style="height:100px" src="../../Images/yiqianyue.png" /></div>
+                                <!-- /ko -->
+                                <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:CustomerTransferOwnerEvent,enable:isSave()===false">客户转移</button>
+                                <!-- /ko -->
+
+                                <!-- ko if:Common.Utilities.isEmpty(Customer.Owner())-->
+                                <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:GetCustomerEvent,enable:isSave()===false">申请跟进</button>
                                 <!-- /ko -->
                             </div>
                         </div>

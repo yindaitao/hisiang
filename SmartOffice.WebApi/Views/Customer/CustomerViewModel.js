@@ -85,7 +85,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
             //商机列表
             self.CaseList = ko.observableArray([]);
 
-
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -663,8 +662,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             self.Customer.CustomerUploads().push(line);
                         });
 
-
-
                         Common.Utilities.ajax("api/Customer/Save", ko.toJSON(self.Customer),
                             //执行成功
                             function (response) {
@@ -1196,6 +1193,57 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                     //var url = "https://aiqicha.baidu.com/company_detail_" + result.data;
                     var url = "https://aiqicha.baidu.com/m/s?q=" + self.Customer.CustName() + "&t=0&VNK=d6b40bfa";
                     window.open(url, "_black");
+                }
+
+                //申请跟进
+                self.GetCustomerEvent = function () {
+                    self.Customer.OwnerId(app.user.userId());
+                    self.Customer.Owner(app.user.userName());
+                    self.saveEvent();
+                }
+
+                //客户转移
+                self.CustomerTransferOwnerEvent = function () {
+                    var conds = [
+                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                    ];
+
+                    var args = {
+                        url: "api/User/GetUsers",
+                        isSingle: true,
+                        title: "业务员",
+                        searchField: "业务员",
+                        primaryKey: "UserName",
+                        init: {
+                            fields: [
+                                { name: "UserName", description: "业务员", width: 250 }
+
+                            ]
+                        },
+                        model: function (entity) {
+                            var myself = this;
+                            myself.Choosed = ko.observable(false);
+                            myself.UserId = ko.observable(entity.UserId);
+                            myself.UserName = ko.observable(entity.UserName);
+
+                        },
+                        searchCriteria: {
+                            LoadChildren: "NoLoad",
+                            Conditions: conds
+                        },
+                        selectedCallBack: function (selectedData) {
+                            self.Customer.OwnerId(selectedData.UserId);
+                            self.Customer.Owner(selectedData.UserName);
+                            self.saveEvent();
+                        },
+                        noSelectedValueCallBack: function () {
+                           
+                        }
+                    };
+
+                    Common.ChooseFormList.show(app, args);
+
                 }
             }
 

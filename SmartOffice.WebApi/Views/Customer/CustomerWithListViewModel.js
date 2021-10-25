@@ -85,22 +85,12 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    if (Common.Utilities.isEmpty(fieldValue)) {
-                        app.message("请输入查询的条件");
-                        return;
-                    }
                     var conds = [];
-                    if (!Common.Utilities.isEmpty(fieldValue)) {
-                        if (Common.Utilities.isEmpty(columnName.Code)) {
-                            app.message("请选择查询依据的字段名称");
-                            return;
-                        }
-                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                    }
-                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    conds.push({ FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "AND" });
+                    conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.CustomerListGridView.dataLoading({
-                        url: "api/Customer/GetRecords",
+                        url: "api/Customer/GetRecords_NoAu",
                         model: myCustomerModel.Customer,
                         models: self.CustomerList,
                         data: {
@@ -119,7 +109,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.CustomerListGridView.dataLoading({
-                        url: "api/Customer/GetRecords",
+                        url: "api/Customer/GetRecords_NoAu",
                         model: myCustomerModel.Customer,
                         models: self.CustomerList,
                         data: {
@@ -213,10 +203,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
 
                         },
                         noSelectedValueCallBack: function () {
-                            if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                //obj.OwnerId(null);
-                                //obj.Owner(null);
-                            }
+                          
                         }
                     };
 

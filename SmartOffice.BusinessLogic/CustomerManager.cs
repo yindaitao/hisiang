@@ -154,6 +154,11 @@ namespace SmartOffice.BusinessLogic
             return base.Save(entity, currentUserId);
         }
 
+        /// <summary>
+        /// 检查客户名称是否已存在
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="parser"></param>
         private void checkNameInfo(Customer entity, BusinessObjectParser parser)
         {
             var cri = new Criteria();
@@ -169,7 +174,18 @@ namespace SmartOffice.BusinessLogic
             var result = parser.Search<ICustomer>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var Customer = result.BusinessObjects.FirstOrDefault();
-            if (Customer != null && Customer.CustCode != entity.CustCode) throw new Exception("客户名称重复，请检查");
+            if (Customer != null && Customer.CustCode != entity.CustCode)
+            {
+                if (string.IsNullOrEmpty(Customer.OwnerId))
+                {
+
+                    throw new Exception("公海客户");
+                }
+                else
+                {
+                    throw new Exception("客户已存在系统中");
+                }
+            }
 
             //throw new NotImplementedException();
         }
