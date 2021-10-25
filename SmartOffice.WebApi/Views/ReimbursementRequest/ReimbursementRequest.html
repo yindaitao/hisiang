@@ -169,7 +169,7 @@
                                         </div>
                                         <!-- /ko -->
                                     </div>
-                                    <div class="row" data-bind="visible:ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Other'">
+                                    <div class="row" data-bind="visible:ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Other'||ReimbursementRequest.ReimbursementType()==='Person'">
                                         <div class="col-sm-2">
                                             <label class="control-label">分摊类型</label>
                                         </div>
@@ -366,7 +366,7 @@
                                 <li data-bind="visible:ReimbursementRequest.IsRepaymentCollect() === 'Yes'">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo-3">需支付单据</a>
                                 </li>
-                                <li data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share')&&isDividing()">
+                                <li data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Person')&&isDividing()">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                 </li>
                             </ul>
@@ -662,7 +662,7 @@
 
                                 <!--分摊明细-->
                                 <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade"
-                                     data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Other')&&isDividing()">
+                                     data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Other'||ReimbursementRequest.ReimbursementType()==='Person')&&isDividing()">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
