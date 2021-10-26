@@ -111,7 +111,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                             ]
                                         }
                                     };
-                                    Common.Utilities.ajax("api/Customer/GetRecords", JSON.stringify(criteria), function (response) {
+                                    Common.Utilities.ajax("api/Customer/GetRecords_NoAu", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Customer, response.data[0], self.Customer);
                                             //文本框初始化
@@ -1199,6 +1199,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 self.GetCustomerEvent = function () {
                     self.Customer.OwnerId(app.user.userId());
                     self.Customer.Owner(app.user.userName());
+                    self.Customer.AssignDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                     self.saveEvent();
                 }
 
@@ -1235,6 +1236,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                         selectedCallBack: function (selectedData) {
                             self.Customer.OwnerId(selectedData.UserId);
                             self.Customer.Owner(selectedData.UserName);
+                            self.Customer.AssignDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                             self.saveEvent();
                         },
                         noSelectedValueCallBack: function () {
