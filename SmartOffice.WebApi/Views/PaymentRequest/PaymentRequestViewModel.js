@@ -2209,7 +2209,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 var args = {
                                     url: "api/ReimbursementType/GetRecords",
                                     isSingle: true,
-                                    title: "报销类型",
+                                    title: "费用明细",
                                     searchField: "名称",
                                     primaryKey: "ReimbursementTypeName",
                                     init: {
