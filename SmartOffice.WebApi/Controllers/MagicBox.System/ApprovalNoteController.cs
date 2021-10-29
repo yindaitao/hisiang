@@ -265,6 +265,19 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/ApprovalNote/AddApproveFlowForAttentmentContractTest")]
+        public WebApiResponse NewApproveNoteAttentmentTest(FlowEntity flowEntity)
+        {
+
+            var manager = new ApprovalNoteManager();
+            return manager.CreateApproveFlowContract(flowEntity, CurrentUserId);
+        }
+
         #endregion
 
         /// <summary>
