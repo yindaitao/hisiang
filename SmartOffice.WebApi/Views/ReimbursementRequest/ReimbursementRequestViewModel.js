@@ -540,6 +540,38 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         app.loading(true);
                         //保存前验证
                         {
+                            
+                            if (self.ReimbursementRequest.InvOrganizationCode() === "seajet") {
+                                if (self.ReimbursementRequest.ShareType() !== "All") {
+                                    app.message("所属公司不允许是总公司，请检查分摊类型");
+                                    return false;
+                                }
+                            } else {
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: [
+                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                            { FieldName: "Code", Operation: "EQUAL", ConditionValue: self.ReimbursementRequest.InvOrganizationCode() }
+                                        ],
+                                    },
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        if (response.data[0].ParentId==="-1") {
+                                            app.message("所属部门不能为顶级节点，请重新选择");
+                                            return false;
+                                        }
+                                    }
+                                } else {
+                                    app.message("所属部门不存在，请检查");
+                                    return false;
+                                }
+                               
+
+                            }
                             if (Common.Utilities.isEmpty(self.ReimbursementRequest.ReimbursementType())) {
                                 app.message("请选择报销类型");
                                 return false;
@@ -1047,7 +1079,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 primaryKey: "DocEntry",
                                 init: {
                                     fields: [
-                                        { name: "DocEntry", description: "预付款单号", width: 100 },
+                                        { name: "BaseEntry", description: "预付款申请单编号", width: 120 },
+                                        { name: "DocEntry", description: "预付款单号(财务)", width: 120 },
                                         { name: "CreateDate", description: "付款日期", width: 80 },
                                         { name: "Amount", description: "预付款金额", width: 100 },
                                         { name: "OpenAmount", description: "未清金额", width: 100 },
@@ -1059,6 +1092,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.BaseEntry = ko.observable(entity.BaseEntry);
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
                                     myself.OpenAmount = ko.observable(entity.OpenAmount);
@@ -1345,6 +1379,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         if (self.ReimbursementRequest.ShareType() === "All") {
                             self.ReimbursementRequest.InvOrganizationCode("seajet");
                             self.ReimbursementRequest.InvOrganizationName("总公司");
+                        } else {
+                            self.ReimbursementRequest.InvOrganizationCode(null);
+                            self.ReimbursementRequest.InvOrganizationName(null);
                         }
                     }
 
@@ -1707,7 +1744,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 //复制
                 self.copyEvent = function () {
                     try {
-                        self.ReimbursementRequest.UIStatus("New");
+                            self.ReimbursementRequest.UIStatus("New");
                         self.ReimbursementRequest.DocEntry(Common.Utilities.GetMaxDocEntry("ReimbursementRequest"));
                         self.ReimbursementRequest.CreatorId(app.user.userId());
                         self.ReimbursementRequest.Creator(app.user.userName());
@@ -1741,11 +1778,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             var line = self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[i];
                             line.UIStatus("New");
                         }
-                        for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestDividingLines().length; i++) {
-                            var line = self.ReimbursementRequest.ReimbursementRequestDividingLines()[i];
-                            line.UIStatus("New");
+                        //分摊
+                        if (self.ReimbursementRequest.ReimbursementType() === 'Share' && self.isDividing()) {
+                            for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestDividingLines().length; i++) {
+                                var line = self.ReimbursementRequest.ReimbursementRequestDividingLines()[i];
+                                line.UIStatus("New");
+                            }
+                        } else {
+                            self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                         }
-
                     } catch (e) {
                         app.message(e);
                     }
@@ -2900,6 +2941,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "W", Relationship: "AND" }
                                 ];
                                 if (conditions) {
                                     conds = conditions;
@@ -2966,6 +3009,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 app.loading(true);
                                 var conditions = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "W", Relationship: "AND" },
                                     { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value },
                                 ];
                                 //获取执行人

@@ -417,6 +417,36 @@ namespace SmartOffice.BusinessLogic
                                     }
 
                                     break;
+                                case "PePrePayment":
+
+                                    var cri_Cash_PP = new Criteria();
+                                    var con_Cash_PP = cri_Cash_PP.Conditions.New();
+                                    con_Cash_PP.FieldName = "DocEntry";
+                                    con_Cash_PP.Operation = emOperateSymbol.EQUAL;
+                                    con_Cash_PP.ConditionValue = item.BaseEntry;
+                                    con_Cash_PP.Relationship = Relationship.AND;
+
+                                    con_Cash_PP = cri_Cash_PP.Conditions.New();//没记账的才回写IsJe
+                                    con_Cash_PP.FieldName = "IsJE";
+                                    con_Cash_PP.Operation = emOperateSymbol.EQUAL;
+                                    con_Cash_PP.ConditionValue = 'N';
+                                    con_Cash_PP.Relationship = Relationship.AND;
+
+                                    var result_Cash_PP = parser.Search<PePrePayment>(cri_Cash_PP);
+                                    if (!result_Cash_PP.ResultFlag)
+                                    {
+                                        throw new Exception(result_Cash_PP.ResultMessage);
+                                    }
+                                    if (result_Cash_PP.BusinessObjects.Count > 0)
+                                    {
+                                        var Cash_PP_Molde = result_Cash_PP.BusinessObjects.FirstOrDefault();
+                                        Cash_PP_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                        Cash_PP_Molde.JournalEntry = null;
+                                        var res_Save_Cash_PP = parser.Save<PePrePayment>(Cash_PP_Molde);
+                                        if (!res_Save_Cash_PP.ResultFlag) throw new Exception(res_Save_Cash_PP.ResultMessage);
+                                    }
+
+                                    break;
                             }
                         }
                         break;

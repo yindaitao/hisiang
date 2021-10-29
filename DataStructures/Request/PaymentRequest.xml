@@ -154,6 +154,10 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
+      <Field Name="FcMoney" Description="原币金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="FcCurrency" Description="币种" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Employee" ShowField="EmployeeName" LeftField="EmployeeId"  RightField="EmployeeId"/>
+      <Field Name="ExchRate" Description="兑换汇率" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="ExchangeLoss" Description="汇兑损益" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
     </Table>
     <!--付款申请明细子表-->
@@ -241,6 +245,9 @@
       <Field Name="EmployeeName" Description="分摊人名称" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Employee" ShowField="EmployeeName" LeftField="EmployeeId"  RightField="EmployeeId"/>
 
       <Field Name="DocDate" Description="发生日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+      
+
     </Table>
 
   </TableStructure>

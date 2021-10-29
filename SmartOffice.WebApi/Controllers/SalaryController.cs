@@ -43,6 +43,26 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取工资审批记录_权限
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/GetRecords_Auth")]
+        public WebApiResponse GetRecords_Auth(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalaryStatusManager();
+                return manager.GetRecords_SSAuth(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取工资列表
         /// </summary>
         /// <param name="request"></param>
@@ -164,7 +184,7 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new SalaryManager();
                 var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
-                return manager.GetSalaryDetailByAccountingCompany(CurrentUserId, entity.solution, entity.date, entity.keyvalue, entity.InvCompanyId, entity.SalaryType);
+                return manager.GetSalaryDetailByAccountingCompany(CurrentUserId, entity.solution, entity.date, entity.keyvalue, entity.InvCompanyId, entity.SalaryType, entity.SalarySolutionId);
             }
             catch (Exception ex)
             {
@@ -481,12 +501,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         [Route("api/Salary/Approve")]
         [HttpPost]
-        public WebApiResponse Save(SalaryStatus Entity)
+        public WebApiResponse Save(List<SalaryStatus> Entitys)
         {
             try
             {
                 var manager = new SalaryStatusManager();
-                return manager.Save(Entity, CurrentUserId);
+                return manager.Save(Entitys, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -563,7 +583,7 @@ namespace SmartOffice.WebApi.Controllers
         public WebApiResponse GetRemarkDetail(RemarkDetailParam entity)
         {
             var manager = new SalaryManager();
-            return manager.GetRemarkDetail(entity.SolutionId, entity.Year, entity.Month, entity.CompanyId, entity.InvCompanyId, entity.FieldCode, entity.SalaryType);
+            return manager.GetRemarkDetail(entity.SolutionId, entity.Year, entity.Month, entity.CompanyId, entity.InvCompanyId, entity.FieldCode, entity.SalaryType,entity.spliceID);
         }
 
         /// <summary>
@@ -617,6 +637,7 @@ namespace SmartOffice.WebApi.Controllers
         public string keyvalue { get; set; }
         public string InvCompanyId { get; set; }
         public string SalaryType { get; set; }
+        public string SalarySolutionId { get; set; }
     }
 
     public class RemarkDetailParam
@@ -628,6 +649,7 @@ namespace SmartOffice.WebApi.Controllers
         public string InvCompanyId { get; set; }
         public string FieldCode { get; set; }
         public string SalaryType { get; set; }
+        public string spliceID { get; set; }
 
     }
 

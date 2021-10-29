@@ -119,6 +119,7 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                     //监控子表集合，判断是否有删除行的行为
                     {
                         //总计金额
+                        //总计金额
                         ko.computed(function () {
                             console.log("line computed");
 
@@ -136,7 +137,6 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                             for (var i = 0; i < self.Cash.CashLines().length; i++) {
                                 var line = self.Cash.CashLines()[i];
                                 self.sum.LineAmountTotal((self.sum.LineAmountTotal() + line.Amount()).Digits2());
-                                self.Cash.Amount(self.sum.LineAmountTotal());
                             }
 
                             //if (self.Cash.Amount() > 0 && self.Cash.PaymentType() === 'NoNeedPay') {
@@ -147,6 +147,9 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                             //记录状态
                             var uiStatus = self.Cash.UIStatus();
                             var status = self.Cash.Status();
+
+
+                            self.Cash.Amount(self.sum.LineAmountTotal());
 
                             //回写状态
                             self.Cash.UIStatus(uiStatus);
@@ -304,6 +307,27 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                     BusinessObjectName: "Payment",
                                     BusinessObjectType: requirejs("PaymentViewModel"),
                                     html: "Views/Payment/Payment.html",
+                                    baseObject: BaseObj
+                                };
+                                break;
+                            case "PePrePayment":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "PePrePayment",
+                                    BusinessObjectType: requirejs("PePrePaymentViewModel"),
+                                    html: "Views/PePrePayment/PePrePayment.html",
+                                    baseObject: BaseObj
+                                };
+                                break;
+
+                            case "Borrow":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Borrow",
+                                    BusinessObjectType: requirejs("BorrowViewModel"),
+                                    html: "Views/Borrow/Borrow.html",
                                     baseObject: BaseObj
                                 };
                                 break;
@@ -798,6 +822,27 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                 selectedCallBack: function (selectedData) {
                                     obj.InvCompanyId(selectedData.ACCode);
                                     obj.InvCompanyName(selectedData.ACName);
+                                    //self.selectPaymentTypeNameEvent(selectedData, "");
+                                    var conds_zffs = [
+                                        { FieldName: "ACCode", Operation: "EQUAL", ConditionValue: selectedData.ACCode, Relationship: "AND" },
+                                        { FieldName: "PaymentDefault", Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" },
+                                    ];
+                                    //获取执行人
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: conds_zffs
+                                        }
+                                    };
+                                    var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetPaymentList", criteria);
+                                    if (response.RecordCount === 1) {
+                                        obj.PaymentTypeCode(response.data[0].PaymentTypeCode);
+                                        obj.PaymentTypeName(response.data[0].PaymentTypeName);
+                                    } else {
+                                        obj.PaymentTypeCode(null);
+                                        obj.PaymentTypeName(null);
+                                    }
                                     self.Cash.CashLines([]);
                                 },
                                 noSelectedValueCallBack: function () {
@@ -839,6 +884,26 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                 if (response.RecordCount === 1) {
                                     obj.InvCompanyId(response.data[0].ACCode);
                                     obj.InvCompanyName(response.data[0].ACName);
+                                    var conds_zffs = [
+                                        { FieldName: "ACCode", Operation: "EQUAL", ConditionValue: selectedData.ACCode, Relationship: "AND" },
+                                        { FieldName: "PaymentDefault", Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" },
+                                    ];
+                                    //获取执行人
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: conds_zffs
+                                        }
+                                    };
+                                    var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetPaymentList", criteria);
+                                    if (response.RecordCount === 1) {
+                                        obj.PaymentTypeCode(response.data[0].PaymentTypeCode);
+                                        obj.PaymentTypeName(response.data[0].PaymentTypeName);
+                                    } else {
+                                        obj.PaymentTypeCode(null);
+                                        obj.PaymentTypeName(null);
+                                    }
                                 } else {
                                     self.selectCompanyEvent(obj, conditions);
                                 }

@@ -247,6 +247,7 @@ namespace MagicBox.Controllers
                 }
                 if (string.IsNullOrEmpty(flowEntityJSONString) == false)
                 {
+                    Log.Logger.Writer("【api/ApprovalNote/AddApproveFlowForAttentmentContract】Content："+flowEntityJSONString);
                     flowEntity = Newtonsoft.Json.JsonConvert.DeserializeObject<FlowEntity>(flowEntityJSONString);
                 }
 

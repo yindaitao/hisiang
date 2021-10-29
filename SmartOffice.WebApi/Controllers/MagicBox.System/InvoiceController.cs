@@ -254,13 +254,19 @@ namespace MagicBox.Controllers
                 if (extension.Contains("pdf"))
                 {
                     var image = MagicBox.InvoiceParserSerivces.ConvertEx.PDFToImage(filePath);
-                    base64String = MagicBox.InvoiceParserSerivces.ConvertEx.getFileBase64(image);
+                    if (image != null)
+                    {
+                        base64String = MagicBox.InvoiceParserSerivces.ConvertEx.getFileBase64(image);
+                    }
                 }
                 if (extension.Contains("png") || extension.Contains("jpg") || extension.Contains("jpeg") || extension.Contains("bmp"))
                 {
                     base64String = MagicBox.InvoiceParserSerivces.ConvertEx.getFileBase64(filePath);
                 }
-                invoiceResultString = MagicBox.InvoiceParserSerivces.InvoiceParser.ImageForBase64String(base64String);
+                if (!String.IsNullOrEmpty(base64String))
+                {
+                    invoiceResultString = MagicBox.InvoiceParserSerivces.InvoiceParser.ImageForBase64String(base64String);
+                }
             }
             return invoiceResultString;
         }

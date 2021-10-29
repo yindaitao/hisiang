@@ -898,6 +898,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                     fields: [
                                         { name: "EmployeeName", description: "姓名", width: 100 },
                                         { name: "OrganizationName", description: "部门名称", width: 100 },
+                                        { name: "InvCompanyName", description: "所属公司", width: 100 },
                                         //{ name: "CompanyId", description: "公司编码", width: 100 },
                                         //{ name: "CompanyName", description: "公司名称", width: 100 }
                                     ]
@@ -909,8 +910,8 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                     myself.EmployeeName = ko.observable(entity.EmployeeName);
                                     myself.OrganizationCode = ko.observable(entity.OrganizationCode);
                                     myself.OrganizationName = ko.observable(entity.OrganizationName);
-                                    //myself.CompanyId = ko.observable(entity.CompanyId);
-                                    //myself.CompanyName = ko.observable(entity.CompanyName);
+                                    myself.InvCompanyId = ko.observable(entity.InvCompanyId);
+                                    myself.InvCompanyName = ko.observable(entity.InvCompanyName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -921,6 +922,8 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                     line.EmployeeName(selectedData.EmployeeName);
                                     line.InvOrganizationCode(selectedData.OrganizationCode);
                                     line.InvOrganizationName(selectedData.OrganizationName);
+                                    line.InvCompanyId(selectedData.InvCompanyId);
+                                    line.InvCompanyShortName(selectedData.InvCompanyName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -928,6 +931,8 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                         line.EmployeeName(null);
                                         line.InvOrganizationCode(null);
                                         line.InvOrganizationName(null);
+                                        line.InvCompanyId(null);
+                                        line.InvCompanyShortName(null);
                                     }
                                 }
                             };
@@ -967,6 +972,8 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                     line.EmployeeName(response.data[0].EmployeeName);
                                     line.InvOrganizationCode(response.data[0].OrganizationCode);
                                     line.InvOrganizationName(response.data[0].OrganizationName);
+                                    line.InvCompanyId(response.data[0].InvCompanyId);
+                                    line.InvCompanyShortName(response.data[0].InvCompanyName);
                                 } else {
                                     self.selectUserEvent(line, conditions);
                                 }
@@ -975,6 +982,8 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                 line.EmployeeName(null);
                                 line.InvOrganizationCode(null);
                                 line.InvOrganizationName(null);
+                                line.InvCompanyId(null);
+                                line.InvCompanyShortName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

@@ -433,7 +433,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Attachment"); }
             set { this.SetPropertyValue<System.String>("Attachment", value); }
         }
-        
+      
         /// <summary>
         /// UI状态
         /// </summary>

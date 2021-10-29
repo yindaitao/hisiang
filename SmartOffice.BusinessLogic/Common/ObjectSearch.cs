@@ -210,7 +210,83 @@ namespace MagicBox.BusinessLogic
             var response = Search(cri);
             return response;
         }
+        /// <summary>
+        /// 获取薪酬方案所有员工数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForSalaryLine(WebApiRequest request, int currentUserId, string FieldName, string EqualFieldName)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            return GetRecordsForSalaryLine(cri, currentUserId, FieldName, EqualFieldName, request.type);
+        }
 
+        /// <summary>
+        /// 获取薪酬方案所有员工数据
+        /// </summary>
+        /// <param name="cri"></param>
+        /// <param name="currentUserId"></param>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForSalaryLine(Criteria cri, int currentUserId, string FieldName, string EqualFieldName, RequestType? type = null)
+        {
+            var parser = new BusinessObjectParser();
+            var user = EmployeeManager.GetEmployee(currentUserId);
+            List<Employee> list = new List<Employee>();
+            GetSalaryAllUsers("B", user.InvCompanyId, parser, user.UserId, ref list);
+            if (list.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = null };
+            }
+            if (type != RequestType.SearchApproved)
+            {
+                GetCriteria(ref cri, list, FieldName, EqualFieldName);
+            }
+            var response = Search(cri);
+            return response;
+        }
+        /// <summary>
+        /// 获取薪酬方案所有的用户
+        /// </summary>
+        /// <param name="OrgCode"></param>
+        /// <param name="list"></param>
+        public void GetSalaryAllUsers(string Type /*D:部门，B：记账公司*/, string OrgCode, BusinessObjectParser parser, int? userid, ref List<Employee> list)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "UserId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = userid;
+            con.Relationship = Relationship.AND;
+            var ret = parser.Search<SalaryAuthorLine>(cri);
+            if (ret.ResultFlag == false) throw new Exception(ret.ResultMessage);
+            cri = new Criteria();
+            foreach (var sal in ret.BusinessObjects)
+            {
+                con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = sal.DocEntry;
+                con.Relationship = Relationship.OR;
+            }
+            var ret1 = parser.Search<SalarySolutionLine>(cri);
+            if (ret1.ResultFlag == false) throw new Exception(ret1.ResultMessage);
+            cri = new Criteria();
+            foreach (var ssl in ret1.BusinessObjects)
+            {
+                con = cri.Conditions.New();
+                con.FieldName = "EmployeeId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = ssl.EmployeeId;
+                con.Relationship = Relationship.OR;
+            }
+            var ret2 = parser.Search<Employee>(cri);
+            if (ret2.ResultFlag == false) throw new Exception(ret2.ResultMessage);
+            if (ret2.ResultFlag)
+            {
+                list = ret2.BusinessObjects.ToList();
+            }
+        }
         /// <summary>
         /// 组合查询条件
         /// </summary>
@@ -376,6 +452,8 @@ namespace MagicBox.BusinessLogic
                 {
                     switch (Entity.DataPermissionRange)
                     {
+                        case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.SalarySolutionLine:
+                            return GetRecordsForSalaryLine(request, CurrentUserId, FieldName, EqualFieldName);
                         case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.ALL:
                             return GetRecords(request);
                         case global::MagicBox.MagicBoxEnumerator.emDataPermissionRange.Company:

@@ -128,7 +128,7 @@ namespace SmartOffice.BusinessLogic
                 #region 序列号
                 var serial = new SerialNumberManager();
                 var serialResult = serial.GetDocSerialNumber(Entity.ObjectType, parser);
-                if (serialResult.RecordCount == 1)
+                if (serialResult.RecordCount == 1 && Entity.UIStatus == Enumerator.emUIStatus.New)
                 {
                     Entity.DocNum = serialResult.data.ToString();
                     var saveSerial = serial.SaveDocSerialNumber(parser, Entity.ObjectType, Entity.DocNum);

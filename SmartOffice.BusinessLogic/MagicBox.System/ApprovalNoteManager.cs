@@ -801,7 +801,12 @@ namespace MagicBox.BusinessLogic
 
                                     var boSearchResult = parser.Search(newObj.GetType(), cri);
                                     if (boSearchResult.ResultFlag == false) throw new Exception(boSearchResult.ResultMessage);
+                                    if (boSearchResult.BusinessObjects.Count==0)
+                                    {
+                                        throw new Exception("申请单据不存在");
+                                    }
                                     var bo = boSearchResult.BusinessObjects.FirstOrDefault();
+
                                     (bo as IApprove).ApproveStatus = sourceAppNoteEntity.ApproveStatus;
                                     (bo as IApprove).ApproveComments = sourceAppNoteEntity.ApprovalComments;
                                     (bo as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;

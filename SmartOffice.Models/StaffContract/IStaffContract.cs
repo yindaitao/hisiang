@@ -130,10 +130,11 @@ namespace SmartOffice.Models
         /// 附件
         /// </summary>
         System.String  Attachment { get; set; }
-        
+
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

@@ -1,4 +1,5 @@
-﻿using Spire.Pdf;
+﻿using iTextSharp.text.pdf;
+using Spire.Pdf;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -156,13 +157,25 @@ namespace MagicBox.InvoiceParserSerivces
         /// <returns></returns>
         public static Image PDFToImage(string pdfPath)
         {
+            PdfReader reader = new PdfReader(pdfPath);
+            int iPageNum = reader.NumberOfPages; //文件页数
+            reader.Close();
 
-            //初始化一个PdfDocument类实例,并加载PDF文档
-            var doc = new PdfDocument();
-            doc.LoadFromFile(pdfPath);
+            Image bmp = null;
+            if (iPageNum>=10)//免费版超过10页没法转换 
+            {
 
-            //将PDF页转换成Bitmap图形
-            var bmp = doc.SaveAsImage(0);
+            }
+            else//不支持10页以上
+            {
+                //初始化一个PdfDocument类实例,并加载PDF文档
+                var doc = new Spire.Pdf.PdfDocument();
+                doc.LoadFromFile(pdfPath);
+
+                //将PDF页转换成Bitmap图形
+                bmp = doc.SaveAsImage(0);
+            }
+            
 
             return bmp;
         }
@@ -176,7 +189,7 @@ namespace MagicBox.InvoiceParserSerivces
         public static void PDFToImage(string pdfPath, string imagePath)
         {
             //初始化一个PdfDocument类实例,并加载PDF文档
-            var doc = new PdfDocument();
+            var doc = new Spire.Pdf.PdfDocument();
             doc.LoadFromFile(pdfPath);
 
             ////将PDF页转换成Bitmap图形
@@ -194,6 +207,7 @@ namespace MagicBox.InvoiceParserSerivces
             }
 
         }
+
 
         #endregion
     }

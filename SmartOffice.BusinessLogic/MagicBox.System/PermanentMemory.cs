@@ -652,6 +652,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.InvCompanyId = request.InvCompanyId;
                                     newObj.InvOrganizationCode = request.InvOrganizationCode;
                                     newObj.OtherTip = request.OtherTip;
+                                    newObj.OpenAmount = request.Amount;
                                     #region 序列号
                                     var serial = new SerialNumberManager();
                                     var serialResult = serial.GetDocSerialNumber("PY", parser);
@@ -1286,61 +1287,113 @@ namespace MagicBox.BusinessLogic
                         case "SalaryStatus":
                             #region 薪资审批
                             /*绑定算法*/
-                            if (true)
-                            {
-                                var requestEntity = (bo as SalaryStatus);
-                                var criSS = new Criteria();
-                                var conSS = criSS.Conditions.New();
-                                conSS.FieldName = "Year";
-                                conSS.Operation = emOperateSymbol.EQUAL;
-                                conSS.ConditionValue = requestEntity.Year;
-                                conSS.Relationship = Relationship.AND;
-                                conSS = criSS.Conditions.New();
-                                conSS.FieldName = "Month";
-                                conSS.Operation = emOperateSymbol.EQUAL;
-                                conSS.ConditionValue = requestEntity.Month;
-                                conSS.Relationship = Relationship.AND;
-                                conSS = criSS.Conditions.New();
-                                conSS.FieldName = "CompanyId";
-                                conSS.Operation = emOperateSymbol.EQUAL;
-                                conSS.ConditionValue = requestEntity.CompanyId;
-                                conSS.Relationship = Relationship.AND;
-                                conSS = criSS.Conditions.New();
-                                conSS.FieldName = "InvCompanyId";
-                                conSS.Operation = emOperateSymbol.EQUAL;
-                                conSS.ConditionValue = requestEntity.InvCompanyId;
-                                var retSS = parser.Search<SalaryStatus>(criSS);
-                                if (!retSS.ResultFlag)
-                                {
-                                    throw new Exception("查询数据异常:" + retSS.ResultMessage.ToString());
-                                }
-                                foreach (var item in retSS.BusinessObjects.ToList())
-                                {
-                                    if (item.DocEntry != requestEntity.DocEntry)
-                                    {
-                                        item.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
-                                        item.Approve = requestEntity.Approve;
-                                        item.ApproveComments = requestEntity.ApproveComments;
-                                        item.ApproveStatus = requestEntity.ApproveStatus;
-                                        item.ApproveNoteEntry = requestEntity.ApproveNoteEntry;
-                                        item.Canceled = requestEntity.Canceled;
-                                        item.Closed = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emYesOrNo.Yes : Core.Data.Enumerator.emYesOrNo.No;
-                                        item.DocStatus = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emDocStatus.Close : Core.Data.Enumerator.emDocStatus.Open;
-                                        parser.Save<SalaryStatus>(item);
-                                    }
-                                    else
-                                    {
-                                        requestEntity.Closed = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emYesOrNo.Yes : Core.Data.Enumerator.emYesOrNo.No;
-                                        requestEntity.DocStatus = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emDocStatus.Close : Core.Data.Enumerator.emDocStatus.Open;
-                                        requestEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
-                                        parser.Save<SalaryStatus>(requestEntity);
-                                    }
-                                }
-                            }
+                            #region 2021年9月27日 刘睿 原来业务流程考虑不全，改成一次审批提交多个SalaryStatus 通过ApproveNoteEntry回写
+                            //if (true)
+                            //{
+                            //    var requestEntity = (bo as SalaryStatus);
+                            //    var criSS = new Criteria();
+                            //    var conSS = criSS.Conditions.New();
+                            //    conSS.FieldName = "Year";
+                            //    conSS.Operation = emOperateSymbol.EQUAL;
+                            //    conSS.ConditionValue = requestEntity.Year;
+                            //    conSS.Relationship = Relationship.AND;
+                            //    conSS = criSS.Conditions.New();
+                            //    conSS.FieldName = "Month";
+                            //    conSS.Operation = emOperateSymbol.EQUAL;
+                            //    conSS.ConditionValue = requestEntity.Month;
+                            //    conSS.Relationship = Relationship.AND;
+                            //    conSS = criSS.Conditions.New();
+                            //    conSS.FieldName = "CompanyId";
+                            //    conSS.Operation = emOperateSymbol.EQUAL;
+                            //    conSS.ConditionValue = requestEntity.CompanyId;
+                            //    conSS.Relationship = Relationship.AND;
+                            //    conSS = criSS.Conditions.New();
+                            //    conSS.FieldName = "InvCompanyId";
+                            //    conSS.Operation = emOperateSymbol.EQUAL;
+                            //    conSS.ConditionValue = requestEntity.InvCompanyId;
+                            //    var retSS = parser.Search<SalaryStatus>(criSS);
+                            //    if (!retSS.ResultFlag)
+                            //    {
+                            //        throw new Exception("查询数据异常:" + retSS.ResultMessage.ToString());
+                            //    }
+                            //    foreach (var item in retSS.BusinessObjects.ToList())
+                            //    {
+                            //        if (item.DocEntry != requestEntity.DocEntry)
+                            //        {
+                            //            item.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                            //            item.Approve = requestEntity.Approve;
+                            //            item.ApproveComments = requestEntity.ApproveComments;
+                            //            item.ApproveStatus = requestEntity.ApproveStatus;
+                            //            item.ApproveNoteEntry = requestEntity.ApproveNoteEntry;
+                            //            item.Canceled = requestEntity.Canceled;
+                            //            item.Closed = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emYesOrNo.Yes : Core.Data.Enumerator.emYesOrNo.No;
+                            //            item.DocStatus = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emDocStatus.Close : Core.Data.Enumerator.emDocStatus.Open;
+                            //            parser.Save<SalaryStatus>(item);
+                            //        }
+                            //        else
+                            //        {
+                            //            requestEntity.Closed = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emYesOrNo.Yes : Core.Data.Enumerator.emYesOrNo.No;
+                            //            requestEntity.DocStatus = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emDocStatus.Close : Core.Data.Enumerator.emDocStatus.Open;
+                            //            requestEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                            //            parser.Save<SalaryStatus>(requestEntity);
+                            //        }
+                            //    }
+                            //}
                             /*非绑定算法*/
                             if (false)
                             {
                                 //上游已经处理,此处不做处理
+                            }
+
+                            #endregion
+                            var requestEntity = (bo as SalaryStatus);
+                            var criSS = new Criteria();
+                            var conSS = criSS.Conditions.New();
+                            conSS.FieldName = "ApproveNoteEntry";
+                            conSS.Operation = emOperateSymbol.EQUAL;
+                            conSS.ConditionValue = requestEntity.ApproveNoteEntry;
+                            conSS.Relationship = Relationship.AND;
+                            conSS = criSS.Conditions.New();
+                            conSS.FieldName = "CompanyId";
+                            conSS.Operation = emOperateSymbol.EQUAL;
+                            conSS.ConditionValue = requestEntity.CompanyId;
+                            conSS.Relationship = Relationship.AND;
+                            conSS = criSS.Conditions.New();
+                            conSS.FieldName = "ApproveStatus";
+                            conSS.Operation = emOperateSymbol.EQUAL;
+                            conSS.ConditionValue = 'P';
+                            conSS.Relationship = Relationship.AND;
+                            var retSS = parser.Search<SalaryStatus>(criSS);
+                            if (!retSS.ResultFlag)
+                            {
+                                throw new Exception(retSS.ResultMessage);
+                            }
+                            if (retSS.BusinessObjects.Count == 0)
+                            {
+                                throw new Exception("找不到审批单据");
+                            }
+
+                            foreach (var item in retSS.BusinessObjects)
+                            {
+                                if (item.DocEntry != requestEntity.DocEntry)
+                                {
+                                    item.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                                    item.Approve = requestEntity.Approve;
+                                    item.ApproveComments = requestEntity.ApproveComments;
+                                    item.ApproveStatus = requestEntity.ApproveStatus;
+                                    item.ApproveNoteEntry = requestEntity.ApproveNoteEntry;
+                                    item.Canceled = requestEntity.Canceled;
+                                    item.Closed = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emYesOrNo.Yes : Core.Data.Enumerator.emYesOrNo.No;
+                                    item.DocStatus = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emDocStatus.Close : Core.Data.Enumerator.emDocStatus.Open;
+                                    parser.Save<SalaryStatus>(item);
+                                }
+                                else
+                                {
+                                    requestEntity.Closed = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emYesOrNo.Yes : Core.Data.Enumerator.emYesOrNo.No;
+                                    requestEntity.DocStatus = (bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved ? Core.Data.Enumerator.emDocStatus.Close : Core.Data.Enumerator.emDocStatus.Open;
+                                    requestEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                                    parser.Save<SalaryStatus>(requestEntity);
+                                }
                             }
                             #endregion
                             break;

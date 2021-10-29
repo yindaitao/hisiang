@@ -17,7 +17,7 @@
                             <div class="col-sm-6">
                                 <!-- ko if:(Borrow.Closed()==='No' && Borrow.DocStatus()==='Open'&&Borrow.Canceled()!=='Yes') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>-->
                                 <!-- /ko -->
                                 <!-- ko if:(Borrow.Closed()==='Yes' && Borrow.DocStatus()==='Close'&&Borrow.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Borrow.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>

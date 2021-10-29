@@ -585,7 +585,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     //添加行
                     self.newLineEvent = function () {
                         try {
-                            
+
                             if (Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestDetailLines().concat(DeleteDataList2)) <= 1) {
                                 self.PaymentRequestLineGridView2.addRow({
                                     DocEntry: self.PaymentRequest.DocEntry(),
@@ -1044,6 +1044,10 @@ define(['Enumerator', 'PaymentRequestModel'],
                                                                                     sumAvgAmount += avgAmount;
                                                                                 });
 
+                                                                                app.loading(false);
+                                                                            }
+                                                                            else {
+                                                                                app.message("该部门下 无员工");
                                                                                 app.loading(false);
                                                                             }
 
@@ -2205,7 +2209,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 var args = {
                                     url: "api/ReimbursementType/GetRecords",
                                     isSingle: true,
-                                    title: "报销类型",
+                                    title: "费用明细",
                                     searchField: "名称",
                                     primaryKey: "ReimbursementTypeName",
                                     init: {

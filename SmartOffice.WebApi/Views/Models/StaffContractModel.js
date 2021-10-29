@@ -545,6 +545,7 @@ define([], function () {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
 						self.Status(true);
+						self.ReceiveMsg("No");
 						myModel.Status(true);
 					}
 				}
@@ -639,7 +640,7 @@ define([], function () {
 					}
 				}
 			}, self.Attachment);
-					
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

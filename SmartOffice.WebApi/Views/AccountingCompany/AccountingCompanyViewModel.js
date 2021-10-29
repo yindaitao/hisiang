@@ -220,10 +220,10 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                                     //    app.message(error);
                                     //});
                                     //self.closing();
-                                    //app.loading(false);
-                                    //if (options.callback) {
-                                    //    options.callback();
-                                    //}
+                                    app.loading(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                 }
                                 else {
                                     app.message(response.data);
@@ -276,6 +276,8 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                             VisibleOrder: Common.Utilities.GetNextLineNum(self.AccountingCompany.AccountingCompanyPaymentTypeLines().concat(DeleteDataList)),
                             PaymentTypeCode: "",
                             PaymentTypeName: "",
+                            PaymentDefault: "否",
+                            CollectionDefault: "否",
                             UIStatus: "New",
                             ObjectType: "AccountingCompany"
                         });
