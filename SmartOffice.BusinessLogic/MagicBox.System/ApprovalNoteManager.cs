@@ -214,6 +214,7 @@ namespace MagicBox.BusinessLogic
             if (approveTempResult.BusinessObjects.Count() > 0)
             {
                 bool isRun = false;//判断是否进入审批流程标志
+                var HasStage = false;//是否有可执行的审批阶段
                 foreach (var approvalTemp in approveTempResult.BusinessObjects)
                 {
                     var sql = string.Empty;
@@ -252,7 +253,6 @@ namespace MagicBox.BusinessLogic
                             Logger.Writer($"这个申请付款传过来的ref1(金额):【{Entity.ref1}】");
                             Logger.Writer($"这个申请付款传过来的ref2:【{Entity.ref2}】");
                             Logger.Writer($"获取的审批阶段个数:【{approvalTemp.ApprovalTemplateStages.Count()}】");
-                            var HasStage = false;//是否有可执行的审批阶段
                             foreach (var stage in approvalTemp.ApprovalTemplateStages.OrderBy(key => key.LineNum))
                             {
                                 //进入审核流程
@@ -368,10 +368,6 @@ namespace MagicBox.BusinessLogic
                                 #endregion
                                 firstStage++;
                             }
-                            if (HasStage == false)
-                            {
-                                throw new Exception("无可用审批阶段，请检查审批模板！");
-                            }
                             var appOrderResult = parser.Save<IApprovalOrder>(appOrder);
                             approveOrderEntry = appOrder.DocEntry;
                             if (appOrderResult.ResultFlag == false) throw new Exception(appOrderResult.ResultMessage);
@@ -385,6 +381,11 @@ namespace MagicBox.BusinessLogic
                         //模板已执行，存在可用模板
                         isRun = true;
                     }
+                }
+
+                if (HasStage == false)
+                {
+                    throw new Exception("无可用审批阶段，请检查审批模板！");
                 }
                 if (isRun == false)
                 {
