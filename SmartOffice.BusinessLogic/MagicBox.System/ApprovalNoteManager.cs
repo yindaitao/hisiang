@@ -253,7 +253,6 @@ namespace MagicBox.BusinessLogic
                             Logger.Writer($"这个申请付款传过来的ref1(金额):【{Entity.ref1}】");
                             Logger.Writer($"这个申请付款传过来的ref2:【{Entity.ref2}】");
                             Logger.Writer($"获取的审批阶段个数:【{approvalTemp.ApprovalTemplateStages.Count()}】");
-                            var HasStage = false;//是否有可执行的审批阶段
                             foreach (var stage in approvalTemp.ApprovalTemplateStages.OrderBy(key => key.LineNum))
                             {
                                 //进入审核流程
