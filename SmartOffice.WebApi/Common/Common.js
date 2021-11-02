@@ -231,7 +231,7 @@ Common.Utilities = new function () {
         var htmlstring = '';
         //获取HTML模板字符串
         $.ajax({
-            url: url,
+            url: url + "?bust=" + (new Date()).getTime(),
             type: "GET",
             async: false,//同步加载html
             datatype: "html",
