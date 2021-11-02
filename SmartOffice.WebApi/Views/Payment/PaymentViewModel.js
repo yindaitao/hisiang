@@ -211,7 +211,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
 
                             //self.Payment.ReimbursementAmount(self.sum.costAmountTotal());
                             //self.Payment.WriteOffAmount(self.sum.writeOffAmountTotal());
-                            //self.Payment.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
+                            self.Payment.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
 
                             //回写状态
                             self.Payment.UIStatus(uiStatus);
