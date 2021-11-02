@@ -23,6 +23,9 @@
                                 <!--ko if:( (Payment.IsJE()==='No' && Payment.FinalState() !== 'Finish') || (Payment.IsJE()==='Yes' && !Common.Utilities.isEmpty(Payment.JournalEntry()))  ) -->
                                 <!--未完结 且没记账（初始化状态）|| 在当前页面记账 -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Payment.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent,enable:isAccounting()===true">记账</button>
+                                <!-- ko if:Payment.IsJE()!=='Yes' && Payment.Closed()!=='Yes' && Payment.DocStatus()!=='Close' -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保存</button>
+                                <!-- /ko -->
                                 <!-- ko if:Payment.IsWaitInvoice()==='Yes' && Payment.UIStatus()!=='New' -->
                                 <button type="button" class="btn btn-warning btn-sm" data-bind="click:InvoiceUploaderEvent">保存发票信息</button>
                                 <!-- /ko -->
