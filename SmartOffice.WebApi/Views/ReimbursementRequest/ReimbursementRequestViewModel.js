@@ -674,7 +674,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             }
                             if (self.ReimbursementRequest.IsRepaymentCollect() === "Yes") {
                                 if (self.ReimbursementRequest.ReimbursementType() !== "Internal") {
-                                    app.message("报销类型请选择内部往来费用");
+                                    app.message("报销类型是内部往来费用，才允许存在需支付单据");
                                     return false;
                                 }
                             }
