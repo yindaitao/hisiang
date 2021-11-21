@@ -7,12 +7,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 排班管理-人员集合
+    /// 打卡人员集合
     /// </summary>
     public class ScheduleLines : BusinessObjectListBase<ISchedule, ScheduleLine>, IScheduleLines
     {
         /// <summary>
-        /// 排班管理-人员集合构造函数
+        /// 打卡人员集合构造函数
         /// </summary>
         public ScheduleLines(ISchedule parent)
             : base(parent)

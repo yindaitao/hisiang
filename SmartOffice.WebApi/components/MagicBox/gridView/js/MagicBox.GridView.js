@@ -82,11 +82,12 @@ MagicBox.GridView = function () {
         this.colspan = colspan;
         this.width = width;
     };
-    var tableObject = function (databind, linebind, columnheads, columnbodys, columnfoots, gridclass, gridDataBind) {
+    var tableObject = function (databind, linebind, columnheads, columnbodys, columnbodyComments, columnfoots, gridclass, gridDataBind) {
         this.dataBind = databind;
         this.lineBind = linebind;
         this.columnheads = columnheads;
         this.columnbodys = columnbodys;
+        this.columnbodyComments = columnbodyComments;
         this.columnfoots = columnfoots;
         this.gridclass = gridclass;
         this.gridDataBind = gridDataBind;
@@ -254,6 +255,11 @@ MagicBox.GridView = function () {
         var columnheads = ParserTableHead(table);//表头
         /*----------------------------------------------------------------*/
         var columnbodys = ParserTableBody(table, columnheads);//表体
+
+        var bodyCommentContent = "";
+        if (table.find("table > tbody")[0].childNodes[0].nodeType === 3) {
+            bodyCommentContent = table.find("table > tbody")[0].childNodes[0].nextSibling.textContent;
+        }
         /*----------------------------------------------------------------*/
         var columnfoots = ParserTableFoot(table, columnheads);//表尾
         /*----------------------------------------------------------------*/
@@ -262,7 +268,7 @@ MagicBox.GridView = function () {
         //var gridclass = table.find("div").attr("class");
         var gridclass = table[0].className;
         var gridDataBind = table.attr("data-bind") ? "data-bind=\"" + table.attr("data-bind") + "\"" : undefined;
-        parameters.gridObject = new tableObject(tablebind, linebind, columnheads, columnbodys, columnfoots, gridclass, gridDataBind);
+        parameters.gridObject = new tableObject(tablebind, linebind, columnheads, columnbodys, bodyCommentContent, columnfoots, gridclass, gridDataBind);
     };
     /*----------------------------------------------------------------*/
 
@@ -305,10 +311,17 @@ MagicBox.GridView = function () {
         //添加tbody绑定
         $("#" + parameters.tableId + " .MagicBox-GridView-body > table > tbody").attr("data-bind", parameters.gridObject.dataBind);
         //添加tr
-        $("#" + parameters.tableId + " .MagicBox-GridView-body > table > tbody").append("<tr></tr>");
+        if (parameters.gridObject.columnbodyComments.trim() !== "") {
+            $("#" + parameters.tableId + " .MagicBox-GridView-body > table > tbody").append("<!--" + parameters.gridObject.columnbodyComments + "-->" +
+                "<tr></tr>" +
+                "<!-- /ko -->");
+        } else {
+            $("#" + parameters.tableId + " .MagicBox-GridView-body > table > tbody").append("<tr></tr>");
+        }
         //添加tr绑定
         if (parameters.gridObject.lineBind)
             $("#" + parameters.tableId + " .MagicBox-GridView-body > table > tbody > tr").attr("data-bind", parameters.gridObject.lineBind);
+
         var n = 0;
         for (var col in parameters.gridObject.columnbodys) {
             if (parameters.gridObject.columnbodys[col].controlType === "Comment") {
@@ -357,7 +370,7 @@ MagicBox.GridView = function () {
         $("#" + parameters.tableId + " .MagicBox-GridView-foot").append("<table><tfoot><tr></tr></tfoot></table>");
         //如果没有foot模板，则去掉多余空间
         if (parameters.gridObject.columnfoots.length <= 0) {
-            $("#" + parameters.tableId).attr("style", "padding-bottom : 65px;");
+            $("#" + parameters.tableId).attr("style", "padding-bottom : 94px;");
             $("#" + parameters.tableId + " .MagicBox-GridView-foot").css("height", "0");
         }
         for (var col in parameters.gridObject.columnfoots) {
@@ -404,9 +417,9 @@ MagicBox.GridView = function () {
         else {
             //如果没有foot模板，则去掉多余空间
             if (parameters.gridObject.columnfoots.length <= 0) {
-                $("#" + parameters.tableId).attr("style", "padding-bottom : 27px;");
+                $("#" + parameters.tableId).attr("style", "padding-bottom : 46px;");
             } else {
-                $("#" + parameters.tableId).attr("style", "padding-bottom : 65px;");
+                $("#" + parameters.tableId).attr("style", "padding-bottom : 84px;");
             }
             $("#" + parameters.tableId + " .page").attr("style", "padding-top : 0;")
             $("#" + parameters.tableId + " .page").css("height", "0");
@@ -688,15 +701,19 @@ MagicBox.GridView = function () {
 
     };
 
+    //重新设置Models
+    self.SetModels = function (options) {
+        parameters.models = options === undefined || options.models === undefined ? null : options.models;
+    };
+
     //添加行  是否插入在第一行 默认是
     self.addRow = function (newData, ifFirst, callbackObj) {
         var newRow = new parameters.model(newData, callbackObj);
-
         if (ifFirst === true) {
             parameters.models.splice(0, 0, newRow);
         }
         else {
-            parameters.models.splice(parameters.models().length, 0, newRow);
+            parameters.models.splice(parameters.models().length, 0, newRow);//
         }
         return newRow;
     }
@@ -711,6 +728,7 @@ MagicBox.GridView = function () {
     self.selectRow = function (index, obj) {
         $("#" + parameters.tableId + " tbody > tr:not(" + index + ")").removeClass("selectedrow");
         $("#" + parameters.tableId + " tbody > tr:eq(" + index + ")").addClass("selectedrow");
+
         self.selectedRow = obj;
         self.selectedRowIndex = index;
         self.isSelected(true);
@@ -778,12 +796,10 @@ MagicBox.GridView = function () {
             if (parameters.url !== null) {
                 self.refresh();
             }
-
             //设备导航条可以使用
             self.isPageEdit(true);
-
-
         } catch (e) {
+            //ToDo
             throw e;
         }
     };
@@ -800,9 +816,8 @@ MagicBox.GridView = function () {
                 //显示第几页
                 pageIndex: parameters.isNavigator === true ? 1 : null,
                 //其他的参数
-                Parameter: parameters.data,
+                Parameter: parameters.data
             };
-            /*-----------------------------------------*/
             //获取数据
             $.ajax({
                 url: parameters.url,
@@ -812,26 +827,21 @@ MagicBox.GridView = function () {
                 data: JSON.stringify(data),
                 async: parameters.isSynchronize,
             }).done(function (result) {
-                /*-----------------------------------------*/
                 //获取总记录数
                 var n = parseInt(result.RecordCount);
                 self.records(n);
                 setPageCount();
                 //当前页
                 self.currentPage(1);
-                /*-----------------------------------------*/
                 //如果是自动生成列，那么就需要设置字段集合对象
                 if (parameters.isAuto) {
                     parameters.fields(result.fields);
                 }
                 setData(result.data);
-                /*-----------------------------------------*/
-                /*-----------------------------------------*/
                 //执行回调函数
                 if (parameters.dataLoadCompleted !== undefined) {
                     parameters.dataLoadCompleted.Callback(parameters.dataLoadCompleted.state, parameters.models);
                 }
-                /*-----------------------------------------*/
                 self.loading(false);
             }).fail(function (error) {
                 self.loading(false);
@@ -843,6 +853,53 @@ MagicBox.GridView = function () {
         }
     };
     /******************************************/
+
+    self.RefreshLocalData = function (entities) {
+        try {
+            if (parameters.isAuto) {
+                parameters.models(null);
+                //加合计行
+                if (parameters.issum && entities.length > 1) {
+                    let _item = {}; let num = 0;
+                    ko.utils.arrayForEach(parameters.fields(), function (item, index) {
+                        if (item.issum) {
+                            num = 0;
+                            ko.utils.arrayForEach(entities, function (itm, idx) {
+                                itm[item.Name] = parseFloat(itm[item.Name]).toString() === 'NaN' ? 0 : itm[item.Name];
+                                num += parseFloat(itm[item.Name]).toString() === 'NaN' ? 0 : parseFloat(itm[item.Name]);
+                            });
+                            _item[item.Name] = parseFloat(num).toFixed(2);
+                        }
+                    });
+                    _item["IsSumLine"] = true;
+                    entities.push(_item);
+                }
+
+                parameters.models(entities);
+            }
+            else {
+                //加载指定的子对象
+                if (parameters.loadChildObject && entities.length > 0)
+                    entities = entities[0][parameters.loadChildObject];
+                var mapping = ko.utils.arrayMap(entities, function (child) {
+                    var newNode = new parameters.model(child);
+                    return newNode;
+                });
+                parameters.models(mapping);
+            }
+            self.clearSelectedRow();
+            /*-----------------------------------------*/
+            //当列宽有调整时，保持调整后列宽
+            if (self.IsEditWidth()) {
+                ResetWidth();
+            }
+            /*-----------------------------------------*/
+
+        } catch (e) {
+            alert(e);
+            throw e;
+        }
+    };
 
     //设置总页数
     var setPageCount = function () {
@@ -921,7 +978,6 @@ MagicBox.GridView = function () {
             /*-----------------------------------------*/
 
         } catch (e) {
-            console.log("这个弹出");
             alert(e);
             throw e;
         }

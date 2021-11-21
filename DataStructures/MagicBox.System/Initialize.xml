@@ -1,76 +1,34 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <DataStructure>
-  <TableStructure>
-    <Table  Name="Initialize" Description="初始化" Type="MasterData"  ClassName="Initialize">
-      <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="Activated" Description="可用" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Activated" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emYesOrNo" Description="">
-          <ValidValue Name="Yes" Value="Y" Description="是"/>
-          <ValidValue Name="No" Value="N" Description="否"/>
-        </ValidDataType>
-      </Field>
-      <Field Name="CreatorId" Description="创建人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="Creator" Description="创建人名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="CreatorId"  RightField="UserId"/>
-      <Field Name="CreateDate" Description="创建时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="CreateDate" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="UpdatorId" Description="更新人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="Updator" Description="更新人名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="UpdatorId"  RightField="UserId"/>
-      <Field Name="UpdateDate" Description="更新时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="UpdateDate" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="Version" Description="数据版本" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="CompanyId" Description="付费的客户公司Id" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="CompanyName" Description="付费的客户公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
-      <Field Name="Remarks" Description="备注" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="Remarks" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+	<TableStructure>
+		<Table  Name="Initialize" Description="初始化配置" Type="MasterData"  ClassName="Initialize">
+			<Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="Activated" Description="可用" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Activated" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+				<ValidDataType Name="emYesOrNo" Description="">
+					<ValidValue Name="Yes" Value="Y" Description="是"/>
+					<ValidValue Name="No" Value="N" Description="否"/>
+				</ValidDataType>
+			</Field>
+			<Field Name="CreatorId" Description="创建人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="Creator" Description="创建人名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="CreatorId"  RightField="UserId"/>
+			<Field Name="CreateDate" Description="创建时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="CreateDate" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="UpdatorId" Description="更新人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="Updator" Description="更新人名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="UpdatorId"  RightField="UserId"/>
+			<Field Name="UpdateDate" Description="更新时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="UpdateDate" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="Version" Description="数据版本" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="CompanyId" Description="付费的客户公司Id" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="CompanyName" Description="付费的客户公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
+			<Field Name="Remarks" Description="备注" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="Remarks" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
-      <Field Name="Day" Description="每天标准工时" DbType="int" PSize="" SSize="" DefaultValue="8" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="Week" Description="每周工作时间" DbType="int" PSize="" SSize="" DefaultValue="5" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="Month" Description="每月工作时间" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="21.75" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="AttendanceMode" Description="考勤统计方式" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="AttendanceMode" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emAttendanceMode" Description="">
-          <ValidValue Name="NaturalMonth" Value="N" Description="按自然月"/>
-          <ValidValue Name="Agile" Value="A" Description="灵活配置"/>
-        </ValidDataType>
-      </Field>
-      <Field Name="StartDate" Description="计薪开始日期" DbType="int" PSize="" SSize="" DefaultValue="25" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="EndDate" Description="计薪结束日期" DbType="int" PSize="" SSize="" DefaultValue="26" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="EndDateBelong" Description="计薪结束日期归属" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="EndDateBelong" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
-        <ValidDataType Name="emEndDateBelong" Description="">
-          <ValidValue Name="LastMonth" Value="L" Description="归属上一月"/>
-          <ValidValue Name="NextMonth" Value="N" Description="归属下一月"/>
-        </ValidDataType>
-      </Field>
-      <Field Name="SickLeave" Description="病假代码" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="PersonalLeave" Description="事假代码" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="Annualeave" Description="年假代码" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="Familyleave" Description="亲情假代码" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="AboutUs" Description="关于我们链接" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="ExtendToDate" Description="年假延长至日期" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="CumulIsClear" Description="累计是否清除" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="CumulIsClear" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emYesOrNo" Description="">
-          <ValidValue Name="Yes" Value="Y" Description="是"/>
-          <ValidValue Name="No" Value="N" Description="否"/>
-        </ValidDataType>
-      </Field>
-      <Field Name="CumulClearMonth" Description="累计清除月份" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="01" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="SRDefaultOrgCode" Description="薪资报销单默认部门编码" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="OrganizationName" Description="薪资报销单默认部门名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="SRDefaultOrgCode"  RightField="Code"/>
-
-      <Field Name="CollDefaultOrgCode" Description="收款单默认部门编码" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="CollDefaultOrgName" Description="收款单默认部门名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="CollDefaultOrgCode"  RightField="Code"/>
-      
-      <!--加班倒休初始设置字段，ChangeShiftsCountEveryMonth：每月可以申请加班倒休的次数，ChangeShiftsExtendUseMonth：加班倒休可以延期使用的月份数,以自然月为基本单位。eg:1 ,本月跟下月可用，2,本月、下月、下下月可用-->
-      <Field Name="ChangeShiftsCountEveryMonth" Description="每月加班倒休次数" DbType="int" PSize="" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="ChangeShiftsExtendUseMonth" Description="加班倒休延长使用月份" DbType="int" PSize="" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-
-      <Field Name="PaymentInnerSettle" Description="付款功能只用于内部结算" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="PaymentInnerSettle" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emYesOrNo" Description="">
-          <ValidValue Name="Yes" Value="Y" Description="是"/>
-          <ValidValue Name="No" Value="N" Description="否"/>
-        </ValidDataType>
-      </Field>
-
-    </Table>
-  </TableStructure>
-  <ObjectStructure>
-    <Object ObjectType="MasterData" ObjectCode="Initialize" ObjectName="初始化" TableName="Initialize" NameSpace="Initialize" IsLog="Yes">
-    </Object>
-  </ObjectStructure>
+			<Field Name="InitKey" Description="关键值" DbType="nvarchar(200)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="InitValue" Description="关键值" DbType="nvarchar(200)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="Content" Description="描述" DbType="nvarchar(200)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+		</Table>
+	</TableStructure>
+	<ObjectStructure>
+		<Object ObjectType="MasterData" ObjectCode="Initialize" ObjectName="初始化配置" TableName="Initialize" NameSpace="Initialize" IsLog="Yes">
+			<ChildTables>
+			</ChildTables>
+		</Object>
+	</ObjectStructure>
 </DataStructure>

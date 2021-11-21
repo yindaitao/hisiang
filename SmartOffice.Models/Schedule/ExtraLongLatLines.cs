@@ -7,12 +7,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 其他打卡位置经纬度集合
+    /// 打卡位置集合
     /// </summary>
     public class ExtraLongLatLines : BusinessObjectListBase<ISchedule, ExtraLongLatLine>, IExtraLongLatLines
     {
         /// <summary>
-        /// 其他打卡位置经纬度集合构造函数
+        /// 打卡位置集合构造函数
         /// </summary>
         public ExtraLongLatLines(ISchedule parent)
             : base(parent)

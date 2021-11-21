@@ -1,6 +1,4 @@
-﻿using SmartOffice.BusinessLogic;
-using SmartOffice.Models;
-using MagicBox.Common.WebApi;
+﻿using MagicBox.Common.WebApi;
 using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
@@ -14,6 +12,8 @@ using MagicBox.Controllers;
 using static MagicBox.Controllers.UploadController;
 using System.IO;
 using MagicBox.BusinessLogic;
+using SmartOffice.Models;
+using SmartOffice.BusinessLogic;
 
 namespace SmartOffice.Controllers
 {

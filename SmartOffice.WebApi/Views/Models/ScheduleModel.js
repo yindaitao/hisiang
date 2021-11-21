@@ -17,7 +17,7 @@ define([], function () {
 		//Model状态
 		myModel.Status = ko.observable(false);
 		
-		//排班管理-人员
+		//打卡人员
 		myModel.ScheduleLine = function (entity) {
 			var self = this;
 			
@@ -225,7 +225,7 @@ define([], function () {
 			/***************************************************************************/
 		};
 		
-		//其他打卡位置经纬度
+		//打卡位置
 		myModel.ExtraLongLatLine = function (entity) {
 			var self = this;
 			
@@ -366,6 +366,502 @@ define([], function () {
 					}
 				}
 			}, self.LimitRadius);
+			
+			//考勤依据
+			self.AttendanceAccording = ko.observable(entity.AttendanceAccording);
+			self.AttendanceAccording.subscribe(function (oldValue) {
+				//todo
+			}, self.AttendanceAccording, "beforeChange");
+			self.AttendanceAccording.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AttendanceAccording);
+			
+			//WifiMac地址
+			self.WifiMac = ko.observable(entity.WifiMac);
+			self.WifiMac.subscribe(function (oldValue) {
+				//todo
+			}, self.WifiMac, "beforeChange");
+			self.WifiMac.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.WifiMac);
+					
+			//UI状态
+			self.UIStatus = ko.observable(entity.UIStatus);
+            self.UIStatus.subscribe(function (oldValue) {
+                //todo
+            }, self.UIStatus, "beforeChange");
+            self.UIStatus.subscribe(function (newValue) {
+                if (newValue === "Original") {
+					self.Status(false);
+                    myModel.Status(false);
+                }
+                else {
+					self.Status(true);
+                    myModel.Status(true);
+                }
+            }, self.UIStatus);
+
+			/***************************************************************************/
+			
+			/***************************************************************************/
+		};
+		
+		//工作时间
+		myModel.ScheduleWorkLine = function (entity) {
+			var self = this;
+			
+			self.Status = ko.observable(false);
+
+			
+			//排班编码
+			self.ScheduleCode = ko.observable(entity.ScheduleCode);
+			self.ScheduleCode.subscribe(function (oldValue) {
+				//todo
+			}, self.ScheduleCode, "beforeChange");
+			self.ScheduleCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ScheduleCode);
+			
+			//行号
+			self.LineNum = ko.observable(entity.LineNum);
+			self.LineNum.subscribe(function (oldValue) {
+				//todo
+			}, self.LineNum, "beforeChange");
+			self.LineNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.LineNum);
+			
+			//顺序号
+			self.VisibleOrder = ko.observable(entity.VisibleOrder);
+			self.VisibleOrder.subscribe(function (oldValue) {
+				//todo
+			}, self.VisibleOrder, "beforeChange");
+			self.VisibleOrder.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VisibleOrder);
+			
+			//对象
+			self.ObjectType = ko.observable(entity.ObjectType);
+			self.ObjectType.subscribe(function (oldValue) {
+				//todo
+			}, self.ObjectType, "beforeChange");
+			self.ObjectType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ObjectType);
+			
+			//数据版本
+			self.Version = ko.observable(entity.Version);
+			self.Version.subscribe(function (oldValue) {
+				//todo
+			}, self.Version, "beforeChange");
+			self.Version.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Version);
+			
+			//备注
+			self.Remarks = ko.observable(entity.Remarks);
+			self.Remarks.subscribe(function (oldValue) {
+				//todo
+			}, self.Remarks, "beforeChange");
+			self.Remarks.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Remarks);
+			
+			//工作日
+			self.WeekDay = ko.observable(entity.WeekDay);
+			self.WeekDay.subscribe(function (oldValue) {
+				//todo
+			}, self.WeekDay, "beforeChange");
+			self.WeekDay.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.WeekDay);
+			
+			//弹性上下班
+			self.Flexible = ko.observable(entity.Flexible);
+			self.Flexible.subscribe(function (oldValue) {
+				//todo
+			}, self.Flexible, "beforeChange");
+			self.Flexible.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Flexible);
+			
+			//上下班时间前后浮动
+			self.FlexibleTime = ko.observable(entity.FlexibleTime);
+			self.FlexibleTime.subscribe(function (oldValue) {
+				//todo
+			}, self.FlexibleTime, "beforeChange");
+			self.FlexibleTime.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.FlexibleTime);
+			
+			//标准上班时间
+			self.WorkOnTime = ko.observable(entity.WorkOnTime);
+			self.WorkOnTime.subscribe(function (oldValue) {
+				//todo
+			}, self.WorkOnTime, "beforeChange");
+			self.WorkOnTime.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.WorkOnTime);
+			
+			//工作制
+			self.WorkTimeType = ko.observable(entity.WorkTimeType);
+			self.WorkTimeType.subscribe(function (oldValue) {
+				//todo
+			}, self.WorkTimeType, "beforeChange");
+			self.WorkTimeType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.WorkTimeType);
+			
+			//标准下班时间
+			self.WorkOffTime = ko.observable(entity.WorkOffTime);
+			self.WorkOffTime.subscribe(function (oldValue) {
+				//todo
+			}, self.WorkOffTime, "beforeChange");
+			self.WorkOffTime.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.WorkOffTime);
+			
+			//最早打卡时间
+			self.EarliestCheckInTime = ko.observable(entity.EarliestCheckInTime);
+			self.EarliestCheckInTime.subscribe(function (oldValue) {
+				//todo
+			}, self.EarliestCheckInTime, "beforeChange");
+			self.EarliestCheckInTime.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EarliestCheckInTime);
+			
+			//工作制
+			self.CheckInTimeType = ko.observable(entity.CheckInTimeType);
+			self.CheckInTimeType.subscribe(function (oldValue) {
+				//todo
+			}, self.CheckInTimeType, "beforeChange");
+			self.CheckInTimeType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CheckInTimeType);
+			
+			//最晚打卡时间
+			self.LatestCheckInTime = ko.observable(entity.LatestCheckInTime);
+			self.LatestCheckInTime.subscribe(function (oldValue) {
+				//todo
+			}, self.LatestCheckInTime, "beforeChange");
+			self.LatestCheckInTime.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.LatestCheckInTime);
+					
+			//UI状态
+			self.UIStatus = ko.observable(entity.UIStatus);
+            self.UIStatus.subscribe(function (oldValue) {
+                //todo
+            }, self.UIStatus, "beforeChange");
+            self.UIStatus.subscribe(function (newValue) {
+                if (newValue === "Original") {
+					self.Status(false);
+                    myModel.Status(false);
+                }
+                else {
+					self.Status(true);
+                    myModel.Status(true);
+                }
+            }, self.UIStatus);
+
+			/***************************************************************************/
+			
+			//上班休息时间 - 集合
+			self.ScheduleRestLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.ScheduleRestLines, myModel.ScheduleRestLine));
+			self.ScheduleRestLines.subscribe(function (oldValue) {
+				//todo
+			}, self.ScheduleRestLines, "beforeChange");
+			self.ScheduleRestLines.subscribe(function (newValue) {
+                for (var i in newValue) {
+                    var line = newValue[i];
+                    if (line.Status() === true || line.UIStatus() !== "Original") {
+                        if (self.UIStatus() !== undefined) {
+                            if (self.UIStatus() === "Original") {
+                                self.UIStatus("Modify");
+                                self.Status(true);
+                                myModel.Status(true);
+                            }
+                        }
+                    }
+                }
+			}, self.ScheduleRestLines);
+			
+			/***************************************************************************/
+		};
+		
+		//上班休息时间
+		myModel.ScheduleRestLine = function (entity) {
+			var self = this;
+			
+			self.Status = ko.observable(false);
+
+			
+			//排班编码
+			self.ScheduleCode = ko.observable(entity.ScheduleCode);
+			self.ScheduleCode.subscribe(function (oldValue) {
+				//todo
+			}, self.ScheduleCode, "beforeChange");
+			self.ScheduleCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ScheduleCode);
+			
+			//工作时间
+			self.ParentLineNum = ko.observable(entity.ParentLineNum);
+			self.ParentLineNum.subscribe(function (oldValue) {
+				//todo
+			}, self.ParentLineNum, "beforeChange");
+			self.ParentLineNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ParentLineNum);
+			
+			//行号
+			self.LineNum = ko.observable(entity.LineNum);
+			self.LineNum.subscribe(function (oldValue) {
+				//todo
+			}, self.LineNum, "beforeChange");
+			self.LineNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.LineNum);
+			
+			//顺序号
+			self.VisibleOrder = ko.observable(entity.VisibleOrder);
+			self.VisibleOrder.subscribe(function (oldValue) {
+				//todo
+			}, self.VisibleOrder, "beforeChange");
+			self.VisibleOrder.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VisibleOrder);
+			
+			//对象
+			self.ObjectType = ko.observable(entity.ObjectType);
+			self.ObjectType.subscribe(function (oldValue) {
+				//todo
+			}, self.ObjectType, "beforeChange");
+			self.ObjectType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ObjectType);
+			
+			//数据版本
+			self.Version = ko.observable(entity.Version);
+			self.Version.subscribe(function (oldValue) {
+				//todo
+			}, self.Version, "beforeChange");
+			self.Version.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Version);
+			
+			//备注
+			self.Remarks = ko.observable(entity.Remarks);
+			self.Remarks.subscribe(function (oldValue) {
+				//todo
+			}, self.Remarks, "beforeChange");
+			self.Remarks.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Remarks);
+			
+			//工作制
+			self.RestStartTimeType = ko.observable(entity.RestStartTimeType);
+			self.RestStartTimeType.subscribe(function (oldValue) {
+				//todo
+			}, self.RestStartTimeType, "beforeChange");
+			self.RestStartTimeType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.RestStartTimeType);
+			
+			//开始时间
+			self.RestStartTime = ko.observable(entity.RestStartTime);
+			self.RestStartTime.subscribe(function (oldValue) {
+				//todo
+			}, self.RestStartTime, "beforeChange");
+			self.RestStartTime.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.RestStartTime);
+			
+			//工作制
+			self.RestEndTimeType = ko.observable(entity.RestEndTimeType);
+			self.RestEndTimeType.subscribe(function (oldValue) {
+				//todo
+			}, self.RestEndTimeType, "beforeChange");
+			self.RestEndTimeType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.RestEndTimeType);
+			
+			//结束时间
+			self.RestEndTime = ko.observable(entity.RestEndTime);
+			self.RestEndTime.subscribe(function (oldValue) {
+				//todo
+			}, self.RestEndTime, "beforeChange");
+			self.RestEndTime.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.RestEndTime);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -650,336 +1146,6 @@ define([], function () {
 					}
 				}
 			}, self.ScheduleName);
-			
-			//排班生效日期
-			self.StartValidDate = ko.observable(entity.StartValidDate);
-			self.StartValidDate.subscribe(function (oldValue) {
-				//todo
-			}, self.StartValidDate, "beforeChange");
-			self.StartValidDate.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.StartValidDate);
-			
-			//排班结束日期
-			self.EndValidDate = ko.observable(entity.EndValidDate);
-			self.EndValidDate.subscribe(function (oldValue) {
-				//todo
-			}, self.EndValidDate, "beforeChange");
-			self.EndValidDate.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.EndValidDate);
-			
-			//微信上班前提醒时间
-			self.BeforeWork = ko.observable(entity.BeforeWork);
-			self.BeforeWork.subscribe(function (oldValue) {
-				//todo
-			}, self.BeforeWork, "beforeChange");
-			self.BeforeWork.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.BeforeWork);
-			
-			//微信下班后提醒时间
-			self.AfterWork = ko.observable(entity.AfterWork);
-			self.AfterWork.subscribe(function (oldValue) {
-				//todo
-			}, self.AfterWork, "beforeChange");
-			self.AfterWork.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.AfterWork);
-			
-			//弹性工作制
-			self.WorkType = ko.observable(entity.WorkType);
-			self.WorkType.subscribe(function (oldValue) {
-				//todo
-			}, self.WorkType, "beforeChange");
-			self.WorkType.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.WorkType);
-			
-			//每天标准工时
-			self.Day = ko.observable(entity.Day);
-			self.Day.subscribe(function (oldValue) {
-				//todo
-			}, self.Day, "beforeChange");
-			self.Day.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Day);
-			
-			//每周工作时间
-			self.Week = ko.observable(entity.Week);
-			self.Week.subscribe(function (oldValue) {
-				//todo
-			}, self.Week, "beforeChange");
-			self.Week.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Week);
-			
-			//每月工作时间
-			self.Month = ko.observable(entity.Month);
-			self.Month.subscribe(function (oldValue) {
-				//todo
-			}, self.Month, "beforeChange");
-			self.Month.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Month);
-			
-			//第一段最早上班时间
-			self.FirstEarliestOnTime = ko.observable(entity.FirstEarliestOnTime);
-			self.FirstEarliestOnTime.subscribe(function (oldValue) {
-				//todo
-			}, self.FirstEarliestOnTime, "beforeChange");
-			self.FirstEarliestOnTime.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.FirstEarliestOnTime);
-			
-			//第一段标准上班时间
-			self.FirstOnTime = ko.observable(entity.FirstOnTime);
-			self.FirstOnTime.subscribe(function (oldValue) {
-				//todo
-			}, self.FirstOnTime, "beforeChange");
-			self.FirstOnTime.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.FirstOnTime);
-			
-			//第一段最晚上班时间
-			self.FirstLatestOnTime = ko.observable(entity.FirstLatestOnTime);
-			self.FirstLatestOnTime.subscribe(function (oldValue) {
-				//todo
-			}, self.FirstLatestOnTime, "beforeChange");
-			self.FirstLatestOnTime.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.FirstLatestOnTime);
-			
-			//第一段标准下班时间
-			self.FirstOffTime = ko.observable(entity.FirstOffTime);
-			self.FirstOffTime.subscribe(function (oldValue) {
-				//todo
-			}, self.FirstOffTime, "beforeChange");
-			self.FirstOffTime.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.FirstOffTime);
-			
-			//第二段标准上班时间
-			self.SecondOnTime = ko.observable(entity.SecondOnTime);
-			self.SecondOnTime.subscribe(function (oldValue) {
-				//todo
-			}, self.SecondOnTime, "beforeChange");
-			self.SecondOnTime.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.SecondOnTime);
-			
-			//第二段最早下班时间
-			self.SecondEarliestOffTime = ko.observable(entity.SecondEarliestOffTime);
-			self.SecondEarliestOffTime.subscribe(function (oldValue) {
-				//todo
-			}, self.SecondEarliestOffTime, "beforeChange");
-			self.SecondEarliestOffTime.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.SecondEarliestOffTime);
-			
-			//第二段标准下班时间
-			self.SecondOffTime = ko.observable(entity.SecondOffTime);
-			self.SecondOffTime.subscribe(function (oldValue) {
-				//todo
-			}, self.SecondOffTime, "beforeChange");
-			self.SecondOffTime.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.SecondOffTime);
-			
-			//第二段最晚下班时间
-			self.SecondLatestOffTime = ko.observable(entity.SecondLatestOffTime);
-			self.SecondLatestOffTime.subscribe(function (oldValue) {
-				//todo
-			}, self.SecondLatestOffTime, "beforeChange");
-			self.SecondLatestOffTime.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.SecondLatestOffTime);
-			
-			//考勤依据
-			self.AttendanceAccording = ko.observable(entity.AttendanceAccording);
-			self.AttendanceAccording.subscribe(function (oldValue) {
-				//todo
-			}, self.AttendanceAccording, "beforeChange");
-			self.AttendanceAccording.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.AttendanceAccording);
-			
-			//WifiMac地址
-			self.WifiMac = ko.observable(entity.WifiMac);
-			self.WifiMac.subscribe(function (oldValue) {
-				//todo
-			}, self.WifiMac, "beforeChange");
-			self.WifiMac.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.WifiMac);
-			
-			//经度
-			self.Longitude = ko.observable(entity.Longitude);
-			self.Longitude.subscribe(function (oldValue) {
-				//todo
-			}, self.Longitude, "beforeChange");
-			self.Longitude.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Longitude);
-			
-			//纬度
-			self.Latitude = ko.observable(entity.Latitude);
-			self.Latitude.subscribe(function (oldValue) {
-				//todo
-			}, self.Latitude, "beforeChange");
-			self.Latitude.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Latitude);
-			
-			//限制半径
-			self.LimitRadius = ko.observable(entity.LimitRadius);
-			self.LimitRadius.subscribe(function (oldValue) {
-				//todo
-			}, self.LimitRadius, "beforeChange");
-			self.LimitRadius.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.LimitRadius);
-			
-			//是否其他经纬度打卡
-			self.IsExtraLongLat = ko.observable(entity.IsExtraLongLat);
-			self.IsExtraLongLat.subscribe(function (oldValue) {
-				//todo
-			}, self.IsExtraLongLat, "beforeChange");
-			self.IsExtraLongLat.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.IsExtraLongLat);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -999,7 +1165,7 @@ define([], function () {
 
 			/***************************************************************************/
 			
-			//排班管理-人员 - 集合
+			//打卡人员 - 集合
 			self.ScheduleLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.ScheduleLines, myModel.ScheduleLine));
 			self.ScheduleLines.subscribe(function (oldValue) {
 				//todo
@@ -1019,7 +1185,7 @@ define([], function () {
                 }
 			}, self.ScheduleLines);
 			
-			//其他打卡位置经纬度 - 集合
+			//打卡位置 - 集合
 			self.ExtraLongLatLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.ExtraLongLatLines, myModel.ExtraLongLatLine));
 			self.ExtraLongLatLines.subscribe(function (oldValue) {
 				//todo
@@ -1038,6 +1204,26 @@ define([], function () {
                     }
                 }
 			}, self.ExtraLongLatLines);
+			
+			//工作时间 - 集合
+			self.ScheduleWorkLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.ScheduleWorkLines, myModel.ScheduleWorkLine));
+			self.ScheduleWorkLines.subscribe(function (oldValue) {
+				//todo
+			}, self.ScheduleWorkLines, "beforeChange");
+			self.ScheduleWorkLines.subscribe(function (newValue) {
+                for (var i in newValue) {
+                    var line = newValue[i];
+                    if (line.Status() === true || line.UIStatus() !== "Original") {
+                        if (self.UIStatus() !== undefined) {
+                            if (self.UIStatus() === "Original") {
+                                self.UIStatus("Modify");
+                                self.Status(true);
+                                myModel.Status(true);
+                            }
+                        }
+                    }
+                }
+			}, self.ScheduleWorkLines);
 			
 			/***************************************************************************/
 		};

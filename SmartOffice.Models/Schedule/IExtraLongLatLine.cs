@@ -5,7 +5,7 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 其他打卡位置经纬度
+    /// 打卡位置
     /// </summary>
     public interface IExtraLongLatLine : IBusinessObjectBase , IMasterDataLine
     {
@@ -30,6 +30,16 @@ namespace SmartOffice.Models
         /// 限制半径
         /// </summary>
         System.Decimal?  LimitRadius { get; set; }
+        
+        /// <summary>
+        /// 考勤依据
+        /// </summary>
+        Enumerator.emAttendanceAccording?  AttendanceAccording { get; set; }
+        
+        /// <summary>
+        /// WifiMac地址
+        /// </summary>
+        System.String  WifiMac { get; set; }
         
         #endregion
         #region Collection

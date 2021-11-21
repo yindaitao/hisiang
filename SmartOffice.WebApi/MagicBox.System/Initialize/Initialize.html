@@ -9,118 +9,49 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">系统配置</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">洲/地区</h4>
                 </div>
                 <div class="viewform-body">
-                    <div class="Simple-frame">
+                    <div class="InitializeList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,newEvent:newEvent
+                                            ,deleteEvent:deleteEvent
+                                            ,searchEvent:searchEvent
+                                            ,isSave:isSave
+                                            ,saveEvent:saveEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
+                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
+                        <hr>
+
                         <div class="row">
-                            <div class="col-sm-2">
-                                <label class="control-label">每天标准工时</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="input-class">
-                                    <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="每天标准工时" data-bind="value:initModel.Day,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <label class="control-label">每周工作时间</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="input-class">
-                                    <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="每周工作时间" data-bind="value:initModel.Day,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <label class="control-label">每月工作时间</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="input-class">
-                                    <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="每月工作时间" data-bind="value:initModel.Day,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <label class="control-label">每天标准工时</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="input-class">
-                                    <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="每天标准工时" data-bind="value:initModel.Day,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <label class="control-label">每天标准工时</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="input-class">
-                                    <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="每天标准工时" data-bind="value:initModel.Day,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <label class="control-label">每天标准工时</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="input-class">
-                                    <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="每天标准工时" data-bind="value:initModel.Day,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <label class="control-label">每天标准工时</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="input-class">
-                                    <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="每天标准工时" data-bind="value:initModel.Day,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <label class="control-label">每天标准工时</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="input-class">
-                                    <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="每天标准工时" data-bind="value:initModel.Day,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <label class="control-label">每天标准工时</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="input-class">
-                                    <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="每天标准工时" data-bind="value:initModel.Day,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <label class="control-label">每天标准工时</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="input-class">
-                                    <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="每天标准工时" data-bind="value:initModel.Day,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <label class="control-label">每天标准工时</label>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="input-class">
-                                    <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="每天标准工时" data-bind="value:initModel.Day,valueUpdate:'afterkeydown'" />
-                                </div>
+                            <div id="HtmlStringTemplate-gridview" class="InitializeList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="120" data-field="InitKey">代码</th>
+                                            <th width="200" data-field="InitValue">名称</th>
+                                            <th width="400" data-field="Content">描述</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:InitializeList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <td width="120">
+                                                <input type="text" placeholder="代码" class="form-control input-sm"
+                                                       data-bind="value:InitKey,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
+                                            </td>
+                                            <td width="200">
+                                                <input type="text" placeholder="名字" class="form-control input-sm"
+                                                       data-bind="value:InitValue,valueUpdate: 'afterkeydown'">
+                                            </td>
+                                            <td width="400">
+                                                <input type="text" placeholder="描述" class="form-control input-sm"
+                                                       data-bind="value:Content,valueUpdate: 'afterkeydown'">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>

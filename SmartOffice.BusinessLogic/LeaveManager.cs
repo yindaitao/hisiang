@@ -5,6 +5,7 @@ using MagicBox.Log;
 using MagicBox.Models;
 using SmartOffice.Models;
 using System;
+using System.Linq;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -136,18 +137,18 @@ namespace SmartOffice.BusinessLogic
                             initCon.FieldName = "Activated";
                             initCon.Operation = emOperateSymbol.EQUAL;
                             initCon.ConditionValue = "Y";
-                            var retInit = parser.Search<Initialize>(initCri);
+                            var retInit = parser.Search<IInitialize>(initCri);
                             if (!retInit.ResultFlag)
                             {
                                 throw new Exception("查询系统初始化表异常，" + retInit.ResultMessage.ToString());
                             }
-                            var initEntity = retInit.BusinessObjects[0];
-                            if (initEntity == null || string.IsNullOrEmpty(initEntity.Day.ToString()) || initEntity.Day <= 0)
+                            var init = retInit.BusinessObjects.Where(key => key.InitKey == "Day").FirstOrDefault();
+                            if (init == null)
                             {
                                 throw new Exception("初始表中每天工作时长数据异常");
                             }
                             #endregion
-
+                            var day = Convert.ToDecimal(init.InitValue);
                             #region 累加假期剩余量,先查询，更新数据再保存
                             cri = new Criteria();
                             con = cri.Conditions.New();
@@ -190,11 +191,11 @@ namespace SmartOffice.BusinessLogic
                             }
                             if (__RSHTEntity.UnitText == Enumerator.emUnitText.Hour && entity.LeaveHoursText == Enumerator.emLeaveDate.Day)
                             {
-                                __RSHTEntity.RemainNum = __RSHTEntity.RemainNum + entity.LeaveHours * initEntity.Day;
+                                __RSHTEntity.RemainNum = __RSHTEntity.RemainNum + entity.LeaveHours * day;
                             }
                             if (__RSHTEntity.UnitText == Enumerator.emUnitText.Day && entity.LeaveHoursText == Enumerator.emLeaveDate.Hour)
                             {
-                                __RSHTEntity.RemainNum = __RSHTEntity.RemainNum + entity.LeaveHours / initEntity.Day;
+                                __RSHTEntity.RemainNum = __RSHTEntity.RemainNum + entity.LeaveHours / day;
                             }
                             __RSHTEntity.UIStatus = Enumerator.emUIStatus.Modify;
                             var retInfoRSHT = parser.Save<RemainSalaryHolidayLog>(__RSHTEntity);

@@ -187,231 +187,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 排班生效日期
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "StartValidDate", DbType = typeof(DateTime))]
-        public System.DateTime? StartValidDate
-        {
-            get { return this.GetPropertyValue<System.DateTime?>("StartValidDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("StartValidDate", value); }
-        }
-        
-        /// <summary>
-        /// 排班结束日期
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "EndValidDate", DbType = typeof(DateTime))]
-        public System.DateTime? EndValidDate
-        {
-            get { return this.GetPropertyValue<System.DateTime?>("EndValidDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("EndValidDate", value); }
-        }
-        
-        /// <summary>
-        /// 微信上班前提醒时间
-        /// </summary>
-        [PropertyMapping(FieldName = "BeforeWork", DbType = typeof(Int32))]
-        public System.Int32? BeforeWork
-        {
-            get { return this.GetPropertyValue<System.Int32?>("BeforeWork"); }
-            set { this.SetPropertyValue<System.Int32?>("BeforeWork", value); }
-        }
-        
-        /// <summary>
-        /// 微信下班后提醒时间
-        /// </summary>
-        [PropertyMapping(FieldName = "AfterWork", DbType = typeof(Int32))]
-        public System.Int32? AfterWork
-        {
-            get { return this.GetPropertyValue<System.Int32?>("AfterWork"); }
-            set { this.SetPropertyValue<System.Int32?>("AfterWork", value); }
-        }
-        
-        /// <summary>
-        /// 弹性工作制
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "WorkType", DbType = typeof(String), DefaultValue = "1")]
-        public Enumerator.emWorkType WorkType
-        {
-            get { return this.GetPropertyValue<Enumerator.emWorkType>("WorkType"); }
-            set { this.SetPropertyValue<Enumerator.emWorkType>("WorkType", value); }
-        }
-        
-        /// <summary>
-        /// 每天标准工时
-        /// </summary>
-        [PropertyMapping(FieldName = "Day", DbType = typeof(Decimal), DefaultValue = "8")]
-        public System.Decimal Day
-        {
-            get { return this.GetPropertyValue<System.Decimal>("Day"); }
-            set { this.SetPropertyValue<System.Decimal>("Day", value); }
-        }
-        
-        /// <summary>
-        /// 每周工作时间
-        /// </summary>
-        [PropertyMapping(FieldName = "Week", DbType = typeof(Decimal), DefaultValue = "5")]
-        public System.Decimal Week
-        {
-            get { return this.GetPropertyValue<System.Decimal>("Week"); }
-            set { this.SetPropertyValue<System.Decimal>("Week", value); }
-        }
-        
-        /// <summary>
-        /// 每月工作时间
-        /// </summary>
-        [PropertyMapping(FieldName = "Month", DbType = typeof(Decimal), DefaultValue = "21.75")]
-        public System.Decimal Month
-        {
-            get { return this.GetPropertyValue<System.Decimal>("Month"); }
-            set { this.SetPropertyValue<System.Decimal>("Month", value); }
-        }
-        
-        /// <summary>
-        /// 第一段最早上班时间
-        /// </summary>
-        [PropertyMapping(FieldName = "FirstEarliestOnTime", DbType = typeof(String))]
-        public System.String FirstEarliestOnTime
-        {
-            get { return this.GetPropertyValue<System.String>("FirstEarliestOnTime"); }
-            set { this.SetPropertyValue<System.String>("FirstEarliestOnTime", value); }
-        }
-        
-        /// <summary>
-        /// 第一段标准上班时间
-        /// </summary>
-        [PropertyMapping(FieldName = "FirstOnTime", DbType = typeof(String))]
-        public System.String FirstOnTime
-        {
-            get { return this.GetPropertyValue<System.String>("FirstOnTime"); }
-            set { this.SetPropertyValue<System.String>("FirstOnTime", value); }
-        }
-        
-        /// <summary>
-        /// 第一段最晚上班时间
-        /// </summary>
-        [PropertyMapping(FieldName = "FirstLatestOnTime", DbType = typeof(String))]
-        public System.String FirstLatestOnTime
-        {
-            get { return this.GetPropertyValue<System.String>("FirstLatestOnTime"); }
-            set { this.SetPropertyValue<System.String>("FirstLatestOnTime", value); }
-        }
-        
-        /// <summary>
-        /// 第一段标准下班时间
-        /// </summary>
-        [PropertyMapping(FieldName = "FirstOffTime", DbType = typeof(String))]
-        public System.String FirstOffTime
-        {
-            get { return this.GetPropertyValue<System.String>("FirstOffTime"); }
-            set { this.SetPropertyValue<System.String>("FirstOffTime", value); }
-        }
-        
-        /// <summary>
-        /// 第二段标准上班时间
-        /// </summary>
-        [PropertyMapping(FieldName = "SecondOnTime", DbType = typeof(String))]
-        public System.String SecondOnTime
-        {
-            get { return this.GetPropertyValue<System.String>("SecondOnTime"); }
-            set { this.SetPropertyValue<System.String>("SecondOnTime", value); }
-        }
-        
-        /// <summary>
-        /// 第二段最早下班时间
-        /// </summary>
-        [PropertyMapping(FieldName = "SecondEarliestOffTime", DbType = typeof(String))]
-        public System.String SecondEarliestOffTime
-        {
-            get { return this.GetPropertyValue<System.String>("SecondEarliestOffTime"); }
-            set { this.SetPropertyValue<System.String>("SecondEarliestOffTime", value); }
-        }
-        
-        /// <summary>
-        /// 第二段标准下班时间
-        /// </summary>
-        [PropertyMapping(FieldName = "SecondOffTime", DbType = typeof(String))]
-        public System.String SecondOffTime
-        {
-            get { return this.GetPropertyValue<System.String>("SecondOffTime"); }
-            set { this.SetPropertyValue<System.String>("SecondOffTime", value); }
-        }
-        
-        /// <summary>
-        /// 第二段最晚下班时间
-        /// </summary>
-        [PropertyMapping(FieldName = "SecondLatestOffTime", DbType = typeof(String))]
-        public System.String SecondLatestOffTime
-        {
-            get { return this.GetPropertyValue<System.String>("SecondLatestOffTime"); }
-            set { this.SetPropertyValue<System.String>("SecondLatestOffTime", value); }
-        }
-        
-        /// <summary>
-        /// 考勤依据
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "AttendanceAccording", DbType = typeof(String))]
-        public Enumerator.emAttendanceAccording? AttendanceAccording
-        {
-            get { return this.GetPropertyValue<Enumerator.emAttendanceAccording?>("AttendanceAccording"); }
-            set { this.SetPropertyValue<Enumerator.emAttendanceAccording?>("AttendanceAccording", value); }
-        }
-        
-        /// <summary>
-        /// WifiMac地址
-        /// </summary>
-        [PropertyMapping(FieldName = "WifiMac", DbType = typeof(String))]
-        public System.String WifiMac
-        {
-            get { return this.GetPropertyValue<System.String>("WifiMac"); }
-            set { this.SetPropertyValue<System.String>("WifiMac", value); }
-        }
-        
-        /// <summary>
-        /// 经度
-        /// </summary>
-        [PropertyMapping(FieldName = "Longitude", DbType = typeof(String))]
-        public System.String Longitude
-        {
-            get { return this.GetPropertyValue<System.String>("Longitude"); }
-            set { this.SetPropertyValue<System.String>("Longitude", value); }
-        }
-        
-        /// <summary>
-        /// 纬度
-        /// </summary>
-        [PropertyMapping(FieldName = "Latitude", DbType = typeof(String))]
-        public System.String Latitude
-        {
-            get { return this.GetPropertyValue<System.String>("Latitude"); }
-            set { this.SetPropertyValue<System.String>("Latitude", value); }
-        }
-        
-        /// <summary>
-        /// 限制半径
-        /// </summary>
-        [PropertyMapping(FieldName = "LimitRadius", DbType = typeof(Decimal))]
-        public System.Decimal? LimitRadius
-        {
-            get { return this.GetPropertyValue<System.Decimal?>("LimitRadius"); }
-            set { this.SetPropertyValue<System.Decimal?>("LimitRadius", value); }
-        }
-        
-        /// <summary>
-        /// 是否其他经纬度打卡
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "IsExtraLongLat", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo IsExtraLongLat
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsExtraLongLat"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsExtraLongLat", value); }
-        }
-        
-        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -460,22 +235,31 @@ namespace SmartOffice.Models
         #region Collection
         
         /// <summary>
-        /// 排班管理-人员集合
+        /// 打卡人员集合
         /// </summary>
         private IScheduleLines _ScheduleLines;
         /// <summary>
-        /// 排班管理-人员集合
+        /// 打卡人员集合
         /// </summary>
         public IScheduleLines ScheduleLines { get { return _ScheduleLines; } }
         
         /// <summary>
-        /// 其他打卡位置经纬度集合
+        /// 打卡位置集合
         /// </summary>
         private IExtraLongLatLines _ExtraLongLatLines;
         /// <summary>
-        /// 其他打卡位置经纬度集合
+        /// 打卡位置集合
         /// </summary>
         public IExtraLongLatLines ExtraLongLatLines { get { return _ExtraLongLatLines; } }
+        
+        /// <summary>
+        /// 工作时间集合
+        /// </summary>
+        private IScheduleWorkLines _ScheduleWorkLines;
+        /// <summary>
+        /// 工作时间集合
+        /// </summary>
+        public IScheduleWorkLines ScheduleWorkLines { get { return _ScheduleWorkLines; } }
         
         #endregion
         /// <summary>
@@ -489,6 +273,9 @@ namespace SmartOffice.Models
             
             _ExtraLongLatLines = new ExtraLongLatLines(this);            
             base.SetPropertyValue<IExtraLongLatLines>("ExtraLongLatLines", _ExtraLongLatLines);
+            
+            _ScheduleWorkLines = new ScheduleWorkLines(this);            
+            base.SetPropertyValue<IScheduleWorkLines>("ScheduleWorkLines", _ScheduleWorkLines);
             
             this.ObjectType = "Schedule";
         }

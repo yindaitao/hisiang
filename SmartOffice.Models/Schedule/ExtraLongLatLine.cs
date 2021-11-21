@@ -8,12 +8,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 其他打卡位置经纬度
+    /// 打卡位置
     /// </summary>
     public class ExtraLongLatLine : BusinessObjectBase, IExtraLongLatLine
     {
         /// <summary>
-        /// 其他打卡位置经纬度
+        /// 打卡位置
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
 		[PropertyMapping(PropertyType = true, TableName = "ExtraLongLatLine")]
@@ -114,6 +114,27 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 考勤依据
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "AttendanceAccording", DbType = typeof(String))]
+        public Enumerator.emAttendanceAccording? AttendanceAccording
+        {
+            get { return this.GetPropertyValue<Enumerator.emAttendanceAccording?>("AttendanceAccording"); }
+            set { this.SetPropertyValue<Enumerator.emAttendanceAccording?>("AttendanceAccording", value); }
+        }
+        
+        /// <summary>
+        /// WifiMac地址
+        /// </summary>
+        [PropertyMapping(FieldName = "WifiMac", DbType = typeof(String))]
+        public System.String WifiMac
+        {
+            get { return this.GetPropertyValue<System.String>("WifiMac"); }
+            set { this.SetPropertyValue<System.String>("WifiMac", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -163,7 +184,7 @@ namespace SmartOffice.Models
         
         #endregion
         /// <summary>
-        /// 其他打卡位置经纬度构造函数
+        /// 打卡位置构造函数
         /// </summary>
         public ExtraLongLatLine()
         {

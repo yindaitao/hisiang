@@ -1,5 +1,4 @@
 ﻿using MagicBox.WebApi;
-using MagicBox.Core;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -11,8 +10,6 @@ using System.Threading.Tasks;
 using System.Web.Http;
 using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
-using MagicBox.Models;
-using Microsoft.Owin.Security.Cookies;
 using SmartOffice.Models;
 
 namespace MagicBox.Controllers
@@ -21,14 +18,14 @@ namespace MagicBox.Controllers
     public class InitializeController : ApiControllerManager
     {
         /// <summary>
-        /// 获取条数
+        /// 获取数据
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
         ///[Zip]
-        [Route("api/Initialize/GetInitialize")]
         [HttpPost]
-        public WebApiResponse GetRecords(WebApiRequest request)
+        [Route("api/Initialize/GetRecords")]
+        public WebApiResponse GetRecordList(WebApiRequest request)
         {
             try
             {
@@ -42,20 +39,19 @@ namespace MagicBox.Controllers
         }
 
         /// <summary>
-        /// 保存数据
+        /// 保存
         /// </summary>
-        /// <param name="Initialize"></param>
-        /// <param name="CurrentUserId"></param>
+        /// <param name="Entity"></param>
         /// <returns></returns>
-
-        [Route("api/Initialize/Save")]
+        ///[Zip]
         [HttpPost]
-        public WebApiResponse Save(Initialize Entity)
+        [Route("api/Initialize/Save")]
+        public WebApiResponse Save(IList<Initialize> EntityList)
         {
             try
             {
-                InitializeManager manager = new InitializeManager();
-                return manager.Save(Entity, CurrentUserId);
+                var manager = new InitializeManager();
+                return manager.Save(EntityList, CurrentUserId);
             }
             catch (Exception ex)
             {

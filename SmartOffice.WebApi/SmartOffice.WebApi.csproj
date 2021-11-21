@@ -239,6 +239,9 @@
     <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorization.css" />
     <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorization.html" />
     <Content Include="MagicBox.System\DepBaseAuthorization\DepBaseAuthorizationViewModel.js" />
+    <Content Include="MagicBox.System\Initialize\Initialize.css" />
+    <Content Include="MagicBox.System\Initialize\Initialize.html" />
+    <Content Include="MagicBox.System\Initialize\InitializeViewModel.js" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecords.css" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecordsList.html" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecordsListModel.js" />
@@ -294,8 +297,6 @@
     <Content Include="MagicBox.System\Authorization\Authorization.css" />
     <Content Include="MagicBox.System\Authorization\Authorization.html" />
     <Content Include="MagicBox.System\Authorization\AuthorizationViewModel.js" />
-    <Content Include="MagicBox.System\Initialize\Initialize.html" />
-    <Content Include="MagicBox.System\Initialize\InitializeViewModel.js" />
     <Content Include="MagicBox.System\Menu\html\Menu.html" />
     <Content Include="MagicBox.System\Menu\js\MenuViewModel.js" />
     <Content Include="MagicBox.System\Models\MessageRecordsModel.js" />
@@ -1449,7 +1450,7 @@
       <Name>SmartOffice.BusinessLogic</Name>
     </ProjectReference>
     <ProjectReference Include="..\SmartOffice.Models\SmartOffice.Models.csproj">
-      <Project>{f706a2f5-de13-4519-abc5-7c2842ce2252}</Project>
+      <Project>{F706A2F5-DE13-4519-ABC5-7C2842CE2252}</Project>
       <Name>SmartOffice.Models</Name>
     </ProjectReference>
   </ItemGroup>

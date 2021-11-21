@@ -8,12 +8,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 初始化
+    /// 初始化配置
     /// </summary>
     public class Initialize : BusinessObjectBase, IInitialize
     {
         /// <summary>
-        /// 初始化
+        /// 初始化配置
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
 		[PropertyMapping(PropertyType = true, TableName = "Initialize")]
@@ -26,7 +26,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 对象
         /// </summary>
-        [PropertyMapping(FieldName = "ObjType", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "ObjType", DbType = typeof(String))]
         public System.String ObjectType
         {
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
@@ -119,7 +119,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsPrimary = true)]
         public System.String CompanyId
         {
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
@@ -147,227 +147,33 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 每天标准工时
+        /// 关键值
         /// </summary>
-        [PropertyMapping(FieldName = "Day", DbType = typeof(Int32), DefaultValue = "8")]
-        public System.Int32 Day
+        [PropertyMapping(FieldName = "InitKey", DbType = typeof(String), IsUnionKey = true)]
+        public System.String InitKey
         {
-            get { return this.GetPropertyValue<System.Int32>("Day"); }
-            set { this.SetPropertyValue<System.Int32>("Day", value); }
+            get { return this.GetPropertyValue<System.String>("InitKey"); }
+            set { this.SetPropertyValue<System.String>("InitKey", value); }
         }
         
         /// <summary>
-        /// 每周工作时间
+        /// 关键值
         /// </summary>
-        [PropertyMapping(FieldName = "Week", DbType = typeof(Int32), DefaultValue = "5")]
-        public System.Int32 Week
+        [PropertyMapping(FieldName = "InitValue", DbType = typeof(String))]
+        public System.String InitValue
         {
-            get { return this.GetPropertyValue<System.Int32>("Week"); }
-            set { this.SetPropertyValue<System.Int32>("Week", value); }
+            get { return this.GetPropertyValue<System.String>("InitValue"); }
+            set { this.SetPropertyValue<System.String>("InitValue", value); }
         }
         
         /// <summary>
-        /// 每月工作时间
+        /// 描述
         /// </summary>
-        [PropertyMapping(FieldName = "Month", DbType = typeof(Decimal), DefaultValue = "21.75")]
-        public System.Decimal Month
+        [PropertyMapping(FieldName = "Content", DbType = typeof(String))]
+        public System.String Content
         {
-            get { return this.GetPropertyValue<System.Decimal>("Month"); }
-            set { this.SetPropertyValue<System.Decimal>("Month", value); }
-        }
-        
-        /// <summary>
-        /// 考勤统计方式
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "AttendanceMode", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emAttendanceMode AttendanceMode
-        {
-            get { return this.GetPropertyValue<Enumerator.emAttendanceMode>("AttendanceMode"); }
-            set { this.SetPropertyValue<Enumerator.emAttendanceMode>("AttendanceMode", value); }
-        }
-        
-        /// <summary>
-        /// 计薪开始日期
-        /// </summary>
-        [PropertyMapping(FieldName = "StartDate", DbType = typeof(Int32), DefaultValue = "25")]
-        public System.Int32 StartDate
-        {
-            get { return this.GetPropertyValue<System.Int32>("StartDate"); }
-            set { this.SetPropertyValue<System.Int32>("StartDate", value); }
-        }
-        
-        /// <summary>
-        /// 计薪结束日期
-        /// </summary>
-        [PropertyMapping(FieldName = "EndDate", DbType = typeof(Int32), DefaultValue = "26")]
-        public System.Int32 EndDate
-        {
-            get { return this.GetPropertyValue<System.Int32>("EndDate"); }
-            set { this.SetPropertyValue<System.Int32>("EndDate", value); }
-        }
-        
-        /// <summary>
-        /// 计薪结束日期归属
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "EndDateBelong", DbType = typeof(String))]
-        public Enumerator.emEndDateBelong? EndDateBelong
-        {
-            get { return this.GetPropertyValue<Enumerator.emEndDateBelong?>("EndDateBelong"); }
-            set { this.SetPropertyValue<Enumerator.emEndDateBelong?>("EndDateBelong", value); }
-        }
-        
-        /// <summary>
-        /// 病假代码
-        /// </summary>
-        [PropertyMapping(FieldName = "SickLeave", DbType = typeof(String))]
-        public System.String SickLeave
-        {
-            get { return this.GetPropertyValue<System.String>("SickLeave"); }
-            set { this.SetPropertyValue<System.String>("SickLeave", value); }
-        }
-        
-        /// <summary>
-        /// 事假代码
-        /// </summary>
-        [PropertyMapping(FieldName = "PersonalLeave", DbType = typeof(String))]
-        public System.String PersonalLeave
-        {
-            get { return this.GetPropertyValue<System.String>("PersonalLeave"); }
-            set { this.SetPropertyValue<System.String>("PersonalLeave", value); }
-        }
-        
-        /// <summary>
-        /// 年假代码
-        /// </summary>
-        [PropertyMapping(FieldName = "Annualeave", DbType = typeof(String))]
-        public System.String Annualeave
-        {
-            get { return this.GetPropertyValue<System.String>("Annualeave"); }
-            set { this.SetPropertyValue<System.String>("Annualeave", value); }
-        }
-        
-        /// <summary>
-        /// 亲情假代码
-        /// </summary>
-        [PropertyMapping(FieldName = "Familyleave", DbType = typeof(String))]
-        public System.String Familyleave
-        {
-            get { return this.GetPropertyValue<System.String>("Familyleave"); }
-            set { this.SetPropertyValue<System.String>("Familyleave", value); }
-        }
-        
-        /// <summary>
-        /// 关于我们链接
-        /// </summary>
-        [PropertyMapping(FieldName = "AboutUs", DbType = typeof(String))]
-        public System.String AboutUs
-        {
-            get { return this.GetPropertyValue<System.String>("AboutUs"); }
-            set { this.SetPropertyValue<System.String>("AboutUs", value); }
-        }
-        
-        /// <summary>
-        /// 年假延长至日期
-        /// </summary>
-        [PropertyMapping(FieldName = "ExtendToDate", DbType = typeof(String))]
-        public System.String ExtendToDate
-        {
-            get { return this.GetPropertyValue<System.String>("ExtendToDate"); }
-            set { this.SetPropertyValue<System.String>("ExtendToDate", value); }
-        }
-        
-        /// <summary>
-        /// 累计是否清除
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "CumulIsClear", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo CumulIsClear
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("CumulIsClear"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("CumulIsClear", value); }
-        }
-        
-        /// <summary>
-        /// 累计清除月份
-        /// </summary>
-        [PropertyMapping(FieldName = "CumulClearMonth", DbType = typeof(String), DefaultValue = "01")]
-        public System.String CumulClearMonth
-        {
-            get { return this.GetPropertyValue<System.String>("CumulClearMonth"); }
-            set { this.SetPropertyValue<System.String>("CumulClearMonth", value); }
-        }
-        
-        /// <summary>
-        /// 薪资报销单默认部门编码
-        /// </summary>
-        [PropertyMapping(FieldName = "SRDefaultOrgCode", DbType = typeof(String))]
-        public System.String SRDefaultOrgCode
-        {
-            get { return this.GetPropertyValue<System.String>("SRDefaultOrgCode"); }
-            set { this.SetPropertyValue<System.String>("SRDefaultOrgCode", value); }
-        }
-        
-        /// <summary>
-        /// 薪资报销单默认部门名称
-        /// </summary>
-        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "SRDefaultOrgCode", RightField = "Code")]
-        public System.String OrganizationName
-        {
-            get { return this.GetPropertyValue<System.String>("OrganizationName"); }
-            set { this.SetPropertyValue<System.String>("OrganizationName", value); }
-        }
-        
-        /// <summary>
-        /// 收款单默认部门编码
-        /// </summary>
-        [PropertyMapping(FieldName = "CollDefaultOrgCode", DbType = typeof(String))]
-        public System.String CollDefaultOrgCode
-        {
-            get { return this.GetPropertyValue<System.String>("CollDefaultOrgCode"); }
-            set { this.SetPropertyValue<System.String>("CollDefaultOrgCode", value); }
-        }
-        
-        /// <summary>
-        /// 收款单默认部门名称
-        /// </summary>
-        [PropertyMapping(FieldName = "CollDefaultOrgName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "CollDefaultOrgCode", RightField = "Code")]
-        public System.String CollDefaultOrgName
-        {
-            get { return this.GetPropertyValue<System.String>("CollDefaultOrgName"); }
-            set { this.SetPropertyValue<System.String>("CollDefaultOrgName", value); }
-        }
-        
-        /// <summary>
-        /// 每月加班倒休次数
-        /// </summary>
-        [PropertyMapping(FieldName = "ChangeShiftsCountEveryMonth", DbType = typeof(Int32), DefaultValue = "1")]
-        public System.Int32 ChangeShiftsCountEveryMonth
-        {
-            get { return this.GetPropertyValue<System.Int32>("ChangeShiftsCountEveryMonth"); }
-            set { this.SetPropertyValue<System.Int32>("ChangeShiftsCountEveryMonth", value); }
-        }
-        
-        /// <summary>
-        /// 加班倒休延长使用月份
-        /// </summary>
-        [PropertyMapping(FieldName = "ChangeShiftsExtendUseMonth", DbType = typeof(Int32), DefaultValue = "1")]
-        public System.Int32 ChangeShiftsExtendUseMonth
-        {
-            get { return this.GetPropertyValue<System.Int32>("ChangeShiftsExtendUseMonth"); }
-            set { this.SetPropertyValue<System.Int32>("ChangeShiftsExtendUseMonth", value); }
-        }
-        
-        /// <summary>
-        /// 付款功能只用于内部结算
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "PaymentInnerSettle", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo PaymentInnerSettle
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("PaymentInnerSettle"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("PaymentInnerSettle", value); }
+            get { return this.GetPropertyValue<System.String>("Content"); }
+            set { this.SetPropertyValue<System.String>("Content", value); }
         }
         
         /// <summary>
@@ -420,7 +226,7 @@ namespace SmartOffice.Models
         
         #endregion
         /// <summary>
-        /// 初始化构造函数
+        /// 初始化配置构造函数
         /// </summary>
         public Initialize()
         {

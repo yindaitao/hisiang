@@ -2,6 +2,23 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //工作日
+    emWeekDay: ko.observableArray([
+        { Code: "1", Value: "1", Name: "周一", },
+        { Code: "2", Value: "2", Name: "周二", },
+        { Code: "3", Value: "3", Name: "周三", },
+        { Code: "4", Value: "4", Name: "周四", },
+        { Code: "5", Value: "5", Name: "周五", },
+        { Code: "6", Value: "6", Name: "周六", },
+        { Code: "7", Value: "7", Name: "周日", },
+    ]),
+
+    //时间类型
+    emTimeType: ko.observableArray([
+        { Code: "Today", Value: "1", Name: "当日", },
+        { Code: "NextDay", Value: "2", Name: "次日", },
+    ]),
+
     //线索状态
     emChanceStatus: ko.observableArray([
         { Code: "ToBeConfirmed", Value: "TBC", Name: "等确认", },

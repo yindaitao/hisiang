@@ -591,9 +591,17 @@
     <Compile Include="Schedule\ISchedule.cs" />
     <Compile Include="Schedule\IScheduleLine.cs" />
     <Compile Include="Schedule\IScheduleLines.cs" />
+    <Compile Include="Schedule\IScheduleRestLine.cs" />
+    <Compile Include="Schedule\IScheduleRestLines.cs" />
+    <Compile Include="Schedule\IScheduleWorkLine.cs" />
+    <Compile Include="Schedule\IScheduleWorkLines.cs" />
     <Compile Include="Schedule\Schedule.cs" />
     <Compile Include="Schedule\ScheduleLine.cs" />
     <Compile Include="Schedule\ScheduleLines.cs" />
+    <Compile Include="Schedule\ScheduleRestLine.cs" />
+    <Compile Include="Schedule\ScheduleRestLines.cs" />
+    <Compile Include="Schedule\ScheduleWorkLine.cs" />
+    <Compile Include="Schedule\ScheduleWorkLines.cs" />
     <Compile Include="SerialNumber\ISerialNumber.cs" />
     <Compile Include="SerialNumber\SerialNumber.cs" />
     <Compile Include="Source\ISource.cs" />

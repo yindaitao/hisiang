@@ -21,6 +21,9 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
             //收款核销
             self.Schedule = new myModel.Schedule({});
 
+            //休息时间集合
+            self.restlines = ko.observableArray();
+
             //有需要保存的数据
             self.isSave = myModel.Status;
 
@@ -31,54 +34,17 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
 
             self.ExtraLongLatLineGridView = new MagicBox.GridView();
 
+            self.WorkLineGridView = new MagicBox.GridView();
+
+            self.RestLineGridView = new MagicBox.GridView();
+
             self.checkUserUse = ko.observable(true);
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    app.loading(false);
-                    //初始化数据
-                    {
-                        var flagData = ko.observable(false);
-                        switch (options.Method) {
-                            case "New"://创建新订单
-                                {
-                                    CreateNewObject(myModel.Schedule, "", self.Schedule);
-                                    flagData(true);
-                                }
-                                break;
-                            default://根据单据号加载
-                                {
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "ScheduleCode", Operation: "EQUAL", ConditionValue: options.baseObject.ScheduleCode(), Relationship: "AND" }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/Schedule/GetRecords", JSON.stringify(criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.Schedule, response.data[0], self.Schedule);
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
-                                    });
-                                }
-                                break;
-                        }
-                    }
-                    //gridView 加载数据状态
-                    ko.computed(function () {
-                        if (flagData() === true) {
-                            app.loading(false);
-                        }
-                        else {
-                            app.loading(true);
-                        }
-                    });
 
+                    //#region gridView 初始化
                     self.ScheduleLineGridView.initializer({
                         objectName: "ScheduleLineGridView",
                         tableId: self.modelId + "-schedule-Line-gridview",
@@ -95,65 +61,70 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                         models: self.Schedule.ExtraLongLatLines
                     });
 
-                    {
-                        //验证是否和其他排班时间有重合
-                        ko.computed(function () {
-                            if (!Common.Utilities.isEmpty(self.Schedule.EndValidDate()) && !Common.Utilities.isEmpty(self.Schedule.StartValidDate())) {
-                                var endTime = self.Schedule.EndValidDate();
-                                endTime = endTime.replace(/-/g, '/');
-                                var time2 = new Date(endTime);
-                                time2 = time2.getTime();
-                                var startTime = self.Schedule.StartValidDate();
-                                startTime = startTime.replace(/-/g, '/');
-                                var time1 = new Date(startTime);
-                                time1 = time1.getTime();
-                                var criteria = {};
-                                Common.Utilities.ajax("api/Schedule/GetRecords", JSON.stringify(criteria),
-                                    function (res) {
-                                        if (res.RecordCount > 0) {
-                                            for (var n in res.data) {
-                                                if (res.data[n].ScheduleCode === self.Schedule.ScheduleCode()) {
-                                                    return;
-                                                } else {
-                                                    var endTimeB = res.data[n].EndValidDate;
-                                                    endTimeB = endTimeB.replace(/-/g, '/');
-                                                    var time4 = new Date(endTimeB);
-                                                    time4 = time4.getTime();
-                                                    var startTimeB = res.data[n].StartValidDate;
-                                                    startTimeB = startTimeB.replace(/-/g, '/');
-                                                    var time3 = new Date(startTimeB);
-                                                    time3 = time3.getTime();
-                                                    if (time1 < time3) {
-                                                        if (time2 >= time3) {
-                                                            //console.log("该排班的时间与已有排班重合，请重新选择");
-                                                        } else {
-                                                            //console.log("该排版的时间与已有排班不重合");
-                                                            self.checkUserUse(false);
-                                                            return;
-                                                        }
-                                                    } else if (time1 > time3) {
-                                                        if (time1 <= time4) {
-                                                            //console.log("该排班的时间与已有排班重合，请重新选择");
-                                                        } else {
-                                                            //console.log("该排班的时间与已有排班不重合");
-                                                            self.checkUserUse(false);
-                                                            return;
-                                                        }
-                                                    } else if (time1 === time3 || time2 === time4) {
-                                                        //console.log("该排班的时间与已有排班重合，请重新选择");
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    },
-                                    function (err) {
-                                        app.message(err);
-                                    });
-                            } else {
-                                return;
+                    self.WorkLineGridView.initializer({
+                        objectName: "WorkLineGridView",
+                        tableId: self.modelId + "-schedule-workline-gridview",
+                        isNavigator: false,
+                        model: myModel.ScheduleWorkLine,
+                        models: self.Schedule.ScheduleWorkLines
+                    });
+
+                    self.RestLineGridView.initializer({
+                        objectName: "RestLineGridView",
+                        tableId: self.modelId + "-schedule-restline-gridview",
+                        isNavigator: false,
+                        model: myModel.ScheduleRestLine,
+                        models: self.restlines
+                    });
+                    //#endregion
+
+                    //#region 初始化数据
+                    var flagData = ko.observable(false);
+                    switch (options.Method) {
+                        case "New"://创建新订单
+                            {
+                                CreateNewObject(myModel.Schedule, "", self.Schedule);
+                                flagData(true);
                             }
-                        });
+                            break;
+                        default://根据单据号加载
+                            {
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        Conditions: [
+                                            { FieldName: "ScheduleCode", Operation: "EQUAL", ConditionValue: options.baseObject.ScheduleCode(), Relationship: "AND" }
+                                        ]
+                                    }
+                                };
+                                Common.Utilities.ajax("api/Schedule/GetRecords", JSON.stringify(criteria), function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        Common.Utilities.InitNewObject(myModel.Schedule, response.data[0], self.Schedule);
+                                    }
+                                    flagData(true);
+                                }, function (error) {
+                                    throw error;
+                                });
+                            }
+                            break;
                     }
+                    //#endregion
+
+                    //#region gridView 加载数据状态
+                    ko.computed(function () {
+
+                        var State1 = self.ScheduleLineGridView.loading();
+                        var State2 = self.ExtraLongLatLineGridView.loading();
+                        var State3 = self.WorkLineGridView.loading();
+                        var State4 = self.RestLineGridView.loading();
+                        if (flagData() === true && State1 === false && State2 === false && State3 === false && State4 === false) {
+                            app.loading(false);
+                        }
+                        else {
+                            app.loading(true);
+                        }
+                    });
+                    //#endregion
                 }
                 catch (e) {
                     app.message(e);
@@ -247,70 +218,6 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                     });
             };
 
-            //添加行
-            self.newLineEvent = function () {
-                try {
-                    var lineNum = Common.Utilities.GetNextLineNum(self.Schedule.ScheduleLines());
-                    var obj = {
-                        ScheduleCode: self.Schedule.ScheduleCode(),
-                        LineNum: lineNum,
-                        VisibleOrder: lineNum,
-                        ObjType: "Schedule",
-                        Version: 1,
-                        Remarks: null,
-                        UIStatus: "New"
-                    };
-                    self.ScheduleLineGridView.addRow(obj, true);
-                } catch (e) {
-                    app.message(e);
-                }
-            };
-
-            self.newLineEvent4ExtraLongLat = function () {
-                try {
-                    var lineNum = Common.Utilities.GetNextLineNum(self.Schedule.ExtraLongLatLines());
-                    var obj = {
-                        ScheduleCode: self.Schedule.ScheduleCode(),
-                        LineNum: lineNum,
-                        VisibleOrder: lineNum,
-                        ObjType: "Schedule",
-                        Version: 1,
-                        Remarks: null,
-                        UIStatus: "New"
-                    };
-                    self.ExtraLongLatLineGridView.addRow(obj);
-                } catch (e) {
-                    app.message(e);
-                }
-            };
-
-            //删除行
-            self.deleteLineEvent = function () {
-                try {
-                    var line = self.ScheduleLineGridView.selectedRow;
-                    if (line.UIStatus() === 'New') {
-                        self.Schedule.ScheduleLines.remove(line);
-                    } else {
-                        line.UIStatus("Delete");
-                    }
-                } catch (e) {
-                    app.message(e);
-                }
-            };
-
-            self.deleteLineEvent4ExtraLongLat = function () {
-                try {
-                    var line = self.ExtraLongLatLineGridView.selectedRow;
-                    if (line.UIStatus() === 'New') {
-                        self.Schedule.ExtraLongLatLines.remove(line);
-                    } else {
-                        line.UIStatus("Delete");
-                    }
-                } catch (e) {
-                    app.message(e);
-                }
-            };
-
             //事件处理
             {
                 //作废事件
@@ -326,7 +233,6 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Schedule, response.data, self.Schedule);
                                             self.isSave(false);
-                                            self.closing();
                                             toastr.success('删除成功!');
                                             app.loading(false);
                                             if (options.callback) {
@@ -362,57 +268,6 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                             app.message("请输入排班名称");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Schedule.AttendanceAccording())) {
-                            app.message("请选择考勤打卡方式");
-                            return false;
-                        }
-                        if (self.Schedule.AttendanceAccording() === "LatLng") {
-                            if (Common.Utilities.isEmpty(self.Schedule.Longitude())) {
-                                app.message("请输入经度");
-                                return false;
-                            }
-                            if (Common.Utilities.isEmpty(self.Schedule.Latitude())) {
-                                app.message("请输入纬度");
-                                return false;
-                            }
-                            if (Common.Utilities.isEmpty(self.Schedule.LimitRadius()) || parseFloat(self.Schedule.LimitRadius()) <= 0 || parseFloat(self.Schedule.LimitRadius()).toString() === 'NaN') {
-                                app.message("请输入有效限制半径，可以为小数");
-                                return false;
-                            }
-                            if (self.Schedule.IsExtraLongLat() === "Yes") {
-                                if (self.Schedule.ExtraLongLatLines().length <= 0) {
-                                    app.message("请添加其他打卡地点");
-                                    return false;
-                                }
-                                var isRetun = false;
-                                ko.utils.arrayForEach(self.Schedule.ExtraLongLatLines(), function (item, index) {
-                                    if (Common.Utilities.isEmpty(item.Longitude())) {
-                                        app.message("第"+(index + 1) + "行,请输入经度");
-                                        isRetun = true;
-                                        return false;
-                                    }
-                                    if (Common.Utilities.isEmpty(item.Latitude())) {
-                                        app.message("第" + (index + 1) + "行,请输入纬度");
-                                        isRetun = true;
-                                        return false;
-                                    }
-                                    if (Common.Utilities.isEmpty(item.LimitRadius()) || parseFloat(item.LimitRadius()) <= 0 || parseFloat(item.LimitRadius()).toString() === 'NaN') {
-                                        app.message("第" + (index + 1) + "行,请输入有效限制半径，可以为小数");
-                                        isRetun = true;
-                                        return false;
-                                    }
-                                });
-                                if (isRetun) {
-                                    return false;
-                                }
-                            }
-                        }
-                        if (self.Schedule.AttendanceAccording() === "Wifi") {
-                            if (Common.Utilities.isEmpty(self.Schedule.WifiMac())) {
-                                app.message("请输入路由器MAC地址");
-                                return false;
-                            }
-                        }
                         Common.Utilities.ajax("api/Schedule/Save", ko.toJSON(self.Schedule),
                             //执行成功
                             function (response) {
@@ -428,7 +283,6 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
-                                    self.closing();
                                     app.loading(false);
                                     if (options.callback) {
                                         options.callback();
@@ -486,6 +340,174 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                     self.Schedule.ScheduleCode("");
                     self.Schedule.ScheduleLines([]);
                 };
+
+
+                //添加行
+                self.newLineEvent = function () {
+                    try {
+                        var lineNum = Common.Utilities.GetNextLineNum(self.Schedule.ScheduleLines());
+                        var obj = {
+                            ScheduleCode: self.Schedule.ScheduleCode(),
+                            LineNum: lineNum,
+                            VisibleOrder: lineNum,
+                            ObjType: "Schedule",
+                            Version: 1,
+                            Remarks: null,
+                            UIStatus: "New"
+                        };
+                        self.ScheduleLineGridView.addRow(obj, true);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                self.newLineEvent4ExtraLongLat = function () {
+                    try {
+                        var lineNum = Common.Utilities.GetNextLineNum(self.Schedule.ExtraLongLatLines());
+                        var obj = {
+                            ScheduleCode: self.Schedule.ScheduleCode(),
+                            LineNum: lineNum,
+                            VisibleOrder: lineNum,
+                            ObjType: "Schedule",
+                            Version: 1,
+                            Remarks: null,
+                            UIStatus: "New"
+                        };
+                        self.ExtraLongLatLineGridView.addRow(obj);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                self.newLineEventWork = function () {
+                    try {
+                        var lineNum = Common.Utilities.GetNextLineNum(self.Schedule.ScheduleWorkLines());
+                        var obj = {
+                            ScheduleCode: self.Schedule.ScheduleCode(),
+                            LineNum: lineNum,
+                            VisibleOrder: lineNum,
+                            ObjectType: "Schedule",
+                            Version: 1,
+                            Remarks: null,
+                            UIStatus: "New"
+                        };
+                        self.WorkLineGridView.addRow(obj);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+
+                //存储选中行
+                self.SelectGridViewIndex = ko.observable(-1);
+
+                //获取行
+                self.GetWorkSelectedLine = function (lineRow, lineRow, workline) {
+                    self.restlines([]);
+                    self.SelectGridViewIndex(lineRow);
+                    if (workline === null || workline < 0) {
+                        return;
+                    }
+
+                    //#region   休息时间
+
+                    ko.utils.arrayForEach(workline.ScheduleRestLines(), function (item, index) {
+                        self.restlines.push(item);
+                    });
+
+                    //#endregion
+
+                }
+
+                //休息时间段
+                self.newLineEventRest = function () {
+                    try {
+
+                        if (self.SelectGridViewIndex() < 0) {
+                            app.message("请选择工作时段后，再添加相对应的时间");
+                            return;
+                        }
+                        var line = self.WorkLineGridView.selectedRow;
+                        var parentLineNum = line.LineNum();
+                        if (Common.Utilities.isEmpty(parentLineNum)) {
+                            app.message("请选择工作时段后，再添加相对应的时间");
+                            return;
+                        }
+
+                        var lineNum = Common.Utilities.GetNextLineNum(line.ScheduleRestLines());
+                        var obj = {
+                            ScheduleCode: self.Schedule.ScheduleCode(),
+                            ParentLineNum: line.LineNum(),
+                            LineNum: lineNum,
+                            VisibleOrder: lineNum,
+                            UIStatus: "New",
+                            RestStartTimeType: "1",
+                            RestStartTime: null,
+                            RestEndTimeType: "1",
+                            RestEndTime: null
+                        };
+                        var newObj = self.RestLineGridView.addRow(obj);
+                        line.ScheduleRestLines().push(newObj);
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //删除行
+                self.deleteLineEvent = function () {
+                    try {
+                        var line = self.ScheduleLineGridView.selectedRow;
+                        if (line.UIStatus() === 'New') {
+                            self.Schedule.ScheduleLines.remove(line);
+                        } else {
+                            line.UIStatus("Delete");
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                self.deleteLineEvent4ExtraLongLat = function () {
+                    try {
+                        var line = self.ExtraLongLatLineGridView.selectedRow;
+                        if (line.UIStatus() === 'New') {
+                            self.Schedule.ExtraLongLatLines.remove(line);
+                        } else {
+                            line.UIStatus("Delete");
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                self.deleteLineEventWork = function () {
+                    try {
+                        var line = self.WorkLineGridView.selectedRow;
+                        if (line.UIStatus() === 'New') {
+                            self.Schedule.ScheduleWorkLine.remove(line);
+                        } else {
+                            line.UIStatus("Delete");
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                self.deleteLineEventRest = function () {
+                    try {
+                        var line = self.RestLineGridView.selectedRow;
+                        if (line.UIStatus() === 'New') {
+                            var workline = self.WorkLineGridView.selectedRow;
+                            workline.ScheduleRestLine.remove(line);
+                        } else {
+                            line.UIStatus("Delete");
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
             }
 
             //漏斗

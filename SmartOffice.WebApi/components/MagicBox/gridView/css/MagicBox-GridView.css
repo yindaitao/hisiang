@@ -20,21 +20,21 @@
     position: relative;
     overflow: hidden;
     padding-bottom: 87px;
-    border: 0.2px solid #a7dfff;
+    border: 1px solid #f0f0f0;
 }
 
     .MagicBox-GridView .MagicBox-GridView-title {
-        border-bottom: 0.2px solid #a7dfff;
-        background-color: lightgray;
+        border-bottom: 1px solid #ddd;
+        background-color: #fafafa;
     }
 
     .MagicBox-GridView .MagicBox-GridView-title,
     .MagicBox-GridView .MagicBox-GridView-foot {
-        height: 34px;
+        height: 49px;
     }
 
     .MagicBox-GridView tr {
-        height: 30px;
+        height: 48px;
     }
 
     .MagicBox-GridView .MagicBox-GridView-title thead,
@@ -42,14 +42,14 @@
         position: absolute;
     }
 
-        .MagicBox-GridView .MagicBox-GridView-title thead tr th div {
-            text-align: center;
-        }
-
     .MagicBox-GridView .MagicBox-GridView-body {
         height: 100%;
         overflow: auto;
     }
+
+        .MagicBox-GridView .MagicBox-GridView-body a {
+            color: #26c281;
+        }
 
         .MagicBox-GridView .MagicBox-GridView-body div input[type='checkbox'] {
             height: 15px;
@@ -57,7 +57,7 @@
 
     .MagicBox-GridView tbody td div * {
         width: 100%;
-        height: 30px;
+        height: 25px;
         /*display: block;
         left: 0;
         top: 0;*/
@@ -82,20 +82,21 @@
         }
 
         .MagicBox-GridView tbody td div .input-group .btn-glyphicon {
-            padding-top: 8px;
+            padding-top: 5px;
         }
 
     .MagicBox-GridView tbody td input[type="text"] {
         border: 0;
+        outline: none;
         background-color: #fae065;
     }
 
     .MagicBox-GridView .page {
-        height: 34px;
+        height: 48px;
         display: flexbox;
         display: flex;
         align-items: center;
-        border-top: 0.2px solid #a7dfff;
+        border-top: 1px solid #f0f0f0;
     }
 
     .MagicBox-GridView table {
@@ -109,23 +110,26 @@
 
         .MagicBox-GridView table > thead th {
             position: relative;
-            border-right: 0.2px solid #a7dfff;
+            border-right: 1px solid #f0f0f0;
+            padding-top: 5px !important;
+            padding-bottom: 5px !important;
+            border-bottom: 1px solid #f0f0f0;
         }
-
+        /*
         .MagicBox-GridView table > tbody tr:nth-child(2n+1) {
             background-color: lightCyan;
-        }
+        }*/
 
         .MagicBox-GridView table > tbody td {
             position: relative;
-            border-right: 0.2px solid #a7dfff;
-            border-bottom: 0.2px solid #a7dfff;
+            border-right: 1px solid rgb(255 255 255 / 15%);
+            border-bottom: 1px solid #f0f0f0;
         }
 
         .MagicBox-GridView table > tfoot td {
             position: relative;
-            border-top: 0.2px solid #a7dfff;
-            border-right: 0.2px solid #a7dfff;
+            border-top: 1px solid #ddd;
+            border-right: 1px solid #ddd;
         }
 
         .MagicBox-GridView table > thead > tr > th,
@@ -136,20 +140,20 @@
         }
 
             .MagicBox-GridView table > tbody > tr > td > div {
-                height: 30px;
+                height: 25px;
             }
 
                 .MagicBox-GridView table > tbody > tr > td > div > * {
-                    line-height: 30px;
+                    line-height: 25px;
                     vertical-align: middle;
                 }
 
     .MagicBox-GridView .MagicBox-GridView-body > table > tbody > tr:hover {
-        background-color: #d0d4d5;
+        background-color: #e3f6f0;
     }
 
     .MagicBox-GridView .MagicBox-GridView-body > table > tbody .selectedrow {
-        background-color: #fae065 !important;
+        background-color: #d9f9ec !important;
     }
 
 .cell-nowrap {
@@ -194,7 +198,7 @@
     border: 0;
     border-left: solid 1px #ddd;
     margin-top: 0px;
-    height: 29px;
+    height: 46px;
     vertical-align: middle;
     margin-left: 8px;
     margin-right: 8px;
@@ -222,6 +226,7 @@
 .MagicBox-GridView tbody td .row * {
     width: auto !important;
 }
+
 
 .MagicBox-GridView table > tbody td select {
     border: none !important;

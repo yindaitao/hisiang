@@ -5,7 +5,7 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 排班管理-人员
+    /// 打卡人员
     /// </summary>
     public interface IScheduleLine : IBusinessObjectBase , IMasterDataLine
     {

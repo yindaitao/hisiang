@@ -10,6 +10,22 @@ namespace SmartOffice
     {
 
         /// <summary>
+        /// 时间类型
+        /// </summary>
+        public enum emTimeType
+        {
+
+            [Value("1")]
+            [Description("当日")]
+            Today,
+
+            [Value("2")]
+            [Description("次日")]
+            NextDay,
+
+        }
+
+        /// <summary>
         /// 线索状态
         /// </summary>
         public enum emChanceStatus

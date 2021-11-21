@@ -737,18 +737,18 @@ namespace MagicBox.BusinessLogic
                                     initCon.FieldName = "Activated";
                                     initCon.Operation = emOperateSymbol.EQUAL;
                                     initCon.ConditionValue = "Y";
-                                    var retInit = parser.Search<Initialize>(initCri);
+                                    var retInit = parser.Search<IInitialize>(initCri);
                                     if (!retInit.ResultFlag)
                                     {
                                         throw new Exception("查询系统初始化表异常，" + retInit.ResultMessage.ToString());
                                     }
-                                    var initEntity = retInit.BusinessObjects.FirstOrDefault();
-                                    if (initEntity == null || string.IsNullOrEmpty(initEntity.Day.ToString()) || initEntity.Day <= 0)
+                                    var init = retInit.BusinessObjects.Where(key => key.InitKey == "Day").FirstOrDefault();
+                                    if (init == null)
                                     {
                                         throw new Exception("初始表中每天工作时长数据异常");
                                     }
                                     #endregion
-
+                                    var day = Convert.ToDecimal(init.InitValue);
                                     #region 只有带薪假才进行计算，存量减少
                                     var criHT = new Criteria();
                                     var conHT = criHT.Conditions.New();
@@ -823,11 +823,11 @@ namespace MagicBox.BusinessLogic
                                             }
                                             if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Hour && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Day)
                                             {
-                                                rqRemain = request.LeaveHours * initEntity.Day;
+                                                rqRemain = request.LeaveHours * day;
                                             }
                                             if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Day && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Hour)
                                             {
-                                                rqRemain = request.LeaveHours / initEntity.Day;
+                                                rqRemain = request.LeaveHours / day;
                                             }
                                             if (arhEntity2.UnitText == SmartOffice.Enumerator.emUnitText.Day && request.LeaveHoursText == SmartOffice.Enumerator.emLeaveDate.Day)
                                             {
@@ -1133,14 +1133,15 @@ namespace MagicBox.BusinessLogic
                                             con.FieldName = "Activated";
                                             con.Operation = emOperateSymbol.EQUAL;
                                             con.ConditionValue = "Y";
-                                            var initSeaRet = parser.Search<Initialize>(cri);
+                                            var initSeaRet = parser.Search<IInitialize>(cri);
                                             if (!initSeaRet.ResultFlag)
                                             {
                                                 throw new Exception("查询初始化表异常,信息:" + initSeaRet.ResultMessage.ToString());
                                             }
-                                            var initEntity = initSeaRet.BusinessObjects.FirstOrDefault();
+                                            var initEntity = initSeaRet.BusinessObjects.Where(key => key.InitKey == "ChangeShiftsCountEveryMonth").FirstOrDefault();
+                                            int ChangeShiftsCountEveryMonth = Convert.ToInt32(initEntity.InitValue);
                                             var logCount = arhEntity.AvailableRemainHolidayLines.ToList().FindAll(c => Convert.ToDateTime(c.ApprovedYesDate).ToString("yyyy-MM") == Convert.ToDateTime(request.BeginDate).ToString("yyyy-MM")).Count;
-                                            if (logCount >= initEntity.ChangeShiftsCountEveryMonth)
+                                            if (logCount >= ChangeShiftsCountEveryMonth)
                                             {
                                                 throw new Exception("已超过系统限制次数");
                                             }

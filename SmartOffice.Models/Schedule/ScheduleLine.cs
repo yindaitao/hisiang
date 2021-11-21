@@ -8,12 +8,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 排班管理-人员
+    /// 打卡人员
     /// </summary>
     public class ScheduleLine : BusinessObjectBase, IScheduleLine
     {
         /// <summary>
-        /// 排班管理-人员
+        /// 打卡人员
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
 		[PropertyMapping(PropertyType = true, TableName = "ScheduleLine")]
@@ -193,7 +193,7 @@ namespace SmartOffice.Models
         
         #endregion
         /// <summary>
-        /// 排班管理-人员构造函数
+        /// 打卡人员构造函数
         /// </summary>
         public ScheduleLine()
         {
