@@ -50,15 +50,6 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new ScheduleManager();
-                //#region 保存前验证冲突
-                //foreach (var item in Entity.ScheduleLines)
-                //{
-                //    if (item.UIStatus == Enumerator.emUIStatus.Modify || item.UIStatus == Enumerator.emUIStatus.New || Entity.UIStatus == Enumerator.emUIStatus.Modify || Entity.UIStatus == Enumerator.emUIStatus.New)
-                //    {
-                //        manager.ValidateConflictBeforeSaveSchedule(item, Entity, CurrentUserId);
-                //    }
-                //}
-                //#endregion
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)

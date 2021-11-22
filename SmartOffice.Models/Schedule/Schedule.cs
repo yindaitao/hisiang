@@ -169,7 +169,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 排班编码
         /// </summary>
-        [PropertyMapping(FieldName = "ScheduleCode", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "ScheduleCode", DbType = typeof(String), IsPrimary = true, IsAutoCode = true)]
         public System.String ScheduleCode
         {
             get { return this.GetPropertyValue<System.String>("ScheduleCode"); }

@@ -264,10 +264,6 @@ define(['Enumerator', 'ScheduleModel', 'GetPositionLatLng', "/components/ChooseF
                             app.message("请输入排班编号");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Schedule.ScheduleCode())) {
-                            app.message("请输入排班名称");
-                            return false;
-                        }
                         Common.Utilities.ajax("api/Schedule/Save", ko.toJSON(self.Schedule),
                             //执行成功
                             function (response) {
