@@ -543,35 +543,35 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         app.loading(true);
                         //保存前验证
                         {
-                            if (self.ReimbursementRequest.ReimbursementType() === "Other") {
-                                if (self.ReimbursementRequest.InvOrganizationCode() === "seajet") {
-                                    app.message("部门费用时所属部门不允许是总公司");
-                                    return false;
-                                } else {
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            LoadChildren: "NoLoad",
-                                            Conditions: [
-                                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                                { FieldName: "Code", Operation: "EQUAL", ConditionValue: self.ReimbursementRequest.InvOrganizationCode() }
-                                            ],
-                                        },
-                                    };
-                                    var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
-                                    if (response.RecordCount >= 1) {
-                                        if (response.RecordCount === 1) {
-                                            if (response.data[0].ParentId === "-1") {
-                                                app.message("部门费用时所属部门不允许是总公司");
-                                                return false;
-                                            }
-                                        }
-                                    } else {
-                                        app.message("所属部门不存在，请检查");
-                                        return false;
-                                    }
-                                }
-                            }
+                            //if (self.ReimbursementRequest.ReimbursementType() === "Other") {
+                            //    if (self.ReimbursementRequest.InvOrganizationCode() === "seajet") {
+                            //        app.message("部门费用时所属部门不允许是总公司");
+                            //        return false;
+                            //    } else {
+                            //        var criteria = {
+                            //            type: "Search",
+                            //            Parameter: {
+                            //                LoadChildren: "NoLoad",
+                            //                Conditions: [
+                            //                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            //                    { FieldName: "Code", Operation: "EQUAL", ConditionValue: self.ReimbursementRequest.InvOrganizationCode() }
+                            //                ],
+                            //            },
+                            //        };
+                            //        var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                            //        if (response.RecordCount >= 1) {
+                            //            if (response.RecordCount === 1) {
+                            //                if (response.data[0].ParentId === "-1") {
+                            //                    app.message("部门费用时所属部门不允许是总公司");
+                            //                    return false;
+                            //                }
+                            //            }
+                            //        } else {
+                            //            app.message("所属部门不存在，请检查");
+                            //            return false;
+                            //        }
+                            //    }
+                            //}
                             
                             //if (self.ReimbursementRequest.InvOrganizationCode() === "seajet") {
                             //    if (self.ReimbursementRequest.ShareType() !== "All") {
