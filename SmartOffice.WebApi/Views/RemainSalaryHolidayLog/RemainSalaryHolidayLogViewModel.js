@@ -306,6 +306,7 @@ define(['Enumerator', 'RemainSalaryHolidayLogModel'],
 
                                     var conditions = [
                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        { FieldName: "EmployeeStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
                                     ];
                                     if (Common.Utilities.isEmpty(EmployeeName) === false) {
                                         conditions.push({ FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: EmployeeName, Relationship: "AND" });
