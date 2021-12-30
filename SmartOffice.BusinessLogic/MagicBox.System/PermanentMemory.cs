@@ -1463,11 +1463,11 @@ namespace MagicBox.BusinessLogic
                                         {
                                             throw new Exception("查询假期剩余量异常," + ret.ResultMessage.ToString());
                                         }
-                                        var entity = ret.BusinessObjects.FirstOrDefault();
-                                        if (string.IsNullOrEmpty(entity.DocEntry.ToString()))
+                                        if (ret.BusinessObjects.Count == 0)
                                         {
                                             throw new Exception("不允许审批通过,原因：查询不到假期剩余量数据，请先维护【" + request.Creator + "】该类型假期剩余量");
                                         }
+                                        var entity = ret.BusinessObjects.FirstOrDefault();
                                         entity.RemainNum = entity.RemainNum + request.Days;
                                         entity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
                                         var ret1 = parser.Save<RemainSalaryHolidayLog>(entity);

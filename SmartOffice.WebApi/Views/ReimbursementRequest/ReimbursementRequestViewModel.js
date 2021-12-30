@@ -1129,7 +1129,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 init: {
                                     fields: [
                                         { name: "BaseEntry", description: "预付款申请单编号", width: 120 },
-                                        { name: "DocEntry", description: "预付款单号(财务)", width: 120 },
+                                        { name: "DocNum", description: "预付款单号(财务)", width: 120 },
                                         { name: "CreateDate", description: "付款日期", width: 80 },
                                         { name: "Amount", description: "预付款金额", width: 100 },
                                         { name: "OpenAmount", description: "未清金额", width: 100 },
@@ -1141,6 +1141,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.DocNum = ko.observable(entity.DocNum);
                                     myself.BaseEntry = ko.observable(entity.BaseEntry);
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
