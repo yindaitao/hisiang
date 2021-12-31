@@ -294,6 +294,205 @@ namespace MagicBox.Bank
             public string subaAccountSerial { get; set; }
         }
 
+        #region TT电汇
+        public class asd 
+        {
+            /// <summary>
+            /// 10位集团客户号
+            /// </summary>
+            public string custId { get; set; }
+            /// <summary>
+            /// 交易流水号
+            /// </summary>
+            public string serialNo { get; set; }
+            /// <summary>
+            /// 汇款类型
+            /// </summary>
+            public string remitType { get; set; }
+            /// <summary>
+            /// 转账类型
+            /// </summary>
+            public string transferType { get; set; }
+            /// <summary>
+            /// 单位代码
+            /// </summary>
+            public string corpCode { get; set; }
+            /// <summary>
+            /// 汇款地址
+            /// </summary>
+            public string remitAddress { get; set; }
+            /// <summary>
+            /// 银行类型
+            /// </summary>
+            public string bankType { get; set; }
+            /// <summary>
+            /// 业务类型
+            /// </summary>
+            public string payMode { get; set; }
+            /// <summary>
+            /// 预计报关日期
+            /// </summary>
+            public string estimateDate { get; set; }
+            /// <summary>
+            /// 汇款币种
+            /// </summary>
+            public string remitCurCode { get; set; }
+            /// <summary>
+            /// 汇款总金额
+            /// </summary>
+            public string totalAmt { get; set; }
+            /// <summary>
+            /// 交易金额1
+            /// </summary>
+            public string transAmt { get; set; }
+            /// <summary>
+            /// 具体编码1
+            /// </summary>
+            public string subTransCode { get; set; }
+            /// <summary>
+            /// 商品名称1
+            /// </summary>
+            public string goods { get; set; }
+            /// <summary>
+            /// 交易金额2
+            /// </summary>
+            public string transAmt2 { get; set; }
+            /// <summary>
+            /// 具体编码2
+            /// </summary>
+            public string subTransCode2 { get; set; }
+            /// <summary>
+            /// 商品名称2
+            /// </summary>
+            public string goods2 { get; set; }
+            /// <summary>
+            /// 资金来源账号1
+            /// </summary>
+            public string remitAcc { get; set; }
+            /// <summary>
+            /// 支付金额1
+            /// </summary>
+            public string curRemitAmt { get; set; }
+            /// <summary>
+            /// 资金来源账号2
+            /// </summary>
+            public string remitAcc2 { get; set; }
+            /// <summary>
+            /// 支付金额2
+            /// </summary>
+            public string curRemitAmt2 { get; set; }
+            /// <summary>
+            /// 资金来源账号3
+            /// </summary>
+            public string remitAcc3 { get; set; }
+            /// <summary>
+            /// 支付金额3
+            /// </summary>
+            public string curRemitAmt3 { get; set; }
+            /// <summary>
+            /// 是否使用代理行
+            /// </summary>
+            public string isAgent { get; set; }
+            /// <summary>
+            /// 代理行账户
+            /// </summary>
+            public string agentAcc { get; set; }
+            /// <summary>
+            /// 代理行swift编号
+            /// </summary>
+            public string agentBankSwiftCode { get; set; }
+            /// <summary>
+            /// 收款人开户行清算种类
+            /// </summary>
+            public string rcvSettleType { get; set; }
+            /// <summary>
+            /// 收款人开户行代码
+            /// </summary>
+            public string rcvBankCode { get; set; }
+            /// <summary>
+            /// 收款人类型
+            /// </summary>
+            public string rcvType { get; set; }
+            /// <summary>
+            /// 收款人常驻国家
+            /// </summary>
+            public string rcvCountryCode { get; set; }
+            /// <summary>
+            /// 收款人名称
+            /// </summary>
+            public string rcvName { get; set; }
+            /// <summary>
+            /// 收款人地址
+            /// </summary>
+            public string rcvAddress { get; set; }
+            /// <summary>
+            /// 收款人账号
+            /// </summary>
+            public string rcvAcc { get; set; }
+            /// <summary>
+            /// 国内外费用承担
+            /// </summary>
+            public string costPayer { get; set; }
+            /// <summary>
+            /// 扣款账号
+            /// </summary>
+            public string costAcc { get; set; }
+            /// <summary>
+            /// 是否全额到账
+            /// </summary>
+            public string isFullPay { get; set; }
+            /// <summary>
+            /// 付汇性质
+            /// </summary>
+            public string paymentProp { get; set; }
+            /// <summary>
+            /// 用途
+            /// </summary>
+            public string purpose { get; set; }
+            /// <summary>
+            /// 联系人
+            /// </summary>
+            public string contacts { get; set; }
+            /// <summary>
+            /// 联系电话
+            /// </summary>
+            public string contactPhone { get; set; }
+            /// <summary>
+            /// 是否保税货物项下付款
+            /// </summary>
+            public string payUnderFreeTax { get; set; }
+            /// <summary>
+            /// 合同发票信息集合
+            /// </summary>
+            public string contractDtlList { get; set; }
+            /// <summary>
+            /// 合同号
+            /// </summary>
+            public string contractNo { get; set; }
+            /// <summary>
+            /// 发票号
+            /// </summary>
+            public string invoiceNo { get; set; }
+            /// <summary>
+            /// 发票金额
+            /// </summary>
+            public string invoiceAmount { get; set; }
+            /// <summary>
+            /// 合同发票信息集合
+            /// </summary>
+            //public string contractDtlList { get; set; }
+            /// <summary>
+            /// 汇款附言
+            /// </summary>
+            public string postscript { get; set; }
+            /// <summary>
+            /// 文件上传编码
+            /// </summary>
+            public string fileUploadCodes { get; set; }
+        }
+
+        #endregion
+
         /// <summary>
         /// 单笔转账
         /// </summary>
