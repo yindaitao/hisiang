@@ -295,7 +295,7 @@ namespace MagicBox.Bank
         }
 
         #region TT电汇
-        public class asd 
+        public class qwe 
         {
             /// <summary>
             /// 10位集团客户号
