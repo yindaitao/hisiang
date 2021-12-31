@@ -5,6 +5,7 @@ using MagicBox.Log;
 using MagicBox.Models;
 using SmartOffice.Models;
 using System;
+using System.Linq;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -51,12 +52,115 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse Save(HolidayDelay entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                BusinessLogic(entity, parser);
+                SaveInApprove(parser, entity, currentUserId);
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse()
+                {
+                    RecordCount = 1,
+                    data = entity
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+        }
+
+        /// <summary>
+        /// 业务逻辑
+        /// </summary>
+        public void BusinessLogic(HolidayDelay entity, BusinessObjectParser parser)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            #region 提交审批时 验证年假天数 扣除申请的时间
+
+            if (entity.UIStatus == Enumerator.emUIStatus.Modify && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No)
+            {
+                cri = new Criteria();
+                con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.DocEntry;
+                con.Relationship = Relationship.AND;
+                var res_Old = parser.Search<HolidayDelay>(cri);
+                if (!res_Old.ResultFlag)
+                {
+                    throw new Exception("查询原始单据错误," + res_Old.ResultMessage.ToString());
+                }
+                if (res_Old.BusinessObjects.Count == 0)
+                {
+                    throw new Exception("原始单据不存在");
+                }
+                var Model_Old = res_Old.BusinessObjects.FirstOrDefault();
+                if ((Model_Old.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.No
+                    && entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)//第一次提交审批
+                    //|| (Model_Old.Approve == entity.Approve && entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes
+                    //    && Model_Old.ApproveStatus != entity.ApproveStatus//第二次提交审批
+                    //    )
+                    )
+                {
+                    cri = new Criteria();
+                    con = cri.Conditions.New();
+                    con.FieldName = "UserId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = entity.CreatorId;
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "Year";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = DateTime.Now.Year.ToString();
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "HolidayType";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = "01";
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = entity.CompanyId;
+                    var retRSHT = parser.Search<RemainSalaryHolidayLog>(cri);
+                    if (!retRSHT.ResultFlag)
+                    {
+                        throw new Exception("查询剩余假期数量异常," + retRSHT.ResultMessage.ToString());
+                    }
+                    if (retRSHT.BusinessObjects == null || retRSHT.BusinessObjects[0] == null || retRSHT.BusinessObjects.Count <= 0)
+                    {
+                        throw new Exception("查询不到[" + entity.Creator + "]年假的剩余假期");
+                    }
+                    var __RSHTEntity = retRSHT.BusinessObjects[0];
+                    if (__RSHTEntity.RemainNum < entity.Days)
+                    {
+                        throw new Exception($"年假剩余天数{__RSHTEntity.RemainNum}小于申请的{entity.Days}");
+                    }
+                    __RSHTEntity.RemainNum = __RSHTEntity.RemainNum - entity.Days;
+                    __RSHTEntity.UIStatus = Enumerator.emUIStatus.Modify;
+                    var retInfoRSHT = parser.Save<RemainSalaryHolidayLog>(__RSHTEntity);
+                    if (!retInfoRSHT.ResultFlag)
+                    {
+                        throw new Exception("年假剩余天数回写失败");
+                    }
+                }
+                
+            }
+
+            #endregion
             #region HR 首次作废需要回滚剩余假期年假数量
-            if (entity.UIStatus == Enumerator.emUIStatus.Modify && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.ISHRCancel == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.ApproveStatus == MagicBox.Core.Data.Enumerator.emApproveStatus.Approved)
+            if (entity.UIStatus == Enumerator.emUIStatus.Modify
+                && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes
+                && entity.ISHRCancel == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes
+                && entity.ApproveStatus == MagicBox.Core.Data.Enumerator.emApproveStatus.Approved
+                )
             {
                 //查询请假类型是否带薪
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
+                cri = new Criteria();
+                con = cri.Conditions.New();
                 con.FieldName = "DocEntry";
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = entity.DocEntry;
@@ -112,17 +216,60 @@ namespace SmartOffice.BusinessLogic
                         throw new Exception("回滚假期剩余量失败," + retInfoRSHT.ResultMessage.ToString());
                     }
                     #endregion
+                    #region 减去明年的年假
+                    cri = new Criteria();
+                    con = cri.Conditions.New();
+                    con.FieldName = "UserId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = entity.CreatorId;
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "Year";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = (DateTime.Now.Year + 1).ToString();
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "HolidayType";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = "01";
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = entity.CompanyId;
+                    retRSHT = parser.Search<RemainSalaryHolidayLog>(cri);
+                    if (!retRSHT.ResultFlag)
+                    {
+                        throw new Exception("查询剩余假期数量异常," + retRSHT.ResultMessage.ToString());
+                    }
+                    if (retRSHT.BusinessObjects == null || retRSHT.BusinessObjects[0] == null || retRSHT.BusinessObjects.Count <= 0)
+                    {
+                        throw new Exception("查询不到[" + entity.Creator + "]年假的剩余假期");
+                    }
+                    __RSHTEntity = retRSHT.BusinessObjects[0];
+
+                    __RSHTEntity.RemainNum = __RSHTEntity.RemainNum - entity.Days;
+                    __RSHTEntity.UIStatus = Enumerator.emUIStatus.Modify;
+                    retInfoRSHT = parser.Save<RemainSalaryHolidayLog>(__RSHTEntity);
+                    if (!retInfoRSHT.ResultFlag)
+                    {
+                        throw new Exception("回滚假期剩余量失败," + retInfoRSHT.ResultMessage.ToString());
+                    }
+                    #endregion
                 }
 
 
             }
             #endregion
-            #region HR作废需要更新审批记录表的状态
-            if (entity.UIStatus == Enumerator.emUIStatus.Modify && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.ISHRCancel == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+            #region HR作废需要更新审批记录表的状态  
+            if (entity.UIStatus == Enumerator.emUIStatus.Modify
+                && entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes
+                && entity.ISHRCancel == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes
+                && entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
             {
                 //查询审批记录
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
+                cri = new Criteria();
+                con = cri.Conditions.New();
                 con.FieldName = "BusinessOrderNo";
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = entity.DocEntry;
@@ -145,12 +292,6 @@ namespace SmartOffice.BusinessLogic
                 }
             }
             #endregion
-            SaveInApprove(parser, entity, currentUserId);
-            return new WebApiResponse()
-            {
-                RecordCount = 1,
-                data = entity
-            };
         }
     }
 }

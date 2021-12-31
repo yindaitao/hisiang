@@ -196,6 +196,36 @@ define(['Enumerator', 'HolidayDelayModel', 'DataAuthorizationModel'],
                 bindUIModel.CompanyName(app.user.companyname());
                 var StopYear = (new Date()).getFullYear() + parseInt(1) + "-03-31";
                 bindUIModel.StopDate(StopYear);
+
+                //年假剩余天数
+                //var criteria = {
+                //    type: "Search",
+                //    Parameter: {
+                //        Conditions: [
+                //            { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                //            { FieldName: "Year", Operation: "EQUAL", ConditionValue: new Date().format('yyyy'), Relationship: "AND" },
+                //            { FieldName: "HolidayType", Operation: "EQUAL", ConditionValue: '01', Relationship: "AND" }
+                //        ]
+                //    }
+                //};
+                //Common.Utilities.ajax("api/RemainSalaryHolidayLog/GetRecordsList", JSON.stringify(criteria), function (response) {
+                //    if (response.RecordCount >= 1) {
+                //        bindUIModel.Days(response.data[0].RemainNum);
+                //    }
+                //}, function (error) {
+                //    throw error;
+                //});
+                var entity = {
+                    HolidayType: "01",
+                    UserId: app.user.userId()
+                }
+                Common.Utilities.ajax("api/HolidayType/GetRestDays", ko.toJSON(entity), function (res) {
+                    if (res.RecordCount > 0) {
+                        bindUIModel.Days(res.data.restDays);
+                    }
+                }, function (error) {
+                    app.message(error);
+                });
             };
 
             //事件处理

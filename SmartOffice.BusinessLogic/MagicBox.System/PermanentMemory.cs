@@ -1431,58 +1431,109 @@ namespace MagicBox.BusinessLogic
                             break;
                         case "HolidayDelay":
                             #region 年假延期申请
-                            switch ((bo as IHolidayDelay).ApproveStatus)
+                            if (true)
                             {
-                                case Core.Data.Enumerator.emApproveStatus.Approved:
-                                    try
-                                    {
-                                        var request = (bo as HolidayDelay);
-                                        parser = new BusinessObjectParser();
-                                        var cri = new Criteria();
-                                        var con = cri.Conditions.New();
-                                        con.FieldName = "Activated";
-                                        con.Operation = emOperateSymbol.EQUAL;
-                                        con.ConditionValue = "Y";
-                                        con.Relationship = Relationship.AND;
+                                var cri = new Criteria();
+                                var con = cri.Conditions.New();
+                                switch ((bo as IHolidayDelay).ApproveStatus)
+                                {
+                                    case Core.Data.Enumerator.emApproveStatus.Approved:
+                                        try
+                                        {
+                                            var request = (bo as HolidayDelay);
+                                            parser = new BusinessObjectParser();
+                                            cri = new Criteria();
+                                            con = cri.Conditions.New();
+                                            con.FieldName = "Activated";
+                                            con.Operation = emOperateSymbol.EQUAL;
+                                            con.ConditionValue = "Y";
+                                            con.Relationship = Relationship.AND;
+                                            con = cri.Conditions.New();
+                                            con.FieldName = "UserId";
+                                            con.Operation = emOperateSymbol.EQUAL;
+                                            con.ConditionValue = request.CreatorId;
+                                            con.Relationship = Relationship.AND;
+                                            con = cri.Conditions.New();
+                                            con.FieldName = "Year";
+                                            con.Operation = emOperateSymbol.EQUAL;
+                                            con.ConditionValue = DateTime.Now.AddYears(1).Year.ToString();
+                                            con.Relationship = Relationship.AND;
+                                            con = cri.Conditions.New();
+                                            con.FieldName = "HolidayType";
+                                            con.Operation = emOperateSymbol.EQUAL;
+                                            con.ConditionValue = "01";
+                                            var ret = parser.Search<RemainSalaryHolidayLog>(cri);
+                                            if (!ret.ResultFlag)
+                                            {
+                                                throw new Exception("查询假期剩余量异常," + ret.ResultMessage.ToString());
+                                            }
+                                            if (ret.BusinessObjects.Count == 0)
+                                            {
+                                                throw new Exception("不允许审批通过,原因：查询不到假期剩余量数据，请先维护【" + request.Creator + "】该类型假期剩余量");
+                                            }
+                                            var entity = ret.BusinessObjects.FirstOrDefault();
+                                            entity.RemainNum = entity.RemainNum + request.Days;
+                                            entity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                                            var ret1 = parser.Save<RemainSalaryHolidayLog>(entity);
+                                            if (!ret.ResultFlag)
+                                            {
+                                                throw new Exception("保存假期剩余量异常," + ret1.ResultMessage.ToString());
+                                            }
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            throw new Exception(ex.Message.ToString());
+                                        }
+                                        break;
+                                    case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                        var Model_HD = (bo as HolidayDelay);
+                                        Model_HD.Approve = Core.Data.Enumerator.emYesOrNo.No;
+                                        var res_Save_HD = parser.Save<HolidayDelay>(Model_HD);
+                                        if (res_Save_HD.ResultFlag == false) throw new Exception(res_Save_HD.ResultMessage);
+                                        #region 累加假期剩余量,先查询，更新数据再保存
+                                        cri = new Criteria();
                                         con = cri.Conditions.New();
                                         con.FieldName = "UserId";
                                         con.Operation = emOperateSymbol.EQUAL;
-                                        con.ConditionValue = request.CreatorId;
+                                        con.ConditionValue = Model_HD.CreatorId;
                                         con.Relationship = Relationship.AND;
                                         con = cri.Conditions.New();
                                         con.FieldName = "Year";
                                         con.Operation = emOperateSymbol.EQUAL;
-                                        con.ConditionValue = DateTime.Now.AddYears(1).Year.ToString();
+                                        con.ConditionValue = DateTime.Now.Year.ToString();
                                         con.Relationship = Relationship.AND;
                                         con = cri.Conditions.New();
                                         con.FieldName = "HolidayType";
                                         con.Operation = emOperateSymbol.EQUAL;
                                         con.ConditionValue = "01";
-                                        var ret = parser.Search<RemainSalaryHolidayLog>(cri);
-                                        if (!ret.ResultFlag)
+                                        con.Relationship = Relationship.AND;
+                                        con = cri.Conditions.New();
+                                        con.FieldName = "CompanyId";
+                                        con.Operation = emOperateSymbol.EQUAL;
+                                        con.ConditionValue = Model_HD.CompanyId;
+                                        var retRSHT = parser.Search<RemainSalaryHolidayLog>(cri);
+                                        if (!retRSHT.ResultFlag)
                                         {
-                                            throw new Exception("查询假期剩余量异常," + ret.ResultMessage.ToString());
+                                            throw new Exception("查询剩余假期数量异常," + retRSHT.ResultMessage.ToString());
                                         }
-                                        if (ret.BusinessObjects.Count == 0)
+                                        if (retRSHT.BusinessObjects == null || retRSHT.BusinessObjects[0] == null || retRSHT.BusinessObjects.Count <= 0)
                                         {
-                                            throw new Exception("不允许审批通过,原因：查询不到假期剩余量数据，请先维护【" + request.Creator + "】该类型假期剩余量");
+                                            throw new Exception("查询不到[" + Model_HD.Creator + "]年假的剩余假期");
                                         }
-                                        var entity = ret.BusinessObjects.FirstOrDefault();
-                                        entity.RemainNum = entity.RemainNum + request.Days;
-                                        entity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
-                                        var ret1 = parser.Save<RemainSalaryHolidayLog>(entity);
-                                        if (!ret.ResultFlag)
+                                        var __RSHTEntity = retRSHT.BusinessObjects[0];
+
+                                        __RSHTEntity.RemainNum = __RSHTEntity.RemainNum + Model_HD.Days;
+                                        __RSHTEntity.UIStatus = SmartOffice.Enumerator.emUIStatus.Modify;
+                                        var retInfoRSHT = parser.Save<RemainSalaryHolidayLog>(__RSHTEntity);
+                                        if (!retInfoRSHT.ResultFlag)
                                         {
-                                            throw new Exception("保存假期剩余量异常," + ret1.ResultMessage.ToString());
+                                            throw new Exception("回滚假期剩余量失败," + retInfoRSHT.ResultMessage.ToString());
                                         }
-                                    }
-                                    catch (Exception ex)
-                                    {
-                                        throw new Exception(ex.Message.ToString());
-                                    }
-                                    break;
-                                default:
-                                    break;
+                                        #endregion
+                                        break;
+                                    default:
+                                        break;
+                                }
                             }
                             #endregion
                             break;
