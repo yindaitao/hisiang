@@ -66,6 +66,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  UserName { get; set; }
         
+        /// <summary>
+        /// 单据类型
+        /// </summary>
+        System.String  DocType { get; set; }
+        
         #endregion
         #region Collection
 		

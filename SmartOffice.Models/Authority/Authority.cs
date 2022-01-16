@@ -180,7 +180,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 编码
         /// </summary>
-        [PropertyMapping(FieldName = "AuthCode", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "AuthCode", DbType = typeof(String), IsPrimary = true, IsAutoCode = true)]
         public System.String AuthCode
         {
             get { return this.GetPropertyValue<System.String>("AuthCode"); }
@@ -215,6 +215,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("UserName"); }
             set { this.SetPropertyValue<System.String>("UserName", value); }
+        }
+        
+        /// <summary>
+        /// 单据类型
+        /// </summary>
+        [PropertyMapping(FieldName = "DocType", DbType = typeof(String))]
+        public System.String DocType
+        {
+            get { return this.GetPropertyValue<System.String>("DocType"); }
+            set { this.SetPropertyValue<System.String>("DocType", value); }
         }
         
         /// <summary>

@@ -9,7 +9,7 @@ using System.Web.Http;
 namespace SmartOffice.Controllers
 {
     /// <summary>
-    /// 报销申请单
+    /// 工作汇报
     /// </summary>
     [Authorize]
     public class WorkReportController : ApiControllerManager
@@ -28,7 +28,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new WorkReportManager();
-                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
+                return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
             {

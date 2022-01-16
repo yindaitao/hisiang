@@ -17,7 +17,7 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class AuthorityManager : MasterData<Authority>
     {
-        public static IList<AuthUser> GetAuthUserList(int userId, IList<AuthUser> list = null)
+        public static IList<AuthUser> GetAuthUserList(int userId, string docType, IList<AuthUser> list = null)
         {
             if (list == null) list = new List<AuthUser>();
             var cri = new Criteria();
@@ -25,6 +25,11 @@ namespace SmartOffice.BusinessLogic
             con.FieldName = "UserId";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = userId;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "DocType";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = docType;
             var parser = new BusinessObjectParser();
             var result = parser.Search<IAuthority>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
@@ -44,7 +49,7 @@ namespace SmartOffice.BusinessLogic
                         Code = user.UserId.ToString(),
                         Name = user.UserName
                     });
-                    GetAuthUserList(user.UserId, list);
+                    GetAuthUserList(user.UserId, docType, list);
                 }
             }
 

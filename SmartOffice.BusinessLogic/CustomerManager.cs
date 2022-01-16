@@ -66,7 +66,7 @@ namespace SmartOffice.BusinessLogic
                         con.ConditionValue = currentUserId;
                         #endregion
                         #region 当前权限下的所有业务的数据
-                        var list = AuthorityManager.GetAuthUserList(currentUserId);
+                        var list = AuthorityManager.GetAuthUserList(currentUserId,"CRM");
                         foreach (var au in list)
                         {
 

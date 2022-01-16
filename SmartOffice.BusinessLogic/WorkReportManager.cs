@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MagicBox.Log;
+using MagicBox;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -37,45 +38,87 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
-        /// 获取账户信息
+        /// 有权限
+        ///     1、客户创建者
+        ///     2、业务负责人
+        ///     3、名下所有业务员
         /// </summary>
         /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse GetWorkReportAccounts(WebApiRequest request)
+        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            if (cri.Conditions.Where(key => key.FieldName == "DocEntry").Count() <= 0)
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
             {
-                throw new Exception("请选择一条汇报记录");
+                //用户管理员
+                if (user.UserType == MagicBoxEnumerator.emUserType.UserManager)
+                {
+                    #region 管理员
+                    var lastCon = cri.Conditions.LastOrDefault();
+                    if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                    var con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = user.CompanyId;
+                    con.Relationship = Relationship.AND;
+                    #endregion
+                }
+                else
+                {
+                    if (request.type != RequestType.SearchApproved)
+                    {
+                        var lastCon = cri.Conditions.LastOrDefault();
+                        if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                        #region 创建人
+                        var con = cri.Conditions.New();
+                        con.BracketOpenNum = 1;
+                        con.FieldName = "CreatorId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = currentUserId;
+                        #endregion
+                        //#region 业务负责人
+                        //con.Relationship = Relationship.OR;
+                        //con = cri.Conditions.New();
+                        //con.FieldName = "OwnerId";
+                        //con.Operation = emOperateSymbol.EQUAL;
+                        //con.ConditionValue = currentUserId;
+                        //#endregion
+                        #region 当前权限下的所有业务的数据
+                        var list = AuthorityManager.GetAuthUserList(currentUserId,"WorkReport");
+                        foreach (var au in list)
+                        {
+                            if (au.isUser == false) continue;
+                            con.Relationship = Relationship.OR;
+                            con = cri.Conditions.New();
+                            con.FieldName = "CreatorId";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = au.Code;
+
+                        }
+                        #endregion
+                        con.BracketCloseNum = 1;
+                    }
+                }
             }
-            var parser = new BusinessObjectParser();
-            var result = parser.Search<IWorkReportLine>(cri);
-            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-            return new WebApiResponse
-            {
-                RecordCount = result.BusinessObjects.Count,
-                data = result.BusinessObjects
-            };
+            var response = Search(cri);
+            return response;
         }
 
-
-        ///// <summary>
-        ///// 根据当前用户获取数据
-        ///// </summary>
-        ///// <param name="request"></param>
-        ///// <param name="currentUserId"></param>
-        ///// <returns></returns>
-        //public WebApiResponse Save(WorkReport entity, int currentUserId)
-        //{
-        //    if (entity.UIStatus == Enumerator.emUIStatus.Delete)
-        //    {
-        //        if (entity.Used == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
-        //        {
-        //            throw new Exception("此业务伙伴已使用，不允许删除");
-        //        }
-        //    }
-        //    return base.Save(entity, currentUserId);
-        //}
-
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(WorkReport entity, int currentUserId)
+        {
+            return base.Save(entity, currentUserId);
+            //MessageRecordsManager.SendAlertMessage(new MagicBox.Models.SendMessageEntity {
+            //subject = "工作汇报",
+            //content = 
+            //}, currentUserId);
+        }
     }
 }

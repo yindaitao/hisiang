@@ -472,6 +472,21 @@ define([], function () {
 					}
 				}
 			}, self.UserName);
+			
+			//单据类型
+			self.DocType = ko.observable(entity.DocType);
+			self.DocType.subscribe(function (oldValue) {
+				//todo
+			}, self.DocType, "beforeChange");
+			self.DocType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DocType);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

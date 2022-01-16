@@ -31,22 +31,37 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="col-sm-4">
-                                        <label class="control-label">公司编码</label>
+                                        <label class="control-label">公司名称</label>
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="公司编码" data-bind="value:Authority.AuthCode,valueUpdate:'afterkeydown'" />
+                                            <input class="form-control input-text input-xs" type="text" placeholder="公司名称" data-bind="value:Authority.AuthName,valueUpdate:'afterkeydown'" />
 
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="col-sm-4">
-                                        <label class="control-label">公司名称</label>
+                                        <label class="control-label">数据权限类型</label>
+                                    </div>
+                                    <div class="col-sm-7">
+
+                                        <div class="input-class">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emAuthDocType
+                                                        ,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:Authority.DocType
+                                                        ,optionsCaption:'请选择'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">公司编码</label>
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="公司名称" data-bind="value:Authority.AuthName,valueUpdate:'afterkeydown'" />
+                                            <input class="form-control input-text input-xs" disabled type="text" placeholder="公司编码" data-bind="value:Authority.AuthCode,valueUpdate:'afterkeydown'" />
 
                                         </div>
                                     </div>
@@ -129,7 +144,7 @@
                                             <thead>
                                                 <tr>
                                                     
-                                                    <th width="80">用户名称</th>
+                                                    <th width="280">用户名称</th>
 
                                                     <!--<th width="100">id</th>-->
                                                     <th width="100">备注</th>
@@ -145,7 +160,7 @@
 
 
 
-                                                    <td width="80">
+                                                    <td width="280">
 
 
                                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)

@@ -35,7 +35,7 @@ define(['Enumerator', 'AuthorityModel'],
                     app.loading(false);
                     //初始化数据
                     {
-                        
+
                         var flagData = ko.observable(false);
                         switch (options.Method) {
                             case "New"://创建新订单
@@ -82,7 +82,7 @@ define(['Enumerator', 'AuthorityModel'],
                         ko.computed(function () {
 
                             if (flagData() === true) {
-                                
+
                                 app.loading(false);
                             }
                             else {
@@ -90,7 +90,7 @@ define(['Enumerator', 'AuthorityModel'],
                             }
                         });
                     }
-                    
+
 
                 }
                 catch (e) {
@@ -173,7 +173,7 @@ define(['Enumerator', 'AuthorityModel'],
                         });
                         console.log(self.Authority);
                         Common.Utilities.ajax("api/Authority/Save", ko.toJSON(self.Authority),
-                            
+
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
@@ -240,16 +240,66 @@ define(['Enumerator', 'AuthorityModel'],
                     //添加行
                     self.newLineEvent = function () {
                         try {
-                            self.AuthorityLineGridView.addRow({
-                                AuthCode: self.Authority.AuthCode(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.Authority.AuthorityUserLines().concat(DeleteDataList)),
-                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Authority.AuthorityUserLines().concat(DeleteDataList)),
-                                UIStatus: "New"
-                            });
+
+
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            ];
+                            var args = {
+                                url: "api/User/GetUsers",
+                                //isSingle: true,
+                                title: "用户名",
+                                searchField: "用户名",
+                                primaryKey: "UserName",
+                                init: {
+                                    fields: [
+
+                                        { name: "UserName", description: "用户名称", width: 100 },
+                                        { name: "UserId", description: "用户编码", width: 100 },
+
+                                        //{ name: "CompanyId", description: "公司编码", width: 100 },
+                                        //{ name: "CompanyName", description: "公司名称", width: 100 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+
+                                    myself.UserId = ko.observable(entity.UserId);
+                                    myself.UserName = ko.observable(entity.UserName);
+
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedDatas) {
+                                    for (var i in selectedDatas) {
+                                        var selectedData = selectedDatas[i];
+
+                                        self.AuthorityLineGridView.addRow({
+                                            AuthCode: self.Authority.AuthCode(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.Authority.AuthorityUserLines().concat(DeleteDataList)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.Authority.AuthorityUserLines().concat(DeleteDataList)),
+                                            UserId: selectedData.UserId,
+                                            UserName: selectedData.UserName,
+                                            UIStatus: "New"
+                                        });
+                                    }
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+
+                                        line.UserId(null);
+                                        line.UserName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
                         } catch (e) {
                             app.message(e);
                         }
-                    };
+                    }
 
 
                     //删除行-销售订单行
@@ -422,8 +472,18 @@ define(['Enumerator', 'AuthorityModel'],
                     //记账公司
                     self.selectAuthorityEvent = function (obj, conditions) {
                         try {
+                            var docType = null;
+                            switch (obj.DocType()) {
+                                case "CRM":
+                                    docType = "CRM";
+                                    break;
+                                case "WorkReport":
+                                    docType = "WorkReport";
+                                    break;
+                            }
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "DocType", Operation: "EQUAL", ConditionValue: docType, Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -436,8 +496,7 @@ define(['Enumerator', 'AuthorityModel'],
                                 primaryKey: "AuthName",
                                 init: {
                                     fields: [
-                                        { name: "AuthCode", description: "简称", width: 100 },
-                                        { name: "AuthName", description: "记账公司名称", width: 250 },
+                                        { name: "AuthName", description: "权限名称", width: 250 },
 
                                     ]
                                 },
@@ -532,10 +591,10 @@ define(['Enumerator', 'AuthorityModel'],
                                     primaryKey: "UserName",
                                     init: {
                                         fields: [
-                                            
+
                                             { name: "UserName", description: "用户名称", width: 100 },
                                             { name: "UserId", description: "用户编码", width: 100 },
-                                            
+
                                             //{ name: "CompanyId", description: "公司编码", width: 100 },
                                             //{ name: "CompanyName", description: "公司名称", width: 100 }
                                         ]
