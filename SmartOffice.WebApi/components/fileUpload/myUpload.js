@@ -109,7 +109,7 @@ var myFileUploadViewModel = function (params) {
                     }
 
                     //把html加载到body上
-                    if (self.myAllwaysShow() === false) {
+                    if (self.myAllwaysShow() === false && !self.ismultiple()) {
                         $("#" + self.modelId).appendTo("body");
                     }
                 }
@@ -130,7 +130,7 @@ var myFileUploadViewModel = function (params) {
     //上传
     self.upload = function () {
         try {
-            self.fileList().forEach(function (obj) {
+            ko.utils.arrayForEach(self.fileList(), function (obj, index) {
                 var fd = new FormData();
                 fd.append("data", obj.file, obj.fileName);
                 fd.append("name", obj.name);
@@ -180,8 +180,8 @@ var myFileUploadViewModel = function (params) {
                         return obj.xhr;
                     },
                 }).done(function (response) {
+                    //#region   单文件上传
                     obj.complated = true;
-
                     if (params.successCallback) params.successCallback(response, params.currentItem);
 
                     var flag = true;
@@ -194,14 +194,16 @@ var myFileUploadViewModel = function (params) {
                     if (flag) {
                         if (params.allSuccessCallback) params.allSuccessCallback();
                         self.isComplated(true);
-                        $("#" + self.modelId).remove();
-                        if (self.myAutoClosedUploadForm())
+                        //$("#" + self.modelId).remove();
+                        if (self.myAutoClosedUploadForm()) {
                             self.complated();
+                        }
                     }
+                    //#endregion
                 }).fail(function (error) {
                     if (params.errorCallback) params.errorCallback(error);
                 });
-            })
+            });
         }
         catch (e) {
             if (params.errorCallback) params.errorCallback(e);
@@ -229,7 +231,9 @@ var myFileUploadViewModel = function (params) {
             });
 
             self.fileList([]);
-            $("body #" + self.modelId).remove();
+            if (!self.ismultiple()) {
+                $("body #" + self.modelId).remove();
+            }
         }
         catch (e) {
             if (params.errorCallback) params.errorCallback(e);
@@ -241,7 +245,9 @@ var myFileUploadViewModel = function (params) {
         try {
             self.fileList([]);
             self.isComplated(false);
-            $("body #" + self.modelId).remove();
+            if (!self.ismultiple()) {
+                $("body #" + self.modelId).remove();
+            }
         }
         catch (e) {
             if (params.errorCallback) params.errorCallback(e);

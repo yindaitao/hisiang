@@ -16,11 +16,16 @@ var myInputDateBoxViewModel = function (params) {
     //字段描述
     self.myBindFieldName = params.bindTitle;
 
+    //按钮样式
+    self.BtnClass = params.BtnClass === undefined ? ko.observable("btn btn-xs btn-default btn-glyphicon") : ko.observable(params.BtnClass);
+    //attr:{class:isResetWidth()?'btn btn-sm btn-default btn-glyphicon':'btn btn-xs btn-default btn-glyphicon'}
+
     self.isResetWidth = ko.observable(false);
 
     //是否重新调整宽度
     if (params.resetWidth) {
         self.isResetWidth(true);
+        self.BtnClass("btn btn-sm btn-default btn-glyphicon");
     }
 
     //规定日期选择(默认选择年月日)

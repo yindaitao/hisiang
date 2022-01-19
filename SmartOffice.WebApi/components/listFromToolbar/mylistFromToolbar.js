@@ -222,19 +222,19 @@ var myListFromToolbarViewModel = function (params) {
     {
         self.isAdvancedSearchButton = ko.observable(params.advancedSearchEvent);
 
-        //获取表格中的字段
+        //获取表格中的字段 里烟枪
         var getGridViewFields = function () {
 
-            var tds = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr:first > th");
+            var tds = $("#" + params.element.split('-')[0] + "-gridview").find("thead > tr:first > th");
             var fields = [];
             var name;
             for (var i = 0; i < tds.length; i++) {
                 var _field = { Code: "", Name: "", emType: "", emName: "", IsSEDatetime: "" };
-                var name = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ") > div").attr("data-field");
-                var emtype = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ") > div").attr("data-emtype");
-                var emname = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ") > div").attr("data-emname");
-                var isqjtime = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ") > div").attr("data-flag");
-                var description = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ")").text().trim();
+                var name = $("#" + params.element.split('-')[0] + "-gridview").find("thead > tr > th:eq(" + i + ") > div").attr("data-field");
+                var emtype = $("#" + params.element.split('-')[0] + "-gridview").find("thead > tr > th:eq(" + i + ") > div").attr("data-emtype");
+                var emname = $("#" + params.element.split('-')[0] + "-gridview").find("thead > tr > th:eq(" + i + ") > div").attr("data-emname");
+                var isqjtime = $("#" + params.element.split('-')[0] + "-gridview").find("thead > tr > th:eq(" + i + ") > div").attr("data-flag");
+                var description = $("#" + params.element.split('-')[0] + "-gridview").find("thead > tr > th:eq(" + i + ")").text().trim();
                 if (description === "#" || description === '') continue;
 
                 if (emtype === undefined || emtype === '' || emtype === null) { emtype = "No"; }

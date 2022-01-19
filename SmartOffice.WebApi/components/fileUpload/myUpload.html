@@ -4,18 +4,22 @@
     请选择要上传的文件
 </button>
 <!--/ko-->
+
 <!--ko if:btnClass()==='btn-sm'-->
 <button class="btn btn-info btn-sm active"
         data-bind="click:selectedFilesEvent.bind($element,$element),text:myTitle(),enable:myEnable">
     请选择要上传的文件
 </button>
 <!--/ko-->
+
 <!--ko if:ismultiple()===true-->
 <input type="file" multiple style="display:none" />
 <!--/ko-->
+
 <!--ko if:ismultiple()===false-->
 <input type="file" style="display:none" />
 <!--/ko-->
+
 <!-- ko if:fileList().length>0 -->
 <div>
     <!--data-bind="if:fileList().length>0"-->
