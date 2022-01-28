@@ -12,30 +12,78 @@
                     <h4 class="viewform-title" id="HtmlStringTemplate">员工主数据</h4>
                 </div>
                 <div class="viewform-body">
-                    <div class="EmployeeList" id="HtmlStringTemplate-WindowContentPanelRow">
-                        <div class="row">
-                            <div class="btn-group">
-                                <div class="col-sm-2">
-                                    <button type="button" class="btn btn-default  btn-sm" data-bind="click:refreshEvent1">刷新</button>
-                                </div>
-                                <div class="col-sm-10">
-                                    <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
-                                            ,TableType:'jqGrid'
+                    <div class="EmployeeList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,newEvent:newEvent
                                             ,searchEvent:searchEvent
                                             ,deleteEvent:deleteEvent
                                             ,exportEvent:exportEvent
-                                            ,advancedSearchEvent:advancedSearchEvent,
-                                            ,seTimeSearchEvent:seTimeSearchEvent,"></my-listfromtoolbar>
-                                </div>
-                                
-                            </div>
-                        </div>
+                                            ,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
                         <hr>
-                        <div id="row HtmlStringTemplate-jqGridPanel" class="EmployeeList-gridview">
-                            <div class="col-sm-12">
-                                <table id="HtmlStringTemplate-jgridTableBody"></table>
-                                <div id="HtmlStringTemplate-jgridTablePager"></div>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="EmployeeList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="50" data-field="EmployeeId">工号</th>
+                                            <th width="70" data-field="EmployeeName">姓名</th>
+                                            <th width="50" data-field="Sex" data-emtype="Yes" data-emname="emSex">性别</th>
+                                            <th width="120" data-field="OrganizationName">部门</th>
+                                            <th width="60" data-field="EmployeeStatus" data-emtype="Yes" data-emname="emEmployeeStatus">状态</th>
+                                            <th width="100" data-field="StartDate">入职日期</th>
+                                            <th width="100" data-field="TermDate">离职日期</th>
+                                            <th width="100" data-field="WriteJobTitle">岗位</th>
+                                            <th width="120" data-field="Mobile1">移动电话</th>
+                                            <th width="200" data-field="OfficeEmail">邮箱</th>
+                                            <th width="120" data-field="Phone">办公电话</th>
+                                            <th width="120" data-field="OfficeLocation">办公地址</th>
+
+                                            <th width="60" data-field="Creator">创建人</th>
+                                            <th width="160" data-field="CreateDate">创建时间</th>
+                                            <th width="60" data-field="Updator">更新人</th>
+                                            <th width="160" data-field="UpdateDate">更新时间</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:EmployeeList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <td width="50">
+                                                <a href="#" data-bind="text:EmployeeId,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="70" data-bind="text:EmployeeName"></td>
+                                            <td width="50">
+                                                <select class="form-control input-xs" disabled data-bind="options:Enumerator.emSex,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Sex,
+                                                                optionsCaption:'请选择'">
+                                                </select>
+                                            </td>
+                                            <td width="120" data-bind="text:OrganizationName"></td>
+                                            <td width="60">
+                                                <select class="form-control input-xs" disabled data-bind="options:Enumerator.emEmployeeStatus,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:EmployeeStatus,
+                                                                optionsCaption:'请选择'">
+                                                </select>
+                                            </td>
+                                            <td width="100" data-bind="text:StartDate"></td>
+                                            <td width="100" data-bind="text:TermDate"></td>
+                                            <td width="100" data-bind="text:WriteJobTitle"></td>
+                                            <td width="120" data-bind="text:Mobile1"></td>
+                                            <td width="100" data-bind="text:OfficeEmail"></td>
+                                            <td width="100" data-bind="text:Phone"></td>
+                                            <td width="100" data-bind="text:OfficeLocation"></td>
+
+                                            <td width="60" data-bind="text:Creator"></td>
+                                            <td width="150" data-bind="text:CreateDate"></td>
+                                            <td width="60" data-bind="text:Updator"></td>
+                                            <td width="150" data-bind="text:UpdateDate"></td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>

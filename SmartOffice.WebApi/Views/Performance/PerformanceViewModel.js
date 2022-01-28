@@ -388,7 +388,7 @@ define(['Enumerator', 'PerformanceModel'],
                         //gridView 加载数据
                         self.PerformanceGridView.dataLoading({
                             url: "api/Performance/GetRecords",
-                            model: myPerformanceModel.Performance,
+                            model: myModel.Performance,
                             models: self.PerformanceList,
                             data: {
                                 LoadChildren: "NoLoad",
@@ -410,7 +410,7 @@ define(['Enumerator', 'PerformanceModel'],
                         //gridView 加载数据
                         self.PerformanceGridView.dataLoading({
                             url: "api/Performance/GetRecords",
-                            model: myPerformanceModel.Performance,
+                            model: myModel.Performance,
                             models: self.PerformanceList,
                             data: {
 
