@@ -2436,7 +2436,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                 //表格 - 漏斗
                 {
 
-                    /////////////报销类型/////////////////////////////////////////////////////////
+                    /////////////费用明细（按发票项目选择）/////////////////////////////////////////////////////////
                     {
                         //获取执行人
                         self.selectedReimbursementTypeNameEvent = function (line, conditions) {
@@ -2450,7 +2450,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 var args = {
                                     url: "api/ReimbursementType/GetRecords",
                                     isSingle: true,
-                                    title: "报销类型",
+                                    title: "费用明细（按发票项目选择）",
                                     searchField: "名称",
                                     primaryKey: "ReimbursementTypeName",
                                     init: {

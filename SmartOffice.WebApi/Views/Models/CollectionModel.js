@@ -1159,6 +1159,21 @@ define([], function () {
                 }
             }, self.OpenAmount);
 
+            //未清报销金额
+            self.OpenReiAmount = ko.observable(entity.OpenReiAmount);
+            self.OpenReiAmount.subscribe(function (oldValue) {
+                //todo
+            }, self.OpenReiAmount, "beforeChange");
+            self.OpenReiAmount.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.OpenReiAmount);
+
             //金额
             self.Amount = ko.observable(entity.Amount);
             self.Amount.subscribe(function (oldValue) {

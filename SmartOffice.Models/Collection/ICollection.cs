@@ -130,12 +130,17 @@ namespace SmartOffice.Models
         /// 客户类型
         /// </summary>
         Enumerator.emCustType?  CustType { get; set; }
-        
+
         /// <summary>
         /// 未清金额
         /// </summary>
-        System.Decimal?  OpenAmount { get; set; }
-        
+        System.Decimal? OpenAmount { get; set; }
+
+        /// <summary>
+        /// 未清报销金额
+        /// </summary>
+        System.Decimal? OpenReiAmount { get; set; }
+
         /// <summary>
         /// 金额
         /// </summary>

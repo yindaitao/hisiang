@@ -136,7 +136,7 @@ namespace SmartOffice.BusinessLogic
                                     {
                                         #region 收款回写
                                         var collectEntity = GetCollectionInfo(item.BaseEntry, parser);
-                                        collectEntity.OpenAmount += item.Amount;
+                                        collectEntity.OpenReiAmount += item.Amount;
                                         collectEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Open;
                                         collectEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
                                         if (collectEntity.OpenAmount > collectEntity.Amount)
@@ -460,12 +460,12 @@ namespace SmartOffice.BusinessLogic
                                         {
                                             #region 收款回写
                                             var collectEntity = GetCollectionInfo(item.BaseEntry, parser);
-                                            collectEntity.OpenAmount -= item.Amount;
-                                            if (collectEntity.OpenAmount < 0)
+                                            collectEntity.OpenReiAmount -= item.Amount;
+                                            if (collectEntity.OpenReiAmount < 0)
                                             {
                                                 throw new Exception("本次冲销金额大于未清金额，请检查");
                                             }
-                                            if (collectEntity.OpenAmount == 0)
+                                            if (collectEntity.OpenReiAmount == 0)
                                             {
                                                 collectEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                                 collectEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;

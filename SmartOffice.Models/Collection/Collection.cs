@@ -445,7 +445,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emCustType?>("CustType"); }
             set { this.SetPropertyValue<Enumerator.emCustType?>("CustType", value); }
         }
-        
+
         /// <summary>
         /// 未清金额
         /// </summary>
@@ -455,7 +455,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("OpenAmount"); }
             set { this.SetPropertyValue<System.Decimal?>("OpenAmount", value); }
         }
-        
+
+        /// <summary>
+        /// 未清报销金额
+        /// </summary>
+        [PropertyMapping(FieldName = "OpenReiAmount", DbType = typeof(Decimal))]
+        public System.Decimal? OpenReiAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("OpenReiAmount"); }
+            set { this.SetPropertyValue<System.Decimal?>("OpenReiAmount", value); }
+        }
+
         /// <summary>
         /// 金额
         /// </summary>

@@ -172,6 +172,7 @@ namespace SmartOffice.BusinessLogic
                 #region 完结
                 if (method == emSaveMethod.Finish)
                 {
+                    Entity.OpenReiAmount = Entity.Amount - Entity.AmountVat;//支出去 要扣掉税额
                     #region 重新计算收款开票剩余未清
                     foreach (var item in Entity.CollectionSources)
                     {
