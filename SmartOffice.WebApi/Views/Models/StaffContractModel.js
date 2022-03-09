@@ -545,7 +545,6 @@ define([], function () {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
 						self.Status(true);
-						self.ReceiveMsg("No");
 						myModel.Status(true);
 					}
 				}
@@ -640,6 +639,23 @@ define([], function () {
 					}
 				}
 			}, self.Attachment);
+
+
+			//消息提醒是否已读
+			self.IsReceiveMsg = ko.observable(entity.IsReceiveMsg);
+			self.IsReceiveMsg.subscribe(function (oldValue) {
+				//todo
+			}, self.IsReceiveMsg, "beforeChange");
+			self.IsReceiveMsg.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsReceiveMsg);
+			
 
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
