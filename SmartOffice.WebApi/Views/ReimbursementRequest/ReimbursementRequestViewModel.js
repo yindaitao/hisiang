@@ -1909,6 +1909,27 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     }
                 }
 
+                //打开订单详情模块---收款
+                self.showCollect = function (value) {
+                    console.log(value);
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            Method: "Base",
+                            BusinessObjectName: "Collection",
+                            BusinessObjectType: requirejs('CollectionViewModel'),
+                            html: "Views/Collection/Collection.html",
+                            Models: self.Collectionist,
+                            baseObject: value,
+                            BaseForm: 'Collection',
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
             }
 
 
