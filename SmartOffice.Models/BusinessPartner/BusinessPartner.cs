@@ -257,7 +257,29 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("TaxNumber"); }
             set { this.SetPropertyValue<System.String>("TaxNumber", value); }
         }
-        
+
+        /// <summary>
+        /// 是否客户
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isCustomer", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo isCustomer
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("isCustomer"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("isCustomer", value); }
+        }
+
+        /// <summary>
+        /// 是否供应商
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isSupplier", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo isSupplier
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("isSupplier"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("isSupplier", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

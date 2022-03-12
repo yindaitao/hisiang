@@ -592,6 +592,36 @@ define([], function () {
 					}
 				}
 			}, self.TaxNumber);
+
+			//是否客户
+			self.isCustomer = ko.observable(entity.isCustomer);
+			self.isCustomer.subscribe(function (oldValue) {
+				//todo
+			}, self.isCustomer, "beforeChange");
+			self.isCustomer.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isCustomer);
+
+			//是否供应商
+			self.isSupplier = ko.observable(entity.isSupplier);
+			self.isSupplier.subscribe(function (oldValue) {
+				//todo
+			}, self.isSupplier, "beforeChange");
+			self.isSupplier.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isSupplier);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

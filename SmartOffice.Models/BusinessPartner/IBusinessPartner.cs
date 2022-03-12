@@ -85,10 +85,20 @@ namespace SmartOffice.Models
         /// 公司税号
         /// </summary>
         System.String  TaxNumber { get; set; }
-        
+
+        /// <summary>
+        /// 是否客户
+        /// </summary>
+        Enumerator.emYesOrNo isCustomer { get; set; }
+
+        /// <summary>
+        /// 是否供应商
+        /// </summary>
+        Enumerator.emYesOrNo isSupplier { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 银行账户信息表集合
         /// </summary>

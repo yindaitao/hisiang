@@ -2386,6 +2386,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "isSupplier", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -2471,6 +2472,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "isSupplier", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "BPName", Operation: "CONTAIN", ConditionValue: value },
                             ];
                             //获取执行人
