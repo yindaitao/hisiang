@@ -39,6 +39,7 @@ namespace SmartOffice.WindowsServices.Alert
                 #region 需要提醒内容
                 if (alert.ShowType == emShowType.Matrix)
                 {
+                    Logger.Writer($"当前提醒任务为{alert.Code} {alert.Name} \r\n SQL:{alert.QueryString}");
                     var dtAttachment = db.ExecuteDataTable(alert.QueryString);
                     if (dtAttachment.Rows.Count > 0)
                     {
