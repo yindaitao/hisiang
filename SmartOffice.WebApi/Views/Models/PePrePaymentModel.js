@@ -593,7 +593,22 @@ define([], function () {
                         myModel.Status(true);
                     }
                 }
-            }, self.OpenAmount);
+			}, self.OpenAmount);
+
+			//未清收款金额
+			self.OpenCollAmount = ko.observable(entity.OpenCollAmount);
+			self.OpenCollAmount.subscribe(function (oldValue) {
+				//todo
+			}, self.OpenCollAmount, "beforeChange");
+			self.OpenCollAmount.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.OpenCollAmount);
 			
 			//需支付金额
 			self.Amount = ko.observable(entity.Amount);

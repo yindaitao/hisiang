@@ -130,7 +130,12 @@ namespace SmartOffice.Models
         /// 应收日期
         /// </summary>
         System.DateTime?  OughtDate { get; set; }
-        
+
+        /// <summary>
+        /// 是否往来科目
+        /// </summary>
+        Enumerator.emYesOrNo IsCurrAcco { get; set; }
+
         /// <summary>
         /// 参考1
         /// </summary>

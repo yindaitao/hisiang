@@ -442,6 +442,12 @@ namespace SmartOffice.BusinessLogic
                                         var Cash_PP_Molde = result_Cash_PP.BusinessObjects.FirstOrDefault();
                                         Cash_PP_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                                         Cash_PP_Molde.JournalEntry = null;
+                                        var Wheres = entity.FI_JournalEntry_Lines.Where(a => a.IsCurrAcco == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes);
+                                        if (Wheres.Count() > 0)
+                                        {
+
+                                            Cash_PP_Molde.WriteoffAco = Wheres.FirstOrDefault().ActCode;
+                                        }
                                         var res_Save_Cash_PP = parser.Save<PePrePayment>(Cash_PP_Molde);
                                         if (!res_Save_Cash_PP.ResultFlag) throw new Exception(res_Save_Cash_PP.ResultMessage);
                                     }
@@ -512,19 +518,19 @@ namespace SmartOffice.BusinessLogic
                 }
                 #endregion
 
-                #region 同步用友
-                WindowsServices.U8.Voucher voucher = new WindowsServices.U8.Voucher();
-                WebApiResponse resp = voucher.PushJE2U8(entity.DocEntry);
-                if (resp.RecordCount != 0)//同步失败
-                {
-                    //return new WebApiResponse
-                    //{
-                    //    RecordCount = 0,
-                    //    data = resp.data
-                    //};
-                    throw new Exception(resp.data.ToString());
-                }
-                #endregion
+                //#region 同步用友
+                //WindowsServices.U8.Voucher voucher = new WindowsServices.U8.Voucher();
+                //WebApiResponse resp = voucher.PushJE2U8(entity.DocEntry);
+                //if (resp.RecordCount != 0)//同步失败
+                //{
+                //    //return new WebApiResponse
+                //    //{
+                //    //    RecordCount = 0,
+                //    //    data = resp.data
+                //    //};
+                //    throw new Exception(resp.data.ToString());
+                //}
+                //#endregion
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                 return new WebApiResponse

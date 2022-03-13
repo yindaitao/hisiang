@@ -702,35 +702,42 @@ namespace SmartOffice.BusinessLogic
                                     Pepre.Currency = Entity.Currency;
                                     Pepre.PaymentType = Entity.PaymentType;
 
-                                    Pepre.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                                Pepre.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                                Pepre.OpenAmount -= line.Amount;
+                                if (Pepre.OpenAmount <= 0)
+                                {
+                                    if (Pepre.OpenAmount < 0)
+                                    {
+                                        throw new Exception($"预付款【{Pepre.DocNum}】属于的金额过大，未清金额小于0");
+                                    }
                                     Pepre.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                                     Pepre.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                     Pepre.FinalState = Enumerator.emFinalState.Finish;
-                                    var savePepre = parser.Save<PePrePayment>(Pepre);
-                                    if (savePepre.ResultFlag == false) { throw new Exception("错误:" + savePepre.ResultMessage); }
-                                    //回写对应申请单据
-                                    var criPepre = new Criteria();
-                                    var conPepre = criPepre.Conditions.New();
-                                    conPepre.FieldName = "DocEntry";
-                                    conPepre.Operation = emOperateSymbol.EQUAL;
-                                    conPepre.ConditionValue = Pepre.BaseEntry;
-                                    conPepre.Relationship = Relationship.AND;
-                                    var resPepre = parser.Search<IPePrePaymentRequest>(criPepre);
-                                    if (resPepre.ResultFlag == false) throw new Exception(resPepre.ResultMessage);
-                                    var ReiPepre = resPepre.BusinessObjects.FirstOrDefault();
-                                    ReiPepre.Attachments = Pepre.Attachments;
-                                    ReiPepre.FinalState = Enumerator.emFinalState.Finish;
-                                    ReiPepre.PayDate = Pepre.PayDate;
-                                    var secResultPepre = parser.Save<IPePrePaymentRequest>(ReiPepre);
-                                    if (secResultPepre.ResultFlag == false) { throw new Exception("错误:" + secResultPepre.ResultMessage); }
-                                    ////如果记账公司和收款公司属于内部公司，收款公司无需再申请收款，直接自动生成收款单
-                                    //var PePreResult = AutoReceipt(Pepre, currentUserId, parser);
-                                    //if (PePreResult.RecordCount < 0) throw new Exception(PePreResult.data.ToString());
-                                    break;
-                            }
+                                }
+                                var savePepre = parser.Save<PePrePayment>(Pepre);
+                                if (savePepre.ResultFlag == false) { throw new Exception("错误:" + savePepre.ResultMessage); }
+                                //回写对应申请单据
+                                var criPepre = new Criteria();
+                                var conPepre = criPepre.Conditions.New();
+                                conPepre.FieldName = "DocEntry";
+                                conPepre.Operation = emOperateSymbol.EQUAL;
+                                conPepre.ConditionValue = Pepre.BaseEntry;
+                                conPepre.Relationship = Relationship.AND;
+                                var resPepre = parser.Search<IPePrePaymentRequest>(criPepre);
+                                if (resPepre.ResultFlag == false) throw new Exception(resPepre.ResultMessage);
+                                var ReiPepre = resPepre.BusinessObjects.FirstOrDefault();
+                                ReiPepre.Attachments = Pepre.Attachments;
+                                ReiPepre.FinalState = Enumerator.emFinalState.Finish;
+                                ReiPepre.PayDate = Pepre.PayDate;
+                                var secResultPepre = parser.Save<IPePrePaymentRequest>(ReiPepre);
+                                if (secResultPepre.ResultFlag == false) { throw new Exception("错误:" + secResultPepre.ResultMessage); }
+                                ////如果记账公司和收款公司属于内部公司，收款公司无需再申请收款，直接自动生成收款单
+                                //var PePreResult = AutoReceipt(Pepre, currentUserId, parser);
+                                //if (PePreResult.RecordCount < 0) throw new Exception(PePreResult.data.ToString());
+                                break;
                         }
-                        #endregion
                     }
+                    #endregion
                 }
                 #endregion
 
