@@ -213,6 +213,9 @@ define([], function () {
 			self.ActCode_Init = ko.observable(entity.ActCode);
 			//是否允许录入辅助项
 			self.IsPrj = ko.observable(entity.IsPrj);
+
+			//是否往来科目
+			self.IsCurrAcco = ko.observable(entity.IsCurrAcco);
 			
 			//借方金额
 			self.Debit = ko.observable(entity.Debit);

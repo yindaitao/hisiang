@@ -211,20 +211,20 @@ define([], function () {
                 }
             }, self.AbstractView);
 
-            ////是否往来科目
-            //self.CurrentAcco = ko.observable(entity.CurrentAcco);
-            //self.CurrentAcco.subscribe(function (oldValue) {
-            //    //todo
-            //}, self.CurrentAcco, "beforeChange");
-            //self.CurrentAcco.subscribe(function (newValue) {
-            //    if (self.UIStatus() !== undefined) {
-            //        if (self.UIStatus() === "Original") {
-            //            self.UIStatus("Modify");
-            //            self.Status(true);
-            //            myModel.Status(true);
-            //        }
-            //    }
-            //}, self.CurrentAcco);
+            //是否往来科目
+            self.IsCurrAcco = ko.observable(entity.IsCurrAcco);
+            self.IsCurrAcco.subscribe(function (oldValue) {
+                //todo
+            }, self.IsCurrAcco, "beforeChange");
+            self.IsCurrAcco.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.IsCurrAcco);
 
             //科目代码
             self.ActCode = ko.observable(entity.ActCode);

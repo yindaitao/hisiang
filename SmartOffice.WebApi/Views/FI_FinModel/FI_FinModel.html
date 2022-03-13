@@ -245,7 +245,7 @@
                                                                         <th width="30">#</th>
                                                                         <th width="220">摘要</th>
                                                                         <th width="40">排序</th>
-                                                                        <!--<th width="80">是否往来科目</th>-->
+                                                                        <th width="80">是否往来科目</th>
                                                                         <th width="80">科目代码</th>
                                                                         <th width="220">科目名称</th>
                                                                         <th width="80">借贷方向</th>
@@ -272,10 +272,10 @@
                                                                         <td width="40">
                                                                             <input type="text" class="input-xs" data-bind="value:VisibleOrder,valueUpdate:'afterkeydown'" />
                                                                         </td>
-                                                                        <!--<td width="80">
+                                                                        <td width="80">
                                                                             <select class="form-control input-xs"
-                                                                                    data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:CurrentAcco" />
-                                                                        </td>-->
+                                                                                    data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsCurrAcco" />
+                                                                        </td>
                                                                         <td width="80">
                                                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ActView-'+($index()+1)
                                                                                    ,bindField:ActCode

@@ -169,13 +169,13 @@ namespace SmartOffice.Models
         /// <summary>
         /// 是否往来科目
         /// </summary>
-        //[Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        //[PropertyMapping(FieldName = "CurrentAcco", DbType = typeof(String), DefaultValue = "N")]
-        //public Enumerator.emYesOrNo CurrentAcco
-        //{
-        //    get { return this.GetPropertyValue<Enumerator.emYesOrNo>("CurrentAcco"); }
-        //    set { this.SetPropertyValue<Enumerator.emYesOrNo>("CurrentAcco", value); }
-        //}
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsCurrAcco", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsCurrAcco
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsCurrAcco"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsCurrAcco", value); }
+        }
 
         /// <summary>
         /// 借贷方向

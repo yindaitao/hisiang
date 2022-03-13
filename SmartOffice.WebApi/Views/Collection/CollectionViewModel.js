@@ -413,6 +413,12 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                     app.message("请选择所属部门");
                                     return false;
                                 }
+                                if (self.Collection.CollectionLines().length > 0) {
+                                    if (self.sum.writeOffPrepaymentTotal() != self.Collection.Amount()) {
+                                        app.message("收预付款时，收款金额必须等于预付款冲销金额");
+                                        return false;
+                                    }
+                                }
                                 //验证明细内容-来源单据明细
                                 {
                                     self.InvoiceAmount(0);
@@ -483,6 +489,13 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 app.message("请选择所属部门");
                                 return false;
                             }
+                            if (self.Collection.CollectionLines().length > 0) {
+                                if (self.sum.writeOffPrepaymentTotal() != self.Collection.Amount()) {
+                                    app.message("收预付款时，收款金额必须等于预付款冲销金额");
+                                    return false;
+                                }
+                            }
+                            
                              //收款开票模块还没有正式开始使用，所以先注释掉
                             //if (self.Collection.Invoice() === 'Yes') {
                             //    //发票明细
@@ -739,7 +752,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 primaryKey: "DocEntry",
                                 init: {
                                     fields: [
-                                        { name: "DocEntry", description: "预付款单号", width: 100 },
+                                        { name: "DocNum", description: "预付款单号", width: 100 },
                                         { name: "CreateDate", description: "付款日期", width: 80 },
                                         { name: "Amount", description: "预付款金额", width: 100 },
                                         { name: "OpenAmount", description: "未清金额", width: 100 },
@@ -751,6 +764,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                     myself.Choosed = ko.observable(false);
                                     myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.DocNum = ko.observable(entity.DocNum);
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
                                     myself.OpenAmount = ko.observable(entity.OpenAmount);
@@ -779,6 +793,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                             VisibleOrder: Common.Utilities.GetNextLineNum(self.Collection.CollectionLines().concat(DeleteDataList1)),
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
+                                            BaseNum: selectedData.DocNum,
                                             TotalAmount: selectedData.Amount,
                                             OpenAmount: selectedData.OpenAmount,
                                             Amount: amount,

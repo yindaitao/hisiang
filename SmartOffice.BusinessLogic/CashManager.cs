@@ -701,9 +701,17 @@ namespace SmartOffice.BusinessLogic
                                 Pepre.PaymentType = Entity.PaymentType;
 
                                 Pepre.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                                Pepre.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                Pepre.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                                Pepre.FinalState = Enumerator.emFinalState.Finish;
+                                Pepre.OpenAmount -= line.Amount;
+                                if (Pepre.OpenAmount <= 0)
+                                {
+                                    if (Pepre.OpenAmount < 0)
+                                    {
+                                        throw new Exception($"预付款【{Pepre.DocNum}】属于的金额过大，未清金额小于0");
+                                    }
+                                    Pepre.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                    Pepre.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                    Pepre.FinalState = Enumerator.emFinalState.Finish;
+                                }
                                 var savePepre = parser.Save<PePrePayment>(Pepre);
                                 if (savePepre.ResultFlag == false) { throw new Exception("错误:" + savePepre.ResultMessage); }
                                 //回写对应申请单据
