@@ -1277,140 +1277,205 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "isCustomer", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
                             }
                             var args = {};
-                            if (obj.CustType() === 'BranchOffice') {
-                                console.log("内部往来");
-                                args = {
-                                    url: "api/BusinessPartner/GetRecords",
-                                    isSingle: true,
-                                    title: "公司",
-                                    searchField: "公司名称",
-                                    primaryKey: "BPName",
-                                    init: {
-                                        fields: [
-                                            { name: "BPCode", description: "公司编码", width: 80 },
-                                            { name: "ShortName", description: "公司简称", width: 120 },
-                                            { name: "BPName", description: "公司名称", width: 250 }
-                                        ]
-                                    },
-                                    model: function (entity) {
-                                        var myself = this;
-                                        myself.Choosed = ko.observable(false);
-                                        myself.BPCode = ko.observable(entity.BPCode);
-                                        myself.BPName = ko.observable(entity.BPName);
-                                        myself.ShortName = ko.observable(entity.ShortName);
-                                    },
-                                    searchCriteria: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conds
-                                    },
-                                    selectedCallBack: function (selectedData) {
-                                        obj.BPCode(selectedData.BPCode);
-                                        obj.BPName(selectedData.BPName);
+                            //if (obj.CustType() === 'BranchOffice') {
+                            //    console.log("内部往来");
+                            //    args = {
+                            //        url: "api/BusinessPartner/GetRecords",
+                            //        isSingle: true,
+                            //        title: "公司",
+                            //        searchField: "公司名称",
+                            //        primaryKey: "BPName",
+                            //        init: {
+                            //            fields: [
+                            //                { name: "BPCode", description: "公司编码", width: 80 },
+                            //                { name: "ShortName", description: "公司简称", width: 120 },
+                            //                { name: "BPName", description: "公司名称", width: 250 }
+                            //            ]
+                            //        },
+                            //        model: function (entity) {
+                            //            var myself = this;
+                            //            myself.Choosed = ko.observable(false);
+                            //            myself.BPCode = ko.observable(entity.BPCode);
+                            //            myself.BPName = ko.observable(entity.BPName);
+                            //            myself.ShortName = ko.observable(entity.ShortName);
+                            //        },
+                            //        searchCriteria: {
+                            //            LoadChildren: "NoLoad",
+                            //            Conditions: conds
+                            //        },
+                            //        selectedCallBack: function (selectedData) {
+                            //            obj.BPCode(selectedData.BPCode);
+                            //            obj.BPName(selectedData.BPName);
 
 
-                                        var cri = {
-                                            type: "Search",
-                                            Parameter: {
-                                                RowsPerPage: 1,
-                                                PageIndex: 1,
-                                                Conditions: [
-                                                    { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                                                ],
-                                            },
-                                        };
+                            //            var cri = {
+                            //                type: "Search",
+                            //                Parameter: {
+                            //                    RowsPerPage: 1,
+                            //                    PageIndex: 1,
+                            //                    Conditions: [
+                            //                        { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                            //                    ],
+                            //                },
+                            //            };
 
-                                        Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
-                                            if (res.RecordCount >= 1) {
-                                                obj.Bank(res.data[0].Bank);
-                                                obj.AccountName(res.data[0].AccountName);
-                                                obj.AccountCode(res.data[0].AccountCode);
-                                                obj.Currency(res.data[0].Currency);
-                                            } else {
-                                                obj.Bank(null);
-                                                obj.AccountName(null);
-                                                obj.AccountCode(null);
-                                                obj.Currency(null);
-                                            }
-                                        }, function (error) {
-                                            app.message(error);
-                                        });
+                            //            Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                            //                if (res.RecordCount >= 1) {
+                            //                    obj.Bank(res.data[0].Bank);
+                            //                    obj.AccountName(res.data[0].AccountName);
+                            //                    obj.AccountCode(res.data[0].AccountCode);
+                            //                    obj.Currency(res.data[0].Currency);
+                            //                } else {
+                            //                    obj.Bank(null);
+                            //                    obj.AccountName(null);
+                            //                    obj.AccountCode(null);
+                            //                    obj.Currency(null);
+                            //                }
+                            //            }, function (error) {
+                            //                app.message(error);
+                            //            });
 
-                                    },
-                                    noSelectedValueCallBack: function () {
-                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                            obj.BPCode(null);
-                                            obj.BPName(null);
+                            //        },
+                            //        noSelectedValueCallBack: function () {
+                            //            if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                            //                obj.BPCode(null);
+                            //                obj.BPName(null);
+                            //            }
+                            //        }
+                            //    };
+                            //} else if (obj.CustType() === 'OtherOffice') {
+                            //    args = {
+                            //        url: "api/Customer/GetRecords_NoAu",
+                            //        isSingle: true,
+                            //        title: "客户公司",
+                            //        searchField: "公司名称",
+                            //        primaryKey: "CustName",
+                            //        init: {
+                            //            fields: [
+                            //                { name: "CustCode", description: "公司编码", width: 80 },
+                            //                { name: "ShortName", description: "公司简称", width: 120 },
+                            //                { name: "CustName", description: "公司名称", width: 250 }
+                            //            ]
+                            //        },
+                            //        model: function (entity) {
+                            //            var myself = this;
+                            //            myself.Choosed = ko.observable(false);
+                            //            myself.CustCode = ko.observable(entity.CustCode);
+                            //            myself.CustName = ko.observable(entity.CustName);
+                            //            myself.ShortName = ko.observable(entity.ShortName);
+                            //        },
+                            //        searchCriteria: {
+                            //            LoadChildren: "NoLoad",
+                            //            Conditions: conds
+                            //        },
+                            //        selectedCallBack: function (selectedData) {
+                            //            obj.BPCode(selectedData.CustCode);
+                            //            obj.BPName(selectedData.CustName);
+
+                            //            var crib = {
+                            //                type: "Search",
+                            //                Parameter: {
+                            //                    RowsPerPage: 1,
+                            //                    PageIndex: 1,
+                            //                    Conditions: [
+                            //                        { FieldName: "CustCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                            //                    ],
+                            //                },
+                            //            };
+
+                            //            Common.Utilities.ajax("api/Customer/GetRecords_NoAu", JSON.stringify(crib), function (res) {
+                            //                if (res.RecordCount >= 1) {
+                            //                    obj.Bank(res.data[0].CustomerInvoices[0].Bank);
+                            //                    obj.AccountName(res.data[0].CustomerInvoices[0].Name);
+                            //                    obj.AccountCode(res.data[0].CustomerInvoices[0].Account);
+                            //                } else {
+                            //                    obj.Bank(null);
+                            //                    obj.AccountName(null);
+                            //                    obj.AccountCode(null);
+                            //                }
+                            //            }, function (error) {
+                            //                app.message(error);
+                            //            });
+
+                            //        },
+                            //        noSelectedValueCallBack: function () {
+                            //            if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                            //                obj.BPCode(null);
+                            //                obj.BPName(null);
+                            //            }
+                            //        }
+                            //    };
+                            //}
+                            args = {
+                                url: "api/BusinessPartner/GetRecords",
+                                isSingle: true,
+                                title: "公司",
+                                searchField: "公司名称",
+                                primaryKey: "BPName",
+                                init: {
+                                    fields: [
+                                        { name: "BPCode", description: "公司编码", width: 80 },
+                                        { name: "ShortName", description: "公司简称", width: 120 },
+                                        { name: "BPName", description: "公司名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.BPCode = ko.observable(entity.BPCode);
+                                    myself.BPName = ko.observable(entity.BPName);
+                                    myself.ShortName = ko.observable(entity.ShortName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.BPCode(selectedData.BPCode);
+                                    obj.BPName(selectedData.BPName);
+
+
+                                    var cri = {
+                                        type: "Search",
+                                        Parameter: {
+                                            RowsPerPage: 1,
+                                            PageIndex: 1,
+                                            Conditions: [
+                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                                            ],
+                                        },
+                                    };
+
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                        if (res.RecordCount >= 1) {
+                                            obj.Bank(res.data[0].Bank);
+                                            obj.AccountName(res.data[0].AccountName);
+                                            obj.AccountCode(res.data[0].AccountCode);
+                                            obj.Currency(res.data[0].Currency);
+                                        } else {
+                                            obj.Bank(null);
+                                            obj.AccountName(null);
+                                            obj.AccountCode(null);
+                                            obj.Currency(null);
                                         }
+                                    }, function (error) {
+                                        app.message(error);
+                                    });
+
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.BPCode(null);
+                                        obj.BPName(null);
                                     }
-                                };
-                            } else if (obj.CustType() === 'OtherOffice') {
-                                args = {
-                                    url: "api/Customer/GetRecords_NoAu",
-                                    isSingle: true,
-                                    title: "客户公司",
-                                    searchField: "公司名称",
-                                    primaryKey: "CustName",
-                                    init: {
-                                        fields: [
-                                            { name: "CustCode", description: "公司编码", width: 80 },
-                                            { name: "ShortName", description: "公司简称", width: 120 },
-                                            { name: "CustName", description: "公司名称", width: 250 }
-                                        ]
-                                    },
-                                    model: function (entity) {
-                                        var myself = this;
-                                        myself.Choosed = ko.observable(false);
-                                        myself.CustCode = ko.observable(entity.CustCode);
-                                        myself.CustName = ko.observable(entity.CustName);
-                                        myself.ShortName = ko.observable(entity.ShortName);
-                                    },
-                                    searchCriteria: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conds
-                                    },
-                                    selectedCallBack: function (selectedData) {
-                                        obj.BPCode(selectedData.CustCode);
-                                        obj.BPName(selectedData.CustName);
-
-                                        var crib = {
-                                            type: "Search",
-                                            Parameter: {
-                                                RowsPerPage: 1,
-                                                PageIndex: 1,
-                                                Conditions: [
-                                                    { FieldName: "CustCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                                                ],
-                                            },
-                                        };
-
-                                        Common.Utilities.ajax("api/Customer/GetRecords_NoAu", JSON.stringify(crib), function (res) {
-                                            if (res.RecordCount >= 1) {
-                                                obj.Bank(res.data[0].CustomerInvoices[0].Bank);
-                                                obj.AccountName(res.data[0].CustomerInvoices[0].Name);
-                                                obj.AccountCode(res.data[0].CustomerInvoices[0].Account);
-                                            } else {
-                                                obj.Bank(null);
-                                                obj.AccountName(null);
-                                                obj.AccountCode(null);
-                                            }
-                                        }, function (error) {
-                                            app.message(error);
-                                        });
-
-                                    },
-                                    noSelectedValueCallBack: function () {
-                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                            obj.BPCode(null);
-                                            obj.BPName(null);
-                                        }
-                                    }
-                                };
-                            }
+                                }
+                            };
 
                             Common.ChooseFormList.show(app, args);
                         } catch (e) {
