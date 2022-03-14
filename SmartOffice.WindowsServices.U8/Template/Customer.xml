@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ufinterface sender="001" receiver="001" roottag="customer" docid="" proc="Add" codeexchanged="N" exportneedexch="N" paginate="0" display="客户档案" family="基础档案" timestamp="">
+  <customer>
+    <code>test</code>
+    <name>test</name>
+    <abbrname>test</abbrname>
+    <sort_code>99</sort_code>
+    <ccusmngtypecode>999</ccusmngtypecode>
+    <seed_date></seed_date>
+    <ccusexch_name></ccusexch_name>
+  </customer>
+</ufinterface>
