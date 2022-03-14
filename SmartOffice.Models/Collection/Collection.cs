@@ -285,7 +285,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 业务伙伴名称
         /// </summary>
-        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "V_Collection_BPName", ShowField = "BPName", LeftField = "DocEntry", RightField = "DocEntry")]
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
         public System.String BPName
         {
             get { return this.GetPropertyValue<System.String>("BPName"); }
