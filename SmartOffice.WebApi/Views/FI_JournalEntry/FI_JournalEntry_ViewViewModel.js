@@ -877,41 +877,45 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                         self.selectCustomNameEvent = function (obj, conditions) {
                             try {
                                 var conds = [
-                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "isCustomer", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 
                                 ];
                                 if (conditions) {
                                     conds = conditions;
                                 }
                                 var args = {
-                                    url: "api/Customer/GetRecords_NoAu",
+                                    url: "api/BusinessPartner/GetRecords",
                                     isSingle: true,
                                     title: "客户",
                                     searchField: "客户",
                                     primaryKey: "CustName",
                                     init: {
                                         fields: [
-                                            { name: "CustCode", description: "客户编码", width: 110 },
-                                            { name: "CustName", description: "客户名称", width: 300 }
+                                            { name: "BPCode", description: "公司编码", width: 80 },
+                                            { name: "ShortName", description: "公司简称", width: 120 },
+                                            { name: "BPName", description: "公司名称", width: 250 }
                                         ]
                                     },
                                     model: function (entity) {
                                         var myself = this;
                                         myself.Choosed = ko.observable(false);
-                                        myself.CustCode = ko.observable(entity.CustCode);
-                                        myself.CustName = ko.observable(entity.CustName);
+                                        myself.BPCode = ko.observable(entity.BPCode);
+                                        myself.BPName = ko.observable(entity.BPName);
+                                        myself.ShortName = ko.observable(entity.ShortName);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
                                         Conditions: conds
                                     },
                                     selectedCallBack: function (selectedData) {
-                                        self.Custom(selectedData.CustCode);
-                                        self.CustomName(selectedData.CustName);
+                                        self.Custom(selectedData.BPCode);
+                                        self.CustomName(selectedData.BPName);
 
                                         var line = self.FI_JournalEntry_LineGridView.selectedRow;
-                                        line.Custom(selectedData.CustCode);
-                                        line.CustomName(selectedData.CustName);
+                                        line.Custom(selectedData.BPCode);
+                                        line.CustomName(selectedData.BPName);
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -943,8 +947,9 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                 }
                                 app.loading(true);
                                 var conditions = [
-                                    //{ FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
-                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "isCustomer", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 ];
                                 //获取执行人
                                 var criteria = {
@@ -954,15 +959,15 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                         Conditions: conditions
                                     }
                                 };
-                                var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords_NoAu", criteria);
+                                var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
                                     if (response.RecordCount === 1) {
-                                        self.Custom(selectedData.CustCode);
-                                        self.CustomName(selectedData.CustName);
+                                        self.Custom(selectedData.BPCode);
+                                        self.CustomName(selectedData.BPName);
 
                                         var line = self.FI_JournalEntry_LineGridView.selectedRow;
-                                        line.Custom(selectedData.CustCode);
-                                        line.CustomName(selectedData.CustName);
+                                        line.Custom(selectedData.BPCode);
+                                        line.CustomName(selectedData.BPName);
                                     } else {
                                         self.selectContractNameEvent(obj, conditions);
                                     }
@@ -991,7 +996,9 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                             try {
                                 var conds = [
                                     //{ FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
-                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() , Relationship: "AND" },
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "isSupplier", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 
                                 ];
                                 if (conditions) {
@@ -1058,7 +1065,9 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                 app.loading(true);
                                 var conditions = [
                                     { FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
-                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "isSupplier", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 ];
                                 //获取执行人
                                 var criteria = {
