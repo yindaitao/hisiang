@@ -851,7 +851,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                         line.SettType(selectedData.PaymentTypeCode);
                                         line.SettTypeName(selectedData.PaymentTypeName);
                                     } else {
-                                        self.selectContractNameEvent(obj, conditions);
+                                        self.selectPaymentTypeNameEvent(obj, conditions);
                                     }
                                 } else {
                                     self.SettType(null);
@@ -969,7 +969,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                         line.Custom(selectedData.BPCode);
                                         line.CustomName(selectedData.BPName);
                                     } else {
-                                        self.selectContractNameEvent(obj, conditions);
+                                        self.selectCustomNameEvent(obj, conditions);
                                     }
                                 } else {
                                     self.Custom(null);
@@ -1087,7 +1087,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                         line.Vendor(selectedData.BPCode);
                                         line.VendorName(selectedData.BPName);
                                     } else {
-                                        self.selectContractNameEvent(obj, conditions);
+                                        self.selectVendorNameEvent(obj, conditions);
                                     }
                                 } else {
                                     self.Vendor(null);
