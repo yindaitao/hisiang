@@ -40,7 +40,8 @@
     <Reference Include="MagicBox.Database">
       <HintPath>..\Dlls\MagicBox.Database.dll</HintPath>
     </Reference>
-    <Reference Include="MagicBox.Log">
+    <Reference Include="MagicBox.Log, Version=3.1.7147.27328, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Dlls\MagicBox.Log.dll</HintPath>
     </Reference>
     <Reference Include="MagicBox.WindowsServices.Common">
@@ -63,6 +64,9 @@
     <Compile Include="Voucher.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Template\Customer.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Template\Voucher.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

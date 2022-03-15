@@ -100,9 +100,9 @@ namespace SmartOffice.WindowsServices.U8
                             xml.SelectSingleNode("//ufinterface").Attributes["receiver"].Value = uss.User;//接收方,在用户EAI里进行设置
                             xml.SelectSingleNode("//ufinterface").Attributes["proc"].Value = "Add";//Add,Delete,Edit
                             xml.SelectSingleNode("//customer/code").InnerText = BP.BPCode;//编码
-                            xml.SelectSingleNode("//customer/name").InnerText = "FRP" + BP.BPName;//名称
-                            xml.SelectSingleNode("//customer/abbrname").InnerText = "FRP" + BP.BPName;//简称
-                                                                                                        //xml.SelectSingleNode("//vendor/sort_code").InnerText = uss.GroupCode;//分类编码
+                            xml.SelectSingleNode("//customer/name").InnerText = "OA" + BP.BPName;//名称
+                            xml.SelectSingleNode("//customer/abbrname").InnerText = "OA" + BP.BPName;//简称
+                            //xml.SelectSingleNode("//customer/sort_code").InnerText = "98";//分类编码
 
                             var resultXml = WebApiMethod.PostMethod(uss.URL, xml.OuterXml, "application/xml");
                             xml = new XmlDocument();
