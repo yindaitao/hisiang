@@ -518,19 +518,19 @@ namespace SmartOffice.BusinessLogic
                 }
                 #endregion
 
-                //#region 同步用友
-                //WindowsServices.U8.Voucher voucher = new WindowsServices.U8.Voucher();
-                //WebApiResponse resp = voucher.PushJE2U8(entity.DocEntry);
-                //if (resp.RecordCount != 0)//同步失败
-                //{
-                //    //return new WebApiResponse
-                //    //{
-                //    //    RecordCount = 0,
-                //    //    data = resp.data
-                //    //};
-                //    throw new Exception(resp.data.ToString());
-                //}
-                //#endregion
+                #region 同步用友
+                WindowsServices.U8.Voucher voucher = new WindowsServices.U8.Voucher();
+                WebApiResponse resp = voucher.PushJE2U8(entity.DocEntry);
+                if (resp.RecordCount != 0)//同步失败
+                {
+                    //return new WebApiResponse
+                    //{
+                    //    RecordCount = 0,
+                    //    data = resp.data
+                    //};
+                    throw new Exception(resp.data.ToString());
+                }
+                #endregion
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                 return new WebApiResponse
@@ -546,7 +546,35 @@ namespace SmartOffice.BusinessLogic
             }
 
         }
+
+        /// <summary>
+        /// 手动同步用友 某些意外情况导致推送失败
+        /// </summary>
+        /// <param name="DocEntry"></param>
+        /// <returns></returns>
+        public WebApiResponse CreateJE_Shoudong(int DocEntry)
+        {
+            #region 同步用友
+            WindowsServices.U8.Voucher voucher = new WindowsServices.U8.Voucher();
+            WebApiResponse resp = voucher.PushJE2U8(DocEntry);
+            if (resp.RecordCount != 0)//同步失败
+            {
+                //return new WebApiResponse
+                //{
+                //    RecordCount = 0,
+                //    data = resp.data
+                //};
+                throw new Exception(resp.data.ToString());
+            }
+            return new WebApiResponse
+            {
+                RecordCount = 1,
+                data = ""
+            };
+            #endregion
+        }
     }
+
     //存储过程需要的参数
     public class CreateJEParaModel
     {
