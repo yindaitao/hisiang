@@ -55,6 +55,14 @@ namespace SmartOffice.BusinessLogic
         {
             //var parser = new BusinessObjectParser();
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            if (cri.Conditions.Count>0)
+            {
+                var conlast = cri.Conditions.LastOrDefault();
+                if (conlast.Relationship == null)
+                {
+                    conlast.Relationship = Relationship.AND;
+                }
+            }
             var con = cri.Conditions.New();
             con.FieldName = "Canceled";
             con.Operation = emOperateSymbol.EQUAL;
