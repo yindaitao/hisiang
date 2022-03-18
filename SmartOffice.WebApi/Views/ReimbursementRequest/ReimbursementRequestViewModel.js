@@ -1236,7 +1236,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         try {
                             var InvCompanyId = self.ReimbursementRequest.InvCompanyId();
                             var conds = [
-                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: InvCompanyId, Relationship: "AND" }
+                                //{ FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: InvCompanyId, Relationship: "AND" }
                             ];
                             var args = {
                                 url: "api/Collection/GetOpenCollectList",
