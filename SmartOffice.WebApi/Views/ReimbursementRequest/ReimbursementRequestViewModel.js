@@ -1266,7 +1266,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conds
+                                    Conditions: conds,
+                                    Sorts: [
+                                        { FieldName: "DocEntry", type: "Descending" }
+                                    ]
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
