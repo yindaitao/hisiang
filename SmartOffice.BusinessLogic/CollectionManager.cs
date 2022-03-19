@@ -61,20 +61,20 @@ namespace SmartOffice.BusinessLogic
             con.ConditionValue = "N";
             con.Relationship = Relationship.AND;
 
-            con = cri.Conditions.New();
-            con.FieldName = "Closed";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "Y";
-            con.Relationship = Relationship.AND;
+            //con = cri.Conditions.New();
+            //con.FieldName = "Closed";
+            //con.Operation = emOperateSymbol.EQUAL;
+            //con.ConditionValue = "Y";
+            //con.Relationship = Relationship.AND;
+
+            //con = cri.Conditions.New();
+            //con.FieldName = "DocStatus";
+            //con.Operation = emOperateSymbol.EQUAL;
+            //con.ConditionValue = "C";
+            //con.Relationship = Relationship.AND;
 
             con = cri.Conditions.New();
-            con.FieldName = "DocStatus";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "C";
-            con.Relationship = Relationship.AND;
-
-            con = cri.Conditions.New();
-            con.FieldName = "OpenAmount";
+            con.FieldName = "OpenReiAmount";
             con.Operation = emOperateSymbol.GRATER_THAN;
             con.ConditionValue = 0;
             con.Relationship = Relationship.AND;

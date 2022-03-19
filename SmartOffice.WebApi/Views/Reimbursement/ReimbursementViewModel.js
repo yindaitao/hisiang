@@ -154,6 +154,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 || self.Reimbursement.DocStatus() === "Close"//单据已关闭
                                 || self.Reimbursement.IsJE() === 'Yes' //已记账
                                 || self.Reimbursement.IsPayment() === 'Yes'
+                                || self.Reimbursement.Amount() !== self.Reimbursement.OpenReimbursementAmount()
                             ) {
                                 self.OrderDisable(true);
                             } else {
@@ -332,6 +333,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             self.Reimbursement.UpdatorId(app.user.userId());
                             self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
                             self.Reimbursement.UIStatus("Modify");
+                            self.Reimbursement.OpenReimbursementAmount(self.Reimbursement.Amount());
                             Common.Utilities.ajax("api/Reimbursement/Save", ko.toJSON(self.Reimbursement),
                                 //执行成功
                                 function (response) {
@@ -591,6 +593,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 return false;
                             }
                         }
+
+                        self.Reimbursement.OpenReimbursementAmount(self.Reimbursement.Amount());
 
                         self.DoSave(callback);
                     } catch (e) {
