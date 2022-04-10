@@ -20,7 +20,12 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <!-- ko if:(Collection.Closed()==='No' && Collection.DocStatus()==='Open'&&Collection.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <!-- ko if: Collection.CostTypeCode()!=='LXSR' && Collection.Approve()==='No'||Common.Utilities.isEmpty(Collection.Approve())||(Collection.Approve()==='Yes'&&Collection.ApproveStatus()==='Rejected') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent">提交审批</button>
+                                <!-- /ko -->
+                                <!-- ko if: Collection.CostTypeCode()==='LXSR' || Collection.ApproveStatus()==='Approved'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <!-- /ko -->
                                 <!-- /ko -->
                                 <!-- ko if:(Collection.Closed()==='Yes' && Collection.DocStatus()==='Close'&&Collection.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Collection.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
@@ -39,6 +44,27 @@
                                 <!-- ko if: (Collection.Closed()==='Yes' && Collection.DocStatus()==='Close')-->
                                 <span class="label label-success label-tag-lg">已完结</span>
                                 <!-- /ko -->
+                                <!-- /ko -->
+                                <!------------------------------------------------------------------------------->
+                                <!-- ko if:Collection.Approve()==='Yes'&&Collection.ApproveStatus()==='Approved'-->
+                                <span class="label label-success label-tag-lg">审批通过</span>
+                                <!-- /ko -->
+                                <!-- ko if:Collection.Approve()==='Yes'&&Collection.ApproveStatus()==='Pending'-->
+                                <span class="label label-info label-tag-lg">审批中</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if:Collection.Approve()==='Yes'&&(Collection.ApproveStatus()==='Approved' || Collection.ApproveStatus()==='Rejected') &&Collection.Canceled()==='No'-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if: Collection.ApproveStatus()==='Rejected'&&(Collection.Canceled()==='No') -->
+                                <span class="label label-warning label-tag-lg">已拒绝</span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!--ko if:Collection.ApprovalCount()>=2 -->
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:Collection.ApprovalCount()"></span>次审批</span>

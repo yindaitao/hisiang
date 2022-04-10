@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static SmartOffice.Common;
-
+using MagicBox.Log;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -17,6 +17,33 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class CollectionManager : DocumentData<Collection>
     {
+        public CollectionManager()
+        {
+            ApproveObjectEvent += CollectionManager_ApproveObjectEvent;
+        }
+
+        private void CollectionManager_ApproveObjectEvent(ICollection entity, FlowEntity flowEntity)
+        {
+            try
+            {
+                flowEntity.BusinessObjectName = "Collection";
+                flowEntity.BusinessObjectType = "CollectionViewModel";
+                flowEntity.BusienssObjectHtml = "Views/Collection/Collection.html";
+
+                var content = "";
+                flowEntity.RequestContent = content;
+                flowEntity.ref1 = entity.Amount.ToString();
+                flowEntity.DocDate = entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss");
+                flowEntity.CostTypeName = entity.CostTypeName;
+                //借款没有费用明细
+                flowEntity.Amount = entity.Amount.ToString();
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
+
         /// <summary>
         /// 获取当前用户未清的数据
         /// </summary>
@@ -24,7 +51,7 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse GetCollectionList(WebApiRequest request, int currentUserId)
         {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);           
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             return GetRecordsForCompany(cri, currentUserId);
         }
 
@@ -55,7 +82,7 @@ namespace SmartOffice.BusinessLogic
         {
             //var parser = new BusinessObjectParser();
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            if (cri.Conditions.Count>0)
+            if (cri.Conditions.Count > 0)
             {
                 var conlast = cri.Conditions.LastOrDefault();
                 if (conlast.Relationship == null)
@@ -249,6 +276,45 @@ namespace SmartOffice.BusinessLogic
             {
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
                 throw ex;
+            }
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = Entity
+            };
+        }
+
+        /// <summary>
+        /// 为了尽可能的不改他原来代码
+        /// </summary>
+        /// <param name="Entity">实体</param>
+        /// <param name="currentUserId">当前用户</param>
+        /// <returns></returns>
+        public WebApiResponse Save(Collection Entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                #region 序列号
+                var serial = new SerialNumberManager();
+                var serialResult = serial.GetDocSerialNumber(Entity.ObjectType, parser);
+                if (serialResult.RecordCount == 1 && Entity.UIStatus == Enumerator.emUIStatus.New)
+                {
+                    Entity.DocNum = serialResult.data.ToString();
+                    var saveSerial = serial.SaveDocSerialNumber(parser, Entity.ObjectType, Entity.DocNum);
+                }
+                #endregion
+
+                SaveInApprove(parser, Entity, currentUserId);
+
+            }
+            catch (Exception ex)
+            {;
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = ex.Message
+                };
             }
             return new WebApiResponse()
             {
