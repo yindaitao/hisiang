@@ -1,4 +1,9 @@
-﻿.page-sidebar.navbar-collapse::-webkit-scrollbar {
+﻿body {
+    font-family: "PingFang SC", "Lantinghei SC", "Helvetica Neue", Arial, "Microsoft YaHei", "WenQuanYi Micro Hei", "Heiti SC", "Segoe UI", sans-serif !important;
+    font-size: 14px !important;
+}
+
+.page-sidebar.navbar-collapse::-webkit-scrollbar {
     width: 7px;
     height: 7px;
 }
@@ -85,3 +90,63 @@ input.icontree {
 my-inputcheckbox label {
     margin-bottom: 0px;
 }
+
+.lbpm_flowInfoW {
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    left: 60%;
+    top: -45px;
+}
+
+.lbpmProcessStatus {
+    width: 100px;
+    height: 100px;
+    background-image: url(../Images/lbpm-processStatus.png);
+    background-size: 100%;
+    background-repeat: no-repeat;
+    color: #21B77C;
+}
+
+    .lbpmProcessStatus .lbpmProcessText {
+        position: absolute;
+        text-align: center;
+        font-size: 12px;
+        font-weight: bold;
+        left: 7px;
+        right: 0;
+        top: 30%;
+        bottom: 30%;
+        transform: rotate(-27deg);
+        transform: rotate(-27deg);
+        -ms-transform: rotate(-27deg);
+        -o-tranform: rotate(-27deg);
+        -webkit-transform: rotate(-27deg);
+        -moz-transform: rotate(-27deg);
+    }
+
+.lbpmDiscardStatus {
+    width: 100px;
+    height: 100px;
+    background-image: url(../images/lbpm-discardStatus.png);
+    background-size: 100%;
+    background-repeat: no-repeat;
+    color: #FD696A;
+}
+
+    .lbpmDiscardStatus .lbpmProcessText {
+        position: absolute;
+        text-align: center;
+        font-size: 12px;
+        font-weight: bold;
+        left: 7px;
+        right: 0;
+        top: 30%;
+        bottom: 30%;
+        transform: rotate(-27deg);
+        transform: rotate(-27deg);
+        -ms-transform: rotate(-27deg);
+        -o-tranform: rotate(-27deg);
+        -webkit-transform: rotate(-27deg);
+        -moz-transform: rotate(-27deg);
+    }

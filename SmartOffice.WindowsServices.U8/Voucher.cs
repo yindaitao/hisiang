@@ -146,7 +146,7 @@ namespace SmartOffice.WindowsServices.U8
                         //var xml1 = new XmlDocument();
                         //xml1.Load(@"D:\c财务\Request.xml");
                         //提交数据
-                        var resultXml = WebApiMethod.PostMethod(ac.FSInterfase, xml.OuterXml, "application/xml");
+                        var resultXml = WebApiMethod.PostMethod(ac.FSInterfase, xml.OuterXml, "application/xml", false);
                         #region 返回结果的处理
                         xml = new XmlDocument();
                         xml.LoadXml(resultXml);
@@ -255,13 +255,15 @@ namespace SmartOffice.WindowsServices.U8
                     newNode.SelectSingleNode("//currency").InnerText = line.Currency;
                     newNode.SelectSingleNode("//unit_price").InnerText = getValue(line.UnitPrice);
                     newNode.SelectSingleNode("//exchange_rate2").InnerText = getValue(line.ExchRate);
-                    if (line.Debit == 0 && line.Credit != 0) {
+                    if (line.Debit == 0 && line.Credit != 0)
+                    {
                         newNode.SelectSingleNode("//primary_credit_amount").InnerText = getValue(line.FcMoney);  //贷方原币
                     }
-                    else{
+                    else
+                    {
                         newNode.SelectSingleNode("//primary_debit_amount").InnerText = getValue(line.FcMoney);  //借方原币
                     }
-                    
+
                     newNode.SelectSingleNode("//debit_quantity").InnerText = getValue(line.Quantity);
                     newNode.SelectSingleNode("//auxiliary_accounting/item[@name='dept_id']").InnerText = line.OrganizationCode;
                     newNode.SelectSingleNode("//auxiliary_accounting/item[@name='personnel_id']").InnerText = line.Indivi;
@@ -297,7 +299,7 @@ namespace SmartOffice.WindowsServices.U8
                 //var xml1 = new XmlDocument();
                 //xml1.Load(@"D:\c财务\Request.xml");
                 //提交数据
-                var resultXml = WebApiMethod.PostMethod(ac.FSInterfase, xml.OuterXml, "application/xml");
+                var resultXml = WebApiMethod.PostMethod(ac.FSInterfase, xml.OuterXml, "application/xml", false);
                 #region 返回结果的处理
                 xml = new XmlDocument();
                 xml.LoadXml(resultXml);
