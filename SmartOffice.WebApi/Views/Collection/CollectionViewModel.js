@@ -222,8 +222,8 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                 bindUIModel.Canceled("No");
                 bindUIModel.Closed("No");
                 bindUIModel.DocStatus("Open");
-                //bindUIModel.Approve("Yes");
-                //bindUIModel.ApproveStatus("Approved");
+                bindUIModel.Approve("Yes");
+                bindUIModel.ApproveStatus("Approved");
                 bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Collection"));
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
