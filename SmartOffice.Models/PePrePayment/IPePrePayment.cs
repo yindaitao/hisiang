@@ -117,6 +117,11 @@ namespace SmartOffice.Models
         System.Decimal OpenAmount { get; set; }
 
         /// <summary>
+        /// 未清收款金额
+        /// </summary>
+        System.Decimal OpenCollAmount { get; set; }
+
+        /// <summary>
         /// 需支付金额
         /// </summary>
         System.Decimal  Amount { get; set; }

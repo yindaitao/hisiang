@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static SmartOffice.Common;
-
+using MagicBox.Log;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -17,6 +17,33 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class CollectionManager : DocumentData<Collection>
     {
+        public CollectionManager()
+        {
+            ApproveObjectEvent += CollectionManager_ApproveObjectEvent;
+        }
+
+        private void CollectionManager_ApproveObjectEvent(ICollection entity, FlowEntity flowEntity)
+        {
+            try
+            {
+                flowEntity.BusinessObjectName = "Collection";
+                flowEntity.BusinessObjectType = "CollectionViewModel";
+                flowEntity.BusienssObjectHtml = "Views/Collection/Collection.html";
+
+                var content = "";
+                flowEntity.RequestContent = content;
+                flowEntity.ref1 = entity.Amount.ToString();
+                flowEntity.DocDate = entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss");
+                flowEntity.CostTypeName = entity.CostTypeName;
+                //借款没有费用明细
+                flowEntity.Amount = entity.Amount.ToString();
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
+
         /// <summary>
         /// 获取当前用户未清的数据
         /// </summary>
@@ -24,7 +51,7 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse GetCollectionList(WebApiRequest request, int currentUserId)
         {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);           
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             return GetRecordsForCompany(cri, currentUserId);
         }
 
@@ -55,26 +82,34 @@ namespace SmartOffice.BusinessLogic
         {
             //var parser = new BusinessObjectParser();
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            if (cri.Conditions.Count > 0)
+            {
+                var conlast = cri.Conditions.LastOrDefault();
+                if (conlast.Relationship == null)
+                {
+                    conlast.Relationship = Relationship.AND;
+                }
+            }
             var con = cri.Conditions.New();
             con.FieldName = "Canceled";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = "N";
             con.Relationship = Relationship.AND;
 
-            con = cri.Conditions.New();
-            con.FieldName = "Closed";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "Y";
-            con.Relationship = Relationship.AND;
+            //con = cri.Conditions.New();
+            //con.FieldName = "Closed";
+            //con.Operation = emOperateSymbol.EQUAL;
+            //con.ConditionValue = "Y";
+            //con.Relationship = Relationship.AND;
+
+            //con = cri.Conditions.New();
+            //con.FieldName = "DocStatus";
+            //con.Operation = emOperateSymbol.EQUAL;
+            //con.ConditionValue = "C";
+            //con.Relationship = Relationship.AND;
 
             con = cri.Conditions.New();
-            con.FieldName = "DocStatus";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "C";
-            con.Relationship = Relationship.AND;
-
-            con = cri.Conditions.New();
-            con.FieldName = "OpenAmount";
+            con.FieldName = "OpenReiAmount";
             con.Operation = emOperateSymbol.GRATER_THAN;
             con.ConditionValue = 0;
             con.Relationship = Relationship.AND;
@@ -172,6 +207,7 @@ namespace SmartOffice.BusinessLogic
                 #region 完结
                 if (method == emSaveMethod.Finish)
                 {
+                    Entity.OpenReiAmount = Entity.Amount - Entity.AmountVat;//支出去 要扣掉税额
                     #region 重新计算收款开票剩余未清
                     foreach (var item in Entity.CollectionSources)
                     {
@@ -209,12 +245,12 @@ namespace SmartOffice.BusinessLogic
                         {
                             #region 预付款回写
                             var pepreEntity = GetPePrePaymentInfo(item.BaseEntry, parser);
-                            pepreEntity.OpenAmount -= item.Amount;
-                            if (pepreEntity.OpenAmount < 0)
+                            pepreEntity.OpenCollAmount -= item.Amount;
+                            if (pepreEntity.OpenCollAmount < 0)
                             {
                                 throw new Exception("本次还款金额大于未还金额，请检查");
                             }
-                            if (pepreEntity.OpenAmount == 0)
+                            if (pepreEntity.OpenCollAmount == 0)
                             {
                                 pepreEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                 pepreEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
@@ -240,6 +276,45 @@ namespace SmartOffice.BusinessLogic
             {
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
                 throw ex;
+            }
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = Entity
+            };
+        }
+
+        /// <summary>
+        /// 为了尽可能的不改他原来代码
+        /// </summary>
+        /// <param name="Entity">实体</param>
+        /// <param name="currentUserId">当前用户</param>
+        /// <returns></returns>
+        public WebApiResponse Save(Collection Entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                #region 序列号
+                var serial = new SerialNumberManager();
+                var serialResult = serial.GetDocSerialNumber(Entity.ObjectType, parser);
+                if (serialResult.RecordCount == 1 && Entity.UIStatus == Enumerator.emUIStatus.New)
+                {
+                    Entity.DocNum = serialResult.data.ToString();
+                    var saveSerial = serial.SaveDocSerialNumber(parser, Entity.ObjectType, Entity.DocNum);
+                }
+                #endregion
+
+                SaveInApprove(parser, Entity, currentUserId);
+
+            }
+            catch (Exception ex)
+            {;
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = ex.Message
+                };
             }
             return new WebApiResponse()
             {

@@ -368,7 +368,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("OughtDate"); }
             set { this.SetPropertyValue<System.DateTime?>("OughtDate", value); }
         }
-        
+
+        /// <summary>
+        /// 是否往来科目
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsCurrAcco", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsCurrAcco
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsCurrAcco"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsCurrAcco", value); }
+        }
+
         /// <summary>
         /// 参考1
         /// </summary>

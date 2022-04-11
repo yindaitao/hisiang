@@ -154,6 +154,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 || self.Reimbursement.DocStatus() === "Close"//单据已关闭
                                 || self.Reimbursement.IsJE() === 'Yes' //已记账
                                 || self.Reimbursement.IsPayment() === 'Yes'
+                                || self.Reimbursement.Amount() !== self.Reimbursement.OpenReimbursementAmount()
                             ) {
                                 self.OrderDisable(true);
                             } else {
@@ -332,6 +333,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             self.Reimbursement.UpdatorId(app.user.userId());
                             self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
                             self.Reimbursement.UIStatus("Modify");
+                            self.Reimbursement.OpenReimbursementAmount(self.Reimbursement.Amount());
                             Common.Utilities.ajax("api/Reimbursement/Save", ko.toJSON(self.Reimbursement),
                                 //执行成功
                                 function (response) {
@@ -591,6 +593,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 return false;
                             }
                         }
+
+                        self.Reimbursement.OpenReimbursementAmount(self.Reimbursement.Amount());
 
                         self.DoSave(callback);
                     } catch (e) {
@@ -2436,7 +2440,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                 //表格 - 漏斗
                 {
 
-                    /////////////报销类型/////////////////////////////////////////////////////////
+                    /////////////费用明细（按发票项目选择）/////////////////////////////////////////////////////////
                     {
                         //获取执行人
                         self.selectedReimbursementTypeNameEvent = function (line, conditions) {
@@ -2450,7 +2454,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 var args = {
                                     url: "api/ReimbursementType/GetRecords",
                                     isSingle: true,
-                                    title: "报销类型",
+                                    title: "费用明细（按发票项目选择）",
                                     searchField: "名称",
                                     primaryKey: "ReimbursementTypeName",
                                     init: {

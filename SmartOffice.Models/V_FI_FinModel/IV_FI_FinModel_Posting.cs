@@ -149,7 +149,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 是否往来科目
         /// </summary>
-        //Enumerator.emYesOrNo CurrentAcco { get; set; }
+        Enumerator.emYesOrNo IsCurrAcco { get; set; }
 
         /// <summary>
         /// 行参考1

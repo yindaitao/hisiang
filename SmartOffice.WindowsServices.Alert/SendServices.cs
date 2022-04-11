@@ -24,9 +24,11 @@ namespace SmartOffice.WindowsServices.Alert
             var db = MagicBox.Database.DatabaseFactory.CreateDatabase();
             if (alert.AlertType == emAlertType.Alert)
             {
+                //Logger.Writer($"当前提醒任务为{alert.Code} {alert.Name}");
                 #region 设置邮件地址
                 if (alert.IsDynaEAddr == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
+                    //Logger.Writer($"邮件地址SQL:{alert.EmailAddress}");
                     var dtEAddr = db.ExecuteDataTable(alert.EmailAddress);
                     string EAddrs = "";
                     foreach (DataRow item in dtEAddr.Rows)
@@ -34,11 +36,14 @@ namespace SmartOffice.WindowsServices.Alert
                         EAddrs += item[0].ToString() + ",";
                     }
                     alert.EmailAddress = EAddrs.Remove(EAddrs.Length - 1);
+                    alert.IsDynaEAddr = MagicBox.Core.Data.Enumerator.emYesOrNo.No;//修改内存里面的对象信息，不然再循环一次的时候就把已经算出来的邮件地址当SQL执行了
+                    //Logger.Writer($"邮件地址：{alert.EmailAddress}");
                 }
                 #endregion
                 #region 需要提醒内容
                 if (alert.ShowType == emShowType.Matrix)
                 {
+                    //Logger.Writer($"当前提醒任务为{alert.Code} {alert.Name} \r\n 邮件内容SQL:{alert.QueryString}");
                     var dtAttachment = db.ExecuteDataTable(alert.QueryString);
                     if (dtAttachment.Rows.Count > 0)
                     {

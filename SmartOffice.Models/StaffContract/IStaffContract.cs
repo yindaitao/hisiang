@@ -130,10 +130,11 @@ namespace SmartOffice.Models
         /// 附件
         /// </summary>
         System.String  Attachment { get; set; }
+
         /// <summary>
         /// 确认接收
         /// </summary>
-        Enumerator.emYesOrNo IsReceive { get; set; }
+        Enumerator.emYesOrNo IsReceiveMsg { get; set; }
 
         #endregion
         #region Collection

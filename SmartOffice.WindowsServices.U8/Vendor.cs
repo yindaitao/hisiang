@@ -89,28 +89,57 @@ namespace SmartOffice.WindowsServices.U8
                     #region run
                     foreach (var uss in usslist)
                     {
-                        #region 供应商 
-
-                        //读取模板
-                        var xml = new XmlDocument();
-                        xml.Load(AppDomain.CurrentDomain.BaseDirectory + @"/template/Vendor.xml");
-                        xml.SelectSingleNode("//ufinterface").Attributes["sender"].Value = uss.User;//发送方,在用户EAI里进行设置
-                        xml.SelectSingleNode("//ufinterface").Attributes["receiver"].Value = uss.User;//接收方,在用户EAI里进行设置
-                        xml.SelectSingleNode("//ufinterface").Attributes["proc"].Value = "Add";//Add,Delete,Edit
-                        xml.SelectSingleNode("//vendor/code").InnerText = BP.BPCode;//编码
-                        xml.SelectSingleNode("//vendor/name").InnerText = "OA" + BP.BPName;//名称
-                        xml.SelectSingleNode("//vendor/abbrname").InnerText = BP.ShortName;//简称
-
-                        var resultXml = WebApiMethod.PostMethod(uss.URL, xml.OuterXml, "application/xml");
-                        xml = new XmlDocument();
-                        xml.LoadXml(resultXml);
-                        var rntCode = xml.SelectSingleNode("//ufinterface/item").Attributes["succeed"].Value;
-                        if (rntCode != "0" && rntCode != "101")//101表示此数据已添加过
+                        if (BP.isCustomer == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                         {
-                            Logger.Writer(resultXml);
+                            #region 客户
+                            
+                            //读取模板
+                            var xml = new XmlDocument();
+                            xml.Load(AppDomain.CurrentDomain.BaseDirectory + @"/template/Customer.xml");
+                            xml.SelectSingleNode("//ufinterface").Attributes["sender"].Value = uss.User;//发送方,在用户EAI里进行设置
+                            xml.SelectSingleNode("//ufinterface").Attributes["receiver"].Value = uss.User;//接收方,在用户EAI里进行设置
+                            xml.SelectSingleNode("//ufinterface").Attributes["proc"].Value = "Add";//Add,Delete,Edit
+                            xml.SelectSingleNode("//customer/code").InnerText = BP.BPCode;//编码
+                            xml.SelectSingleNode("//customer/name").InnerText = "OA" + BP.BPName;//名称
+                            xml.SelectSingleNode("//customer/abbrname").InnerText = "OA" + BP.BPName;//简称
+                            //xml.SelectSingleNode("//customer/sort_code").InnerText = "98";//分类编码
+
+                            var resultXml = WebApiMethod.PostMethod(uss.URL, xml.OuterXml, "application/xml");
+                            xml = new XmlDocument();
+                            xml.LoadXml(resultXml);
+                            var rntCode = xml.SelectSingleNode("//ufinterface/item").Attributes["succeed"].Value;
+                            if (rntCode != "0")//101表示此数据已添加过
+                            {
+                                Logger.Writer(resultXml);
+                            }
+                            #endregion
+                        }
+                        if (BP.isSupplier == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                        {
+                            #region 供应商 
+
+                            //读取模板
+                            var xml = new XmlDocument();
+                            xml.Load(AppDomain.CurrentDomain.BaseDirectory + @"/template/Vendor.xml");
+                            xml.SelectSingleNode("//ufinterface").Attributes["sender"].Value = uss.User;//发送方,在用户EAI里进行设置
+                            xml.SelectSingleNode("//ufinterface").Attributes["receiver"].Value = uss.User;//接收方,在用户EAI里进行设置
+                            xml.SelectSingleNode("//ufinterface").Attributes["proc"].Value = "Add";//Add,Delete,Edit
+                            xml.SelectSingleNode("//vendor/code").InnerText = BP.BPCode;//编码
+                            xml.SelectSingleNode("//vendor/name").InnerText = "OA" + BP.BPName;//名称
+                            xml.SelectSingleNode("//vendor/abbrname").InnerText = BP.ShortName;//简称
+
+                            var resultXml = WebApiMethod.PostMethod(uss.URL, xml.OuterXml, "application/xml");
+                            xml = new XmlDocument();
+                            xml.LoadXml(resultXml);
+                            var rntCode = xml.SelectSingleNode("//ufinterface/item").Attributes["succeed"].Value;
+                            if (rntCode != "0" && rntCode != "101")//101表示此数据已添加过
+                            {
+                                Logger.Writer(resultXml);
+                            }
+
+                            #endregion
                         }
 
-                        #endregion
                     }
                     #endregion
 

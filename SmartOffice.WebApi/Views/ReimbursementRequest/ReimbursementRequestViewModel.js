@@ -1236,7 +1236,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         try {
                             var InvCompanyId = self.ReimbursementRequest.InvCompanyId();
                             var conds = [
-                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: InvCompanyId, Relationship: "AND" }
+                                //{ FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: InvCompanyId, Relationship: "AND" }
                             ];
                             var args = {
                                 url: "api/Collection/GetOpenCollectList",
@@ -1249,7 +1249,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         { name: "DocNum", description: "收款单号", width: 100 },
                                         { name: "CreateDate", description: "收款日期", width: 80 },
                                         { name: "Amount", description: "收款金额", width: 100 },
-                                        { name: "OpenAmount", description: "未清金额", width: 100 },
+                                        { name: "OpenReiAmount", description: "未清金额", width: 100 },
                                         { name: "Remarks", description: "收款备注", width: 100 },
                                     ]
                                 },
@@ -1261,22 +1261,25 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.DocNum = ko.observable(entity.DocNum);
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
-                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                    myself.OpenReiAmount = ko.observable(entity.OpenReiAmount);
                                     myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conds
+                                    Conditions: conds,
+                                    Sorts: [
+                                        { FieldName: "DocEntry", type: "Descending" }
+                                    ]
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
                                         var amount = 0;
-                                        if (self.ReimbursementRequest.Amount() <= selectedData.OpenAmount && self.ReimbursementRequest.ReimbursementRequestCollectionLines().length === 0) {
+                                        if (self.ReimbursementRequest.Amount() <= selectedData.OpenReiAmount && self.ReimbursementRequest.ReimbursementRequestCollectionLines().length === 0) {
                                             amount = self.ReimbursementRequest.Amount();
                                         } else {
-                                            if (self.sum.costAmountTotal() - self.sum.writeOffCollectionTotal() > selectedData.OpenAmount) {
-                                                amount = selectedData.OpenAmount;
-                                            } else if (self.sum.costAmountTotal() - self.sum.writeOffCollectionTotal() <= selectedData.OpenAmount) {
+                                            if (self.sum.costAmountTotal() - self.sum.writeOffCollectionTotal() > selectedData.OpenReiAmount) {
+                                                amount = selectedData.OpenReiAmount;
+                                            } else if (self.sum.costAmountTotal() - self.sum.writeOffCollectionTotal() <= selectedData.OpenReiAmount) {
                                                 amount = (self.sum.costAmountTotal() - self.sum.writeOffCollectionTotal()).Digits2();
                                             }
                                         }
@@ -1286,15 +1289,16 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestCollectionLines().concat(DeleteDataList5)),
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
+                                            BaseNum: selectedData.DocNum,
                                             TotalAmount: selectedData.Amount,
-                                            OpenAmount: selectedData.OpenAmount,
+                                            OpenAmount: selectedData.OpenReiAmount,
                                             Amount: amount,
                                             CollectionDate: selectedData.CreateDate,
                                             CollectionReason: selectedData.Remarks,
                                             UIStatus: "New"
                                         }, false, {
                                             AmountChanged: function (line, newValue, arg2, arg3, arg4) {
-                                                if (line.OpenAmount() < newValue) {
+                                                if (line.OpenReiAmount() < newValue) {
                                                     app.message("本次冲收款金额不能大于未清的金额");
                                                     line.Amount(line.AmountOldValue);
                                                     return false;
@@ -1908,6 +1912,27 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     }
                 }
 
+                //打开订单详情模块---收款
+                self.showCollect = function (value) {
+                    console.log(value);
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            Method: "Base",
+                            BusinessObjectName: "Collection",
+                            BusinessObjectType: requirejs('CollectionViewModel'),
+                            html: "Views/Collection/Collection.html",
+                            Models: self.Collectionist,
+                            baseObject: value,
+                            BaseForm: 'Collection',
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
             }
 
 
@@ -2364,6 +2389,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "isSupplier", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -2449,6 +2475,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "isSupplier", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "BPName", Operation: "CONTAIN", ConditionValue: value },
                             ];
                             //获取执行人
@@ -2733,7 +2760,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 //表格 - 漏斗
                 {
 
-                    /////////////报销类型/////////////////////////////////////////////////////////
+                    /////////////费用明细（按发票项目选择）/////////////////////////////////////////////////////////
                     {
                         //获取执行人
                         self.selectedReimbursementTypeNameEvent = function (line, conditions) {
@@ -2747,7 +2774,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 var args = {
                                     url: "api/ReimbursementType/GetRecords",
                                     isSingle: true,
-                                    title: "报销类型",
+                                    title: "费用明细（按发票项目选择）",
                                     searchField: "名称",
                                     primaryKey: "ReimbursementTypeName",
                                     init: {

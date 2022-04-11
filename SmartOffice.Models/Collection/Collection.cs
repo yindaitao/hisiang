@@ -285,7 +285,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 业务伙伴名称
         /// </summary>
-        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "V_Collection_BPName", ShowField = "BPName", LeftField = "DocEntry", RightField = "DocEntry")]
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
         public System.String BPName
         {
             get { return this.GetPropertyValue<System.String>("BPName"); }
@@ -445,7 +445,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emCustType?>("CustType"); }
             set { this.SetPropertyValue<Enumerator.emCustType?>("CustType", value); }
         }
-        
+
         /// <summary>
         /// 未清金额
         /// </summary>
@@ -455,7 +455,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("OpenAmount"); }
             set { this.SetPropertyValue<System.Decimal?>("OpenAmount", value); }
         }
-        
+
+        /// <summary>
+        /// 未清报销金额
+        /// </summary>
+        [PropertyMapping(FieldName = "OpenReiAmount", DbType = typeof(Decimal))]
+        public System.Decimal? OpenReiAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("OpenReiAmount"); }
+            set { this.SetPropertyValue<System.Decimal?>("OpenReiAmount", value); }
+        }
+
         /// <summary>
         /// 金额
         /// </summary>

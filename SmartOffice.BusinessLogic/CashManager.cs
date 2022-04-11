@@ -136,7 +136,7 @@ namespace SmartOffice.BusinessLogic
                                     {
                                         #region 收款回写
                                         var collectEntity = GetCollectionInfo(item.BaseEntry, parser);
-                                        collectEntity.OpenAmount += item.Amount;
+                                        collectEntity.OpenReiAmount += item.Amount;
                                         collectEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Open;
                                         collectEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
                                         if (collectEntity.OpenAmount > collectEntity.Amount)
@@ -460,12 +460,12 @@ namespace SmartOffice.BusinessLogic
                                         {
                                             #region 收款回写
                                             var collectEntity = GetCollectionInfo(item.BaseEntry, parser);
-                                            collectEntity.OpenAmount -= item.Amount;
-                                            if (collectEntity.OpenAmount < 0)
+                                            collectEntity.OpenReiAmount -= item.Amount;
+                                            if (collectEntity.OpenReiAmount < 0)
                                             {
                                                 throw new Exception("本次冲销金额大于未清金额，请检查");
                                             }
-                                            if (collectEntity.OpenAmount == 0)
+                                            if (collectEntity.OpenReiAmount == 0)
                                             {
                                                 collectEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                                 collectEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
@@ -703,9 +703,17 @@ namespace SmartOffice.BusinessLogic
                                     Pepre.PaymentType = Entity.PaymentType;
 
                                     Pepre.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                                    Pepre.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                    Pepre.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                                    Pepre.FinalState = Enumerator.emFinalState.Finish;
+                                    Pepre.OpenAmount -= line.Amount;
+                                    if (Pepre.OpenAmount <= 0)
+                                    {
+                                        if (Pepre.OpenAmount < 0)
+                                        {
+                                            throw new Exception($"预付款【{Pepre.DocNum}】属于的金额过大，未清金额小于0");
+                                        }
+                                        Pepre.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                        Pepre.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                        Pepre.FinalState = Enumerator.emFinalState.Finish;
+                                    }
                                     var savePepre = parser.Save<PePrePayment>(Pepre);
                                     if (savePepre.ResultFlag == false) { throw new Exception("错误:" + savePepre.ResultMessage); }
                                     //回写对应申请单据
@@ -729,8 +737,8 @@ namespace SmartOffice.BusinessLogic
                                     break;
                             }
                         }
-                        #endregion
                     }
+                    #endregion
                 }
                 #endregion
 

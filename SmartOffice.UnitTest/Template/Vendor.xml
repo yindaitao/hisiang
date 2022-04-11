@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ufinterface sender="001" receiver="001" roottag="vendor" docid="" proc="Add" codeexchanged="N" exportneedexch="N" paginate="0" display="供应商档案" family="基础档案" timestamp="">
+  <vendor>
+    <code>test</code>
+    <name>test</name>
+    <abbrname>test</abbrname>
+    <sort_code>99</sort_code>
+    <seed_date></seed_date>
+    <bvencargo>1</bvencargo>
+    <cvenexch_name></cvenexch_name>
+  </vendor>
+</ufinterface>

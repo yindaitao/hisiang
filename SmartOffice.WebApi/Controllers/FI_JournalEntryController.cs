@@ -75,5 +75,25 @@ namespace SmartOffice.Controllers
             }
         }
 
+
+        /// <summary>
+        /// 手动同步用友 某些意外情况导致推送失败
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/FI_JournalEntry/CreateJE_Shoudong")]
+        public WebApiResponse CreateJE_Shoudong([FromBody]int DocEntry)
+        {
+            try
+            {
+                var manager = new FI_JournalEntryManager();
+                return manager.CreateJE_Shoudong(DocEntry);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }

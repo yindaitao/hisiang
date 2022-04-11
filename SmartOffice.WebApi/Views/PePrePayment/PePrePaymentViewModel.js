@@ -318,6 +318,7 @@ define(['Enumerator', 'PePrePaymentModel', 'WriteOffForPePrePaymentModel', 'Jour
                 //执行保存
                 self.DoSave = function () {
                     self.PePrePayment.OpenAmount(self.PePrePayment.Amount());
+                    self.PePrePayment.OpenCollAmount(self.PePrePayment.Amount());
 
                     Common.Utilities.ajax("api/PePrePayment/Save", ko.toJSON(self.PePrePayment),
                         //执行成功

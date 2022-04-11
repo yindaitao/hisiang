@@ -20,7 +20,12 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <!-- ko if:(Collection.Closed()==='No' && Collection.DocStatus()==='Open'&&Collection.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <!-- ko if: Collection.CostTypeCode()!=='LXSR' && Collection.Approve()==='No'||Common.Utilities.isEmpty(Collection.Approve())||(Collection.Approve()==='Yes'&&Collection.ApproveStatus()==='Rejected') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent">提交审批</button>
+                                <!-- /ko -->
+                                <!-- ko if: Collection.CostTypeCode()==='LXSR' || Collection.ApproveStatus()==='Approved'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <!-- /ko -->
                                 <!-- /ko -->
                                 <!-- ko if:(Collection.Closed()==='Yes' && Collection.DocStatus()==='Close'&&Collection.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Collection.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
@@ -39,6 +44,27 @@
                                 <!-- ko if: (Collection.Closed()==='Yes' && Collection.DocStatus()==='Close')-->
                                 <span class="label label-success label-tag-lg">已完结</span>
                                 <!-- /ko -->
+                                <!-- /ko -->
+                                <!------------------------------------------------------------------------------->
+                                <!-- ko if:Collection.Approve()==='Yes'&&Collection.ApproveStatus()==='Approved'-->
+                                <span class="label label-success label-tag-lg">审批通过</span>
+                                <!-- /ko -->
+                                <!-- ko if:Collection.Approve()==='Yes'&&Collection.ApproveStatus()==='Pending'-->
+                                <span class="label label-info label-tag-lg">审批中</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if:Collection.Approve()==='Yes'&&(Collection.ApproveStatus()==='Approved' || Collection.ApproveStatus()==='Rejected') &&Collection.Canceled()==='No'-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if: Collection.ApproveStatus()==='Rejected'&&(Collection.Canceled()==='No') -->
+                                <span class="label label-warning label-tag-lg">已拒绝</span>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:approveComments">
+                                    审批意见
+                                </button>
                                 <!-- /ko -->
                                 <!--ko if:Collection.ApprovalCount()>=2 -->
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:Collection.ApprovalCount()"></span>次审批</span>
@@ -159,7 +185,7 @@
                                                 </div>
                                             </div>
                                             <!-- ko if:Collection.UIStatus() === "New" -->
-                                            <div class="row">
+                                            <!--<div class="row">
                                                 <div class="col-sm-2">
                                                     <label class="control-label">客户类型</label>
                                                 </div>
@@ -172,7 +198,7 @@
                                                         ,optionsCaption:'请选择'" />
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </div>-->
                                             <!-- /ko -->
                                             <div class="row">
                                                 <div class="col-sm-2">
@@ -281,6 +307,14 @@
                                                 </div>
                                                 <div class="col-sm-8">
                                                     <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="未清金额" data-bind="value:Collection.OpenAmount,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">未清支出金额</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="未清支出金额" data-bind="value:Collection.OpenReiAmount,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
                                             <!-- /ko -->
@@ -509,7 +543,7 @@
                                                                 <td width="30" data-bind="text:$index()+1"></td>
                                                                 <td width="100" data-bind="text:PrepaymentDate"></td>
                                                                 <td width="70">
-                                                                    <a data-bind="text:BaseEntry,click:$parent.showPepre.bind($data,$data,null)"></a>
+                                                                    <a data-bind="text:BaseNum,click:$parent.showPepre.bind($data,$data,null)"></a>
                                                                 </td>
                                                                 <td width="80" data-bind="text:TotalAmount"></td>
                                                                 <td width="100" data-bind="text:OpenAmount"></td>
