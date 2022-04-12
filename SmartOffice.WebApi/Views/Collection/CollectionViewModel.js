@@ -469,6 +469,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
+                        self.Collection.Approve("No");
                         app.loading(true);
                         //保存前验证
                         {
@@ -522,12 +523,49 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                 //提交审批
                 self.submitApproveEvent = function () {
                     try {
+
+                        if (Common.Utilities.isEmpty(self.Collection.VoucherNo()) && self.Collection.Amount() > 0 && self.Collection.CollectionType() !== 'NoNeedPay') {
+                            app.message("凭证号不能为空！");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Collection.PayDate())) {
+                            self.Collection.PayDate((new Date()).format("yyyy-MM-dd"));
+                        }
+                        if (self.Collection.Amount() > 0 && self.Collection.CollectionType() !== 'NoNeedPay') {
+                            if (Common.Utilities.isEmpty(self.Collection.BankName())) {
+                                app.message("请选择受理银行！");
+                                return false;
+                            }
+                        }
+                        if (Common.Utilities.isEmpty(self.Collection.PayType())) {
+                            app.message("请选择支付方式");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Collection.CostTypeCode())) {
+                            app.message("请选择费用类型");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Collection.InvCompanyId())) {
+                            app.message("请选择所属分公司");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Collection.InvOrganizationCode())) {
+                            app.message("请选择所属部门");
+                            return false;
+                        }
+                        if (self.Collection.CollectionLines().length > 0) {
+                            if (self.sum.writeOffPrepaymentTotal() != self.Collection.Amount()) {
+                                app.message("收预付款时，收款金额必须等于预付款冲销金额");
+                                return false;
+                            }
+                        }
+
                         app.loading(true);
                         self.OrderDisable(false);
                         self.Collection.Approve("Yes");
                         self.Collection.ApproveStatus("Pending");
                         self.Collection.ApprovalCount(Common.Convert.ToInt(self.Collection.ApprovalCount()) + 1);
-                        self.saveEvent();
+                        self.DoSave();
                     } catch (e) {
                         app.message(e);
                     }

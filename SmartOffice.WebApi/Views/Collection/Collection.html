@@ -20,10 +20,15 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <!-- ko if:(Collection.Closed()==='No' && Collection.DocStatus()==='Open'&&Collection.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <!-- ko if: Collection.CostTypeCode()!=='LXSR' && Collection.Approve()==='No'||Common.Utilities.isEmpty(Collection.Approve())||(Collection.Approve()==='Yes'&&Collection.ApproveStatus()==='Rejected') -->
+                                <!-- ko if: (Collection.CostTypeCode()!=='LXSR'&& Collection.BaseEntry() === '-999') && Collection.Approve()==='No'||Common.Utilities.isEmpty(Collection.Approve())||(Collection.Approve()==='Yes'&&Collection.ApproveStatus()==='Rejected') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent">提交审批</button>
                                 <!-- /ko -->
-                                <!-- ko if: Collection.CostTypeCode()==='LXSR' || Collection.ApproveStatus()==='Approved'-->
+                                <!-- ko if:Collection.Approve()==='No'
+                                        ||Common.Utilities.isEmpty(Collection.Approve())
+                                        ||(Collection.Approve()==='Yes'&&Collection.ApproveStatus()==='Rejected') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <!-- /ko -->
+                                <!-- ko if: Collection.CostTypeCode()==='LXSR' || Collection.BaseEntry() !== '-999' || Collection.ApproveStatus()==='Approved'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                                 <!-- /ko -->
