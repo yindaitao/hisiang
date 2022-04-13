@@ -32,6 +32,14 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
+
+      <Field Name="VerifyQueryString" Description="验证查询" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="IsVerify" Description="是否验证" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsVerify" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
       
     </Table>
 		<Table Name="ApprovalStageLines" Description="审批阶段-行" Type="MasterDataLine"  ClassName="ApprovalStageLine"  CollectionClassName="ApprovalStageLines">
