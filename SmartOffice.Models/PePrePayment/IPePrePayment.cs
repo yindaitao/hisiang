@@ -117,7 +117,7 @@ namespace SmartOffice.Models
         System.Decimal OpenAmount { get; set; }
 
         /// <summary>
-        /// 未清收款金额
+        /// 未清收款金额 未清报销金额 付出去以后，有了发票冲销的金额
         /// </summary>
         System.Decimal OpenCollAmount { get; set; }
 
