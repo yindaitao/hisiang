@@ -1096,7 +1096,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.BaseEntry = ko.observable(entity.BaseEntry);
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
-                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                    myself.OpenAmount = ko.observable(entity.OpenCollAmount);
                                     myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
