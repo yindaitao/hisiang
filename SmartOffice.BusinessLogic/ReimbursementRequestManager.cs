@@ -264,7 +264,7 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
-        /// 判断是否有借款，冲销金额是否大于借款金额
+        /// 判断是否有预付款，冲销金额是否大于借款金额
         /// </summary>
         /// <param name="parser"></param>
         /// <param name="entity"></param>
@@ -300,7 +300,7 @@ namespace SmartOffice.BusinessLogic
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 var pePrePayment = result.BusinessObjects.FirstOrDefault();
                 if (pePrePayment == null) throw new Exception("借款单不存在，请检查");
-                if (pePrePayment.OpenAmount < line.Amount)
+                if (pePrePayment.OpenCollAmount < line.Amount)
                 {
                     throw new Exception("您冲销的金额，已大于您的预付款金额，请检查");
                 }
