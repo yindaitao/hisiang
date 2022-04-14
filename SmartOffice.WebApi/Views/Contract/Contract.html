@@ -303,6 +303,22 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">负责人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Contract.ChargeUserId())}">
+                                            <my-inputselectbox params="element:'ApprovalTemplate1-inputselectbox',
+                                                                                   bindField:Contract.ChargeUserName,
+                                                                                   bindTitle:'负责人',
+                                                                                   selectEvent:selectChargeUserEvent.bind(Contract,Contract,null),
+                                                                                   changedEvent:changeChargeUserEvent">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="row">
