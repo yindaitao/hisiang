@@ -657,7 +657,7 @@ define([
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         },
-                        baseObject: { BaseType: function () { return "Vonder"; } }
+                        baseObject: { BaseType: function () { return "BusinessPartner"; } }
                     });
                     break;
                 case "CustomerContractList":
