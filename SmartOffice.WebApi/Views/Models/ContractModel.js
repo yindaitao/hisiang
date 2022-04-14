@@ -937,6 +937,36 @@ define([], function () {
 					}
 				}
 			}, self.Attachment);
+
+			//负责人Id
+			self.ChargeUserId = ko.observable(entity.ChargeUserId);
+			self.ChargeUserId.subscribe(function (oldValue) {
+				//todo
+			}, self.ChargeUserId, "beforeChange");
+			self.ChargeUserId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ChargeUserId);
+
+			//负责人名称
+			self.ChargeUserName = ko.observable(entity.ChargeUserName);
+			self.ChargeUserName.subscribe(function (oldValue) {
+				//todo
+			}, self.ChargeUserName, "beforeChange");
+			self.ChargeUserName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ChargeUserName);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

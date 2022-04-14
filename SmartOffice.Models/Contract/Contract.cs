@@ -483,7 +483,26 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Attachment"); }
             set { this.SetPropertyValue<System.String>("Attachment", value); }
         }
-        
+
+        /// <summary>
+        /// 负责人Id
+        /// </summary>
+        [PropertyMapping(FieldName = "ChargeUserId", DbType = typeof(Int32))]
+        public System.Int32 ChargeUserId
+        {
+            get { return this.GetPropertyValue<System.Int32>("ChargeUserId"); }
+            set { this.SetPropertyValue<System.Int32>("ChargeUserId", value); }
+        }
+        /// <summary>
+        /// 负责人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ChargeUserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "ChargeUserId", RightField = "UserId")]
+        public String ChargeUserName
+        {
+            get { return this.GetPropertyValue<System.String>("ChargeUserName"); }
+            set { this.SetPropertyValue<System.String>("ChargeUserName", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>
