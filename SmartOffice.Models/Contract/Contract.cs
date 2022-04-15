@@ -504,6 +504,17 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 是否已收到消息
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRcvMsg", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsRcvMsg
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRcvMsg"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRcvMsg", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

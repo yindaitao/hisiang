@@ -967,6 +967,21 @@ define([], function () {
 					}
 				}
 			}, self.ChargeUserName);
+
+			//是否已收到消息
+			self.IsRcvMsg = ko.observable(entity.IsRcvMsg);
+			self.IsRcvMsg.subscribe(function (oldValue) {
+				//todo
+			}, self.IsRcvMsg, "beforeChange");
+			self.IsRcvMsg.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsRcvMsg);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
