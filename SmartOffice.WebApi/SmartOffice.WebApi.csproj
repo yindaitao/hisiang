@@ -703,6 +703,8 @@
     <Content Include="Views\PaymentInvoice\PaymentInvoiceList.html" />
     <Content Include="Views\PaymentInvoice\PaymentInvoiceListViewModel.js" />
     <Content Include="Views\PaymentInvoice\PaymentInvoiceViewModel.js" />
+    <Content Include="Views\Project\Project.html" />
+    <Content Include="Views\Project\ProjectViewModel.js" />
     <Content Include="Views\SalesSolution\CreatSalesStage.html" />
     <Content Include="Views\SalesSolution\CreatSalesSolution.html" />
     <Content Include="Views\SalesSolution\CreatSalesStageViewModel.js" />

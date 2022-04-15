@@ -4,10 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ProjectModel: "Views/Models/ProjectModel",
+        ProjectViewModel: "Views/Project/ProjectViewModel"
     },
 });
-define(['Enumerator', 'ProjectModel'],
-    function (Enumerator, ProjectModel) {
+define(['Enumerator', 'ProjectModel', 'ProjectViewModel'],
+    function (Enumerator, ProjectModel, ProjectViewModel) {
         var ProjectListViewModel = function (app, options) {
             var self = this;
 
@@ -21,31 +22,27 @@ define(['Enumerator', 'ProjectModel'],
             var myProjectModel = new ProjectModel();
 
             //列表
-            self.ProjectGridView = new MagicBox.GridView();
+            self.ProjectListGridView = new MagicBox.GridView();
 
             //绑定对象到UI
             self.ProjectList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [
-                //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
-            ];
-
-            ////有需要保存的数据
-            self.isSave = true;
+            self.Conditions = [];
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
+
                     //gridView 初始化
-                    self.ProjectGridView.initializer({
-                        objectName: "ProjectGridView",
+                    self.ProjectListGridView.initializer({
+                        objectName: "ProjectListGridView",
                         tableId: self.modelId + "-gridview",
                     });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.ProjectGridView.loading();
+                        var State = self.ProjectListGridView.loading();
                         if (State === false)
                             app.loading(false);
                         else
@@ -53,13 +50,13 @@ define(['Enumerator', 'ProjectModel'],
                     });
 
                     //gridView 加载数据
-                    self.ProjectGridView.dataLoading({
+                    self.ProjectListGridView.dataLoading({
                         url: "api/Project/GetRecords",
                         model: myProjectModel.Project,
                         models: self.ProjectList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [],
+                            Conditions: self.Conditions
                         },
                     });
 
@@ -71,88 +68,66 @@ define(['Enumerator', 'ProjectModel'],
                 }
             };
 
+            //关闭
+            self.closing = function (data, event) {
+
+                var args = {
+                    modelId: options.modelId,
+                };
+                app.ProjectClose(args);
+            };
+
+
+            //打开订单详情模块
+            self.showDetail = function (value) {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "Search",
+                        BusinessObjectName: "Project",
+                        BusinessObjectType: ProjectViewModel,
+                        html: "Views/Project/Project.html",
+                        Models: self.ProjectList,
+                        baseObject: value,
+                        callback: function () {
+                            self.ProjectListGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
             /*=========================================================*/
 
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    if (self.ProjectGridView.isSelected() === true) {
-                        app.message("是否删除选中的行？", "YesNo", function (result) {
-                            if (result) {
-                                var cacheArr = [];
-                                $.each(self.ProjectList(), function (index, data) {
-                                    if (data.UIStatus() === "Original" || data.UIStatus() === "New") {
-                                        //self.ExpendTypeGridView.deleteRow();
-                                    } else {
-                                        data.UIStatus("Delete");
-                                        data.Activated("No");
-                                        cacheArr.push(data);
-                                    }
-                                });
-                                app.loading(true);
-                                //line.UIStatus("Delete");
-                                Common.Utilities.ajax("api/Project/Save", ko.toJSON(cacheArr), function (response) {
-                                    self.ProjectGridView.refresh();
-                                    toastr.success('删除成功!');
-                                    app.loading(false);
-                                }, function (error) {
-                                    app.message(error);
-                                });
-                            }
-                        });
-                    } else {
-                        app.message("未选中行");
-                    }
-                } catch (e) {
-                    app.message(e);
-                }
-
-            }
-
-            //选择行
-            self.isSelected = ko.computed(function () {
-                return self.ProjectGridView.isSelected();
-            });
-
-            self.isSave = ko.computed(function () {
-                var result = false;
-                for (var i in self.ProjectList()) {
-                    var line = self.ProjectList()[i];
-                    if (line.Status() === true || line.UIStatus() !== "Original")
-                        result = true;
-                }
-                return result;
-            });
-
-            //保存事件
-            self.saveEvent = function (myself, event, callback) {
-                try {
-                    var list = self.ProjectList();
-                    for (var item in list) {
-                        if (Common.Utilities.isEmpty(list[item].Code()) || Common.Utilities.isEmpty(list[item].Name())) {
-                            app.message("编号与名称不能为空！！");
-                            return;
-                        }
-                    }
-
                     app.loading(true);
-                    var handleDataList = [];
-                    for (var i in self.ProjectList()) {
-                        var line = self.ProjectList()[i];
-                        if (line.UIStatus() === "New" || line.UIStatus() === "Modify") {
+                    //获取选中行的 DocEntry
+                    var Project = self.ProjectListGridView.selectedRow;
+                    Project.UIStatus("Delete");
+                    Common.Utilities.ajax("/api/Project/Save", ko.toJSON(Project), function (response) {
+                        if (response.RecordCount >= 1) {
 
-                            handleDataList.push(line);
+                            //gridView 加载数据
+                            self.ProjectListGridView.dataLoading({
+                                url: "api/Project/GetRecords",
+                                model: myProjectModel.Project,
+                                models: self.ProjectList,
+                                data: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: self.Conditions,
+                                },
+                            });
                         }
-                    }
-
-                    Common.Utilities.ajax("api/Project/Save", ko.toJSON(handleDataList), function (response) {
-
-                        self.ProjectGridView.refresh();
-
-                        app.loading(false);
-                        toastr.success('保存成功!');
-                    }, function (error) {
-                        app.message(error);
+                        else {
+                            throw response.data;
+                        }
+                    }, function (e) {
+                        app.message(e);
                     });
                 } catch (e) {
                     app.message(e);
@@ -162,18 +137,20 @@ define(['Enumerator', 'ProjectModel'],
             //添加事件
             self.newEvent = function () {
                 try {
-                    self.ProjectGridView.addRow({
-                        Code: null,
-                        Name: null,
-                        IsPettyCash: "No",
-                        CreatorId: app.user.userId(),
-                        Creator: app.user.userName(),
-                        CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
-                        Remarks: null,
-                        UIStatus: "New",
-                        CompanyId: app.user.company(),
-                        Activated: "Yes"
-                    });
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        BusinessObjectName: "Project",
+                        BusinessObjectType: ProjectViewModel,
+                        html: "Views/Project/Project.html",
+                        Method: "New",//New And Search
+                        Models: self.ProjectList,
+                        baseObject: null,
+                        callback: function () {
+                            self.ProjectListGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
                 } catch (e) {
                     app.message(e);
                 }
@@ -190,31 +167,28 @@ define(['Enumerator', 'ProjectModel'],
                         }
                         conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-
-                    var fieldName = columnName.Code;
-
-                    self.Conditions.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
-                    self.ProjectGridView.dataLoading({
+                    self.ProjectListGridView.dataLoading({
                         url: "api/Project/GetRecords",
                         model: myProjectModel.Project,
                         models: self.ProjectList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: conds
-                        },
+                            Conditions: conds,
+                        }
                     });
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
-            //高级查询
+            //advancedSearchEvent
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
-                    self.ProjectGridView.dataLoading({
+                    self.ProjectListGridView.dataLoading({
                         url: "api/Project/GetRecords",
                         model: myProjectModel.Project,
                         models: self.ProjectList,
@@ -222,16 +196,12 @@ define(['Enumerator', 'ProjectModel'],
 
                             LoadChildren: "NoLoad",
                             Conditions: cons,
-                            //Sorts: [
-                            //    { FieldName: "DocEntry", type: "Descending" }
-                            //]
                         },
                     });
                 } catch (e) {
                     app.message(e);
                 }
             }
-
 
             //导出
             self.exportEvent = function () {
@@ -246,24 +216,6 @@ define(['Enumerator', 'ProjectModel'],
                 }
             }
 
-            //关闭
-            self.closing = function (data, event) {
-                var args = {
-                    modelId: options.modelId,
-                };
-                if (self.isSave()) {
-
-                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
-                        if (result) {
-
-                            app.ProjectListClose(args);
-                        }
-                    });
-                }
-                else {
-                    app.ProjectListClose(args);
-                }
-            }
 
         }
         return ProjectListViewModel;

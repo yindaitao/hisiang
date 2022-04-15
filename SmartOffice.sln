@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.29215.179
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31919.166
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.BusinessLogic", "SmartOffice.BusinessLogic\SmartOffice.BusinessLogic.csproj", "{C9C39B16-E192-4894-9392-3EBDCEA99E03}"
 EndProject
@@ -35,6 +35,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\Meeting.xml = DataStructures\Meeting.xml
 		DataStructures\MeetingRoom.xml = DataStructures\MeetingRoom.xml
 		DataStructures\Notice.xml = DataStructures\Notice.xml
+		DataStructures\Project.xml = DataStructures\Project.xml
 		DataStructures\Question.xml = DataStructures\Question.xml
 		DataStructures\RecruitRequest.xml = DataStructures\RecruitRequest.xml
 		DataStructures\ReimbursementType.xml = DataStructures\ReimbursementType.xml

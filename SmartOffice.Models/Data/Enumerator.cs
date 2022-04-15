@@ -10,6 +10,70 @@ namespace SmartOffice
     {
 
         /// <summary>
+        /// 项目类型
+        /// </summary>
+        public enum emPrjType
+        {
+
+            [Value("G")]
+            [Description("常规项目")]
+            General,
+
+            [Value("M")]
+            [Description("运维")]
+            Maintenance,
+
+        }
+
+        /// <summary>
+        /// 项目状态
+        /// </summary>
+        public enum emProjectStatus
+        {
+
+            [Value("A")]
+            [Description("未签约")]
+            A,
+
+            [Value("B")]
+            [Description("已签约")]
+            B,
+
+            [Value("C")]
+            [Description("已立项")]
+            C,
+
+            [Value("D")]
+            [Description("执行中")]
+            D,
+
+            [Value("E")]
+            [Description("暂停")]
+            E,
+
+            [Value("F")]
+            [Description("已上线")]
+            F,
+
+            [Value("G")]
+            [Description("已验收")]
+            G,
+
+            [Value("H")]
+            [Description("质保期")]
+            H,
+
+            [Value("I")]
+            [Description("运维中")]
+            I,
+
+            [Value("J")]
+            [Description("其他")]
+            J,
+
+        }
+
+        /// <summary>
         /// 时间类型
         /// </summary>
         public enum emTimeType

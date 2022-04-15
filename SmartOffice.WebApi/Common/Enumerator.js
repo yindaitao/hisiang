@@ -2,6 +2,26 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //项目类型
+    emPrjType: ko.observableArray([
+        { Code: "General", Value: "G", Name: "常规项目", },
+        { Code: "Maintenance", Value: "M", Name: "运维", },
+    ]),
+
+    //项目状态
+    emProjectStatus: ko.observableArray([
+        { Code: "A", Value: "A", Name: "未签约", },
+        { Code: "B", Value: "B", Name: "已签约", },
+        { Code: "C", Value: "C", Name: "已立项", },
+        { Code: "D", Value: "D", Name: "执行中", },
+        { Code: "E", Value: "E", Name: "暂停", },
+        { Code: "F", Value: "F", Name: "已上线", },
+        { Code: "G", Value: "G", Name: "已验收", },
+        { Code: "H", Value: "H", Name: "质保期", },
+        { Code: "I", Value: "I", Name: "运维中", },
+        { Code: "J", Value: "J", Name: "其他", },
+    ]),
+
     //数据权限的单据类型
     emAuthDocType: ko.observableArray([
         { Code: "CRM", Value: "CRM", Name: "CRM", },

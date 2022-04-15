@@ -119,7 +119,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsPrimary = true)]
         public System.String CompanyId
         {
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
@@ -149,7 +149,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 代码
         /// </summary>
-        [PropertyMapping(FieldName = "Code", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "Code", DbType = typeof(String))]
         public System.String Code
         {
             get { return this.GetPropertyValue<System.String>("Code"); }
@@ -194,6 +194,203 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("ref3"); }
             set { this.SetPropertyValue<System.String>("ref3", value); }
+        }
+        
+        /// <summary>
+        /// 代码
+        /// </summary>
+        [PropertyMapping(FieldName = "PrjCode", DbType = typeof(String), IsUnionKey = true, IsAutoCode = true)]
+        public System.String PrjCode
+        {
+            get { return this.GetPropertyValue<System.String>("PrjCode"); }
+            set { this.SetPropertyValue<System.String>("PrjCode", value); }
+        }
+        
+        /// <summary>
+        /// 名称
+        /// </summary>
+        [PropertyMapping(FieldName = "PrjName", DbType = typeof(String))]
+        public System.String PrjName
+        {
+            get { return this.GetPropertyValue<System.String>("PrjName"); }
+            set { this.SetPropertyValue<System.String>("PrjName", value); }
+        }
+        
+        /// <summary>
+        /// 项目类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ProjectType", DbType = typeof(String), DefaultValue = "G")]
+        public Enumerator.emPrjType ProjectType
+        {
+            get { return this.GetPropertyValue<Enumerator.emPrjType>("ProjectType"); }
+            set { this.SetPropertyValue<Enumerator.emPrjType>("ProjectType", value); }
+        }
+        
+        /// <summary>
+        /// 商务对接人Id
+        /// </summary>
+        [PropertyMapping(FieldName = "SalesId", DbType = typeof(Int32))]
+        public System.Int32? SalesId
+        {
+            get { return this.GetPropertyValue<System.Int32?>("SalesId"); }
+            set { this.SetPropertyValue<System.Int32?>("SalesId", value); }
+        }
+        
+        /// <summary>
+        /// 商务对接人
+        /// </summary>
+        [PropertyMapping(FieldName = "SalesName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "SalesId", RightField = "UserId")]
+        public System.String SalesName
+        {
+            get { return this.GetPropertyValue<System.String>("SalesName"); }
+            set { this.SetPropertyValue<System.String>("SalesName", value); }
+        }
+        
+        /// <summary>
+        /// 签约时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "SignDate", DbType = typeof(DateTime))]
+        public System.DateTime? SignDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("SignDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("SignDate", value); }
+        }
+        
+        /// <summary>
+        /// 项目工作内容
+        /// </summary>
+        [PropertyMapping(FieldName = "Content", DbType = typeof(String))]
+        public System.String Content
+        {
+            get { return this.GetPropertyValue<System.String>("Content"); }
+            set { this.SetPropertyValue<System.String>("Content", value); }
+        }
+        
+        /// <summary>
+        /// 特殊事项说明
+        /// </summary>
+        [PropertyMapping(FieldName = "SpecialContent", DbType = typeof(String))]
+        public System.String SpecialContent
+        {
+            get { return this.GetPropertyValue<System.String>("SpecialContent"); }
+            set { this.SetPropertyValue<System.String>("SpecialContent", value); }
+        }
+        
+        /// <summary>
+        /// 工作任务书附件
+        /// </summary>
+        [PropertyMapping(FieldName = "Attachments", DbType = typeof(String))]
+        public System.String Attachments
+        {
+            get { return this.GetPropertyValue<System.String>("Attachments"); }
+            set { this.SetPropertyValue<System.String>("Attachments", value); }
+        }
+        
+        /// <summary>
+        /// 预计启动日期
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "EstartDate", DbType = typeof(DateTime))]
+        public System.DateTime? EstartDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("EstartDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("EstartDate", value); }
+        }
+        
+        /// <summary>
+        /// 要求结束时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "EEndDate", DbType = typeof(DateTime))]
+        public System.DateTime? EEndDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("EEndDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("EEndDate", value); }
+        }
+        
+        /// <summary>
+        /// 项目担当Id
+        /// </summary>
+        [PropertyMapping(FieldName = "ManagerId", DbType = typeof(Int32))]
+        public System.Int32? ManagerId
+        {
+            get { return this.GetPropertyValue<System.Int32?>("ManagerId"); }
+            set { this.SetPropertyValue<System.Int32?>("ManagerId", value); }
+        }
+        
+        /// <summary>
+        /// 项目担当
+        /// </summary>
+        [PropertyMapping(FieldName = "ManagerName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "ManagerId", RightField = "UserId")]
+        public System.String ManagerName
+        {
+            get { return this.GetPropertyValue<System.String>("ManagerName"); }
+            set { this.SetPropertyValue<System.String>("ManagerName", value); }
+        }
+        
+        /// <summary>
+        /// 实际启动日期
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "AStartDate", DbType = typeof(DateTime))]
+        public System.DateTime? AStartDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("AStartDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("AStartDate", value); }
+        }
+        
+        /// <summary>
+        /// 实际结束时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "AEndDate", DbType = typeof(DateTime))]
+        public System.DateTime? AEndDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("AEndDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("AEndDate", value); }
+        }
+        
+        /// <summary>
+        /// 项目费用
+        /// </summary>
+        [PropertyMapping(FieldName = "Cost", DbType = typeof(Decimal))]
+        public System.Decimal? Cost
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("Cost"); }
+            set { this.SetPropertyValue<System.Decimal?>("Cost", value); }
+        }
+        
+        /// <summary>
+        /// 项目奖金池
+        /// </summary>
+        [PropertyMapping(FieldName = "Bonus", DbType = typeof(Decimal))]
+        public System.Decimal? Bonus
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("Bonus"); }
+            set { this.SetPropertyValue<System.Decimal?>("Bonus", value); }
+        }
+        
+        /// <summary>
+        /// 项目状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ProjectStatus", DbType = typeof(String))]
+        public Enumerator.emProjectStatus? ProjectStatus
+        {
+            get { return this.GetPropertyValue<Enumerator.emProjectStatus?>("ProjectStatus"); }
+            set { this.SetPropertyValue<Enumerator.emProjectStatus?>("ProjectStatus", value); }
+        }
+        
+        /// <summary>
+        /// 项目状态描述
+        /// </summary>
+        [PropertyMapping(FieldName = "StatusContent", DbType = typeof(String))]
+        public System.String StatusContent
+        {
+            get { return this.GetPropertyValue<System.String>("StatusContent"); }
+            set { this.SetPropertyValue<System.String>("StatusContent", value); }
         }
         
         /// <summary>
@@ -244,12 +441,24 @@ namespace SmartOffice.Models
         #endregion
         #region Collection
         
+        /// <summary>
+        /// 项目成员集合
+        /// </summary>
+        private IProjectTeams _ProjectTeams;
+        /// <summary>
+        /// 项目成员集合
+        /// </summary>
+        public IProjectTeams ProjectTeams { get { return _ProjectTeams; } }
+        
         #endregion
         /// <summary>
         /// 项目构造函数
         /// </summary>
         public Project()
         {
+            
+            _ProjectTeams = new ProjectTeams(this);            
+            base.SetPropertyValue<IProjectTeams>("ProjectTeams", _ProjectTeams);
             
             this.ObjectType = "Project";
         }

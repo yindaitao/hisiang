@@ -9,89 +9,51 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">城市</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">项目管理列表</h4>
                 </div>
                 <div class="viewform-body">
                     <div class="ProjectList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,newEvent:newEvent
-                                            ,deleteEvent:deleteEvent
                                             ,searchEvent:searchEvent
-                                            ,isSave:isSave
-                                            ,saveEvent:saveEvent
-                                            ,advancedSearchEvent:advancedSearchEvent
-                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
+                                            ,deleteEvent:deleteEvent
+                                            ,exportEvent:exportEvent
+                                            ,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
                         <hr>
-
                         <div class="row">
                             <div id="HtmlStringTemplate-gridview" class="ProjectList-gridview">
                                 <table>
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="23">
-                                                <input type="checkbox">
-                                            </th>
-                                            <th width="100" data-field="Code">代码</th>
-                                            <th width="100" data-field="Name">名称</th>
-                                            <th width="80" data-field="ref1">参考1</th>                                            
-                                            <th width="80" data-field="ref2">参考2</th>
-                                            <th width="80" data-field="ref3">参考3</th>
+                                            <th width="200" data-field="PrjName">公司名称</th>
+                                            <th width="80" data-field="ProjectType">项目类型</th>
+                                            <th width="70" data-field="SalesName">商务</th>
+                                            <th width="70" data-field="ManagerName">担当</th>
+                                            <th width="100" data-field="SignDate">签约时间</th>
+                                            <th width="100" data-field="EEndDate">要求结束时间</th>
+                                            <th width="100" data-field="AStartDate">实际启动日期</th>
+                                            <th width="100" data-field="AEndDate">实际结束时间</th>
+                                            <th width="60" data-field="ProjectStatus">项目状态</th>
                                             <th width="120" data-field="Remarks">备注</th>
-                                            <th width="80" data-field="Activated" data-emtype="Yes" data-emname="emYesOrNo">可用</th>
-                                            <th width="80" data-field="Creator">创建人</th>
-                                            <th width="80" data-field="CreateDate">创建时间</th>
-                                            <th width="80" data-field="Updator">修改人</th>
-                                            <th width="80" data-field="UpdateDate">修改时间</th>
+
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:ProjectList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <th width="23">
-                                                <input type="checkbox" data-bind="checked:Choosed">
-                                            </th>
-
-
-                                            <td width="100">
-                                                <input type="text" placeholder="代码" class="form-control input-sm"
-                                                       data-bind="value:Code,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
+                                            <td width="200">
+                                                <a href="#" data-bind="text:PrjName,click:$parent.showDetail"></a>
                                             </td>
-                                            <td width="100">
-                                                <input type="text" placeholder="名字" class="form-control input-sm"
-                                                       data-bind="value:Name,valueUpdate: 'afterkeydown'">
-                                            </td>
-
-                                            <td width="80">
-                                                <input type="text" placeholder="参考1" class="form-control input-sm"
-                                                       data-bind="value:ref1,valueUpdate: 'afterkeydown'">
-                                            </td>
-
-                                            <td width="80">
-                                                <input type="text" placeholder="参考2" class="form-control input-sm"
-                                                       data-bind="value:ref2,valueUpdate: 'afterkeydown'">
-                                            </td>
-
-                                            <td width="80">
-                                                <input type="text" placeholder="参考3" class="form-control input-sm"
-                                                       data-bind="value:ref3,valueUpdate: 'afterkeydown'">
-                                            </td>
-
-                                            <td width="120">
-                                                <input type="text" placeholder="备注" class="form-control input-sm"
-                                                       data-bind="value:Remarks,valueUpdate: 'afterkeydown'">
-                                            </td>
-
-                                            <td width="80">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />
-                                            </td>
-
-                                            <td width="80" data-bind="text:Creator"></td>
-                                            <td width="80" data-bind="text:CreateDate"></td>
-                                            <td width="80" data-bind="text:Updator"></td>
-                                            <td width="80" data-bind="text:UpdateDate"></td>
-
+                                            <td width="80" data-bind="text:ProjectType"></td>
+                                            <td width="70" data-bind="text:SalesName"></td>
+                                            <td width="70" data-bind="text:ManagerName"></td>
+                                            <td width="100" data-bind="text:SignDate"></td>
+                                            <td width="100" data-bind="text:EEndDate"></td>
+                                            <td width="100" data-bind="text:AStartDate"></td>
+                                            <td width="100" data-bind="text:AEndDate"></td>
+                                            <td width="60" data-bind="text:ProjectStatus"></td>
+                                            <td width="120" data-bind="text:Remarks"></td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -100,7 +62,7 @@
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
                 </div>
             </div>
         </div>
