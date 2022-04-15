@@ -17,11 +17,17 @@
                     <div class="Contract-frame">
                         <div class="row">
                             <div class="col-sm-6">
-                               
+
                                 <!-- ko if:Contract.Approve()==='No'||Common.Utilities.isEmpty(Contract.Approve())||(Contract.Approve()==='Yes'&&Contract.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <!-- /ko -->
+                                <!-- ko if:Contract.IsRcvMsg()==='No'-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:RcvedMsgEvent">确认消息</button>
+                                <!-- /ko -->
+                                <!-- ko if:Contract.IsRcvMsg()==='Yes'-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:RcvMsgEvent">再次提醒</button>
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">

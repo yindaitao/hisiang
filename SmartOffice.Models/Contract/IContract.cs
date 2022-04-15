@@ -160,10 +160,25 @@ namespace SmartOffice.Models
         /// 附件
         /// </summary>
         System.String  Attachment { get; set; }
-        
+
+        /// <summary>
+        /// 负责人Id
+        /// </summary>
+        System.Int32 ChargeUserId { get; set; }
+
+        /// <summary>
+        /// 负责人名称
+        /// </summary>
+        System.String ChargeUserName { get; set; }
+
+        /// <summary>
+        /// 是否已收到消息
+        /// </summary>
+        Enumerator.emYesOrNo IsRcvMsg { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 合同付款条款集合
         /// </summary>

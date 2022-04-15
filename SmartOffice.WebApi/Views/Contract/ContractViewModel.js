@@ -334,6 +334,28 @@ define(['Enumerator', 'ContractModel'],
                     }
                 };
 
+                //已收到消息
+                self.RcvedMsgEvent = function () {
+                    try {
+                        self.Contract.IsRcvMsg('Yes');
+                        self.saveEvent();
+                    } catch (e) {
+                        app.message(e);
+                        return;
+                    }
+                };
+
+                //继续接收消息
+                self.RcvMsgEvent = function () {
+                    try {
+                        self.Contract.IsRcvMsg('No');
+                        self.saveEvent();
+                    } catch (e) {
+                        app.message(e);
+                        return;
+                    }
+                };
+
                 //gridview添加行删除行处理
                 {
                     //被删除行的集合
