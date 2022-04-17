@@ -208,6 +208,28 @@ namespace MagicBox.Models
         }
 
         /// <summary>
+        /// 是否验证
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsVerify", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emYesOrNo IsVerify
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsVerify"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsVerify", value); }
+        }
+
+        /// <summary>
+        /// 验证查询
+        /// </summary>
+        [PropertyMapping(FieldName = "VerifyQueryString", DbType = typeof(String))]
+        public System.String VerifyQueryString
+        {
+            get { return this.GetPropertyValue<System.String>("VerifyQueryString"); }
+            set { this.SetPropertyValue<System.String>("VerifyQueryString", value); }
+        }
+
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

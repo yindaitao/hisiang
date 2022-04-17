@@ -483,7 +483,37 @@ define([], function () {
                         myModel.Status(true);
                     }
                 }
-            }, self.IsPostBackExternal);
+			}, self.IsPostBackExternal);
+
+			//是否验证
+			self.IsVerify = ko.observable(entity.IsVerify);
+			self.IsVerify.subscribe(function (oldValue) {
+				//todo
+			}, self.IsVerify, "beforeChange");
+			self.IsVerify.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsVerify);
+
+			//验证查询
+			self.VerifyQueryString = ko.observable(entity.VerifyQueryString);
+			self.VerifyQueryString.subscribe(function (oldValue) {
+				//todo
+			}, self.VerifyQueryString, "beforeChange");
+			self.VerifyQueryString.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VerifyQueryString);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

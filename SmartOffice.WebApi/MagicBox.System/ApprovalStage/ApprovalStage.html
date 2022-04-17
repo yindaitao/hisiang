@@ -68,6 +68,15 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="row">
+                                    <div class="col-sm-2 bg-success text-danger">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsVerify',
+                                                                                          bindTrueValue:'Yes',
+                                                                                          bindField:ApprovalStage.IsVerify,
+                                                                  bindTitle:'是否验证'">
+                                        </my-inputcheckbox>
+                                    </div>
+                                </div>
                             </div>
                             <div class="row">
                                 <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
@@ -77,6 +86,11 @@
                                     <li>
                                         <a href="#HtmlStringTemplate-Terms-tabinfo">条件</a>
                                     </li>
+                                    <!-- ko if:ApprovalStage.IsVerify()==='Yes' -->
+                                    <li>
+                                        <a href="#HtmlStringTemplate-Verify-tabinfo">验证</a>
+                                    </li>
+                                    <!-- /ko -->
                                 </ul>
                                 <div class="tab-content">
                                     <div id="HtmlStringTemplate-ApprovalStage-tabinfo" class="tab-pane fade in active">
@@ -131,13 +145,31 @@
                                                 <div class="col-sm-3">
                                                     <h3><span class="label label-success">提示：</span></h3>
                                                     <h5><strong><span class="badge badge-info">1</span>此外可以添加SQL语句控制单据是否进行审批流。</strong></h5>
-                                                    <h5><strong><span class="badge badge-info">2</span>获取当前单据号可以添加<span class="label label-warning">“{key}”。</span></strong></h5>
+                                                    <h5><strong><span class="badge badge-info">2</span>获取当前审批单据号可以添加<span class="label label-warning">“{key}”。</span></strong></h5>
                                                     <h5><strong><span class="badge badge-info">3</span>获取当前单据参考值<span class="label label-warning">“{ref1~5}”。</span></strong></h5>
                                                     <h5><strong><span class="badge badge-info">4</span>查询条件值≤0时不进行审批。</strong></h5>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                    <!-- ko if:ApprovalStage.IsVerify()==='Yes' -->
+                                    <div id="HtmlStringTemplate-Verify-tabinfo" class="tab-pane fade">
+                                        <div class="panel-tab ApprovalStage-panel-tab">
+                                            <div class="row">
+                                                <div class="col-sm-9">
+                                                    <textarea class="form-control input-xs" rows="13" placeholder="验证查询" data-bind="value:ApprovalStage.VerifyQueryString"></textarea>
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <h3><span class="label label-success">提示：</span></h3>
+                                                    <h5><strong><span class="badge badge-info">1</span>使用SQL语句控制审批完成后的操作</strong></h5>
+                                                    <h5><strong><span class="badge badge-info">2</span>获取当前单据号可以添加<span class="label label-warning">“{key}”。</span></strong></h5>
+                                                    <h5><strong><span class="badge badge-info">3</span>此为审批记录保存后执行。</strong></h5>
+                                                    <h5><strong><span class="badge badge-info">4</span>查询结果即为错误消息。</strong></h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- /ko -->
                                 </div>
                             </div>
                             <div class="row">
