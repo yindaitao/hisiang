@@ -61,6 +61,17 @@ namespace MagicBox.Models
         /// </summary>
         MagicBoxEnumerator.emYesOrNo IsPostBackExternal { get; set; }
 
+        /// <summary>
+        /// 是否验证
+        /// </summary>
+        MagicBoxEnumerator.emYesOrNo IsVerify { get; set; }
+
+
+        /// <summary>
+        /// 查询名称
+        /// </summary>
+        System.String VerifyQueryString { get; set; }
+
         #endregion
         #region Collection
 

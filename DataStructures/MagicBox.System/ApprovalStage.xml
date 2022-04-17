@@ -24,8 +24,8 @@
 			<Field Name="Name" Description="名称" DbType="nvarchar" PSize="254" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="Yes" IsNoNull="Yes"/>
 			<Field Name="ApprovalQty" Description="审批数量" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="Yes" IsNoNull="Yes"/>
 			<Field Name="RejectionQty" Description="拒绝数量" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="Yes" IsNoNull="Yes"/>
-
       <Field Name="QueryString" Description="查询名称" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      
       <Field Name="IsPostBackExternal" Description="是否传回外部" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsPostBackExternal" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>
@@ -33,13 +33,13 @@
         </ValidDataType>
       </Field>
 
-      <Field Name="VerifyQueryString" Description="验证查询" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="IsVerify" Description="是否验证" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsVerify" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
+      <Field Name="VerifyQueryString" Description="验证查询" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       
     </Table>
 		<Table Name="ApprovalStageLines" Description="审批阶段-行" Type="MasterDataLine"  ClassName="ApprovalStageLine"  CollectionClassName="ApprovalStageLines">

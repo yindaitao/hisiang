@@ -675,21 +675,38 @@ namespace MagicBox.BusinessLogic
                         }
 
                         #endregion
+
+                        //获取当前审批阶段信息
+                        var cri_as = new Criteria();
+                        var con_as = cri_as.Conditions.New();
+                        con_as.FieldName = "Code";
+                        con_as.Operation = emOperateSymbol.EQUAL;
+                        con_as.ConditionValue = currentAppOrderLine.ApprovalStage;
+                        var result_as = parser.Search<IApprovalStage>(cri_as);
+                        if (result_as.ResultFlag == false) throw new Exception(result_as.ResultMessage);
+                        var Model_as = result_as.BusinessObjects.FirstOrDefault();
+
                         if (ApprovalQty > approvedQty + 1)
                         {
 
                             #region 更新审批单据状态
                             CloseApproveOrderUserLine(parser, currentAppOrderLine.DocEntry, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Approved);
-                            var cri = new Criteria();
-                            var con = cri.Conditions.New();
-                            con.FieldName = "Code";
-                            con.Operation = emOperateSymbol.EQUAL;
-                            con.ConditionValue = currentAppOrderLine.ApprovalStage;
-                            var result = parser.Search<IApprovalStage>(cri);
-                            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-                            var AppResult = result.BusinessObjects.FirstOrDefault();
+
+                            #region 验证
+                            if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
+                            {
+                                string sql = Model_as.VerifyQueryString
+                                            .Replace("{key}", sourceAppNoteEntity.DocEntry.ToString());//业务单据号
+                                var ErrMsg = parser.ExecuteScalar(sql);
+                                if (ErrMsg != null)
+                                {
+                                    throw new Exception(ErrMsg.ToString());
+                                }
+                            }
+                            #endregion
+
                             #region 系统外单据流程 回写审批流程
-                            if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External || AppResult.IsPostBackExternal == Core.Data.Enumerator.emYesOrNo.Yes)
+                            if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External || Model_as.IsPostBackExternal == Core.Data.Enumerator.emYesOrNo.Yes)
                             {
                                 Boolean last = false;
                                 ApproveNoticeExternalEvent.Invoke(MagicBoxEnumerator.emApproveStatus.Approved, sourceAppNoteEntity, last);
@@ -742,16 +759,22 @@ namespace MagicBox.BusinessLogic
                                 }
                                 #region 更新审批记录
                                 HandleApproveStatus(parser, currentAppOrderLine, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Approved);
-                                var cri = new Criteria();
-                                var con = cri.Conditions.New();
-                                con.FieldName = "Code";
-                                con.Operation = emOperateSymbol.EQUAL;
-                                con.ConditionValue = currentAppOrderLine.ApprovalStage;
-                                var result = parser.Search<IApprovalStage>(cri);
-                                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-                                var AppResult = result.BusinessObjects.FirstOrDefault();
+
+                                #region 验证
+                                if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
+                                {
+                                    string sql = Model_as.VerifyQueryString
+                                                .Replace("{key}", sourceAppNoteEntity.DocEntry.ToString());//业务单据号
+                                    var ErrMsg = parser.ExecuteScalar(sql);
+                                    if (ErrMsg != null)
+                                    {
+                                        throw new Exception(ErrMsg.ToString());
+                                    }
+                                }
+                                #endregion
+
                                 #region 系统外单据流程 回写审批流程
-                                if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External || AppResult.IsPostBackExternal == Core.Data.Enumerator.emYesOrNo.Yes)
+                                if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External || Model_as.IsPostBackExternal == Core.Data.Enumerator.emYesOrNo.Yes)
                                 {
                                     Boolean last = false;
                                     ApproveNoticeExternalEvent.Invoke(MagicBoxEnumerator.emApproveStatus.Approved, sourceAppNoteEntity, last);
@@ -821,6 +844,20 @@ namespace MagicBox.BusinessLogic
                                     message = "【" + BusinessObject + "】【" + sourceAppNoteEntity.BusinessOrderNo.ToString() + "】已审批完成";
                                 }
                                 #endregion
+
+                                #region 验证
+                                if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
+                                {
+                                    string sql = Model_as.VerifyQueryString
+                                                .Replace("{key}", sourceAppNoteEntity.DocEntry.ToString());//业务单据号
+                                    var ErrMsg = parser.ExecuteScalar(sql);
+                                    if (ErrMsg != null)
+                                    {
+                                        throw new Exception(ErrMsg.ToString());
+                                    }
+                                }
+                                #endregion
+
                                 #region 系统外单据流程
                                 if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External)
                                 {
@@ -849,6 +886,8 @@ namespace MagicBox.BusinessLogic
                                 #endregion
                             }
                         }
+
+
                         parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                     }
                     catch (Exception ex)
@@ -977,6 +1016,10 @@ namespace MagicBox.BusinessLogic
                 if (anresult.ResultFlag == false) throw new Exception(anresult.ResultMessage);
                 var an = anresult.BusinessObjects.FirstOrDefault();
                 if (an == null) throw new Exception($"{userline.ApprovalNoteEntry.ToString()} - 审批记录不存在");
+                if (an.DocEntry == sourceAppNoteEntity.DocEntry)
+                {
+                    an.ApprovalComments = sourceAppNoteEntity.ApprovalComments;
+                }
                 #endregion
                 CloseApproveOrderUserLine(parser, approveOrderLine.DocEntry, an, approveStatus);
             }
