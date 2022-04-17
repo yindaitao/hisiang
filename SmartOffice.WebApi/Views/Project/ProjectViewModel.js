@@ -4,7 +4,7 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ProjectModel: "Views/Models/ProjectModel",
-        
+
     },
 });
 define(['Enumerator', 'ProjectModel'],
@@ -31,7 +31,7 @@ define(['Enumerator', 'ProjectModel'],
             self.Project = new myModel.Project({});
 
             //列表
-            self.ProjectLineGridView = new MagicBox.GridView();
+            self.ProjectTeamGridView = new MagicBox.GridView();
 
             //ViewModel初始化
             self.initialize = function () {
@@ -55,7 +55,7 @@ define(['Enumerator', 'ProjectModel'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: options.baseObject.BPCode() }
+                                                { FieldName: "PrjCode", Operation: "EQUAL", ConditionValue: options.baseObject.PrjCode() }
                                             ]
                                         }
                                     };
@@ -78,17 +78,17 @@ define(['Enumerator', 'ProjectModel'],
                     {
 
                         //gridView 初始化
-                        self.ProjectLineGridView.initializer({
-                            objectName: "ProjectLineGridView",
+                        self.ProjectTeamGridView.initializer({
+                            objectName: "ProjectTeamGridView",
                             tableId: self.modelId + "-gridview",
                             isNavigator: false,
-                            model: myModel.ProjectLine,
-                            models: self.Project.ProjectLines,
+                            model: myModel.ProjectTeam,
+                            models: self.Project.ProjectTeams,
                         });
 
                         //gridView 加载数据状态
                         ko.computed(function () {
-                            var State = self.ProjectLineGridView.loading();
+                            var State = self.ProjectTeamGridView.loading();
                             if (flagData() === true && State === false) {
                                 app.loading(false);
                             }
@@ -170,7 +170,7 @@ define(['Enumerator', 'ProjectModel'],
                         }
                         //子对象删除行处理
                         DeleteDataList.forEach(function (line) {
-                            self.Project.ProjectLines().push(line);
+                            self.Project.ProjectTeams().push(line);
                         });
 
 
@@ -225,10 +225,10 @@ define(['Enumerator', 'ProjectModel'],
                     //添加行
                     self.newLineEvent = function () {
                         try {
-                            self.ProjectLineGridView.addRow({
+                            self.ProjectTeamGridView.addRow({
                                 BPCode: self.Project.BPCode(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.Project.ProjectLines().concat(DeleteDataList)),
-                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Project.ProjectLines().concat(DeleteDataList)),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Project.ProjectTeams().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Project.ProjectTeams().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -240,7 +240,7 @@ define(['Enumerator', 'ProjectModel'],
                     //删除行-销售订单行
                     self.deleteLineEvent = function () {
                         try {
-                            var line = self.ProjectLineGridView.selectedRow;
+                            var line = self.ProjectTeamGridView.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
                                 app.message("未选中任何行");
                                 return;
@@ -252,7 +252,7 @@ define(['Enumerator', 'ProjectModel'],
                                 self.Project.UIStatus("Modify");
                             }
                             self.isSave(true);
-                            self.ProjectLineGridView.deleteRow();
+                            self.ProjectTeamGridView.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
@@ -264,6 +264,19 @@ define(['Enumerator', 'ProjectModel'],
                     try {
                         var newCcde = Common.Utilities.ajaxAsync("api/Project/GetNewCode", null);
                         self.Project.BPCode(newCcde);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //上传文件（支付水单）
+                self.uploadComplatedEvent = function (fileObject) {
+                    try {
+                        console.log(fileObject);
+                        var att = Common.Utilities.isEmpty(self.Project.Attachments()) ? "" : self.Project.Attachments();
+                        var fileString = att + fileObject[0].filePath + "|" + fileObject[0].rawFileName + ",";
+                        console.log(fileString);
+                        self.Project.Attachments(fileString);
                     } catch (e) {
                         app.message(e);
                     }
@@ -368,6 +381,196 @@ define(['Enumerator', 'ProjectModel'],
                             app.loading(false);
                         }
                     };
+                }
+
+                /////////////商务/////////////////////////////////////////////////////////
+                {
+                    //用户编码
+                    self.selectSalesEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: true,
+                                title: "用户编码",
+                                searchField: "用户编码",
+                                primaryKey: "UserName",
+                                init: {
+                                    fields: [
+                                        { name: "UserCode", description: "用户编码", width: 80 },
+                                        { name: "UserName", description: "用户名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(entity.UserId);
+                                    myself.UserCode = ko.observable(entity.UserCode);
+                                    myself.UserName = ko.observable(entity.UserName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.SalesId(selectedData.UserId);
+                                    obj.SalesName(selectedData.UserName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.SalesId(null);
+                                        obj.SalesName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeSalesEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.SalesId(null);
+                                obj.SalesName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/User/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.SalesId(response.data[0].UserId);
+                                    obj.SalesName(response.data[0].UserName);
+                                } else {
+                                    self.selectSalesEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.SalesId(null);
+                                obj.SalesName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+                /////////////项目担当/////////////////////////////////////////////////////////
+                {
+                    //用户编码
+                    self.selectManagerEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: true,
+                                title: "用户编码",
+                                searchField: "用户编码",
+                                primaryKey: "UserName",
+                                init: {
+                                    fields: [
+                                        { name: "UserCode", description: "用户编码", width: 80 },
+                                        { name: "UserName", description: "用户名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(entity.UserId);
+                                    myself.UserCode = ko.observable(entity.UserCode);
+                                    myself.UserName = ko.observable(entity.UserName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.ManagerId(selectedData.UserId);
+                                    obj.ManagerName(selectedData.UserName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.ManagerId(null);
+                                        obj.ManagerName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeManagerEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.ManagerId(null);
+                                obj.ManagerName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/User/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.ManagerId(response.data[0].UserId);
+                                    obj.ManagerName(response.data[0].UserName);
+                                } else {
+                                    self.selectManagerEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.ManagerId(null);
+                                obj.ManagerName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
                 }
             }
 
