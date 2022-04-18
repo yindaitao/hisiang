@@ -845,6 +845,10 @@ namespace MagicBox.BusinessLogic
                                 }
                                 #endregion
 
+                                #region 更新审批单据状态
+                                CloseApproveOrder(parser, currentAppOrderLine, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Approved);
+                                #endregion
+
                                 #region 验证
                                 if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
                                 {
@@ -879,9 +883,7 @@ namespace MagicBox.BusinessLogic
                                 #endregion
                                 #endregion
 
-                                #region 更新审批单据状态
-                                CloseApproveOrder(parser, currentAppOrderLine, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Approved);
-                                #endregion
+                                
 
                                 #endregion
                             }
@@ -908,6 +910,17 @@ namespace MagicBox.BusinessLogic
                         var RejectionQty = currentAppOrderLine.RejectionQty == null ? 0 : currentAppOrderLine.RejectionQty.Value;
                         var rejectedQty = currentAppOrderLine.ApprovalOrderUserLines.Where(key => key.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Rejected).Count();
                         #endregion
+
+                        //获取当前审批阶段信息
+                        var cri_as = new Criteria();
+                        var con_as = cri_as.Conditions.New();
+                        con_as.FieldName = "Code";
+                        con_as.Operation = emOperateSymbol.EQUAL;
+                        con_as.ConditionValue = currentAppOrderLine.ApprovalStage;
+                        var result_as = parser.Search<IApprovalStage>(cri_as);
+                        if (result_as.ResultFlag == false) throw new Exception(result_as.ResultMessage);
+                        var Model_as = result_as.BusinessObjects.FirstOrDefault();
+
                         if (RejectionQty <= rejectedQty + 1)
                         {
                             #region 回写拒绝、更新审批记录
@@ -936,6 +949,24 @@ namespace MagicBox.BusinessLogic
                                 ApproveNoticeInteralEvent?.Invoke(parser, _bo);
                             }
                             #endregion
+
+                            #region 更新审批记录
+                            CloseApproveOrder(parser, currentAppOrderLine, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Rejected);
+                            #endregion
+
+                            #region 验证
+                            if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
+                            {
+                                string sql = Model_as.VerifyQueryString
+                                            .Replace("{key}", sourceAppNoteEntity.DocEntry.ToString());//业务单据号
+                                var ErrMsg = parser.ExecuteScalar(sql);
+                                if (ErrMsg != null)
+                                {
+                                    throw new Exception(ErrMsg.ToString());
+                                }
+                            }
+                            #endregion
+
                             #region 系统外单据流程
                             if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External)
                             {
@@ -970,14 +1001,24 @@ namespace MagicBox.BusinessLogic
                             #endregion
                             #endregion
 
-                            #region 更新审批记录
-                            CloseApproveOrder(parser, currentAppOrderLine, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Rejected);
-                            #endregion
                         }
                         else
                         {
                             #region 会签流程，更新其中一个审批单据状态
                             CloseApproveOrderUserLine(parser, currentAppOrderLine.DocEntry, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Rejected);
+                            #endregion
+
+                            #region 验证
+                            if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
+                            {
+                                string sql = Model_as.VerifyQueryString
+                                            .Replace("{key}", sourceAppNoteEntity.DocEntry.ToString());//业务单据号
+                                var ErrMsg = parser.ExecuteScalar(sql);
+                                if (ErrMsg != null)
+                                {
+                                    throw new Exception(ErrMsg.ToString());
+                                }
+                            }
                             #endregion
                         }
                         parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
