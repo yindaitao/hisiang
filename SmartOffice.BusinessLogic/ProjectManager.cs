@@ -15,38 +15,38 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class ProjectManager : MasterData<IProject>
     {
-        /// <summary>
-        /// 保存
-        /// </summary>
-        /// <param name="EntityList"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        public WebApiResponse Save(IList<Project> EntityList, int currentUserId)
-        {
-            var parser = new BusinessObjectParser();
-            try
-            {
-                var companyId = UserManager.GetUser(currentUserId, parser).CompanyId;
-                parser.BeginTransaction();
-                foreach (var entity in EntityList)
-                {
-                    entity.CompanyId = companyId;
-                    var result = Save(entity, currentUserId, parser);
-                    if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
-                }
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
-                return new WebApiResponse
-                {
-                    RecordCount = EntityList.Count,
-                    data = EntityList
-                };
-            }
-            catch (Exception ex)
-            {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                throw ex;
-            }
+        ///// <summary>
+        ///// 保存
+        ///// </summary>
+        ///// <param name="EntityList"></param>
+        ///// <param name="currentUserId"></param>
+        ///// <returns></returns>
+        //public WebApiResponse Save(IList<Project> EntityList, int currentUserId)
+        //{
+        //    var parser = new BusinessObjectParser();
+        //    try
+        //    {
+        //        var companyId = UserManager.GetUser(currentUserId, parser).CompanyId;
+        //        parser.BeginTransaction();
+        //        foreach (var entity in EntityList)
+        //        {
+        //            entity.CompanyId = companyId;
+        //            var result = Save(entity, currentUserId, parser);
+        //            if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
+        //        }
+        //        parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+        //        return new WebApiResponse
+        //        {
+        //            RecordCount = EntityList.Count,
+        //            data = EntityList
+        //        };
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+        //        throw ex;
+        //    }
 
-        }
+        //}
     }
 }

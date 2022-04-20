@@ -267,7 +267,7 @@
                                                     <table>
                                                         <thead>
                                                             <tr>
-                                                                <th width="30">序号</th>
+                                                                <th width="30">#</th>
                                                                 <th width="100">项目成员</th>
                                                                 <th width="50">担当</th>
                                                                 <th width="60">系数</th>
@@ -280,10 +280,18 @@
                                                                 <th width="30" data-bind="text:$index()+1"></th>
 
                                                                 <td width="100">
-                                                                    <input type="text" class="input-xs" data-bind="value:MemberName,valueUpdate:'afterkeydown'" />
+                                                                    <my-inputselectbox params="vm:$parent,
+                                                                       element:'HtmlStringTemplate-inputselectbox-MemberName-'+($index()+1),
+                                                                       bindField:MemberName,
+                                                                       selectEvent:$parent.selectTeamEvent.bind($data,$data,null),
+                                                                       changedEvent:$parent.changeTeamEvent.bind($data,$data)">
+                                                                    </my-inputselectbox>
                                                                 </td>
                                                                 <td width="50">
-                                                                    <input type="text" class="input-xs" data-bind="value:IsManager,valueUpdate:'afterkeydown'" />
+                                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-'+($index()+1),
+                                                                                                  bindTrueValue:'Yes',
+                                                                                                  bindField:IsManager,
+                                                                                                  bindTitle:'担当'"></my-inputcheckbox>
                                                                 </td>
                                                                 <td width="60">
                                                                     <input type="text" class="input-xs" data-bind="value:Factor,valueUpdate:'afterkeydown'" />

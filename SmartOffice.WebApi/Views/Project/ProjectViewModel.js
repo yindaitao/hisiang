@@ -160,11 +160,11 @@ define(['Enumerator', 'ProjectModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.Project.BPCode())) {
+                        if (Common.Utilities.isEmpty(self.Project.PrjCode())) {
                             app.message("请输入公司编码");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Project.BPName())) {
+                        if (Common.Utilities.isEmpty(self.Project.PrjName())) {
                             app.message("请输入公司名称");
                             return false;
                         }
@@ -226,7 +226,7 @@ define(['Enumerator', 'ProjectModel'],
                     self.newLineEvent = function () {
                         try {
                             self.ProjectTeamGridView.addRow({
-                                BPCode: self.Project.BPCode(),
+                                PrjCode: self.Project.PrjCode(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Project.ProjectTeams().concat(DeleteDataList)),
                                 VisibleOrder: Common.Utilities.GetNextLineNum(self.Project.ProjectTeams().concat(DeleteDataList)),
                                 UIStatus: "New"
@@ -263,7 +263,7 @@ define(['Enumerator', 'ProjectModel'],
                 self.getNewCodeEvent = function () {
                     try {
                         var newCcde = Common.Utilities.ajaxAsync("api/Project/GetNewCode", null);
-                        self.Project.BPCode(newCcde);
+                        self.Project.PrjCode(newCcde);
                     } catch (e) {
                         app.message(e);
                     }
@@ -562,6 +562,102 @@ define(['Enumerator', 'ProjectModel'],
                             } else {
                                 obj.ManagerId(null);
                                 obj.ManagerName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+
+                /////////////项目成员/////////////////////////////////////////////////////////
+                {
+                    //用户编码
+                    self.selectTeamEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: true,
+                                title: "用户编码",
+                                searchField: "用户编码",
+                                primaryKey: "UserName",
+                                init: {
+                                    fields: [
+                                        { name: "UserCode", description: "用户编码", width: 80 },
+                                        { name: "UserName", description: "用户名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(entity.UserId);
+                                    myself.UserCode = ko.observable(entity.UserCode);
+                                    myself.UserName = ko.observable(entity.UserName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.MemberId(selectedData.UserId);
+                                    line.MemberName(selectedData.UserName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        line.MemberId(null);
+                                        line.MemberName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeTeamEvent = function (line, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                line.MemberId(null);
+                                line.MemberName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/User/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.MemberId(response.data[0].UserId);
+                                    line.MemberName(response.data[0].UserName);
+                                } else {
+                                    self.selectTeamEvent(line, conditions);
+                                }
+                            } else {
+                                line.MemberId(null);
+                                line.MemberName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

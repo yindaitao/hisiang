@@ -43,12 +43,12 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/Project/Save")]
-        public WebApiResponse Save(IList<Project> EntityList)
+        public WebApiResponse Save(Project entity)
         {
             try
             {
                 var manager = new ProjectManager();
-                return manager.Save(EntityList, CurrentUserId);
+                return manager.Save(entity, CurrentUserId);
             }
             catch (Exception ex)
             {

@@ -102,37 +102,37 @@ define(['Enumerator', 'ProjectModel', 'ProjectViewModel'],
 
             /*=========================================================*/
 
-            //删除事件
-            self.deleteEvent = function () {
-                try {
-                    app.loading(true);
-                    //获取选中行的 DocEntry
-                    var Project = self.ProjectListGridView.selectedRow;
-                    Project.UIStatus("Delete");
-                    Common.Utilities.ajax("/api/Project/Save", ko.toJSON(Project), function (response) {
-                        if (response.RecordCount >= 1) {
+            ////删除事件
+            //self.deleteEvent = function () {
+            //    try {
+            //        app.loading(true);
+            //        //获取选中行的 DocEntry
+            //        var Project = self.ProjectListGridView.selectedRow;
+            //        Project.UIStatus("Delete");
+            //        Common.Utilities.ajax("/api/Project/Save", ko.toJSON(Project), function (response) {
+            //            if (response.RecordCount >= 1) {
 
-                            //gridView 加载数据
-                            self.ProjectListGridView.dataLoading({
-                                url: "api/Project/GetRecords",
-                                model: myProjectModel.Project,
-                                models: self.ProjectList,
-                                data: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: self.Conditions,
-                                },
-                            });
-                        }
-                        else {
-                            throw response.data;
-                        }
-                    }, function (e) {
-                        app.message(e);
-                    });
-                } catch (e) {
-                    app.message(e);
-                }
-            }
+            //                //gridView 加载数据
+            //                self.ProjectListGridView.dataLoading({
+            //                    url: "api/Project/GetRecords",
+            //                    model: myProjectModel.Project,
+            //                    models: self.ProjectList,
+            //                    data: {
+            //                        LoadChildren: "NoLoad",
+            //                        Conditions: self.Conditions,
+            //                    },
+            //                });
+            //            }
+            //            else {
+            //                throw response.data;
+            //            }
+            //        }, function (e) {
+            //            app.message(e);
+            //        });
+            //    } catch (e) {
+            //        app.message(e);
+            //    }
+            //}
 
             //添加事件
             self.newEvent = function () {
