@@ -199,7 +199,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 代码
         /// </summary>
-        [PropertyMapping(FieldName = "PrjCode", DbType = typeof(String), IsUnionKey = true, IsAutoCode = true)]
+        [PropertyMapping(FieldName = "PrjCode", DbType = typeof(String), IsUnionKey = true)]
         public System.String PrjCode
         {
             get { return this.GetPropertyValue<System.String>("PrjCode"); }
@@ -353,6 +353,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 计划人天
+        /// </summary>
+        [PropertyMapping(FieldName = "Duration", DbType = typeof(Int32))]
+        public System.Int32 Duration
+        {
+            get { return this.GetPropertyValue<System.Int32>("Duration"); }
+            set { this.SetPropertyValue<System.Int32>("Duration", value); }
+        }
+        
+        /// <summary>
         /// 项目费用
         /// </summary>
         [PropertyMapping(FieldName = "Cost", DbType = typeof(Decimal))]
@@ -450,6 +460,15 @@ namespace SmartOffice.Models
         /// </summary>
         public IProjectTeams ProjectTeams { get { return _ProjectTeams; } }
         
+        /// <summary>
+        /// 项目里程碑集合
+        /// </summary>
+        private IProjectMilestones _ProjectMilestones;
+        /// <summary>
+        /// 项目里程碑集合
+        /// </summary>
+        public IProjectMilestones ProjectMilestones { get { return _ProjectMilestones; } }
+        
         #endregion
         /// <summary>
         /// 项目构造函数
@@ -459,6 +478,9 @@ namespace SmartOffice.Models
             
             _ProjectTeams = new ProjectTeams(this);            
             base.SetPropertyValue<IProjectTeams>("ProjectTeams", _ProjectTeams);
+            
+            _ProjectMilestones = new ProjectMilestones(this);            
+            base.SetPropertyValue<IProjectMilestones>("ProjectMilestones", _ProjectMilestones);
             
             this.ObjectType = "Project";
         }

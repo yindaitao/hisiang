@@ -46,6 +46,16 @@ namespace SmartOffice.Models
         /// </summary>
         System.Int32?  Factor { get; set; }
         
+        /// <summary>
+        /// 进入时间
+        /// </summary>
+        System.DateTime?  StartDate { get; set; }
+        
+        /// <summary>
+        /// 离开时间
+        /// </summary>
+        System.DateTime?  EndDate { get; set; }
+        
         #endregion
         #region Collection
 		

@@ -6,6 +6,9 @@
     height: 400px;
 }
 
+.fallform .PrintTemplateList-gridview {
+    height: 640px;
+}
 
 .PrintReport-frame {
     width: 700px;

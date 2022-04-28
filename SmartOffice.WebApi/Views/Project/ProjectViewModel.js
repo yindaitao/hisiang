@@ -33,6 +33,9 @@ define(['Enumerator', 'ProjectModel'],
             //列表
             self.ProjectTeamGridView = new MagicBox.GridView();
 
+            //列表
+            self.ProjectMilestonesGridView = new MagicBox.GridView();
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -80,16 +83,26 @@ define(['Enumerator', 'ProjectModel'],
                         //gridView 初始化
                         self.ProjectTeamGridView.initializer({
                             objectName: "ProjectTeamGridView",
-                            tableId: self.modelId + "-gridview",
+                            tableId: self.modelId + "-teams-gridview",
                             isNavigator: false,
                             model: myModel.ProjectTeam,
                             models: self.Project.ProjectTeams,
                         });
 
+                        //gridView 初始化
+                        self.ProjectMilestonesGridView.initializer({
+                            objectName: "ProjectMilestonesGridView",
+                            tableId: self.modelId + "-milestones-gridview",
+                            isNavigator: false,
+                            model: myModel.ProjectMilestone,
+                            models: self.Project.ProjectMilestones,
+                        });
+
                         //gridView 加载数据状态
                         ko.computed(function () {
-                            var State = self.ProjectTeamGridView.loading();
-                            if (flagData() === true && State === false) {
+                            var State1 = self.ProjectTeamGridView.loading();
+                            var State2 = self.ProjectMilestonesGridView.loading();
+                            if (flagData() === true && State1 === false && State2 === false) {
                                 app.loading(false);
                             }
                             else {
@@ -169,10 +182,13 @@ define(['Enumerator', 'ProjectModel'],
                             return false;
                         }
                         //子对象删除行处理
-                        DeleteDataList.forEach(function (line) {
+                        DeleteDataListTeams.forEach(function (line) {
                             self.Project.ProjectTeams().push(line);
                         });
-
+                        //子对象删除行处理
+                        DeleteDataListMilestones.forEach(function (line) {
+                            self.Project.ProjectMilestones().push(line);
+                        });
 
                         Common.Utilities.ajax("api/Project/Save", ko.toJSON(self.Project),
                             //执行成功
@@ -220,15 +236,16 @@ define(['Enumerator', 'ProjectModel'],
                 //gridview添加行删除行处理
                 {
                     //被删除行的集合
-                    var DeleteDataList = [];
+                    var DeleteDataListTeams = [];
 
                     //添加行
                     self.newLineEvent = function () {
                         try {
                             self.ProjectTeamGridView.addRow({
+                                CompanyId: self.Project.CompanyId(),
                                 PrjCode: self.Project.PrjCode(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.Project.ProjectTeams().concat(DeleteDataList)),
-                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Project.ProjectTeams().concat(DeleteDataList)),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Project.ProjectTeams().concat(DeleteDataListTeams)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Project.ProjectTeams().concat(DeleteDataListTeams)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -248,11 +265,54 @@ define(['Enumerator', 'ProjectModel'],
                             //新添加的行可以直接删除，不需要传到后台
                             if (line.UIStatus() !== "New") {
                                 line.UIStatus("Delete");
-                                DeleteDataList.push(line);
+                                DeleteDataListTeams.push(line);
                                 self.Project.UIStatus("Modify");
                             }
                             self.isSave(true);
                             self.ProjectTeamGridView.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+                //gridview添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataListMilestones = [];
+
+                    //添加行
+                    self.newLineEvent = function () {
+                        try {
+                            self.ProjectMilestonesGridView.addRow({
+                                CompanyId: self.Project.CompanyId(),
+                                PrjCode: self.Project.PrjCode(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Project.ProjectTeams().concat(DeleteDataListMilestones)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Project.ProjectTeams().concat(DeleteDataListMilestones)),
+                                UIStatus: "New"
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+
+                    //删除行-销售订单行
+                    self.deleteLineEvent = function () {
+                        try {
+                            var line = self.ProjectMilestonesGridView.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataListMilestones.push(line);
+                                self.Project.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.ProjectMilestonesGridView.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }

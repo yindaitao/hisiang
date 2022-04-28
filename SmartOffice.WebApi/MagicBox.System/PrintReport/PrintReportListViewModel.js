@@ -14,6 +14,7 @@ define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
 
             //模块信息
             self.myName = "PrintReportListInfo";
+            self.myTitle = ko.observable("打印模板管理列表");
 
             //模块Id
             self.modelId = options.modelId;
@@ -97,7 +98,7 @@ define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
                     if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
                         Conditions;
                     } else {
-                        var thCond = { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue };
+                        var thCond = { FieldName: fieldName, Operation: "CONTAIN_END", ConditionValue: fieldValue };
                         Conditions = Common.Utilities.ConnectConditions(Conditions, thCond);
                     }
 

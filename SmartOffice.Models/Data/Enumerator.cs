@@ -10,6 +10,30 @@ namespace SmartOffice
     {
 
         /// <summary>
+        /// 节点状态
+        /// </summary>
+        public enum emNodeStatus
+        {
+
+            [Value("A")]
+            [Description("计划")]
+            A,
+
+            [Value("B")]
+            [Description("执行中")]
+            B,
+
+            [Value("c")]
+            [Description("暂停")]
+            c,
+
+            [Value("D")]
+            [Description("已完成")]
+            D,
+
+        }
+
+        /// <summary>
         /// 项目类型
         /// </summary>
         public enum emPrjType

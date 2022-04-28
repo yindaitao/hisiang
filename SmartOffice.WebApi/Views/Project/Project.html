@@ -184,23 +184,6 @@
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="col-sm-4">
-                                        <label class="control-label">项目担当</label>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="input-class">
-                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ManagerName'
-                                                                                   ,bindField:Project.ManagerName
-                                                                                   ,bindTitle:'项目担当'
-                                                                                   ,selectEvent:selectManagerEvent.bind(Project,Project,null)
-                                                                                   ,changedEvent:changeManagerEvent.bind(Project,Project)">
-                                            </my-inputselectbox>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-4">
-                                    <div class="col-sm-4">
                                         <label class="control-label">实际启动日期</label>
                                     </div>
                                     <div class="col-sm-8">
@@ -223,6 +206,33 @@
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="col-sm-4">
+                                        <label class="control-label">项目担当</label>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="input-class">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ManagerName'
+                                                                                   ,bindField:Project.ManagerName
+                                                                                   ,bindTitle:'项目担当'
+                                                                                   ,selectEvent:selectManagerEvent.bind(Project,Project,null)
+                                                                                   ,changedEvent:changeManagerEvent.bind(Project,Project)">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-5 text-right">
+                                        <label class="control-label">计划人天</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="计划人天" data-bind="value:Project.Duration" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
                                         <label class="control-label">项目费用</label>
                                     </div>
                                     <div class="col-sm-8">
@@ -232,7 +242,7 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
-                                    <div class="col-sm-5">
+                                    <div class="col-sm-5 text-right">
                                         <label class="control-label">项目奖金池</label>
                                     </div>
                                     <div class="col-sm-7">
@@ -251,6 +261,12 @@
                                     <li>
                                         <a href="#HtmlStringTemplate-milestones-tabinfo">里程碑</a>
                                     </li>
+                                    <li>
+                                        <a href="#HtmlStringTemplate-events-tabinfo">事件</a>
+                                    </li>
+                                    <li>
+                                        <a href="#HtmlStringTemplate-tasks-tabinfo">工作任务</a>
+                                    </li>
                                 </ul>
 
                                 <div class="tab-content">
@@ -263,7 +279,7 @@
 
                                                 </div>
                                                 <hr />
-                                                <div id="HtmlStringTemplate-gridview" class="ProjectLines-gridview">
+                                                <div id="HtmlStringTemplate-teams-gridview" class="ProjectLines-gridview">
                                                     <table>
                                                         <thead>
                                                             <tr>
@@ -271,11 +287,13 @@
                                                                 <th width="100">项目成员</th>
                                                                 <th width="50">担当</th>
                                                                 <th width="60">系数</th>
+                                                                <th width="100">加入时间</th>
+                                                                <th width="100">离开时间</th>
                                                                 <th width="100">备注</th>
 
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="_tbody" data-bind="foreach:Project.ProjectTeams">
+                                                        <tbody data-bind="foreach:Project.ProjectTeams">
                                                             <tr>
                                                                 <th width="30" data-bind="text:$index()+1"></th>
 
@@ -297,6 +315,18 @@
                                                                     <input type="text" class="input-xs" data-bind="value:Factor,valueUpdate:'afterkeydown'" />
                                                                 </td>
                                                                 <td width="100">
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-StartDate-'+($index()+1)
+                                                                                 ,bindField:StartDate
+                                                                                 ,bindTitle:'加入时间'">
+                                                                    </my-inputdatebox>
+                                                                </td>
+                                                                <td width="100">
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-EndDate-'+($index()+1)
+                                                                                 ,bindField:EndDate
+                                                                                 ,bindTitle:'离开时间'">
+                                                                    </my-inputdatebox>
+                                                                </td>
+                                                                <td width="100">
                                                                     <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
                                                                 </td>
                                                             </tr>
@@ -308,6 +338,95 @@
                                     </div>
 
                                     <div id="HtmlStringTemplate-milestones-tabinfo" class="tab-pane fade">
+                                        <div class="panel-tab">
+                                            <div class="row">
+                                                <div class="row">
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+
+                                                </div>
+                                                <hr />
+                                                <div id="HtmlStringTemplate-milestones-gridview" class="ProjectLines-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="30">#</th>
+                                                                <th width="60">负责人</th>
+                                                                <th width="100">主题</th>
+                                                                <th width="200">内容</th>
+                                                                <th width="100">预计启动日期</th>
+                                                                <th width="100">要求结束时间</th>
+                                                                <th width="100">实际启动日期</th>
+                                                                <th width="100">实际结束时间</th>
+                                                                <th width="100">备注</th>
+                                                                <th width="50">状态</th>
+
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody data-bind="foreach:Project.ProjectMilestones">
+                                                            <tr>
+                                                                <th width="30" data-bind="text:$index()+1"></th>
+                                                                <td width="60">
+                                                                    <my-inputselectbox params="vm:$parent,
+                                                                       element:'HtmlStringTemplate-inputselectbox-MemberName-'+($index()+1),
+                                                                       bindField:OwnerName,
+                                                                       selectEvent:$parent.selectTeamEvent.bind($data,$data,null),
+                                                                       changedEvent:$parent.changeTeamEvent.bind($data,$data)">
+                                                                    </my-inputselectbox>
+                                                                </td>
+                                                                <td width="100">
+                                                                    <input type="text" class="input-xs" data-bind="value:Subject,valueUpdate:'afterkeydown'" />
+                                                                </td>
+                                                                <td width="200">
+                                                                    <input type="text" class="input-xs" data-bind="value:content,valueUpdate:'afterkeydown'" />
+                                                                </td>
+                                                                <td width="100">
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-EstartDate-'+($index()+1)
+                                                                                 ,bindField:EstartDate
+                                                                                 ,bindTitle:'预计启动日期'">
+                                                                    </my-inputdatebox>
+                                                                </td>
+                                                                <td width="100">
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-EEndDate-'+($index()+1)
+                                                                                 ,bindField:EEndDate
+                                                                                 ,bindTitle:'要求结束时间'">
+                                                                    </my-inputdatebox>
+                                                                </td>
+                                                                <td width="100">
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-AStartDate-'+($index()+1)
+                                                                                 ,bindField:AStartDate
+                                                                                 ,bindTitle:'实际启动日期'">
+                                                                    </my-inputdatebox>
+                                                                </td>
+                                                                <td width="100">
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-AEndDate-'+($index()+1)
+                                                                                 ,bindField:AEndDate
+                                                                                 ,bindTitle:'实际结束时间'">
+                                                                    </my-inputdatebox>
+                                                                </td>
+                                                                <td width="100">
+                                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                                </td>
+
+                                                                <td width="50">
+                                                                    <select disabled class="form-control input-xs"
+                                                                            data-bind="options:Enumerator.emNodeStatus,optionsText:'Name',optionsValue:'Code',value:NodeStatus" />
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="HtmlStringTemplate-events-tabinfo" class="tab-pane fade">
+                                        <div class="panel-tab">
+                                            <div class="row">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="HtmlStringTemplate-tasks-tabinfo" class="tab-pane fade">
                                         <div class="panel-tab">
                                             <div class="row">
 

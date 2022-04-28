@@ -129,7 +129,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 编码
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsPrimary = true)]
         public System.String CompanyId
         {
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
@@ -160,7 +160,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 报表Id
         /// </summary>
-        [PropertyMapping(FieldName = "ReportId", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "ReportId", DbType = typeof(String), IsUnionKey = true, IsAutoCode = true)]
         public System.String ReportId
         {
             get { return this.GetPropertyValue<System.String>("ReportId"); }

@@ -132,6 +132,11 @@ namespace SmartOffice.Models
         System.DateTime?  AEndDate { get; set; }
         
         /// <summary>
+        /// 计划人天
+        /// </summary>
+        System.Int32  Duration { get; set; }
+        
+        /// <summary>
         /// 项目费用
         /// </summary>
         System.Decimal?  Cost { get; set; }
@@ -158,6 +163,11 @@ namespace SmartOffice.Models
         /// 项目成员集合
         /// </summary>
         IProjectTeams ProjectTeams { get; }
+		
+        /// <summary>
+        /// 项目里程碑集合
+        /// </summary>
+        IProjectMilestones ProjectMilestones { get; }
 		
         #endregion
     }

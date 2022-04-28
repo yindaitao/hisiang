@@ -12,6 +12,7 @@ define(['Enumerator', 'PrintReportModel'],
             var self = this;
             //对象名称
             self.myName = "PrintReportInfo";
+            self.myTitle = ko.observable("打印模板管理列表 > 打印模板管理");
             //对象的唯一Id
             self.modelId = options.modelId;
 
@@ -137,10 +138,6 @@ define(['Enumerator', 'PrintReportModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.PrintReport.ReportId())) {
-                            app.message("请输入报表编码");
-                            return false;
-                        }
                         if (Common.Utilities.isEmpty(self.PrintReport.DocType())) {
                             app.message("请输入单据类型");
                             return false;
@@ -184,6 +181,31 @@ define(['Enumerator', 'PrintReportModel'],
                     }
                 };
 
+
+                //上传文件
+                self.uploadComplatedEvent = function (fileObject) {
+                    try {
+                        console.log(fileObject);
+                        var att = Common.Utilities.isEmpty(self.PrintReport.ReportPath()) ? "" : self.PrintReport.ReportPath();
+                        //var fileString = att + fileObject[0].filePath + "|" + fileObject[0].rawFileName + ",";
+                        var fileString = fileObject[0].filePath;
+                        console.log(fileString);
+                        self.PrintReport.ReportPath(fileString);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+
+                //m删除文件时使用
+                self.deletefileEvent = function (file, filelist) {
+                    var str = filelist();
+                    str = str.replace(file);
+                    var rege = new RegExp("undefined,", "g");
+                    str = str.replace(rege, "");
+                    filelist(str);
+                }
+
                 //获取业务对象
                 {
                     //获取业务对象
@@ -195,9 +217,8 @@ define(['Enumerator', 'PrintReportModel'],
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/BusinessObject/GetApproveObjects",
-                                //isSingle: options.Method !== "New" ? true : false,
-                                isSingle:true,
+                                url: "api/BusinessObject/GetBusinessObjects",
+                                isSingle: true,
                                 title: "请选择单据对象",
                                 searchField: "编码",
                                 primaryKey: "ObjectCode",
@@ -218,7 +239,7 @@ define(['Enumerator', 'PrintReportModel'],
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-
+                                    console.log(obj);
                                     obj.DocType(selectedData.ObjectCode);
                                     obj.DocTypeName(selectedData.ObjectName);
 
@@ -258,7 +279,7 @@ define(['Enumerator', 'PrintReportModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/BusinessObject/GetApproveObjects", app.user.ObjectCode);
+                            var response = Common.Utilities.ajaxAsync("api/BusinessObject/GetBusinessObjects", app.user.ObjectCode);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     obj.DocType(response.data[0].ObjectCode);

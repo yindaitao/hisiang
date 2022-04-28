@@ -2,6 +2,14 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //节点状态
+    emNodeStatus: ko.observableArray([
+        { Code: "A", Value: "A", Name: "计划", },
+        { Code: "B", Value: "B", Name: "执行中", },
+        { Code: "c", Value: "c", Name: "暂停", },
+        { Code: "D", Value: "D", Name: "已完成", },
+    ]),
+
     //项目类型
     emPrjType: ko.observableArray([
         { Code: "General", Value: "G", Name: "常规项目", },

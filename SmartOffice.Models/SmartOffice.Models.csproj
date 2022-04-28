@@ -438,9 +438,13 @@
     <Compile Include="PettyCash\IPettyCash.cs" />
     <Compile Include="PettyCash\PettyCash.cs" />
     <Compile Include="Project\IProject.cs" />
+    <Compile Include="Project\IProjectMilestone.cs" />
+    <Compile Include="Project\IProjectMilestones.cs" />
     <Compile Include="Project\IProjectTeam.cs" />
     <Compile Include="Project\IProjectTeams.cs" />
     <Compile Include="Project\Project.cs" />
+    <Compile Include="Project\ProjectMilestone.cs" />
+    <Compile Include="Project\ProjectMilestones.cs" />
     <Compile Include="Project\ProjectTeam.cs" />
     <Compile Include="Project\ProjectTeams.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

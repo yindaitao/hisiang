@@ -145,6 +145,28 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 进入时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "StartDate", DbType = typeof(DateTime))]
+        public System.DateTime? StartDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("StartDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("StartDate", value); }
+        }
+        
+        /// <summary>
+        /// 离开时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "EndDate", DbType = typeof(DateTime))]
+        public System.DateTime? EndDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("EndDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("EndDate", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
