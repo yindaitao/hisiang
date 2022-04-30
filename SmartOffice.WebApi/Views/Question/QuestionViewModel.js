@@ -59,6 +59,17 @@ define(['Enumerator', 'QuestionModel'],
                                     flagData(true);
                                 }
                                 break;
+                            case "ProjectNew"://项目创建
+                                {
+                                    CreateNewObject(myModel.Question, "", self.Question);
+
+                                    self.Question.ProjectCode(options.baseObject.PrjCode());
+                                    self.Question.ProjectName(options.baseObject.PrjName());
+                                    self.Question.DiscovererId(options.baseObject.ManagerName());
+
+                                    flagData(true);
+                                }
+                                break;
                             case "Search"://根据单据号加载
                                 {
                                     var criteria = {

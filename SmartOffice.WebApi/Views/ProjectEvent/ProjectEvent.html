@@ -1,0 +1,162 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">活动详情</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="ProjectEvent-frame">
+                        <div class="row">
+                            <button type="button" class="btn btn-default" data-bind="click:newProjectEvent,enable:isSave()===true">添加</button>
+                            <!-- ko if:ProjectEvent.Closed()==='No'-->
+                            <button type="button" class="btn btn-default" data-bind="click:deleteProjectEvent,enable:isSave()===true">删除</button>
+                            <!-- /ko -->
+                            <button type="button" class="btn btn-default" data-bind="click:saveProjectEvent,enable:isSave()===true">保存</button>
+                           
+                            
+                        </div>
+                        <hr>
+
+
+
+                            
+                                <div class="panel-tab">
+                                    <div class="row" data-bind="allDisable:OrderEdit">
+                                        <div class="row">
+                                            <div class="row">
+                                                <!--<div class="col-sm-6">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">基础对象</label>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="基础对象" data-bind="value:ProjectEvent.BaseType,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div class="col-sm-2">
+                                                        <label class="control-label">基础对象编码</label>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="基础对象编码" data-bind="value:ProjectEvent.BaseEntry,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>-->
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="col-sm-4">
+                                                            <label class="control-label">活动类型</label>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <div class="input-class">
+                                                                <select class="form-control input-xs"
+                                                                        data-bind="options:Enumerator.emProjectEventType,optionsText:'Name',optionsValue:'Code',value:ProjectEvent.ProjectEventType,optionsCaption:'请选择'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-sm-6">
+                                                        <div class="col-sm-2">
+                                                            <label class="control-label">发生时间</label>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <div class="input-class">
+
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox_1',
+                                                       bindField:ProjectEvent.RecordDate,bindTitle:'发生时间'">
+                                                                </my-inputdatebox>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="col-sm-4">
+                                                            <label class="control-label">附件</label>
+                                                        </div>
+                                                        <div class="col-sm-7">
+                                                            <div class="input-class">
+                                                                <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(ProjectEvent.Attachments())"
+                                                                           params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedProjectEvent">
+                                                                </my-upload>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="input-class">
+                                                
+                                                <my-richeditor id="HtmlStringTemplate-richeditor"
+                                                               params="element:'HtmlStringTemplate-richeditor'
+                                                               ,bindText:ProjectEvent.Content">
+                                                </my-richeditor>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            
+
+
+
+                            <div class="row">
+
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">创建人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:ProjectEvent.Creator,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">创建时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:ProjectEvent.CreateDate,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">修改人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:ProjectEvent.Updator,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">修改时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:ProjectEvent.UpdateDate,disable:true">
+                                    </div>
+                                </div>
+                            </div>
+                        
+                    </div>
+
+                    <div class="viewform-footer">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

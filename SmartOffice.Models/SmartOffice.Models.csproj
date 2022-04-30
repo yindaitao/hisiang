@@ -437,6 +437,8 @@
     <Compile Include="PettyCashDetails\PettyCashDetails.cs" />
     <Compile Include="PettyCash\IPettyCash.cs" />
     <Compile Include="PettyCash\PettyCash.cs" />
+    <Compile Include="ProjectEvent\IProjectEvent.cs" />
+    <Compile Include="ProjectEvent\ProjectEvent.cs" />
     <Compile Include="Project\IProject.cs" />
     <Compile Include="Project\IProjectMilestone.cs" />
     <Compile Include="Project\IProjectMilestones.cs" />

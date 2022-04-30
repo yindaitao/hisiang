@@ -240,6 +240,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Project", "Project", "{4156
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\Project\Milestone.xml = DataStructures\Project\Milestone.xml
 		DataStructures\Project\Project.xml = DataStructures\Project\Project.xml
+		DataStructures\Project\ProjectEvent.xml = DataStructures\Project\ProjectEvent.xml
 	EndProjectSection
 EndProject
 Global

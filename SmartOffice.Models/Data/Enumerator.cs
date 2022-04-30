@@ -10,6 +10,46 @@ namespace SmartOffice
     {
 
         /// <summary>
+        /// 事件类型
+        /// </summary>
+        public enum emProjectEventType
+        {
+
+            [Value("V")]
+            [Description("担当变更")]
+            A,
+
+            [Value("C")]
+            [Description("增加人员")]
+            B,
+
+            [Value("M")]
+            [Description("减少人员")]
+            C,
+
+            [Value("E")]
+            [Description("需求变更")]
+            D,
+
+            [Value("E")]
+            [Description("延期")]
+            E,
+
+            [Value("E")]
+            [Description("暂停")]
+            F,
+
+            [Value("E")]
+            [Description("投诉")]
+            G,
+
+            [Value("E")]
+            [Description("重大事项")]
+            H,
+
+        }
+
+        /// <summary>
         /// 节点状态
         /// </summary>
         public enum emNodeStatus

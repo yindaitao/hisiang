@@ -572,6 +572,11 @@
     <Content Include="Views\Chance\ChanceList.html" />
     <Content Include="Views\Chance\ChanceListViewModel.js" />
     <Content Include="Views\Chance\ChanceViewModel.js" />
+    <Content Include="Views\ProjectEvent\ProjectEvent.css" />
+    <Content Include="Views\ProjectEvent\ProjectEvent.html" />
+    <Content Include="Views\ProjectEvent\ProjectEventList.html" />
+    <Content Include="Views\ProjectEvent\ProjectEventListViewModel.js" />
+    <Content Include="Views\ProjectEvent\ProjectEventViewModel.js" />
     <Content Include="Views\EveryUserDayScheduleLog\EveryUserDayScheduleLog.css" />
     <Content Include="Views\EveryUserDayScheduleLog\EveryUserDayScheduleLogList.html" />
     <Content Include="Views\EveryUserDayScheduleLog\EveryUserDayScheduleLogListViewModel.js" />
@@ -659,6 +664,7 @@
     <Content Include="Views\Models\PaymentInvoiceModel.js" />
     <Content Include="Views\Models\PePrePaymentModel.js" />
     <Content Include="Views\Models\PePrePaymentRequestModel.js" />
+    <Content Include="Views\Models\ProjectEventModel.js" />
     <Content Include="Views\Models\ProjectModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceRequestModel.js" />
@@ -1307,6 +1313,7 @@
     <Compile Include="Controllers\CashController.cs" />
     <Compile Include="Controllers\CaseController.cs" />
     <Compile Include="Controllers\ChanceController.cs" />
+    <Compile Include="Controllers\ProjectEventController.cs" />
     <Compile Include="Controllers\FI_AccoController.cs" />
     <Compile Include="Controllers\BD_AcctPeriodController.cs" />
     <Compile Include="Controllers\AttendanceRecordController.cs" />

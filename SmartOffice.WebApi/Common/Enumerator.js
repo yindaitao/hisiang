@@ -2,6 +2,18 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //事件类型
+    emProjectEventType: ko.observableArray([
+        { Code: "A", Value: "V", Name: "担当变更", },
+        { Code: "B", Value: "C", Name: "增加人员", },
+        { Code: "C", Value: "M", Name: "减少人员", },
+        { Code: "D", Value: "E", Name: "需求变更", },
+        { Code: "E", Value: "E", Name: "延期", },
+        { Code: "F", Value: "E", Name: "暂停", },
+        { Code: "G", Value: "E", Name: "投诉", },
+        { Code: "H", Value: "E", Name: "重大事项", },
+    ]),
+
     //节点状态
     emNodeStatus: ko.observableArray([
         { Code: "A", Value: "A", Name: "计划", },

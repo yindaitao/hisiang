@@ -19,6 +19,12 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
+
+                                <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newProjectEvent,enable:isSave()===false">添加项目事件</button>
+
+                                <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newTaskEvent,enable:isSave()===false">添加工作任务</button>
                             </div>
                         </div>
                         <hr>
@@ -113,149 +119,19 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-1">
-                                    <label class="control-label">项目工作内容</label>
+                                    <label class="control-label">项目内容</label>
+                                    <label class="control-label">工作内容</label>
                                 </div>
                                 <div class="col-sm-11">
                                     <textarea class="form-control input-text input-xs" rows="4" type="text" placeholder="项目工作内容" data-bind="value:Project.Content,valueUpdate:'afterkeydown'" />
-
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-sm-8">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">特殊事项说明</label>
-                                    </div>
-                                    <div class="col-sm-10">
-                                        <textarea class="form-control input-text input-xs" rows="2" type="text" placeholder="特殊事项说明" data-bind="value:Project.SpecialContent,valueUpdate:'afterkeydown'" />
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="col-sm-12 text-center">
-                                        <div class="row">
-                                            <my-upload id="HtmlStringTemplate-upload"
-                                                       params="element:'HtmlStringTemplate-upload'
-                                                                                ,title:'请选择要上传的文件'
-                                                                                ,ismultiple:true
-                                                                                ,autoClosedUploadForm:true
-                                                                                ,successCallback:uploadComplatedEvent">
-                                            </my-upload>
-                                        </div>
-                                        <div data-bind="visible:Common.Utilities.isEmpty(Project.Attachments())===false">
-
-                                            <!-- ko if:Common.Utilities.isEmpty(Project.Attachments())===false-->
-                                            <div class="row" data-bind="foreach:Project.Attachments().split(',')">
-                                                <div class="row" style="height:30px;">
-                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri'
-                                                                                ,enable:$parent.OrderDisable()===false
-                                                                                ,bindFileName:$data.split('|')[1]
-                                                                                ,bindFilePath:$data.split('|')[0]
-                                                                                ,bindEvent:$parent.deletefileEvent.bind($parent.Project.Attachments,$data,$parent.Project.Attachments)">
-                                                    </my-fileuri>
-                                                </div>
-                                            </div>
-                                            <!-- /ko -->
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">预计启动日期</label>
-                                    </div>
-                                    <div class="col-sm-8">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EstartDate',
-                                                       bindField:Project.EstartDate,bindTitle:'预计启动日期'">
-                                        </my-inputdatebox>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="col-sm-5 text-right">
-                                        <label class="control-label">要求结束时间</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EEndDate',
-                                                       bindField:Project.EEndDate,bindTitle:'要求结束时间'">
-                                        </my-inputdatebox>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">实际启动日期</label>
-                                    </div>
-                                    <div class="col-sm-8">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-AStartDate',
-                                                       bindField:Project.AStartDate,bindTitle:'实际启动日期'">
-                                        </my-inputdatebox>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="col-sm-5 text-right">
-                                        <label class="control-label">实际结束时间</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-AEndDate',
-                                                       bindField:Project.AEndDate,bindTitle:'实际结束时间'">
-                                        </my-inputdatebox>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">项目担当</label>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="input-class">
-                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ManagerName'
-                                                                                   ,bindField:Project.ManagerName
-                                                                                   ,bindTitle:'项目担当'
-                                                                                   ,selectEvent:selectManagerEvent.bind(Project,Project,null)
-                                                                                   ,changedEvent:changeManagerEvent.bind(Project,Project)">
-                                            </my-inputselectbox>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="col-sm-5 text-right">
-                                        <label class="control-label">计划人天</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="计划人天" data-bind="value:Project.Duration" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">项目费用</label>
-                                    </div>
-                                    <div class="col-sm-8">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="项目费用" data-bind="value:Project.Cost,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="col-sm-5 text-right">
-                                        <label class="control-label">项目奖金池</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="项目奖金池" data-bind="value:Project.Bonus,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
                             <div class="row">
                                 <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
                                     <li class="active">
+                                        <a href="#HtmlStringTemplate-baseinfo-tabinfo">基础信息</a>
+                                    </li>
+                                    <li>
                                         <a href="#HtmlStringTemplate-teams-tabinfo">项目成员</a>
                                     </li>
                                     <li>
@@ -270,8 +146,145 @@
                                 </ul>
 
                                 <div class="tab-content">
-                                    <div id="HtmlStringTemplate-teams-tabinfo" class="tab-pane fade in active">
-                                        <div class="panel-tab">
+                                    <div id="HtmlStringTemplate-baseinfo-tabinfo" class="tab-pane fade in active">
+                                        <div class="panel-tab ProjectPanel">
+                                            <div class="row">
+                                                <div class="col-sm-8">
+                                                    <div class="col-sm-2">
+                                                        <label class="control-label">特殊事项说明</label>
+                                                    </div>
+                                                    <div class="col-sm-10">
+                                                        <textarea class="form-control input-text input-xs" rows="2" type="text" placeholder="特殊事项说明" data-bind="value:Project.SpecialContent,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <div class="col-sm-12 text-center">
+                                                        <div class="row">
+                                                            <my-upload id="HtmlStringTemplate-upload"
+                                                                       params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'请选择要上传的文件'
+                                                                                ,ismultiple:true
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                                            </my-upload>
+                                                        </div>
+                                                        <div data-bind="visible:Common.Utilities.isEmpty(Project.Attachments())===false">
+
+                                                            <!-- ko if:Common.Utilities.isEmpty(Project.Attachments())===false-->
+                                                            <div class="row" data-bind="foreach:Project.Attachments().split(',')">
+                                                                <div class="row" style="height:30px;">
+                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri'
+                                                                                ,enable:$parent.OrderDisable()===false
+                                                                                ,bindFileName:$data.split('|')[1]
+                                                                                ,bindFilePath:$data.split('|')[0]
+                                                                                ,bindEvent:$parent.deletefileEvent.bind($parent.Project.Attachments,$data,$parent.Project.Attachments)">
+                                                                    </my-fileuri>
+                                                                </div>
+                                                            </div>
+                                                            <!-- /ko -->
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">预计启动日期</label>
+                                                    </div>
+                                                    <div class="col-sm-8">
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EstartDate',
+                                                       bindField:Project.EstartDate,bindTitle:'预计启动日期'">
+                                                        </my-inputdatebox>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <div class="col-sm-5 text-right">
+                                                        <label class="control-label">要求结束时间</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EEndDate',
+                                                       bindField:Project.EEndDate,bindTitle:'要求结束时间'">
+                                                        </my-inputdatebox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">实际启动日期</label>
+                                                    </div>
+                                                    <div class="col-sm-8">
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-AStartDate',
+                                                       bindField:Project.AStartDate,bindTitle:'实际启动日期'">
+                                                        </my-inputdatebox>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <div class="col-sm-5 text-right">
+                                                        <label class="control-label">实际结束时间</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-AEndDate',
+                                                       bindField:Project.AEndDate,bindTitle:'实际结束时间'">
+                                                        </my-inputdatebox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">项目担当</label>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="input-class">
+                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ManagerName'
+                                                                                   ,bindField:Project.ManagerName
+                                                                                   ,bindTitle:'项目担当'
+                                                                                   ,selectEvent:selectManagerEvent.bind(Project,Project,null)
+                                                                                   ,changedEvent:changeManagerEvent.bind(Project,Project)">
+                                                            </my-inputselectbox>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <div class="col-sm-5 text-right">
+                                                        <label class="control-label">计划人天</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="计划人天" data-bind="value:Project.Duration" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">项目费用</label>
+                                                    </div>
+                                                    <div class="col-sm-8">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="项目费用" data-bind="value:Project.Cost,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <div class="col-sm-5 text-right">
+                                                        <label class="control-label">项目奖金池</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="项目奖金池" data-bind="value:Project.Bonus,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div id="HtmlStringTemplate-teams-tabinfo" class="tab-pane fade">
+                                        <div class="panel-tab ProjectPanel">
                                             <div class="row">
                                                 <div class="row">
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
@@ -338,11 +351,11 @@
                                     </div>
 
                                     <div id="HtmlStringTemplate-milestones-tabinfo" class="tab-pane fade">
-                                        <div class="panel-tab">
+                                        <div class="panel-tab ProjectPanel">
                                             <div class="row">
                                                 <div class="row">
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEventMilestones">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEventMilestones">删除行</button>
 
                                                 </div>
                                                 <hr />
@@ -370,8 +383,8 @@
                                                                     <my-inputselectbox params="vm:$parent,
                                                                        element:'HtmlStringTemplate-inputselectbox-MemberName-'+($index()+1),
                                                                        bindField:OwnerName,
-                                                                       selectEvent:$parent.selectTeamEvent.bind($data,$data,null),
-                                                                       changedEvent:$parent.changeTeamEvent.bind($data,$data)">
+                                                                       selectEvent:$parent.selectOwnerEvent.bind($data,$data,null),
+                                                                       changedEvent:$parent.changeOwnerEvent.bind($data,$data)">
                                                                     </my-inputselectbox>
                                                                 </td>
                                                                 <td width="100">
@@ -420,16 +433,91 @@
                                         </div>
                                     </div>
                                     <div id="HtmlStringTemplate-events-tabinfo" class="tab-pane fade">
-                                        <div class="panel-tab">
+                                        <div class="panel-tab ProjectPanel">
                                             <div class="row">
+                                                <div class="row">
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEventProjectEvent">添加事件</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEventProjectEvent">删除行</button>
 
+                                                </div>
+                                                <hr />
+                                                <div id="HtmlStringTemplate-events-gridview" class="ProjectLines-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="30">#</th>
+                                                                <th width="100">事件类型</th>
+                                                                <th width="180">事件时间</th>
+                                                                <th width="400">内容</th>
+                                                                <th width="100">备注</th>
+
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody data-bind="foreach:ProjectEventList">
+                                                            <tr>
+                                                                <th width="30" data-bind="text:$index()+1"></th>
+                                                                <td width="100">
+                                                                    <a href="#" data-bind="click:$parent.openProjectEventDetail">
+                                                                        <select disabled class="form-control input-xs"
+                                                                                data-bind="options:Enumerator.emProjectEventType,optionsText:'Name',optionsValue:'Code',value:ProjectEventType" />
+                                                                    </a>
+                                                                </td>
+                                                                <td width="180">
+                                                                    <a href="#" data-bind="text:RecordDate,click:$parent.openProjectEventDetail"></a>
+                                                                </td>
+                                                                <td width="400" data-bind="text:Content"></td>
+                                                                <td width="100" data-bind="text:Remarks"></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                     <div id="HtmlStringTemplate-tasks-tabinfo" class="tab-pane fade">
-                                        <div class="panel-tab">
+                                        <div class="panel-tab ProjectPanel">
                                             <div class="row">
+                                                <div id="HtmlStringTemplate-tasks-gridview" class="ProjectLines-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="30">#</th>
+                                                                <th width="80" data-field="QuestionType">问题类型</th>
+                                                                <th width="300" data-field="Caption">问题标题</th>
 
+                                                                <th width="50" data-field="DiscovererId">提出人</th>
+                                                                <th width="90" data-field="SolverName">指定解决人</th>
+                                                                <th width="90" data-field="SolverSureName">实际解决人</th>
+                                                                <th width="120" data-field="EstimateDatetime">预计解决时间</th>
+
+                                                                <th width="50" data-field="Closed" data-emtype="Yes" data-emname="emYesOrNo">关闭</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody data-bind="foreach:QuestionList">
+                                                            <tr>
+                                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                                <td width="80">
+                                                                    <a href="#" data-bind="text:QuestionType,click:$parent.openTaskDetail"></a>
+                                                                </td>
+                                                                <td width="300">
+                                                                    <a href="#" data-bind="text:Caption,click:$parent.openTaskDetail"></a>
+                                                                </td>
+
+
+                                                                <td width="50" data-bind="text:DiscovererId"></td>
+                                                                <td width="90" data-bind="text:SolverName"></td>
+                                                                <td width="90" data-bind="text:SolverSureName"></td>
+
+                                                                <td width="120" data-bind="text:EstimateDatetime"></td>
+
+                                                                <td width="50">
+                                                                    <select disabled class="form-control input-xs"
+                                                                            data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Closed" />
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

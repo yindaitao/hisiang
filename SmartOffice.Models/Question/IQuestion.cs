@@ -20,7 +20,12 @@ namespace SmartOffice.Models
         /// 更新人名称
         /// </summary>
         System.String  Updator { get; set; }
-        
+
+        /// <summary>
+        /// 项目代码
+        /// </summary>
+        System.String  ProjectCode { get; set; }
+
         /// <summary>
         /// 项目名称
         /// </summary>

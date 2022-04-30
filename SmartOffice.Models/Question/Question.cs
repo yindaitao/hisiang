@@ -167,7 +167,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
+        /// <summary>
+        /// 项目编码
+        /// </summary>
+        [PropertyMapping(FieldName = "PrjCode", DbType = typeof(String))]
+        public System.String ProjectCode
+        {
+            get { return this.GetPropertyValue<System.String>("ProjectCode"); }
+            set { this.SetPropertyValue<System.String>("ProjectCode", value); }
+        }
+
         /// <summary>
         /// 项目名称
         /// </summary>

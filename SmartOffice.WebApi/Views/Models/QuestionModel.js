@@ -249,7 +249,22 @@ define([], function () {
 					}
 				}
 			}, self.Remarks);
-			
+
+			//项目代码
+			self.ProjectCode = ko.observable(entity.ProjectCode);
+			self.ProjectCode.subscribe(function (oldValue) {
+				//todo
+			}, self.ProjectCode, "beforeChange");
+			self.ProjectCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ProjectCode);
+
 			//项目名称
 			self.ProjectName = ko.observable(entity.ProjectName);
 			self.ProjectName.subscribe(function (oldValue) {

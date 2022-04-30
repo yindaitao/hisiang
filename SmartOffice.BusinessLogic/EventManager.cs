@@ -14,7 +14,7 @@ namespace SmartOffice.BusinessLogic
     /// <summary>
     /// 业务伙伴
     /// </summary>
-    public class EventManager : MasterData<Event>
+    public class EventManager : DocumentData<Event>
     {
         public EventManager()
         {
@@ -60,7 +60,7 @@ namespace SmartOffice.BusinessLogic
         //}
 
 
-        
+
 
     }
 }

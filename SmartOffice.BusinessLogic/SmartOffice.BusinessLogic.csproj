@@ -92,6 +92,7 @@
     <Compile Include="CaseManager.cs" />
     <Compile Include="Common\PePreobj.cs" />
     <Compile Include="ChanceManager.cs" />
+    <Compile Include="ProjectEventManager.cs" />
     <Compile Include="PePrePaymentManager.cs" />
     <Compile Include="PePrePaymentRequestManager.cs" />
     <Compile Include="PaymentInvoiceManager.cs" />

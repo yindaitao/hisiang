@@ -4,11 +4,14 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ProjectModel: "Views/Models/ProjectModel",
-
+        QuestionModel: "Views/Models/QuestionModel",
+        ProjectEventModel: "Views/Models/ProjectEventModel",
+        QuestionViewModel: "Views/Question/QuestionViewModel",
+        ProjectEventViewModel: "Views/ProjectEvent/ProjectEventViewModel",
     },
 });
-define(['Enumerator', 'ProjectModel'],
-    function (Enumerator, ProjectModel) {
+define(['Enumerator', 'ProjectModel', 'QuestionModel', 'ProjectEventModel', 'QuestionViewModel', 'ProjectEventViewModel'],
+    function (Enumerator, ProjectModel, QuestionModel, ProjectEventModel, QuestionViewModel, ProjectEventViewModel) {
         var ProjectViewModel = function (app, options) {
             var self = this;
 
@@ -20,6 +23,17 @@ define(['Enumerator', 'ProjectModel'],
 
             //业务Model
             var myModel = new ProjectModel();
+
+            //Model
+            var myProjectEventModel = new ProjectEventModel();
+            //绑定对象到UI
+            self.ProjectEventList = ko.observableArray();
+
+            //Model
+            var myQuestionModel = new QuestionModel();
+            //绑定对象到UI
+            self.QuestionList = ko.observableArray();
+
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -36,10 +50,53 @@ define(['Enumerator', 'ProjectModel'],
             //列表
             self.ProjectMilestonesGridView = new MagicBox.GridView();
 
+            //列表
+            self.ProjectEventsGridView = new MagicBox.GridView();
+
+            //列表
+            self.ProjectTasksGridView = new MagicBox.GridView();
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     /*-------------------------------------------------------------*/
+
+                    //gridView 初始化
+                    {
+
+                        //gridView 初始化
+                        self.ProjectTeamGridView.initializer({
+                            objectName: "ProjectTeamGridView",
+                            tableId: self.modelId + "-teams-gridview",
+                            isNavigator: false,
+                            model: myModel.ProjectTeam,
+                            models: self.Project.ProjectTeams,
+                        });
+
+                        //gridView 初始化
+                        self.ProjectMilestonesGridView.initializer({
+                            objectName: "ProjectMilestonesGridView",
+                            tableId: self.modelId + "-milestones-gridview",
+                            isNavigator: false,
+                            model: myModel.ProjectMilestone,
+                            models: self.Project.ProjectMilestones,
+                        });
+
+                        //gridView 初始化
+                        self.ProjectEventsGridView.initializer({
+                            objectName: "ProjectEventsGridView",
+                            tableId: self.modelId + "-events-gridview",
+                            isNavigator: false,
+                        });
+
+                        //gridView 初始化
+                        self.ProjectTasksGridView.initializer({
+                            objectName: "ProjectTasksGridView",
+                            tableId: self.modelId + "-tasks-gridview",
+                            isNavigator: false,
+                        });
+                    }
+
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
@@ -75,34 +132,52 @@ define(['Enumerator', 'ProjectModel'],
                                 break;
                         }
 
-                    }
-
-                    //gridView 初始化
-                    {
-
-                        //gridView 初始化
-                        self.ProjectTeamGridView.initializer({
-                            objectName: "ProjectTeamGridView",
-                            tableId: self.modelId + "-teams-gridview",
-                            isNavigator: false,
-                            model: myModel.ProjectTeam,
-                            models: self.Project.ProjectTeams,
+                        //gridView 加载数据 - 工作任务/问题
+                        self.ProjectEventsGridView.dataLoading({
+                            url: "api/ProjectEvent/GetRecords",
+                            model: myProjectEventModel.ProjectEvent,
+                            models: self.ProjectEventList,
+                            data: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "PrjCode", Operation: "EQUAL", ConditionValue: options.baseObject.PrjCode() }
+                                ],
+                                Sorts: [
+                                    { FieldName: "DocEntry", type: "Descending" }
+                                ]
+                            },
                         });
 
-                        //gridView 初始化
-                        self.ProjectMilestonesGridView.initializer({
-                            objectName: "ProjectMilestonesGridView",
-                            tableId: self.modelId + "-milestones-gridview",
-                            isNavigator: false,
-                            model: myModel.ProjectMilestone,
-                            models: self.Project.ProjectMilestones,
+
+                        //gridView 加载数据 - 工作任务/问题
+                        self.ProjectTasksGridView.dataLoading({
+                            url: "api/Question/GetRecords",
+                            model: myQuestionModel.Question,
+                            models: self.QuestionList,
+                            data: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "PrjCode", Operation: "EQUAL", ConditionValue: options.baseObject.PrjCode() }
+                                ],
+                                Sorts: [
+                                    { FieldName: "DocEntry", type: "Descending" }
+                                ]
+                            },
                         });
+
 
                         //gridView 加载数据状态
                         ko.computed(function () {
                             var State1 = self.ProjectTeamGridView.loading();
                             var State2 = self.ProjectMilestonesGridView.loading();
-                            if (flagData() === true && State1 === false && State2 === false) {
+                            var State3 = self.ProjectEventsGridView.loading();
+                            var State4 = self.ProjectTasksGridView.loading();
+                            if (flagData() === true
+                                && State1 === false
+                                && State2 === false
+                                && State3 === false
+                                && State4 === false
+                            ) {
                                 app.loading(false);
                             }
                             else {
@@ -233,7 +308,8 @@ define(['Enumerator', 'ProjectModel'],
                     }
                 };
 
-                //gridview添加行删除行处理
+                // #region
+                //gridview添加行删除行处理 - 项目成员
                 {
                     //被删除行的集合
                     var DeleteDataListTeams = [];
@@ -276,13 +352,13 @@ define(['Enumerator', 'ProjectModel'],
                     }
                 }
 
-                //gridview添加行删除行处理
+                //gridview添加行删除行处理 - 里程碑
                 {
                     //被删除行的集合
                     var DeleteDataListMilestones = [];
 
                     //添加行
-                    self.newLineEvent = function () {
+                    self.newLineEventMilestones = function () {
                         try {
                             self.ProjectMilestonesGridView.addRow({
                                 CompanyId: self.Project.CompanyId(),
@@ -298,7 +374,7 @@ define(['Enumerator', 'ProjectModel'],
 
 
                     //删除行-销售订单行
-                    self.deleteLineEvent = function () {
+                    self.deleteLineEventMilestones = function () {
                         try {
                             var line = self.ProjectMilestonesGridView.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
@@ -318,6 +394,54 @@ define(['Enumerator', 'ProjectModel'],
                         }
                     }
                 }
+
+
+                //gridview添加行删除行处理 - 事件
+                {
+                    //添加行
+                    self.newLineEventProjectEvent = function () {
+                        try {
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+
+                    //删除行-销售订单行
+                    self.deleteLineEventProjectEvent = function () {
+                        try {
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+
+                //gridview添加行删除行处理 - 工作任务
+                {
+                    //添加行
+                    self.newLineEventTasks = function () {
+                        try {
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+
+                    //删除行-销售订单行
+                    self.deleteLineEventTasks = function () {
+                        try {
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+                // #endregion 
 
                 //获取一个新编码
                 self.getNewCodeEvent = function () {
@@ -341,6 +465,95 @@ define(['Enumerator', 'ProjectModel'],
                         app.message(e);
                     }
                 }
+
+                // #region 事件处理
+                //添加事件
+                self.newProjectEvent = function () {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "ProjectEvent",
+                            BusinessObjectType: ProjectEventViewModel,
+                            html: "Views/ProjectEvent/ProjectEvent.html",
+                            Method: "ProjectEvent",//New And Search
+                            Models: self.ProjectEventList,
+                            baseObject: self.Project,
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    } finally {
+                        app.loading(false);
+                    }
+                }
+
+                //打开订单详情模块
+                self.openProjectEventDetail = function (value) {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            Method: "Search",
+                            BusinessObjectName: "ProjectEvent",
+                            BusinessObjectType: ProjectEventViewModel,
+                            html: "Views/ProjectEvent/ProjectEvent.html",
+                            baseObject: value,
+                            callback: function () {
+                                self.ProjectEventListGridView.refresh();
+                            }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+                // #endregion
+
+
+                // #region 任务/问题处理
+                //添加任务/问题
+                self.newTaskEvent = function () {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "Question",
+                            BusinessObjectType: QuestionViewModel,
+                            html: "Views/Question/Question.html",
+                            Method: "ProjectNew",//New And Search
+                            Models: self.QuestionList,
+                            baseObject: self.Project,
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    } finally {
+                        app.loading(false);
+                    }
+                }
+
+                //打开详情模块
+                self.openTaskDetail = function (value) {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            Method: "Search",
+                            BusinessObjectName: "Question",
+                            BusinessObjectType: QuestionViewModel,
+                            html: "Views/Question/Question.html",
+                            baseObject: value,
+                            callback: function () {
+                                self.QuestionListGridView.refresh();
+                            }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+                // #endregion
 
             }
 
@@ -633,7 +846,6 @@ define(['Enumerator', 'ProjectModel'],
                     }
                 }
 
-
                 /////////////项目成员/////////////////////////////////////////////////////////
                 {
                     //用户编码
@@ -728,6 +940,102 @@ define(['Enumerator', 'ProjectModel'],
                         }
                     }
                 }
+
+                /////////////任务负责人/////////////////////////////////////////////////////////
+                {
+                    //用户编码
+                    self.selectOwnerEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: true,
+                                title: "用户编码",
+                                searchField: "用户编码",
+                                primaryKey: "UserName",
+                                init: {
+                                    fields: [
+                                        { name: "UserCode", description: "用户编码", width: 80 },
+                                        { name: "UserName", description: "用户名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(entity.UserId);
+                                    myself.UserCode = ko.observable(entity.UserCode);
+                                    myself.UserName = ko.observable(entity.UserName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.OwnerId(selectedData.UserId);
+                                    line.OwnerName(selectedData.UserName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        line.OwnerId(null);
+                                        line.OwnerName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeOwnerEvent = function (line, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                line.OwnerId(null);
+                                line.OwnerName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/User/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.OwnerId(response.data[0].UserId);
+                                    line.OwnerName(response.data[0].UserName);
+                                } else {
+                                    self.selectOwnerEvent(line, conditions);
+                                }
+                            } else {
+                                line.OwnerId(null);
+                                line.OwnerName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
             }
 
         };
