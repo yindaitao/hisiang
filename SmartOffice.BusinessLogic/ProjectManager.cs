@@ -58,12 +58,13 @@ namespace SmartOffice.BusinessLogic
                         #endregion
                         #region 团队
                         var ccri = cri.ChildCriterias.New();
+                        ccri.Relationship = Relationship.OR;
                         ccri.BusinessObjectSearchType = emChildBusinessObjectSearchType.Search;
-                        ccri.BusinessObjectTypeName = "ProjectTeam";                        
+                        ccri.BusinessObjectTypeName = "ProjectTeam";
                         con = ccri.Conditions.New();
                         con.FieldName = "MemberId";
                         con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = currentUserId;                        
+                        con.ConditionValue = currentUserId;
                         #endregion
                         #region 当前权限下的所有业务的数据
                         var list = AuthorityManager.GetAuthUserList(currentUserId, "Project");
