@@ -169,7 +169,6 @@
                                                             </my-upload>
                                                         </div>
                                                         <div data-bind="visible:Common.Utilities.isEmpty(Project.Attachments())===false">
-
                                                             <!-- ko if:Common.Utilities.isEmpty(Project.Attachments())===false-->
                                                             <div class="row" data-bind="foreach:Project.Attachments().split(',')">
                                                                 <div class="row" style="height:30px;">
@@ -182,7 +181,6 @@
                                                                 </div>
                                                             </div>
                                                             <!-- /ko -->
-
                                                         </div>
                                                     </div>
                                                 </div>
@@ -289,7 +287,6 @@
                                                 <div class="row">
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
-
                                                 </div>
                                                 <hr />
                                                 <div id="HtmlStringTemplate-teams-gridview" class="ProjectLines-gridview">
@@ -349,16 +346,9 @@
                                             </div>
                                         </div>
                                     </div>
-
                                     <div id="HtmlStringTemplate-milestones-tabinfo" class="tab-pane fade">
                                         <div class="panel-tab ProjectPanel">
                                             <div class="row">
-                                                <div class="row">
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEventMilestones">添加行</button>
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEventMilestones">删除行</button>
-
-                                                </div>
-                                                <hr />
                                                 <div id="HtmlStringTemplate-milestones-gridview" class="ProjectLines-gridview">
                                                     <table>
                                                         <thead>
@@ -435,12 +425,6 @@
                                     <div id="HtmlStringTemplate-events-tabinfo" class="tab-pane fade">
                                         <div class="panel-tab ProjectPanel">
                                             <div class="row">
-                                                <div class="row">
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEventProjectEvent">添加事件</button>
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEventProjectEvent">删除行</button>
-
-                                                </div>
-                                                <hr />
                                                 <div id="HtmlStringTemplate-events-gridview" class="ProjectLines-gridview">
                                                     <table>
                                                         <thead>
@@ -523,7 +507,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <div class="row">
                                 <div class="col-sm-1">
                                     <label class="control-label">备注</label>
@@ -534,7 +517,6 @@
                             </div>
                         </div>
                         <div class="row">
-
                             <div class="col-sm-2">
                                 <div class="col-sm-5">
                                     <label class="control-label">创建人</label>

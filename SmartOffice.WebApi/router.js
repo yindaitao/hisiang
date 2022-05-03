@@ -263,7 +263,7 @@ define([
     return new function () {
         var self = this;
 
-        self.register = function (app, modelId, ModelCode) {
+        self.register = function (app, modelId, ModelCode, MenuId) {
             switch (ModelCode) {
                 case "ReimbursementRequestList":
                     //报销申请单
@@ -1126,7 +1126,7 @@ define([
                     });
                     break;
                 case "AuthorityList":
-                    //CRM数据权限
+                    //数据权限
                     app.register({
                         modelId: modelId,
                         modelType: ModelCode,
@@ -1134,7 +1134,8 @@ define([
                         factory: AuthorityListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
-                        }
+                        },
+                        baseObject: { BaseType: function () { return MenuId; } }
                     });
                     break;
                 case "CustomerWithList":

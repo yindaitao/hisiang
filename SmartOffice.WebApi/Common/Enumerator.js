@@ -42,12 +42,6 @@ var Enumerator = {
         { Code: "J", Value: "J", Name: "其他", },
     ]),
 
-    //数据权限的单据类型
-    emAuthDocType: ko.observableArray([
-        { Code: "CRM", Value: "CRM", Name: "CRM", },
-        { Code: "WorkReport", Value: "WorkReport", Name: "工作汇报", },
-    ]),
-
     //工作日
     emWeekDay: ko.observableArray([
         { Code: "1", Value: "1", Name: "周一", },

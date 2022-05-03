@@ -391,7 +391,6 @@ namespace MagicBox.BusinessLogic
                     }
                 }
                 #endregion
-                return new WebApiResponse() { RecordCount = 0, data = null };
             }
             catch (Exception ex)
             {
@@ -463,7 +462,6 @@ namespace MagicBox.BusinessLogic
                     }
                 }
                 #endregion
-                return new WebApiResponse() { RecordCount = 0, data = null };
             }
             catch (Exception ex)
             {

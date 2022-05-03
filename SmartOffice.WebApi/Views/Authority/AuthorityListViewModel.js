@@ -29,6 +29,22 @@ define(['Enumerator', 'AuthorityModel', 'AuthorityViewModel'],
 
             //通用查询条件
             self.Conditions = [];
+            self.DocType = ko.observable();
+
+            switch (options.baseObject.BaseType()) {
+                case "PrjAuth":
+                    self.DocType("Project");
+                    self.Conditions.push({ FieldName: "DocType", Operation: "EQUAL", ConditionValue: "Project", Relationship: "AND" });
+                    break;
+                case "WorkReport":
+                    self.DocType("WorkReport");
+                    self.Conditions.push({ FieldName: "DocType", Operation: "EQUAL", ConditionValue: "WorkReport", Relationship: "AND" });
+                    break;
+                case "CRM":
+                    self.DocType("CRM");
+                    self.Conditions.push({ FieldName: "DocType", Operation: "EQUAL", ConditionValue: "CRM", Relationship: "AND" });
+                    break;
+            }
 
             //ViewModel初始化
             self.initialize = function () {
@@ -78,7 +94,7 @@ define(['Enumerator', 'AuthorityModel', 'AuthorityViewModel'],
                         html: "Views/Authority/Authority.html",
                         Method: "New",//New And Search
                         Models: self.AuthorityList,
-                        baseObject: null,
+                        baseObject: self.DocType(),
                         callback: function () {
                             self.AuthorityListGridView.refresh();
                         }
@@ -129,7 +145,7 @@ define(['Enumerator', 'AuthorityModel', 'AuthorityViewModel'],
                 app.AuthorityListClose(args);
             };
 
-            
+
 
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
@@ -192,7 +208,7 @@ define(['Enumerator', 'AuthorityModel', 'AuthorityViewModel'],
                     app.message(e);
                 }
             };
-            
+
             //打开订单详情模块
             self.showDetail = function (line) {
                 try {

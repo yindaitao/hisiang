@@ -27,7 +27,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ProjectManager();
-                return manager.GetRecordsForCompany(request, CurrentUserId);
+                return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
             {

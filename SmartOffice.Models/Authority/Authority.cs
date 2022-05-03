@@ -170,7 +170,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 父项名称
         /// </summary>
-        [PropertyMapping(FieldName = "ParentName", DbType = typeof(String), IsLink = true, LinkTable = "Authority", ShowField = "AuthName", LeftField = "AuthCode", RightField = "AuthCode")]
+        [PropertyMapping(FieldName = "ParentName", DbType = typeof(String), IsLink = true, LinkTable = "Authority", ShowField = "AuthName", LeftField = "ParentCode", RightField = "AuthCode")]
         public System.String ParentName
         {
             get { return this.GetPropertyValue<System.String>("ParentName"); }

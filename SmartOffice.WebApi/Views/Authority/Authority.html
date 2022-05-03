@@ -18,24 +18,24 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                                
+
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>-->
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">作废</button>-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
-                                
+
                             </div>
-                            
+
                         </div>
                         <hr>
                         <div class="row">
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="col-sm-4">
-                                        <label class="control-label">公司名称</label>
+                                        <label class="control-label">权限名称</label>
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="公司名称" data-bind="value:Authority.AuthName,valueUpdate:'afterkeydown'" />
+                                            <input class="form-control input-text input-xs" type="text" placeholder="权限名称" data-bind="value:Authority.AuthName,valueUpdate:'afterkeydown'" />
 
                                         </div>
                                     </div>
@@ -45,23 +45,16 @@
                                         <label class="control-label">数据权限类型</label>
                                     </div>
                                     <div class="col-sm-7">
-
-                                        <div class="input-class">
-                                            <select class="form-control input-xs"
-                                                    data-bind="options:Enumerator.emAuthDocType
-                                                        ,optionsText:'Name',optionsValue:'Code'
-                                                        ,value:Authority.DocType
-                                                        ,optionsCaption:'请选择'" />
-                                        </div>
+                                        <input class="form-control input-text input-xs" type="text" placeholder="数据权限类型" data-bind="value:Authority.DocType,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="col-sm-4">
-                                        <label class="control-label">公司编码</label>
+                                        <label class="control-label">权限编码</label>
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" disabled type="text" placeholder="公司编码" data-bind="value:Authority.AuthCode,valueUpdate:'afterkeydown'" />
+                                            <input class="form-control input-text input-xs" disabled type="text" placeholder="权限编码" data-bind="value:Authority.AuthCode,valueUpdate:'afterkeydown'" />
 
                                         </div>
                                     </div>
@@ -75,12 +68,11 @@
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
-                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="被处罚人名称" data-bind="value:Authority.AuthorityName,valueUpdate:'afterkeydown'" />-->
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                               ,bindField:Authority.ParentName
-                               ,bindTitle:'父级名称'
-                               ,selectEvent:selectAuthorityEvent.bind(Authority,Authority,null)
-                               ,changedEvent:changeAuthorityEvent.bind(Authority,Authority)">
+                                                                       ,bindField:Authority.ParentName
+                                                                       ,bindTitle:'父级名称'
+                                                                       ,selectEvent:selectAuthorityEvent.bind(Authority,Authority,null)
+                                                                       ,changedEvent:changeAuthorityEvent.bind(Authority,Authority)">
                                             </my-inputselectbox>
                                         </div>
                                     </div>
@@ -92,166 +84,108 @@
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
-                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="被处罚人名称" data-bind="value:Authority.AuthorityName,valueUpdate:'afterkeydown'" />-->
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                               ,bindField:Authority.UserName
-                               ,bindTitle:'团队负责人'
-                               ,selectEvent:selectAUserEvent.bind(Authority,Authority,null)
-                               ,changedEvent:changeAUserEvent.bind(Authority,Authority)">
+                                                                               ,bindField:Authority.UserName
+                                                                               ,bindTitle:'团队负责人'
+                                                                               ,selectEvent:selectAUserEvent.bind(Authority,Authority,null)
+                                                                               ,changedEvent:changeAUserEvent.bind(Authority,Authority)">
                                             </my-inputselectbox>
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
-                            <!--<div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">id</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="id" data-bind="value:Authority.UserId,valueUpdate:'afterkeydown'" />
 
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>-->
-
-
-
-
-
-
-
-
-                                <!--表格-->
-                                <!--<div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade">-->
+                            <!--表格-->
+                            <div class="row">
                                 <div class="row">
+                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                </div>
+                                <hr />
+                                <div id="HtmlStringTemplate-gridview" class="AuthorityLines-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="280">用户名称</th>
 
-
-
-
-
-                                    <div class="row">
-                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
-
-                                    </div>
-                                    <hr />
-                                    <div id="HtmlStringTemplate-gridview" class="AuthorityLines-gridview">
-                                        <table>
-                                            <thead>
-                                                <tr>
-                                                    
-                                                    <th width="280">用户名称</th>
-
-                                                    <!--<th width="100">id</th>-->
-                                                    <th width="100">备注</th>
-
-
-
-
-                                                </tr>
-                                            </thead>
-                                            <tbody id="_tbody" data-bind="foreach:Authority.AuthorityUserLines">
-                                                <tr>
-                                                    
-
-
-
-                                                    <td width="280">
-
-
-                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
+                                                <th width="100">备注</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:Authority.AuthorityUserLines">
+                                            <tr>
+                                                <td width="280">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
                                                                                    ,bindField:$data.UserName
                                                                                    ,bindTitle:'选择人员'
                                                                                    ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeUserEvent.bind($data,$data)
                                                                                    ,enable:$parent.OrderDisable()===false
                                                                                    ">
-                                                        </my-inputselectbox>
-
-                                                    </td>
-                                                    <!--<td width="100">
-                                                        <input type="text" class="input-xs" data-bind="value:UserId,valueUpdate:'afterkeydown'" />
-                                                    </td>-->
-                                                    <td width="100">
-                                                        <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
-                                                    </td>
-
-
-
-
-
-
-
-
-                                                </tr>
-                                            </tbody>
-                                        </table>
+                                                    </my-inputselectbox>
+                                                </td>
+                                                <td width="100">
+                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">备注</label>
                                     </div>
-
-
-
-
-
-                                    <div class="row">
-                                        <div class="col-sm-1">
-                                            <label class="control-label">备注</label>
-                                        </div>
-                                        <div class="col-sm-11">
-                                            <div class="input-class">
-                                                <textarea class="form-control input-xs" rows="4" data-bind="value:Authority.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
-                                            </div>
+                                    <div class="col-sm-11">
+                                        <div class="input-class">
+                                            <textarea class="form-control input-xs" rows="4" data-bind="value:Authority.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <div class="col-sm-5">
-                                                <label class="control-label">创建人</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Authority.Creator,valueUpdate:'afterkeydown'">
-                                            </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-2">
+                                        <div class="col-sm-5">
+                                            <label class="control-label">创建人</label>
                                         </div>
+                                        <div class="col-sm-7">
+                                            <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Authority.Creator,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
                                         <div class="col-sm-4">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">创建时间</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Authority.CreateDate,valueUpdate:'afterkeydown'">
-                                            </div>
+                                            <label class="control-label">创建时间</label>
                                         </div>
-                                        <div class="col-sm-2">
-                                            <div class="col-sm-5">
-                                                <label class="control-label">修改人</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Authority.Updator,valueUpdate:'afterkeydown'">
-                                            </div>
+                                        <div class="col-sm-8">
+                                            <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Authority.CreateDate,valueUpdate:'afterkeydown'">
                                         </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <div class="col-sm-5">
+                                            <label class="control-label">修改人</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Authority.Updator,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
                                         <div class="col-sm-4">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">修改时间</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Authority.UpdateDate,valueUpdate:'afterkeydown'">
-                                            </div>
+                                            <label class="control-label">修改时间</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Authority.UpdateDate,valueUpdate:'afterkeydown'">
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    <div class="viewform-footer">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    </div>
+
+
                 </div>
-
-
             </div>
         </div>
     </div>
-        </div>
     <!-- /ko -->
 </div>

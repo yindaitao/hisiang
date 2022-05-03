@@ -121,7 +121,7 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
                 self.menus = ko.observableArray([]);
 
                 //注册
-                var BusinessModelRegister = function (ModelCode, ModelName) {
+                var BusinessModelRegister = function (ModelCode, ModelName, MenuId) {
                     var modelId = app.newGuid(ModelCode);
                     switch (ModelCode) {
                         case "Menu":
@@ -364,7 +364,7 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
                             });
                             break;
                         default:
-                            router.register(app, modelId, ModelCode);
+                            router.register(app, modelId, ModelCode, MenuId);
                             break;
                     }
                     var options = {
@@ -451,11 +451,11 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
                                     }
                                     else {
                                         //注册模块
-                                        BusinessModelRegister(menu.MenuDataCode, menu.Name);
+                                        BusinessModelRegister(menu.MenuDataCode, menu.Name, menu.Code);
                                     }
                                     break;
                                 case "Report"://报表
-                                    ReportsViewerRegister(menu.MenuDataCode, menu.Name);
+                                    ReportsViewerRegister(menu.MenuDataCode, menu.Name, menu.Code);
                                     break;
                                 case "Menu"://功能菜单
                                     window.open(menu.MenuDataCode);
@@ -466,7 +466,7 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
                             //自定义菜单
                             switch (menu.MenuDataType) {
                                 case "Report":
-                                    ReportsViewerRegister(menu.MenuDataCode, menu.Name);
+                                    ReportsViewerRegister(menu.MenuDataCode, menu.Name, menu.Code);
                                     break;
                                 default:
                                     app.message("正在建设中……");
@@ -671,7 +671,6 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
                             start: function () {
                                 var thisSelf = this;
                                 var url = location.origin + "/Platform/meetingroom.html?meetingId=" + thisSelf.MeetingId();
-                                console.log(url);
                                 window.open(url);
                             },
                             copy: function () {
@@ -769,7 +768,7 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
             //                if (!Common.Utilities.isEmpty(elem)) {
             //                    app.currentView(elem.parentNode.id);
             //                }
-                            
+
             //            }
 
             //        }

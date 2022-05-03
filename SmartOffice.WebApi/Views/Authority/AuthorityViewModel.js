@@ -132,7 +132,7 @@ define(['Enumerator', 'AuthorityModel'],
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
-                //bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Authority"));
+                bindUIModel.DocType(options.baseObject);
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
@@ -288,11 +288,7 @@ define(['Enumerator', 'AuthorityModel'],
                                     }
                                 },
                                 noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-
-                                        line.UserId(null);
-                                        line.UserName(null);
-                                    }
+                                    
                                 }
                             };
                             Common.ChooseFormList.show(app, args);
@@ -472,15 +468,7 @@ define(['Enumerator', 'AuthorityModel'],
                     //记账公司
                     self.selectAuthorityEvent = function (obj, conditions) {
                         try {
-                            var docType = null;
-                            switch (obj.DocType()) {
-                                case "CRM":
-                                    docType = "CRM";
-                                    break;
-                                case "WorkReport":
-                                    docType = "WorkReport";
-                                    break;
-                            }
+                            var docType = options.baseObject.DocType();
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "DocType", Operation: "EQUAL", ConditionValue: docType, Relationship: "AND" },
@@ -539,6 +527,7 @@ define(['Enumerator', 'AuthorityModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "DocType", Operation: "EQUAL", ConditionValue: options.baseObject.DocType(), Relationship: "AND" },
                                 { FieldName: "ParentName", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人

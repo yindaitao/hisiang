@@ -74,7 +74,7 @@ define(['Enumerator', 'ProjectModel', 'ProjectViewModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                app.ProjectClose(args);
+                app.ProjectListClose(args);
             };
 
 
