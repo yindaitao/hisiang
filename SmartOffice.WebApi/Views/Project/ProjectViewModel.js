@@ -140,7 +140,7 @@ define(['Enumerator', 'ProjectModel', 'QuestionModel', 'ProjectEventModel', 'Que
                             data: {
                                 LoadChildren: "NoLoad",
                                 Conditions: [
-                                    { FieldName: "PrjCode", Operation: "EQUAL", ConditionValue: options.baseObject.PrjCode() }
+                                    { FieldName: "PrjCode", Operation: "EQUAL", ConditionValue:self.Project.PrjCode() }
                                 ],
                                 Sorts: [
                                     { FieldName: "DocEntry", type: "Descending" }
@@ -157,7 +157,7 @@ define(['Enumerator', 'ProjectModel', 'QuestionModel', 'ProjectEventModel', 'Que
                             data: {
                                 LoadChildren: "NoLoad",
                                 Conditions: [
-                                    { FieldName: "PrjCode", Operation: "EQUAL", ConditionValue: options.baseObject.PrjCode() }
+                                    { FieldName: "PrjCode", Operation: "EQUAL", ConditionValue: self.Project.PrjCode() }
                                 ],
                                 Sorts: [
                                     { FieldName: "DocEntry", type: "Descending" }
