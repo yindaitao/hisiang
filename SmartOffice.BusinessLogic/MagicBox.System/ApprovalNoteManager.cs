@@ -693,16 +693,7 @@ namespace MagicBox.BusinessLogic
                             CloseApproveOrderUserLine(parser, currentAppOrderLine.DocEntry, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Approved);
 
                             #region 验证
-                            if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
-                            {
-                                string sql = Model_as.VerifyQueryString
-                                            .Replace("{key}", sourceAppNoteEntity.DocEntry.ToString());//业务单据号
-                                var ErrMsg = parser.ExecuteScalar(sql);
-                                if (ErrMsg != null)
-                                {
-                                    throw new Exception(ErrMsg.ToString());
-                                }
-                            }
+                            StageHandle(Model_as, sourceAppNoteEntity, parser);
                             #endregion
 
                             #region 系统外单据流程 回写审批流程
@@ -744,33 +735,25 @@ namespace MagicBox.BusinessLogic
                             }
                             if (nextAppOrderLine != null)
                             {
+                                List<ApprovalNote> list_an = new List<ApprovalNote>();
                                 var nextStage = nextAppOrderLine.ApprovalStage;
                                 if (nextStage != null)
                                 {
                                     var nextStageList = aollist.Where(key => key.ApprovalStage == nextStage);
                                     foreach (var line in nextStageList)
                                     {
-                                        NextStage(parser, sourceAppNoteEntity, line);
+                                        list_an = NextStage(parser, sourceAppNoteEntity, line);
                                     }
                                 }
                                 else
                                 {
-                                    NextStage(parser, sourceAppNoteEntity, nextAppOrderLine);
+                                    list_an = NextStage(parser, sourceAppNoteEntity, nextAppOrderLine);
                                 }
                                 #region 更新审批记录
                                 HandleApproveStatus(parser, currentAppOrderLine, sourceAppNoteEntity, Core.Data.Enumerator.emApproveStatus.Approved);
 
                                 #region 验证
-                                if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
-                                {
-                                    string sql = Model_as.VerifyQueryString
-                                                .Replace("{key}", sourceAppNoteEntity.DocEntry.ToString());//业务单据号
-                                    var ErrMsg = parser.ExecuteScalar(sql);
-                                    if (ErrMsg != null)
-                                    {
-                                        throw new Exception(ErrMsg.ToString());
-                                    }
-                                }
+                                StageHandle(Model_as, sourceAppNoteEntity, parser);
                                 #endregion
 
                                 #region 系统外单据流程 回写审批流程
@@ -781,6 +764,41 @@ namespace MagicBox.BusinessLogic
                                 }
                                 #endregion
                                 #endregion
+
+                                #region NextStage 时应收到提醒的人，在此统一发送
+                                foreach (var approveNote in list_an)
+                                {
+                                    #region 消息推送（后台）（微信）
+                                    #region 给下一个需要审批的用户发消息(后台)
+                                    try
+                                    {
+                                        string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", sourceAppNoteEntity.Originator).UserName;
+                                        string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", sourceAppNoteEntity.BusinessType).ObjectName;
+                                        string approveContent = "【" + Originator
+                                            + "】新建一条【"
+                                            + BusinessObject + "】；审批单据编码：<a class=\"businessObjectEvent\" data-bo=\""
+                                            + "ApprovalNote:DocEntry:"
+                                            + approveNote.DocEntry.ToString() + "\" href=\"#\">"
+                                            + approveNote.DocEntry.ToString() + "</a>";
+                                        string msg = "<h4>您有一条审批需要处理；<span class=\"label label-danger\" data-bind=\"click:onMessage\">New</span></h4><h5>详细信息："
+                                            + approveContent + "</h5>";
+                                        MessageRecordsManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, approveNote.CreatorId, "审批", message);
+                                    }
+                                    catch (Exception exx)
+                                    {
+                                        Logger.Writer(exx);
+                                    }
+                                    #endregion
+                                    #region 微信消息提醒-下一审批人
+
+                                    SendMessageToWechat(approveNote);
+
+                                    #endregion
+                                    #endregion
+                                }
+                                #endregion
+
+
 
                                 #region 推送发起人结果
                                 #region 给发起人推送消息(后台)
@@ -850,16 +868,8 @@ namespace MagicBox.BusinessLogic
                                 #endregion
 
                                 #region 验证
-                                if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
-                                {
-                                    string sql = Model_as.VerifyQueryString
-                                                .Replace("{key}", sourceAppNoteEntity.DocEntry.ToString());//业务单据号
-                                    var ErrMsg = parser.ExecuteScalar(sql);
-                                    if (ErrMsg != null)
-                                    {
-                                        throw new Exception(ErrMsg.ToString());
-                                    }
-                                }
+
+                                StageHandle(Model_as, sourceAppNoteEntity, parser);
                                 #endregion
 
                                 #region 系统外单据流程
@@ -955,16 +965,8 @@ namespace MagicBox.BusinessLogic
                             #endregion
 
                             #region 验证
-                            if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
-                            {
-                                string sql = Model_as.VerifyQueryString
-                                            .Replace("{key}", sourceAppNoteEntity.DocEntry.ToString());//业务单据号
-                                var ErrMsg = parser.ExecuteScalar(sql);
-                                if (ErrMsg != null)
-                                {
-                                    throw new Exception(ErrMsg.ToString());
-                                }
-                            }
+
+                            StageHandle(Model_as, sourceAppNoteEntity, parser);
                             #endregion
 
                             #region 系统外单据流程
@@ -1009,16 +1011,8 @@ namespace MagicBox.BusinessLogic
                             #endregion
 
                             #region 验证
-                            if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
-                            {
-                                string sql = Model_as.VerifyQueryString
-                                            .Replace("{key}", sourceAppNoteEntity.DocEntry.ToString());//业务单据号
-                                var ErrMsg = parser.ExecuteScalar(sql);
-                                if (ErrMsg != null)
-                                {
-                                    throw new Exception(ErrMsg.ToString());
-                                }
-                            }
+
+                            StageHandle(Model_as, sourceAppNoteEntity, parser);
                             #endregion
                         }
                         parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
@@ -1198,8 +1192,9 @@ namespace MagicBox.BusinessLogic
         /// <param name="StageCode"></param>
         /// <param name="_NextStageEntity"></param>
         /// <returns></returns>
-        private void NextStage(BusinessObjectParser parser, ApprovalNote sourceApproveNoteEntity, IApprovalOrderLine line)
+        private List<ApprovalNote> NextStage(BusinessObjectParser parser, ApprovalNote sourceApproveNoteEntity, IApprovalOrderLine line)
         {
+            List<ApprovalNote> list_an = new List<ApprovalNote>();
             foreach (var userline in line.ApprovalOrderUserLines)
             {
                 //写入审核记录
@@ -1250,35 +1245,55 @@ namespace MagicBox.BusinessLogic
                 userline.ApprovalNoteEntry = approveNote.DocEntry;
                 var resultSaveAOline = parser.Save<IApprovalOrderLine>(line);
                 if (resultSaveAOline.ResultFlag == false) throw new Exception(resultSaveAOline.ResultMessage);
+                list_an.Add(approveNote);
+                //#region 消息推送（后台）（微信）    2022年5月6日 刘睿 所有业务逻辑完成后 统一发送消息
+                //#region 给下一个需要审批的用户发消息(后台)
+                //try
+                //{
+                //    string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", sourceApproveNoteEntity.Originator).UserName;
+                //    string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", sourceApproveNoteEntity.BusinessType).ObjectName;
+                //    string approveContent = "【" + Originator
+                //        + "】新建一条【"
+                //        + BusinessObject + "】；审批单据编码：<a class=\"businessObjectEvent\" data-bo=\""
+                //        + "ApprovalNote:DocEntry:"
+                //        + approveNote.DocEntry.ToString() + "\" href=\"#\">"
+                //        + approveNote.DocEntry.ToString() + "</a>";
+                //    string message = "<h4>您有一条审批需要处理；<span class=\"label label-danger\" data-bind=\"click:onMessage\">New</span></h4><h5>详细信息："
+                //        + approveContent + "</h5>";
+                //    MessageRecordsManager.SendMessage(parser, null, sourceApproveNoteEntity.Approver, approveNote.CreatorId, "审批", message);
+                //}
+                //catch (Exception exx)
+                //{
+                //    Logger.Writer(exx);
+                //}
+                //#endregion
 
-                #region 消息推送（后台）（微信）
-                #region 给下一个需要审批的用户发消息(后台)
-                try
+                //#region 微信消息提醒-下一审批人
+
+                //SendMessageToWechat(approveNote);
+
+                //#endregion
+                //#endregion
+            }
+            return list_an;
+        }
+        /// <summary>
+        /// 审批阶段控制
+        /// </summary>
+        /// <param name="Model_as"></param>
+        /// <param name="AppNote"></param>
+        /// <param name="parser"></param>
+        private void StageHandle(IApprovalStage Model_as,ApprovalNote AppNote, BusinessObjectParser parser)
+        {
+            if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
+            {
+                string sql = Model_as.VerifyQueryString
+                            .Replace("{key}", AppNote.DocEntry.ToString());//业务单据号
+                var ErrMsg = parser.ExecuteScalar(sql);
+                if (ErrMsg != null)
                 {
-                    string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", sourceApproveNoteEntity.Originator).UserName;
-                    string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", sourceApproveNoteEntity.BusinessType).ObjectName;
-                    string approveContent = "【" + Originator
-                        + "】新建一条【"
-                        + BusinessObject + "】；审批单据编码：<a class=\"businessObjectEvent\" data-bo=\""
-                        + "ApprovalNote:DocEntry:"
-                        + approveNote.DocEntry.ToString() + "\" href=\"#\">"
-                        + approveNote.DocEntry.ToString() + "</a>";
-                    string message = "<h4>您有一条审批需要处理；<span class=\"label label-danger\" data-bind=\"click:onMessage\">New</span></h4><h5>详细信息："
-                        + approveContent + "</h5>";
-                    MessageRecordsManager.SendMessage(parser, null, sourceApproveNoteEntity.Approver, approveNote.CreatorId, "审批", message);
+                    throw new Exception(ErrMsg.ToString());
                 }
-                catch (Exception exx)
-                {
-                    Logger.Writer(exx);
-                }
-                #endregion
-
-                #region 微信消息提醒-下一审批人
-
-                SendMessageToWechat(approveNote);
-
-                #endregion
-                #endregion
             }
         }
 
