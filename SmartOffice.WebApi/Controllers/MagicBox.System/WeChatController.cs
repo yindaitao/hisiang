@@ -24,6 +24,7 @@ namespace MagicBox.Controllers
     /// <summary>
     /// WeChat
     /// </summary>
+    [NoLog]
     [Authorize]
     public class WeChatController : ApiControllerManager
     {
