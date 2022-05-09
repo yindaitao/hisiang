@@ -30,7 +30,7 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.BusinessObjectType = "CollectionViewModel";
                 flowEntity.BusienssObjectHtml = "Views/Collection/Collection.html";
 
-                var content = "";
+                var content = approveContent(entity);
                 flowEntity.RequestContent = content;
                 flowEntity.ref1 = entity.Amount.ToString();
                 flowEntity.DocDate = entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss");
@@ -42,6 +42,75 @@ namespace SmartOffice.BusinessLogic
             {
                 Logger.Writer(ex);
             }
+        }
+
+
+        private string approveContent(ICollection entity)
+        {
+            #region wechat message template
+            var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
+            var creator = UserManager.GetUser(entity.CreatorId).UserName;
+            var costtype = MagicBoxSystemUtilities.GetBusinessObject<ICostType>(new BusinessObjectParser(), "Code", entity.CostTypeCode);
+            #endregion
+            var PayTypeName = "";
+            if (entity.PayType == Enumerator.emPayType.ToRequestUser)
+            {
+                PayTypeName = "转账给申请人";
+            }
+            else if (entity.PayType == Enumerator.emPayType.ToThirdUser)
+            {
+                PayTypeName = "转账给第三人(需备注)";
+            }
+            else if (entity.PayType == Enumerator.emPayType.BankToUser)
+            {
+                PayTypeName = "银行转账(需备注)";
+            }
+            else if (entity.PayType == Enumerator.emPayType.MoneyToUser)
+            {
+                PayTypeName = "现金支付";
+            }
+            else if (entity.PayType == Enumerator.emPayType.Repayment)
+            {
+                PayTypeName = "冲借款";
+            }
+            else if (entity.PayType == Enumerator.emPayType.ToUserByInvonice)
+            {
+                PayTypeName = "按发票汇款";
+            }
+            else if (entity.PayType == Enumerator.emPayType.ToBank)
+            {
+                PayTypeName = "银行托收";
+            }
+            else if (entity.PayType == Enumerator.emPayType.RequestCheque)
+            {
+                PayTypeName = "申请支票";
+            }
+            else if (entity.PayType == Enumerator.emPayType.OtherMoneyPay)
+            {
+                PayTypeName = "其他现金支付";
+            }
+            else if (entity.PayType == Enumerator.emPayType.OtherBankPay)
+            {
+                PayTypeName = "其他银行汇款";
+            }
+            else if (entity.PayType == Enumerator.emPayType.NoPayment)
+            {
+                PayTypeName = "无需支付";
+            }
+            else if (entity.PayType == Enumerator.emPayType.BankToIn)
+            {
+                PayTypeName = "银行转入(收款)";
+            }
+            //审核内容
+            var content = $@"{approveCount}收款单：{entity.DocNum.ToString()};
+单据日期：{entity.DocDate.ToString("yyyy-MM-dd")}
+费用类型：{entity.CostTypeName}
+支付方式：{PayTypeName}  收款金额{entity.Amount.ToString()}
+备注：{entity.Remarks} - {entity.OtherTip}
+申请人：{creator}
+记账公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
+";
+            return content;
         }
 
         /// <summary>
@@ -309,7 +378,8 @@ namespace SmartOffice.BusinessLogic
 
             }
             catch (Exception ex)
-            {;
+            {
+                ;
                 return new WebApiResponse()
                 {
                     RecordCount = 0,
