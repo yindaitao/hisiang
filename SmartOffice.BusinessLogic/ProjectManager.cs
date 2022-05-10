@@ -26,6 +26,7 @@ namespace SmartOffice.BusinessLogic
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             var user = UserManager.GetUser(currentUserId);
+            var parser = new BusinessObjectParser();
             #region 数据所有权
             if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
             {
@@ -65,6 +66,14 @@ namespace SmartOffice.BusinessLogic
                         con.FieldName = "MemberId";
                         con.Operation = emOperateSymbol.EQUAL;
                         con.ConditionValue = currentUserId;
+                        con.Relationship = Relationship.AND;
+
+                        //con = ccri.Conditions.New();
+                        //con.FieldName = "MemberId";
+                        //con.Operation = emOperateSymbol.NOT_EQUAL;
+                        //con.ConditionValue = "MemberId";
+                        //con.ConditionType = emConditionType.FieldCompare;
+
                         #endregion
                         #region 当前权限下的所有业务的数据
                         var list = AuthorityManager.GetAuthUserList(currentUserId, "Project");
@@ -83,7 +92,9 @@ namespace SmartOffice.BusinessLogic
                 }
             }
             #endregion
-            var response = Search(cri);
+            var response = new WebApiResponse();
+            response.data = parser.Search<Project>(cri).BusinessObjects;
+            response.RecordCount = parser.SearchCounter<Project>(cri);
             return response;
         }
 

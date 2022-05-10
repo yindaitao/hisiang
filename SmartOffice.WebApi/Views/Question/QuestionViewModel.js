@@ -379,6 +379,100 @@ define(['Enumerator', 'QuestionModel'],
             };
             //漏斗
             {
+                /////////////项目名称/////////////////////////////////////////////////////////
+                {
+                    //项目编码
+                    self.selectProjectNameEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Project/GetRecords",
+                                isSingle: true,
+                                title: "项目",
+                                searchField: "项目编码",
+                                primaryKey: "PrjName",
+                                init: {
+                                    fields: [
+                                        { name: "PrjCode", description: "项目编码", width: 80 },
+                                        { name: "PrjName", description: "项目名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.PrjCode = ko.observable(entity.PrjCode);
+                                    myself.PrjName = ko.observable(entity.PrjName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.ProjectCode(selectedData.PrjCode);
+                                    obj.ProjectName(selectedData.PrjName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.ProjectCode(null);
+                                        obj.ProjectName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeProjectNameEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.ProjectCode(null);
+                                obj.ProjectName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "ProjectName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Project/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.ProjectCode(response.data[0].PrjCode);
+                                    obj.ProjectName(response.data[0].PrjName);
+                                } else {
+                                    self.selectProjectNameEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.ProjectCode(null);
+                                obj.ProjectName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
                 /////////////提出人/////////////////////////////////////////////////////////
                 {
                     //用户编码
