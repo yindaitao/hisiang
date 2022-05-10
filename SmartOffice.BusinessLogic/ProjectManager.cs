@@ -59,7 +59,7 @@ namespace SmartOffice.BusinessLogic
                         #region 团队
                         var ccri = cri.ChildCriterias.New();
                         ccri.Relationship = Relationship.OR;
-                        ccri.BusinessObjectSearchType = emChildBusinessObjectSearchType.Search;
+                        ccri.BusinessObjectSearchType = emChildBusinessObjectSearchType.Filter;
                         ccri.BusinessObjectTypeName = "ProjectTeam";
                         con = ccri.Conditions.New();
                         con.FieldName = "MemberId";
@@ -83,7 +83,7 @@ namespace SmartOffice.BusinessLogic
                 }
             }
             #endregion
-            var response = Search(cri);
+            var response = Search(cri); 
             return response;
         }
 
