@@ -50,10 +50,30 @@ namespace SmartOffice.Models
         /// 排班名称
         /// </summary>
         System.String  ScheduleName { get; set; }
-        
+
+        /// <summary>
+        /// 经度
+        /// </summary>
+        System.String Longitude { get; set; }
+
+        /// <summary>
+        /// 纬度
+        /// </summary>
+        System.String Latitude { get; set; }
+
+        /// <summary>
+        /// 限制半径
+        /// </summary>
+        System.Decimal? LimitRadius { get; set; }
+
+        /// <summary>
+        /// 考勤依据
+        /// </summary>
+        Enumerator.emAttendanceAccording? AttendanceAccording { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 打卡人员集合
         /// </summary>

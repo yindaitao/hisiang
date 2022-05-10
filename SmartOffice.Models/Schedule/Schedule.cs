@@ -185,7 +185,49 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ScheduleName"); }
             set { this.SetPropertyValue<System.String>("ScheduleName", value); }
         }
-        
+
+        /// <summary>
+        /// 经度
+        /// </summary>
+        [PropertyMapping(FieldName = "Longitude", DbType = typeof(String))]
+        public System.String Longitude
+        {
+            get { return this.GetPropertyValue<System.String>("Longitude"); }
+            set { this.SetPropertyValue<System.String>("Longitude", value); }
+        }
+
+        /// <summary>
+        /// 纬度
+        /// </summary>
+        [PropertyMapping(FieldName = "Latitude", DbType = typeof(String))]
+        public System.String Latitude
+        {
+            get { return this.GetPropertyValue<System.String>("Latitude"); }
+            set { this.SetPropertyValue<System.String>("Latitude", value); }
+        }
+
+        /// <summary>
+        /// 限制半径
+        /// </summary>
+        [PropertyMapping(FieldName = "LimitRadius", DbType = typeof(Decimal))]
+        public System.Decimal? LimitRadius
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("LimitRadius"); }
+            set { this.SetPropertyValue<System.Decimal?>("LimitRadius", value); }
+        }
+
+        /// <summary>
+        /// 考勤依据
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "AttendanceAccording", DbType = typeof(String))]
+        public Enumerator.emAttendanceAccording? AttendanceAccording
+        {
+            get { return this.GetPropertyValue<Enumerator.emAttendanceAccording?>("AttendanceAccording"); }
+            set { this.SetPropertyValue<Enumerator.emAttendanceAccording?>("AttendanceAccording", value); }
+        }
+
+
         /// <summary>
         /// UI状态
         /// </summary>
