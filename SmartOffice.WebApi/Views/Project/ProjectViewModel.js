@@ -122,7 +122,37 @@ define(['Enumerator', 'ProjectModel', 'QuestionModel', 'ProjectEventModel', 'Que
                                     Common.Utilities.ajax("api/Project/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Project, response.data[0], self.Project);
+                                            //gridView 加载数据 - 工作任务/问题
+                                            self.ProjectEventsGridView.dataLoading({
+                                                url: "api/ProjectEvent/GetRecords",
+                                                model: myProjectEventModel.ProjectEvent,
+                                                models: self.ProjectEventList,
+                                                data: {
+                                                    LoadChildren: "NoLoad",
+                                                    Conditions: [
+                                                        { FieldName: "PrjCode", Operation: "EQUAL", ConditionValue: self.Project.PrjCode() }
+                                                    ],
+                                                    Sorts: [
+                                                        { FieldName: "DocEntry", type: "Descending" }
+                                                    ]
+                                                },
+                                            });
 
+                                            //gridView 加载数据 - 工作任务/问题
+                                            self.ProjectTasksGridView.dataLoading({
+                                                url: "api/Question/GetRecords",
+                                                model: myQuestionModel.Question,
+                                                models: self.QuestionList,
+                                                data: {
+                                                    LoadChildren: "NoLoad",
+                                                    Conditions: [
+                                                        { FieldName: "PrjCode", Operation: "EQUAL", ConditionValue: self.Project.PrjCode() }
+                                                    ],
+                                                    Sorts: [
+                                                        { FieldName: "DocEntry", type: "Descending" }
+                                                    ]
+                                                },
+                                            });
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -132,38 +162,7 @@ define(['Enumerator', 'ProjectModel', 'QuestionModel', 'ProjectEventModel', 'Que
                                 break;
                         }
 
-                        //gridView 加载数据 - 工作任务/问题
-                        self.ProjectEventsGridView.dataLoading({
-                            url: "api/ProjectEvent/GetRecords",
-                            model: myProjectEventModel.ProjectEvent,
-                            models: self.ProjectEventList,
-                            data: {
-                                LoadChildren: "NoLoad",
-                                Conditions: [
-                                    { FieldName: "PrjCode", Operation: "EQUAL", ConditionValue:self.Project.PrjCode() }
-                                ],
-                                Sorts: [
-                                    { FieldName: "DocEntry", type: "Descending" }
-                                ]
-                            },
-                        });
-
-
-                        //gridView 加载数据 - 工作任务/问题
-                        self.ProjectTasksGridView.dataLoading({
-                            url: "api/Question/GetRecords",
-                            model: myQuestionModel.Question,
-                            models: self.QuestionList,
-                            data: {
-                                LoadChildren: "NoLoad",
-                                Conditions: [
-                                    { FieldName: "PrjCode", Operation: "EQUAL", ConditionValue: self.Project.PrjCode() }
-                                ],
-                                Sorts: [
-                                    { FieldName: "DocEntry", type: "Descending" }
-                                ]
-                            },
-                        });
+                        
 
 
                         //gridView 加载数据状态
