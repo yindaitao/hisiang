@@ -32,16 +32,6 @@ namespace SmartOffice.Models
         System.String  CompanyName { get; set; }
         
         /// <summary>
-        /// 代码
-        /// </summary>
-        System.String  Code { get; set; }
-        
-        /// <summary>
-        /// 名称
-        /// </summary>
-        System.String  Name { get; set; }
-        
-        /// <summary>
         /// ref1
         /// </summary>
         System.String  ref1 { get; set; }
