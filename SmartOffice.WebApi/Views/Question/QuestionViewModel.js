@@ -441,7 +441,7 @@ define(['Enumerator', 'QuestionModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "ProjectName", Operation: "CONTAIN", ConditionValue: value }
+                                { FieldName: "PrjName", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
