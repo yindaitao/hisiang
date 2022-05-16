@@ -2148,8 +2148,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.Code = ko.observable(entity.Code);
-                                    myself.Name = ko.observable(entity.Name);
+                                    myself.Code = ko.observable(entity.PrjCode);
+                                    myself.Name = ko.observable(entity.PrjName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -2186,7 +2186,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                                { FieldName: "PrjName", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
@@ -2199,8 +2199,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             var response = Common.Utilities.ajaxAsync("api/Project/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    obj.ReimbursementType(response.data[0].Code);
-                                    obj.ReimbursementTypeName(response.data[0].Name);
+                                    obj.ReimbursementType(response.data[0].PrjCode);
+                                    obj.ReimbursementTypeName(response.data[0].PrjName);
                                 } else {
                                     self.selectReimbursementTypeNameEvent(obj, conditions);
                                 }

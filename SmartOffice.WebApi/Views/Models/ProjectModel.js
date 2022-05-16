@@ -741,36 +741,6 @@ define([], function () {
 				}
 			}, self.Remarks);
 			
-			//代码
-			self.Code = ko.observable(entity.Code);
-			self.Code.subscribe(function (oldValue) {
-				//todo
-			}, self.Code, "beforeChange");
-			self.Code.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Code);
-			
-			//名称
-			self.Name = ko.observable(entity.Name);
-			self.Name.subscribe(function (oldValue) {
-				//todo
-			}, self.Name, "beforeChange");
-			self.Name.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Name);
-			
 			//ref1
 			self.ref1 = ko.observable(entity.ref1);
 			self.ref1.subscribe(function (oldValue) {

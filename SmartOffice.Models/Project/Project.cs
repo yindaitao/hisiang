@@ -147,26 +147,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 代码
-        /// </summary>
-        [PropertyMapping(FieldName = "Code", DbType = typeof(String))]
-        public System.String Code
-        {
-            get { return this.GetPropertyValue<System.String>("Code"); }
-            set { this.SetPropertyValue<System.String>("Code", value); }
-        }
-        
-        /// <summary>
-        /// 名称
-        /// </summary>
-        [PropertyMapping(FieldName = "Name", DbType = typeof(String))]
-        public System.String Name
-        {
-            get { return this.GetPropertyValue<System.String>("Name"); }
-            set { this.SetPropertyValue<System.String>("Name", value); }
-        }
-        
-        /// <summary>
         /// ref1
         /// </summary>
         [PropertyMapping(FieldName = "ref1", DbType = typeof(String))]
