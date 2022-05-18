@@ -57,6 +57,18 @@ namespace SmartOffice.BusinessLogic
                         con.ConditionValue = currentUserId;
                         con.Relationship = Relationship.OR;
                         #endregion
+                        #region 当前权限下的所有业务的数据
+                        var list = AuthorityManager.GetAuthUserList(currentUserId, "Project");
+                        foreach (var au in list)
+                        {   
+                            if (au.isUser == false) continue;
+                            con.Relationship = Relationship.OR;
+                            con = cri.Conditions.New();
+                            con.FieldName = "ManagerId";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = au.Code;
+                        }
+                        #endregion
                         #region 团队
                         var ccri = cri.ChildCriterias.New();
                         ccri.Relationship = Relationship.OR;
@@ -74,18 +86,6 @@ namespace SmartOffice.BusinessLogic
                         //con.ConditionValue = "MemberId";
                         //con.ConditionType = emConditionType.FieldCompare;
 
-                        #endregion
-                        #region 当前权限下的所有业务的数据
-                        var list = AuthorityManager.GetAuthUserList(currentUserId, "Project");
-                        foreach (var au in list)
-                        {
-                            if (au.isUser == false) continue;
-                            con.Relationship = Relationship.OR;
-                            con = cri.Conditions.New();
-                            con.FieldName = "ManagerId";
-                            con.Operation = emOperateSymbol.EQUAL;
-                            con.ConditionValue = au.Code;
-                        }
                         #endregion
                         con.BracketCloseNum = 1;
                     }
