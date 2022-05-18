@@ -362,8 +362,8 @@ define(['Enumerator', 'ProjectModel', 'QuestionModel', 'ProjectEventModel', 'Que
                             self.ProjectMilestonesGridView.addRow({
                                 CompanyId: self.Project.CompanyId(),
                                 PrjCode: self.Project.PrjCode(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.Project.ProjectTeams().concat(DeleteDataListMilestones)),
-                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Project.ProjectTeams().concat(DeleteDataListMilestones)),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Project.ProjectMilestones().concat(DeleteDataListMilestones)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Project.ProjectMilestones().concat(DeleteDataListMilestones)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
