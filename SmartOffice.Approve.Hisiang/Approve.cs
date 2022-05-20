@@ -175,8 +175,8 @@ namespace SmartOffice.Approve.Hisiang
                             ApproveComments = ApproveComments
                         };
                         var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/Contract/Approve", json, "application/json", true);
-                        Logger.Writer("请求地址：" + frpUrl + "/api/Contract/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/AccountsReceivableInvoice/Approve", json, "application/json", true);
+                        Logger.Writer("请求地址：" + frpUrl + "/api/AccountsReceivableInvoice/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
                         try
                         {
                             var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
