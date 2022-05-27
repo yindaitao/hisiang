@@ -697,7 +697,7 @@ namespace MagicBox.BusinessLogic
                             #endregion
 
                             #region 系统外单据流程 回写审批流程
-                            if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External || Model_as.IsPostBackExternal == Core.Data.Enumerator.emYesOrNo.Yes)
+                            if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External && Model_as.IsPostBackExternal == Core.Data.Enumerator.emYesOrNo.Yes)
                             {
                                 Boolean last = false;
                                 ApproveNoticeExternalEvent.Invoke(MagicBoxEnumerator.emApproveStatus.Approved, sourceAppNoteEntity, last);
@@ -757,7 +757,7 @@ namespace MagicBox.BusinessLogic
                                 #endregion
 
                                 #region 系统外单据流程 回写审批流程
-                                if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External || Model_as.IsPostBackExternal == Core.Data.Enumerator.emYesOrNo.Yes)
+                                if (sourceAppNoteEntity.ApproveType == MagicBoxEnumerator.emApproveType.External && Model_as.IsPostBackExternal == Core.Data.Enumerator.emYesOrNo.Yes)
                                 {
                                     Boolean last = false;
                                     ApproveNoticeExternalEvent.Invoke(MagicBoxEnumerator.emApproveStatus.Approved, sourceAppNoteEntity, last);
@@ -1311,7 +1311,8 @@ namespace MagicBox.BusinessLogic
                 approveNote.PayAmount = sourceApproveNoteEntity.PayAmount;
 
                 var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
-                if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
+                if (approveNoteSaveResult.ResultFlag == false) 
+                    throw new Exception(approveNoteSaveResult.ResultMessage);
                 #endregion
 
                 userline.ApprovalNoteEntry = approveNote.DocEntry;
