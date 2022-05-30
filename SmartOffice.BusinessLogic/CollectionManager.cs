@@ -238,6 +238,9 @@ namespace SmartOffice.BusinessLogic
                     var saveSerial = serial.SaveDocSerialNumber(parser, Entity.ObjectType, Entity.DocNum);
                 }
                 #endregion
+                if (Entity.FinalState == Enumerator.emFinalState.Finish) {
+                    Entity.OpenReiAmount = Entity.Amount - Entity.AmountVat;//支出去 要扣掉税额
+                }
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 if (Entity.BaseEntry != "-999" && Entity.BaseType == "CollectionRequest")
