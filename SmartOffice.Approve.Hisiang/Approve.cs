@@ -192,6 +192,34 @@ namespace SmartOffice.Approve.Hisiang
                     }
 
                     break;
+                case "FRP-BusinessOrderSea":
+
+                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
+                    {
+                        var obj = new
+                        {
+                            DocSerialNo = BusinessOrderNo,
+                            ApproveStatus = ApproveStatus,
+                            ApproveComments = ApproveComments
+                        };
+                        var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/BusinessOrderSea/Approve", json, "application/json", true);
+                        Logger.Writer("请求地址：" + frpUrl + "/api/BusinessOrderSea/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
+                        try
+                        {
+                            var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
+                            if (result.RecordCount <= 0)
+                            {
+                                throw new Exception(result.data.ToString());
+                            }
+                        }
+                        catch
+                        {
+                            throw new Exception(resultJson);
+                        }
+                    }
+
+                    break;
                 default:
                     break;
 
