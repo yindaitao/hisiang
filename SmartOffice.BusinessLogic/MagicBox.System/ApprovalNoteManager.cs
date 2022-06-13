@@ -229,6 +229,7 @@ namespace MagicBox.BusinessLogic
                             .Replace("{ref4}", Entity.ref4)//参考值
                             .Replace("{ref5}", Entity.ref5)//参考值
                             .Replace("{key}", Entity.BusinessOrderNo)//业务单据号
+                            .Replace("{BusinessOrderType}", Entity.BusinessType)// 业务单据类型
                             .Replace("{Creator}", Entity.Creator.ToString())//申请人
                             ;
                     }
@@ -282,6 +283,7 @@ namespace MagicBox.BusinessLogic
                                          .Replace("{ref4}", Entity.ref4)//参考值
                                          .Replace("{ref5}", Entity.ref5)//参考值
                                          .Replace("{key}", Entity.BusinessOrderNo)//业务单据号
+                                         .Replace("{BusinessOrderType}", Entity.BusinessType)// 业务单据类型
                                          .Replace("{Creator}", Entity.Creator.ToString())//申请人
                                         ;
                                 }
@@ -292,6 +294,7 @@ namespace MagicBox.BusinessLogic
                                 #endregion
                                 HasStage = true;
                                 #region 执行审批步骤
+
                                 var appOrderLine = appOrder.ApprovalOrderLines.New();
                                 appOrderLine.LineNum = appOrder.ApprovalOrderLines.Count();
                                 appOrderLine.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Pending;
@@ -843,7 +846,7 @@ namespace MagicBox.BusinessLogic
 
                                     var boSearchResult = parser.Search(newObj.GetType(), cri);
                                     if (boSearchResult.ResultFlag == false) throw new Exception(boSearchResult.ResultMessage);
-                                    if (boSearchResult.BusinessObjects.Count==0)
+                                    if (boSearchResult.BusinessObjects.Count == 0)
                                     {
                                         throw new Exception("申请单据不存在");
                                     }
@@ -910,7 +913,7 @@ namespace MagicBox.BusinessLogic
                                     //wxxx.TableName = sourceAppNoteEntity.TableName;
                                     wxxx.TempApproverList = sourceAppNoteEntity.TempApproverList;
                                     wxxx.TempCarbonCopyList = sourceAppNoteEntity.TempCarbonCopyList;
-                                    wxxx.Template= sourceAppNoteEntity.Template;
+                                    wxxx.Template = sourceAppNoteEntity.Template;
                                     wxxx.UIStatus = sourceAppNoteEntity.UIStatus;
                                     wxxx.UpdateDate = sourceAppNoteEntity.UpdateDate;
                                     wxxx.Updator = sourceAppNoteEntity.Updator;
@@ -965,7 +968,7 @@ namespace MagicBox.BusinessLogic
                                 #endregion
                                 #endregion
 
-                                
+
 
                                 #endregion
                             }
@@ -1311,7 +1314,7 @@ namespace MagicBox.BusinessLogic
                 approveNote.PayAmount = sourceApproveNoteEntity.PayAmount;
 
                 var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
-                if (approveNoteSaveResult.ResultFlag == false) 
+                if (approveNoteSaveResult.ResultFlag == false)
                     throw new Exception(approveNoteSaveResult.ResultMessage);
                 #endregion
 
@@ -1356,7 +1359,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="Model_as"></param>
         /// <param name="AppNote"></param>
         /// <param name="parser"></param>
-        private void StageHandle(IApprovalStage Model_as,ApprovalNote AppNote, BusinessObjectParser parser)
+        private void StageHandle(IApprovalStage Model_as, ApprovalNote AppNote, BusinessObjectParser parser)
         {
             if (Model_as.IsVerify == Core.Data.Enumerator.emYesOrNo.Yes)
             {

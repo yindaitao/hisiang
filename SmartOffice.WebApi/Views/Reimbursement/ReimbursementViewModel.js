@@ -2723,6 +2723,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "W", Relationship: "AND" }
                                 ];
                                 if (conditions) {
                                     conds = conditions;
@@ -2787,6 +2789,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 app.loading(true);
                                 var conditions = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "W", Relationship: "AND" },
                                     { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value },
                                 ];
                                 //获取执行人
@@ -2797,7 +2801,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                         Conditions: conditions,
                                     },
                                 };
-                                var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                                var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
                                     if (response.RecordCount === 1) {
                                         line.EmployeeId(response.data[0].EmployeeId);
