@@ -8,6 +8,7 @@ using System.Web.Http;
 using MagicBox.WebApi;
 using MagicBox.Common.WebApi;
 using MagicBox.Models;
+using MagicBox.Log;
 
 namespace MagicBox.Controllers
 {
@@ -109,6 +110,12 @@ namespace MagicBox.Controllers
         [Route("api/User/ValidateUserInfo")]
         public WebApiResponse ValidateUserInfo(ValidateUserInfoEntity entity)
         {
+            if (entity != null) {
+                Logger.Writer($"{entity}");
+                var json = Newtonsoft.Json.JsonConvert.SerializeObject(entity);
+                Logger.Writer($"输出传过来的值");
+                Logger.Writer($"{json}");
+            }
             return UserManager.ValidateUserInfo(entity.UserId, entity.Pswd, entity.OpenId);
         }
     }
