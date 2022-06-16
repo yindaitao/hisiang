@@ -1146,6 +1146,81 @@ define([], function () {
 					}
 				}
 			}, self.ScheduleName);
+
+			//经度
+			self.Longitude = ko.observable(entity.Longitude);
+			self.Longitude.subscribe(function (oldValue) {
+				//todo
+			}, self.Longitude, "beforeChange");
+			self.Longitude.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Longitude);
+
+			//纬度
+			self.Latitude = ko.observable(entity.Latitude);
+			self.Latitude.subscribe(function (oldValue) {
+				//todo
+			}, self.Latitude, "beforeChange");
+			self.Latitude.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Latitude);
+
+			//限制半径
+			self.LimitRadius = ko.observable(entity.LimitRadius);
+			self.LimitRadius.subscribe(function (oldValue) {
+				//todo
+			}, self.LimitRadius, "beforeChange");
+			self.LimitRadius.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.LimitRadius);
+
+			//考勤依据
+			self.AttendanceAccording = ko.observable(entity.AttendanceAccording);
+			self.AttendanceAccording.subscribe(function (oldValue) {
+				//todo
+			}, self.AttendanceAccording, "beforeChange");
+			self.AttendanceAccording.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AttendanceAccording);
+
+			//WifiMac地址
+			self.WifiMac = ko.observable(entity.WifiMac);
+			self.WifiMac.subscribe(function (oldValue) {
+				//todo
+			}, self.WifiMac, "beforeChange");
+			self.WifiMac.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.WifiMac);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
