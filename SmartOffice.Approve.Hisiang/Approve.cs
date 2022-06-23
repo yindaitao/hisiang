@@ -30,7 +30,8 @@ namespace SmartOffice.Approve.Hisiang
                         {
                             DocSerialNo = BusinessOrderNo,
                             ApproveStatus = ApproveStatus,
-                            ApproveComments = ApproveComments
+                            ApproveComments = ApproveComments,
+                            last = last
                         };
                         var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
                         var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PaymentRequest/Approve", json, "application/json", true);
