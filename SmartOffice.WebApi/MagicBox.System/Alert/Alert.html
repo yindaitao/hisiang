@@ -198,18 +198,6 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-sm-8 bg-success text-danger">
-                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsDynaEAddrInfo',
-                                                                                        bindTrueValue:'Yes',
-                                                                                        bindField:Alert.IsDynaEAddrInfo,
-                                                                bindTitle:'是否动态发件人（SQL获取发件信息）',
-                                                                enable:Alert.isRunning() === 'No'
-
-                                                                ">
-                                            </my-inputcheckbox>
-                                        </div>
-                                    </div>
-                                    <div class="row">
                                         <div class="col-sm-1">
                                             <label class="control-label">邮件地址</label>
                                         </div>
@@ -220,6 +208,18 @@
                                                       data-bind="value:Alert.EmailAddress,valueUpdate:'afterkeydown'"></textarea>
                                         </div>
 
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-8 bg-success text-danger">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsDynaEAddrInfo',
+                                                                                        bindTrueValue:'Yes',
+                                                                                        bindField:Alert.IsDynaEAddrInfo,
+                                                                bindTitle:'是否动态发件人（SQL获取发件信息）',
+                                                                enable:Alert.isRunning() === 'No'
+
+                                                                ">
+                                            </my-inputcheckbox>
+                                        </div>
                                     </div>
                                     <!-- /ko -->
 
