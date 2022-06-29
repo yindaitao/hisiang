@@ -62,8 +62,16 @@
       </Field>
       <Field Name="EmailAddress" Description="邮件地址（多个请用分号分隔）" DbType="nvarchar(500)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
+		<Field Name="IsDynaEAddrInfo" Description="是否动态发件人信息" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsDynaAddrInfo" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+			<ValidDataType Name="emYesOrNo" Description="">
+				<ValidValue Name="Yes" Value="Y" Description="是"/>
+				<ValidValue Name="No" Value="N" Description="否"/>
+			</ValidDataType>
+		</Field>
+		<Field Name="EAddrInfoSQL" Description="发件人信息SQL" DbType="nvarchar(1000)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
-      <Field Name="FrequencyType" Description="频率类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+
+		<Field Name="FrequencyType" Description="频率类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emFrequencyType" Description="频率类型">
           <ValidValue Name="Year" Value="Y" Description="每年"/>
           <ValidValue Name="Month" Value="M" Description="每月"/>

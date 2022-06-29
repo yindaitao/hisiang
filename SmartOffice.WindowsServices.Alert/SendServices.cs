@@ -36,6 +36,31 @@ namespace SmartOffice.WindowsServices.Alert
                     alert.EmailAddress = EAddrs.Remove(EAddrs.Length - 1);
                 }
                 #endregion
+                #region 动态发件人信息
+                AddresserInfo addresser = null;
+                if (alert.IsDynaEAddrInfo == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                {
+                    var dtEAddrInfo = db.ExecuteDataTable(alert.EAddrInfoSQL);
+
+                    if (!dtEAddrInfo.Columns.Contains("Host")) { throw new Exception("发件人SQL缺少Host信息！"); }
+                    if (!dtEAddrInfo.Columns.Contains("Port")) { throw new Exception("发件人SQL缺少Port信息！"); }
+                    if (!dtEAddrInfo.Columns.Contains("MailAccount")) { throw new Exception("发件人SQL缺少MailAccount信息！"); }
+                    if (!dtEAddrInfo.Columns.Contains("MailPass")) { throw new Exception("发件人SQL缺少MailPass信息！"); }
+
+                    addresser = new AddresserInfo();
+                    addresser.Host = dtEAddrInfo.Rows[0]["Host"].ToString();
+                    addresser.Port = int.Parse(dtEAddrInfo.Rows[0]["Port"].ToString());
+                    addresser.MailAccount = dtEAddrInfo.Rows[0]["MailAccount"].ToString();
+                    addresser.MailPass = dtEAddrInfo.Rows[0]["MailPass"].ToString();
+                    if (dtEAddrInfo.Columns.Contains("isSsl"))
+                    {
+                        if (dtEAddrInfo.Rows[0]["MailPass"] != null)
+                        {
+                            addresser.isSsl = Convert.ToBoolean(dtEAddrInfo.Rows[0]["isSsl"]);
+                        }
+                    }
+                }
+                #endregion
                 #region 需要提醒内容
                 if (alert.ShowType == emShowType.Matrix)
                 {
@@ -65,7 +90,7 @@ namespace SmartOffice.WindowsServices.Alert
                             case emAlertUserType.ByEmail:
                                 #region 给指定邮箱发邮件文本或表格
                                 //显示查询语句详细内容
-                                sendMessage(alert.EmailAddress, alert.Name, emailContent, dtAttachment);
+                                sendMessage(alert.EmailAddress, alert.Name, emailContent, dtAttachment,addresser);
                                 #endregion
                                 break;
                             case emAlertUserType.ByMatrixSendWeChat:
@@ -256,10 +281,12 @@ namespace SmartOffice.WindowsServices.Alert
         /// <summary>
         /// 按指邮箱地址发送消息内容
         /// </summary>
-        /// <param name="alertLines"></param>
+        /// <param name="emailAddress"></param>
         /// <param name="subject"></param>
         /// <param name="content"></param>
-        private static void sendMessage(string emailAddress, string subject, string content, DataTable dtAttachment)
+        /// <param name="dtAttachment"></param>
+        /// <param name="addrinfo">发件人信息</param>
+        private static void sendMessage(string emailAddress, string subject, string content, DataTable dtAttachment,AddresserInfo addrinfo = null)
         {
             var oaURL = ConfigurationManager.AppSettings["SOUrl"];
             var oaUser = ConfigurationManager.AppSettings["SOUser"];
@@ -273,7 +300,8 @@ namespace SmartOffice.WindowsServices.Alert
                     subject = subject,
                     toMailAddress = emailAddress,
                     content = content,
-                    dtForEmail = dtAttachment
+                    dtForEmail = dtAttachment,
+                    AddresserInfo = addrinfo
                 };
                 SendToSO(oaURL, entity);
             }

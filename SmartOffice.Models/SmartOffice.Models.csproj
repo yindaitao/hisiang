@@ -230,6 +230,7 @@
     <Compile Include="JournalEntry\JournalEntryLineCashFlow.cs" />
     <Compile Include="JournalEntry\JournalEntryLineCashFlows.cs" />
     <Compile Include="JournalEntry\JournalEntryLines.cs" />
+    <Compile Include="MagicBox.System\Alert\AddresserInfo.cs" />
     <Compile Include="MagicBox.System\ApprovalOrder\ApprovalOrderUserLine.cs" />
     <Compile Include="MagicBox.System\ApprovalOrder\ApprovalOrderUserLines.cs" />
     <Compile Include="MagicBox.System\ApprovalOrder\IApprovalOrderUserLine.cs" />
