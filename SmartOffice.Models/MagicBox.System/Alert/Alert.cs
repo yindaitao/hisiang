@@ -314,6 +314,27 @@ namespace MagicBox.Models
         }
 
         /// <summary>
+        /// 是否动态发件人信息
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsDynaEAddrInfo", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emYesOrNo IsDynaEAddrInfo
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsDynaEAddrInfo"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsDynaEAddrInfo", value); }
+        }
+
+        /// <summary>
+        /// 发件人信息SQL
+        /// </summary>
+        [PropertyMapping(FieldName = "EAddrInfoSQL", DbType = typeof(String))]
+        public System.String EAddrInfoSQL
+        {
+            get { return this.GetPropertyValue<System.String>("EAddrInfoSQL"); }
+            set { this.SetPropertyValue<System.String>("EAddrInfoSQL", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

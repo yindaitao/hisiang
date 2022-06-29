@@ -392,12 +392,12 @@ namespace MagicBox.BusinessLogic
                 }
                 if (isRun == false)
                 {
-                    throw new Exception("错误:无可用模板，请联系管理员");
+                    throw new Exception("错误:模板审批条件不通过，请联系管理员");
                 }
             }
             else
             {
-                throw new Exception("错误:无可用模板，请联系管理员");
+                throw new Exception($"错误:无可用模板，请联系管理员【业务类型:{Entity.BusinessType},创建人{Entity.Creator}】");
             }
             #endregion
             return approveOrderEntry;

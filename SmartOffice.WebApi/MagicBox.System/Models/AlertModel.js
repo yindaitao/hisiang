@@ -655,6 +655,36 @@ define([], function () {
 				}
 			}, self.EmailAddress);
 
+			//是否动态发件人信息
+			self.IsDynaEAddrInfo = ko.observable(entity.IsDynaEAddrInfo);
+			self.IsDynaEAddrInfo.subscribe(function (oldValue) {
+				//todo
+			}, self.IsDynaEAddrInfo, "beforeChange");
+			self.IsDynaEAddrInfo.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsDynaEAddrInfo);
+
+			//发件人信息SQL
+			self.EAddrInfoSQL = ko.observable(entity.EAddrInfoSQL);
+			self.EAddrInfoSQL.subscribe(function (oldValue) {
+				//todo
+			}, self.EAddrInfoSQL, "beforeChange");
+			self.EAddrInfoSQL.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EAddrInfoSQL);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
 			self.UIStatus.subscribe(function (oldValue) {

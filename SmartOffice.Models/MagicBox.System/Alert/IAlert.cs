@@ -111,6 +111,16 @@ namespace MagicBox.Models
         /// </summary>
         System.String EmailAddress { get; set; }
 
+        /// <summary>
+        /// 是否动态发件人信息
+        /// </summary>
+        MagicBoxEnumerator.emYesOrNo IsDynaEAddrInfo { get; set; }
+
+        /// <summary>
+        /// 发件人信息SQL
+        /// </summary>
+        System.String EAddrInfoSQL { get; set; }
+
         #endregion
         #region Collection
 

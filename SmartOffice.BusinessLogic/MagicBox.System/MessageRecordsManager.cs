@@ -139,13 +139,24 @@ namespace MagicBox.BusinessLogic
                 if (string.IsNullOrEmpty(entity.toMailAddress) == false)
                 {
                     var email = new MagicBox.Common.Email();
+                    if (entity.AddresserInfo == null)
+                    {
 
-                    email.Host = ConfigurationManager.AppSettings["emailServer"].ToString();
-                    email.Port = Convert.ToInt32(ConfigurationManager.AppSettings["emailPort"].ToString());
-                    email.MailAccount = ConfigurationManager.AppSettings["sendMail"].ToString();
-                    email.MailPass = ConfigurationManager.AppSettings["sendMailPwd"].ToString();
-                    email.isSsl = Convert.ToBoolean(ConfigurationManager.AppSettings["isSsl"].ToString());
+                        email.Host = ConfigurationManager.AppSettings["emailServer"].ToString();
+                        email.Port = Convert.ToInt32(ConfigurationManager.AppSettings["emailPort"].ToString());
+                        email.MailAccount = ConfigurationManager.AppSettings["sendMail"].ToString();
+                        email.MailPass = ConfigurationManager.AppSettings["sendMailPwd"].ToString();
+                        email.isSsl = Convert.ToBoolean(ConfigurationManager.AppSettings["isSsl"].ToString());
 
+                    }
+                    else//SQL计算出来的
+                    {
+                        email.Host = entity.AddresserInfo.Host;
+                        email.Port = entity.AddresserInfo.Port;
+                        email.MailAccount = entity.AddresserInfo.MailAccount;
+                        email.MailPass = entity.AddresserInfo.MailPass;
+                        email.isSsl = entity.AddresserInfo.isSsl;
+                    }
                     #region 邮件内容
                     var body = string.Empty;
                     if (string.IsNullOrEmpty(entity.content) == false)

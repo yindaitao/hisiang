@@ -186,15 +186,30 @@
                                     </div>
                                     <!-- ko if:Alert.AlertUserType()==='ByEmail' -->
                                     <div class="row">
-                                        <div class="row">
-                                            <div class="col-sm-6 bg-success text-danger">
-                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsDynaEAddr',
-                                                                                          bindTrueValue:'Yes',
-                                                                                          bindField:Alert.IsDynaEAddr,
-                                                                  bindTitle:'是否动态设置邮件地址（SQL获取邮件地址）第一列必须是邮件地址'">
-                                                </my-inputcheckbox>
-                                            </div>
+                                        <div class="col-sm-8 bg-success text-danger">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsDynaEAddr',
+                                                                                        bindTrueValue:'Yes',
+                                                                                        bindField:Alert.IsDynaEAddr,
+                                                                bindTitle:'是否动态设置邮件地址（SQL获取邮件地址）第一列必须是邮件地址',
+                                                                enable:Alert.isRunning() === 'No'
+
+                                                                ">
+                                            </my-inputcheckbox>
                                         </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-8 bg-success text-danger">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsDynaEAddrInfo',
+                                                                                        bindTrueValue:'Yes',
+                                                                                        bindField:Alert.IsDynaEAddrInfo,
+                                                                bindTitle:'是否动态发件人（SQL获取发件信息）',
+                                                                enable:Alert.isRunning() === 'No'
+
+                                                                ">
+                                            </my-inputcheckbox>
+                                        </div>
+                                    </div>
+                                    <div class="row">
                                         <div class="col-sm-1">
                                             <label class="control-label">邮件地址</label>
                                         </div>
@@ -204,6 +219,7 @@
                                             <textarea class="form-control input-xs" rows="3" placeholder="邮件内容"
                                                       data-bind="value:Alert.EmailAddress,valueUpdate:'afterkeydown'"></textarea>
                                         </div>
+
                                     </div>
                                     <!-- /ko -->
 
@@ -220,6 +236,9 @@
                                         </li>
                                         <li data-bind="visible:Alert.AlertType() === 'Alert' && Alert.AlertUserType()==='BySpecify'">
                                             <a href="#HtmlStringTemplate-User-tabinfo">通知提醒人员</a>
+                                        </li>
+                                        <li data-bind="visible:Alert.IsDynaEAddrInfo() === 'Yes'">
+                                            <a href="#HtmlStringTemplate-EAddrInfoSQL-tabinfo">获取发件人信息SQL</a>
                                         </li>
                                     </ul>
                                     <div class="tab-content">
@@ -300,6 +319,34 @@
                                                             </tr>
                                                         </tbody>
                                                     </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div id="HtmlStringTemplate-EAddrInfoSQL-tabinfo" class="tab-pane fade">
+                                            <div class="panel-tab Alert-panel-tab">
+                                                <div class="row">
+                                                    <div class="row">
+                                                        <div class="col-sm-12">
+                                                            <label class="bg-success text-danger">此处必需是SQL语句；</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-8">
+                                                            <textarea class="form-control input-xs" rows="14" placeholder="获取发件人信息SQL"
+                                                                      data-bind="value:Alert.EAddrInfoSQL,valueUpdate:'afterkeydown'"></textarea>
+                                                        </div>
+                                                        <div class="col-sm-3">
+                                                            <h3><span class="label label-success">提示：</span></h3>
+                                                            <h5><strong>SELECT 'smtp.263.net' AS Host</strong></h5>
+                                                            <h5><strong>,25 AS Port</strong></h5>
+                                                            <h5><strong>,'abc@123.cn' AS MailAccount</strong></h5>
+                                                            <h5><strong>,'password' AS MailPass</strong></h5>
+                                                            <h5><strong>,1 AS isSsl--可不填 默认 是</strong></h5>
+                                                            
+                                                        </div>
+                                                    </div>
+                                                    
                                                 </div>
                                             </div>
                                         </div>

@@ -56,6 +56,11 @@ namespace MagicBox.Models
         /// 操作模块
         /// </summary>
         public string ActionModel { get; set; }
+
+        /// <summary>
+        /// 发件人信息
+        /// </summary>
+        public AddresserInfo AddresserInfo { get; set; }
     }
 
 }
