@@ -139,7 +139,7 @@ namespace SmartOffice.BusinessLogic
                                         collectEntity.OpenReiAmount += item.Amount;
                                         collectEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Open;
                                         collectEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                                        if (collectEntity.OpenAmount > collectEntity.Amount)
+                                        if (collectEntity.OpenReiAmount > collectEntity.Amount)
                                         {
                                             throw new Exception($"回写收款单时失败，未清金额大于借款单金额，请检查，单号：【{item.BaseEntry}】");
                                         }

@@ -189,6 +189,13 @@ namespace SmartOffice.BusinessLogic
             con.ConditionValue = "-999";
             con.Relationship = Relationship.AND;
 
+            //利息收入不显示
+            con = cri.Conditions.New();
+            con.FieldName = "CostTypeCode";
+            con.Operation = emOperateSymbol.NOT_EQUAL;
+            con.ConditionValue = "LXSR";
+            con.Relationship = Relationship.AND;
+
             return Search(cri);
 
             //var results = parser.Search<Collection>(cri);
