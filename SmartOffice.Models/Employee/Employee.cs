@@ -440,7 +440,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Nation"); }
             set { this.SetPropertyValue<System.String>("Nation", value); }
         }
-        
+
         /// <summary>
         /// 是否私人记账
         /// </summary>
@@ -451,7 +451,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("PrivateRequest"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("PrivateRequest", value); }
         }
-        
+
+        /// <summary>
+        /// 是否私人费用
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsPrivate", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsPrivate
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsPrivate"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsPrivate", value); }
+        }
+
         /// <summary>
         /// 挂账用户编码
         /// </summary>

@@ -2653,9 +2653,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
 
                             ];
+                            if (self.ReimbursementRequest.ReimbursementType() === 'Person') {
+                                conds.push({ FieldName: "IsPrivate", Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
+                            }
                             if (conditions) {
                                 conds = conditions;
                             }

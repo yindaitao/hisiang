@@ -2341,6 +2341,21 @@ define([], function () {
 					}
 				}
 			}, self.BankCardAttachment);
+
+			//是否私人费用
+			self.IsPrivate = ko.observable(entity.IsPrivate);
+			self.IsPrivate.subscribe(function (oldValue) {
+				//todo
+			}, self.IsPrivate, "beforeChange");
+			self.IsPrivate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsPrivate);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

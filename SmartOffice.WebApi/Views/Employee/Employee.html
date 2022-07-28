@@ -141,6 +141,19 @@
                                             </my-inputselectbox>
                                         </div>
                                     </div>
+                                    <div class="col-md-4">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">私人费用</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <div class="input-class">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Employee.IsPrivate" />
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                                 <!--私人记账·结束-->
                                 <div class="row">

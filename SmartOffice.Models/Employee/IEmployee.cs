@@ -182,6 +182,11 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo PrivateRequest { get; set; }
 
         /// <summary>
+        /// 是否私人费用
+        /// </summary>
+        Enumerator.emYesOrNo IsPrivate { get; set; }
+
+        /// <summary>
         /// 挂账用户编码
         /// </summary>
         System.String BelongToUserId { get; set; }
