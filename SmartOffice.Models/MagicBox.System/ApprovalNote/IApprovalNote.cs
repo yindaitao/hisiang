@@ -177,6 +177,11 @@ namespace MagicBox.Models
         System.String PayAmount { get; set; }
 
         /// <summary>
+        /// 其他信息 多为外部单据 date1
+        /// </summary>
+        System.DateTime? date1 { get; set; }
+
+        /// <summary>
         /// 附件名称
         /// </summary>
         System.String AttachmentName { get; set; }

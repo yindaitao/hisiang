@@ -524,6 +524,17 @@ namespace MagicBox.Models
         }
 
         /// <summary>
+        /// 其他信息 多为外部单据 date1
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "date1", DbType = typeof(String), IsLink = true, LinkTable = "V_ApprovalNote_OthInfo", ShowField = "date1", LeftField = "DocEntry", RightField = "DocEntry")]
+        public System.DateTime? date1
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("date1"); }
+            set { this.SetPropertyValue<System.DateTime?>("date1", value); }
+        }
+
+        /// <summary>
         /// 临时审批人
         /// </summary>
         public System.String TempApproverList { get; set; }
