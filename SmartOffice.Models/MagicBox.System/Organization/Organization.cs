@@ -170,7 +170,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 上级部门名称
         /// </summary>
-        [PropertyMapping(FieldName = "ParentName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "ParentId", RightField = "Code")]
+        [PropertyMapping(FieldName = "ParentName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "CompanyId,ParentId", RightField = "CompanyId,Code")]
         public System.String ParentName
         {
             get { return this.GetPropertyValue<System.String>("ParentName"); }

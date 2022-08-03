@@ -180,7 +180,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 部门名称
         /// </summary>
-        [PropertyMapping(FieldName = "OrgName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "OrgCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "OrgName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "CompanyId,OrgCode", RightField = "CompanyId,Code")]
         public System.String OrgName
         {
             get { return this.GetPropertyValue<System.String>("OrgName"); }

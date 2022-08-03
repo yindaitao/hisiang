@@ -129,7 +129,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 公司名称
         /// </summary>
-        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvCompanyId", RightField = "Code")]
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "CompanyId,InvCompanyId", RightField = "CompanyId,Code")]
         public System.String InvCompanyName
         {
             get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
@@ -149,7 +149,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 部门名称
         /// </summary>
-        [PropertyMapping(FieldName = "InvOrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvOrganizationCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "InvOrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "CompanyId,InvOrganizationCode", RightField = "CompanyId,Code")]
         public System.String InvOrganizationName
         {
             get { return this.GetPropertyValue<System.String>("InvOrganizationName"); }
