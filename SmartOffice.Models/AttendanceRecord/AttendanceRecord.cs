@@ -521,7 +521,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("HExtraWorkMeal"); }
             set { this.SetPropertyValue<System.Decimal?>("HExtraWorkMeal", value); }
         }
-        
+
         /// <summary>
         /// 餐补（次数）
         /// </summary>
@@ -531,7 +531,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("Meals"); }
             set { this.SetPropertyValue<System.Decimal?>("Meals", value); }
         }
-        
+
+        /// <summary>
+        /// 考核评分
+        /// </summary>
+        [PropertyMapping(FieldName = "Assessment", DbType = typeof(Decimal))]
+        public System.Decimal? Assessment
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("Assessment"); }
+            set { this.SetPropertyValue<System.Decimal?>("Assessment", value); }
+        }
+
         /// <summary>
         /// 数据来源
         /// </summary>
@@ -602,7 +612,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SelectDate"); }
             set { this.SetPropertyValue<System.String>("SelectDate", value); }
         }
-        
+
         /// <summary>
         /// UI状态
         /// </summary>

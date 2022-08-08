@@ -91,6 +91,73 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 考勤表导入 亚飞特
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/PostFileCheckUserInfo_Yafit")]
+        public async Task<WebApiResponse> PostFileCheckUserInfo_Yafit()
+        {
+            #region check
+            // Check if the request contains multipart/form-data.
+            if (Request.Content.IsMimeMultipartContent() == false)
+            {
+                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+            }
+            #endregion
+            //文件存放的地址
+            string filePath = ConfigurationManager.AppSettings["files"].ToString();
+            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
+            var provider = new MyStreamProvider(filePath);
+            try
+            {
+                // Read the form data and return an async task.
+                await Request.Content.ReadAsMultipartAsync(provider);
+
+                var uploadFiles = new List<uploadFile>();
+
+                // This illustrates how to get the file names for uploaded files.
+                for (int i = 0; i < provider.FileData.Count; i++)
+                {
+                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
+                    string fileName = file.LocalFileName;
+
+                    var fileInfo = new FileInfo(file.LocalFileName);
+                    var varPath = urlconvertor(fileInfo.FullName);
+                    uploadFiles.Add(new uploadFile
+                    {
+                        filePath = varPath,//fileInfo.FullName,
+                        fileSize = fileInfo.Length,
+                        rawFileName = file.OldFileName,
+                        newFileName = fileInfo.Name
+                    });
+                    var manager = new AttendanceRecordManager();
+                    var list = manager.ParserExcelData_Yafit(fileInfo.FullName, CurrentUserId);// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
+                    return new WebApiResponse()
+                    {
+                        RecordCount = 1,
+                        data = list
+                    };
+
+                }
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = null
+                };
+            }
+            catch (Exception e)
+            {
+                //throw new MyHttpException(e);
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = e.Message
+                };
+            }
+        }
+
+        /// <summary>
         /// 获取单据下一个编号
         /// </summary>
         /// <returns></returns>

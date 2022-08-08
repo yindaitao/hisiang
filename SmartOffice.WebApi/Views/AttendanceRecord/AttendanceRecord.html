@@ -218,6 +218,7 @@
                             <button type="button" class="btn btn-default btn-sm" data-bind="click:DelateByMonth">批量删除</button>
                             <button type="button" class="btn btn-default btn-sm" data-bind="click:SendToUserConfirm">发送确认并存档</button>
                             <button type="button" class="btn btn-default btn-sm" data-bind="click: CloseDocStatus">存档</button>
+                            <!--ko if:app.user.company()!=='yafit'-->
                             <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2'}"
                                        params="element:'HtmlStringTemplate-upload2'
                                                                            ,title:'导入'
@@ -227,6 +228,18 @@
                                                                            ,allwaysShow:true
                                                                            ,successCallback:ImportSuccessEvent">
                             </my-upload>
+                            <!-- /ko -->
+                            <!--ko if:app.user.company()==='yafit'-->
+                            <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2'}"
+                                       params="element:'HtmlStringTemplate-upload2'
+                                                                           ,title:'导入'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,btnClass:'btn-sm'
+                                                                           ,uploadPath:'api/AttendanceRecord/PostFileCheckUserInfo_Yafit'
+                                                                           ,allwaysShow:true
+                                                                           ,successCallback:ImportSuccessEvent">
+                            </my-upload>
+                            <!-- /ko -->
                             <button type="button" class="btn btn-default btn-sm" data-bind="click:SearchBtnClick">导出</button>
 
                             <a style="margin-left:10px" href="javascript:void(0);" data-bind="attr:{href:ImportTemplatePath()}">下载批量导入模板</a>

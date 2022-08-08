@@ -195,12 +195,17 @@ namespace SmartOffice.Models
         /// 节假日加班餐补(次数)
         /// </summary>
         System.Decimal?  HExtraWorkMeal { get; set; }
-        
+
         /// <summary>
         /// 餐补（次数）
         /// </summary>
-        System.Decimal?  Meals { get; set; }
-        
+        System.Decimal? Meals { get; set; }
+
+        /// <summary>
+        /// 考核评分
+        /// </summary>
+        System.Decimal? Assessment { get; set; }
+
         /// <summary>
         /// 数据来源
         /// </summary>
