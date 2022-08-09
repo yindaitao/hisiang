@@ -408,6 +408,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                     /*-------------------------------------------------------------*/
                     //TODO
+
+                    //监听
+                    {
+                        self.ReimbursementRequest.ShareType.subscribe(function (newValue) {
+                            if (flagData()) {
+                                self.changeShareType();
+                            }
+                        }, self.ReimbursementRequest.ShareType);
+                    }
                 }
                 catch (e) {
                     app.message(e);
@@ -1506,6 +1515,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                     //分摊类型为全员分摊
                     self.changeShareType = function () {
+                        if (!flagData()) {
+                            return;
+                        }
                         //这个方法是 分摊类型值发生改变的时候 调用的，首先 如果 分摊类型 改变为 全员分摊，获取所有人员进行分摊
                         if (self.ReimbursementRequest.ShareType() === "All") {
                             self.ReimbursementRequest.InvOrganizationCode("seajet");
