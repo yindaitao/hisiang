@@ -275,6 +275,16 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                     }
 
                     /*-------------------------------------------------------------*/
+
+                    //监听
+                    {
+                        self.Reimbursement.ShareType.subscribe(function (newValue) {
+                            if (flagData()) {
+                                self.changeShareType();
+                            }
+                        }, self.Reimbursement.ShareType);
+                    }
+
                     //TODO
                 }
                 catch (e) {
@@ -992,6 +1002,99 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             }
                         } catch (e) {
                             app.message(e);
+                        }
+                    }
+
+                    //分摊类型为全员分摊
+                    self.changeShareType = function () {
+                        if (!flagData()) {
+                            return;
+                        }
+                        //这个方法是 分摊类型值发生改变的时候 调用的，首先 如果 分摊类型 改变为 全员分摊，获取所有人员进行分摊
+                        if (self.Reimbursement.ShareType() === "All") {
+                            self.Reimbursement.InvOrganizationCode("seajet");
+                            self.Reimbursement.InvOrganizationName("总公司");
+                            self.AddApportionment('seajet');
+
+                            //self.IOOrderDisable(false);
+
+                        } else {
+                            self.Reimbursement.InvOrganizationCode(null);
+                            self.Reimbursement.InvOrganizationName(null);
+                            //self.IOOrderDisable(true);
+                            //如果 分摊类型 改变为 指定分摊，不管是从空变为指定，还是全员变为指定，清空分摊行表都是没有问题的，所以打开注释    --李枫
+                            self.Reimbursement.ReimbursementDividingLines([]);
+                        }
+                    }
+
+                    //获取所有人员
+                    self.AddApportionment = function (value) {
+                        {
+                            Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(value),
+                                function (res) {
+                                    if (res.length > 0) {
+                                        var conds = eachOrganization(res);
+                                        if (conds.length > 0) {
+                                            conds[3]["BracketOpenNum"] = 1;
+                                            conds[conds.length - 1]["BracketCloseNum"] = 1;
+                                        }
+
+                                        //获取组织下的人员
+                                        {
+                                            var criteria = {
+                                                type: "Search",
+                                                Parameter: {
+                                                    LoadChildren: "NoLoad",
+                                                    Conditions: conds
+                                                }
+                                            };
+
+                                            Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
+                                                function (res) {
+                                                    if (res.RecordCount > 0) {
+                                                        var avgAmount = (self.Reimbursement.ReimbursementAmount() / res.RecordCount).Digits2();
+                                                        var sumAvgAmount = 0.0;
+                                                        //自动添加行
+                                                        ko.utils.arrayForEach(res.data, function (item, index) {
+                                                            if (res.RecordCount === (index + 1)) {
+                                                                avgAmount = (self.Reimbursement.ReimbursementAmount() - sumAvgAmount).Digits2();
+                                                            }
+                                                            self.ReimbursementLineGridView3.addRow({
+                                                                DocEntry: self.Reimbursement.DocEntry(),
+                                                                LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
+                                                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
+                                                                //InvCompanyCode: item.CompanyId,
+                                                                //InvCompanyName: item.CompanyName,
+                                                                InvOrganizationCode: item.OrganizationCode,
+                                                                InvOrganizationName: item.OrganizationName,
+                                                                EmployeeId: item.EmployeeId,
+                                                                EmployeeName: item.EmployeeName,
+                                                                Count: 1,
+                                                                Amount: avgAmount,
+                                                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                                                UIStatus: "New"
+                                                            });
+                                                            sumAvgAmount += avgAmount;
+                                                        });
+
+                                                        app.loading(false);
+                                                    }
+                                                    else {
+                                                        toastr.warning('部门下员工数据不存在!');
+                                                        app.loading(false);
+                                                    }
+                                                },
+                                                function (err) {
+                                                    app.message(err);
+                                                });
+                                        }
+
+
+                                    }
+                                },
+                                function (err) {
+                                    app.message(err);
+                                });
                         }
                     }
 
