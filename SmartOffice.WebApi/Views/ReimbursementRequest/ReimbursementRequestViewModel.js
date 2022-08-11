@@ -1690,10 +1690,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                         ];
                                         if (Common.Utilities.isEmpty(InvOrganizationName) === false) {
-                                            conditions.push({ FieldName: "OrganizationName", Operation: "CONTAIN", ConditionValue: InvOrganizationName, Relationship: "AND" });
+                                            conditions.push({ FieldName: "OrganizationName", Operation: "EQUAL", ConditionValue: InvOrganizationName, Relationship: "AND" });
                                         }
                                         if (Common.Utilities.isEmpty(EmployeeName) === false) {
-                                            conditions.push({ FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: EmployeeName, Relationship: "AND" });
+                                            conditions.push({ FieldName: "EmployeeName", Operation: "EQUAL", ConditionValue: EmployeeName, Relationship: "AND" });
                                         }
                                         //获取分支机构
                                         var criteria = {
