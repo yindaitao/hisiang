@@ -247,6 +247,10 @@ namespace SmartOffice.BusinessLogic
                 #endregion
                 if (Entity.FinalState == Enumerator.emFinalState.Finish) {
                     Entity.OpenReiAmount = Entity.Amount - Entity.AmountVat;//支出去 要扣掉税额
+                    if (Entity.CollectionLines.Count() > 0)//收预付款
+                    {
+                        Entity.OpenReiAmount = 0;
+                    }
                 }
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
