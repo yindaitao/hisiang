@@ -88,6 +88,10 @@ namespace SmartOffice
             [Description("嘉恒翔 宁波银行（人民币）(100202)")]
             NBCNYJHX,
 
+            [Value("100202")]
+            [Description("竟成 宁波银行（人民币）(100202)")]
+            NBCNYJC,
+
             [Value("100206")]
             [Description("思捷 宁波银行（人民币）(100206)")]
             NBCNYSJ,
@@ -104,6 +108,10 @@ namespace SmartOffice
             [Description("嘉恒翔 宁波银行（美元）(100203)")]
             NBUSDJHX,
 
+            [Value("100203")]
+            [Description("竟成 宁波银行（美元）(100203)")]
+            NBUSDJC,
+
             [Value("100207")]
             [Description("思捷 宁波银行（美元）(100207)")]
             NBUSDSJ,
@@ -115,6 +123,10 @@ namespace SmartOffice
             [Value("100204")]
             [Description("嘉恒翔 宁波银行（欧元）(100204)")]
             NBEURJHX,
+
+            [Value("100204")]
+            [Description("竟成 宁波银行（欧元）(100204)")]
+            NBEURJC,
 
             [Value("100209")]
             [Description("思捷 宁波银行（欧元）(100209)")]

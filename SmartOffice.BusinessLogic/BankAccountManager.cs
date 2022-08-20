@@ -52,13 +52,16 @@ namespace SmartOffice.BusinessLogic
                         #region 宁波银行 - 人民币、美元、欧元
                         if (accountCode == "100210"//人民币  海翔
                             || (accountCode == "100202" && InvCompany == "30") //宁波银行（人民币）(100202) 嘉恒翔
+                            || (accountCode == "100202" && InvCompany == "114") //宁波银行（人民币）(100202) 竟成
                             || (accountCode == "100206" && InvCompany == "29") //宁波银行（人民币）(100206) 思捷
                             || accountCode == "100211"//美元  海翔
                             || (accountCode == "100207" && InvCompany == "29")  //宁波银行（美元）(100207)  思捷
                             || (accountCode == "100203" && InvCompany == "30")  //宁波银行（美元）(100203)  嘉恒翔
+                            || (accountCode == "100203" && InvCompany == "114")  //宁波银行（美元）(100203)  竟成
                             || (accountCode == "100213" && InvCompany == "9")  //宁波欧元--- 海翔  
                             || (accountCode == "100209" && InvCompany == "29")  //宁波银行（欧元）(100209)   思捷
                             || (accountCode == "100204" && InvCompany == "30")  //宁波银行（欧元）(100204)   嘉恒翔
+                            || (accountCode == "100204" && InvCompany == "114")  //宁波银行（欧元）(100204)   竟成
                             || (accountCode == "100206" && InvCompany == "26")  //宁波银行（人民币）(100206)   上海
                             )
                         {
@@ -149,7 +152,7 @@ namespace SmartOffice.BusinessLogic
                         #endregion
 
                         #region 交通银行---人民币、美元、欧元
-                        if ((accountCode == "100201" && InvCompany != "30")//人民币 海翔，思捷,武汉 咨询--交通银行8861(100201)，上海--交行人民广场支行(100201)
+                        if ((accountCode == "100201" && InvCompany != "30")//人民币 海翔，思捷,武汉 咨询--交通银行8861(100201)，上海--交行人民广场支行(100201)   竟成 -- 交行人民币（100201）
                             || (accountCode == "100202" && InvCompany != "30" && InvCompany != "26")//美元  海翔，思捷,武汉
                             || (accountCode == "100205" && InvCompany == "27")// 广州 交行（人民币）(100205)
                             || (accountCode == "100206" && InvCompany == "27")//广州 交行（外币）(100206)
