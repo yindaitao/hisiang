@@ -475,7 +475,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("Hours"); }
             set { this.SetPropertyValue<System.Decimal?>("Hours", value); }
         }
-        
+
+        /// <summary>
+        /// 排班
+        /// </summary>
+        [PropertyMapping(FieldName = "ScheduleCode", DbType = typeof(String))]
+        public System.String ScheduleCode
+        {
+            get { return this.GetPropertyValue<System.String>("ScheduleCode"); }
+            set { this.SetPropertyValue<System.String>("ScheduleCode", value); }
+        }
+
+        /// <summary>
+        /// 排班经纬度行号
+        /// </summary>
+        [PropertyMapping(FieldName = "ExtraLongLatLineNum", DbType = typeof(Int32), IsPrimary = true)]
+        public System.Int32 ExtraLongLatLineNum
+        {
+            get { return this.GetPropertyValue<System.Int32>("ExtraLongLatLineNum"); }
+            set { this.SetPropertyValue<System.Int32>("ExtraLongLatLineNum", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

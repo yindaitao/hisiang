@@ -230,15 +230,23 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-8">
-                                    <div class="col-sm-5">
-                                        <div class="input-class">
-                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsExtraLongLat'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:Schedule.IsExtraLongLat
-                                                      ,bindTitle:'是否有其他打卡地点'">
-                                            </my-inputcheckbox>
-                                        </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsExtraLongLat'
+                                                    ,bindTrueValue:'Yes'
+                                                    ,bindField:Schedule.IsExtraLongLat
+                                                    ,bindTitle:'是否有其他打卡地点'">
+                                        </my-inputcheckbox>
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsExtraLongLat'
+                                                    ,bindTrueValue:'Yes'
+                                                    ,bindField:Schedule.IsMealAllowance
+                                                    ,bindTitle:'是否餐补'">
+                                        </my-inputcheckbox>
                                     </div>
 
                                 </div>
@@ -374,6 +382,7 @@
                                                         <th width="150">经度</th>
                                                         <th width="150">纬度</th>
                                                         <th width="150">限制半径</th>
+                                                        <th width="50">餐补</th>
                                                         <th width="230">备注</th>
                                                     </tr>
                                                 </thead>
@@ -389,6 +398,12 @@
                                                         <td width="150">
                                                             <input type="text" data-bind="value:LimitRadius,valueUpdate:'afterkeydown'">
                                                         </td>
+                                                        <th width="50">
+                                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'+($index()+1),
+                                                                                                               bindTrueValue:'Yes',
+                                                                                                               bindField:IsMealAllowance">
+                                                            </my-inputcheckbox>
+                                                        </th>
                                                         <td width="230">
                                                             <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
                                                         </td>

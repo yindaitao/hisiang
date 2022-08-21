@@ -112,7 +112,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("LimitRadius"); }
             set { this.SetPropertyValue<System.Decimal?>("LimitRadius", value); }
         }
-        
+
+        /// <summary>
+        /// 是否计算饭补
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsMealAllowance", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsMealAllowance
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsMealAllowance"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsMealAllowance", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

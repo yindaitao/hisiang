@@ -160,10 +160,15 @@ namespace SmartOffice.Models
         /// 是否其他经纬度打卡
         /// </summary>
         Enumerator.emYesOrNo  IsExtraLongLat { get; set; }
-        
+
+        /// <summary>
+        /// 是否计算饭补
+        /// </summary>
+        Enumerator.emYesOrNo IsMealAllowance { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 排班管理-人员集合
         /// </summary>

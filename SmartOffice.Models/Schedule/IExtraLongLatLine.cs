@@ -30,10 +30,15 @@ namespace SmartOffice.Models
         /// 限制半径
         /// </summary>
         System.Decimal?  LimitRadius { get; set; }
-        
+
+        /// <summary>
+        /// 是否计算饭补
+        /// </summary>
+        Enumerator.emYesOrNo IsMealAllowance { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

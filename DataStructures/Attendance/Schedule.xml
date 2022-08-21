@@ -64,7 +64,15 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
+
+		<Field Name="IsMealAllowance" Description="是否计算饭补" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsMealAllowance" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+			<ValidDataType Name="emYesOrNo" Description="">
+				<ValidValue Name="Yes" Value="Y" Description="是"/>
+				<ValidValue Name="No" Value="N" Description="否"/>
+			</ValidDataType>
+		</Field>
     </Table>
+	  
     <Table Name="ScheduleLine" Description="排班管理-人员" Type="MasterDataLine"  ClassName="ScheduleLine" CollectionClassName="ScheduleLines">
       <Field Name="ScheduleCode" Description="排班编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="LineNum" Description="行号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="LineNum" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -89,6 +97,13 @@
       <Field Name="Longitude" Description="经度" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Latitude" Description="纬度" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="LimitRadius" Description="限制半径" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+		<Field Name="IsMealAllowance" Description="是否计算饭补" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsMealAllowance" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+			<ValidDataType Name="emYesOrNo" Description="">
+				<ValidValue Name="Yes" Value="Y" Description="是"/>
+				<ValidValue Name="No" Value="N" Description="否"/>
+			</ValidDataType>
+		</Field>
     </Table>
   </TableStructure>
   <ObjectStructure>

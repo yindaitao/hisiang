@@ -135,10 +135,20 @@ namespace SmartOffice.Models
         /// 外出时长
         /// </summary>
         System.Decimal?  Hours { get; set; }
-        
+
+        /// <summary>
+        /// 排班
+        /// </summary>
+        System.String ScheduleCode { get; set; }
+
+        /// <summary>
+        /// 排班经纬度行号
+        /// </summary>
+        System.Int32 ExtraLongLatLineNum { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

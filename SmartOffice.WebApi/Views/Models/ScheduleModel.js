@@ -366,7 +366,22 @@ define([], function () {
 					}
 				}
 			}, self.LimitRadius);
-					
+
+			//是否计算饭补
+			self.IsMealAllowance = ko.observable(entity.IsMealAllowance);
+			self.IsMealAllowance.subscribe(function (oldValue) {
+				//todo
+			}, self.IsMealAllowance, "beforeChange");
+			self.IsMealAllowance.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsMealAllowance);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {
@@ -973,13 +988,28 @@ define([], function () {
 			}, self.IsExtraLongLat, "beforeChange");
 			self.IsExtraLongLat.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
+					if (self.UIStatus() === "Original") {
 						self.UIStatus("Modify");
 						self.Status(true);
 						myModel.Status(true);
 					}
 				}
 			}, self.IsExtraLongLat);
+
+			//是否计算饭补
+			self.IsMealAllowance = ko.observable(entity.IsMealAllowance);
+			self.IsMealAllowance.subscribe(function (oldValue) {
+				//todo
+			}, self.IsMealAllowance, "beforeChange");
+			self.IsMealAllowance.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsMealAllowance);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
