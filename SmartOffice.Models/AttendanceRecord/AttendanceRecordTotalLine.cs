@@ -429,7 +429,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ExtraWorkTotalMeal"); }
             set { this.SetPropertyValue<System.Decimal?>("ExtraWorkTotalMeal", value); }
         }
-        
+
+        /// <summary>
+        /// 餐补
+        /// </summary>
+        [PropertyMapping(FieldName = "MealAllowance", DbType = typeof(Decimal))]
+        public System.Decimal? MealAllowance
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("MealAllowance"); }
+            set { this.SetPropertyValue<System.Decimal?>("MealAllowance", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

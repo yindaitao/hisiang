@@ -489,11 +489,22 @@ namespace SmartOffice.Models
         /// <summary>
         /// 排班经纬度行号
         /// </summary>
-        [PropertyMapping(FieldName = "ExtraLongLatLineNum", DbType = typeof(Int32), IsPrimary = true)]
-        public System.Int32 ExtraLongLatLineNum
+        [PropertyMapping(FieldName = "ExtraLongLatLineNum", DbType = typeof(Int32))]
+        public System.Int32? ExtraLongLatLineNum
         {
-            get { return this.GetPropertyValue<System.Int32>("ExtraLongLatLineNum"); }
-            set { this.SetPropertyValue<System.Int32>("ExtraLongLatLineNum", value); }
+            get { return this.GetPropertyValue<System.Int32?>("ExtraLongLatLineNum"); }
+            set { this.SetPropertyValue<System.Int32?>("ExtraLongLatLineNum", value); }
+        }
+
+        /// <summary>
+        /// 是否餐补
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsMealAllowance", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsMealAllowance
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsMealAllowance"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsMealAllowance", value); }
         }
 
         /// <summary>

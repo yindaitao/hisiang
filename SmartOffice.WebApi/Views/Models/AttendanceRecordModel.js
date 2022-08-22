@@ -623,6 +623,21 @@ define([], function () {
 					}
 				}
 			}, self.ExtraWorkTotalMeal);
+
+			//餐补次数
+			self.MealAllowance = ko.observable(entity.MealAllowance);
+			self.MealAllowance.subscribe(function (oldValue) {
+				//todo
+			}, self.MealAllowance, "beforeChange");
+			self.MealAllowance.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.MealAllowance); 
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

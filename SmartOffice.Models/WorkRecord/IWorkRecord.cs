@@ -144,7 +144,13 @@ namespace SmartOffice.Models
         /// <summary>
         /// 排班经纬度行号
         /// </summary>
-        System.Int32 ExtraLongLatLineNum { get; set; }
+        System.Int32? ExtraLongLatLineNum { get; set; }
+
+        /// <summary>
+        /// 是否餐补
+        /// </summary>
+        Enumerator.emYesOrNo IsMealAllowance { get; set; }
+
 
         #endregion
         #region Collection

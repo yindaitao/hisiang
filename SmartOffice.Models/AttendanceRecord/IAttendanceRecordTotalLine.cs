@@ -165,10 +165,16 @@ namespace SmartOffice.Models
         /// 加班费用合计
         /// </summary>
         System.Decimal?  ExtraWorkTotalMeal { get; set; }
+
+        /// <summary>
+        /// 餐补
+        /// </summary>
+        System.Decimal? MealAllowance { get; set; }
         
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }
