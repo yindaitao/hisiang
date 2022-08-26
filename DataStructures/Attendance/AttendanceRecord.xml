@@ -175,7 +175,8 @@
       <Field Name="RExtraWorkMeal" Description="周末加班(费用-元)" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="HExtraWorkHours" Description="节假日加班(小时)" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="HExtraWorkMeal" Description="节假日加班(费用-元)" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="ExtraWorkTotalMeal" Description="加班费用合计" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+		<Field Name="ExtraWorkTotalMeal" Description="加班费用合计" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+		<Field Name="MealAllowance" Description="餐补次数" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
     </Table>
     <Table Name="AttendanceRecordDetailLine" Description="考勤表-明细" Type="DocumentLine"  ClassName="AttendanceRecordDetailLine" CollectionClassName="AttendanceRecordDetailLines">
       <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
