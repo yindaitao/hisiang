@@ -319,6 +319,11 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 bindUIModel.InvOrganizationCode(app.user.organization());
                 bindUIModel.InvOrganizationName(app.user.organizationname());
 
+                //谷总要求  默认 差旅费用
+                bindUIModel.CostTypeCode("DLFY");
+                bindUIModel.CostTypeName("差旅费用");
+                bindUIModel.CostTypeType("Traffic");
+
 
                 var criteria = {
                     type: "Search",
@@ -1176,7 +1181,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                                //{ FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -1208,6 +1213,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     obj.CostTypeCode(selectedData.Code);
                                     obj.CostTypeName(selectedData.Name);
                                     obj.CostTypeType(selectedData.Type);
+                                    console.log(obj.CostTypeType());
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1235,7 +1241,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                                //{ FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
                                 { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人

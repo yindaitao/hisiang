@@ -1311,7 +1311,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                                //{ FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -1370,7 +1370,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                                //{ FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
                                 { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
