@@ -2801,13 +2801,25 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                             if (Common.Utilities.isEmpty(self.Cash.Currency()) && !Common.Utilities.isEmpty(selectedData.Currency)) {
                                                 self.Cash.Currency(selectedData.Currency);
                                             }
-                                            if (!Common.Utilities.isEmpty(selectedData.Remarks)) {
-                                                if (Common.Utilities.isEmpty(self.Cash.Remarks())) {
-                                                    self.Cash.Remarks(selectedData.Remarks + ";");
-                                                } else {
-                                                    self.Cash.Remarks(self.Cash.Remarks() + "" + selectedData.Remarks + ";");
+
+                                            if (selectedData.ObjType !== 'BusinessTravel') {
+                                                if (!Common.Utilities.isEmpty(selectedData.Remarks)) {
+                                                    if (Common.Utilities.isEmpty(self.Cash.Remarks())) {
+                                                        self.Cash.Remarks(selectedData.Remarks + ";");
+                                                    } else {
+                                                        self.Cash.Remarks(self.Cash.Remarks() + "" + selectedData.Remarks + ";");
+                                                    }
+                                                }
+                                            } else {
+                                                if (!Common.Utilities.isEmpty(selectedData.Remarks)) {
+                                                    if (Common.Utilities.isEmpty(self.Cash.OtherTip())) {
+                                                        self.Cash.OtherTip(selectedData.Remarks + ";");
+                                                    } else {
+                                                        self.Cash.OtherTip(self.Cash.OtherTip() + "" + selectedData.Remarks + ";");
+                                                    }
                                                 }
                                             }
+
                                             if (!Common.Utilities.isEmpty(selectedData.OtherTip)) {
                                                 if (Common.Utilities.isEmpty(self.Cash.OtherTip())) {
                                                     self.Cash.OtherTip(selectedData.OtherTip + ";");
@@ -2815,6 +2827,7 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                                     self.Cash.OtherTip(self.Cash.OtherTip() + "" + selectedData.OtherTip + ";");
                                                 }
                                             }
+                                            
                                         });
                                     },
                                     noSelectedValueCallBack: function () {
