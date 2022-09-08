@@ -193,6 +193,16 @@ define(['Enumerator', 'PePrePaymentModel', 'WriteOffForPePrePaymentModel', 'Jour
                                 baseObject: value
                             };
                             break;
+                        case "收款单":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "Collection",
+                                BusinessObjectType: requirejs("CollectionViewModel"),
+                                html: "Views/Collection/Collection.html",
+                                baseObject: value
+                            };
+                            break;
 
                         default:
                     }
