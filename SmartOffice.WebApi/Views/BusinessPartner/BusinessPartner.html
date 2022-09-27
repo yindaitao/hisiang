@@ -19,7 +19,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:NewContractEvent,enable:isSave()===false">添加合同</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:NewContractEvent,enable:isSave()===false">添加合同</button>-->
                             </div>
                         </div>
                         <hr>
@@ -257,7 +257,9 @@
                                                                         <th width="50" data-field="DocEntry">编号</th>
                                                                         <th width="100" data-field="ContractCode">合同编号</th>
                                                                         <th width="120" data-field="ContractName">合同名称</th>
-                                                                        <th width="240" data-field="RegDate">合同签订时间</th>
+                                                                        <th width="150" data-field="RegDate">合同签订时间</th>
+                                                                        <th width="150" data-field="StartDate">合同开始时间</th>
+                                                                        <th width="150" data-field="EndDate">合同结束时间</th>
                                                                         <th width="100" data-field="ContractStatus" data-emtype="Yes" data-emname="emContractStatus">合同状态</th>
 
                                                                     </tr>
@@ -269,10 +271,13 @@
                                                                         <td width="50">
                                                                             <a href="#" data-bind="text:DocEntry,click:$parent.showContractListDetail"></a>
                                                                         </td>
-
-                                                                        <td width="100" data-bind="text:ContractCode"></td>
+                                                                        <td width="100">
+                                                                            <a href="#" data-bind="text:ContractCode,click:$parent.showContractListDetail"></a>
+                                                                        </td>
                                                                         <td width="120" data-bind="text:ContractName"></td>
-                                                                        <td width="240" data-bind="text:RegDate"></td>
+                                                                        <td width="150" data-bind="text:RegDate"></td>
+                                                                        <td width="150" data-bind="text:StartDate"></td>
+                                                                        <td width="150" data-bind="text:EndDate"></td>
                                                                         <td width="100">
                                                                             <select disabled class="form-control input-xs"
                                                                                     data-bind="options:Enumerator.emContractStatus,optionsText:'Name',optionsValue:'Code',value:ContractStatus" />
