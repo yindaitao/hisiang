@@ -123,16 +123,26 @@ namespace MagicBox.BusinessLogic
         {
             var manager = new MenuManager();
             var cri = new Criteria();
-            var con = cri.Conditions.New();
-            con.BracketOpenNum = 1;
-            con.FieldName = "CompanyId";
-            con.Operation = emOperateSymbol.IS_NULL;
-            con.Relationship = Relationship.OR;
-            con = cri.Conditions.New();
-            con.FieldName = "CompanyId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = companyId;
-            con.BracketCloseNum = 1;
+            if (companyId == "All")
+            {
+                //var con = cri.Conditions.New();
+                ////con.BracketOpenNum = 1;
+                ////con.FieldName = "CompanyId";
+                ////con.Operation = emOperateSymbol.IS_NULL;
+                ////con.Relationship = Relationship.OR;
+                ////con = cri.Conditions.New();
+                //con.FieldName = "CompanyId";
+                //con.Operation = emOperateSymbol.EQUAL;
+                //con.ConditionValue = companyId;
+                ////con.BracketCloseNum = 1;
+            }
+            else
+            {
+                var con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = companyId;
+            }
             var treeMenuList = manager.GetTreeMenu(null, "-1", cri.Conditions);
             var treeList = GetUserMenuAuth(treeMenuList, null, UserId);
             return treeList;
