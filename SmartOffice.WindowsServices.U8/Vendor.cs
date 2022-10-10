@@ -101,7 +101,7 @@ namespace SmartOffice.WindowsServices.U8
                         xml.SelectSingleNode("//vendor/name").InnerText = "OA" + BP.BPName;//名称
                         xml.SelectSingleNode("//vendor/abbrname").InnerText = BP.ShortName;//简称
 
-                        var resultXml = WebApiMethod.PostMethod(uss.URL, xml.OuterXml, "application/xml", false);
+                        var resultXml = WebApiMethod.PostMethod(uss.URL, xml.OuterXml, "application/xml");
                         xml = new XmlDocument();
                         xml.LoadXml(resultXml);
                         var rntCode = xml.SelectSingleNode("//ufinterface/item").Attributes["succeed"].Value;

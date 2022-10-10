@@ -135,7 +135,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("EmployeeName"); }
             set { this.SetPropertyValue<System.String>("EmployeeName", value); }
         }
-        
+
+        /// <summary>
+        /// 员工
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "CompanyId", LeftField = "EmployeeId", RightField = "EmployeeId")]
+        public System.String CompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
+        }
+
         /// <summary>
         /// 部门编码
         /// </summary>

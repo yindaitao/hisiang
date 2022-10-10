@@ -95,8 +95,8 @@ define(['Enumerator', 'SalarySolutionModel', 'SalarySolutionViewModel'],
                     type: "Search",
                     Parameter: {
                         Conditions: [
-                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: '-1', Relationship: "OR" },
-                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: '-2', Relationship: "AND" }
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: '1', Relationship: "OR" },
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: '2', Relationship: "AND" }
                         ]
                     }
                 };
