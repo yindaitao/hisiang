@@ -22,7 +22,7 @@
                         <div class="row">
                             <div class="row">
                                 <div class="col-sm-10 col-sm-offset-1 text-right">
-                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                    <!--<my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:User.IsFinance,
                                                           bindTitle:'财务用户'"></my-inputcheckbox>
@@ -35,7 +35,7 @@
                                     <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:User.IsCFO,
-                                                          bindTitle:'财务总监'"></my-inputcheckbox>
+                                                          bindTitle:'财务总监'"></my-inputcheckbox>-->
 
                                     <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
@@ -45,18 +45,18 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-2 col-sm-offset-1">
-                                    <label class="control-label" for="inputUserName">英文名称</label>
+                                    <label class="control-label" for="inputUserName">账号</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input class="form-control  input-xs" type="text" placeholder="英文名称" required data-bind="value:User.UserCode,valueUpdate:'afterkeydown',enable:User.UIStatus()==='New'" />
+                                    <input class="form-control  input-xs" type="text" placeholder="账号" required data-bind="value:User.UserCode,valueUpdate:'afterkeydown',enable:User.UIStatus()==='New'" />
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2 col-sm-offset-1">
-                                    <label class="control-label">中文名称</label>
+                                    <label class="control-label">名称</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control input-xs" placeholder="中文名称" data-bind="value:User.UserName,valueUpdate:'afterkeydown'" />
+                                    <input type="text" class="form-control input-xs" placeholder="名称" data-bind="value:User.UserName,valueUpdate:'afterkeydown'" />
                                 </div>
                             </div>
 
