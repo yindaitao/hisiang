@@ -96,7 +96,7 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("api/AttendanceRecord/PostFileCheckUserInfo_Yafit")]
-        public async Task<WebApiResponse> PostFileCheckUserInfo_Yafit()
+        public async Task<WebApiResponse> PostFileCheckUserInfo_Yafit(string month)
         {
             #region check
             // Check if the request contains multipart/form-data.
@@ -132,7 +132,7 @@ namespace SmartOffice.Controllers
                         newFileName = fileInfo.Name
                     });
                     var manager = new AttendanceRecordManager();
-                    var list = manager.ParserExcelData_Yafit(fileInfo.FullName, CurrentUserId);// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
+                    var list = manager.ParserExcelData_Yafit(fileInfo.FullName, CurrentUserId, month, null, 4);// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
                     return new WebApiResponse()
                     {
                         RecordCount = 1,

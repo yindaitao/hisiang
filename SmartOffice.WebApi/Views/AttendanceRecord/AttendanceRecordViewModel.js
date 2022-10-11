@@ -72,6 +72,13 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
             //ViewModel初始化
             self.initialize = function () {
                 try {
+
+                    //gridView 初始化
+                    self.AttendanceRecordGridView.initializer({
+                        objectName: "AttendanceRecordGridView",
+                        tableId: self.modelId + "-gridview"
+                    });
+
                     //gridView 加载数据状态
                     ko.computed(function () {
                         var State = self.AttendanceRecordGridView.loading();
@@ -81,24 +88,14 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                             app.loading(true);
                     });
 
-                    //gridView 初始化
-                    self.AttendanceRecordGridView.initializer({
-                        objectName: "AttendanceRecordGridView",
-                        tableId: self.modelId + "-gridview"
-                    });
-
                     self.AttendanceRecord.SelectOrgName(app.user.companyname());
                     self.AttendanceRecord.SelectOrgCode(app.user.company());
                     self.AttendanceRecord.SelectOrgType('Branch');
 
-                    $($('#' + self.modelId + '-upload2').children().get(0)).removeClass('btn-xs').addClass('btn-sm');
-
                     //获取模板下载路径
                     Common.Utilities.ajax("api/AttendanceRecord/GetImportTemplatePath", {}, function (response) {
                         self.ImportTemplatePath(response);
-                    }, function (error) {
-
-                    });
+                    }, function (error) { });
 
                 } catch (e) {
                     app.message(e);
@@ -607,6 +604,8 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
             //导入成功事件
             {
                 self.ImportSuccessEvent = function (file, value) {
+                    self.isFirst(false);
+                    self.importAR(false);
                     if (file.RecordCount > 0) {
                         toastr.success("导入成功");
                         self.AttendanceRecordGridView.refresh();

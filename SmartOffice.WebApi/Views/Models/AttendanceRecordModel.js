@@ -1415,7 +1415,22 @@ define([], function () {
 					}
 				}
 			}, self.EmployeeId);
-			
+
+			//工号
+			self.EmployeeName = ko.observable(entity.EmployeeName);
+			self.EmployeeName.subscribe(function (oldValue) {
+				//todo
+			}, self.EmployeeName, "beforeChange");
+			self.EmployeeName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EmployeeName);
+
 			//记账公司编号
 			self.InvCompanyId = ko.observable(entity.InvCompanyId);
 			self.InvCompanyId.subscribe(function (oldValue) {

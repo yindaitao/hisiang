@@ -45,7 +45,12 @@ namespace SmartOffice.Models
         /// 工号
         /// </summary>
         System.String  EmployeeId { get; set; }
-        
+
+        /// <summary>
+        /// 员工
+        /// </summary>
+        System.String EmployeeName { get; set; }
+
         /// <summary>
         /// 记账公司编号
         /// </summary>

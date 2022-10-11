@@ -211,13 +211,23 @@ namespace SmartOffice.Models
         /// <summary>
         /// 工号
         /// </summary>
-        [PropertyMapping(FieldName = "EmployeeId", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeId", LeftField = "UserId", RightField = "UserId")]
+        [PropertyMapping(FieldName = "EmployeeId", DbType = typeof(String))]
         public System.String EmployeeId
         {
             get { return this.GetPropertyValue<System.String>("EmployeeId"); }
             set { this.SetPropertyValue<System.String>("EmployeeId", value); }
         }
-        
+
+        /// <summary>
+        /// 员工
+        /// </summary>
+        [PropertyMapping(FieldName = "EmployeeName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeeId", RightField = "EmployeeId")]
+        public System.String EmployeeName
+        {
+            get { return this.GetPropertyValue<System.String>("EmployeeName"); }
+            set { this.SetPropertyValue<System.String>("EmployeeName", value); }
+        }
+
         /// <summary>
         /// 记账公司编号
         /// </summary>

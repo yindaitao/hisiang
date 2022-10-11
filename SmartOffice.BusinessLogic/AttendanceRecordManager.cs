@@ -1167,13 +1167,17 @@ namespace SmartOffice.BusinessLogic
                     {
                         //前4行是标题不解析，直接跳过
 
-                        if (row.RowIndex < startRow) continue;
+                        if (row.RowIndex <= startRow) continue;
+                        var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
+                        var BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        if (string.IsNullOrEmpty(BaseCode)) break;
                         #region 解析列数据
                         var impo = new AttendanceRecord();
                         var rowNum = row.RowIndex.InnerText;
                         #region 用户名称:Col-B
-                        var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
-                        var BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        if (string.IsNullOrEmpty(BaseCode)) break;
                         impo.UserName = BaseCode;
                         //验证名称，只要有一个不符合就不让导入
                         cri = new Criteria();
@@ -1195,7 +1199,9 @@ namespace SmartOffice.BusinessLogic
                         {
                             throw new Exception("数据异常:UserId为空");
                         }
-                        impo.EmployeeId = ret.BusinessObjects.FirstOrDefault().EmployeeId;
+                        var emp = ret.BusinessObjects.FirstOrDefault();
+                        impo.EmployeeId = emp.EmployeeId;
+                        impo.UserId = emp.UserId != null ? emp.UserId.Value : -11;
                         #endregion
                         #region 考勤年月:Col-B
                         DateTime _ARDate;

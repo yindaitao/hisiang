@@ -160,6 +160,10 @@ var myFileUploadViewModel = function (params) {
                 if (params.uploadOptions && params.uploadOptions.url) {
                     postURL = params.uploadOptions.url;
                 }
+                if (typeof self.uploadPath === "function") {
+                    postURL = postURL();
+                }
+
                 $.ajax({
                     url: postURL,
                     type: "POST",

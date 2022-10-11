@@ -223,7 +223,7 @@ namespace SmartOffice.BusinessLogic.Common.OpenXMl
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        internal static decimal ConvertToDecimal(string value)
+        internal static decimal ConvertToDecimal(string value, int decimals = 2)
         {
             decimal result = 0;
             try
@@ -234,7 +234,7 @@ namespace SmartOffice.BusinessLogic.Common.OpenXMl
             {
                 result = decimal.Parse(value, System.Globalization.NumberStyles.Float);
             }
-            return result;
+            return Math.Round(result, decimals);
         }
 
         /// <summary>
