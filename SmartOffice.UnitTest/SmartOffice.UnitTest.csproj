@@ -39,6 +39,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="MagicBox.BusinessLogic">
+      <HintPath>..\Dlls\MagicBox.BusinessLogic.dll</HintPath>
+    </Reference>
     <Reference Include="MagicBox.Common">
       <HintPath>..\Dlls\MagicBox.Common.dll</HintPath>
     </Reference>
@@ -57,6 +60,7 @@
   <ItemGroup>
     <Compile Include="AlertHandlingTests.cs" />
     <Compile Include="AliInvoiceServiceTests.cs" />
+    <Compile Include="AttendanceRecordManagerTests.cs" />
     <Compile Include="BaiduInvoiceServiceTests.cs" />
     <Compile Include="ConvertExTests.cs" />
     <Compile Include="UnitTest1.cs" />
@@ -75,9 +79,17 @@
       <Project>{2A95B34C-E43B-42F7-A49B-A1F27F4CDB36}</Project>
       <Name>MagicBox.InvoiceParserSerivces</Name>
     </ProjectReference>
+    <ProjectReference Include="..\SmartOffice.BusinessLogic\SmartOffice.BusinessLogic.csproj">
+      <Project>{C9C39B16-E192-4894-9392-3EBDCEA99E03}</Project>
+      <Name>SmartOffice.BusinessLogic</Name>
+    </ProjectReference>
     <ProjectReference Include="..\SmartOffice.ExternalApproveServices\SmartOffice.ExternalApproveServices.csproj">
       <Project>{2ca8c652-5ce0-4477-bb86-5f5e261cc1bc}</Project>
       <Name>SmartOffice.ExternalApproveServices</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SmartOffice.Models\SmartOffice.Models.csproj">
+      <Project>{F706A2F5-DE13-4519-ABC5-7C2842CE2252}</Project>
+      <Name>SmartOffice.Models</Name>
     </ProjectReference>
     <ProjectReference Include="..\SmartOffice.WindowsServices.Alert\SmartOffice.WindowsServices.Alert.csproj">
       <Project>{481F03FF-2A81-4386-9251-9DBAF2E8F938}</Project>

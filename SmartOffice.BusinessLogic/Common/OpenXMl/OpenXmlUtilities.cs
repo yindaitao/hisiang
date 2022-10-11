@@ -178,7 +178,8 @@ namespace SmartOffice.BusinessLogic.Common.OpenXMl
         internal static string GetCellValue(WorkbookPart wbPart, Cell theCell)
         {
             if (theCell == null) return null;
-            string value = theCell.InnerText;
+            if (theCell.CellValue == null) return null;
+            string value = theCell.CellValue.InnerText;
             if (theCell.DataType != null)
             {
                 switch (theCell.DataType.Value)
@@ -216,6 +217,40 @@ namespace SmartOffice.BusinessLogic.Common.OpenXMl
             }
             return value;
         }
+
+        /// <summary>
+        /// 数字类型转换
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        internal static decimal ConvertToDecimal(string value)
+        {
+            decimal result = 0;
+            try
+            {
+                result = Convert.ToDecimal(string.IsNullOrEmpty(value) ? "0" : value);
+            }
+            catch
+            {
+                result = decimal.Parse(value, System.Globalization.NumberStyles.Float);
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// 获取单元格的公式
+        /// </summary>
+        /// <param name="wbPart"></param>
+        /// <param name="theCell"></param>
+        /// <returns></returns>
+        internal static string GetCellFormula(WorkbookPart wbPart, Cell theCell)
+        {
+            if (theCell == null) return null;
+            if (theCell.CellValue == null) return null;
+            string value = theCell.CellFormula.InnerText;
+            return value;
+        }
+
 
 
         /// <summary>

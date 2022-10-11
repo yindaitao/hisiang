@@ -1985,6 +1985,456 @@ define([], function () {
 					}
 				}
 			}, self.SelectDate);
+			
+			//考勤参数1
+			self.ref1 = ko.observable(entity.ref1);
+			self.ref1.subscribe(function (oldValue) {
+				//todo
+			}, self.ref1, "beforeChange");
+			self.ref1.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref1);
+			
+			//考勤参数2
+			self.ref2 = ko.observable(entity.ref2);
+			self.ref2.subscribe(function (oldValue) {
+				//todo
+			}, self.ref2, "beforeChange");
+			self.ref2.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref2);
+			
+			//考勤参数3
+			self.ref3 = ko.observable(entity.ref3);
+			self.ref3.subscribe(function (oldValue) {
+				//todo
+			}, self.ref3, "beforeChange");
+			self.ref3.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref3);
+			
+			//考勤参数4
+			self.ref4 = ko.observable(entity.ref4);
+			self.ref4.subscribe(function (oldValue) {
+				//todo
+			}, self.ref4, "beforeChange");
+			self.ref4.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref4);
+			
+			//考勤参数5
+			self.ref5 = ko.observable(entity.ref5);
+			self.ref5.subscribe(function (oldValue) {
+				//todo
+			}, self.ref5, "beforeChange");
+			self.ref5.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref5);
+			
+			//考勤参数6
+			self.ref6 = ko.observable(entity.ref6);
+			self.ref6.subscribe(function (oldValue) {
+				//todo
+			}, self.ref6, "beforeChange");
+			self.ref6.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref6);
+			
+			//考勤参数7
+			self.ref7 = ko.observable(entity.ref7);
+			self.ref7.subscribe(function (oldValue) {
+				//todo
+			}, self.ref7, "beforeChange");
+			self.ref7.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref7);
+			
+			//考勤参数8
+			self.ref8 = ko.observable(entity.ref8);
+			self.ref8.subscribe(function (oldValue) {
+				//todo
+			}, self.ref8, "beforeChange");
+			self.ref8.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref8);
+			
+			//考勤参数9
+			self.ref9 = ko.observable(entity.ref9);
+			self.ref9.subscribe(function (oldValue) {
+				//todo
+			}, self.ref9, "beforeChange");
+			self.ref9.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref9);
+			
+			//考勤参数10
+			self.ref10 = ko.observable(entity.ref10);
+			self.ref10.subscribe(function (oldValue) {
+				//todo
+			}, self.ref10, "beforeChange");
+			self.ref10.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref10);
+			
+			//考勤参数11
+			self.ref11 = ko.observable(entity.ref11);
+			self.ref11.subscribe(function (oldValue) {
+				//todo
+			}, self.ref11, "beforeChange");
+			self.ref11.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref11);
+			
+			//考勤参数12
+			self.ref12 = ko.observable(entity.ref12);
+			self.ref12.subscribe(function (oldValue) {
+				//todo
+			}, self.ref12, "beforeChange");
+			self.ref12.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref12);
+			
+			//考勤参数13
+			self.ref13 = ko.observable(entity.ref13);
+			self.ref13.subscribe(function (oldValue) {
+				//todo
+			}, self.ref13, "beforeChange");
+			self.ref13.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref13);
+			
+			//考勤参数14
+			self.ref14 = ko.observable(entity.ref14);
+			self.ref14.subscribe(function (oldValue) {
+				//todo
+			}, self.ref14, "beforeChange");
+			self.ref14.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref14);
+			
+			//考勤参数15
+			self.ref15 = ko.observable(entity.ref15);
+			self.ref15.subscribe(function (oldValue) {
+				//todo
+			}, self.ref15, "beforeChange");
+			self.ref15.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref15);
+			
+			//考勤参数16
+			self.ref16 = ko.observable(entity.ref16);
+			self.ref16.subscribe(function (oldValue) {
+				//todo
+			}, self.ref16, "beforeChange");
+			self.ref16.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref16);
+			
+			//考勤参数17
+			self.ref17 = ko.observable(entity.ref17);
+			self.ref17.subscribe(function (oldValue) {
+				//todo
+			}, self.ref17, "beforeChange");
+			self.ref17.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref17);
+			
+			//考勤参数18
+			self.ref18 = ko.observable(entity.ref18);
+			self.ref18.subscribe(function (oldValue) {
+				//todo
+			}, self.ref18, "beforeChange");
+			self.ref18.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref18);
+			
+			//考勤参数19
+			self.ref19 = ko.observable(entity.ref19);
+			self.ref19.subscribe(function (oldValue) {
+				//todo
+			}, self.ref19, "beforeChange");
+			self.ref19.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref19);
+			
+			//考勤参数20
+			self.ref20 = ko.observable(entity.ref20);
+			self.ref20.subscribe(function (oldValue) {
+				//todo
+			}, self.ref20, "beforeChange");
+			self.ref20.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref20);
+			
+			//考勤参数21
+			self.ref21 = ko.observable(entity.ref21);
+			self.ref21.subscribe(function (oldValue) {
+				//todo
+			}, self.ref21, "beforeChange");
+			self.ref21.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref21);
+			
+			//考勤参数22
+			self.ref22 = ko.observable(entity.ref22);
+			self.ref22.subscribe(function (oldValue) {
+				//todo
+			}, self.ref22, "beforeChange");
+			self.ref22.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref22);
+			
+			//考勤参数23
+			self.ref23 = ko.observable(entity.ref23);
+			self.ref23.subscribe(function (oldValue) {
+				//todo
+			}, self.ref23, "beforeChange");
+			self.ref23.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref23);
+			
+			//考勤参数24
+			self.ref24 = ko.observable(entity.ref24);
+			self.ref24.subscribe(function (oldValue) {
+				//todo
+			}, self.ref24, "beforeChange");
+			self.ref24.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref24);
+			
+			//考勤参数25
+			self.ref25 = ko.observable(entity.ref25);
+			self.ref25.subscribe(function (oldValue) {
+				//todo
+			}, self.ref25, "beforeChange");
+			self.ref25.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref25);
+			
+			//考勤参数26
+			self.ref26 = ko.observable(entity.ref26);
+			self.ref26.subscribe(function (oldValue) {
+				//todo
+			}, self.ref26, "beforeChange");
+			self.ref26.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref26);
+			
+			//考勤参数27
+			self.ref27 = ko.observable(entity.ref27);
+			self.ref27.subscribe(function (oldValue) {
+				//todo
+			}, self.ref27, "beforeChange");
+			self.ref27.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref27);
+			
+			//考勤参数28
+			self.ref28 = ko.observable(entity.ref28);
+			self.ref28.subscribe(function (oldValue) {
+				//todo
+			}, self.ref28, "beforeChange");
+			self.ref28.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref28);
+			
+			//考勤参数29
+			self.ref29 = ko.observable(entity.ref29);
+			self.ref29.subscribe(function (oldValue) {
+				//todo
+			}, self.ref29, "beforeChange");
+			self.ref29.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref29);
+			
+			//考勤参数30
+			self.ref30 = ko.observable(entity.ref30);
+			self.ref30.subscribe(function (oldValue) {
+				//todo
+			}, self.ref30, "beforeChange");
+			self.ref30.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ref30);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

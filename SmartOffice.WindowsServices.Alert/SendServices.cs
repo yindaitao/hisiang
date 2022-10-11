@@ -287,7 +287,7 @@ namespace SmartOffice.WindowsServices.Alert
         {
             var requestJson = JsonConvert.SerializeObject(entity);
             Logger.Writer($"===============================================================\r\n推送内容：\r\n" + requestJson);
-            var resultJson = WebApiMethod.PostMethod(SOUrl + "/api/MessageRecords/SendAlertMessage", requestJson, "application/json", true);
+            var resultJson = WebApiMethod.PostMethod(SOUrl + "/api/MessageRecords/SendAlertMessage", requestJson, true, "application/json");
             Logger.Writer($"OA操作结果\r\n{resultJson}\r\n===============================================================");
 
             var result = JsonConvert.DeserializeObject<WebApiResponse>(resultJson);

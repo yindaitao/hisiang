@@ -21,6 +21,10 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
             //Model
             var myModel = new AttendanceRecordModel();
 
+            //首次登陆
+            self.isFirst = ko.observable(true);
+            self.importAR = ko.observable(true);
+
             //列表
             self.AttendanceRecordGridView = new MagicBox.GridView();
 
@@ -41,6 +45,14 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
             //批量导入模板路径
             self.ImportTemplatePath = ko.observable('');
 
+            self.showImportAREvent = function () {
+                self.isFirst(false);
+                self.importAR(true);
+            };
+            self.showSearchAREvent = function () {
+                self.isFirst(false);
+                self.importAR(false);
+            };
             //通用查询条件
             self.Conditions = [];
 

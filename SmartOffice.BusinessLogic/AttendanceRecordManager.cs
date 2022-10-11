@@ -1146,56 +1146,42 @@ namespace SmartOffice.BusinessLogic
         /// <param name="strFileName"></param>
         /// <param name="CurrentUserId"></param>
         /// <returns></returns>
-        public List<AttendanceRecord> ParserExcelData_Yafit(String strFileName, int CurrentUserId)
+        public List<AttendanceRecord> ParserExcelData_Yafit(String strFileName, int CurrentUserId, string YearMonth = "", string sheetName = null, int startRow = 1)
         {
             var parser = new BusinessObjectParser();
             var cri = new Criteria();
             var con = cri.Conditions.New();
-            var _tab = new List<AttendanceRecord>();
+            var ARlist = new List<AttendanceRecord>();
             var user = UserManager.GetUser(CurrentUserId);
             #region 解析
             using (SpreadsheetDocument doc = SpreadsheetDocument.Open(strFileName, false))
             {
-                Sheet sheet1 = doc.WorkbookPart.Workbook.Descendants<Sheet>().First();
+                Sheet sheet1 = sheetName == null ? doc.WorkbookPart.Workbook.Descendants<Sheet>().First() : doc.WorkbookPart.Workbook.Descendants<Sheet>().Where(key => key.Name == sheetName).FirstOrDefault();
                 WorksheetPart wsp = (WorksheetPart)doc.WorkbookPart.GetPartById(sheet1.Id);
                 Worksheet wsheet = wsp.Worksheet;
 
                 #region 解析数据
                 try
                 {
-                    string YearMonth = "";
                     foreach (Row row in wsheet.Descendants<Row>())
                     {
                         //前4行是标题不解析，直接跳过
-                        #region 考勤年月:Row 1
-                        if (row.RowIndex == 1)
-                        {
-                            var YMCell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
-                            string DateTongji = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, YMCell);
-                            string DateBegin = DateTongji.Substring(DateTongji.IndexOf("：") + 1, 10);
-                            string DateEnd = DateTongji.Substring(DateTongji.IndexOf("至") + 2);
-                            YearMonth = DateEnd.Substring(0, 7);
-                            if (string.IsNullOrEmpty(YearMonth))
-                            {
-                                throw new Exception("【考勤年月】不能为空！行号：" + row.RowIndex);
-                            }
-                        }
-                        #endregion
-                        if (row.RowIndex <= 4) continue;
+
+                        if (row.RowIndex < startRow) continue;
                         #region 解析列数据
                         var impo = new AttendanceRecord();
                         var rowNum = row.RowIndex.InnerText;
-                        #region 用户名称:Col-A
-                        var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                        #region 用户名称:Col-B
+                        var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
                         var BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         impo.UserName = BaseCode;
                         //验证名称，只要有一个不符合就不让导入
                         cri = new Criteria();
                         con = cri.Conditions.New();
-                        con.FieldName = "UserName";
+                        con.FieldName = "EmployeeName";
                         con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = impo.UserName;
-                        var ret = parser.Search<User>(cri);
+                        con.ConditionValue = impo.UserName.Trim();
+                        var ret = parser.Search<IEmployee>(cri);
                         if (!ret.ResultFlag)
                         {
                             throw new Exception("异常:" + ret.ResultMessage.ToString());
@@ -1209,10 +1195,9 @@ namespace SmartOffice.BusinessLogic
                         {
                             throw new Exception("数据异常:UserId为空");
                         }
-                        impo.UserId = ret.BusinessObjects.FirstOrDefault().UserId;
+                        impo.EmployeeId = ret.BusinessObjects.FirstOrDefault().EmployeeId;
                         #endregion
                         #region 考勤年月:Col-B
-
                         DateTime _ARDate;
                         try
                         {
@@ -1224,109 +1209,72 @@ namespace SmartOffice.BusinessLogic
                         }
                         impo.ARDate = _ARDate.ToString("yyyy-MM");
                         #endregion
-                        #region 请病假时:Col-X
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "X" + row.RowIndex).FirstOrDefault();
-                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //if (string.IsNullOrEmpty(BaseCode))
-                        //{
-                        //    throw new Exception("【项目名】不能为空！行号：" + rowNum);
-                        //}
-                        impo.SickLeave = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                        #endregion
-                        #region 请事假值:Col-W
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "W" + row.RowIndex).FirstOrDefault();
-                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.PersonalLeave = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                        #endregion
-                        #region 旷工次数:Col-T
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "T" + row.RowIndex).FirstOrDefault();
-                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //if (string.IsNullOrEmpty(BaseCode))
-                        //{
-                        //    throw new Exception("【执行人】不能为空！行号：" + rowNum);
-                        //}
-                        impo.Absence = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                        #endregion
-                        #region 迟到次数:Col-L
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "L" + row.RowIndex).FirstOrDefault();
-                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //if (string.IsNullOrEmpty(BaseCode))
-                        //{
-                        //    throw new Exception("【执行日期】不能为空！行号：" + rowNum);
-                        //}
-                        impo.Late = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                        #endregion
-                        #region 早退次数:Col-L
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "L" + row.RowIndex).FirstOrDefault();
-                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //if (string.IsNullOrEmpty(BaseCode))
-                        //{
-                        //    throw new Exception("【微博/KOL】不能为空！行号：" + rowNum);
-                        //}
-                        impo.Early = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                        #endregion
-                        #region 出差次数:Col-U
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "U" + row.RowIndex).FirstOrDefault();
-                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.GooutDays = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                        #endregion
-                        #region 应勤天数:Col-I
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "I" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.StandardAttendanceCount = 0;
-                        #endregion
-                        #region 实际天数:Col-H
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "H" + row.RowIndex).FirstOrDefault();
-                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        if (string.IsNullOrEmpty(BaseCode))
-                        {
-                            impo.ActualAttendanceCount = 0;
-                            //throw new Exception("【平台】不能为空！行号：" + rowNum);
-                        }
-                        else
-                        {
-                            impo.ActualAttendanceCount = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                        }
-                        
-                        #endregion
-                        #region 上班延时:Col-K
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "K" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        ////if (string.IsNullOrEmpty(BaseCode))
-                        ////{
-                        ////    throw new Exception("【服务形式】不能为空！行号：" + rowNum);
-                        ////}
-                        //impo.GExtraWorkHours = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                        #endregion
-                        #region 上餐次数:Col-L
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "L" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.GExtraWorkMeal = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                        #endregion
-                        #region 周末加时:Col-AG
+                        #region 应勤天数:Col-AG
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AG" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.RExtraWorkHours = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                        impo.StandardAttendanceCount = OpenXmlUtilities.ConvertToDecimal(BaseCode);
                         #endregion
-                        #region 周餐次数:Col-N
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "N" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.RExtraWorkMeal = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                        #endregion
-                        #region 法定加时:Col-AH
+                        #region 实际天数:Col-AH
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AH" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.HExtraWorkHours = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                        impo.ActualAttendanceCount = OpenXmlUtilities.ConvertToDecimal(BaseCode);
                         #endregion
-                        #region 法餐次数:Col-P
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "P" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.HExtraWorkMeal = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                        #region 旷工次数:Col-AQ
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AQ" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        impo.Absence = OpenXmlUtilities.ConvertToDecimal(BaseCode);
                         #endregion
-                        #region 餐补次数:Col-Q
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "Q" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.Meals = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                        #region 迟到次数:Col-AR
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AR" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        impo.Late = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        #endregion
+                        #region 早退次数:Col-AS
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AS" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        impo.Early = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        #endregion
+                        #region 请事假值:Col-AI
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AI" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        impo.PersonalLeave = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        #endregion
+                        #region 请病假时:Col-AJ
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AJ" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        impo.SickLeave = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        #endregion
+
+
+                        #region 婚假:Col-AK
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AK" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        impo.ref1 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        #endregion
+                        #region 产假:Col-AL
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AL" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        impo.ref2 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        #endregion
+                        #region 丧假:Col-AM
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AM" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        impo.ref3 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        #endregion
+                        #region 年假:Col-AN
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AN" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        impo.ref4 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        #endregion
+                        #region 月中入离职:Col-AQ
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AQ" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        impo.ref5 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        #endregion
+                        #region 缺卡:Col-AP
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AP" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        impo.ref6 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
                         #endregion
                         #endregion
 
@@ -1339,7 +1287,7 @@ namespace SmartOffice.BusinessLogic
                         impo.ARDateYear = _ARDate.ToString("yyyy");
                         impo.ARDateMonth = _ARDate.ToString("MM");
                         #endregion
-                        _tab.Add(impo);
+                        ARlist.Add(impo);
                     }
                 }
                 catch (Exception ex)
@@ -1355,7 +1303,7 @@ namespace SmartOffice.BusinessLogic
             parser.BeginTransaction();
             try
             {
-                foreach (var item in _tab)
+                foreach (var item in ARlist)
                 {
                     var retinfo = parser.Save<AttendanceRecord>(item);
                     if (!retinfo.ResultFlag)
@@ -1371,7 +1319,7 @@ namespace SmartOffice.BusinessLogic
                 throw new Exception("存储数据时发生异常," + ex.Message.ToString());
             }
             #endregion
-            return _tab;
+            return ARlist;
         }
 
         #endregion

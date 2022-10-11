@@ -521,7 +521,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("HExtraWorkMeal"); }
             set { this.SetPropertyValue<System.Decimal?>("HExtraWorkMeal", value); }
         }
-
+        
         /// <summary>
         /// 餐补（次数）
         /// </summary>
@@ -531,17 +531,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("Meals"); }
             set { this.SetPropertyValue<System.Decimal?>("Meals", value); }
         }
-
-        /// <summary>
-        /// 考核评分
-        /// </summary>
-        [PropertyMapping(FieldName = "Assessment", DbType = typeof(Decimal))]
-        public System.Decimal? Assessment
-        {
-            get { return this.GetPropertyValue<System.Decimal?>("Assessment"); }
-            set { this.SetPropertyValue<System.Decimal?>("Assessment", value); }
-        }
-
+        
         /// <summary>
         /// 数据来源
         /// </summary>
@@ -612,7 +602,307 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SelectDate"); }
             set { this.SetPropertyValue<System.String>("SelectDate", value); }
         }
-
+        
+        /// <summary>
+        /// 考勤参数1
+        /// </summary>
+        [PropertyMapping(FieldName = "ref1", DbType = typeof(Decimal))]
+        public System.Decimal? ref1
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref1"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref1", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数2
+        /// </summary>
+        [PropertyMapping(FieldName = "ref2", DbType = typeof(Decimal))]
+        public System.Decimal? ref2
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref2"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref2", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数3
+        /// </summary>
+        [PropertyMapping(FieldName = "ref3", DbType = typeof(Decimal))]
+        public System.Decimal? ref3
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref3"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref3", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数4
+        /// </summary>
+        [PropertyMapping(FieldName = "ref4", DbType = typeof(Decimal))]
+        public System.Decimal? ref4
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref4"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref4", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数5
+        /// </summary>
+        [PropertyMapping(FieldName = "ref5", DbType = typeof(Decimal))]
+        public System.Decimal? ref5
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref5"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref5", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数6
+        /// </summary>
+        [PropertyMapping(FieldName = "ref6", DbType = typeof(Decimal))]
+        public System.Decimal? ref6
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref6"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref6", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数7
+        /// </summary>
+        [PropertyMapping(FieldName = "ref7", DbType = typeof(Decimal))]
+        public System.Decimal? ref7
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref7"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref7", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数8
+        /// </summary>
+        [PropertyMapping(FieldName = "ref8", DbType = typeof(Decimal))]
+        public System.Decimal? ref8
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref8"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref8", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数9
+        /// </summary>
+        [PropertyMapping(FieldName = "ref9", DbType = typeof(Decimal))]
+        public System.Decimal? ref9
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref9"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref9", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数10
+        /// </summary>
+        [PropertyMapping(FieldName = "ref10", DbType = typeof(Decimal))]
+        public System.Decimal? ref10
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref10"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref10", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数11
+        /// </summary>
+        [PropertyMapping(FieldName = "ref11", DbType = typeof(Decimal))]
+        public System.Decimal? ref11
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref11"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref11", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数12
+        /// </summary>
+        [PropertyMapping(FieldName = "ref12", DbType = typeof(Decimal))]
+        public System.Decimal? ref12
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref12"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref12", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数13
+        /// </summary>
+        [PropertyMapping(FieldName = "ref13", DbType = typeof(Decimal))]
+        public System.Decimal? ref13
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref13"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref13", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数14
+        /// </summary>
+        [PropertyMapping(FieldName = "ref14", DbType = typeof(Decimal))]
+        public System.Decimal? ref14
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref14"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref14", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数15
+        /// </summary>
+        [PropertyMapping(FieldName = "ref15", DbType = typeof(Decimal))]
+        public System.Decimal? ref15
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref15"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref15", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数16
+        /// </summary>
+        [PropertyMapping(FieldName = "ref16", DbType = typeof(Decimal))]
+        public System.Decimal? ref16
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref16"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref16", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数17
+        /// </summary>
+        [PropertyMapping(FieldName = "ref17", DbType = typeof(Decimal))]
+        public System.Decimal? ref17
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref17"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref17", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数18
+        /// </summary>
+        [PropertyMapping(FieldName = "ref18", DbType = typeof(Decimal))]
+        public System.Decimal? ref18
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref18"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref18", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数19
+        /// </summary>
+        [PropertyMapping(FieldName = "ref19", DbType = typeof(Decimal))]
+        public System.Decimal? ref19
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref19"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref19", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数20
+        /// </summary>
+        [PropertyMapping(FieldName = "ref20", DbType = typeof(Decimal))]
+        public System.Decimal? ref20
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref20"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref20", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数21
+        /// </summary>
+        [PropertyMapping(FieldName = "ref21", DbType = typeof(Decimal))]
+        public System.Decimal? ref21
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref21"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref21", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数22
+        /// </summary>
+        [PropertyMapping(FieldName = "ref22", DbType = typeof(Decimal))]
+        public System.Decimal? ref22
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref22"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref22", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数23
+        /// </summary>
+        [PropertyMapping(FieldName = "ref23", DbType = typeof(Decimal))]
+        public System.Decimal? ref23
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref23"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref23", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数24
+        /// </summary>
+        [PropertyMapping(FieldName = "ref24", DbType = typeof(Decimal))]
+        public System.Decimal? ref24
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref24"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref24", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数25
+        /// </summary>
+        [PropertyMapping(FieldName = "ref25", DbType = typeof(Decimal))]
+        public System.Decimal? ref25
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref25"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref25", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数26
+        /// </summary>
+        [PropertyMapping(FieldName = "ref26", DbType = typeof(Decimal))]
+        public System.Decimal? ref26
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref26"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref26", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数27
+        /// </summary>
+        [PropertyMapping(FieldName = "ref27", DbType = typeof(Decimal))]
+        public System.Decimal? ref27
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref27"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref27", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数28
+        /// </summary>
+        [PropertyMapping(FieldName = "ref28", DbType = typeof(Decimal))]
+        public System.Decimal? ref28
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref28"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref28", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数29
+        /// </summary>
+        [PropertyMapping(FieldName = "ref29", DbType = typeof(Decimal))]
+        public System.Decimal? ref29
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref29"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref29", value); }
+        }
+        
+        /// <summary>
+        /// 考勤参数30
+        /// </summary>
+        [PropertyMapping(FieldName = "ref30", DbType = typeof(Decimal))]
+        public System.Decimal? ref30
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("ref30"); }
+            set { this.SetPropertyValue<System.Decimal?>("ref30", value); }
+        }
+        
         /// <summary>
         /// UI状态
         /// </summary>

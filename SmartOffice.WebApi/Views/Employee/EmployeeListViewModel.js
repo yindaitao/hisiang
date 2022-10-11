@@ -136,9 +136,6 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                                     response.data[0].UIStatus = "Delete";
                                     console.log(response.data[0]);
                                     Common.Utilities.ajax("api/Employee/Save", ko.toJSON(response.data[0]), function (response) {
-                                        $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
-                                            postData: initParams([])
-                                        }).trigger("reloadGrid");
                                         app.message("删除成功！");
                                         app.loading(false);
                                     }, function (error) {
@@ -153,13 +150,6 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            };
-
-            //刷新
-            self.refreshEvent1 = function () {
-                $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
-                    postData: initParams([])
-                }).trigger("reloadGrid");
             };
 
             //添加事件
@@ -187,36 +177,25 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    var fieldName = columnName.Code;
-                    var Conditions = self.Conditions;
-                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
-                        Conditions;
-                    } else {
-                        var thCond = { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCond);
+                    var conds = [];
+                    if (!Common.Utilities.isEmpty(fieldValue)) {
+                        if (Common.Utilities.isEmpty(columnName.Code)) {
+                            app.message("请选择查询依据的字段名称");
+                            return;
+                        }
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
-                        postData: initParams(Conditions)
-                    }).trigger("reloadGrid");
-                    //var conds = [];
-                    //if (!Common.Utilities.isEmpty(fieldValue)) {
-                    //    if (Common.Utilities.isEmpty(columnName.Code)) {
-                    //        app.message("请选择查询依据的字段名称");
-                    //        return;
-                    //    }
-                    //    conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                    //}
-                    //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                    ////gridView 加载数据
-                    //self.EmployeeListGridView.dataLoading({
-                    //    url: "api/Employee/GetRecords",
-                    //    model: myEmployeeModel.Employee,
-                    //    models: self.EmployeeList,
-                    //    data: {
-                    //        LoadChildren: "NoLoad",
-                    //        Conditions: conds,
-                    //    }
-                    //});
+                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    //gridView 加载数据
+                    self.EmployeeListGridView.dataLoading({
+                        url: "api/Employee/GetRecords",
+                        model: myEmployeeModel.Employee,
+                        models: self.EmployeeList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: conds,
+                        }
+                    });
                 } catch (e) {
                     app.message(e);
                 }
@@ -239,9 +218,6 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                         self.Conditions = Common.Utilities.ConnectConditions(self.Conditions, thCondS);
                         self.Conditions = Common.Utilities.ConnectConditions(self.Conditions, thCondE);
                     }
-                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
-                        postData: initParams(Conditions)
-                    }).trigger("reloadGrid");
                 } catch (e) {
                     app.message(e);
                 }
@@ -252,9 +228,6 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
 
-                    $("#" + self.modelId + "-jgridTableBody").jqGrid('setGridParam', {
-                        postData: initParams(cons)
-                    }).trigger("reloadGrid");
 
                     //gridView 加载数据
                     //self.WorkRecordGridView.dataLoading({

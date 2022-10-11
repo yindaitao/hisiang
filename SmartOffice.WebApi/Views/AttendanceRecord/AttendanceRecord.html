@@ -13,240 +13,304 @@
                 </div>
                 <div class="viewform-body">
                     <div class="AttendanceRecord">
+                        <!-- ko if:isFirst() === true -->
+                        <div class="row" style=" margin:20% auto;">
+                            <div class="row">
+                                <p class="text-center">
+                                    <a href="javascript:void(0);" data-bind="attr:{href:ImportTemplatePath()}">下载批量导入模板</a>
+                                </p>
+                            </div>
+                            <div class="row"><p></p></div>
+                            <div class="row"><p></p></div>
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-offset-4">
+                                    <button type="button" class="btn btn-block btn-lg btn-success" data-bind="click:showImportAREvent">导入考勤数据</button>
+                                </div>
+                            </div>
+                            <div class="row"><p></p></div>
+                            <div class="row"><p></p></div>
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-offset-4">
+                                    <button type="button" class="btn btn-block btn-lg" data-bind="click:showSearchAREvent">查询历史数据</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /ko -->
+                        <!-- ko if:isFirst() === false -->
+                        <!-- ko if:importAR() === true -->
+                        <div class="row" style=" margin:20% auto;">
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-offset-4 text-center">
+                                    <h2 class="control-label">请选择考勤月份</h2>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-offset-4">
+                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
+                                                                                 ,bindField:AttendanceRecord.SelectDate
+                                                                                 ,bindSelectType:'Month'
+                                                                                 ,bindTitle:'选择年月'
+                                                                                 ,resetWidth:true">
+                                    </my-inputdatebox>
+                                </div>
+                            </div>
+                            <div class="row"><p></p></div>
+                            <div class="row"><p></p></div>
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-offset-4">
+                                    <!--ko if:app.user.company()==='yafit'-->
+                                    <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2'}"
+                                               params="element:'HtmlStringTemplate-upload2'
+                                                                           ,title:'导入'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,btnClass:'btn-lg'
+                                                                           ,uploadPath:'api/AttendanceRecord/PostFileCheckUserInfo_Yafit'
+                                                                           ,allwaysShow:true
+                                                                           ,successCallback:ImportSuccessEvent">
+                                    </my-upload>
+                                    <!-- /ko -->
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /ko -->
+                        <!-- ko if:importAR() === false -->
                         <div class="row">
-                            <div class="col-sm-9">
-                                <!--<div class="col-sm-1 text-right">
-                                    <div class="row">
-                                        <div class="col-sm-12">
-                                            <label class="control-label">选年/月</label>
+                            <div class="row">
+                                <div class="col-sm-9">
+                                    <!--<div class="col-sm-1 text-right">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <label class="control-label">选年/月</label>
+                                            </div>
                                         </div>
-                                    </div>
-                                </div>-->
-                                <div class="col-sm-3">
-                                    <div class="row">
-                                        <div class="col-sm-5">
-                                            <label class="control-label">选年月</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
+                                    </div>-->
+                                    <div class="col-sm-3">
+                                        <div class="row">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">选年月</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
                                                                                  ,bindField:AttendanceRecord.SelectDate
                                                                                  ,bindSelectType:'Month'
                                                                                  ,bindTitle:'选择年月'
                                                                                  ,resetWidth:true
                                                                                  ,changedEvent:DateInputChange.bind(AttendanceRecord)">
-                                            </my-inputdatebox>
+                                                </my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar',searchEvent:SearchBtnClick,resetWidth:true,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-9">
+                                <div class="col-sm-3 text-right">
                                     <div class="row">
-                                        <div class="col-sm-12">
-                                            <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar',searchEvent:SearchBtnClick,resetWidth:true,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
+                                        <div class="col-sm-8">
+                                            <button type="button" class="btn btn-default btn-sm" data-bind="click:CreateAttendanceRecord">考勤统计</button>
+                                            <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:CreateNullAttendanceRecord">手动维护</button>-->
+                                            <button type="button" class="btn btn-default btn-sm" data-bind="click:SaveBtnClickNew,enable:isSave">保存</button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-sm-3 text-right">
-                                <div class="row">
-                                    <div class="col-sm-8">
-                                        <button type="button" class="btn btn-default btn-sm" data-bind="click:CreateAttendanceRecord">考勤统计</button>
-                                        <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:CreateNullAttendanceRecord">手动维护</button>-->
-                                        <button type="button" class="btn btn-default btn-sm" data-bind="click:SaveBtnClickNew,enable:isSave">保存</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <hr />
-                        <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="AttendanceRecord-gridview">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th width="30">#</th>
-                                            <th width="100" data-field="DataSourceFrom" data-emtype="Yes" data-emname="emDataSourceFrom">数据来源</th>
-                                            <th width="50" data-field="DocStatusClosed">存档</th>
-                                            <th width="80" data-field="IsSendToUser" data-emtype="Yes" data-emname="emYesOrNo">是否发送</th>
-                                            <th width="80" data-field="IsConfirm" data-emtype="Yes" data-emname="emYesOrNo">是否确认</th>
-                                            <th width="100" data-field="UserName">姓名</th>
-                                            <th width="100" data-field="ARDate">年月</th>
-                                            <th width="100" data-field="InvOrganizationName">部门</th>
-                                            <th width="100" data-field="InvCompanyName">记账公司</th>
-                                            <td width="70" data-field="SickLeave">病假(次)</td>
-                                            <th width="70" data-field="PersonalLeave">事假(次)</th>
-                                            <th width="70" data-field="SalaryLeave">带薪假(次)</th>
-                                            <th width="70" data-field="Absence">旷工</th>
-                                            <th width="70" data-field="Late">迟到</th>
-                                            <th width="70" data-field="Early">早退</th>
-                                            <th width="70" data-field="DomesticGooutDays">国内出差天数</th>
-                                            <th width="70" data-field="AbroadGooutDays">国外出差天数</th>
-                                            <th width="70" data-field="GooutDays">总出差天数</th>
-                                            <th width="80" data-field="StandardAttendanceCount">应出勤天数</th>
-                                            <th width="120" data-field="ActualAttendanceCount">实际出勤天数</th>
-                                            <th width="70" data-field="GExtraWorkHours">延时加班(小时)</th>
-                                            <th width="70" data-field="GExtraWorkMeal">延时加班餐补(次数)</th>
-                                            <th width="70" data-field="RExtraWorkHours">公休日加班(小时)</th>
-                                            <th width="70" data-field="RExtraWorkMeal">公休日加班(次数)</th>
-                                            <th width="70" data-field="HExtraWorkHours">节假日加班(小时)</th>
-                                            <th width="70" data-field="HExtraWorkMeal">节假日加班(次数)</th>
-                                            <th width="100" data-field="Meals">餐补(次数)</th>
-                                            <th width="200" data-field="Remarks">备注</th>
-                                            <th width="155">操作</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody data-bind="foreach:AttendanceRecordList">
-                                        <tr>
-                                            <th width="30" data-bind="text:$index()+1"></th>
-                                            <td width="100" data-bind="text:ARDate">
-                                                <select disabled class="form-control input-xs" data-bind="options:Enumerator.emDataSourceFrom,optionsText:'Name',optionsValue:'Code',value:DataSourceFrom" />
-                                            </td>
-                                            <td width="50">
-                                                <!--ko if:DocStatus()==='Open'&&Closed()==='No'-->
-                                                <span>未归档</span>
-                                                <!--/ko-->
-                                                <!--ko if:DocStatus()==='Close'&&Closed()==='Yes'-->
-                                                <span>已归档</span>
-                                                <!--/ko-->
-                                            </td>
-                                            <td width="80" data-bind="text:IsSendToUser">
-                                                <select disabled class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsSendToUser" />
-                                            </td>
-                                            <td width="80" data-bind="text:IsConfirm">
-                                                <select disabled class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsConfirm" />
-                                            </td>
-                                            <td width="100" data-bind="text:UserName">
-                                                <a href="#" data-bind="text:UserName,click:$parent.showDetail"></a>
-                                            </td>
-                                            <td width="100" data-bind="text:ARDate">
-                                                <span type="text" class="input-xs" data-bind="text:ARDate" />
-                                            </td>
-                                            <td width="100" data-bind="text:InvOrganizationName">
-                                                <span type="text" class="input-xs" data-bind="text:InvOrganizationName" />
-                                            </td>
-                                            <td width="100" data-bind="text:InvCompanyName">
-                                                <span type="text" class="input-xs" data-bind="text:InvCompanyName" />
-                                            </td>
-                                            <td width="70" data-bind="text:SickLeave">
-                                                <input class="form-control input-xs" type="text" placeholder="病假" data-bind="value:SickLeave,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="70" data-bind="text:PersonalLeave">
-                                                <input class="form-control input-xs" type="text" placeholder="事假" data-bind="value:PersonalLeave,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="70" data-bind="text:SalaryLeave">
-                                                <input class="form-control input-xs" type="text" placeholder="带薪假" data-bind="value:SalaryLeave,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="70" data-bind="text:Absence">
-                                                <input class="form-control input-xs" type="text" placeholder="旷工" data-bind="value:Absence,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="70" data-bind="text:Late">
-                                                <input class="form-control input-xs" type="text" placeholder="迟到" data-bind="value:Late,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="70" data-bind="text:Early">
-                                                <input class="form-control input-xs" type="text" placeholder="早退" data-bind="value:Early,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="70" data-bind="text:DomesticGooutDays">
-                                                <input class="form-control input-xs" type="text" placeholder="国内出差天数" data-bind="value:DomesticGooutDays,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="70" data-bind="text:AbroadGooutDays">
-                                                <input class="form-control input-xs" type="text" placeholder="国外出差天数" data-bind="value:AbroadGooutDays,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="70" data-bind="text:GooutDays">
-                                                <input class="form-control input-xs" type="text" placeholder="总出差天数" data-bind="value:GooutDays,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="80" data-bind="text:StandardAttendanceCount">
-                                                <input class="form-control input-xs" type="text" placeholder="应出勤天" data-bind="value:StandardAttendanceCount,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="120" data-bind="text:ActualAttendanceCount">
-                                                <input class="form-control input-xs" type="text" placeholder="实际出勤" data-bind="value:ActualAttendanceCount,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="120" data-bind="text:GExtraWorkHours">
-                                                <input class="form-control input-xs" type="text" placeholder="延时加班(小时)" data-bind="value:GExtraWorkHours,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="120" data-bind="text:GExtraWorkMeal">
-                                                <input class="form-control input-xs" type="text" placeholder="延时加班餐补(次数)" data-bind="value:GExtraWorkMeal,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="120" data-bind="text:RExtraWorkHours">
-                                                <input class="form-control input-xs" type="text" placeholder="公休日加班(小时)" data-bind="value:RExtraWorkHours,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="120" data-bind="text:RExtraWorkMeal">
-                                                <input class="form-control input-xs" type="text" placeholder="公休日加班(次数)" data-bind="value:RExtraWorkMeal,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="120" data-bind="text:HExtraWorkHours">
-                                                <input class="form-control input-xs" type="text" placeholder="节假日加班(小时)" data-bind="value:HExtraWorkHours,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="120" data-bind="text:HExtraWorkMeal">
-                                                <input class="form-control input-xs" type="text" placeholder="节假日加班(次数)" data-bind="value:HExtraWorkMeal,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="120" data-bind="text:Meals">
-                                                <input class="form-control input-xs" type="text" placeholder="餐补(次数)" data-bind="value:Meals,valueUpdate:'afterkeydown'">
-                                            </td>
-                                            <td width="120" data-bind="text:Remarks">
-                                            </td>
-                                            <td width="155">
-                                                <div class="col-sm-12">
-                                                    <div class="row">
-                                                        <div class="col-sm-6">
-                                                            <!--ko if:(IsSendToUser()==='No'||(IsSendToUser()==='Yes'&&ApproveStatus()==='Rejected'))&&Closed()==='No'&&DocStatus()==='Open'-->
-                                                            <button type="button" class="btn btn-default btn-xs active" data-bind="click: $parent.SendOneOption.bind($data)">&nbsp;&nbsp;发送确认&nbsp;&nbsp;</button>
-                                                            <!--/ko-->
-                                                        </div>
-                                                        <div class="col-sm-6">
-                                                            <!--ko if:(IsSendToUser()==='No'||(IsSendToUser()==='Yes'&&ApproveStatus()==='Approved'))&&Closed()==='No'&&DocStatus()==='Open'-->
-                                                            <button type="button" class="btn btn-default btn-xs active" data-bind="click: $parent.CloseOneDocStatus.bind($data)">&nbsp;&nbsp;存&nbsp;&nbsp;档&nbsp;&nbsp;</button>
-                                                            <!--/ko-->
+                            <hr />
+                            <div class="row">
+                                <div id="HtmlStringTemplate-gridview" class="AttendanceRecord-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="100" data-field="DataSourceFrom" data-emtype="Yes" data-emname="emDataSourceFrom">数据来源</th>
+                                                <th width="50" data-field="DocStatusClosed">存档</th>
+                                                <th width="80" data-field="IsSendToUser" data-emtype="Yes" data-emname="emYesOrNo">是否发送</th>
+                                                <th width="80" data-field="IsConfirm" data-emtype="Yes" data-emname="emYesOrNo">是否确认</th>
+                                                <th width="100" data-field="UserName">姓名</th>
+                                                <th width="100" data-field="ARDate">年月</th>
+                                                <th width="100" data-field="InvOrganizationName">部门</th>
+                                                <th width="100" data-field="InvCompanyName">记账公司</th>
+                                                <td width="70" data-field="SickLeave">病假(次)</td>
+                                                <th width="70" data-field="PersonalLeave">事假(次)</th>
+                                                <th width="70" data-field="SalaryLeave">带薪假(次)</th>
+                                                <th width="70" data-field="Absence">旷工</th>
+                                                <th width="70" data-field="Late">迟到</th>
+                                                <th width="70" data-field="Early">早退</th>
+                                                <th width="70" data-field="DomesticGooutDays">国内出差天数</th>
+                                                <th width="70" data-field="AbroadGooutDays">国外出差天数</th>
+                                                <th width="70" data-field="GooutDays">总出差天数</th>
+                                                <th width="80" data-field="StandardAttendanceCount">应出勤天数</th>
+                                                <th width="120" data-field="ActualAttendanceCount">实际出勤天数</th>
+                                                <th width="70" data-field="GExtraWorkHours">延时加班(小时)</th>
+                                                <th width="70" data-field="GExtraWorkMeal">延时加班餐补(次数)</th>
+                                                <th width="70" data-field="RExtraWorkHours">公休日加班(小时)</th>
+                                                <th width="70" data-field="RExtraWorkMeal">公休日加班(次数)</th>
+                                                <th width="70" data-field="HExtraWorkHours">节假日加班(小时)</th>
+                                                <th width="70" data-field="HExtraWorkMeal">节假日加班(次数)</th>
+                                                <th width="100" data-field="Meals">餐补(次数)</th>
+                                                <th width="200" data-field="Remarks">备注</th>
+                                                <th width="155">操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:AttendanceRecordList">
+                                            <tr>
+                                                <th width="30" data-bind="text:$index()+1"></th>
+                                                <td width="100" data-bind="text:ARDate">
+                                                    <select disabled class="form-control input-xs" data-bind="options:Enumerator.emDataSourceFrom,optionsText:'Name',optionsValue:'Code',value:DataSourceFrom" />
+                                                </td>
+                                                <td width="50">
+                                                    <!--ko if:DocStatus()==='Open'&&Closed()==='No'-->
+                                                    <span>未归档</span>
+                                                    <!--/ko-->
+                                                    <!--ko if:DocStatus()==='Close'&&Closed()==='Yes'-->
+                                                    <span>已归档</span>
+                                                    <!--/ko-->
+                                                </td>
+                                                <td width="80" data-bind="text:IsSendToUser">
+                                                    <select disabled class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsSendToUser" />
+                                                </td>
+                                                <td width="80" data-bind="text:IsConfirm">
+                                                    <select disabled class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsConfirm" />
+                                                </td>
+                                                <td width="100" data-bind="text:UserName">
+                                                    <a href="#" data-bind="text:UserName,click:$parent.showDetail"></a>
+                                                </td>
+                                                <td width="100" data-bind="text:ARDate">
+                                                    <span type="text" class="input-xs" data-bind="text:ARDate" />
+                                                </td>
+                                                <td width="100" data-bind="text:InvOrganizationName">
+                                                    <span type="text" class="input-xs" data-bind="text:InvOrganizationName" />
+                                                </td>
+                                                <td width="100" data-bind="text:InvCompanyName">
+                                                    <span type="text" class="input-xs" data-bind="text:InvCompanyName" />
+                                                </td>
+                                                <td width="70" data-bind="text:SickLeave">
+                                                    <input class="form-control input-xs" type="text" placeholder="病假" data-bind="value:SickLeave,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="70" data-bind="text:PersonalLeave">
+                                                    <input class="form-control input-xs" type="text" placeholder="事假" data-bind="value:PersonalLeave,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="70" data-bind="text:SalaryLeave">
+                                                    <input class="form-control input-xs" type="text" placeholder="带薪假" data-bind="value:SalaryLeave,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="70" data-bind="text:Absence">
+                                                    <input class="form-control input-xs" type="text" placeholder="旷工" data-bind="value:Absence,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="70" data-bind="text:Late">
+                                                    <input class="form-control input-xs" type="text" placeholder="迟到" data-bind="value:Late,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="70" data-bind="text:Early">
+                                                    <input class="form-control input-xs" type="text" placeholder="早退" data-bind="value:Early,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="70" data-bind="text:DomesticGooutDays">
+                                                    <input class="form-control input-xs" type="text" placeholder="国内出差天数" data-bind="value:DomesticGooutDays,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="70" data-bind="text:AbroadGooutDays">
+                                                    <input class="form-control input-xs" type="text" placeholder="国外出差天数" data-bind="value:AbroadGooutDays,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="70" data-bind="text:GooutDays">
+                                                    <input class="form-control input-xs" type="text" placeholder="总出差天数" data-bind="value:GooutDays,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="80" data-bind="text:StandardAttendanceCount">
+                                                    <input class="form-control input-xs" type="text" placeholder="应出勤天" data-bind="value:StandardAttendanceCount,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="120" data-bind="text:ActualAttendanceCount">
+                                                    <input class="form-control input-xs" type="text" placeholder="实际出勤" data-bind="value:ActualAttendanceCount,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="120" data-bind="text:GExtraWorkHours">
+                                                    <input class="form-control input-xs" type="text" placeholder="延时加班(小时)" data-bind="value:GExtraWorkHours,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="120" data-bind="text:GExtraWorkMeal">
+                                                    <input class="form-control input-xs" type="text" placeholder="延时加班餐补(次数)" data-bind="value:GExtraWorkMeal,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="120" data-bind="text:RExtraWorkHours">
+                                                    <input class="form-control input-xs" type="text" placeholder="公休日加班(小时)" data-bind="value:RExtraWorkHours,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="120" data-bind="text:RExtraWorkMeal">
+                                                    <input class="form-control input-xs" type="text" placeholder="公休日加班(次数)" data-bind="value:RExtraWorkMeal,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="120" data-bind="text:HExtraWorkHours">
+                                                    <input class="form-control input-xs" type="text" placeholder="节假日加班(小时)" data-bind="value:HExtraWorkHours,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="120" data-bind="text:HExtraWorkMeal">
+                                                    <input class="form-control input-xs" type="text" placeholder="节假日加班(次数)" data-bind="value:HExtraWorkMeal,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="120" data-bind="text:Meals">
+                                                    <input class="form-control input-xs" type="text" placeholder="餐补(次数)" data-bind="value:Meals,valueUpdate:'afterkeydown'">
+                                                </td>
+                                                <td width="120" data-bind="text:Remarks">
+                                                </td>
+                                                <td width="155">
+                                                    <div class="col-sm-12">
+                                                        <div class="row">
+                                                            <div class="col-sm-6">
+                                                                <!--ko if:(IsSendToUser()==='No'||(IsSendToUser()==='Yes'&&ApproveStatus()==='Rejected'))&&Closed()==='No'&&DocStatus()==='Open'-->
+                                                                <button type="button" class="btn btn-default btn-xs active" data-bind="click: $parent.SendOneOption.bind($data)">&nbsp;&nbsp;发送确认&nbsp;&nbsp;</button>
+                                                                <!--/ko-->
+                                                            </div>
+                                                            <div class="col-sm-6">
+                                                                <!--ko if:(IsSendToUser()==='No'||(IsSendToUser()==='Yes'&&ApproveStatus()==='Approved'))&&Closed()==='No'&&DocStatus()==='Open'-->
+                                                                <button type="button" class="btn btn-default btn-xs active" data-bind="click: $parent.CloseOneDocStatus.bind($data)">&nbsp;&nbsp;存&nbsp;&nbsp;档&nbsp;&nbsp;</button>
+                                                                <!--/ko-->
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                    <!--<tfoot>
-                                        <tr>
-                                            <td colspan="4"></td>
-                                            <td data-bind="text:0"></td>
-                                            <td data-bind="text:0"></td>
-                                            <td colspan="3"></td>
-                                        </tr>
-                                    </tfoot>-->
-                                </table>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <!--<tfoot>
+                                            <tr>
+                                                <td colspan="4"></td>
+                                                <td data-bind="text:0"></td>
+                                                <td data-bind="text:0"></td>
+                                                <td colspan="3"></td>
+                                            </tr>
+                                        </tfoot>-->
+                                    </table>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="viewform-footer">
-                    <div class="row">
-                        <div class="col-sm-10 text-left">
-                            <button type="button" class="btn btn-default btn-sm" data-bind="click:DelateByMonth">批量删除</button>
-                            <button type="button" class="btn btn-default btn-sm" data-bind="click:SendToUserConfirm">发送确认并存档</button>
-                            <button type="button" class="btn btn-default btn-sm" data-bind="click: CloseDocStatus">存档</button>
-                            <!--ko if:app.user.company()!=='yafit'-->
-                            <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2'}"
-                                       params="element:'HtmlStringTemplate-upload2'
+                            <hr />
+                            <div class="row">
+                                <div class="col-sm-10 text-left">
+                                    <button type="button" class="btn btn-default btn-sm" data-bind="click:DelateByMonth">批量删除</button>
+                                    <button type="button" class="btn btn-default btn-sm" data-bind="click:SendToUserConfirm">发送确认并存档</button>
+                                    <button type="button" class="btn btn-default btn-sm" data-bind="click: CloseDocStatus">存档</button>
+                                    <!--ko if:app.user.company()!=='yafit'-->
+                                    <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2'}"
+                                               params="element:'HtmlStringTemplate-upload2'
                                                                            ,title:'导入'
                                                                            ,autoClosedUploadForm:true
                                                                            ,btnClass:'btn-sm'
                                                                            ,uploadPath:'api/AttendanceRecord/PostFileCheckUserInfo'
                                                                            ,allwaysShow:true
                                                                            ,successCallback:ImportSuccessEvent">
-                            </my-upload>
-                            <!-- /ko -->
-                            <!--ko if:app.user.company()==='yafit'-->
-                            <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2'}"
-                                       params="element:'HtmlStringTemplate-upload2'
+                                    </my-upload>
+                                    <!-- /ko -->
+                                    <!--ko if:app.user.company()==='yafit'-->
+                                    <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2'}"
+                                               params="element:'HtmlStringTemplate-upload2'
                                                                            ,title:'导入'
                                                                            ,autoClosedUploadForm:true
                                                                            ,btnClass:'btn-sm'
                                                                            ,uploadPath:'api/AttendanceRecord/PostFileCheckUserInfo_Yafit'
                                                                            ,allwaysShow:true
                                                                            ,successCallback:ImportSuccessEvent">
-                            </my-upload>
-                            <!-- /ko -->
-                            <button type="button" class="btn btn-default btn-sm" data-bind="click:SearchBtnClick">导出</button>
+                                    </my-upload>
+                                    <!-- /ko -->
+                                    <button type="button" class="btn btn-default btn-sm" data-bind="click:SearchBtnClick">导出</button>
 
-                            <a style="margin-left:10px" href="javascript:void(0);" data-bind="attr:{href:ImportTemplatePath()}">下载批量导入模板</a>
+                                    <a style="margin-left:10px" href="javascript:void(0);" data-bind="attr:{href:ImportTemplatePath()}">下载批量导入模板</a>
+                                </div>
+                                <div class="col-sm-2 text-right">
+                                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-sm-2 text-right">
-                            <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
-                        </div>
+                        <!-- /ko -->
+                        <!-- /ko -->
                     </div>
                 </div>
             </div>

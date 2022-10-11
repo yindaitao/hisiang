@@ -195,17 +195,12 @@ namespace SmartOffice.Models
         /// 节假日加班餐补(次数)
         /// </summary>
         System.Decimal?  HExtraWorkMeal { get; set; }
-
+        
         /// <summary>
         /// 餐补（次数）
         /// </summary>
-        System.Decimal? Meals { get; set; }
-
-        /// <summary>
-        /// 考核评分
-        /// </summary>
-        System.Decimal? Assessment { get; set; }
-
+        System.Decimal?  Meals { get; set; }
+        
         /// <summary>
         /// 数据来源
         /// </summary>
@@ -231,6 +226,156 @@ namespace SmartOffice.Models
         /// 选择日期
         /// </summary>
         System.String  SelectDate { get; set; }
+        /// <summary>
+        /// 考勤参数1
+        /// </summary>
+        System.Decimal?  ref1 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数2
+        /// </summary>
+        System.Decimal?  ref2 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数3
+        /// </summary>
+        System.Decimal?  ref3 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数4
+        /// </summary>
+        System.Decimal?  ref4 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数5
+        /// </summary>
+        System.Decimal?  ref5 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数6
+        /// </summary>
+        System.Decimal?  ref6 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数7
+        /// </summary>
+        System.Decimal?  ref7 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数8
+        /// </summary>
+        System.Decimal?  ref8 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数9
+        /// </summary>
+        System.Decimal?  ref9 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数10
+        /// </summary>
+        System.Decimal?  ref10 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数11
+        /// </summary>
+        System.Decimal?  ref11 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数12
+        /// </summary>
+        System.Decimal?  ref12 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数13
+        /// </summary>
+        System.Decimal?  ref13 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数14
+        /// </summary>
+        System.Decimal?  ref14 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数15
+        /// </summary>
+        System.Decimal?  ref15 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数16
+        /// </summary>
+        System.Decimal?  ref16 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数17
+        /// </summary>
+        System.Decimal?  ref17 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数18
+        /// </summary>
+        System.Decimal?  ref18 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数19
+        /// </summary>
+        System.Decimal?  ref19 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数20
+        /// </summary>
+        System.Decimal?  ref20 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数21
+        /// </summary>
+        System.Decimal?  ref21 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数22
+        /// </summary>
+        System.Decimal?  ref22 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数23
+        /// </summary>
+        System.Decimal?  ref23 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数24
+        /// </summary>
+        System.Decimal?  ref24 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数25
+        /// </summary>
+        System.Decimal?  ref25 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数26
+        /// </summary>
+        System.Decimal?  ref26 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数27
+        /// </summary>
+        System.Decimal?  ref27 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数28
+        /// </summary>
+        System.Decimal?  ref28 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数29
+        /// </summary>
+        System.Decimal?  ref29 { get; set; }
+        
+        /// <summary>
+        /// 考勤参数30
+        /// </summary>
+        System.Decimal?  ref30 { get; set; }
+        
         #endregion
         #region Collection
 		
