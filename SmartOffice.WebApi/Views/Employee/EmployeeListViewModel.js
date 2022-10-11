@@ -164,9 +164,6 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                         Method: "New",//New And Search
                         Models: self.EmployeeList,
                         baseObject: null,
-                        callback: function () {
-                            self.refreshEvent1();
-                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {
