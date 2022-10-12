@@ -92,7 +92,7 @@ namespace MagicBox.BusinessLogic
         /// 发送警报消息记录
         /// </summary>
         /// <param name="entity">外部发送消息的实体</param>
-        public static void SendAlertMessage(SendMessageEntity entity, int currentUserId)
+        public static void SendAlertMessage(SendMessageEntity entity, int currentUserId, string companyId = "magic")
         {
             try
             {
@@ -131,7 +131,7 @@ namespace MagicBox.BusinessLogic
                     if (string.IsNullOrEmpty(entity.WechatCurrentDate) == false)
                     {
                         var user = UserManager.GetUser(currentUserId);
-                        PushWechatManager.SendAlertMessageToWx(entity.toUser.Value, mr.DocEntry, entity.subject, entity.WechatCurrentDate, entity.content, user.CompanyId);
+                        PushWechatManager.SendAlertMessageToWx(entity.toUser.Value, mr.DocEntry, entity.subject, entity.WechatCurrentDate, entity.content, companyId);
                     }
                 }
                 #endregion

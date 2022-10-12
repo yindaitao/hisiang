@@ -9,7 +9,6 @@ using System.Net;
 using System.Configuration;
 using System.Web;
 using MagicBox.Controllers;
-using static MagicBox.Controllers.UploadController;
 using System.IO;
 using MagicBox.BusinessLogic;
 using SmartOffice.Models;
@@ -283,13 +282,13 @@ namespace SmartOffice.Controllers
         /// <param name="Entity"></param>
         /// <returns></returns>
         [HttpPost]
-        [Route("api/AttendanceRecord/CloseDocStatus")]
-        public WebApiResponse CloseDocStatus(AttendanceRecord Entity)
+        [Route("api/AttendanceRecord/AttendanceRecordCloseDocStatus")]
+        public WebApiResponse AttendanceRecordCloseDocStatus(AttendanceRecord Entity)
         {
             try
             {
                 var manager = new AttendanceRecordManager();
-                return manager.CloseDocStatus(Entity.ARDate, CurrentUserId);
+                return manager.AttendanceRecordCloseDocStatus(Entity.ARDate, BranchId, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -343,13 +342,13 @@ namespace SmartOffice.Controllers
         /// <param name="Entity"></param>
         /// <returns></returns>
         [HttpPost]
-        [Route("api/AttendanceRecord/DelateByMonth")]
-        public WebApiResponse DelateByMonth(AttendanceRecord Entity)
+        [Route("api/AttendanceRecord/AttendanceRecordDeleteByMonth")]
+        public WebApiResponse AttendanceRecordDeleteByMonth(AttendanceRecord Entity)
         {
             try
             {
                 var manager = new AttendanceRecordManager();
-                return manager.DelateByMonth(Entity, CurrentUserId);
+                return manager.AttendanceRecordDeleteByMonth(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {

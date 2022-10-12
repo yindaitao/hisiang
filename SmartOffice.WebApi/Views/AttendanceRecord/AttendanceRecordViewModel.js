@@ -310,17 +310,13 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         var handleDataList = [];
                         for (var i in self.AttendanceRecordList()) {
                             var line = self.AttendanceRecordList()[i];
-                            if (line.UIStatus() === "New" || line.UIStatus() === "Modify") {
-
+                            if (line.IsSendToUser() === "No" || line.UIStatus() === "New" || line.UIStatus() === "Modify") {
                                 handleDataList.push(line);
                             }
                         }
 
-                        let con = [];
-
-
                         Common.Utilities.ajax("api/AttendanceRecord/SaveList", ko.toJSON(handleDataList), function (response) {
-                            self.AttendanceRecordGridView.refresh();
+                            self.SearchBtnClick();
                             app.loading(false);
                             toastr.success('保存成功!');
                         }, function (error) {
@@ -339,7 +335,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                     }
                     app.message("确认要存档【" + self.AttendanceRecord.SelectDate() + "月份】的考勤数据？", "YesNo", function (result) {
                         if (result) {
-                            Common.Utilities.ajax("api/AttendanceRecord/CloseDocStatus", JSON.stringify({ ARDate: self.AttendanceRecord.SelectDate() }), function (response) {
+                            Common.Utilities.ajax("api/AttendanceRecord/AttendanceRecordCloseDocStatus", JSON.stringify({ ARDate: self.AttendanceRecord.SelectDate() }), function (response) {
                                 if (response.RecordCount > 0) {
                                     toastr.success("存档成功");
                                     self.AttendanceRecordGridView.refresh();
@@ -351,9 +347,6 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         }
                     });
                 };
-
-                //查询按钮事件
-                self.searchEvent = function () { };
 
                 //高级查询按钮事件
                 self.advancedSearchEvent = function (cons) {
@@ -420,8 +413,6 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                     });
                 };
 
-                //,enable:(Closed()==='No'&&DocStatus()==='Open')||IsConfirm()==='Yes'【标记是否可以编辑】
-
                 //单项发送确认
                 self.SendOneOption = function (item) {
                     app.message("确认第" + parseInt(item.SendCount() + 1) + "次发送" + item.UserName() + "【" + item.ARDate() + "月份】的考勤数据?", "YesNo", function (result) {
@@ -473,18 +464,19 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                     });
                 };
 
-                //按月批量删除
-                self.DelateByMonth = function () {
+                //清理考勤数据
+                self.AttendanceRecordDeleteByMonth = function () {
                     if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectDate())) {
                         toastr.error("请选择月份");
                         return false;
                     }
-                    app.message("确认要批量删除【" + self.AttendanceRecord.SelectDate() + "月份】的考勤数据？", "YesNo", function (result) {
+                    app.message("确认要清理【" + self.AttendanceRecord.SelectDate() + "月份】的考勤数据？", "YesNo", function (result) {
                         if (result) {
-                            Common.Utilities.ajax("api/AttendanceRecord/DelateByMonth", JSON.stringify({ ARDate: self.AttendanceRecord.SelectDate() }), function (response) {
+                            app.loading(true);
+                            Common.Utilities.ajax("api/AttendanceRecord/AttendanceRecordDeleteByMonth", JSON.stringify({ ARDate: self.AttendanceRecord.SelectDate() }), function (response) {
                                 if (response.RecordCount > 0) {
-                                    toastr.success("批量删除成功");
-                                    self.AttendanceRecordGridView.refresh();
+                                    toastr.success("清理成功");
+                                    self.SearchBtnClick();
                                 }
                             }, function (error) {
                                 app.message(error);
@@ -492,6 +484,44 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         }
                     });
                 };
+
+
+                //时间选择改变事件
+                self.DateInputChange = function (value) {
+                    self.SearchBtnClick();
+                };
+
+                //导入成功事件            
+                self.ImportSuccessEvent = function (file, value) {
+                    self.isFirst(false);
+                    self.importAR(false);
+                    if (file.RecordCount > 0) {
+                        toastr.success("导入成功");
+                        self.SearchBtnClick();
+                    } else {
+                        toastr.error(file.data);
+                    }
+                };
+
+
+
+                //关闭
+                self.closing = function (data, event) {
+                    var args = {
+                        modelId: options.modelId
+                    };
+                    if (self.isSave()) {
+                        app.message("有未保存数据，是否要关闭此窗体？", "YesNo", function (result) {
+                            if (result) {
+                                app.AttendanceRecordClose(args);
+                            }
+                        });
+                    }
+                    else {
+                        app.AttendanceRecordClose(args);
+                    }
+                };
+
             }
 
             //漏斗事件
@@ -593,45 +623,6 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                     }
                 }
             }
-
-            //时间选择改变事件
-            {
-                self.DateInputChange = function (value) {
-                    self.SearchBtnClick();
-                };
-            }
-
-            //导入成功事件
-            {
-                self.ImportSuccessEvent = function (file, value) {
-                    self.isFirst(false);
-                    self.importAR(false);
-                    if (file.RecordCount > 0) {
-                        toastr.success("导入成功");
-                        self.AttendanceRecordGridView.refresh();
-                    } else {
-                        toastr.error(file.data);
-                    }
-                };
-            }
-
-
-            //关闭
-            self.closing = function (data, event) {
-                var args = {
-                    modelId: options.modelId
-                };
-                if (self.isSave()) {
-                    app.message("有未保存数据，是否要关闭此窗体？", "YesNo", function (result) {
-                        if (result) {
-                            app.AttendanceRecordClose(args);
-                        }
-                    });
-                }
-                else {
-                    app.AttendanceRecordClose(args);
-                }
-            };
 
         };
         return AttendanceRecordViewModel;

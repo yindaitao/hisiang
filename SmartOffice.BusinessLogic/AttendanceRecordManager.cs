@@ -335,135 +335,24 @@ namespace SmartOffice.BusinessLogic
         /// <summary>
         /// 存档考勤
         /// </summary>
-        /// <param name="ARDate">存档月份</param>
-        /// <param name="currentUserId">当前操作用户</param>
+        /// <param name="ARDate"></param>
+        /// <param name="CompanyId"></param>
+        /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse CloseDocStatus(string ARDate, int currentUserId)
+        /// <exception cref="Exception"></exception>
+        public WebApiResponse AttendanceRecordCloseDocStatus(string ARDate, string CompanyId, int currentUserId)
         {
             try
             {
                 var parser = new BusinessObjectParser();
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "UserId";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = currentUserId;
-                var seaUserInfo = parser.Search<IUser>(cri);
-                if (!seaUserInfo.ResultFlag)
-                {
-                    throw new Exception("数据异常:" + seaUserInfo.ResultMessage.ToString());
-                }
-                var UEntity = seaUserInfo.BusinessObjects.FirstOrDefault();
-
-                string strSql = "exec P_CloseDocStatus '" + UEntity.CompanyId + "','" + Convert.ToDateTime(ARDate + "-01").ToString("yyyy-MM") + "'," + currentUserId + "";
-                DataTable Tab = parser.ExecuteDataTable(strSql);
-
-                #region 查询组织架构下所有用户
-                //List<User> listUser = new List<User>();
-                //var response = new UserManager().GetUserListForOrganization(UEntity.CompanyId);
-                //if (response.RecordCount > 0)
-                //{
-                //    listUser = Newtonsoft.Json.JsonConvert.DeserializeObject<List<User>>(Newtonsoft.Json.JsonConvert.SerializeObject(response.data).ToString());
-                //}
-                #endregion
-
-                //cri = new Criteria();
-                //con = cri.Conditions.New();
-                //con.FieldName = "ARDate";
-                //con.Operation = emOperateSymbol.EQUAL;
-                //con.ConditionValue = ARDate;
-                //con.Relationship = Relationship.AND;
-                //if (listUser.Count == 0)
-                //{
-                //    return new WebApiResponse() { RecordCount = 0, data = null };
-                //}
-                //if (listUser.Count == 1)
-                //{
-                //    con = cri.Conditions.New();
-                //    con.FieldName = "UserId";
-                //    con.Operation = emOperateSymbol.EQUAL;
-                //    con.ConditionValue = listUser[0].UserId;
-                //}
-                //if (listUser.Count == 2)
-                //{
-                //    con = cri.Conditions.New();
-                //    con.FieldName = "UserId";
-                //    con.Operation = emOperateSymbol.EQUAL;
-                //    con.ConditionValue = listUser[0].UserId;
-                //    con.BracketOpenNum = 1;
-                //    con.Relationship = Relationship.OR;
-                //    con = cri.Conditions.New();
-                //    con.FieldName = "UserId";
-                //    con.Operation = emOperateSymbol.EQUAL;
-                //    con.ConditionValue = listUser[1].UserId;
-                //    con.BracketCloseNum = 1;
-                //}
-                //if (listUser.Count > 2)
-                //{
-                //    con = cri.Conditions.New();
-                //    con.FieldName = "UserId";
-                //    con.Operation = emOperateSymbol.EQUAL;
-                //    con.ConditionValue = listUser[0].UserId;
-                //    con.Relationship = Relationship.OR;
-                //    con.BracketOpenNum = 1;
-
-                //    for (int i = 1; i < listUser.Count - 1; i++)
-                //    {
-                //        con = cri.Conditions.New();
-                //        con.FieldName = "UserId";
-                //        con.Operation = emOperateSymbol.EQUAL;
-                //        con.ConditionValue = listUser[i].UserId;
-                //        con.Relationship = Relationship.OR;
-                //    }
-
-                //    con = cri.Conditions.New();
-                //    con.FieldName = "UserId";
-                //    con.Operation = emOperateSymbol.EQUAL;
-                //    con.ConditionValue = listUser[listUser.Count - 1].UserId;
-                //    con.BracketCloseNum = 1;
-                //}
-                //var ret = parser.Search<AttendanceRecord>(cri);
-                //if (!ret.ResultFlag)
-                //{
-                //    throw new Exception("数据异常:" + ret.ResultMessage.ToString());
-                //}
-                //parser.BeginTransaction();
-                //try
-                //{
-                //    foreach (var item in ret.BusinessObjects.ToList())
-                //    {
-                //        item.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                //        item.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                //        item.UpdatorId = currentUserId;
-                //        item.UIStatus = Enumerator.emUIStatus.Delete;
-                //        foreach (var _item in item.AttendanceRecordTotalLines)
-                //        {
-                //            _item.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                //            _item.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Close;
-                //            _item.UIStatus = Enumerator.emUIStatus.Modify;
-                //        }
-                //        foreach (var _item in item.AttendanceRecordDetailLines)
-                //        {
-                //            _item.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                //            _item.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Close;
-                //            _item.UIStatus = Enumerator.emUIStatus.Modify;
-                //        }
-                //        parser.Save<AttendanceRecord>(item);
-                //    }
-                //    parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
-                //    return new WebApiResponse() { RecordCount = ret.BusinessObjects.ToList().Count, data = "存档成功" };
-                //}
-                //catch (Exception)
-                //{
-                //    parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                //}
+                string strSql = $@"exec [SP_AttendanceRecordCloseDocStatus] '{CompanyId}','{ARDate}','{currentUserId}'";
+                var result = parser.ExecuteScalar(strSql);
                 return new WebApiResponse() { RecordCount = 1, data = "存档成功" };
             }
             catch (Exception ex)
             {
                 throw new Exception("异常:" + ex.Message.ToString());
             }
-
         }
 
         /// <summary>
@@ -548,27 +437,9 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse SendToUserConfirm(WebApiRequest request, int CurrentUserId)
         {
             var parser = new BusinessObjectParser();
-            var SearchCriteria = Newtonsoft.Json.JsonConvert.DeserializeObject<UICriteria>(request.Parameter.ToString());
-            var cri = new Criteria();
-            MagicBoxSystemUtilities.CreateCriteria(cri, SearchCriteria);
-
-            #region 以记账公司为单位进行发送确认
-            var user = EmployeeManager.GetEmployee(CurrentUserId);
-            List<Employee> list = new List<Employee>();
-            GetOrganizationAllUsers("B", user.InvCompanyId, parser, user.CompanyId, ref list);
-            if (list.Count <= 0)
-            {
-                return new WebApiResponse() { RecordCount = 0, data = null };
-            }
-            GetCriteria(ref cri, list, "UserId", "UserId");
-            #endregion
-
-
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             var retList = parser.Search<AttendanceRecord>(cri);
-            if (!retList.ResultFlag)
-            {
-                throw new Exception("异常:" + retList.ResultMessage.ToString());
-            }
+            if (retList.ResultFlag == false) throw new Exception("异常:" + retList.ResultMessage.ToString());
             var EntityList = retList.BusinessObjects.ToList();
             parser.BeginTransaction();
             var index = 0;
@@ -820,15 +691,31 @@ namespace SmartOffice.BusinessLogic
         /// <param name="Entity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse DelateByMonth(AttendanceRecord Entity, int currentUserId)
+        public WebApiResponse AttendanceRecordDeleteByMonth(AttendanceRecord Entity, int currentUserId)
         {
             if (string.IsNullOrEmpty(Entity.ARDate))
             {
                 throw new Exception("请选择删除月份");
             }
-            var user = UserManager.GetUser(currentUserId);
             var parser = new BusinessObjectParser();
-            string sqlStr = "exec P_DeleteByMonth '" + user.CompanyId + "','" + Convert.ToDateTime(Entity.ARDate + "-01").ToString("yyyy-MM") + "'," + currentUserId + "";
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "IsKeepOnFiles";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "N";
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "ARDate";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = Entity.ARDate;
+            var result = parser.Search<IAttendanceRecord>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            if (result.BusinessObjects.Count <= 0)
+            {
+                throw new Exception("考勤数据已封存，不能直接删除！");
+            }
+            var user = UserManager.GetUser(currentUserId);
+            string sqlStr = $@"exec [SP_AttendanceRecordDeleteByMonth] '{user.CompanyId}','{Entity.ARDate}'";
             DataTable tab = parser.ExecuteDataTable(sqlStr);
             if (tab == null || tab.Rows.Count <= 0)
             {

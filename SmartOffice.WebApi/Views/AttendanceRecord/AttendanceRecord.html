@@ -77,46 +77,36 @@
                         <!-- ko if:importAR() === false -->
                         <div class="row">
                             <div class="row">
-                                <div class="col-sm-9">
-                                    <!--<div class="col-sm-1 text-right">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <label class="control-label">选年/月</label>
-                                            </div>
-                                        </div>
-                                    </div>-->
-                                    <div class="col-sm-3">
-                                        <div class="row">
-                                            <div class="col-sm-5">
-                                                <label class="control-label">选年月</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">考勤月份</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
                                                                                  ,bindField:AttendanceRecord.SelectDate
                                                                                  ,bindSelectType:'Month'
-                                                                                 ,bindTitle:'选择年月'
+                                                                                 ,bindTitle:'考勤月份'
                                                                                  ,resetWidth:true
                                                                                  ,changedEvent:DateInputChange.bind(AttendanceRecord)">
-                                                </my-inputdatebox>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-9">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar',searchEvent:SearchBtnClick,resetWidth:true,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
-                                            </div>
-                                        </div>
+                                        </my-inputdatebox>
                                     </div>
                                 </div>
-                                <div class="col-sm-3 text-right">
-                                    <div class="row">
-                                        <div class="col-sm-8">
-                                            <button type="button" class="btn btn-default btn-sm" data-bind="click:CreateAttendanceRecord">考勤统计</button>
-                                            <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:CreateNullAttendanceRecord">手动维护</button>-->
-                                            <button type="button" class="btn btn-default btn-sm" data-bind="click:SaveBtnClickNew,enable:isSave">保存</button>
-                                        </div>
-                                    </div>
+                                <div class="col-sm-8">
+                                    <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                                                    ,searchEvent:SearchBtnClick
+                                                                    ,resetWidth:true
+                                                                    ,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row">
+                                <div class="col-sm-10 text-left">
+                                    <button type="button" class="btn btn-default btn-sm" data-bind="click:SaveBtnClickNew,enable:isSave">保存</button>
+                                    <button type="button" class="btn btn-info btn-sm" data-bind="click:SendToUserConfirm">给员工发送考勤数据</button>
+                                    <button type="button" class="btn btn-success btn-sm" data-bind="click: CloseDocStatus">存档</button>
+                                </div>
+                                <div class="col-sm-2 text-right">
+                                    <button type="button" class="btn btn-default btn-sm" data-bind="click:AttendanceRecordDeleteByMonth">清理考勤数据</button>
                                 </div>
                             </div>
                             <hr />
@@ -139,7 +129,6 @@
                                                 <th width="70" data-field="ref4">年假</th>
                                                 <th width="70" data-field="ref5">月中入离职</th>
                                                 <th width="70" data-field="ref6">缺卡</th>
-
 
                                                 <th width="70" data-field="Absence">旷工</th>
                                                 <th width="70" data-field="Late">迟到</th>
@@ -206,8 +195,7 @@
                                                 </td>
 
 
-                                                <td width="120" data-bind="text:Remarks">
-                                                </td>
+                                                <td width="120" data-bind="text:Remarks"></td>
                                                 <td width="155">
                                                     <div class="col-sm-12">
                                                         <div class="row">
@@ -244,42 +232,6 @@
                                             </tr>
                                         </tbody>
                                     </table>
-                                </div>
-                            </div>
-                            <hr />
-                            <div class="row">
-                                <div class="col-sm-10 text-left">
-                                    <button type="button" class="btn btn-default btn-sm" data-bind="click:DelateByMonth">批量删除</button>
-                                    <button type="button" class="btn btn-default btn-sm" data-bind="click:SendToUserConfirm">发送确认并存档</button>
-                                    <button type="button" class="btn btn-default btn-sm" data-bind="click: CloseDocStatus">存档</button>
-                                    <!--ko if:app.user.company()!=='yafit'-->
-                                    <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2'}"
-                                               params="element:'HtmlStringTemplate-upload2'
-                                                                           ,title:'导入'
-                                                                           ,autoClosedUploadForm:true
-                                                                           ,btnClass:'btn-sm'
-                                                                           ,uploadPath:'api/AttendanceRecord/PostFileCheckUserInfo'
-                                                                           ,allwaysShow:true
-                                                                           ,successCallback:ImportSuccessEvent">
-                                    </my-upload>
-                                    <!-- /ko -->
-                                    <!--ko if:app.user.company()==='yafit'-->
-                                    <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload2'}"
-                                               params="element:'HtmlStringTemplate-upload2'
-                                                                           ,title:'导入'
-                                                                           ,autoClosedUploadForm:true
-                                                                           ,btnClass:'btn-sm'
-                                                                           ,uploadPath:'api/AttendanceRecord/PostFileCheckUserInfo_Yafit'
-                                                                           ,allwaysShow:true
-                                                                           ,successCallback:ImportSuccessEvent">
-                                    </my-upload>
-                                    <!-- /ko -->
-                                    <button type="button" class="btn btn-default btn-sm" data-bind="click:SearchBtnClick">导出</button>
-
-                                    <a style="margin-left:10px" href="javascript:void(0);" data-bind="attr:{href:ImportTemplatePath()}">下载批量导入模板</a>
-                                </div>
-                                <div class="col-sm-2 text-right">
-                                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
                                 </div>
                             </div>
                         </div>
