@@ -1,6 +1,7 @@
 ﻿<div class="row">
-    <div id="ToolBtnPanel" data-bind="attr:{class:isResetWidth()?'col-sm-2':'col-sm-5'}">
-        <div>
+    <div id="ToolBtnPanel">
+        <!-- ko if:isResetWidth() === "col-sm-2" -->
+        <div class="col-sm-2">
             <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySpareEvent1,visible:isSpareButton1,text:myBindSpareTitle1">备用1</button>
             <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySpareEvent2,visible:isSpareButton2,text:myBindSpareTitle2">备用2</button>
             <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySpareEvent3,visible:isSpareButton3,text:myBindSpareTitle3">备用3</button>
@@ -12,39 +13,106 @@
             <button type="button" class="btn btn-default  btn-sm" data-bind="click:myImportEvent,visible:isImportButton,text:myBindImportTitle">导入</button>
             <button type="button" class="btn btn-default  btn-sm" data-bind="click:myApprovalAgainEvent,visible:isApprovalAgain,text:myApprovalAgainTitle">作废重审</button>
         </div>
+        <!-- /ko -->
+        <!-- ko if:isResetWidth() === "col-sm-5" -->
+        <div class="col-sm-5">
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySpareEvent1,visible:isSpareButton1,text:myBindSpareTitle1">备用1</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySpareEvent2,visible:isSpareButton2,text:myBindSpareTitle2">备用2</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySpareEvent3,visible:isSpareButton3,text:myBindSpareTitle3">备用3</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:myNewEvent,visible:isNewButton,text:myBindNewTitle">添加</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:myDeleteEvent,visible:isDeleteButton,text:myBindDeleteTitle">作废</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:mysaveEvent,visible:isSaveButton,enable:myisSave">保存</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:myPrintEvent,visible:isPrintButton,enable:enablePrintButton,text:myBindPrintTitle">打印</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:myExportEvent,visible:isExportButton,text:myBindExportTitle">导出</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:myImportEvent,visible:isImportButton,text:myBindImportTitle">导入</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:myApprovalAgainEvent,visible:isApprovalAgain,text:myApprovalAgainTitle">作废重审</button>
+        </div>
+        <!-- /ko -->
     </div>
-    <div id="ConditionPanel" data-bind="attr:{class:isResetWidth()?'col-sm-8':'col-sm-5'}">
-        <div class="input-group" data-bind="visible:isSearchButton">
-            <div class="input-group-btn">
-                <select class="form-control input-sm" style="width:auto;"
-                        data-bind="options:searchFields,optionsText:'Name',value:currentSearchField,event:{change:FieldNameChange},attr:{id:'selectBox'+FormUuid()}"></select>
-            </div>
-            <input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
-                   data-bind="value:currentFieldValue
+    <div id="ConditionPanel">
+        <!-- ko if:isResetWidth() === "col-sm-2" -->
+        <div class="col-sm-8">
+            <div class="input-group" data-bind="visible:isSearchButton">
+                <div class="input-group-btn">
+                    <select class="form-control input-sm" style="width:auto;"
+                            data-bind="options:searchFields,optionsText:'Name',value:currentSearchField,event:{change:FieldNameChange},attr:{id:'selectBox'+FormUuid()}"></select>
+                </div>
+                <input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
+                       data-bind="value:currentFieldValue
                         ,event:{keypress:enterKey}, valueUpdate: 'afterkeydown'
                         ,visible:DropOrInput()==='Input'&&!IsStartEndDateTime()">
-            <select class="form-control input-sm"
-                    data-bind="visible:!(DropOrInput()==='Input')&&!IsStartEndDateTime()
+                <select class="form-control input-sm"
+                        data-bind="visible:!(DropOrInput()==='Input')&&!IsStartEndDateTime()
                     ,options:DropDownOptions,optionsText:'Name',optionsValue:'Value'
                     ,value:emSelectedValue
                     ,event:{change:emSelectChange.bind($context,$context,$context)}
                     ,attr:{id:'emSelectBox'+FormUuid()}"></select>
-            <span class="input-group-btn">
-                <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySearchEvent,visible:mySearchEvent&&!IsStartEndDateTime()">查找</button>
-            </span>
-            <div data-bind="visible:IsStartEndDateTime(),attr:{'id':modelKey()}"></div>
+                <span class="input-group-btn">
+                    <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySearchEvent,visible:mySearchEvent&&!IsStartEndDateTime()">查找</button>
+                </span>
+                <div data-bind="visible:IsStartEndDateTime(),attr:{'id':modelKey()}"></div>
+            </div>
         </div>
-
+        <!-- /ko -->
+        <!-- ko if:isResetWidth() === "col-sm-5" -->
+        <div class="col-sm-5">
+            <div class="input-group" data-bind="visible:isSearchButton">
+                <div class="input-group-btn">
+                    <select class="form-control input-sm" style="width:auto;"
+                            data-bind="options:searchFields,optionsText:'Name',value:currentSearchField,event:{change:FieldNameChange},attr:{id:'selectBox'+FormUuid()}"></select>
+                </div>
+                <input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
+                       data-bind="value:currentFieldValue
+                        ,event:{keypress:enterKey}, valueUpdate: 'afterkeydown'
+                        ,visible:DropOrInput()==='Input'&&!IsStartEndDateTime()">
+                <select class="form-control input-sm"
+                        data-bind="visible:!(DropOrInput()==='Input')&&!IsStartEndDateTime()
+                    ,options:DropDownOptions,optionsText:'Name',optionsValue:'Value'
+                    ,value:emSelectedValue
+                    ,event:{change:emSelectChange.bind($context,$context,$context)}
+                    ,attr:{id:'emSelectBox'+FormUuid()}"></select>
+                <span class="input-group-btn">
+                    <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySearchEvent,visible:mySearchEvent&&!IsStartEndDateTime()">查找</button>
+                </span>
+                <div data-bind="visible:IsStartEndDateTime(),attr:{'id':modelKey()}"></div>
+            </div>
+        </div>
+        <!-- /ko -->
+        <!-- ko if:isResetWidth() === "col-sm-10" -->
+        <div class="col-sm-10">
+            <div class="input-group" data-bind="visible:isSearchButton">
+                <div class="input-group-btn">
+                    <select class="form-control input-sm" style="width:auto;"
+                            data-bind="options:searchFields,optionsText:'Name',value:currentSearchField,event:{change:FieldNameChange},attr:{id:'selectBox'+FormUuid()}"></select>
+                </div>
+                <input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
+                       data-bind="value:currentFieldValue
+                        ,event:{keypress:enterKey}, valueUpdate: 'afterkeydown'
+                        ,visible:DropOrInput()==='Input'&&!IsStartEndDateTime()">
+                <select class="form-control input-sm"
+                        data-bind="visible:!(DropOrInput()==='Input')&&!IsStartEndDateTime()
+                    ,options:DropDownOptions,optionsText:'Name',optionsValue:'Value'
+                    ,value:emSelectedValue
+                    ,event:{change:emSelectChange.bind($context,$context,$context)}
+                    ,attr:{id:'emSelectBox'+FormUuid()}"></select>
+                <span class="input-group-btn">
+                    <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySearchEvent,visible:mySearchEvent&&!IsStartEndDateTime()">查找</button>
+                </span>
+                <div data-bind="visible:IsStartEndDateTime(),attr:{'id':modelKey()}"></div>
+            </div>
+        </div>
+        <!-- /ko -->
     </div>
-    <div class="col-sm-2 text-right">
-        <div class="btn-group" role="group">
-            <button type="button" class="btn btn-default btn-sm" data-bind="click:myAdvancedSearchEvent,visible:isAdvancedSearchButton">
-                <span class="glyphicon glyphicon-filter" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="btn btn-default btn-sm" data-bind="click:myGridSettingEvent,visible:isGridSettingButton">
-                <span class="glyphicon glyphicon-cog" aria-hidden="true"></span>
-            </button>
+    <div>
+        <div class="col-sm-2 text-right">
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-default btn-sm" data-bind="click:myAdvancedSearchEvent,visible:isAdvancedSearchButton">
+                    <span class="glyphicon glyphicon-filter" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn btn-default btn-sm" data-bind="click:myGridSettingEvent,visible:isGridSettingButton">
+                    <span class="glyphicon glyphicon-cog" aria-hidden="true"></span>
+                </button>
+            </div>
         </div>
-
     </div>
 </div>

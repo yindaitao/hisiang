@@ -92,22 +92,22 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-8">
-                                    <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
-                                                                    ,searchEvent:SearchBtnClick
-                                                                    ,resetWidth:true
-                                                                    ,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
+                                    <div class="col-sm-8 col-sm-offset-1">
+                                        <button type="button" class="btn btn-default btn-sm" data-bind="click:SaveBtnClickNew,enable:isSave">保存</button>
+                                        <button type="button" class="btn btn-info btn-sm" data-bind="click:SendToUserConfirm">给员工发送考勤数据</button>
+                                        <button type="button" class="btn btn-success btn-sm" data-bind="click: CloseDocStatus">存档</button>
+                                    </div>
+                                    <div class="col-sm-2 text-right">
+                                        <button type="button" class="btn btn-default btn-sm" data-bind="click:AttendanceRecordDeleteByMonth">清理考勤数据</button>
+                                    </div>
                                 </div>
                             </div>
                             <hr />
                             <div class="row">
-                                <div class="col-sm-10 text-left">
-                                    <button type="button" class="btn btn-default btn-sm" data-bind="click:SaveBtnClickNew,enable:isSave">保存</button>
-                                    <button type="button" class="btn btn-info btn-sm" data-bind="click:SendToUserConfirm">给员工发送考勤数据</button>
-                                    <button type="button" class="btn btn-success btn-sm" data-bind="click: CloseDocStatus">存档</button>
-                                </div>
-                                <div class="col-sm-2 text-right">
-                                    <button type="button" class="btn btn-default btn-sm" data-bind="click:AttendanceRecordDeleteByMonth">清理考勤数据</button>
-                                </div>
+                                <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                                                    ,searchEvent:SearchBtnClick
+                                                                    ,resetWidth:'col-sm-10'
+                                                                    ,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
                             </div>
                             <hr />
                             <div class="row">

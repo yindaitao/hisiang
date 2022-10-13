@@ -71,10 +71,10 @@ var myListFromToolbarViewModel = function (params) {
         return params.mySpareEvent3();
     };
 
-    self.isResetWidth = ko.observable(false);
+    self.isResetWidth = ko.observable();
     //是否重新调整宽度
     if (params.resetWidth) {
-        self.isResetWidth(true);
+        self.isResetWidth(params.resetWidth);
     }
 
     //保存
