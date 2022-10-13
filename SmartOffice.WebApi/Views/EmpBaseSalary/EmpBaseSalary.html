@@ -9,7 +9,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">员工基本薪资</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">薪资固定数值项目</h4>
                 </div>
                 <div class="viewform-body">
                     <div class="EmpBaseSalary">
@@ -70,9 +70,7 @@
                                                 <!--ko if:ColName.index<4-->
                                                 <span data-bind="text:$parent[ColName.Name]"></span>
                                                 <!--/ko-->
-                                                <!--ko if:ColName.index>=4-->
-                                                <!--data-bind="text:$parent[ColName.Name]"-->
-                                                <!--<span data-bind="text:$parentContext.$index()"></span>,<span data-bind="text:ColName.index"></span>-->
+                                                <!--ko if:ColName.index>=4-->                                              
                                                 <input class="form-control input-xs" type="text" data-bind="enable:ColName.IsEdit,value:$parent[ColName.Name],valueUpdate:'afterkeydown',event:{change:$parentContext.$parent.InputChangeEvent.bind($data,$parentContext.$index(),ColName.index,$parent[ColName.Name])},attr:{id:$parentContext.$index()+ColName.Name}" />
                                                 <!--/ko-->
                                             </td>

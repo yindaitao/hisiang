@@ -100,7 +100,7 @@ define(['Enumerator', 'SalaryBaseItemModel'],
                                 line.UIStatus("Delete");
                                 Common.Utilities.ajax("api/SalaryBaseItem/Save", ko.toJSON([line]), function (response) {
                                     self.SalaryBaseItemGridView.refresh();
-                                    app.message("操作成功！");
+                                    toastr.success("操作成功");
                                     app.loading(false);
                                 }, function (error) {
                                     app.message(error);
