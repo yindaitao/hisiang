@@ -41,9 +41,18 @@
                             </div>
                             <div class="col-sm-1">&nbsp;</div>
                             <!--保存按钮-->
-                            <div class="col-sm-2">
+                            <div class="col-sm-5">
                                 <div class="row">
                                     <div class="col-sm-12">
+                                        <my-buttonfile id="HtmlStringTemplate-upload"
+                                                       params="element:'HtmlStringTemplate-upload'
+                                                                           ,title:'导入数据'
+                                                                           ,gridViewId:'HtmlStringTemplate-gridview'
+                                                       ,IsSelfClass:true,
+                                                       ,SelfClass:'btn btn-info btn-sm active'
+                                                                           ,successCallback:excelImportToGridViewEvent" style="display:inline-block">
+                                            上传附件
+                                        </my-buttonfile>
                                         <button class="btn btn-default  btn-sm" data-bind="click: save,enable:isEnable()">保存</button>
                                         <button class="btn btn-default  btn-sm" data-bind="click: refresh">刷新</button>
                                     </div>
@@ -70,8 +79,8 @@
                                                 <!--ko if:ColName.index<4-->
                                                 <span data-bind="text:$parent[ColName.Name]"></span>
                                                 <!--/ko-->
-                                                <!--ko if:ColName.index>=4-->                                              
-                                                <input class="form-control input-xs" type="text" data-bind="enable:ColName.IsEdit,value:$parent[ColName.Name],valueUpdate:'afterkeydown',event:{change:$parentContext.$parent.InputChangeEvent.bind($data,$parentContext.$index(),ColName.index,$parent[ColName.Name])},attr:{id:$parentContext.$index()+ColName.Name}" />
+                                                <!--ko if:ColName.index>=4-->
+                                                <input class="form-control input-xs" type="text" data-bind="value:$parent[ColName.Name],valueUpdate:'afterkeydown',event:{change:$parentContext.$parent.InputChangeEvent.bind($data,$parentContext.$index(),ColName.index,$parent[ColName.Name])},attr:{id:$parentContext.$index()+ColName.Name}" />
                                                 <!--/ko-->
                                             </td>
                                             <!-- /ko -->

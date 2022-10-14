@@ -852,6 +852,29 @@ MagicBox.GridView = function () {
             throw e;
         }
     };
+
+    //刷新
+    self.refreshForAutoType = function (entities) {
+        try {
+            console.log("ddddddddddddddddddddddddddddddddddddddddddddd");
+            self.loading(true);
+            //获取总记录数
+            var n = parseInt(entities.length);
+            self.records(n);
+            setPageCount();
+            //当前页
+            self.currentPage(1);
+
+            setData(entities);
+            //执行回调函数
+            if (parameters.dataLoadCompleted !== undefined) {
+                parameters.dataLoadCompleted.Callback(parameters.dataLoadCompleted.state, parameters.models);
+            }
+            self.loading(false);
+        } catch (e) {
+            throw e;
+        }
+    };
     /******************************************/
 
     self.RefreshLocalData = function (entities) {

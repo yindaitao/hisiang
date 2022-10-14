@@ -793,7 +793,7 @@ namespace SmartOffice.BusinessLogic
             var salary = result.BusinessObjects.FirstOrDefault();
             if (salary == null) throw new Exception($"【{YearMonth}】未生成薪资数据，请生成薪资数据");
             SalaryType = SalaryType == "Salary" ? "S" : "I";
-            var sql = $"EXEC SP_SalaryShowByAccountingCompany '{user.CompanyId}','{InvCompanyId}','{ SalaryType}','{YearMonth}','{KeyValue}','{CurrentUserId}'";
+            var sql = $"EXEC SP_SalaryShowByAccountingCompany '{user.CompanyId}','{InvCompanyId}','{SalaryType}','{YearMonth}','{KeyValue}','{CurrentUserId}'";
             var dt = parser.ExecuteDataTable(sql);
             ReportResult rrt = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
             foreach (Field item in rrt.fields)
@@ -820,7 +820,8 @@ namespace SmartOffice.BusinessLogic
         {
             var parser = new BusinessObjectParser();
             var user = UserManager.GetUser(CurrentUserId);
-            var dt = parser.ExecuteDataTable($"EXEC P_GetEveryEmployeeBaseSalaryItem  '{user.CompanyId}','{UserName}','{Organization}','{SalaryType}','{CurrentUserId}'");
+            var sql = $"EXEC [SP_GetEveryEmployeeBaseSalaryItem] '{user.CompanyId}','{UserName}','{Organization}','{SalaryType}','{CurrentUserId}'";
+            var dt = parser.ExecuteDataTable(sql);
             var rrEntity = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
             try
             {

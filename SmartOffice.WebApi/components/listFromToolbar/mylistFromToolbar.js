@@ -71,7 +71,7 @@ var myListFromToolbarViewModel = function (params) {
         return params.mySpareEvent3();
     };
 
-    self.isResetWidth = ko.observable();
+    self.isResetWidth = ko.observable("col-sm-2");
     //是否重新调整宽度
     if (params.resetWidth) {
         self.isResetWidth(params.resetWidth);
