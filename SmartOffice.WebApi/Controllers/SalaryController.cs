@@ -109,7 +109,7 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new SalaryManager();
                 var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateEmpBaseSalary>(request.Parameter.ToString());
-                return manager.GetEmpBaseSalaryRecords(entity.UserName, entity.Organization, entity.SalaryType, CurrentUserId);
+                return manager.GetEmpBaseSalaryRecords(BranchId, entity.EmpId, entity.EmpName, entity.Organization, entity.SalaryType);
             }
             catch (Exception ex)
             {
@@ -608,7 +608,8 @@ namespace SmartOffice.WebApi.Controllers
 
     public class UpdateEmpBaseSalary
     {
-        public string UserName { get; set; }
+        public string EmpId { get; set; }
+        public string EmpName { get; set; }
         public string Organization { get; set; }
         public string SalaryType { get; set; }
     }

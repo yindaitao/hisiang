@@ -145,12 +145,23 @@ define(['Enumerator'],
                         UserName = "";
                         Organization = self.KeyValue();
                     }
-                    var obj = {
-                        UserName: UserName,
-                        Organization: Organization,
-                        SalaryType: self.selectedSalaryItemTypeValue()
-                    };
+                    self.loadSalaryData("", UserName, Organization, self.selectedSalaryItemTypeValue());
+
+                    self.isEnable(false);
+                    //app.loading(false);
+                    self.EditOptions([]);
+                };
+
+
+                //加载薪资数据
+                self.loadSalaryData = function (empId, empName, OrgName, SalaryType) {
                     app.loading(true);
+                    var obj = {
+                        EmpId: empId,
+                        EmpName: empName,
+                        Organization: OrgName,
+                        SalaryType: SalaryType
+                    };
                     self.fields([]);
                     self.results([]);
                     //报表没有参数
@@ -168,12 +179,9 @@ define(['Enumerator'],
                             }
                         }
                     };
-                    app.loading(true);
                     self.EmpBaseSalaryGridView.dataLoading(args);
-                    self.isEnable(false);
-                    //app.loading(false);
-                    self.EditOptions([]);
-                };
+                }
+
 
                 //刷新按钮
                 self.refresh = function () {
@@ -296,7 +304,7 @@ define(['Enumerator'],
                 //薪资类型选择改变
                 self.SelectSalaryTypeChange = function () {
                     var UserName = "", Organization = "";
-                    if (self.selectedValue() === "Username" && !Common.Utilities.isEmpty(self.KeyValue())) {
+                    if (self.selectedValue() === "UserName" && !Common.Utilities.isEmpty(self.KeyValue())) {
                         UserName = self.KeyValue();
                         Organization = "";
                     }
@@ -304,31 +312,9 @@ define(['Enumerator'],
                         UserName = "";
                         Organization = self.KeyValue();
                     }
-                    var obj = {
-                        UserName: UserName,
-                        Organization: Organization,
-                        SalaryType: self.selectedSalaryItemTypeValue()
-                    };
-                    app.loading(true);
-                    self.fields([]);
-                    self.results([]);
-                    //报表没有参数
-                    var args = {
-                        url: "api/Salary/GetEmpBaseSalaryRecords",
-                        type: "POST",
-                        dataType: "json",
-                        contentType: "application/json",
-                        data: JSON.stringify(obj),
-                        dataLoadCompleted: {
-                            state: "",
-                            Callback: function (state, module) {
-                                app.loading(false);
-                                self.EditOptions([]);
-                            }
-                        }
-                    };
-                    self.EmpBaseSalaryGridView.dataLoading(args);
-                    app.loading(true);
+
+                    self.loadSalaryData("", UserName, Organization, self.selectedSalaryItemTypeValue());
+
                     self.isEnable(false);
                     self.EditOptions([]);
                 };

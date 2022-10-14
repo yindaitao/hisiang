@@ -816,52 +816,13 @@ namespace SmartOffice.BusinessLogic
         /// <param name="UserName">模糊查询姓名</param>
         /// <param name="Organization">模糊查询部门名称</param>
         /// <returns></returns>
-        public ReportResult GetEmpBaseSalaryRecords(string UserName, string Organization, string SalaryType, int CurrentUserId)
+        public ReportResult GetEmpBaseSalaryRecords(string CompanyId, string EmpId, string EmpName, string Organization, string SalaryType)
         {
             var parser = new BusinessObjectParser();
-            var user = UserManager.GetUser(CurrentUserId);
-            var sql = $"EXEC [SP_GetEveryEmployeeBaseSalaryItem] '{user.CompanyId}','{UserName}','{Organization}','{SalaryType}','{CurrentUserId}'";
+            var sql = $"EXEC [SP_GetEveryEmployeeBaseSalaryItem] '{CompanyId}','{EmpId}','{EmpName}','{Organization}','{SalaryType}'";
             var dt = parser.ExecuteDataTable(sql);
-            var rrEntity = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
-            try
-            {
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                foreach (var item in rrEntity.fields)
-                {
-                    cri = new Criteria();
-                    cri.LoadChildren = emLoadChildren.Load;
-                    con = cri.Conditions.New();
-                    con.FieldName = "UserId";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = CurrentUserId;
-                    con.Relationship = Relationship.AND;
-                    con = cri.Conditions.New();
-                    con.FieldName = "ModulCode";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = "EmpBaseSalary";
-                    con.Relationship = Relationship.AND;
-                    con = cri.Conditions.New();
-                    con.FieldName = "CompanyId";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = user.CompanyId;
-                    var ret = parser.Search<DataAuthorization>(cri);
-                    if (ret.ResultFlag && ret.BusinessObjects.FirstOrDefault() != null && !string.IsNullOrEmpty(ret.BusinessObjects.FirstOrDefault().ModulCode))
-                    {
-                        foreach (var _item in ret.BusinessObjects.FirstOrDefault().DataButtonAuthorizations)
-                        {
-                            if (item.Name == _item.BtnName)
-                            {
-                                item.IsEdit = true;
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception)
-            {
-            }
-            return rrEntity;
+            var result = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
+            return result;
         }
 
         /// <summary>

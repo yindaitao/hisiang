@@ -260,9 +260,6 @@
                                 <li>
                                     <a href="#HtmlStringTemplate-tabinfo-6">薪资信息</a>
                                 </li>
-                                <li>
-                                    <a href="#HtmlStringTemplate-tabinfo-7">薪资变更日志</a>
-                                </li>
                             </ul>
                             <div class="tab-content">
                                 <!--岗位信息-->
@@ -1261,7 +1258,7 @@
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="col-md-5">
-                                                <div class="col-sm-2">
+                                                <div class="col-sm-3">
                                                     <label class="control-label">卡号</label>
                                                 </div>
                                                 <div class="col-sm-9">
@@ -1269,7 +1266,7 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-5">
-                                                <div class="col-sm-2">
+                                                <div class="col-sm-3 text-right">
                                                     <label class="control-label">开户行</label>
                                                 </div>
                                                 <div class="col-sm-9">
@@ -1280,14 +1277,14 @@
                                                 <div data-bind="visible:Common.Utilities.isEmpty(Employee.BankCardAttachment())">
                                                     <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'},visible:Common.Utilities.isEmpty(Employee.BankCardAttachment())"
                                                                params="element:'HtmlStringTemplate-upload'
-                                                                                ,title:'卡片'
+                                                                                ,title:'卡片附件'
                                                                                 ,autoClosedUploadForm:true
                                                                                 ,successCallback:bankCardUploadComplatedEvent">
                                                     </my-upload>
                                                 </div>
                                                 <div data-bind="visible:Common.Utilities.isEmpty(Employee.BankCardAttachment())===false">
                                                     <div class="col-sm-3 text-right">
-                                                        <label class="control-label">卡片</label>
+                                                        <label class="control-label">卡片附件</label>
                                                     </div>
                                                     <div class="col-sm-5 Bankreceipt">
                                                         <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'},visible:Common.Utilities.isEmpty(Employee.BankCardAttachment())===false"
@@ -1300,52 +1297,45 @@
                                         </div>
 
                                         <div class="row">
-                                            <div class="col-md-4">
-                                                <div class="col-sm-4">
+                                            <div class="col-md-5">
+                                                <div class="col-sm-3">
                                                     <label class="control-label">试用期薪资</label>
                                                 </div>
-                                                <div class="col-sm-7">
+                                                <div class="col-sm-9">
                                                     <input class="form-control input-text input-xs" type="text" placeholder="试用期薪资" data-bind="value:Employee.TrialSalary,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-5">
+                                                <div class="col-sm-3 text-right">
+                                                    <label class="control-label">薪资类型</label>
+                                                </div>
+                                                <div class="col-sm-9">
+                                                    <select class="form-control input-xs" style="width:auto;"
+                                                            data-bind="options: Enumerator.emSalaryType
+                                                        ,optionsText: 'Name', optionsValue:'Value'
+                                                        ,value: selectedSalaryItemTypeValue,event:{change:loadSalaryData.bind(selectedSalaryItemTypeValue(),selectedSalaryItemTypeValue())}"></select>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <hr />
-                                        <div class="row">
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEventSalary">添加行</button>
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEventSalary">删除行</button>
-
-                                        </div>
                                         <div id="HtmlStringTemplate-Salary-gridview" class="EmployeeLines-gridview">
                                             <table>
                                                 <thead>
                                                     <tr>
-                                                        <th width="30">序号</th>
-                                                        <th width="150">薪资项目</th>
-                                                        <th width="70">金额</th>
-                                                        <th width="100">备注</th>
+                                                        <th width="20"></th>
+                                                        <!-- ko foreach:fields-->
+                                                        <th width="100" data-bind="text:Name"></th>
+                                                        <!-- /ko -->
                                                     </tr>
                                                 </thead>
-                                                <tbody data-bind="foreach:Employee.EmployeeSalarys">
+                                                <tbody data-bind="foreach:results">
                                                     <tr>
-                                                        <th width="30" data-bind="text:$index()+1"></th>
-
-                                                        <td width="150">
-                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalaryItem-'+($index()+1)
-                                                                                   ,bindField:SBIName
-                                                                                   ,bindTitle:'费用名称'
-                                                                                   ,selectEvent:$parent.selectedSalaryItemEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeSalaryItemEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false">
-                                                            </my-inputselectbox>
-                                                        </td>
-                                                        <td width="70">
-                                                            <input type="text" class="input-xs isnumber" data-bind="value:Amount,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
-                                                        </td>
-
+                                                        <td data-bind="text:$index()+1"></td>
+                                                        <!-- ko foreach:$parent.fields-->
+                                                        <td data-bind="text:$parent[$data.Name]"></td>
+                                                        <!-- /ko -->
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -1353,51 +1343,6 @@
                                     </div>
                                 </div>
 
-                                <!--薪资变更日志-->
-                                <div id="HtmlStringTemplate-tabinfo-7" class="tab-pane fade">
-                                    <div class="panel-tab">
-                                        <div id="HtmlStringTemplate-SalaryChange-gridview" class="EmployeeLines-gridview">
-                                            <table>
-                                                <thead>
-                                                    <tr>
-                                                        <th width="30">序号</th>
-                                                        <th width="150">薪资项目</th>
-                                                        <!--<th width="70">变更前金额</th>-->
-                                                        <th width="70">变更后金额</th>
-                                                        <th width="70">变更人</th>
-                                                        <th width="100">变更日期</th>
-                                                        <th width="100">备注</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody data-bind="foreach:Employee.EmployeeSalaryChangeLogs">
-                                                    <tr>
-                                                        <th width="30" data-bind="text:$index()+1"></th>
-
-                                                        <td width="150">
-                                                            <label data-bind="text:SBIName" />
-                                                        </td>
-                                                        <!--<td width="70">
-                                                            <label data-bind="text:OldAmount" />
-                                                        </td>-->
-                                                        <td width="70">
-                                                            <label data-bind="text:Amount" />
-                                                        </td>
-                                                        <td width="70">
-                                                            <label data-bind="text:Updator" />
-                                                        </td>
-                                                        <td width="70">
-                                                            <label data-bind="text:ChangeDate" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <label data-bind="text:Remarks" />
-                                                        </td>
-
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                         <div class="row">

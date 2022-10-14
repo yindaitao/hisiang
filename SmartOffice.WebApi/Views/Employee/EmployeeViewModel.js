@@ -39,11 +39,16 @@ define(['Enumerator', 'EmployeeModel'],
             //列表2(工作)
             self.EmployeeLineGridView1 = new MagicBox.GridView();
 
+            ///列数组
+            self.fields = ko.observableArray();
+
+            //结果数组
+            self.results = ko.observableArray();
+
+            self.selectedSalaryItemTypeValue = ko.observable("Salary");
+
             //列表3(薪资)
             self.EmployeeSalaryGridView = new MagicBox.GridView();
-
-            //列表4(薪资变动日志)
-            self.EmployeeSalaryChangeGridView = new MagicBox.GridView();
 
             var flagData = ko.observable(false);
             self.superUser = ko.observable(false);
@@ -97,18 +102,10 @@ define(['Enumerator', 'EmployeeModel'],
                         self.EmployeeSalaryGridView.initializer({
                             objectName: "EmployeeSalaryGridView",
                             tableId: self.modelId + "-Salary-gridview",
+                            isAuto: true,
                             isNavigator: false,
-                            model: myModel.EmployeeSalary,
-                            models: self.Employee.EmployeeSalarys,
-                        });
-
-                        //gridView 初始化（薪资变动）
-                        self.EmployeeSalaryChangeGridView.initializer({
-                            objectName: "EmployeeSalaryChangeGridView",
-                            tableId: self.modelId + "-SalaryChange-gridview",
-                            isNavigator: false,
-                            model: myModel.EmployeeSalaryChangeLog,
-                            models: self.Employee.EmployeeSalaryChangeLogs
+                            fields: self.fields,
+                            models: self.results
                         });
 
                         //gridView 加载数据状态
@@ -180,13 +177,41 @@ define(['Enumerator', 'EmployeeModel'],
                 Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
                         Common.Utilities.InitNewObject(myModel.Employee, response.data[0], self.Employee);
+
+                        self.loadSalaryData("S");
+
                     }
                     flagData(true);
                 }, function (error) {
                     flagData(false);
                     app.message(error);
                 });
+
             };
+
+            //加载薪资数据
+            self.loadSalaryData = function (SalaryType) {
+                var obj = {
+                    EmpId: self.Employee.EmployeeId(),
+                    EmpName: "",
+                    Organization: "",
+                    SalaryType: SalaryType
+                };
+                self.fields([]);
+                self.results([]);
+                //报表没有参数
+                var args = {
+                    url: "api/Salary/GetEmpBaseSalaryRecords",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json",
+                    data: JSON.stringify(obj),
+                    //dataLoadCompleted: {
+                    //    state: "",
+                    //}
+                };
+                self.EmployeeSalaryGridView.dataLoading(args);
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -472,50 +497,6 @@ define(['Enumerator', 'EmployeeModel'],
                         }
                     }
                 }
-
-                //gridview3（薪资）
-                {
-                    //被删除行的集合
-                    var DeleteDataList3 = [];
-
-                    //添加行
-                    self.newLineEventSalary = function () {
-                        try {
-                            self.EmployeeSalaryGridView.addRow({
-                                EmployeeId: self.Employee.EmployeeId(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeSalarys().concat(DeleteDataList3)),
-                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeSalarys().concat(DeleteDataList3)),
-                                UIStatus: "New"
-                            });
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-
-                    //删除行
-                    self.deleteLineEventSalary = function () {
-                        try {
-                            var line = self.EmployeeSalaryGridView.selectedRow;
-                            if (Common.Utilities.isEmpty(line)) {
-                                app.message("未选中任何行");
-                                return;
-                            }
-                            //新添加的行可以直接删除，不需要传到后台
-                            if (line.UIStatus() !== "New") {
-                                line.UIStatus("Delete");
-                                DeleteDataList3.push(line);
-                                self.Employee.UIStatus("Modify");
-                            }
-                            self.isSave(true);
-                            self.EmployeeSalaryGridView.deleteRow();
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    }
-                }
-
-
 
                 //银行水单上传文件
                 self.bankCardUploadComplatedEvent = function (fileObject) {
