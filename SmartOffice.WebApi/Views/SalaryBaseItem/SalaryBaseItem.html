@@ -29,7 +29,6 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="100" data-field="Code">编码</th>
                                             <th width="200" data-field="Name">名称</th>
                                             <th width="200" data-field="SalaryType" data-emtype="Yes" data-emname="emSalaryType">项目类型</th>
                                             <th width="80" data-field="Activated" data-emtype="Yes" data-emname="emYesOrNo">可用</th>
@@ -39,11 +38,6 @@
                                     <tbody data-bind="foreach:SalaryBaseItem">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <td width="100">
-                                                <input type="text" placeholder="编码" class="form-control input-sm"
-                                                       data-bind="value:Code,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
-                                            </td>
-
                                             <td width="200">
                                                 <input type="text" placeholder="名称" class="form-control input-sm"
                                                        data-bind="value:Name,valueUpdate: 'afterkeydown'">

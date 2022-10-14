@@ -149,7 +149,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 编码
         /// </summary>
-        [PropertyMapping(FieldName = "Code", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "Code", DbType = typeof(String), IsPrimary = true, IsAutoCode = true)]
         public System.String Code
         {
             get { return this.GetPropertyValue<System.String>("Code"); }

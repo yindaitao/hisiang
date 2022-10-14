@@ -155,8 +155,8 @@ define(['Enumerator', 'SalaryBaseItemModel'],
                 try {
                     var sp = self.SalaryBaseItem();
                     for (var item in sp) {
-                        if (Common.Utilities.isEmpty(sp[item].Code()) || Common.Utilities.isEmpty(sp[item].Name())) {
-                            app.message("编码和名称不能为空！！");
+                        if (Common.Utilities.isEmpty(sp[item].Name())) {
+                            app.message("名称不能为空！！");
                             return;
                         }
                     }

@@ -285,12 +285,7 @@ define(['Enumerator', 'EmployeeModel'],
                         DeleteDataList2.forEach(function (line) {
                             self.Employee.EmployeeWorkingLines().push(line);
                         });
-                        //子对象删除行处理
-                        DeleteDataList3.forEach(function (line) {
-                            self.Employee.EmployeeSalarys().push(line);
-                        });
-
-
+                       
                         Common.Utilities.ajax("api/Employee/Save", ko.toJSON(self.Employee),
                             //执行成功
                             function (response) {
