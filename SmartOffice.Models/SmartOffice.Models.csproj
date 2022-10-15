@@ -76,6 +76,8 @@
     <Compile Include="AccountingCompany\IAccountingCompanyPaymentTypeLines.cs" />
     <Compile Include="Area\Area.cs" />
     <Compile Include="Area\IArea.cs" />
+    <Compile Include="AttendanceItem\AttendanceItem.cs" />
+    <Compile Include="AttendanceItem\IAttendanceItem.cs" />
     <Compile Include="AttendanceRecord\AttendanceRecord.cs" />
     <Compile Include="AttendanceRecord\AttendanceRecordDetailLine.cs" />
     <Compile Include="AttendanceRecord\AttendanceRecordDetailLines.cs" />

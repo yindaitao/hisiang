@@ -98,22 +98,21 @@ define(['Enumerator'],
 
                 //保存
                 self.save = function () {
-                    app.loading(true);
                     if (self.EditOptions().length <= 0) {
                         toastr.error("无任何修改项");
                         return false;
                     }
-                    //
+                    app.loading(true);
                     try {
                         Common.Utilities.ajax("api/Salary/SaveEmpBaseSalarys", ko.toJSON(self.EditOptions()), function (response) {
                             if (response.RecordCount > 0) {
-                                app.loading(false);
                                 if (Common.Utilities.isEmpty(self.KeyValue())) {
                                     self.refresh();
                                 }
                                 else {
                                     self.search();
                                 }
+                                app.loading(false);
                                 toastr.success('保存成功!');
                             }
                         }, function (error) {

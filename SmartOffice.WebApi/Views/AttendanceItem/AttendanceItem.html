@@ -1,0 +1,83 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">费用明细列表</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="AttendanceItem">
+                        <div class="row">
+                            <div class="col-sm-4 col-sm-offset-1">
+                                <div id="HtmlStringTemplate-left-gridview" class="AttendanceItem-left-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="23">
+                                                    <input type="checkbox">
+                                                </th>
+                                                <th width="100" data-field="Code">代码</th>
+                                                <th width="150" data-field="Name">名称</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:AttendanceFields">
+                                            <tr>
+                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                <td width="23">
+                                                    <input type="checkbox" data-bind="checked:Choosed">
+                                                </td>
+                                                <td width="100" data-bind="text:Code"></td>
+                                                <td width="150" data-bind="text:Name"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="row">
+                                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div id="HtmlStringTemplate-right-gridview" class="AttendanceItem-right-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="23">
+                                                    <input type="checkbox">
+                                                </th>
+                                                <th width="100" data-field="Code">代码</th>
+                                                <th width="150" data-field="Name">名称</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:AttendanceItem">
+                                            <tr>
+                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                <td width="23">
+                                                    <input type="checkbox" data-bind="checked:Choosed">
+                                                </td>
+                                                <td width="100" data-bind="text:FieldCode"></td>
+                                                <td width="150" data-bind="text:FieldName"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

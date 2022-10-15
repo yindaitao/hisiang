@@ -1,0 +1,8 @@
+﻿
+.AttendanceItem {
+    width: 700px;
+}
+
+.AttendanceItem-left-gridview, .AttendanceItem-right-gridview {
+    height: 460px;
+}

@@ -573,6 +573,7 @@
     <Content Include="Views\Chance\ChanceList.html" />
     <Content Include="Views\Chance\ChanceListViewModel.js" />
     <Content Include="Views\Chance\ChanceViewModel.js" />
+    <Content Include="Views\Models\AttendanceItemModel.js" />
     <Content Include="Views\ProjectEvent\ProjectEvent.css" />
     <Content Include="Views\ProjectEvent\ProjectEvent.html" />
     <Content Include="Views\ProjectEvent\ProjectEventList.html" />
@@ -712,6 +713,9 @@
     <Content Include="Views\PaymentInvoice\PaymentInvoiceViewModel.js" />
     <Content Include="Views\Project\Project.html" />
     <Content Include="Views\Project\ProjectViewModel.js" />
+    <Content Include="Views\AttendanceItem\AttendanceItem.css" />
+    <Content Include="Views\AttendanceItem\AttendanceItem.html" />
+    <Content Include="Views\AttendanceItem\AttendanceItemViewModel.js" />
     <Content Include="Views\SalesSolution\CreatSalesStage.html" />
     <Content Include="Views\SalesSolution\CreatSalesSolution.html" />
     <Content Include="Views\SalesSolution\CreatSalesStageViewModel.js" />
@@ -1342,6 +1346,7 @@
     <Compile Include="Controllers\PePrePaymentController.cs" />
     <Compile Include="Controllers\PePrePaymentRequestController.cs" />
     <Compile Include="Controllers\PaymentInvoiceController.cs" />
+    <Compile Include="Controllers\AttendanceItemController.cs" />
     <Compile Include="Controllers\SalesSolutionController.cs" />
     <Compile Include="Controllers\ProjectController.cs" />
     <Compile Include="Controllers\PropertyController.cs" />

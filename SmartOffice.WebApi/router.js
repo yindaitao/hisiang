@@ -41,6 +41,7 @@
         SalaryAdjustListViewModel: "Views/SalaryAdjust/SalaryAdjustListViewModel",
         StaffTransferListViewModel: "Views/StaffTransfer/StaffTransferListViewModel",
         AttendanceRecordViewModel: "Views/AttendanceRecord/AttendanceRecordViewModel",
+        AttendanceItemViewModel: "Views/AttendanceItem/AttendanceItemViewModel",
         PaymentRequestListViewModel: "Views/PaymentRequest/PaymentRequestListViewModel",
         PaymentListViewModel: "Views/Payment/PaymentListViewModel",
         PaymentInvoiceListViewModel: "Views/PaymentInvoice/PaymentInvoiceListViewModel",
@@ -128,6 +129,7 @@ define([
     'SalaryAdjustListViewModel',
     'StaffTransferListViewModel',
     'AttendanceRecordViewModel',
+    'AttendanceItemViewModel',
     'PaymentRequestListViewModel',
     'PaymentListViewModel',
     'PaymentInvoiceListViewModel',
@@ -214,6 +216,7 @@ define([
     SalaryAdjustListViewModel,
     StaffTransferListViewModel,
     AttendanceRecordViewModel,
+    AttendanceItemViewModel,
     PaymentRequestListViewModel,
     PaymentListViewModel,
     PaymentInvoiceListViewModel,
@@ -746,6 +749,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/StaffTransfer/StaffTransferList.html",
                         factory: StaffTransferListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "AttendanceItem":
+                    //考勤项目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/AttendanceItem/AttendanceItem.html",
+                        factory: AttendanceItemViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

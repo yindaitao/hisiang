@@ -96,6 +96,7 @@
     <Compile Include="PePrePaymentManager.cs" />
     <Compile Include="PePrePaymentRequestManager.cs" />
     <Compile Include="PaymentInvoiceManager.cs" />
+    <Compile Include="AttendanceItemManager.cs" />
     <Compile Include="SalesSolutionManager.cs" />
     <Compile Include="ProjectManager.cs" />
     <Compile Include="V_PaymentManager.cs" />

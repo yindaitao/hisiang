@@ -144,6 +144,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Salary", "Salary", "{101D5D
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Attendance", "Attendance", "{47DED581-1C90-4047-9D37-2E3E2D6E2F7A}"
 	ProjectSection(SolutionItems) = preProject
+		DataStructures\Attendance\AttendanceItem.xml = DataStructures\Attendance\AttendanceItem.xml
 		DataStructures\Attendance\AttendanceRecord.xml = DataStructures\Attendance\AttendanceRecord.xml
 		DataStructures\Attendance\AvailableRemainHoliday.xml = DataStructures\Attendance\AvailableRemainHoliday.xml
 		DataStructures\Attendance\EveryUserDayScheduleLog.xml = DataStructures\Attendance\EveryUserDayScheduleLog.xml
@@ -170,10 +171,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF
 		DataStructures\Views\JournalEntryView.xml = DataStructures\Views\JournalEntryView.xml
 		DataStructures\Views\SalaryComputeView.xml = DataStructures\Views\SalaryComputeView.xml
 		DataStructures\Views\sql.sql = DataStructures\Views\sql.sql
-		DataStructures\Views\V_FI_FinModel.xml = DataStructures\Views\V_FI_FinModel.xml
-		DataStructures\Finance\V_FI_JournalEntry.xml = DataStructures\Finance\V_FI_JournalEntry.xml
 		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
 		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
+		DataStructures\Views\V_FI_FinModel.xml = DataStructures\Views\V_FI_FinModel.xml
+		DataStructures\Finance\V_FI_JournalEntry.xml = DataStructures\Finance\V_FI_JournalEntry.xml
 		DataStructures\Views\WriteOffForBorrow.sql = DataStructures\Views\WriteOffForBorrow.sql
 		DataStructures\Views\WriteOffForBorrow.xml = DataStructures\Views\WriteOffForBorrow.xml
 	EndProjectSection

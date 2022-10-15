@@ -507,101 +507,6 @@ namespace SmartOffice.BusinessLogic
             }
         }
 
-
-        /// <summary>
-        /// 组合查询条件
-        /// </summary>
-        /// <param name="cri"></param>
-        /// <param name="list"></param>
-        public void GetCriteria(ref Criteria cri, List<Employee> list, string FieldName, string EqualFieldName)
-        {
-            var lastCon = cri.Conditions.LastOrDefault();
-            if (lastCon != null) lastCon.Relationship = Relationship.AND;
-            var index = 0;
-            foreach (var item in list)
-            {
-                if (string.IsNullOrEmpty(item.UserId.ToString()))
-                {
-                    continue;
-                }
-                if (list.Count == 1)
-                {
-                    var con = cri.Conditions.New();
-                    con.FieldName = FieldName;
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = item.GetType().GetProperty(EqualFieldName).GetValue(item, null);
-                    con.Relationship = Relationship.AND;
-                }
-                if (list.Count == 2)
-                {
-                    #region index==0
-                    if (index == 0)
-                    {
-                        var con = cri.Conditions.New();
-                        con.BracketOpenNum = 1;
-                        con.FieldName = FieldName;
-                        con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = item.GetType().GetProperty(EqualFieldName).GetValue(item, null);
-                        con.Relationship = Relationship.OR;
-                    }
-                    #endregion
-
-                    #region index==1
-                    if (index == 1)
-                    {
-                        var con = cri.Conditions.New();
-                        con.BracketCloseNum = 1;
-                        con.FieldName = FieldName;
-                        con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = item.GetType().GetProperty(EqualFieldName).GetValue(item, null);
-                        con.Relationship = Relationship.AND;
-                    }
-                    #endregion
-                }
-                if (list.Count > 2)
-                {
-                    #region index==0
-                    if (index == 0)
-                    {
-                        var con = cri.Conditions.New();
-                        con.BracketOpenNum = 1;
-                        con.FieldName = FieldName;
-                        con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = item.GetType().GetProperty(EqualFieldName).GetValue(item, null);
-                        con.Relationship = Relationship.OR;
-                    }
-                    #endregion
-
-                    #region index=list.Count-1
-                    else if (index == list.Count - 1)
-                    {
-                        var con = cri.Conditions.New();
-                        con.BracketCloseNum = 1;
-                        con.FieldName = FieldName;
-                        con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = item.GetType().GetProperty(EqualFieldName).GetValue(item, null);
-                        con.Relationship = Relationship.AND;
-                    }
-                    #endregion
-
-                    #region index>0 and index<list.Count-1
-                    else
-                    {
-                        var con = cri.Conditions.New();
-                        con.FieldName = FieldName;
-                        con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = item.GetType().GetProperty(EqualFieldName).GetValue(item, null);
-                        con.Relationship = Relationship.OR;
-                    }
-                    #endregion
-                }
-                index++;
-            }
-        }
-
-
-
-
         /// <summary>
         /// 批量导入考勤
         /// </summary>
@@ -716,12 +621,8 @@ namespace SmartOffice.BusinessLogic
             }
             var user = UserManager.GetUser(currentUserId);
             string sqlStr = $@"exec [SP_AttendanceRecordDeleteByMonth] '{user.CompanyId}','{Entity.ARDate}'";
-            DataTable tab = parser.ExecuteDataTable(sqlStr);
-            if (tab == null || tab.Rows.Count <= 0)
-            {
-                return new WebApiResponse() { RecordCount = 0, data = "删除失败" };
-            }
-            return new WebApiResponse() { RecordCount = tab.Rows.Count, data = "删除成功" };
+            var rntCode = parser.ExecuteScalar(sqlStr);
+            return new WebApiResponse() { RecordCount = 1, data = "删除成功" };
         }
 
         public String GetImportTemplatePath()
@@ -1053,8 +954,7 @@ namespace SmartOffice.BusinessLogic
                     foreach (Row row in wsheet.Descendants<Row>())
                     {
                         //前4行是标题不解析，直接跳过
-
-                        if (row.RowIndex <= startRow) continue;
+                        if (row.RowIndex < startRow) continue;
                         var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
                         var BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         if (string.IsNullOrEmpty(BaseCode)) break;

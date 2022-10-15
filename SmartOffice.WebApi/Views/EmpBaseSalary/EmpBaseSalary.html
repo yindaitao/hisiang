@@ -76,10 +76,10 @@
                                             <td data-bind="text:$index()+1"></td>
                                             <!-- ko foreach:{data:$parent.fields,as:'ColName'}-->
                                             <td>
-                                                <!--ko if:ColName.index<4-->
+                                                <!--ko if:ColName.index<3-->
                                                 <span data-bind="text:$parent[ColName.Name]"></span>
                                                 <!--/ko-->
-                                                <!--ko if:ColName.index>=4-->
+                                                <!--ko if:ColName.index>=3-->
                                                 <input class="form-control input-xs" type="text" data-bind="value:$parent[ColName.Name],valueUpdate:'afterkeydown',event:{change:$parentContext.$parent.InputChangeEvent.bind($data,$parentContext.$index(),ColName.index,$parent[ColName.Name])},attr:{id:$parentContext.$index()+ColName.Name}" />
                                                 <!--/ko-->
                                             </td>
