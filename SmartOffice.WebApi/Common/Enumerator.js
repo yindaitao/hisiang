@@ -578,6 +578,7 @@ var Enumerator = {
         { Code: "E", Value: "5", Name: "考勤数据", },
         { Code: "F", Value: "6", Name: "公式", },
         { Code: "G", Value: "7", Name: "固定值", },
+        { Code: "H", Value: "8", Name: "员工档案信息", },
     ]),
 
     //

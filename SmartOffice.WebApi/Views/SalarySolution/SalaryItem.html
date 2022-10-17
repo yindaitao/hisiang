@@ -41,7 +41,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-6 text-right">
+                                <div class="col-sm-3 col-sm-offset-3">
                                     <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:SalaryItem.IsVisible,
@@ -60,7 +60,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-6 text-right">
+                                <div class="col-sm-3 col-sm-offset-3">
                                     <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:SalaryItem.IsShowInClient,
@@ -89,14 +89,14 @@
                                                 <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:SalaryItem.CumulIsClear" />
                                             </div>
                                         </div>
-                                        <div class="col-sm-4">
+                                        <!--<div class="col-sm-4">
                                             <div class="col-sm-6">
                                                 <label class="control-label">是否报销</label>
                                             </div>
                                             <div class="col-sm-5">
                                                 <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:SalaryItem.IsRequest" />
                                             </div>
-                                        </div>
+                                        </div>-->
                                         <div class="col-sm-4">
                                             <div class="col-sm-6">
                                                 <label class="control-label">备注明细</label>
@@ -106,7 +106,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                 </div>
                             </div>
                             <div class="row">
@@ -125,13 +125,13 @@
                                 <div class="col-sm-6 col-sm-pull-2" data-bind="visible:SalaryItem.SalaryItemType()==='B'">
                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SBIName'
                                                        ,bindField:SalaryItem.SBIName
-                                                       ,bindTitle:'请选择工资项目'
+                                                       ,bindTitle:'请选择薪资项目'
                                                        ,selectEvent:selectedSalaryItemEvent.bind(SalaryItem,SalaryItem,null)
                                                        ,changedEvent:changeSalaryItemEvent.bind(SalaryItem,SalaryItem)">
                                     </my-inputselectbox>
                                 </div>
                             </div>
-                            <div class="row">
+                            <!--<div class="row">
                                 <div class="col-md-6">
                                     <div class="col-sm-4">
                                         <label class="control-label">报销对应费用类型</label>
@@ -160,7 +160,7 @@
                                         </my-inputselectbox>
                                     </div>
                                 </div>
-                            </div>
+                            </div>-->
                             <div class="row">
                                 <div class="col-sm-12">
                                     <textarea class="form-control input-xs" rows="6"

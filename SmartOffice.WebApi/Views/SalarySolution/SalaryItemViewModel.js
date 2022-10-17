@@ -123,6 +123,10 @@ define(['Enumerator', 'SalaryItemModel'],
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.SolutionId(options.baseObject.DocEntry());
                 bindUIModel.SolutionName(options.baseObject.SolutionName());
+                bindUIModel.IsVisible("Yes");
+                bindUIModel.IsShowInClient("Yes");
+                bindUIModel.CumulIsClear("No");
+                bindUIModel.IsRemarkDetail("No");
             };
 
             //事件处理

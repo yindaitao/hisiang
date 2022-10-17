@@ -544,6 +544,9 @@ namespace SmartOffice
             [Description("固定值")]
             G,
 
+            [Value("8")]
+            [Description("员工档案信息")]
+            H,
         }
 
         /// <summary>
