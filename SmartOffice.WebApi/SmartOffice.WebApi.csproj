@@ -747,8 +747,8 @@
     <Content Include="Views\Salary\EditSalaryDetail.html" />
     <Content Include="Views\Salary\EditSalaryDetailViewModel.js" />
     <Content Include="Views\Salary\SalaryApproveViewModel.js" />
-    <Content Include="Views\Salary\SalaryList2Request.html" />
-    <Content Include="Views\Salary\SalaryList2RequestViewModel.js" />
+    <Content Include="Views\Salary\SalaryDatailList.html" />
+    <Content Include="Views\Salary\SalaryDatailListViewModel.js" />
     <Content Include="Views\Salary\SalarySlipSend.html" />
     <Content Include="Views\Salary\SalarySlipSendViewModel.js" />
     <Content Include="Views\Schedule\ScheduleChangingPlan.html" />

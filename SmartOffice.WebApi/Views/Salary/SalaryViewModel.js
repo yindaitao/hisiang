@@ -299,7 +299,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
                 };
 
                 //日期变化时2
-                self.dataChangedEvent2 = function (value) {
+                self.dataChangedEvent = function (value) {
                     try {
 
                         //获取薪资状态表数据

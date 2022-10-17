@@ -97,7 +97,7 @@ define(['Enumerator'],
                 };
 
                 //保存
-                self.save = function () {
+                self.saveEvent = function () {
                     if (self.EditOptions().length <= 0) {
                         toastr.error("无任何修改项");
                         return false;
@@ -106,6 +106,7 @@ define(['Enumerator'],
                     try {
                         Common.Utilities.ajax("api/Salary/SaveEmpBaseSalarys", ko.toJSON(self.EditOptions()), function (response) {
                             if (response.RecordCount > 0) {
+                                toastr.success('保存成功!');
                                 if (Common.Utilities.isEmpty(self.KeyValue())) {
                                     self.refresh();
                                 }
@@ -113,7 +114,6 @@ define(['Enumerator'],
                                     self.search();
                                 }
                                 app.loading(false);
-                                toastr.success('保存成功!');
                             }
                         }, function (error) {
                             self.EditOptions([]);
@@ -183,7 +183,7 @@ define(['Enumerator'],
 
 
                 //刷新按钮
-                self.refresh = function () {
+                self.refreshEvent = function () {
                     self.selectedValue("");
                     self.KeyValue("");
                     var obj = {

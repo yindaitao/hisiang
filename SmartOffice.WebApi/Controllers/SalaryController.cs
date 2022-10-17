@@ -92,8 +92,15 @@ namespace SmartOffice.WebApi.Controllers
         [Route("api/Salary/GetSalaryRecordsBase")]
         public WebApiResponse GetSalaryRecordsBase(WebApiRequest request)
         {
-            var manager = new SalaryManager();
-            return manager.GetRecords(request);
+            try
+            {
+                var manager = new SalaryManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
         }
 
         /// <summary>
@@ -126,8 +133,15 @@ namespace SmartOffice.WebApi.Controllers
         [Route("api/Salary/SaveEmpBaseSalarys")]
         public WebApiResponse SaveEmpBaseSalarys(List<EmpBaseSalary> list)
         {
-            var manager = new SalaryManager();
-            return manager.SaveEmpBaseSalarys(list, CurrentUserId);
+            try
+            {
+                var manager = new SalaryManager();
+                return manager.SaveEmpBaseSalarys(list, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
         }
 
         /// <summary>
@@ -143,28 +157,7 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new SalaryManager();
                 var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
-                return manager.GetSalaryDetail(CurrentUserId, entity.solution, entity.date, entity.keyvalue);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
-        /// 通过记账公司获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [Route("api/Salary/GetSalaryDetailByAccountingCompany")]
-        public ReportResult GetSalaryDetailByAccountingCompany(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new SalaryManager();
-                var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
-                return manager.GetSalaryDetailByAccountingCompany(CurrentUserId, entity.solution, entity.date, entity.keyvalue, entity.InvCompanyId, entity.SalaryType);
+                return manager.GetSalaryDetail(entity.company, entity.solution, entity.date, entity.keyvalue);
             }
             catch (Exception ex)
             {
@@ -185,40 +178,7 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new SalaryManager();
                 var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
-                //如果已经生成,直接查询
-                var user = UserManager.GetUser(CurrentUserId);
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "CompanyId";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = user.CompanyId;
-                con.Relationship = Relationship.AND;
-                con = cri.Conditions.New();
-                con.FieldName = "Year";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = Convert.ToDateTime(entity.date + "-01").ToString("yyyy");
-                con.Relationship = Relationship.AND;
-                con = cri.Conditions.New();
-                con.FieldName = "Month";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = Convert.ToDateTime(entity.date + "-01").ToString("MM");
-                con.Relationship = Relationship.AND;
-                con = cri.Conditions.New();
-                con.FieldName = "SolutionId";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = entity.solution;
-                var parser = new BusinessObjectParser();
-                var ret = parser.Search<Salary>(cri);
-                ReportResult retult = null;
-                //if (ret.ResultFlag && ret.BusinessObjects.FirstOrDefault() != null)
-                //{
-                //    retult = manager.GetSalaryDetail(CurrentUserId, entity.solution, entity.date, entity.keyvalue);
-                //}
-                //else
-                //{
-                //    retult = manager.SalaryCalculate(CurrentUserId, entity.solution, entity.date);
-                //}
-                retult = manager.SalaryCalculate(CurrentUserId, entity.solution, entity.date);
+                var retult = manager.SalaryCalculate(CurrentUserId, entity.solution, entity.date);
                 return retult;
             }
             catch (Exception ex)
@@ -587,6 +547,7 @@ namespace SmartOffice.WebApi.Controllers
     }
     public class SalaryCalculate
     {
+        public string company { get; set; }
         public string solution { get; set; }
         public string date { get; set; }
         public string keyvalue { get; set; }

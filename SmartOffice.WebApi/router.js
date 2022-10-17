@@ -52,7 +52,7 @@
         CollectionListViewModel: "Views/Collection/CollectionListViewModel",
         SalaryBaseItemViewModel: "Views/SalaryBaseItem/SalaryBaseItemViewModel",
         SalaryViewModel: "Views/Salary/SalaryViewModel",
-        SalaryList2RequestViewModel: "Views/Salary/SalaryList2RequestViewModel",
+        SalaryDatailListViewModel: "Views/Salary/SalaryDatailListViewModel",
         SalarySlipSendViewModel: "Views/Salary/SalarySlipSendViewModel",
         PerformanceViewModel: "Views/Performance/PerformanceViewModel",
         RemainSalaryHolidayLogViewModel: "Views/RemainSalaryHolidayLog/RemainSalaryHolidayLogViewModel",
@@ -140,7 +140,7 @@ define([
     'CollectionListViewModel',
     'SalaryBaseItemViewModel',
     'SalaryViewModel',
-    'SalaryList2RequestViewModel',
+    'SalaryDatailListViewModel',
     'SalarySlipSendViewModel',
     'PerformanceViewModel',
     'RemainSalaryHolidayLogViewModel',
@@ -227,7 +227,7 @@ define([
     CollectionListViewModel,
     SalaryBaseItemViewModel,
     SalaryViewModel,
-    SalaryList2RequestViewModel,
+    SalaryDatailListViewModel,
     SalarySlipSendViewModel,
     PerformanceViewModel,
     RemainSalaryHolidayLogViewModel,
@@ -1249,13 +1249,13 @@ define([
                         }
                     });
                     break;
-                case "SalaryList2Request":
-                    //薪资查询报销
+                case "SalaryDatailList":
+                    //薪资查询
                     app.register({
                         modelId: modelId,
                         modelType: ModelCode,
-                        htmlURL: "Views/Salary/SalaryList2Request.html",
-                        factory: SalaryList2RequestViewModel,
+                        htmlURL: "Views/Salary/SalaryDatailList.html",
+                        factory: SalaryDatailListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

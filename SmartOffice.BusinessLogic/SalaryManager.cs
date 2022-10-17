@@ -728,9 +728,8 @@ namespace SmartOffice.BusinessLogic
         /// <param name="CurrentUserId"></param>
         /// <param name="Solution"></param>
         /// <param name="YearMonth"></param>
-        public ReportResult GetSalaryDetail(int CurrentUserId, string Solution, string YearMonth, string KeyValue)
+        public ReportResult GetSalaryDetail(string Company, string Solution, string YearMonth, string KeyValue)
         {
-            var user = UserManager.GetUser(CurrentUserId);
             var cri = new Criteria();
             var con = cri.Conditions.New();
             con.FieldName = "Year";
@@ -741,64 +740,23 @@ namespace SmartOffice.BusinessLogic
             con.FieldName = "Month";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = YearMonth.Substring(YearMonth.Length - 2);
-
-            var parser = new BusinessObjectParser();
-            var result = parser.Search<ISalary>(cri);
-            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-            var salary = result.BusinessObjects.FirstOrDefault();
-            if (salary == null) throw new Exception($"【{YearMonth}】未生成薪资数据，请生成薪资数据");
-            var dt = parser.ExecuteDataTable($"EXEC SP_SALARYSHOW '{user.CompanyId}','{Solution}','{YearMonth}','{KeyValue}'");
-            ReportResult rrt = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
-            foreach (Field item in rrt.fields)
-            {
-                if (item.Name == "工号" || item.Name == "员工" || item.Name == "部门" || item.Name == "部门名称" || item.Name == "记账公司" || item.Name == "公司" || item.Name == "私人记账" || item.Name == "记账人" || item.Name == "备注")
-                {
-                    item.issum = false;
-                }
-                else
-                {
-                    item.issum = true;
-                }
-            }
-            return rrt;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="CurrentUserId"></param>
-        /// <param name="Solution"></param>
-        /// <param name="YearMonth"></param>
-        /// <param name="KeyValue"></param>
-        /// <param name="InvCompanyId"></param>
-        /// <param name="SalaryType"></param>
-        /// <returns></returns>
-        public ReportResult GetSalaryDetailByAccountingCompany(int CurrentUserId, string Solution, string YearMonth, string KeyValue, string InvCompanyId, string SalaryType)
-        {
-            var user = UserManager.GetUser(CurrentUserId);
-            var cri = new Criteria();
-            var con = cri.Conditions.New();
-            con.FieldName = "Year";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = YearMonth.Substring(0, 4);
             con.Relationship = Relationship.AND;
             con = cri.Conditions.New();
-            con.FieldName = "Month";
+            con.FieldName = "CompanyId";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = YearMonth.Substring(YearMonth.Length - 2);
+            con.ConditionValue = Company;
 
             var parser = new BusinessObjectParser();
-            var result = parser.Search<ISalary>(cri);
+            var result = parser.Search<ISalaryStatus>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var salary = result.BusinessObjects.FirstOrDefault();
             if (salary == null) throw new Exception($"【{YearMonth}】未生成薪资数据，请生成薪资数据");
-            SalaryType = SalaryType == "Salary" ? "S" : "I";
-            var sql = $"EXEC SP_SalaryShowByAccountingCompany '{user.CompanyId}','{InvCompanyId}','{SalaryType}','{YearMonth}','{KeyValue}','{CurrentUserId}'";
+            var sql = $"EXEC SP_SALARYSHOW '{Company}','{Solution}','{YearMonth}','{KeyValue}'";
             var dt = parser.ExecuteDataTable(sql);
             ReportResult rrt = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
             foreach (Field item in rrt.fields)
             {
-                if (item.Name == "工号" || item.Name == "员工" || item.Name == "部门" || item.Name == "部门名称" || item.Name == "记账公司" || item.Name == "公司" || item.Name == "私人记账" || item.Name == "记账人" || item.Name == "备注")
+                if (item.Name == "工号" || item.Name == "员工" || item.Name == "部门名称" || item.Name == "备注")
                 {
                     item.issum = false;
                 }
@@ -809,6 +767,7 @@ namespace SmartOffice.BusinessLogic
             }
             return rrt;
         }
+
 
         /// <summary>
         /// 获取员工基本薪资各项值
@@ -882,7 +841,7 @@ namespace SmartOffice.BusinessLogic
             ReportResult rrt = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
             foreach (Field item in rrt.fields)
             {
-                if (item.Name == "工号" || item.Name == "员工" || item.Name == "部门" || item.Name == "部门名称" || item.Name == "记账公司" || item.Name == "公司" || item.Name == "私人记账" || item.Name == "记账人" || item.Name == "备注")
+                if (item.Name == "工号" || item.Name == "员工" || item.Name == "部门名称" || item.Name == "备注")
                 {
                     item.issum = false;
                 }
@@ -946,7 +905,7 @@ namespace SmartOffice.BusinessLogic
             ReportResult rrt = ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
             foreach (Field item in rrt.fields)
             {
-                if (item.Name == "工号" || item.Name == "员工" || item.Name == "部门" || item.Name == "部门名称" || item.Name == "记账公司" || item.Name == "公司" || item.Name == "私人记账" || item.Name == "记账人" || item.Name == "备注")
+                if (item.Name == "工号" || item.Name == "员工" || item.Name == "部门名称" || item.Name == "备注")
                 {
                     item.issum = false;
                 }

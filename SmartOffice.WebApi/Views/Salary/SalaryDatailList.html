@@ -1,0 +1,80 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel" style="overflow:hidden;">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">薪资明细查询</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="Salary">
+                        <div class="row">
+                            <!--薪资项目-->
+                            <div class="col-sm-1 text-right">
+                                <label class="control-label">薪资类型</label>
+                            </div>
+                            <div class="col-sm-2">
+                                <select class="form-control input-sm" data-bind="options: Enumerator.emSalaryType,optionsText: 'Name', optionsValue:'Value',value: salaryItemType,event:{change:loadSalarySolution.bind(salaryItemType(),salaryItemType())}"></select>
+                            </div>
+                            <div class="col-sm-1 text-right">
+                                <label class="control-label">薪资方案</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <select class="form-control input-sm"
+                                        data-bind="options:SalarySolutionList
+                                                                ,optionsText:'Name',optionsValue:'Code'
+                                                                ,value:SalarySolutionId
+                                                                ,optionsCaption:'请选择'" />
+                            </div>
+                            <div class="col-sm-1 text-right">
+                                <label class="control-label">薪资月份</label>
+                            </div>
+                            <div class="col-sm-2">
+                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date2'
+                                                                                 ,bindField:currentYearMonth
+                                                                                 ,bindSelectType:'Month'
+                                                                                 ,resetWidth:true
+                                                                                 ,bindTitle:'选择月份'
+                                                     ,changedEvent:dataChangedEvent">
+                                </my-inputdatebox>
+                            </div>
+                            <div class="col-sm-1">
+                                <button class="btn btn-default btn-block btn-sm" data-bind="click:search">查询</button>
+                            </div>
+
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="SalaryDetail-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="20"></th>
+                                            <!-- ko foreach:fields-->
+                                            <th width="80" data-bind="text:Name"></th>
+                                            <!-- /ko -->
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:results">
+                                        <tr>
+                                            <td data-bind="text:$index()+1"></td>
+                                            <!-- ko foreach:{data:$parent.fields,as:'ColName'}-->
+                                            <td data-bind="text:$parent[ColName.Name]"></td>
+                                            <!-- /ko -->
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

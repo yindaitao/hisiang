@@ -65,14 +65,6 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                     /*-------------------------------------------------------------*/
                     //TODO
 
-                    /*监听窗体大小变化*/
-                    $("#" + self.modelId + "Form").resize(function () {
-                        var h1 = $("#" + self.modelId + "-WindowContentPanelRow").height();
-                        var hfooter = $("#" + self.modelId + "-ToolBarPanelRow").height();
-                        $("#" + self.modelId + "-gridview").setGridHeight(h1 - hfooter - 66);
-                        $("#" + self.modelId + "-gridview").setGridWidth($("#" + self.modelId + "Form").width() - 22);
-                    });
-
                 } catch (e) {
                     app.message(e);
                 }

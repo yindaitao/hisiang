@@ -171,17 +171,21 @@
                             </div>
                             <hr />
                             <div class="row">
-                                <div class="col-sm-1">
-                                    <label class="control-label">备注</label>
-                                </div>
-                                <div class="col-sm-10">
+                                <span style="color: red; font-size: 15px; font-weight: bold;">  {薪资计算开始日期}</span>此关键字用来标记薪资计算开始日期，薪资计算开始日期在系统基础配置里进行设置
+                                <hr />
+                                <span style="color: red; font-size: 15px; font-weight: bold;">  {薪资计算结束日期}</span>此关键字用来标记薪资计算结束日期，薪资计算结束日期在系统基础配置里进行设置
+                                <hr />
+                            </div>
+                            <hr />
+                            <div class="row">
+                                <div class="col-sm-12">
                                     <textarea class="form-control input-xs" rows="2" placeholder="备注"
                                               data-bind="value:SalaryItem.Remarks,valueUpdate:'afterkeydown'"></textarea>
                                 </div>
                             </div>
                             <hr />
                         </div>
-                        <div class="row">
+                        <!--<div class="row">
                             <div class="col-sm-2">
                                 <div class="col-sm-5">
                                     <label class="control-label">创建人</label>
@@ -214,7 +218,7 @@
                                     <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:SalaryItem.UpdateDate,valueUpdate:'afterkeydown'">
                                 </div>
                             </div>
-                        </div>
+                        </div>-->
                     </div>
                 </div>
 
