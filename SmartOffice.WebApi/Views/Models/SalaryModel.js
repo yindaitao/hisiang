@@ -203,7 +203,22 @@ define([], function () {
 					}
 				}
 			}, self.Value);
-			
+
+			//值
+			self.OtherValue = ko.observable(entity.OtherValue);
+			self.OtherValue.subscribe(function (oldValue) {
+				//todo
+			}, self.OtherValue, "beforeChange");
+			self.OtherValue.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.OtherValue);
+
 			//是否允许终端显示
 			self.IsShowInClient = ko.observable(entity.IsShowInClient);
 			self.IsShowInClient.subscribe(function (oldValue) {

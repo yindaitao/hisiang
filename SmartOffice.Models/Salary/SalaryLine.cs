@@ -145,7 +145,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("Value"); }
             set { this.SetPropertyValue<System.Decimal?>("Value", value); }
         }
-        
+
+        /// <summary>
+        /// 值
+        /// </summary>
+        [PropertyMapping(FieldName = "OtherValue", DbType = typeof(String))]
+        public System.String OtherValue
+        {
+            get { return this.GetPropertyValue<System.String>("OtherValue"); }
+            set { this.SetPropertyValue<System.String>("OtherValue", value); }
+        }
+
         /// <summary>
         /// 是否允许终端显示
         /// </summary>
