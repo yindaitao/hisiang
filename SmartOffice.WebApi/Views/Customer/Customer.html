@@ -37,7 +37,6 @@
                                 <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:CustomerTransferOwnerEvent,enable:isSave()===false">客户转移</button>
                                 <!-- /ko -->
-
                                 <!-- ko if:Common.Utilities.isEmpty(Customer.Owner())-->
                                 <div style="border: solid 1px #eae5ea; width: 0.5px; height: 100%; display: inline; margin: 0 10px;"></div>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:GetCustomerEvent,enable:isSave()===false">申请跟进</button>
@@ -49,26 +48,16 @@
                             <div class="row">
                                 <div class="col-md-7">
                                     <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">编码</label>
-                                            </div>
-                                            <div class="col-sm-9">
-                                                <div class="input-group" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Customer.CustCode())}">
-                                                    <input type="text" class="form-control input-xs" placeholder="编码"
-                                                           data-bind="value:Customer.CustCode,valueUpdate:'afterkeydown',disable:Customer.UIStatus()!=='New'" />
-                                                    <span class="input-group-btn inputselectbox-btn-group">
-                                                        <button type="button" class="btn btn-xs btn-default btn-glyphicon" data-bind="click:getNewCodeEvent,disable:Customer.UIStatus()!=='New'">
-                                                            <i class="glyphicon glyphicon-search"></i>
-                                                        </button>
-                                                    </span>
-                                                </div>
-                                            </div>
+                                        <div class="col-sm-2">
+                                            <label class="control-label">客户名称</label>
                                         </div>
                                         <div class="col-md-8">
                                             <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Customer.CustName())}">
                                                 <input class="form-control input-text input-xs" type="text" placeholder="名称" data-bind="value:Customer.CustName,valueUpdate:'afterkeydown',disable:Customer.UIStatus()!=='New'" />
                                             </div>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <button type="button" class="btn btn-info btn-xs" data-bind="click:showCompanyOpenInfo">查看企业信息</button>
                                         </div>
                                     </div>
 
@@ -566,9 +555,6 @@
                                 </div>
                                 <div class="col-sm-5">
                                     <div class="row">
-                                        <div class="col-sm-3">
-                                            <button type="button" class="btn btn-info btn-xs" data-bind="click:showCompanyOpenInfo">查看企业信息</button>
-                                        </div>
                                         <div class="col-sm-4 col-sm-offset-1">
 
                                             <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',

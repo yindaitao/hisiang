@@ -119,7 +119,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsPrimary = true)]
         public System.String CompanyId
         {
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
@@ -222,7 +222,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 客户编码
         /// </summary>
-        [PropertyMapping(FieldName = "CustCode", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "CustCode", DbType = typeof(String), IsUnionKey = true, IsAutoCode = true)]
         public System.String CustCode
         {
             get { return this.GetPropertyValue<System.String>("CustCode"); }

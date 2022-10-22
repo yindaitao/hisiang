@@ -510,6 +510,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                 self.saveEvent();
                                 self.isSave(false);
                                 self.closing();
+
                             }
                         });
                     } catch (e) {
@@ -637,10 +638,6 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.Customer.CustCode())) {
-                            app.message("请输入公司编码");
-                            return false;
-                        }
                         if (Common.Utilities.isEmpty(self.Customer.CustName())) {
                             app.message("请输入公司名称");
                             return false;
