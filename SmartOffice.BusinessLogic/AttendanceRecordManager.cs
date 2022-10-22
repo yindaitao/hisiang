@@ -122,7 +122,7 @@ namespace SmartOffice.BusinessLogic
 
                 if (listUser.Count == 0)
                 {
-                    return new WebApiResponse() { RecordCount = 0, data = null };
+                    return new WebApiResponse { RecordCount = 0, data = null };
                 }
                 if (listUser.Count == 1)
                 {
@@ -179,7 +179,7 @@ namespace SmartOffice.BusinessLogic
                     throw new Exception("查询数据异常:" + result.ResultMessage.ToString());
                 }
                 var counter = parser.SearchCounter<AttendanceRecord>(cri1);
-                return new WebApiResponse() { RecordCount = counter, data = result.BusinessObjects.ToList() };
+                return new WebApiResponse { RecordCount = counter, data = result.BusinessObjects.ToList() };
             }
             catch (Exception ex)
             {
@@ -243,7 +243,7 @@ namespace SmartOffice.BusinessLogic
                 DataTable Tab = parser.ExecuteDataTable(strSql);
                 #endregion
 
-                return new WebApiResponse() { RecordCount = 1, data = "完成" };
+                return new WebApiResponse { RecordCount = 1, data = "完成" };
             }
             catch (Exception ex)
             {
@@ -322,14 +322,12 @@ namespace SmartOffice.BusinessLogic
                 DataTable Tab = parser.ExecuteDataTable(strSql);
                 #endregion
 
-                return new WebApiResponse() { RecordCount = 1, data = "完成" };
+                return new WebApiResponse { RecordCount = 1, data = "完成" };
             }
             catch (Exception ex)
             {
                 throw new Exception("异常:" + ex.Message.ToString());
             }
-
-            return new WebApiResponse();
         }
 
         /// <summary>
@@ -347,7 +345,7 @@ namespace SmartOffice.BusinessLogic
                 var parser = new BusinessObjectParser();
                 string strSql = $@"exec [SP_AttendanceRecordCloseDocStatus] '{CompanyId}','{ARDate}','{currentUserId}'";
                 var result = parser.ExecuteScalar(strSql);
-                return new WebApiResponse() { RecordCount = 1, data = "存档成功" };
+                return new WebApiResponse { RecordCount = 1, data = "存档成功" };
             }
             catch (Exception ex)
             {
@@ -480,31 +478,7 @@ namespace SmartOffice.BusinessLogic
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
                 throw new Exception("异常:" + ex.Message.ToString());
             }
-            return new WebApiResponse() { RecordCount = EntityList.Count, data = "已发送，发送成功:" + index + "条" };
-        }
-
-        /// <summary>
-        /// 获取部门下所有的用户
-        /// </summary>
-        /// <param name="OrgCode"></param>
-        /// <param name="list"></param>
-        public void GetOrganizationAllUsers(string Type /*D:部门，B：记账公司*/, string OrgCode, BusinessObjectParser parser, string CompanyId, ref List<Employee> list)
-        {
-            var cri = new Criteria();
-            var con = cri.Conditions.New();
-            con.FieldName = Type == "D" ? "OrganizationCode" : "InvCompanyId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = OrgCode;
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "CompanyId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = CompanyId;
-            var ret = parser.Search<Employee>(cri);
-            if (ret.ResultFlag)
-            {
-                list = ret.BusinessObjects.ToList();
-            }
+            return new WebApiResponse { RecordCount = EntityList.Count, data = "已发送，发送成功:" + index + "条" };
         }
 
         /// <summary>
@@ -532,7 +506,7 @@ namespace SmartOffice.BusinessLogic
                 throw new Exception("异常:" + ex.Message.ToString());
             }
 
-            return new WebApiResponse() { RecordCount = List.Count, data = "导入成功" };
+            return new WebApiResponse { RecordCount = List.Count, data = "导入成功" };
         }
 
         /// <summary>
@@ -554,7 +528,7 @@ namespace SmartOffice.BusinessLogic
             var ret = parser.ExecuteDataTable(strSql.ToString());
             if (ret == null || ret.Rows.Count <= 0)
             {
-                return new WebApiResponse() { RecordCount = 0, data = null };
+                return new WebApiResponse { RecordCount = 0, data = null };
             }
             #region DataTableToEntity
             /*ReturnAttendanceEntity rEntity = new ReturnAttendanceEntity();*/
@@ -587,7 +561,7 @@ namespace SmartOffice.BusinessLogic
             rEntity.UseQinQingJia = string.IsNullOrEmpty(ret.Rows[0]["请亲情假"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["请亲情假"].ToString());*/
             #endregion
             List<ReturnAttendanceEntity> list = DataTableExtensions.ToEntities<ReturnAttendanceEntity>(ret);
-            return new WebApiResponse() { RecordCount = 1, data = list[0] };
+            return new WebApiResponse { RecordCount = 1, data = list[0] };
         }
 
         /// <summary>
@@ -622,7 +596,7 @@ namespace SmartOffice.BusinessLogic
             var user = UserManager.GetUser(currentUserId);
             string sqlStr = $@"exec [SP_AttendanceRecordDeleteByMonth] '{user.CompanyId}','{Entity.ARDate}'";
             var rntCode = parser.ExecuteScalar(sqlStr);
-            return new WebApiResponse() { RecordCount = 1, data = "删除成功" };
+            return new WebApiResponse { RecordCount = 1, data = "删除成功" };
         }
 
         public String GetImportTemplatePath()
@@ -648,7 +622,7 @@ namespace SmartOffice.BusinessLogic
             var ret = parser.ExecuteDataTable(strSql.ToString());
             if (ret == null || ret.Rows.Count <= 0)
             {
-                return new WebApiResponse() { RecordCount = 0, data = null };
+                return new WebApiResponse { RecordCount = 0, data = null };
             }
 
             List<AttendanceRecordTotalLine> list = DataTableExtensions.ToEntities<AttendanceRecordTotalLine>(ret);
@@ -675,7 +649,7 @@ namespace SmartOffice.BusinessLogic
             {
                 throw new Exception(ret.ResultMessage.ToString());
             }
-            return new WebApiResponse() { RecordCount = ret.BusinessObjects.ToList().Count, data = ret.BusinessObjects.ToList() };
+            return new WebApiResponse { RecordCount = ret.BusinessObjects.ToList().Count, data = ret.BusinessObjects.ToList() };
         }
 
         /// <summary>
@@ -696,7 +670,7 @@ namespace SmartOffice.BusinessLogic
             var ret = parser.ExecuteDataTable(strSql.ToString());
             if (ret == null || ret.Rows.Count <= 0)
             {
-                return new WebApiResponse() { RecordCount = 0, data = null };
+                return new WebApiResponse { RecordCount = 0, data = null };
             }
 
             var retData = new
@@ -704,7 +678,7 @@ namespace SmartOffice.BusinessLogic
                 data = ret
             };
 
-            return new WebApiResponse() { RecordCount = ret.Rows.Count, data = retData };
+            return new WebApiResponse { RecordCount = ret.Rows.Count, data = retData };
         }
 
 

@@ -4,6 +4,7 @@ using MagicBox.Core;
 using MagicBox.Log;
 using MagicBox.Models;
 using MagicBox.WebApi;
+using SmartOffice.BusinessLogic;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -57,7 +58,7 @@ namespace MagicBox.Controllers
                     string fileName = file.LocalFileName;
 
                     var fileInfo = new FileInfo(file.LocalFileName);
-                    var varPath = UploadController.urlconvertor(fileInfo.FullName);
+                    var varPath = CommonHelper.urlconvertor(fileInfo.FullName);
                     string invoiceResultString = ImageParser(fileInfo.FullName, provider.Extension);
                     resultEntity = new invoiceUploadFile
                     {
@@ -149,7 +150,7 @@ namespace MagicBox.Controllers
                         string fileName = file.LocalFileName;
 
                         var fileInfo = new FileInfo(file.LocalFileName);
-                        var varPath = UploadController.urlconvertor(fileInfo.FullName);
+                        var varPath = CommonHelper.urlconvertor(fileInfo.FullName);
                         uploadFiles.Add(new uploadFile
                         {
                             filePath = varPath,//fileInfo.FullName,
@@ -188,7 +189,7 @@ namespace MagicBox.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("api/Invoice/CreateTempFile")]
-        public WebApiResponse CreateTempFile([FromBody]string code)
+        public WebApiResponse CreateTempFile([FromBody] string code)
         {
             try
             {
@@ -208,7 +209,7 @@ namespace MagicBox.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("api/Invoice/GetTempFile")]
-        public WebApiResponse GetTempFile([FromBody]string code)
+        public WebApiResponse GetTempFile([FromBody] string code)
         {
             try
             {

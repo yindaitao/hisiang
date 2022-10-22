@@ -217,37 +217,11 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
 
-
-                    //gridView 加载数据
-                    //self.WorkRecordGridView.dataLoading({
-                    //    url: "api/WorkRecord/GetRecords",
-                    //    model: myModel.WorkRecord,
-                    //    models: self.WorkRecordList,
-                    //    data: {
-                    //        LoadChildren: "NoLoad",
-                    //        Conditions: cons,
-                    //        Sorts: [
-                    //            { FieldName: "CheckDatetime", type: "Descending" }
-                    //        ]
-                    //    }
-                    //});
                 } catch (e) {
                     app.message(e);
                 }
             };
 
-            //导出
-            //self.exportEvent = function () {
-            //    try {
-            //        /* get array of arrays */
-            //        var data = ko.toJS(self.EmployeeList());
-
-            //        Common.Utilities.downloadForJS(data);
-
-            //    } catch (e) {
-            //        app.message(e);
-            //    }
-            //}
             var ajax = function (options) {
                 if (options === undefined) {
                     throw ("AJAX请求，请指定请求参数！");
@@ -279,6 +253,7 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
 
             };
 
+            //导出
             self.exportEvent = function () {
                 try {
                     console.log(self.modelId);
@@ -377,6 +352,29 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                 }*/
             };
 
+
+            //导入成功事件            
+            self.ImportSuccessEvent = function (file, value) {               
+                if (file.RecordCount > 0) {
+                    toastr.success("导入成功");
+
+                    //gridView 加载数据
+                    self.EmployeeListGridView.dataLoading({
+                        url: "api/Employee/GetRecords",
+                        model: myEmployeeModel.Employee,
+                        models: self.EmployeeList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: [
+                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L" }
+                            ]
+                        },
+                    });
+
+                } else {
+                    toastr.error(file.data);
+                }
+            };
 
 
 

@@ -2,6 +2,7 @@
 using MagicBox.Log;
 using MagicBox.WebApi;
 using Newtonsoft.Json;
+using SmartOffice.BusinessLogic;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -59,7 +60,7 @@ namespace MagicBox.Controllers
                     string fileName = file.LocalFileName;
 
                     var fileInfo = new FileInfo(file.LocalFileName);
-                    var varPath = urlconvertor(fileInfo.FullName);
+                    var varPath = CommonHelper.urlconvertor(fileInfo.FullName);
                     uploadFiles.Add(new uploadFile
                     {
                         filePath = varPath,//fileInfo.FullName,
@@ -112,7 +113,7 @@ namespace MagicBox.Controllers
                     string fileName = file.LocalFileName;
 
                     var fileInfo = new FileInfo(file.LocalFileName);
-                    var varPath = urlconvertor(fileInfo.FullName);
+                    var varPath = CommonHelper.urlconvertor(fileInfo.FullName);
                     //System.Web.Hosting.HostingEnvironment.MapPath("~/")
                     uploadFiles.Add(new uploadFile
                     {
@@ -164,7 +165,7 @@ namespace MagicBox.Controllers
                     string fileName = file.LocalFileName;
 
                     var fileInfo = new FileInfo(file.LocalFileName);
-                    var varPath = urlconvertor(fileInfo.FullName);
+                    var varPath = CommonHelper.urlconvertor(fileInfo.FullName);
                     //System.Web.Hosting.HostingEnvironment.MapPath("~/")
                     uploadFiles.Add(new uploadFile
                     {
@@ -222,7 +223,7 @@ namespace MagicBox.Controllers
                     string fileName = file.LocalFileName;
 
                     var fileInfo = new FileInfo(file.LocalFileName);
-                    var varPath = urlconvertor(fileInfo.FullName);
+                    var varPath = CommonHelper.urlconvertor(fileInfo.FullName);
                     uploadFiles.Add(new uploadFile
                     {
                         filePath = varPath,//fileInfo.FullName,
@@ -310,19 +311,6 @@ namespace MagicBox.Controllers
         {
             public string folder { get; set; }
             public string filePath { get; set; }
-        }
-
-        /// <summary>
-        /// 本地路径转换成URL相对路径
-        /// </summary>
-        /// <param name="imagesurl1"></param>
-        /// <returns></returns>
-        public static string urlconvertor(string imagesurl1)
-        {
-            string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
-            string imagesurl2 = imagesurl1.Replace(tmpRootDir, ""); //转换成相对路径
-            imagesurl2 = imagesurl2.Replace(@"\", @"/");
-            return imagesurl2;
         }
 
         /// <summary>

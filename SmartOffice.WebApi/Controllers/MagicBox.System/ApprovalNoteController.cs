@@ -3,6 +3,7 @@ using MagicBox.Common.WebApi;
 using MagicBox.Models;
 using MagicBox.WebApi;
 using Microsoft.Owin.Security.Cookies;
+using SmartOffice.BusinessLogic;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -195,7 +196,7 @@ namespace MagicBox.Controllers
 
                 var file = new MyMultipartFileData(provider.FileData[0].Headers, provider.FileData[0].LocalFileName);
 
-                string fileName = UploadController.urlconvertor(file.LocalFileName);
+                string fileName = CommonHelper.urlconvertor(file.LocalFileName);
 
                 flowEntity.AttachmentName = file.OldFileName;
                 flowEntity.AttachmentPath = fileName;
@@ -252,7 +253,7 @@ namespace MagicBox.Controllers
 
                 var file = new MyMultipartFileData(provider.FileData[0].Headers, provider.FileData[0].LocalFileName);
 
-                string fileName = UploadController.urlconvertor(file.LocalFileName);
+                string fileName = CommonHelper.urlconvertor(file.LocalFileName);
 
                 flowEntity.AttachmentName = file.OldFileName;
                 flowEntity.AttachmentPath = fileName;

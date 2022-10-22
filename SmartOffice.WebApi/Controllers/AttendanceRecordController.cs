@@ -55,7 +55,7 @@ namespace SmartOffice.Controllers
                     string fileName = file.LocalFileName;
 
                     var fileInfo = new FileInfo(file.LocalFileName);
-                    var varPath = urlconvertor(fileInfo.FullName);
+                    var varPath = CommonHelper.urlconvertor(fileInfo.FullName);
                     uploadFiles.Add(new uploadFile
                     {
                         filePath = varPath,//fileInfo.FullName,
@@ -105,7 +105,7 @@ namespace SmartOffice.Controllers
             }
             #endregion
             //文件存放的地址
-            string filePath = ConfigurationManager.AppSettings["files"].ToString();
+            string filePath = ConfigurationManager.AppSettings["tempfiles"].ToString();
             filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
             var provider = new MyStreamProvider(filePath);
             try
@@ -122,7 +122,7 @@ namespace SmartOffice.Controllers
                     string fileName = file.LocalFileName;
 
                     var fileInfo = new FileInfo(file.LocalFileName);
-                    var varPath = urlconvertor(fileInfo.FullName);
+                    var varPath = CommonHelper.urlconvertor(fileInfo.FullName);
                     uploadFiles.Add(new uploadFile
                     {
                         filePath = varPath,//fileInfo.FullName,
@@ -436,15 +436,5 @@ namespace SmartOffice.Controllers
             return manager.GetUserAttendanceRecordDetailBySdateEdateCurrMonth(Entity, CurrentUserId);
         }
 
-
-        #region MyRegion
-        private string urlconvertor(string imagesurl1)
-        {
-            string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
-            string imagesurl2 = imagesurl1.Replace(tmpRootDir, ""); //转换成相对路径
-            imagesurl2 = imagesurl2.Replace(@"\", @"/");
-            return imagesurl2;
-        }
-        #endregion
     }
 }

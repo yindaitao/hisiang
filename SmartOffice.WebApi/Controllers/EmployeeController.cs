@@ -11,6 +11,12 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Configuration;
 using MagicBox.Download;
+using System.Threading.Tasks;
+using System.Net.Http;
+using System.Net;
+using MagicBox.Controllers;
+using System.Web;
+using System.IO;
 
 namespace SmartOffice.Controllers
 {
@@ -76,37 +82,6 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new EmployeeManager();
-                if (Entity.UIStatus == Enumerator.emUIStatus.New)
-                {
-                    #region 添加员工前先创建员工账号
-                    var curUser = UserManager.GetUser(CurrentUserId);
-                    User user = new User();
-                    user.UIStatus = MagicBox.MagicBoxEnumerator.emUIStatus.New;
-
-                    user.Activated = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                    user.CreateDate = DateTime.Now;
-                    user.IsCFO = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                    user.IsFinance = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                    user.IsFinanceManager = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                    user.OrganizationCode = Entity.OrganizationCode;
-                    user.Password = GenerateMD5(ConfigurationManager.AppSettings["DefaultPassword"].ToString());
-                    user.UserCode = Entity.Account;
-                    if (curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager && curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.OPManager && curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.OPUser)
-                    {
-                        user.CompanyId = curUser.CompanyId;
-                    }
-                    user.UserType = MagicBox.MagicBoxEnumerator.emUserType.User;
-                    user.UserName = Entity.EmployeeName;
-                    var uManager = new UserManager();
-                    WebApiResponse rep = uManager.Save(user, CurrentUserId);
-                    if (rep.RecordCount <= 0)
-                    {
-                        throw new Exception("添加用户出现异常");
-                    }
-                    Entity.UserId = user.UserId;
-                    #endregion
-                    manager.AddDefaultAuthorization(Entity, CurrentUserId);
-                }
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
@@ -127,36 +102,11 @@ namespace SmartOffice.Controllers
         {
             try
             {
-                if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["DefaultPassword"].ToString()))
-                {
-                    return new WebApiResponse() { RecordCount = 1, data = ConfigurationManager.AppSettings["DefaultPassword"].ToString() };
-                }
-                return new WebApiResponse() { RecordCount = 1, data = "" };
+                return new WebApiResponse { RecordCount = 1, data = InitializeManager.GetInitKeyValue(BranchId, "InitPwd") };
             }
             catch (Exception ex)
             {
                 throw new Exception(ex.Message.ToString());
-            }
-        }
-
-        /// <summary>
-        /// MD5字符串加密
-        /// </summary>
-        /// <param name="txt"></param>
-        /// <returns>加密后字符串</returns>
-        public string GenerateMD5(string txt)
-        {
-            using (MD5 mi = MD5.Create())
-            {
-                byte[] buffer = Encoding.Default.GetBytes(txt);
-                //开始加密
-                byte[] newBuffer = mi.ComputeHash(buffer);
-                StringBuilder sb = new StringBuilder();
-                for (int i = 0; i < newBuffer.Length; i++)
-                {
-                    sb.Append(newBuffer[i].ToString("x2"));
-                }
-                return sb.ToString();
             }
         }
 
@@ -182,5 +132,66 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 数据导入 亚飞特
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Employee/ImportEmployeeData")]
+        public async Task<WebApiResponse> ImportEmployeeData()
+        {
+            #region check
+            // Check if the request contains multipart/form-data.
+            if (Request.Content.IsMimeMultipartContent() == false)
+            {
+                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+            }
+            #endregion
+            //文件存放的地址
+            string filePath = ConfigurationManager.AppSettings["tempfiles"].ToString();
+            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
+            var provider = new MyStreamProvider(filePath);
+            try
+            {
+                // Read the form data and return an async task.
+                await Request.Content.ReadAsMultipartAsync(provider);
+
+                var uploadFiles = new List<uploadFile>();
+
+                // This illustrates how to get the file names for uploaded files.
+                for (int i = 0; i < provider.FileData.Count; i++)
+                {
+                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
+                    string fileName = file.LocalFileName;
+
+                    var fileInfo = new FileInfo(file.LocalFileName);
+                    var varPath = CommonHelper.urlconvertor(fileInfo.FullName);
+                    uploadFiles.Add(new uploadFile
+                    {
+                        filePath = varPath,//fileInfo.FullName,
+                        fileSize = fileInfo.Length,
+                        rawFileName = file.OldFileName,
+                        newFileName = fileInfo.Name
+                    });
+                    var manager = new EmployeeManager();
+                    return manager.ImportEmployeeData(CurrentUserId, fileInfo.FullName);
+                }
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = "文件不存在"
+                };
+            }
+            catch (Exception e)
+            {
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = e.Message
+                };
+            }
+        }
+
     }
 }

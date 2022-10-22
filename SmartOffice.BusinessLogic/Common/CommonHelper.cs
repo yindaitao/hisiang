@@ -517,6 +517,19 @@ namespace SmartOffice.BusinessLogic
                 return path;
             }
         }
+
+        /// <summary>
+        /// 路径转换（转换成绝对路径）
+        /// </summary>
+        /// <param name="imagesurl1"></param>
+        /// <returns></returns>
+        public static string urlconvertor(string imagesurl1)
+        {
+            string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
+            string imagesurl2 = imagesurl1.Replace(tmpRootDir, ""); //转换成相对路径
+            imagesurl2 = imagesurl2.Replace(@"\", @"/");
+            return imagesurl2;
+        }
         #endregion
 
         #region 计时器

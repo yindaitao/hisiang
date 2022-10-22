@@ -3,6 +3,7 @@ using MagicBox.Common.WebApi;
 using System;
 using System.Collections.Generic;
 using SmartOffice.Models;
+using System.Linq;
 
 namespace MagicBox.BusinessLogic
 {
@@ -40,6 +41,39 @@ namespace MagicBox.BusinessLogic
                 throw ex;
             }
 
+        }
+
+        /// <summary>
+        /// 获取指定的初始化值
+        /// </summary>
+        /// <param name="CompanyId"></param>
+        /// <param name="key"></param>
+        /// <param name="Parser"></param>
+        /// <returns></returns>
+        public static string GetInitKeyValue(string CompanyId, string key, BusinessObjectParser Parser = null)
+        {
+            try
+            {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "InitKey";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = key;// "InitPwd";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = CompanyId;
+                if (Parser == null) Parser = new BusinessObjectParser();
+                var result = Parser.Search<IInitialize>(cri);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                var init = result.BusinessObjects.FirstOrDefault();
+                return init.InitValue;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
     }
 
