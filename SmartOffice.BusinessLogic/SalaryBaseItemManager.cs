@@ -31,6 +31,22 @@ namespace SmartOffice.BusinessLogic
                 parser.BeginTransaction();
                 foreach (var item in EntityList)
                 {
+                    if (item.UIStatus == Enumerator.emUIStatus.New)
+                    {
+                        var cri = new Criteria();
+                        var con = cri.Conditions.New();
+                        con.FieldName = "CompanyId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = companyId;
+                        con.Relationship = Relationship.AND;
+                        con = cri.Conditions.New();
+                        con.FieldName = "Name";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.Name;
+                        var resultSearch = parser.Search<ISalaryBaseItem>(cri);
+                        if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
+                        if (resultSearch.BusinessObjects.Count() >= 1) throw new Exception($"【{item.Name}】项目已在系统中存在，请检查并重新录入");
+                    }
                     item.CompanyId = companyId;
                     var result = Save(item, currentUserId, parser);
                     if (result.RecordCount <= 0)
@@ -52,6 +68,6 @@ namespace SmartOffice.BusinessLogic
                 throw ex;
             }
         }
-        
+
     }
 }

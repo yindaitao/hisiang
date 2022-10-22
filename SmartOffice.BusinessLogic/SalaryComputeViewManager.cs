@@ -26,13 +26,17 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
-            var parser = new BusinessObjectParser(); WebApiResponse response;
+            var parser = new BusinessObjectParser();
             try
             {
                 var user = UserManager.GetUser(currentUserId);
                 var emp = EmployeeManager.GetEmployee(currentUserId);
                 var cri = new Criteria();
                 cri.LoadChildren = emLoadChildren.Load;
+                var con = cri.Conditions.New();
+                con.FieldName = "Canceled";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "N";
                 var ccri = cri.ChildCriterias.New();
                 ccri.BusinessObjectSearchType = emChildBusinessObjectSearchType.Search;
                 ccri.BusinessObjectTypeName = "SalaryAuthorLine";
@@ -42,19 +46,15 @@ namespace SmartOffice.BusinessLogic
                 ccon.ConditionValue = user.UserId;
 
                 var ret = parser.Search<SalarySolution>(cri);
-                if (!ret.ResultFlag)
-                {
-                    throw new Exception("异常:" + ret.ResultMessage.ToString());
-                }
+                if (ret.ResultFlag == false) throw new Exception("异常:" + ret.ResultMessage.ToString());
                 var list = ret.BusinessObjects.ToList();
-
                 if (list == null || list.Count <= 0)
                 {
-                    return new WebApiResponse() { RecordCount = 0, data = null };
+                    return new WebApiResponse { RecordCount = 0, data = null };
                 }
 
                 cri = new Criteria();
-                var con = cri.Conditions.New();
+                con = cri.Conditions.New();
                 con.FieldName = "CompanyId";
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = user.CompanyId;
@@ -119,18 +119,14 @@ namespace SmartOffice.BusinessLogic
                     }
                     i++;
                 }
-
                 var ret1 = parser.Search<SalaryComputeView>(cri);
-                if (!ret1.ResultFlag)
-                {
-                    throw new Exception("异常:" + ret1.ResultMessage.ToString());
-                }
-
+                if (ret1.ResultFlag == false) throw new Exception("异常:" + ret1.ResultMessage.ToString());
                 var _list = ret1.BusinessObjects.ToList();
                 if (_list == null || _list.Count <= 0)
                 {
                     return new WebApiResponse() { RecordCount = 0, data = null };
                 }
+
                 /*解析参数*/
                 var _cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
                 var SelectYear = ""; var SelectMonth = "";
@@ -145,7 +141,6 @@ namespace SmartOffice.BusinessLogic
                         SelectMonth = item.ConditionValue.ToString();
                     }
                 }
-
 
                 foreach (var item in _list)
                 {
@@ -170,7 +165,6 @@ namespace SmartOffice.BusinessLogic
                     con.Operation = emOperateSymbol.EQUAL;
                     con.ConditionValue = item.DocEntry;
                     var ret2 = parser.Search<SalaryStatus>(cri);
-
                     if (!ret2.ResultFlag)
                     {
                         item.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
@@ -201,13 +195,12 @@ namespace SmartOffice.BusinessLogic
                         item.Month = SelectMonth;
                     }
                 }
-                response = new WebApiResponse() { RecordCount = _list.Count, data = _list };
+                return new WebApiResponse { RecordCount = _list.Count, data = _list };
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.Message.ToString());
+                throw ex;
             }
-            return response;
         }
 
     }

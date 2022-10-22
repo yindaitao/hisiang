@@ -47,7 +47,8 @@ define(['Enumerator', 'SalaryBaseItemModel'],
                     //gridView 初始化
                     self.SalaryBaseItemGridView.initializer({
                         objectName: "SalaryBaseItemGridView",
-                        tableId: self.modelId + "-gridview"
+                        tableId: self.modelId + "-gridview",
+                        displayCount: 200
                     });
 
                     //gridView 加载数据
