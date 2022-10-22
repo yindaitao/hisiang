@@ -53,11 +53,10 @@ define(['Layout', 'MagicBoxGridview', 'zTreeSelect', 'Menu', 'UserListViewModel'
 
             self.myName = "PlatformInfo";
 
-            self.CompanyName = ko.observable("麦哲克");
-
             //用户名
             self.userName = app.user.userName;
             self.avatar = app.user.avatar;
+            self.CompanyName = app.user.companyname;
 
             //当前打开的窗体
             self.openWindows = ko.computed(function () {
