@@ -24,6 +24,7 @@ define(['Enumerator', 'AttendanceItemModel'],
             self.AttendLeftGridView = new MagicBox.GridView();
             self.AttendRightGridView = new MagicBox.GridView();
 
+            self.AttendanceFields = ko.observableArray();
             //绑定对象到UI
             self.AttendanceItem = ko.observableArray();
 

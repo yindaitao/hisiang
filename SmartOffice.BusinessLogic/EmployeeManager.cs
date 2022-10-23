@@ -472,6 +472,16 @@ namespace SmartOffice.BusinessLogic
                         eduLine.AcademicId = cellValue;
                         #endregion
                         #endregion
+                        #region 开户行	V
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "AE" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.BankName = cellValue;
+                        #endregion
+                        #region 账号	V
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "AF" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.BankCard = cellValue;
+                        #endregion
                         #endregion
                         #region Not NULL 字段赋值
                         entity.CompanyId = user.CompanyId;
@@ -507,6 +517,7 @@ namespace SmartOffice.BusinessLogic
                     entity.UIStatus = Enumerator.emUIStatus.New;
                     entity.CreatorId = CurrentUserId;
                     entity.CreateDate = DateTime.Now;
+                    entity.EmployeeStatus = Enumerator.emEmployeeStatus.OnTheJobConfirmed;
                     var result = parser.Save<IEmployee>(entity);
                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 }
@@ -514,27 +525,30 @@ namespace SmartOffice.BusinessLogic
                 {
                     emp.UpdatorId = CurrentUserId;
                     emp.UpdateDate = DateTime.Now;
-                    emp.EmployeeName = entity.EmployeeName;
-                    emp.OrganizationCode = entity.OrganizationCode;
-                    emp.WriteJobTitle = entity.WriteJobTitle;
-                    emp.StartDate = entity.StartDate;
-                    emp.TrialPeriod = entity.TrialPeriod;
-                    emp.OfficalStartDate = entity.OfficalStartDate;
-                    emp.Mobile1 = entity.Mobile1;
-                    emp.WorkLocation = entity.WorkLocation;
-                    emp.Mobile2 = entity.Mobile2;
-                    emp.OfficeEmail = entity.OfficeEmail;
-                    emp.Birthday = entity.Birthday;
-                    emp.Age = entity.Age;
-                    emp.Nation = entity.Nation;
-                    emp.MaritalStatus = entity.MaritalStatus;
-                    emp.EmergencyContact = entity.EmergencyContact;
-                    emp.EmergencyPhone = entity.EmergencyPhone;
-                    emp.CardType = entity.CardType;
-                    emp.IdentityId = entity.IdentityId;
-                    emp.Country = entity.Country;
-                    emp.RegisterAddress = entity.RegisterAddress;
-                    emp.Address = entity.Address;
+                    if (string.IsNullOrEmpty(entity.EmployeeName) == false) emp.EmployeeName = entity.EmployeeName;
+                    if (string.IsNullOrEmpty(entity.OrganizationCode) == false) emp.OrganizationCode = entity.OrganizationCode;
+                    if (string.IsNullOrEmpty(entity.WriteJobTitle) == false) emp.WriteJobTitle = entity.WriteJobTitle;
+                    if (entity.StartDate != null) emp.StartDate = entity.StartDate;
+                    if (string.IsNullOrEmpty(entity.TrialPeriod) == false) emp.TrialPeriod = entity.TrialPeriod;
+                    if (entity.OfficalStartDate != null) emp.OfficalStartDate = entity.OfficalStartDate;
+                    if (string.IsNullOrEmpty(entity.Mobile1) == false) emp.Mobile1 = entity.Mobile1;
+                    if (string.IsNullOrEmpty(entity.WorkLocation) == false) emp.WorkLocation = entity.WorkLocation;
+                    if (string.IsNullOrEmpty(entity.Mobile2) == false) emp.Mobile2 = entity.Mobile2;
+                    if (string.IsNullOrEmpty(entity.OfficeEmail) == false) emp.OfficeEmail = entity.OfficeEmail;
+                    if (entity.Birthday != null) emp.Birthday = entity.Birthday;
+                    if (entity.Age != null) emp.Age = entity.Age;
+                    if (string.IsNullOrEmpty(entity.Nation) == false) emp.Nation = entity.Nation;
+                    if (entity.MaritalStatus != null) emp.MaritalStatus = entity.MaritalStatus;
+                    if (string.IsNullOrEmpty(entity.EmergencyContact) == false) emp.EmergencyContact = entity.EmergencyContact;
+                    if (string.IsNullOrEmpty(entity.EmergencyPhone) == false) emp.EmergencyPhone = entity.EmergencyPhone;
+                    if (string.IsNullOrEmpty(entity.CardType) == false) emp.CardType = entity.CardType;
+                    if (string.IsNullOrEmpty(entity.IdentityId) == false) emp.IdentityId = entity.IdentityId;
+                    if (string.IsNullOrEmpty(entity.Country) == false) emp.Country = entity.Country;
+                    if (string.IsNullOrEmpty(entity.RegisterAddress) == false) emp.RegisterAddress = entity.RegisterAddress;
+                    if (string.IsNullOrEmpty(entity.Address) == false) emp.Address = entity.Address;
+                    if (string.IsNullOrEmpty(entity.BankCard) == false) emp.BankCard = entity.BankCard;
+                    if (string.IsNullOrEmpty(entity.BankName) == false) emp.BankName = entity.BankName;
+
                     var line = entity.EmployeeEduLines.FirstOrDefault();
                     line.LineNum = emp.EmployeeEduLines.Count() + 1;
                     emp.EmployeeEduLines.Add(line);

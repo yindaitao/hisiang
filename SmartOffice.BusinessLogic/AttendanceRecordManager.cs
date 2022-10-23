@@ -1083,7 +1083,7 @@ namespace SmartOffice.BusinessLogic
             catch (Exception ex)
             {
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                throw new Exception("存储数据时发生异常," + ex.Message.ToString());
+                throw ex;
             }
             #endregion
             return ARlist;

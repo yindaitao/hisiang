@@ -160,7 +160,7 @@ var myFileUploadViewModel = function (params) {
                 if (params.uploadOptions && params.uploadOptions.url) {
                     postURL = params.uploadOptions.url;
                 }
-                if (self.uploadPath().startsWith("api/") === false) {
+                if (self.uploadPath().toString().startsWith("api/") === false) {
                     postURL = postURL();
                 }
 
