@@ -261,11 +261,9 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="filePath"></param>
         /// <exception cref="Exception"></exception>
-        public WebApiResponse ImportEmployeeData(int CurrentUserId, string filePath, string sheetName = null, int startRow = 1)
+        public WebApiResponse ImportEmployeeData(int CurrentUserId, string filePath, string sheetName = null, int startRow = 2)
         {
             var parser = new BusinessObjectParser();
-            var cri = new Criteria();
-            var con = cri.Conditions.New();
             var entities = new List<Employee>();
             var user = UserManager.GetUser(CurrentUserId);
             #region 解析
@@ -280,133 +278,202 @@ namespace SmartOffice.BusinessLogic
                 {
                     foreach (Row row in wsheet.Descendants<Row>())
                     {
+
+                        #region 请检查EXCEL模板
+                        if (row.RowIndex == 1)
+                        {
+                            var ccell = row.Descendants<Cell>().Where(c => c.CellReference == "A1").FirstOrDefault();
+                            var ccellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ccell);
+                            if (!(ccellValue == "员工工号" || ccellValue == "员工编号" || ccellValue == "员工编码" || ccellValue == "工号"))
+                            {
+                                throw new Exception("请检查EXCEL模板，此模板不是系统标准模板无法正常导入");
+                            }
+                        }
+                        #endregion
                         //前4行是标题不解析，直接跳过
                         if (row.RowIndex < startRow) continue;
+
+                        var cell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                        var cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        if (string.IsNullOrEmpty(cellValue)) break;
+
                         var entity = new Employee();
-                        entity.CompanyId = user.CompanyId;
-                        //entity.EmployeeId =
-
-
-
-                        var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
-                        var BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        if (string.IsNullOrEmpty(BaseCode)) break;
-                        #region 解析列数据
-
-                        //var rowNum = row.RowIndex.InnerText;
-                        //#region 用户名称:Col-B
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //if (string.IsNullOrEmpty(BaseCode)) break;
-                        //impo.UserName = BaseCode;
-                        ////验证名称，只要有一个不符合就不让导入
-                        //cri = new Criteria();
-                        //con = cri.Conditions.New();
-                        //con.FieldName = "EmployeeName";
-                        //con.Operation = emOperateSymbol.EQUAL;
-                        //con.ConditionValue = impo.UserName.Trim();
-                        //var ret = parser.Search<IEmployee>(cri);
-                        //if (!ret.ResultFlag)
-                        //{
-                        //    throw new Exception("异常:" + ret.ResultMessage.ToString());
-                        //}
-                        //var seaUser = ret.BusinessObjects.FirstOrDefault();
-                        //if (seaUser == null)
-                        //{
-                        //    throw new Exception("系统中查不到:【" + impo.UserName + "】,请先添加用户");
-                        //}
-                        //if (string.IsNullOrEmpty(seaUser.UserId.ToString()))
-                        //{
-                        //    throw new Exception("数据异常:UserId为空");
-                        //}
-                        //var emp = ret.BusinessObjects.FirstOrDefault();
-                        //impo.EmployeeId = emp.EmployeeId;
-                        //impo.UserId = emp.UserId != null ? emp.UserId.Value : -11;
-                        //#endregion
-                        //#region 考勤年月:Col-B
-                        //DateTime _ARDate;
-                        //try
-                        //{
-                        //    _ARDate = Convert.ToDateTime(YearMonth + "-01");
-                        //}
-                        //catch (Exception)
-                        //{
-                        //    throw new Exception("【考勤年月日期格式不对】要求Excel中日期格式：xxxx-xx！行号：" + rowNum);
-                        //}
-                        //impo.ARDate = _ARDate.ToString("yyyy-MM");
-                        //#endregion
-                        //#region 应勤天数:Col-AG
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AG" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.StandardAttendanceCount = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
-                        //#region 实际天数:Col-AH
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AH" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.ActualAttendanceCount = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
-                        //#region 旷工次数:Col-AQ
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AQ" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.Absence = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
-                        //#region 迟到次数:Col-AR
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AR" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.Late = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
-                        //#region 早退次数:Col-AS
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AS" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.Early = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
-                        //#region 请事假值:Col-AI
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AI" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.PersonalLeave = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
-                        //#region 请病假时:Col-AJ
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AJ" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.SickLeave = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
-
-
-                        //#region 婚假:Col-AK
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AK" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.ref1 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
-                        //#region 产假:Col-AL
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AL" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.ref2 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
-                        //#region 丧假:Col-AM
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AM" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.ref3 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
-                        //#region 年假:Col-AN
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AN" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.ref4 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
-                        //#region 月中入离职:Col-AQ
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AQ" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.ref5 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
-                        //#region 缺卡:Col-AP
-                        //ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AP" + row.RowIndex).FirstOrDefault();
-                        //BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        //impo.ref6 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
-                        //#endregion
+                        #region 解析字段
+                        #region 员工工号 A
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.EmployeeId = cellValue;
                         #endregion
-
+                        #region 姓名 B
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.EmployeeName = cellValue;
+                        #endregion
+                        #region 部门 C
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "C" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        if (string.IsNullOrEmpty(cellValue) == false)
+                        {
+                            var cri = new Criteria();
+                            var conOrg = cri.Conditions.New();
+                            conOrg.FieldName = "Name";
+                            conOrg.Operation = emOperateSymbol.EQUAL;
+                            conOrg.ConditionValue = cellValue;
+                            conOrg.Relationship = Relationship.AND;
+                            conOrg = cri.Conditions.New();
+                            conOrg.FieldName = "CompanyId";
+                            conOrg.Operation = emOperateSymbol.EQUAL;
+                            conOrg.ConditionValue = user.CompanyId;
+                            conOrg.Relationship = Relationship.AND;
+                            var resultOrg = parser.Search<IOrganization>(cri);
+                            if (resultOrg.ResultFlag == false) throw new Exception(resultOrg.ResultMessage);
+                            var org = resultOrg.BusinessObjects.FirstOrDefault();
+                            if (org == null) throw new Exception($"第【{row.RowIndex}】行的部门信息在系统中不存在，请先维护组织架构");
+                            entity.OrganizationCode = org.Code;
+                        }
+                        #endregion
+                        #region 岗位 D
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "D" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.WriteJobTitle = cellValue;
+                        #endregion
+                        #region 入职日期 E
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "E" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.StartDate = OpenXmlUtilities.ConvertToDateTime(cellValue);
+                        #endregion
+                        #region 试用周期 F
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "F" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.TrialPeriod = cellValue;
+                        #endregion
+                        #region 转证日期 G
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "G" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.OfficalStartDate = OpenXmlUtilities.ConvertToDateTime(cellValue);
+                        #endregion
+                        #region 电话 H
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "H" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.Mobile1 = cellValue;
+                        #endregion
+                        #region 办公地点 I
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "I" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.WorkLocation = cellValue;
+                        #endregion
+                        #region 电话2 J
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "J" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.Mobile2 = cellValue;
+                        #endregion
+                        #region 个人邮箱 K
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "K" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.OfficeEmail = cellValue;
+                        #endregion
+                        #region 出生日期 L
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "L" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.Birthday = OpenXmlUtilities.ConvertToDateTime(cellValue);
+                        #endregion
+                        #region 年龄 M
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "M" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.Age = OpenXmlUtilities.ConvertToInt(cellValue);
+                        #endregion
+                        #region 民族 N
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "N" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.Nation = cellValue;
+                        #endregion
+                        #region 婚姻状况 O
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "O" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        if (cellValue == "婚" || cellValue == "已婚") entity.MaritalStatus = Enumerator.emMaritalStatus.YH;
+                        #endregion
+                        #region 紧急联系人1 P
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "P" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.EmergencyContact = cellValue;
+                        #endregion
+                        #region 紧急联系人电话1	Q
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "Q" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.EmergencyPhone = cellValue;
+                        #endregion
+                        #region 证件类型	 R
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "R" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.CardType = cellValue;
+                        #endregion
+                        #region 证件号码	S
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "S" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.IdentityId = cellValue;
+                        #endregion
+                        #region 国籍	T
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "T" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.Country = cellValue;
+                        #endregion
+                        #region 户口所在地	U
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "U" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.RegisterAddress = cellValue;
+                        #endregion
+                        #region 住址	V
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "V" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.Address = cellValue;
+                        #endregion
+                        #region 教育经历
+                        #region 学历	 W
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "W" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        var eduLine = entity.EmployeeEduLines.New();
+                        eduLine.EmployeeId = entity.EmployeeId;
+                        eduLine.CompanyId = entity.CompanyId;
+                        eduLine.Academic = cellValue;
+                        #endregion
+                        #region 学历类型	 X
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "X" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        eduLine.AcademicType = cellValue;
+                        #endregion
+                        #region 毕业院校	 Y
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "Y" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        eduLine.College = cellValue;
+                        #endregion
+                        #region 专业	Z
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "Z" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        eduLine.StudyWay = cellValue;
+                        #endregion
+                        #region 入学时间	AA
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "AA" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        eduLine.StartDate = OpenXmlUtilities.ConvertToDateTime(cellValue);
+                        #endregion
+                        #region 毕业时间	AB
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "AB" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        eduLine.EndDate = OpenXmlUtilities.ConvertToDateTime(cellValue);
+                        #endregion
+                        #region 证书	AC
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "AC" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        eduLine.Certificate = cellValue;
+                        #endregion
+                        #region 证书编号          AD
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "AD" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        eduLine.AcademicId = cellValue;
+                        #endregion
+                        #endregion
+                        #endregion
                         #region Not NULL 字段赋值
-                        entity.CreatorId = CurrentUserId;
-                        entity.CreateDate = DateTime.Now;
                         entity.CompanyId = user.CompanyId;
                         #endregion
                         entities.Add(entity);
@@ -414,30 +481,70 @@ namespace SmartOffice.BusinessLogic
                 }
                 catch (Exception ex)
                 {
-                    throw new Exception("异常:" + ex.Message.ToString());
+                    throw ex;
                 }
-
                 #endregion
             }
             #endregion
             #region 存储
-            parser.BeginTransaction();
-            try
+            foreach (var entity in entities)
             {
-                foreach (var entity in entities)
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.CompanyId;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "EmployeeId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.EmployeeId;
+                var resultSearch = parser.Search<IEmployee>(cri);
+                if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
+                var emp = resultSearch.BusinessObjects.FirstOrDefault();
+                if (emp == null)
                 {
-                    var retinfo = parser.Save<IEmployee>(entity);
-                    if (retinfo.ResultFlag == false) throw new Exception(retinfo.ResultMessage);
+                    entity.UIStatus = Enumerator.emUIStatus.New;
+                    entity.CreatorId = CurrentUserId;
+                    entity.CreateDate = DateTime.Now;
+                    var result = parser.Save<IEmployee>(entity);
+                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 }
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                else
+                {
+                    emp.UpdatorId = CurrentUserId;
+                    emp.UpdateDate = DateTime.Now;
+                    emp.EmployeeName = entity.EmployeeName;
+                    emp.OrganizationCode = entity.OrganizationCode;
+                    emp.WriteJobTitle = entity.WriteJobTitle;
+                    emp.StartDate = entity.StartDate;
+                    emp.TrialPeriod = entity.TrialPeriod;
+                    emp.OfficalStartDate = entity.OfficalStartDate;
+                    emp.Mobile1 = entity.Mobile1;
+                    emp.WorkLocation = entity.WorkLocation;
+                    emp.Mobile2 = entity.Mobile2;
+                    emp.OfficeEmail = entity.OfficeEmail;
+                    emp.Birthday = entity.Birthday;
+                    emp.Age = entity.Age;
+                    emp.Nation = entity.Nation;
+                    emp.MaritalStatus = entity.MaritalStatus;
+                    emp.EmergencyContact = entity.EmergencyContact;
+                    emp.EmergencyPhone = entity.EmergencyPhone;
+                    emp.CardType = entity.CardType;
+                    emp.IdentityId = entity.IdentityId;
+                    emp.Country = entity.Country;
+                    emp.RegisterAddress = entity.RegisterAddress;
+                    emp.Address = entity.Address;
+                    var line = entity.EmployeeEduLines.FirstOrDefault();
+                    line.LineNum = emp.EmployeeEduLines.Count() + 1;
+                    emp.EmployeeEduLines.Add(line);
+                    var result = parser.Save<IEmployee>(emp);
+                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                }
             }
-            catch (Exception ex)
-            {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                throw ex;
-            }
+
             #endregion
-            return new WebApiResponse {RecordCount=1,data="successfully" } ;
+            return new WebApiResponse { RecordCount = 1, data = "successfully" };
         }
 
     }

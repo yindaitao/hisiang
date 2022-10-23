@@ -273,10 +273,6 @@ define(['Enumerator', 'EmployeeModel'],
                             app.message("请输入员工姓名");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Employee.Account())) {
-                            app.message("请输入登录账户");
-                            return false;
-                        }
                         //子对象删除行处理
                         DeleteDataList1.forEach(function (line) {
                             self.Employee.EmployeeEduLines().push(line);
@@ -285,7 +281,7 @@ define(['Enumerator', 'EmployeeModel'],
                         DeleteDataList2.forEach(function (line) {
                             self.Employee.EmployeeWorkingLines().push(line);
                         });
-                       
+
                         Common.Utilities.ajax("api/Employee/Save", ko.toJSON(self.Employee),
                             //执行成功
                             function (response) {
@@ -323,6 +319,7 @@ define(['Enumerator', 'EmployeeModel'],
 
                 //生成关注公众号二维码
                 self.GetQrCodeImg = function (userid) {
+                    if (Common.isEmpty(userid)) return;
                     Common.Utilities.ajax("api/WeChat/FollowQRCodeByUserId", JSON.stringify(userid), function (response) {
                         if (response.RecordCount === 1) {
                             Common.Utilities.ajax("api/Employee/GetDefaultPassword", JSON.stringify(userid), function (ret) {
@@ -797,7 +794,7 @@ define(['Enumerator', 'EmployeeModel'],
                 /////////////选择挂账用户/////////////////////////////////////////////////////////
                 {
                     //用户编码
-                    self.selectUserEvent1 = function (obj, conditions) {
+                    self.selectEmployeeEvent = function (obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -847,7 +844,7 @@ define(['Enumerator', 'EmployeeModel'],
                     };
 
                     //值改变时触发
-                    self.changeUserEvent1 = function (obj, value) {
+                    self.changeEmployeeEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.BelongToUserId(null);
@@ -873,7 +870,7 @@ define(['Enumerator', 'EmployeeModel'],
                                     obj.BelongToUserId(response.data[0].EmployeeId);
                                     obj.BelongToUserName(response.data[0].EmployeeName);
                                 } else {
-                                    self.selectUserEvent(obj, conditions);
+                                    self.selectEmployeeEvent(obj, conditions);
                                 }
                             } else {
                                 obj.BelongToUserId(null);

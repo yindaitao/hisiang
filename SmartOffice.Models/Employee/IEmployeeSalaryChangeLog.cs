@@ -10,12 +10,22 @@ namespace SmartOffice.Models
     public interface IEmployeeSalaryChangeLog : IBusinessObjectBase , IMasterDataLine
     {
         #region properties
-        
+
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String CompanyId { get; set; }
+
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String CompanyName { get; set; }
+
         /// <summary>
         /// 工号
         /// </summary>
-        System.String  EmployeeId { get; set; }
-        
+        System.String EmployeeId { get; set; }
+
         /// <summary>
         /// 变动日期
         /// </summary>

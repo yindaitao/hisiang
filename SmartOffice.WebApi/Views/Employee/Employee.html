@@ -18,6 +18,10 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false && superUser()">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
+
+                            </div>
+                            <div class="col-sm-6 text-right">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:GetQrCodeImg.bind(Employee.Account(),Employee.Account()),enable:isSave()===false">二维码</button>
                             </div>
                         </div>
                         <hr>
@@ -35,8 +39,13 @@
                                     <div class="col-sm-4">
                                         <label class="control-label">登录账户</label>
                                     </div>
-                                    <div class="col-sm-7" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Employee.Account())}">
-                                        <input class="form-control input-text input-xs" type="text" placeholder="登录账户" data-bind="value:Employee.Account,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+                                    <div class="col-sm-7">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-userId'
+                                                               ,bindField:Employee.Account
+                                                               ,bindTitle:'登录账户'
+                                                               ,selectEvent:selectUserEvent.bind(Employee,Employee,null)
+                                                               ,changedEvent:changeUserEvent.bind(Employee,Employee)">
+                                        </my-inputselectbox>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -135,8 +144,8 @@
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                ,bindField:Employee.BelongToUserName
                                                                ,bindTitle:'用户编码名称'
-                                                               ,selectEvent:selectUserEvent1.bind(Employee,Employee,null)
-                                                               ,changedEvent:changeUserEvent1.bind(Employee,Employee)">
+                                                               ,selectEvent:selectEmployeeEvent.bind(Employee,Employee,null)
+                                                               ,changedEvent:changeEmployeeEvent.bind(Employee,Employee)">
                                             </my-inputselectbox>
                                         </div>
                                     </div>
