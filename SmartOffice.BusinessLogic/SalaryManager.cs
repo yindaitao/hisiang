@@ -955,9 +955,9 @@ namespace SmartOffice.BusinessLogic
             var cri = new Criteria();
             var con = cri.Conditions.New();
             var parser = new BusinessObjectParser();
-            parser.BeginTransaction();
             try
             {
+                parser.BeginTransaction();
                 decimal Amount = 0m;//循环公用
                 EmployeeSalary empEntity = null;
                 //Action1:删除、添加、更新
@@ -980,15 +980,9 @@ namespace SmartOffice.BusinessLogic
                     con.Operation = emOperateSymbol.EQUAL;
                     con.ConditionValue = user.CompanyId;
                     var ret = parser.Search<SalaryBaseItem>(cri);
-                    if (!ret.ResultFlag)
-                    {
-                        throw new Exception("异常:" + ret.ResultMessage.ToString());
-                    }
+                    if (ret.ResultFlag == false) throw new Exception("异常:" + ret.ResultMessage.ToString());
                     var entity = ret.BusinessObjects.FirstOrDefault();
-                    if (entity == null)
-                    {
-                        throw new Exception("第" + (item.pIndex + 1) + "行," + item.optName + "找不到对应的Code");
-                    }
+                    if (entity == null) throw new Exception("第" + (item.pIndex + 1) + "行," + item.optName + "找不到对应的Code");
                     #endregion
 
                     #region 查询出EmployeeSalary
@@ -998,19 +992,16 @@ namespace SmartOffice.BusinessLogic
                     con.Operation = emOperateSymbol.EQUAL;
                     con.ConditionValue = item.EmployeeId;
                     con.Relationship = Relationship.AND;
-                    //con = cri.Conditions.New();
-                    //con.FieldName = "SBICode";
-                    //con.Operation = emOperateSymbol.EQUAL;
-                    //con.ConditionValue = entity.Code;
+                    con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = user.CompanyId;
                     var retEmp = parser.Search<EmployeeSalary>(cri);
-                    if (!retEmp.ResultFlag)
-                    {
-                        throw new Exception("查询员工薪资项目异常:" + retEmp.ResultMessage.ToString());
-                    }
+                    if (retEmp.ResultFlag == false) throw new Exception("查询员工薪资项目异常:" + retEmp.ResultMessage.ToString());
                     var empEntityList = retEmp.BusinessObjects.ToList();
                     if (empEntityList != null && empEntityList.Count > 0)
                     {
-                        empEntity = empEntityList.FindAll(c => c.SBICode == entity.Code).FirstOrDefault();
+                        empEntity = empEntityList.Where(c => c.SBICode == entity.Code).FirstOrDefault();
                     }
                     #endregion
 
@@ -1044,14 +1035,12 @@ namespace SmartOffice.BusinessLogic
                     //如果修改后的值大于0，表中查无数据→新增一条数据
                     if (Amount > 0 && empEntity == null)
                     {
-                        #region 查询出最大编号
-                        var maxNum = (empEntityList == null || empEntityList.Count <= 0) ? 1 : empEntityList.OrderByDescending(c => c.LineNum).FirstOrDefault().LineNum;
-                        #endregion
+
                         var newEntity = new EmployeeSalary();
-                        newEntity.Amount = Amount;
+                        newEntity.CompanyId = user.CompanyId;
                         newEntity.EmployeeId = item.EmployeeId;
+                        newEntity.Amount = Amount;
                         newEntity.LineNum = (maxNum + 1);
-                        newEntity.VisibleOrder = (maxNum + 1);
                         newEntity.SBICode = entity.Code;
                         newEntity.UIStatus = Enumerator.emUIStatus.New;
                         var retSave = parser.Save<EmployeeSalary>(newEntity);
@@ -1064,6 +1053,7 @@ namespace SmartOffice.BusinessLogic
                     //如果修改后的数据值大于0，表中查询有数据→更新该条数据
                     if (Amount > 0 && empEntity != null)
                     {
+                        var oldAmount = empEntity.Amount;
                         empEntity.UIStatus = Enumerator.emUIStatus.Modify;
                         empEntity.Amount = Amount;
                         var retUpdate = parser.Save<EmployeeSalary>(empEntity);
@@ -1073,35 +1063,30 @@ namespace SmartOffice.BusinessLogic
                         }
                         //添加变动日志
                         #region 添加变动日志
-                        try
+                        cri = new Criteria();
+                        con = cri.Conditions.New();
+                        con.FieldName = "EmployeeId";
+                        con.ConditionValue = item.EmployeeId;
+                        con.Operation = emOperateSymbol.EQUAL;
+                        cri.LoadChildren = emLoadChildren.Load;
+                        var RetEmployeeEntity = parser.Search<Employee>(cri);
+                        if (RetEmployeeEntity.ResultFlag)
                         {
-                            cri = new Criteria();
-                            con = cri.Conditions.New();
-                            con.FieldName = "EmployeeId";
-                            con.ConditionValue = item.EmployeeId;
-                            con.Operation = emOperateSymbol.EQUAL;
-                            cri.LoadChildren = emLoadChildren.Load;
-                            var RetEmployeeEntity = parser.Search<Employee>(cri);
-                            if (RetEmployeeEntity.ResultFlag)
-                            {
-                                var EmployeeEntity = RetEmployeeEntity.BusinessObjects.FirstOrDefault();
-                                var EmployeeSalaryChangeLogEntity = new EmployeeSalaryChangeLog();
-                                EmployeeSalaryChangeLogEntity.EmployeeId = item.EmployeeId;
-                                EmployeeSalaryChangeLogEntity.LineNum = EmployeeEntity.EmployeeSalaryChangeLogs.Count() + 1;
-                                EmployeeSalaryChangeLogEntity.VisibleOrder = EmployeeEntity.EmployeeSalaryChangeLogs.Count() + 1;
-                                EmployeeSalaryChangeLogEntity.OldAmount = -1;
-                                EmployeeSalaryChangeLogEntity.Amount = Amount;
-                                EmployeeSalaryChangeLogEntity.ChangeDate = DateTime.Now;
-                                EmployeeSalaryChangeLogEntity.SBICode = entity.Code;
-                                EmployeeSalaryChangeLogEntity.UpdatorId = CurrentUserId;
-                                EmployeeSalaryChangeLogEntity.UIStatus = Enumerator.emUIStatus.New;
-                                EmployeeEntity.EmployeeSalaryChangeLogs.Add(EmployeeSalaryChangeLogEntity);
-                                var retSaveEmployee = parser.Save<EmployeeSalaryChangeLog>(EmployeeSalaryChangeLogEntity);
-                            }
-
-                        }
-                        catch (Exception)
-                        {
+                            var EmployeeEntity = RetEmployeeEntity.BusinessObjects.FirstOrDefault();
+                            var EmployeeSalaryChangeLogEntity = new EmployeeSalaryChangeLog();
+                            EmployeeSalaryChangeLogEntity.CompanyId = user.CompanyId;
+                            EmployeeSalaryChangeLogEntity.EmployeeId = item.EmployeeId;
+                            EmployeeSalaryChangeLogEntity.LineNum = EmployeeEntity.EmployeeSalaryChangeLogs.Count() + 1;
+                            EmployeeSalaryChangeLogEntity.VisibleOrder = EmployeeEntity.EmployeeSalaryChangeLogs.Count() + 1;
+                            EmployeeSalaryChangeLogEntity.OldAmount = oldAmount;
+                            EmployeeSalaryChangeLogEntity.Amount = Amount;
+                            EmployeeSalaryChangeLogEntity.ChangeDate = DateTime.Now;
+                            EmployeeSalaryChangeLogEntity.SBICode = entity.Code;
+                            EmployeeSalaryChangeLogEntity.UpdatorId = CurrentUserId;
+                            EmployeeSalaryChangeLogEntity.UIStatus = Enumerator.emUIStatus.New;
+                            EmployeeEntity.EmployeeSalaryChangeLogs.Add(EmployeeSalaryChangeLogEntity);
+                            var retSaveEmployee = parser.Save<EmployeeSalaryChangeLog>(EmployeeSalaryChangeLogEntity);
+                            if (retSaveEmployee.ResultFlag == false) throw new Exception(retSaveEmployee.ResultMessage);
                         }
                         #endregion
 
@@ -1109,13 +1094,13 @@ namespace SmartOffice.BusinessLogic
                     }
                 }
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse() { RecordCount = list.Count, data = "保存成功" };
             }
             catch (Exception ex)
             {
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                throw new Exception("异常:" + ex.Message.ToString()); ;
+                throw ex;
             }
-            return new WebApiResponse() { RecordCount = list.Count, data = "保存成功" };
         }
 
         /// <summary>

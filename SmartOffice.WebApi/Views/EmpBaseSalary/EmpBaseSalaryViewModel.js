@@ -117,7 +117,7 @@ define(['Enumerator'],
                             }
                         }, function (error) {
                             self.EditOptions([]);
-                            app.message(error.responseJSON.ExceptionMessage);
+                            app.message(error);
                         });
                     } catch (e) {
                         app.message(e);

@@ -43,7 +43,7 @@
                             <!--保存按钮-->
                             <div class="col-sm-5">
                                 <div class="row">
-                                    <div class="col-sm-12">
+                                    <div class="col-sm-8 text-right">
                                         <my-buttonfile id="HtmlStringTemplate-upload"
                                                        params="element:'HtmlStringTemplate-upload'
                                                                            ,title:'导入数据'
@@ -53,8 +53,11 @@
                                                                            ,successCallback:excelImportToGridViewEvent" style="display:inline-block">
                                             上传附件
                                         </my-buttonfile>
-                                        <button class="btn btn-default  btn-sm" data-bind="click: saveEvent,enable:isEnable()">保存</button>
-                                        <button class="btn btn-default  btn-sm" data-bind="click: refreshEvent">刷新</button>
+                                        <button class="btn btn-default btn-sm" data-bind="click: refreshEvent">刷新</button>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <button class="btn btn-success btn-sm btn-block" data-bind="click: saveEvent,enable:isEnable()">保存</button>
+
                                     </div>
                                 </div>
                             </div>
