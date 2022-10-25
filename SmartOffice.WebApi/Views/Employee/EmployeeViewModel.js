@@ -319,7 +319,7 @@ define(['Enumerator', 'EmployeeModel'],
 
                 //生成关注公众号二维码
                 self.GetQrCodeImg = function (userid) {
-                    if (Common.isEmpty(userid)) return;
+                    if (Common.Utilities.isEmpty(userid)) return;
                     Common.Utilities.ajax("api/WeChat/FollowQRCodeByUserId", JSON.stringify(userid), function (response) {
                         if (response.RecordCount === 1) {
                             Common.Utilities.ajax("api/Employee/GetDefaultPassword", JSON.stringify(userid), function (ret) {

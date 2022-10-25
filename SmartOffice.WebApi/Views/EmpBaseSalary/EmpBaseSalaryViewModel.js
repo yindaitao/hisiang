@@ -237,35 +237,31 @@ define(['Enumerator'],
                                 var flag = false;
                                 self.cn = 0;
                                 var dataList = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-                                var recordCount = dataList.length;
-                                for (var i = 0; i < recordCount; i++) {
-                                    var line = dataList[i];
-                                    console.log(line);
-                                    if (Common.Utilities.isEmpty(line["工号"])) {
+                                var excelRecordCount = dataList.length;
+                                for (var i = 0; i < excelRecordCount; i++) {
+                                    var excelLine = dataList[i];
+                                    if (Common.Utilities.isEmpty(excelLine["工号"])) {
                                         app.message("EXCEL表中不存在【工号】数据列，请检查");
                                         return;
                                     }
-                                    if (Common.Utilities.isEmpty(line["姓名"])) {
+                                    if (Common.Utilities.isEmpty(excelLine["姓名"])) {
                                         app.message("EXCEL表中不存在【姓名】数据列，请检查");
                                         return;
                                     }
                                     var jj = 0;
-                                    for (var i in models) {
-                                        var item = models[i];
+                                    for (var k = 0; k < models.length; k++) {
+                                        var item = models[k];
                                         //对应要更新的数据
-                                        if (item["工号"] === line["工号"] && item["姓名"] === line["姓名"]) {
+                                        if (item["工号"] === excelLine["工号"] && item["姓名"] === excelLine["姓名"]) {
                                             //遍历字段
                                             var j = 0;
-                                            for (var ii in line) {
+                                            for (var ii in excelLine) {
                                                 j++;
-                                                if (ii === "工号" || ii === "姓名" || ii === "部门") {
-                                                    continue;
-                                                }
+                                                if (ii === "工号" || ii === "姓名" || ii === "部门") continue;
+                                                item[ii] = excelLine[ii]
+                                                self.EditOptions().push({ pIndex: jj, cIndex: j, optName: ii, EmployeeId: excelLine['工号'], optValue: excelLine[ii] });
                                                 flag = true;
-                                                item[ii] = line[ii]
-                                                self.EditOptions().push({ pIndex: jj, cIndex: j, optName: ii, EmployeeId: line['工号'], optValue: line[ii] });
                                             }
-                                            break;
                                         }
                                         jj++;
                                     }
