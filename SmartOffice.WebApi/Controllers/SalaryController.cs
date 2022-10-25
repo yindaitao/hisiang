@@ -130,13 +130,13 @@ namespace SmartOffice.WebApi.Controllers
         /// <param name="list">列表</param>
         /// <returns></returns>
         [HttpPost]
-        [Route("api/Salary/SaveEmpBaseSalarys")]
-        public WebApiResponse SaveEmpBaseSalarys(List<EmpBaseSalary> list)
+        [Route("api/Salary/SaveEmpBaseSalaryList")]
+        public WebApiResponse SaveEmpBaseSalaryList(List<EmpBaseSalary> list)
         {
             try
             {
                 var manager = new SalaryManager();
-                return manager.SaveEmpBaseSalarys(list, CurrentUserId);
+                return manager.SaveEmpBaseSalaryList(list, CurrentUserId);
             }
             catch (Exception ex)
             {

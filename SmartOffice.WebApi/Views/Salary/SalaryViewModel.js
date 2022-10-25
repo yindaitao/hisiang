@@ -149,6 +149,15 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryModel', 'SalaryDetailViewModel
             self.ByTimeType = ko.observable("");                    /*按时间类型*/
             self.LimtTime = ko.observable(0);                       /*时间限制*/
 
+            self.isfirst = ko.observable(true);
+            self.isSecond = ko.observable(false);
+            self.nextStageEvent = function (stage) {
+                if (stage === "second") {
+                    self.isfirst(false);
+                    self.isSecond(true);
+                }
+            }
+
             //ViewModel初始化
             self.initialize = function () {
                 try {

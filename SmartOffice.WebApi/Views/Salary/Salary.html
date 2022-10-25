@@ -14,12 +14,17 @@
                 <div class="viewform-body">
                     <div class="Salary">
 
-                        <div class="row">
-                            <div class="col-sm-3">
-                                <div class="col-sm-6">
-                                    <label class="control-label">薪酬月份</label>
+                        <!-- ko if:isfirst -->
+                        <!-- 选择算薪月份 -->
+                        <div class="row" style=" margin:20% auto;">
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-offset-4 text-center">
+                                    <h2 class="control-label">请选择计算薪资的月份</h2>
                                 </div>
-                                <div class="col-md-6 col-sm-pull-2">
+                            </div>
+                            <div class="row"><p></p></div>
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-offset-4">
                                     <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date2'
                                                                                  ,bindField:currentYearMonth2
                                                                                  ,bindSelectType:'Month'
@@ -29,82 +34,92 @@
                                     </my-inputdatebox>
                                 </div>
                             </div>
-                            <div class="col-sm-9">
-                                <div class="col-sm-2">
-                                    <button type="button" data-toggle="tooltip" data-placement="top" title="第一次计算薪资" class="btn btn-success btn-sm btn-block light" data-bind="click:salaryCalculateEventNew">薪资计算</button>
-                                </div>
-                                <div class="col-sm-2">
-                                    <button type="button" data-toggle="tooltip" data-placement="top" title="清除计算记录重新计算薪资" class="btn btn-primary btn-sm btn-block light" data-bind="click:salaryCalculateEventNew">清除重算</button>
-                                </div>
-                                <div class="col-sm-2">
-                                    <button type="button" data-toggle="tooltip" data-placement="top" title="不清除计算记录重新计算薪资数值" class="btn btn-warning btn-sm btn-block" data-bind="click:salaryRecalculateEventNew">重新计算</button>
-                                </div>
-                                <div class="col-sm-2">
-                                    <button type="button" data-toggle="tooltip" data-placement="top" title="提交薪资审批" class="btn btn-danger btn-sm btn-block" data-bind="click:sbumitApproveEvent">提交审核</button>
+                            <div class="row"><p></p></div>
+                            <div class="row"><p></p></div>
+                            <div class="row"><p></p></div>
+                            <div class="row">
+                                <div class="col-sm-4 col-sm-offset-4">
+                                    <button type="button" class="btn btn-block btn-lg btn-success" data-bind="click:nextStageEvent.bind('second','second')">下一步</button>
                                 </div>
                             </div>
                         </div>
-                        <hr />
+
+                        <!-- /ko -->
+                        <!-- ko if:isSecond -->
+                        <!-- 选择需要计算的薪资方案 方案目前设置成单选 -->
                         <div class="row">
-                            <div class="col-md-12">
-                                <div id="HtmlStringTemplate-gridview1" class="SalarySolution-gridview" style="margin-right:5px;">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th width="30">#</th>
-                                                <th width="23">
-                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                            <div class="col-sm-4 col-sm-offset-4">
+                                <button type="button" class="btn btn-block btn-lg btn-success" data-bind="click:salaryCalculateEventNew">选择薪资方案后开始计算</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview1" class="SalarySolution-gridview" style="margin-right:5px;">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="23">
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                                                                    bindTrueValue:'Yes',
                                                                                                    bindClick:allSelectedEvent.bind($data,$data,$element,$context),
                                                                                                    bindField:AllSelectedCheckbox">
-                                                    </my-inputcheckbox>
-                                                </th>
-                                                <th width="130" data-field="SalaryType" data-emtype="Yes" data-emname="emSalaryType">类型</th>
-                                                <th width="230" data-field="SolutionName">方案名称</th>
-                                                <th width="80" data-field="IsMake">是否计算</th>
-                                                <th width="80" data-field="Approve">是否审批</th>
-                                                <th width="80" data-field="ApproveStatus">审批状态</th>
-                                                <th width="150" data-field="STRemarks">备注</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody data-bind="foreach:SalarySolutionViewList">
-                                            <tr>
-                                                <td width="30" data-bind="text:$index()+1"></td>
-                                                <th width="23">
-                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'+$index(),
+                                                </my-inputcheckbox>
+                                            </th>
+                                            <th width="130" data-field="SalaryType" data-emtype="Yes" data-emname="emSalaryType">类型</th>
+                                            <th width="230" data-field="SolutionName">方案名称</th>
+                                            <th width="80" data-field="IsMake">是否计算</th>
+                                            <th width="80" data-field="Approve">是否审批</th>
+                                            <th width="80" data-field="ApproveStatus">审批状态</th>
+                                            <th width="150" data-field="STRemarks">备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:SalarySolutionViewList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <th width="23">
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'+$index(),
                                                                                                    bindTrueValue:'Yes',
                                                                                                    bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
                                                                                                    bindField:Choosed">
-                                                    </my-inputcheckbox>
-                                                </th>
-                                                <td width="130">
-                                                    <select disabled class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emSalaryType,optionsText:'Name',optionsValue:'Code',value:SalaryType" />
-                                                </td>
-                                                <td width="230">
-                                                    <label data-bind="text:SolutionName" />
-                                                </td>
-                                                <td width="80">
-                                                    <select disabled class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsMake" />
-                                                </td>
-                                                <td width="80">
-                                                    <select disabled class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Approve" />
-                                                </td>
-                                                <td width="80">
-                                                    <select disabled class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emApproveStatus,optionsText:'Name',optionsValue:'Code',value:ApproveStatus" />
-                                                </td>
-                                                <td width="150">
-                                                    <label data-bind="text:STRemarks" />
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
+                                                </my-inputcheckbox>
+                                            </th>
+                                            <td width="130">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emSalaryType,optionsText:'Name',optionsValue:'Code',value:SalaryType" />
+                                            </td>
+                                            <td width="230">
+                                                <label data-bind="text:SolutionName" />
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsMake" />
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Approve" />
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emApproveStatus,optionsText:'Name',optionsValue:'Code',value:ApproveStatus" />
+                                            </td>
+                                            <td width="150">
+                                                <label data-bind="text:STRemarks" />
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
+                        <!-- /ko -->
+                        <!-- ko if:false -->
+                        <!-- 选择此方案中参与薪资计算的人员 -->
+                        <!-- /ko -->
+                        <!-- ko if:false -->
+                        <!-- 检查算薪月份和方案是否被锁定 -->
+                        <!-- /ko -->
+                        <!-- ko if:false -->
+                        <!-- 开始计算 -->
+                        <!-- /ko -->
                     </div>
                 </div>
                 <div class="viewform-footer">

@@ -102,13 +102,13 @@ define(['Enumerator'],
                         toastr.error("无任何修改项");
                         return false;
                     }
-                    app.loading(true);
                     try {
-                        Common.Utilities.ajax("api/Salary/SaveEmpBaseSalarys", ko.toJSON(self.EditOptions()), function (response) {
+                        app.loading(true);
+                        Common.Utilities.ajax("api/Salary/SaveEmpBaseSalaryList", ko.toJSON(self.EditOptions()), function (response) {
                             if (response.RecordCount > 0) {
                                 toastr.success('保存成功!');
                                 if (Common.Utilities.isEmpty(self.KeyValue())) {
-                                    self.refresh();
+                                    self.refreshEvent();
                                 }
                                 else {
                                     self.search();
@@ -122,7 +122,6 @@ define(['Enumerator'],
                     } catch (e) {
                         app.message(e);
                     }
-                    app.loading(false);
                 };
 
                 //查询按钮
