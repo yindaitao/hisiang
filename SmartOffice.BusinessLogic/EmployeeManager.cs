@@ -40,28 +40,33 @@ namespace SmartOffice.BusinessLogic
                 parser.BeginTransaction();
                 if (Entity.UIStatus == Enumerator.emUIStatus.New)
                 {
-                    #region 添加员工前先创建员工账号
-                    var curUser = UserManager.GetUser(CurrentUserId, parser);
-                    var user = new User();
-                    user.UIStatus = MagicBox.MagicBoxEnumerator.emUIStatus.New;
-
-                    user.Activated = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                    user.CreateDate = DateTime.Now;
-                    user.OrganizationCode = Entity.OrganizationCode;
-                    user.Password = MagicBox.Common.MD5.GetValue(InitializeManager.GetInitKeyValue(Entity.CompanyId, "InitPwd", parser));
-                    user.UserCode = Entity.Account;
-                    if (curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager && curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.OPManager && curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.OPUser)
+                    //创建登陆账号
+                    if (string.IsNullOrEmpty(Entity.Account) == false)
                     {
-                        user.CompanyId = curUser.CompanyId;
-                    }
-                    user.UserType = MagicBox.MagicBoxEnumerator.emUserType.User;
-                    user.UserName = Entity.EmployeeName;
+                        #region 添加员工前先创建员工账号
+                        var curUser = UserManager.GetUser(CurrentUserId, parser);
+                        var user = new User();
+                        user.UIStatus = MagicBox.MagicBoxEnumerator.emUIStatus.New;
 
-                    var rep = parser.Save<IUser>(user);
-                    if (rep.ResultFlag == false) throw new Exception(rep.ResultMessage);
-                    Entity.UserId = user.UserId;
-                    #endregion
-                    AddDefaultAuthorization(Entity, CurrentUserId, parser);
+                        user.Activated = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        user.CreateDate = DateTime.Now;
+                        user.OrganizationCode = Entity.OrganizationCode;
+                        user.Password = MagicBox.Common.MD5.GetValue(InitializeManager.GetInitKeyValue(Entity.CompanyId, "InitPwd", parser));
+                        user.UserCode = Entity.Account;
+                        if (curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager && curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.OPManager && curUser.UserType != MagicBox.MagicBoxEnumerator.emUserType.OPUser)
+                        {
+                            user.CompanyId = curUser.CompanyId;
+                        }
+                        user.UserType = MagicBox.MagicBoxEnumerator.emUserType.User;
+                        user.UserName = Entity.EmployeeName;
+
+                        var rep = parser.Save<IUser>(user);
+                        if (rep.ResultFlag == false) throw new Exception(rep.ResultMessage);
+                        Entity.UserId = user.UserId;
+                        #endregion
+                        //创建权限
+                        AddDefaultAuthorization(Entity, CurrentUserId, parser);
+                    }
                 }
                 var res = base.Save(Entity, CurrentUserId);
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
