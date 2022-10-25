@@ -12,29 +12,98 @@
                     <h4 class="viewform-title" id="HtmlStringTemplate">人事合同列表</h4>
                 </div>
                 <div class="viewform-body">
-                    <div class="StaffContractList" id="HtmlStringTemplate-WindowContentPanelRow">
-                        <div class="row">
-                            <div class="btn-group">
-                                <div class="col-sm-2">
-                                    <button type="button" class="btn btn-default  btn-sm" data-bind="click:refreshEvent1">刷新</button>
-                                </div>
-                                <div class="col-sm-10">
-                                    <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
-                                            ,TableType:'jqGrid'
+                    <div class="StaffContractList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,newEvent:newEvent
                                             ,searchEvent:searchEvent
                                             ,advancedSearchEvent:advancedSearchEvent
-                                            ,exportEvent:exportEvent
-                                            ,seTimeSearchEvent:seTimeSearchEvent,"></my-listfromtoolbar>
-                                </div>
-
-                            </div>
-                        </div>
+                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
                         <hr>
-                        <div class="row HtmlStringTemplate-jqGridPanel StaffContractList-gridview">
-                            <div class="col-sm-12">
-                                <table id="HtmlStringTemplate-jgridTableBody"></table>
-                                <div id="HtmlStringTemplate-jgridTablePager"></div>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="StaffContractList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="60" data-field="DocEntry">流水号</th>
+                                            <th width="80" data-field="EmployeeName">姓名</th>
+                                            <th width="100" data-field="ContractCode">合同编号</th>
+                                            <th width="100" data-field="ContractName">合同名称</th>
+                                            <th width="100" data-field="RegDate">签订时间</th>
+                                            <th width="100" data-field="ContractType" data-emtype="Yes" data-emname="emContractType">合同类型</th>
+                                            <th width="100" data-field="ContractStatus" data-emtype="Yes" data-emname="emContractStatus">合同状态</th>
+                                            <th width="100" data-field="StartDate">开始时间</th>
+                                            <th width="100" data-field="EndDate">结束时间</th>
+                                            <th width="100" data-field="ContractLenght">合同期限</th>
+                                            <th width="100" data-field="Qty">签订次数</th>
+                                            <th width="100" data-field="First">甲方名称</th>
+                                            <th width="100" data-field="WorkingArea">工作地</th>
+                                            <th width="100" data-field="FilePath">合同文件</th>
+
+                                            <th width="80" data-field="ApproveStatus" data-emtype="Yes" data-emname="emApproveStatus">审批状态</th>
+                                            <th width="80" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
+                                            <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">单据状态</th>
+
+                                            <th width="100" data-field="Creator">创建人</th>
+                                            <th width="180" data-field="CreateDate">创建时间</th>
+                                            <th width="180" data-field="UpdateDate">更新时间</th>
+                                            <th width="120" data-field="Remarks">备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:StaffContractList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <td width="60">
+                                                <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="80">
+                                                <a href="#" data-bind="text:EmployeeName,click:$parent.showDetail"></a>
+                                            </td>
+
+                                            <td width="100">
+                                                <a href="#" data-bind="text:ContractCode,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="100">
+                                                <a href="#" data-bind="text:ContractName,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="100" data-bind="text:RegDate"></td>
+                                            <td width="100">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emContractType,optionsText:'Name',optionsValue:'Code',value:ContractType" />
+                                            </td>
+                                            <td width="100">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emContractStatus,optionsText:'Name',optionsValue:'Code',value:ContractStatus" />
+                                            </td>
+                                            <td width="100" data-bind="text:StartDate"></td>
+                                            <td width="100" data-bind="text:EndDate"></td>
+                                            <td width="100" data-bind="text:ContractLenght"></td>
+                                            <td width="100" data-bind="text:Qty"></td>
+                                            <td width="100" data-bind="text:First"></td>
+                                            <td width="100" data-bind="text:WorkingArea"></td>
+                                            <td width="100" data-bind="text:FilePath"></td>
+
+
+
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emApproveStatus,optionsText:'Name',optionsValue:'Code',value:ApproveStatus" />
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Canceled" />
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emDocStatus,optionsText:'Name',optionsValue:'Code',value:DocStatus" />
+                                            </td>
+                                            <td width="100" data-bind="text:Creator"></td>
+                                            <td width="80" data-bind="text:CreateDate"></td>
+                                            <td width="80" data-bind="text:UpdateDate"></td>
+                                            <td width="120" data-bind="text:Remarks"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
