@@ -939,28 +939,24 @@ namespace SmartOffice.BusinessLogic
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         if (string.IsNullOrEmpty(BaseCode)) break;
-                        impo.UserName = BaseCode;
+                        impo.EmployeeName = BaseCode.Trim();
                         //验证名称，只要有一个不符合就不让导入
                         cri = new Criteria();
                         con = cri.Conditions.New();
                         con.FieldName = "EmployeeName";
                         con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = impo.UserName.Trim();
+                        con.ConditionValue = impo.EmployeeName;
+                        con.Relationship = Relationship.AND;
+                        con.FieldName = "CompanyId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = user.CompanyId;
                         var ret = parser.Search<IEmployee>(cri);
                         if (!ret.ResultFlag)
                         {
                             throw new Exception("异常:" + ret.ResultMessage.ToString());
                         }
-                        var seaUser = ret.BusinessObjects.FirstOrDefault();
-                        if (seaUser == null)
-                        {
-                            throw new Exception("系统中查不到:【" + impo.UserName + "】,请先添加用户");
-                        }
-                        if (string.IsNullOrEmpty(seaUser.UserId.ToString()))
-                        {
-                            throw new Exception("数据异常:UserId为空");
-                        }
                         var emp = ret.BusinessObjects.FirstOrDefault();
+                        if (emp == null) throw new Exception("员工信息中查不到【" + impo.EmployeeName + "】,请先添加用户");
                         impo.EmployeeId = emp.EmployeeId;
                         impo.UserId = emp.UserId != null ? emp.UserId.Value : -11;
                         #endregion
