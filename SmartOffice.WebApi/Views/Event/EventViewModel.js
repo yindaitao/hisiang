@@ -79,7 +79,7 @@ define(['Enumerator', 'EventModel'],
                                         if (response.RecordCount >= 1) {
 
                                             Common.Utilities.InitNewObject(myModel.Event, response.data[0], self.Event);
-                                            
+
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -95,7 +95,7 @@ define(['Enumerator', 'EventModel'],
                                     flagData(true);
                                 }
                                 break;
-                                
+
                         }
 
                         //加载数据状态
@@ -148,6 +148,7 @@ define(['Enumerator', 'EventModel'],
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.RecordDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.EventType("Call");
             }
 
 
@@ -234,7 +235,7 @@ define(['Enumerator', 'EventModel'],
                     //    app.message("请输入问题标题");
                     //    return false;
                     //}
-                    
+
                     Common.Utilities.ajax("api/Event/Save", ko.toJSON(self.Event),
                         //执行成功
                         function (response) {
@@ -250,7 +251,7 @@ define(['Enumerator', 'EventModel'],
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
-                                
+
                                 self.closing();
                                 app.loading(false);
                                 if (options.callback) {

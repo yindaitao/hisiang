@@ -10,7 +10,17 @@ namespace SmartOffice.Models
     public interface ICustomerUpload : IBusinessObjectBase , IMasterDataLine
     {
         #region properties
-        
+
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String CompanyId { get; set; }
+
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String CompanyName { get; set; }
+
         /// <summary>
         /// 客户编码
         /// </summary>
