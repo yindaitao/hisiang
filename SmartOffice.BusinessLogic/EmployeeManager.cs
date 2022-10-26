@@ -440,6 +440,7 @@ namespace SmartOffice.BusinessLogic
                         eduLine.EmployeeId = entity.EmployeeId;
                         eduLine.CompanyId = entity.CompanyId;
                         eduLine.Academic = cellValue;
+                        eduLine.LineNum = entity.EmployeeEduLines.Count() + 1;
                         #endregion
                         #region 学历类型	 X
                         cell = row.Descendants<Cell>().Where(c => c.CellReference == "X" + row.RowIndex).FirstOrDefault();
@@ -553,10 +554,12 @@ namespace SmartOffice.BusinessLogic
                     if (string.IsNullOrEmpty(entity.Address) == false) emp.Address = entity.Address;
                     if (string.IsNullOrEmpty(entity.BankCard) == false) emp.BankCard = entity.BankCard;
                     if (string.IsNullOrEmpty(entity.BankName) == false) emp.BankName = entity.BankName;
-
                     var line = entity.EmployeeEduLines.FirstOrDefault();
-                    line.LineNum = emp.EmployeeEduLines.Count() + 1;
-                    emp.EmployeeEduLines.Add(line);
+                    if (emp.EmployeeEduLines.Where(key => key.College == line.College && key.StudyWay == line.StudyWay).Count() <= 0)
+                    {
+                        line.LineNum = emp.EmployeeEduLines.Count() + 1;
+                        emp.EmployeeEduLines.Add(line);
+                    }
                     var result = parser.Save<IEmployee>(emp);
                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 }

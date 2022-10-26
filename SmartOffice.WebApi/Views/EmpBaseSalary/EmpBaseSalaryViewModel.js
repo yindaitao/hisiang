@@ -81,7 +81,8 @@ define(['Enumerator'],
                     if (!isHave) {
                         self.EditOptions().push({ pIndex: pIndex, cIndex: cIndex, optName: newValue.Name, EmployeeId: self.results()[pIndex]['工号'], optValue: data });
                     }
-                    $('#' + pIndex + newValue.Name).css("color", "red");//修改后变色
+                    var jqObj = $(document.getElementById(pIndex + newValue.Name));
+                    jqObj.css("color", "red");//修改后变色
                     self.isEnable(true);
                 };
 
@@ -247,22 +248,22 @@ define(['Enumerator'],
                                         app.message("EXCEL表中不存在【姓名】数据列，请检查");
                                         return;
                                     }
-                                    var jj = 0;
+                                    var rowNo = 0;
                                     for (var k = 0; k < models.length; k++) {
+                                        rowNo++;
                                         var item = models[k];
                                         //对应要更新的数据
                                         if (item["工号"] === excelLine["工号"] && item["姓名"] === excelLine["姓名"]) {
                                             //遍历字段
-                                            var j = 0;
-                                            for (var ii in excelLine) {
-                                                j++;
-                                                if (ii === "工号" || ii === "姓名" || ii === "部门") continue;
-                                                item[ii] = excelLine[ii]
-                                                self.EditOptions().push({ pIndex: jj, cIndex: j, optName: ii, EmployeeId: excelLine['工号'], optValue: excelLine[ii] });
+                                            var colNo = 0;
+                                            for (var fieldName in excelLine) {
+                                                colNo++;
+                                                if (fieldName === "工号" || fieldName === "姓名" || fieldName === "部门") continue;
+                                                item[fieldName] = excelLine[fieldName]
+                                                self.EditOptions().push({ pIndex: rowNo, cIndex: colNo, optName: fieldName, EmployeeId: excelLine['工号'], optValue: excelLine[fieldName] });
                                                 flag = true;
                                             }
                                         }
-                                        jj++;
                                     }
                                 }
                                 if (flag) {
@@ -274,7 +275,8 @@ define(['Enumerator'],
                                 }
                                 for (var n in self.EditOptions()) {
                                     var line = self.EditOptions()[n];
-                                    $('#' + line["pIndex"] + line["optName"]).css("color", "red");//修改后变色
+                                    var jqObj = $(document.getElementById(line["pIndex"] + line["optName"]));
+                                    jqObj.css("color", "red");//修改后变色
                                 }
 
                             }

@@ -1035,11 +1035,13 @@ namespace SmartOffice.BusinessLogic
                     //如果修改后的值大于0，表中查无数据→新增一条数据
                     if (Amount > 0 && empSalaryLine == null)
                     {
+                        var lastSalaryItem = empSalaryList.LastOrDefault();
+                        var lineNum = lastSalaryItem == null ? 1 : lastSalaryItem.LineNum + 1;
                         var newEntity = new EmployeeSalary();
                         newEntity.CompanyId = user.CompanyId;
                         newEntity.EmployeeId = item.EmployeeId;
                         newEntity.Amount = Amount;
-                        newEntity.LineNum = empSalaryList.Count() + 1;
+                        newEntity.LineNum = lineNum;
                         newEntity.VisibleOrder = newEntity.LineNum;
                         newEntity.SBICode = salaryItem.Code;
                         newEntity.UIStatus = Enumerator.emUIStatus.New;
@@ -1048,6 +1050,7 @@ namespace SmartOffice.BusinessLogic
                         {
                             throw new Exception("保存数据异常:" + retSave.ResultMessage.ToString() + ",发生位置[第" + (item.pIndex + 1) + "行," + item.optName + "单元格]");
                         }
+
                         continue;
                     }
                     //如果修改后的数据值大于0，表中查询有数据→更新该条数据
