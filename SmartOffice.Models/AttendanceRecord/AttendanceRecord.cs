@@ -16,13 +16,13 @@ namespace SmartOffice.Models
         /// 考勤表
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "AttendanceRecord")]
+        [PropertyMapping(PropertyType = true, TableName = "AttendanceRecord")]
         public override string TableName
         {
             get { return "AttendanceRecord"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 单据编号
         /// </summary>
@@ -32,7 +32,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
         }
-        
+
         /// <summary>
         /// 单据编码
         /// </summary>
@@ -42,7 +42,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("DocNum"); }
             set { this.SetPropertyValue<System.String>("DocNum", value); }
         }
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -52,7 +52,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 创建人Id
         /// </summary>
@@ -62,7 +62,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-        
+
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -72,7 +72,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-        
+
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -83,7 +83,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-        
+
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -93,7 +93,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-        
+
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -103,7 +103,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-        
+
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -114,7 +114,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
             set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -124,7 +124,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-        
+
         /// <summary>
         /// 备注
         /// </summary>
@@ -134,7 +134,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 取消
         /// </summary>
@@ -145,7 +145,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Canceled"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Canceled", value); }
         }
-        
+
         /// <summary>
         /// 关闭
         /// </summary>
@@ -156,7 +156,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Closed"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Closed", value); }
         }
-        
+
         /// <summary>
         /// 单据状态
         /// </summary>
@@ -167,7 +167,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emDocStatus>("DocStatus"); }
             set { this.SetPropertyValue<Enumerator.emDocStatus>("DocStatus", value); }
         }
-        
+
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
@@ -177,7 +177,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
             set { this.SetPropertyValue<System.String>("CompanyId", value); }
         }
-        
+
         /// <summary>
         /// 付费的客户公司
         /// </summary>
@@ -187,17 +187,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
             set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
-        
+
         /// <summary>
         /// 员工Id
         /// </summary>
         [PropertyMapping(FieldName = "UserId", DbType = typeof(Int32))]
-        public System.Int32 UserId
+        public System.Int32? UserId
         {
-            get { return this.GetPropertyValue<System.Int32>("UserId"); }
-            set { this.SetPropertyValue<System.Int32>("UserId", value); }
+            get { return this.GetPropertyValue<System.Int32?>("UserId"); }
+            set { this.SetPropertyValue<System.Int32?>("UserId", value); }
         }
-        
+
         /// <summary>
         /// 员工
         /// </summary>
@@ -207,7 +207,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("UserName"); }
             set { this.SetPropertyValue<System.String>("UserName", value); }
         }
-        
+
         /// <summary>
         /// 工号
         /// </summary>
@@ -237,7 +237,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
             set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
         }
-        
+
         /// <summary>
         /// 记账公司
         /// </summary>
@@ -247,7 +247,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
             set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
         }
-        
+
         /// <summary>
         /// 部门编码
         /// </summary>
@@ -257,7 +257,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvOrganizationCode"); }
             set { this.SetPropertyValue<System.String>("InvOrganizationCode", value); }
         }
-        
+
         /// <summary>
         /// 部门名称
         /// </summary>
@@ -267,7 +267,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvOrganizationName"); }
             set { this.SetPropertyValue<System.String>("InvOrganizationName", value); }
         }
-        
+
         /// <summary>
         /// 考勤月份
         /// </summary>
@@ -277,7 +277,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ARDate"); }
             set { this.SetPropertyValue<System.String>("ARDate", value); }
         }
-        
+
         /// <summary>
         /// 是否发送用户
         /// </summary>
@@ -288,7 +288,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsSendToUser"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsSendToUser", value); }
         }
-        
+
         /// <summary>
         /// 是否存档
         /// </summary>
@@ -299,7 +299,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsKeepOnFiles"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsKeepOnFiles", value); }
         }
-        
+
         /// <summary>
         /// 发送次数
         /// </summary>
@@ -309,7 +309,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("SendCount"); }
             set { this.SetPropertyValue<System.Int32>("SendCount", value); }
         }
-        
+
         /// <summary>
         /// 用户是否确认
         /// </summary>
@@ -320,7 +320,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsConfirm"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsConfirm", value); }
         }
-        
+
         /// <summary>
         /// 用户确认状态
         /// </summary>
@@ -331,7 +331,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emApproveStatus>("ApproveStatus"); }
             set { this.SetPropertyValue<Enumerator.emApproveStatus>("ApproveStatus", value); }
         }
-        
+
         /// <summary>
         /// 考勤年份
         /// </summary>
@@ -341,7 +341,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ARDateYear"); }
             set { this.SetPropertyValue<System.String>("ARDateYear", value); }
         }
-        
+
         /// <summary>
         /// 考勤月份
         /// </summary>
@@ -351,7 +351,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ARDateMonth"); }
             set { this.SetPropertyValue<System.String>("ARDateMonth", value); }
         }
-        
+
         /// <summary>
         /// 请假
         /// </summary>
@@ -361,7 +361,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("Leave"); }
             set { this.SetPropertyValue<System.Decimal?>("Leave", value); }
         }
-        
+
         /// <summary>
         /// 病假
         /// </summary>
@@ -371,7 +371,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("SickLeave"); }
             set { this.SetPropertyValue<System.Decimal?>("SickLeave", value); }
         }
-        
+
         /// <summary>
         /// 事假
         /// </summary>
@@ -381,7 +381,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("PersonalLeave"); }
             set { this.SetPropertyValue<System.Decimal?>("PersonalLeave", value); }
         }
-        
+
         /// <summary>
         /// 带薪假
         /// </summary>
@@ -391,7 +391,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("SalaryLeave"); }
             set { this.SetPropertyValue<System.Decimal?>("SalaryLeave", value); }
         }
-        
+
         /// <summary>
         /// 旷工
         /// </summary>
@@ -401,7 +401,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("Absence"); }
             set { this.SetPropertyValue<System.Decimal?>("Absence", value); }
         }
-        
+
         /// <summary>
         /// 迟到
         /// </summary>
@@ -411,7 +411,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("Late"); }
             set { this.SetPropertyValue<System.Decimal?>("Late", value); }
         }
-        
+
         /// <summary>
         /// 早退
         /// </summary>
@@ -421,7 +421,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("Early"); }
             set { this.SetPropertyValue<System.Decimal?>("Early", value); }
         }
-        
+
         /// <summary>
         /// 国内出差天数
         /// </summary>
@@ -431,7 +431,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("DomesticGooutDays"); }
             set { this.SetPropertyValue<System.Decimal?>("DomesticGooutDays", value); }
         }
-        
+
         /// <summary>
         /// 国外出差天数
         /// </summary>
@@ -441,7 +441,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("AbroadGooutDays"); }
             set { this.SetPropertyValue<System.Decimal?>("AbroadGooutDays", value); }
         }
-        
+
         /// <summary>
         /// 出差天数
         /// </summary>
@@ -451,7 +451,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("GooutDays"); }
             set { this.SetPropertyValue<System.Decimal?>("GooutDays", value); }
         }
-        
+
         /// <summary>
         /// 应出勤天数
         /// </summary>
@@ -461,7 +461,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("StandardAttendanceCount"); }
             set { this.SetPropertyValue<System.Decimal?>("StandardAttendanceCount", value); }
         }
-        
+
         /// <summary>
         /// 实际勤天数
         /// </summary>
@@ -471,7 +471,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ActualAttendanceCount"); }
             set { this.SetPropertyValue<System.Decimal?>("ActualAttendanceCount", value); }
         }
-        
+
         /// <summary>
         /// 正常班延时(小时)
         /// </summary>
@@ -481,7 +481,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("GExtraWorkHours"); }
             set { this.SetPropertyValue<System.Decimal?>("GExtraWorkHours", value); }
         }
-        
+
         /// <summary>
         /// 正常班延时餐补(次数)
         /// </summary>
@@ -491,7 +491,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("GExtraWorkMeal"); }
             set { this.SetPropertyValue<System.Decimal?>("GExtraWorkMeal", value); }
         }
-        
+
         /// <summary>
         /// 周末加班(小时)
         /// </summary>
@@ -501,7 +501,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("RExtraWorkHours"); }
             set { this.SetPropertyValue<System.Decimal?>("RExtraWorkHours", value); }
         }
-        
+
         /// <summary>
         /// 周末加班餐补(次数)
         /// </summary>
@@ -511,7 +511,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("RExtraWorkMeal"); }
             set { this.SetPropertyValue<System.Decimal?>("RExtraWorkMeal", value); }
         }
-        
+
         /// <summary>
         /// 节假日加班(小时)
         /// </summary>
@@ -521,7 +521,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("HExtraWorkHours"); }
             set { this.SetPropertyValue<System.Decimal?>("HExtraWorkHours", value); }
         }
-        
+
         /// <summary>
         /// 节假日加班餐补(次数)
         /// </summary>
@@ -531,7 +531,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("HExtraWorkMeal"); }
             set { this.SetPropertyValue<System.Decimal?>("HExtraWorkMeal", value); }
         }
-        
+
         /// <summary>
         /// 餐补（次数）
         /// </summary>
@@ -541,7 +541,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("Meals"); }
             set { this.SetPropertyValue<System.Decimal?>("Meals", value); }
         }
-        
+
         /// <summary>
         /// 数据来源
         /// </summary>
@@ -552,7 +552,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emDataSourceFrom>("DataSourceFrom"); }
             set { this.SetPropertyValue<Enumerator.emDataSourceFrom>("DataSourceFrom", value); }
         }
-        
+
         /// <summary>
         /// 加班费用合计
         /// </summary>
@@ -562,7 +562,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ExtraWorkTotalMeal"); }
             set { this.SetPropertyValue<System.Decimal?>("ExtraWorkTotalMeal", value); }
         }
-        
+
         /// <summary>
         /// 选择查询类型[1:汇总,2:明细]
         /// </summary>
@@ -572,7 +572,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SelectType"); }
             set { this.SetPropertyValue<System.String>("SelectType", value); }
         }
-        
+
         /// <summary>
         /// 选择代码
         /// </summary>
@@ -582,7 +582,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SelectOrgCode"); }
             set { this.SetPropertyValue<System.String>("SelectOrgCode", value); }
         }
-        
+
         /// <summary>
         /// 选择名称
         /// </summary>
@@ -592,7 +592,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SelectOrgName"); }
             set { this.SetPropertyValue<System.String>("SelectOrgName", value); }
         }
-        
+
         /// <summary>
         /// 选择类型[公司、部门、人员]
         /// </summary>
@@ -602,7 +602,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SelectOrgType"); }
             set { this.SetPropertyValue<System.String>("SelectOrgType", value); }
         }
-        
+
         /// <summary>
         /// 选择日期
         /// </summary>
@@ -612,7 +612,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SelectDate"); }
             set { this.SetPropertyValue<System.String>("SelectDate", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数1
         /// </summary>
@@ -622,7 +622,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref1"); }
             set { this.SetPropertyValue<System.Decimal?>("ref1", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数2
         /// </summary>
@@ -632,7 +632,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref2"); }
             set { this.SetPropertyValue<System.Decimal?>("ref2", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数3
         /// </summary>
@@ -642,7 +642,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref3"); }
             set { this.SetPropertyValue<System.Decimal?>("ref3", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数4
         /// </summary>
@@ -652,7 +652,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref4"); }
             set { this.SetPropertyValue<System.Decimal?>("ref4", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数5
         /// </summary>
@@ -662,7 +662,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref5"); }
             set { this.SetPropertyValue<System.Decimal?>("ref5", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数6
         /// </summary>
@@ -672,7 +672,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref6"); }
             set { this.SetPropertyValue<System.Decimal?>("ref6", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数7
         /// </summary>
@@ -682,7 +682,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref7"); }
             set { this.SetPropertyValue<System.Decimal?>("ref7", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数8
         /// </summary>
@@ -692,7 +692,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref8"); }
             set { this.SetPropertyValue<System.Decimal?>("ref8", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数9
         /// </summary>
@@ -702,7 +702,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref9"); }
             set { this.SetPropertyValue<System.Decimal?>("ref9", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数10
         /// </summary>
@@ -712,7 +712,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref10"); }
             set { this.SetPropertyValue<System.Decimal?>("ref10", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数11
         /// </summary>
@@ -722,7 +722,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref11"); }
             set { this.SetPropertyValue<System.Decimal?>("ref11", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数12
         /// </summary>
@@ -732,7 +732,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref12"); }
             set { this.SetPropertyValue<System.Decimal?>("ref12", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数13
         /// </summary>
@@ -742,7 +742,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref13"); }
             set { this.SetPropertyValue<System.Decimal?>("ref13", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数14
         /// </summary>
@@ -752,7 +752,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref14"); }
             set { this.SetPropertyValue<System.Decimal?>("ref14", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数15
         /// </summary>
@@ -762,7 +762,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref15"); }
             set { this.SetPropertyValue<System.Decimal?>("ref15", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数16
         /// </summary>
@@ -772,7 +772,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref16"); }
             set { this.SetPropertyValue<System.Decimal?>("ref16", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数17
         /// </summary>
@@ -782,7 +782,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref17"); }
             set { this.SetPropertyValue<System.Decimal?>("ref17", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数18
         /// </summary>
@@ -792,7 +792,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref18"); }
             set { this.SetPropertyValue<System.Decimal?>("ref18", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数19
         /// </summary>
@@ -802,7 +802,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref19"); }
             set { this.SetPropertyValue<System.Decimal?>("ref19", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数20
         /// </summary>
@@ -812,7 +812,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref20"); }
             set { this.SetPropertyValue<System.Decimal?>("ref20", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数21
         /// </summary>
@@ -822,7 +822,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref21"); }
             set { this.SetPropertyValue<System.Decimal?>("ref21", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数22
         /// </summary>
@@ -832,7 +832,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref22"); }
             set { this.SetPropertyValue<System.Decimal?>("ref22", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数23
         /// </summary>
@@ -842,7 +842,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref23"); }
             set { this.SetPropertyValue<System.Decimal?>("ref23", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数24
         /// </summary>
@@ -852,7 +852,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref24"); }
             set { this.SetPropertyValue<System.Decimal?>("ref24", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数25
         /// </summary>
@@ -862,7 +862,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref25"); }
             set { this.SetPropertyValue<System.Decimal?>("ref25", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数26
         /// </summary>
@@ -872,7 +872,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref26"); }
             set { this.SetPropertyValue<System.Decimal?>("ref26", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数27
         /// </summary>
@@ -882,7 +882,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref27"); }
             set { this.SetPropertyValue<System.Decimal?>("ref27", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数28
         /// </summary>
@@ -892,7 +892,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref28"); }
             set { this.SetPropertyValue<System.Decimal?>("ref28", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数29
         /// </summary>
@@ -902,7 +902,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref29"); }
             set { this.SetPropertyValue<System.Decimal?>("ref29", value); }
         }
-        
+
         /// <summary>
         /// 考勤参数30
         /// </summary>
@@ -912,7 +912,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("ref30"); }
             set { this.SetPropertyValue<System.Decimal?>("ref30", value); }
         }
-        
+
         /// <summary>
         /// UI状态
         /// </summary>
@@ -960,7 +960,7 @@ namespace SmartOffice.Models
         }
         #endregion
         #region Collection
-        
+
         /// <summary>
         /// 考勤表-汇总集合
         /// </summary>
@@ -969,7 +969,7 @@ namespace SmartOffice.Models
         /// 考勤表-汇总集合
         /// </summary>
         public IAttendanceRecordTotalLines AttendanceRecordTotalLines { get { return _AttendanceRecordTotalLines; } }
-        
+
         /// <summary>
         /// 考勤表-明细集合
         /// </summary>
@@ -978,20 +978,20 @@ namespace SmartOffice.Models
         /// 考勤表-明细集合
         /// </summary>
         public IAttendanceRecordDetailLines AttendanceRecordDetailLines { get { return _AttendanceRecordDetailLines; } }
-        
+
         #endregion
         /// <summary>
         /// 考勤表构造函数
         /// </summary>
         public AttendanceRecord()
         {
-            
-            _AttendanceRecordTotalLines = new AttendanceRecordTotalLines(this);            
+
+            _AttendanceRecordTotalLines = new AttendanceRecordTotalLines(this);
             base.SetPropertyValue<IAttendanceRecordTotalLines>("AttendanceRecordTotalLines", _AttendanceRecordTotalLines);
-            
-            _AttendanceRecordDetailLines = new AttendanceRecordDetailLines(this);            
+
+            _AttendanceRecordDetailLines = new AttendanceRecordDetailLines(this);
             base.SetPropertyValue<IAttendanceRecordDetailLines>("AttendanceRecordDetailLines", _AttendanceRecordDetailLines);
-            
+
             this.ObjectType = "AttendanceRecord";
         }
     }

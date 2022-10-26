@@ -942,23 +942,22 @@ namespace SmartOffice.BusinessLogic
                         impo.EmployeeName = BaseCode.Trim();
                         //验证名称，只要有一个不符合就不让导入
                         cri = new Criteria();
+                        cri.noLoadChild = true;
                         con = cri.Conditions.New();
                         con.FieldName = "EmployeeName";
                         con.Operation = emOperateSymbol.EQUAL;
                         con.ConditionValue = impo.EmployeeName;
                         con.Relationship = Relationship.AND;
+                        con = cri.Conditions.New();
                         con.FieldName = "CompanyId";
                         con.Operation = emOperateSymbol.EQUAL;
                         con.ConditionValue = user.CompanyId;
                         var ret = parser.Search<IEmployee>(cri);
-                        if (!ret.ResultFlag)
-                        {
-                            throw new Exception("异常:" + ret.ResultMessage.ToString());
-                        }
+                        if (ret.ResultFlag == false) throw new Exception("异常:" + ret.ResultMessage.ToString());
                         var emp = ret.BusinessObjects.FirstOrDefault();
                         if (emp == null) throw new Exception("员工信息中查不到【" + impo.EmployeeName + "】,请先添加用户");
                         impo.EmployeeId = emp.EmployeeId;
-                        impo.UserId = emp.UserId != null ? emp.UserId.Value : -11;
+                        impo.UserId = emp.UserId;
                         #endregion
                         #region 考勤年月:Col-B
                         DateTime _ARDate;
@@ -1007,8 +1006,6 @@ namespace SmartOffice.BusinessLogic
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         impo.SickLeave = OpenXmlUtilities.ConvertToDecimal(BaseCode);
                         #endregion
-
-
                         #region 婚假:Col-AK
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AK" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);

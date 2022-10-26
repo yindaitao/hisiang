@@ -34,7 +34,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 员工Id
         /// </summary>
-        System.Int32  UserId { get; set; }
+        System.Int32?  UserId { get; set; }
         
         /// <summary>
         /// 员工
