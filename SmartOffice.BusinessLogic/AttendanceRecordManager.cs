@@ -974,67 +974,67 @@ namespace SmartOffice.BusinessLogic
                         #region 应勤天数:Col-AG
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AG" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.StandardAttendanceCount = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.StandardAttendanceCount = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #region 实际天数:Col-AH
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AH" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.ActualAttendanceCount = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.ActualAttendanceCount = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #region 旷工次数:Col-AQ
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AQ" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.Absence = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.Absence = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #region 迟到次数:Col-AR
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AR" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.Late = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.Late = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #region 早退次数:Col-AS
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AS" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.Early = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.Early = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #region 请事假值:Col-AI
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AI" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.PersonalLeave = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.PersonalLeave = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #region 请病假时:Col-AJ
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AJ" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.SickLeave = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.SickLeave = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #region 婚假:Col-AK
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AK" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.ref1 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.ref1 = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #region 产假:Col-AL
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AL" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.ref2 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.ref2 = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #region 丧假:Col-AM
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AM" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.ref3 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.ref3 = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #region 年假:Col-AN
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AN" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.ref4 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.ref4 = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #region 月中入离职:Col-AQ
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AQ" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.ref5 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.ref5 = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #region 缺卡:Col-AP
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AP" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        impo.ref6 = OpenXmlUtilities.ConvertToDecimal(BaseCode);
+                        impo.ref6 = OpenXmlUtilities.ConvertToDecimal(BaseCode, 1);
                         #endregion
                         #endregion
 
