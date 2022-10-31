@@ -16,13 +16,23 @@ namespace SmartOffice.Models
         /// 薪酬方案-员工
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "SalarySolutionLine")]
+        [PropertyMapping(PropertyType = true, TableName = "SalarySolutionLine")]
         public override string TableName
         {
             get { return "SalarySolutionLine"; }
         }
         #region properties
-        
+
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsLink = true, LinkTable = "SalarySolution", ShowField = "CompanyId", LeftField = "DocEntry", RightField = "DocEntry")]
+        public System.String CompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
+        }
+
         /// <summary>
         /// 单据编号
         /// </summary>
@@ -32,7 +42,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
         }
-        
+
         /// <summary>
         /// 行号
         /// </summary>
@@ -42,7 +52,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("LineNum"); }
             set { this.SetPropertyValue<System.Int32>("LineNum", value); }
         }
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -52,7 +62,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 顺序号
         /// </summary>
@@ -62,7 +72,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("VisibleOrder"); }
             set { this.SetPropertyValue<System.Int32>("VisibleOrder", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -72,7 +82,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-        
+
         /// <summary>
         /// 备注
         /// </summary>
@@ -82,7 +92,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 行状态
         /// </summary>
@@ -93,7 +103,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emLineStatus>("LineStatus"); }
             set { this.SetPropertyValue<Enumerator.emLineStatus>("LineStatus", value); }
         }
-        
+
         /// <summary>
         /// 关闭
         /// </summary>
@@ -104,7 +114,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Closed"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Closed", value); }
         }
-        
+
         /// <summary>
         /// 取消
         /// </summary>
@@ -115,7 +125,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Canceled"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Canceled", value); }
         }
-        
+
         /// <summary>
         /// 员工编码
         /// </summary>
@@ -125,11 +135,11 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("EmployeeId"); }
             set { this.SetPropertyValue<System.String>("EmployeeId", value); }
         }
-        
+
         /// <summary>
         /// 员工
         /// </summary>
-        [PropertyMapping(FieldName = "EmployeeName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeeId", RightField = "EmployeeId")]
+        [PropertyMapping(FieldName = "EmployeeName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeeId,CompanyId", RightField = "EmployeeId,CompanyId")]
         public System.String EmployeeName
         {
             get { return this.GetPropertyValue<System.String>("EmployeeName"); }
@@ -137,25 +147,15 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
-        /// 员工
-        /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "CompanyId", LeftField = "EmployeeId", RightField = "EmployeeId")]
-        public System.String CompanyId
-        {
-            get { return this.GetPropertyValue<System.String>("CompanyId"); }
-            set { this.SetPropertyValue<System.String>("CompanyId", value); }
-        }
-
-        /// <summary>
         /// 部门编码
         /// </summary>
-        [PropertyMapping(FieldName = "InvOrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "OrganizationCode", LeftField = "EmployeeId", RightField = "EmployeeId")]
+        [PropertyMapping(FieldName = "InvOrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "OrganizationCode", LeftField = "EmployeeId,CompanyId", RightField = "EmployeeId,CompanyId")]
         public System.String InvOrganizationCode
         {
             get { return this.GetPropertyValue<System.String>("InvOrganizationCode"); }
             set { this.SetPropertyValue<System.String>("InvOrganizationCode", value); }
         }
-        
+
         /// <summary>
         /// 部门名称
         /// </summary>
@@ -165,7 +165,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvOrganizationName"); }
             set { this.SetPropertyValue<System.String>("InvOrganizationName", value); }
         }
-        
+
         /// <summary>
         /// UI状态
         /// </summary>
@@ -213,14 +213,14 @@ namespace SmartOffice.Models
         }
         #endregion
         #region Collection
-        
+
         #endregion
         /// <summary>
         /// 薪酬方案-员工构造函数
         /// </summary>
         public SalarySolutionLine()
         {
-            
+
             this.ObjectType = "SalarySolution";
         }
     }

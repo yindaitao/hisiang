@@ -24,7 +24,6 @@ namespace MagicBox.BusinessLogic
                 parser.BeginTransaction();
                 foreach (var entity in EntityList)
                 {
-                    entity.CompanyId = companyId;
                     var result = Save(entity, currentUserId, parser);
                     if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
                 }

@@ -27,28 +27,19 @@
                                             <th width="30">#</th>
                                             <th width="230" data-field="SolutionName">方案</th>
                                             <th width="130" data-field="SalaryType" data-emtype="Yes" data-emname="emSalaryType">类型</th>
-                                            <th width="60" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
-                                            <th width="180" data-field="CreateDate">创建时间</th>
-                                            <th width="180" data-field="UpdateDate">更新时间</th>
                                             <th width="120" data-field="Remarks">备注</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:SalarySolutionList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <td width="130">
+                                            <td width="230">
                                                 <a href="#" data-bind="text:SolutionName,click:$parent.showDetail"></a>
                                             </td>
                                             <td width="130">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emSalaryType,optionsText:'Name',optionsValue:'Code',value:SalaryType" />
                                             </td>
-                                            <td width="60">
-                                                <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Canceled" />
-                                            </td>
-                                            <td width="180" data-bind="text:CreateDate"></td>
-                                            <td width="180" data-bind="text:UpdateDate"></td>
                                             <td width="120" data-bind="text:Remarks"></td>
                                         </tr>
                                     </tbody>

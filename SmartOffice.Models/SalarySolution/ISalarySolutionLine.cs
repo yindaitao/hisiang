@@ -10,7 +10,12 @@ namespace SmartOffice.Models
     public interface ISalarySolutionLine : IBusinessObjectBase , IDocumentLine
     {
         #region properties
-        
+
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String CompanyId { get; set; }
+
         /// <summary>
         /// 员工编码
         /// </summary>

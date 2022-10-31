@@ -26,6 +26,8 @@ define(['Enumerator', 'initializeModel'],
             //绑定对象到UI
             self.InitializeList = ko.observableArray();
 
+            self.isManager = ko.observable(app.user.userId() === "1");
+
             //通用查询条件
             self.Conditions = [
                 //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
