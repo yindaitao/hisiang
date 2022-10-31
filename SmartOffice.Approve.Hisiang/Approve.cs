@@ -15,14 +15,27 @@ namespace SmartOffice.Approve.Hisiang
 
         public override void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, Boolean last, string path, string Approver, string ApproveComments = null)
         {
-            var frpUrl = AppSettings("frpUrl");
-            var frpUser = AppSettings("frpUser");
-            var frpPwd = AppSettings("frpPwd");
+            var frpUrl = "";
+            var frpUser = "";
+            var frpPwd = "";
             ApproveComments = Utilities.ClearHtml(ApproveComments);
             Logger.Writer($"开始回调，业务单据【{BusinessOrderNo}】【{BusinessType}】");
             switch (BusinessType)
             {
                 case "FRP-Payment":
+
+                    if (BusinessOrderNo.StartsWith("GQ") == true)
+                    {
+                        frpUrl = AppSettings("gemfrpUrl");
+                        frpUser = AppSettings("gemfrpUser");
+                        frpPwd = AppSettings("gemfrpPwd");
+                    }
+                    else
+                    {
+                        frpUrl = AppSettings("frpUrl");
+                        frpUser = AppSettings("frpUser");
+                        frpPwd = AppSettings("frpPwd");
+                    }
 
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
@@ -54,6 +67,19 @@ namespace SmartOffice.Approve.Hisiang
 
                 case "PrePayment":
 
+                    if (BusinessOrderNo.StartsWith("GPY") == true)
+                    {
+                        frpUrl = AppSettings("gemfrpUrl");
+                        frpUser = AppSettings("gemfrpUser");
+                        frpPwd = AppSettings("gemfrpPwd");
+                    }
+                    else
+                    {
+                        frpUrl = AppSettings("frpUrl");
+                        frpUser = AppSettings("frpUser");
+                        frpPwd = AppSettings("frpPwd");
+                    }
+
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
                         var obj = new
@@ -80,6 +106,20 @@ namespace SmartOffice.Approve.Hisiang
 
                     break;
                 case "FRP-BusinessPartner":
+
+                    if (BusinessOrderNo.StartsWith("GBP") == true)
+                    {
+                        frpUrl = AppSettings("gemfrpUrl");
+                        frpUser = AppSettings("gemfrpUser");
+                        frpPwd = AppSettings("gemfrpPwd");
+                    }
+                    else
+                    {
+                        frpUrl = AppSettings("frpUrl");
+                        frpUser = AppSettings("frpUser");
+                        frpPwd = AppSettings("frpPwd");
+                    }
+
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
                         var obj = new
@@ -106,6 +146,19 @@ namespace SmartOffice.Approve.Hisiang
 
                     break;
                 case "FRP-Contract":
+
+                    if (BusinessOrderNo.StartsWith("G") == true && BusinessOrderNo.StartsWith("GEMLOG") == false)
+                    {
+                        frpUrl = AppSettings("gemfrpUrl");
+                        frpUser = AppSettings("gemfrpUser");
+                        frpPwd = AppSettings("gemfrpPwd");
+                    }
+                    else
+                    {
+                        frpUrl = AppSettings("frpUrl");
+                        frpUser = AppSettings("frpUser");
+                        frpPwd = AppSettings("frpPwd");
+                    }
 
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
@@ -136,6 +189,19 @@ namespace SmartOffice.Approve.Hisiang
 
                     break;
                 case "FRP-ContractEvaluationContent":
+                    //FRP合同贸易安全评估
+                    if (BusinessOrderNo.StartsWith("G") == true && BusinessOrderNo.StartsWith("GEMLOG") == false)
+                    {
+                        frpUrl = AppSettings("gemfrpUrl");
+                        frpUser = AppSettings("gemfrpUser");
+                        frpPwd = AppSettings("gemfrpPwd");
+                    }
+                    else
+                    {
+                        frpUrl = AppSettings("frpUrl");
+                        frpUser = AppSettings("frpUser");
+                        frpPwd = AppSettings("frpPwd");
+                    }
 
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
@@ -166,6 +232,19 @@ namespace SmartOffice.Approve.Hisiang
 
                     break;
                 case "FRP-AccountsReceivableInvoice":
+
+                    if (BusinessOrderNo.StartsWith("GS") == true)
+                    {
+                        frpUrl = AppSettings("gemfrpUrl");
+                        frpUser = AppSettings("gemfrpUser");
+                        frpPwd = AppSettings("gemfrpPwd");
+                    }
+                    else
+                    {
+                        frpUrl = AppSettings("frpUrl");
+                        frpUser = AppSettings("frpUser");
+                        frpPwd = AppSettings("frpPwd");
+                    }
 
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
