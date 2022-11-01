@@ -274,6 +274,10 @@ namespace SmartOffice.Approve.Hisiang
                     break;
                 case "FRP-BusinessOrderSea":
 
+                    frpUrl = AppSettings("frpUrl");
+                    frpUser = AppSettings("frpUser");
+                    frpPwd = AppSettings("frpPwd");
+
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
                         var obj = new
