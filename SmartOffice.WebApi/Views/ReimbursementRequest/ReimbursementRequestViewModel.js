@@ -681,12 +681,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     return false;
                                 }
                             }
-                            if (self.ReimbursementRequest.IsRepaymentCollect() === "Yes") {
-                                if (self.ReimbursementRequest.ReimbursementType() !== "Internal") {
-                                    app.message("报销类型是内部往来费用，才允许存在需支付单据");
-                                    return false;
-                                }
-                            }
+                            //if (self.ReimbursementRequest.IsRepaymentCollect() === "Yes") {
+                            //    if (self.ReimbursementRequest.ReimbursementType() !== "Internal") {
+                            //        app.message("报销类型是内部往来费用，才允许存在需支付单据");
+                            //        return false;
+                            //    }
+                            //}
                             if (self.ReimbursementRequest.IsRepaymentCollect() === "Yes") {
                                 if (self.ReimbursementRequest.ReimbursementRequestCollectionLines().length <= 0) {
                                     app.message("请添加冲收款明细");
