@@ -1026,8 +1026,8 @@ namespace SmartOffice.BusinessLogic
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         impo.ref4 = OpenXmlUtilities.ConvertToDecimal(BaseCode, 2);
                         #endregion
-                        #region 月中入离职:Col-AQ
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AQ" + row.RowIndex).FirstOrDefault();
+                        #region 月中入离职:Col-AO
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "AO" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         impo.ref5 = OpenXmlUtilities.ConvertToDecimal(BaseCode, 2);
                         #endregion
