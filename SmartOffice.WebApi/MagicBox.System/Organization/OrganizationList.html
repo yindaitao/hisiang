@@ -13,14 +13,29 @@
                 </div>
                 <div class="viewform-body">
                     <div class="OrganizationList">
-                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
-                                            ,newEvent:newEvent   
+                        <div class="row">
+                            <!--<div class="col-sm-2">
+                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-import'}"
+                                           params="element:'HtmlStringTemplate-import'
+                                                                           ,title:'导入'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,btnClass:'btn-sm'
+                                                                           ,uploadPath:'api/Organization/ImportOrganizationData'
+                                                                           ,allwaysShow:true
+                                                                           ,successCallback:ImportSuccessEvent">
+                                </my-upload>
+                            </div>-->
+                            <div class="col-sm-10">
+                                <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,newEvent:newEvent
                                             ,searchEvent:searchEvent
                                             ,deleteEvent:deleteEvent
                                             ,exportEvent:exportEvent
                                             ,advancedSearchEvent:advancedSearchEvent
                                             ,mySpareEvent1:TreeView
                                             ,myBindSpareTitle1:'树形图'"></my-listfromtoolbar>
+                            </div>
+                        </div>
                         <hr>
                         <div class="row">
                             <div id="HtmlStringTemplate-gridview" class="OrganizationList-gridview">

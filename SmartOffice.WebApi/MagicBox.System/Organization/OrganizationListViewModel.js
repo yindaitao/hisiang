@@ -255,6 +255,29 @@ define(['Enumerator', 'OrganizationModel', 'OrganizationViewModel'],
                 }
             };
 
+            //导入成功事件            
+            self.ImportSuccessEvent = function (file, value) {
+                if (file.RecordCount > 0) {
+                    toastr.success("导入成功");
+
+                    //gridView 加载数据
+                    self.OrganizationListGridView.dataLoading({
+                        url: "api/Organization/GetRecords",
+                        model: myOrganizationModel.Organization,
+                        models: self.OrganizationList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
+                            ]
+                        },
+                    });
+
+                } else {
+                    toastr.error(file.data);
+                }
+            };
+
         }
         return OrganizationListViewModel;
     });

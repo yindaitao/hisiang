@@ -7,6 +7,10 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
+using SmartOffice.BusinessLogic.Common.OpenXMl;
+using MagicBox.Log;
 
 namespace MagicBox.BusinessLogic
 {
@@ -339,6 +343,106 @@ namespace MagicBox.BusinessLogic
                 nList.Add(ou);
             }
             return nList;
+        }
+
+        /// <summary>
+        /// 导入组织架构数据
+        /// </summary>
+        /// <param name="filePath"></param>
+        /// <exception cref="Exception"></exception>
+        public WebApiResponse ImportOrganizationData(int CurrentUserId, string filePath, string sheetName = null)
+        {
+            var parser = new BusinessObjectParser();
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            var entities = new List<Organization>();
+            var user = UserManager.GetUser(CurrentUserId);
+            #region 解析
+            using (SpreadsheetDocument doc = SpreadsheetDocument.Open(filePath, false))
+            {
+                Sheet sheet1 = sheetName == null ? doc.WorkbookPart.Workbook.Descendants<Sheet>().First() : doc.WorkbookPart.Workbook.Descendants<Sheet>().Where(key => key.Name == sheetName).FirstOrDefault();
+                WorksheetPart wsp = (WorksheetPart)doc.WorkbookPart.GetPartById(sheet1.Id);
+                Worksheet wsheet = wsp.Worksheet;
+
+                #region 解析数据
+                try
+                {
+                    foreach (Row row in wsheet.Descendants<Row>())
+                    {
+                        //前1行是标题不解析，直接跳过
+                        if (row.RowIndex <= 1) continue;
+
+                        var cell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                        var cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        if (string.IsNullOrEmpty(cellValue)) break;
+
+                        var entity = new Organization();
+                        #region 解析列数据
+                        var rowNum = row.RowIndex.InnerText;
+                        #region 名称:Col-A
+                        var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                        var BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        entity.Name = BaseCode;
+                        #endregion
+                        #region 上级:Col-B
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        cri = new Criteria();
+                        con = cri.Conditions.New();
+                        con.FieldName = "Name";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = BaseCode;
+                        var ret = parser.Search<Organization>(cri);
+                        if (!ret.ResultFlag)
+                        {
+                            Logger.Writer("根据上级名称没有找到对饮组织架构");
+                        }
+                        else {
+                            var org = ret.BusinessObjects.FirstOrDefault();
+                            entity.ParentId = org.Code;
+                        }
+                        #endregion
+                        #region 类型:Col-C
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "C" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        if (BaseCode == "部门")
+                        {
+                            entity.OrganizationType = MagicBoxEnumerator.emOrganizationType.Department;
+                        }
+                        else if (BaseCode == "公司")
+                        {
+                            entity.OrganizationType = MagicBoxEnumerator.emOrganizationType.Branch;
+                        }
+                        #endregion
+                        #endregion
+                        #region Not NULL 字段赋值
+                        entity.ObjectType = "Organization";
+                        entity.CompanyId = user.CompanyId;
+                        entity.CreateDate = DateTime.Now;
+                        entity.CreatorId = -1;
+                        #endregion
+                        entities.Add(entity);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                #endregion
+            }
+            #endregion
+            #region 存储
+            foreach (var entity in entities)
+            {
+                var retinfo = parser.Save<Organization>(entity);
+                if (!retinfo.ResultFlag)
+                {
+                    throw new Exception("异常:" + retinfo.ResultMessage.ToString());
+                }
+            }
+
+            #endregion
+            return new WebApiResponse { RecordCount = 1, data = "successfully" };
         }
     }
 }

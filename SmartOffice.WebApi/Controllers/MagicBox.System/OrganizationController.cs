@@ -1,10 +1,17 @@
-﻿using MagicBox.BusinessLogic;
+﻿using SmartOffice.BusinessLogic;
+using MagicBox.BusinessLogic;
 using MagicBox.WebApi;
 using MagicBox.Common.WebApi;
 using System;
 using System.Collections.Generic;
 using System.Web.Http;
 using MagicBox.Models;
+using System.Threading.Tasks;
+using System.Net;
+using System.Net.Http;
+using System.Configuration;
+using System.Web;
+using System.IO;
 
 namespace MagicBox.Controllers
 {
@@ -128,6 +135,66 @@ namespace MagicBox.Controllers
             catch (Exception ex)
             {
                 throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 组织架构  数据导入 
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Organization/ImportOrganizationData")]
+        public async Task<WebApiResponse> ImportOrganizationData()
+        {
+            #region check
+            // Check if the request contains multipart/form-data.
+            if (Request.Content.IsMimeMultipartContent() == false)
+            {
+                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+            }
+            #endregion
+            //文件存放的地址
+            string filePath = ConfigurationManager.AppSettings["tempfiles"].ToString();
+            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
+            var provider = new MyStreamProvider(filePath);
+            try
+            {
+                // Read the form data and return an async task.
+                await Request.Content.ReadAsMultipartAsync(provider);
+
+                var uploadFiles = new List<uploadFile>();
+
+                // This illustrates how to get the file names for uploaded files.
+                for (int i = 0; i < provider.FileData.Count; i++)
+                {
+                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
+                    string fileName = file.LocalFileName;
+
+                    var fileInfo = new FileInfo(file.LocalFileName);
+                    var varPath = CommonHelper.urlconvertor(fileInfo.FullName);
+                    uploadFiles.Add(new uploadFile
+                    {
+                        filePath = varPath,//fileInfo.FullName,
+                        fileSize = fileInfo.Length,
+                        rawFileName = file.OldFileName,
+                        newFileName = fileInfo.Name
+                    });
+                    var manager = new OrganizationManager();
+                    return manager.ImportOrganizationData(CurrentUserId, fileInfo.FullName);
+                }
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = "文件不存在"
+                };
+            }
+            catch (Exception e)
+            {
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = e.Message
+                };
             }
         }
 
