@@ -12,38 +12,30 @@
 </head>
 <body>
     <h1>可用的用友数据库连接</h1>
-    <ul data-bind="foreach: list">
-        <li>
-            账套Id： <span data-bind="text: id"> </span>   连接字符串： <span data-bind="text: conn"> </span>
-        </li>
-    </ul>
+    <p data-bind="text:connstring"></p>
     <!-- Optional JavaScript -->
     <!-- jQuery first, then Popper.js, then Bootstrap JS -->
     <script src="Scripts/jquery-2.2.4.min.js"></script>
     <script src="Scripts/bootstrap.min.js"></script>
     <script src="Scripts/knockout-3.5.1.js"></script>
     <script>
-        $(document).ready(function () {
-            var vm = new function () {
-                var self = this;
-                self.list = ko.observableArray();
-                self.isErr = ko.observable(false),
-                    self.init = function () {
+        //$(document).ready(function () {
+        //    var vm = new function () {
+        //        var self = this;
+        //        self.list = ko.observableArray();
+        //        self.connstring = ko.observable();
+        //        self.init = function () {
 
-                        $.ajax("/api/Database/list", {
-                            type: "GET",
-                            dataType: "json",
-                            contentType: "application/json",
-                        }).done(function (res) {
-                            self.list(res);
-                        }).fail(function (err) {
-                            alert(err);
-                        });
-                    }
-            }
-            ko.applyBindings(vm);
-            vm.init();
-        });
+        //            $.ajax("/api/Database/list").done(function (res) {
+        //                self.connstring(res);
+        //            }).fail(function (err) {
+        //                alert(err);
+        //            });
+        //        }
+        //    }
+        //    ko.applyBindings(vm);
+        //    vm.init();
+        //});
     </script>
 </body>
 </html>

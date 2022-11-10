@@ -1,5 +1,6 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.WebApi;
+using Newtonsoft.Json;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
@@ -11,11 +12,13 @@ using System.Web.Http;
 
 namespace SmartOffice.EDI.U8
 {
+    [AllowAnonymous]
     public class DatabaseController : ApiControllerManager
     {
         [HttpGet]
         [Route("api/Database/list")]
-        public IList<object> CreateBankAccount(BankAccount bankAccount)
+        [AllowAnonymous]
+        public string CreateBankAccount()
         {
             try
             {
@@ -28,7 +31,7 @@ namespace SmartOffice.EDI.U8
                         conn = conn.ConnectionString
                     });
                 }
-                return list;
+                return JsonConvert.SerializeObject(list);
             }
             catch (Exception ex)
             {

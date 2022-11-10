@@ -15,8 +15,10 @@ namespace SmartOffice.EDI.U8
     /// <summary>
     /// 银行信息
     /// </summary>
+    [AllowAnonymous]
     public class BankAccountController : ApiControllerManager
     {
+        [AllowAnonymous]
         [HttpPost]
         [Route("api/BankAccount/CreateBankAccount")]
         public WebApiResponse CreateBankAccount(BankAccount bankAccount)
