@@ -262,7 +262,7 @@ define(['Enumerator', 'OrganizationModel', 'OrganizationViewModel'],
 
                     //gridView 加载数据
                     self.OrganizationListGridView.dataLoading({
-                        url: "api/Organization/GetRecords",
+                        url: "api/Organization/GetOrganizations",
                         model: myOrganizationModel.Organization,
                         models: self.OrganizationList,
                         data: {

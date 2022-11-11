@@ -353,8 +353,6 @@ namespace MagicBox.BusinessLogic
         public WebApiResponse ImportOrganizationData(int CurrentUserId, string filePath, string sheetName = null)
         {
             var parser = new BusinessObjectParser();
-            var cri = new Criteria();
-            var con = cri.Conditions.New();
             var entities = new List<Organization>();
             var user = UserManager.GetUser(CurrentUserId);
             #region 解析
@@ -387,19 +385,46 @@ namespace MagicBox.BusinessLogic
                         #region 上级:Col-B
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        cri = new Criteria();
-                        con = cri.Conditions.New();
+                        var cri = new Criteria();
+                        var con = cri.Conditions.New();
                         con.FieldName = "Name";
                         con.Operation = emOperateSymbol.EQUAL;
                         con.ConditionValue = BaseCode;
+                        con.Relationship = Relationship.AND;
+                        con = cri.Conditions.New();
+                        con.FieldName = "CompanyId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = user.CompanyId;
                         var ret = parser.Search<Organization>(cri);
                         if (!ret.ResultFlag)
                         {
-                            Logger.Writer("根据上级名称没有找到对饮组织架构");
+                            Logger.Writer("根据上级名称查找对应组织架构出错");
                         }
-                        else {
+                        else
+                        {
                             var org = ret.BusinessObjects.FirstOrDefault();
-                            entity.ParentId = org.Code;
+                            if (org == null)
+                            {
+                                //没有查到上级组织架构，先添加上级
+                                var parentOrg = new Organization();
+                                parentOrg.UIStatus = MagicBoxEnumerator.emUIStatus.New;
+                                parentOrg.Name = BaseCode;
+                                parentOrg.OrganizationType = MagicBoxEnumerator.emOrganizationType.Department;
+                                parentOrg.ObjectType = "Organization";
+                                parentOrg.CompanyId = user.CompanyId;
+                                parentOrg.CreateDate = DateTime.Now;
+                                parentOrg.CreatorId = -1;
+                                var parentinfo = parser.Save<Organization>(parentOrg);
+                                if (!parentinfo.ResultFlag)
+                                {
+                                    throw new Exception("异常:" + parentinfo.ResultMessage.ToString());
+                                }
+                                entity.ParentId = parentOrg.Code;
+                            }
+                            else
+                            {
+                                entity.ParentId = org.Code;
+                            }
                         }
                         #endregion
                         #region 类型:Col-C
@@ -434,10 +459,43 @@ namespace MagicBox.BusinessLogic
             #region 存储
             foreach (var entity in entities)
             {
-                var retinfo = parser.Save<Organization>(entity);
-                if (!retinfo.ResultFlag)
+                //查询需要导入的是否已存在，已存在的不再添加
+                var criEnd = new Criteria();
+                var conEnd = criEnd.Conditions.New();
+                conEnd.FieldName = "Name";
+                conEnd.Operation = emOperateSymbol.EQUAL;
+                conEnd.ConditionValue = entity.Name;
+                conEnd.Relationship = Relationship.AND;
+                conEnd = criEnd.Conditions.New();
+                conEnd.FieldName = "CompanyId";
+                conEnd.Operation = emOperateSymbol.EQUAL;
+                conEnd.ConditionValue = entity.CompanyId;
+                var retEnd = parser.Search<Organization>(criEnd);
+                if (!retEnd.ResultFlag)
                 {
-                    throw new Exception("异常:" + retinfo.ResultMessage.ToString());
+                    Logger.Writer("查找对应组织架构出错");
+                }
+                else
+                {
+                    var orgEnd = retEnd.BusinessObjects.FirstOrDefault();
+                    if (orgEnd == null)
+                    {
+
+                        var retinfo = parser.Save<Organization>(entity);
+                        if (!retinfo.ResultFlag)
+                        {
+                            throw new Exception("异常:" + retinfo.ResultMessage.ToString());
+                        }
+                    }
+                    else
+                    {
+                        if (orgEnd.ParentId != entity.ParentId)
+                        {
+                            orgEnd.ParentId = entity.ParentId;
+                            orgEnd.UIStatus = MagicBoxEnumerator.emUIStatus.Modify;
+                            var retUpdate = parser.Save<Organization>(orgEnd);
+                        }
+                    }
                 }
             }
 
