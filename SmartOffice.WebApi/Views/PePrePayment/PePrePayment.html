@@ -19,6 +19,7 @@
                                 <!--ko if:PePrePayment.Canceled()!=='Yes' -->
                                 <!-- ko if:(PePrePayment.Closed()==='No' && PePrePayment.DocStatus()==='Open'&&PePrePayment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>-->
                                 <!-- /ko -->
                                 <!--ko if:( (PePrePayment.IsJE()==='No' && PePrePayment.FinalState() !== 'Finish') || (PePrePayment.IsJE()==='Yes' && !Common.Utilities.isEmpty(PePrePayment.JournalEntry()))  ) -->

@@ -1987,6 +1987,10 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                                         line.VatCode(selectedData.Code);
                                         line.VatName(selectedData.Name);
                                         line.VatRate(selectedData.Rate);
+                                        if (!Common.Utilities.isEmpty(line.Amount())) {
+                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                        }
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
