@@ -507,6 +507,17 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsMealAllowance", value); }
         }
 
+        ///// <summary>
+        ///// 是否居家
+        ///// </summary>
+        //[Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        //[PropertyMapping(FieldName = "IsHomeOffice", DbType = typeof(String), DefaultValue = "N")]
+        //public Enumerator.emYesOrNo IsHomeOffice
+        //{
+        //    get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsHomeOffice"); }
+        //    set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsHomeOffice", value); }
+        //}
+
         /// <summary>
         /// UI状态
         /// </summary>
