@@ -225,37 +225,35 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
 
             self.SearchCustomerEvent = function (arg, event) {
                 try {
-                    if (event.key === "Enter") {
-                        var conds = [];
-                        var url = "";
-                        conds.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                        if (self.NoSales() === 'Yes' && self.HasSales() === 'No') {
-                            url = "api/Customer/GetRecords_NoAu";
-                            conds.push({ FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "AND" });
-                        }
-                        if (self.NoSales() === 'Yes' && self.HasSales() === 'Yes') {
-                            conds.push({ FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "OR" });
-                        }
-                        if (self.HasSales() === 'Yes') {
-                            url = "api/Customer/GetRecords";
-                        }
-                        conds.push({ FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "AND" });
-                        //gridView 加载数据
-                        self.CustomerListGridView.dataLoading({
-                            url: url,
-                            model: myCustomerModel.Customer,
-                            models: self.CustomerList,
-                            data: {
-                                LoadChildren: "NoLoad",
-                                Conditions: conds,
-                                Sorts: [
-                                    { FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
-                                    //{ FieldName: "UpdateDate", type: "Descending" },
-                                    //{ FieldName: "CreateDate", type: "Descending" }
-                                ]
-                            }
-                        });
+                    var conds = [];
+                    var url = "";
+                    conds.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                    if (self.NoSales() === 'Yes' && self.HasSales() === 'No') {
+                        url = "api/Customer/GetRecords_NoAu";
+                        conds.push({ FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "AND" });
                     }
+                    if (self.NoSales() === 'Yes' && self.HasSales() === 'Yes') {
+                        conds.push({ FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "OR" });
+                    }
+                    if (self.HasSales() === 'Yes') {
+                        url = "api/Customer/GetRecords";
+                    }
+                    conds.push({ FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "AND" });
+                    //gridView 加载数据
+                    self.CustomerListGridView.dataLoading({
+                        url: url,
+                        model: myCustomerModel.Customer,
+                        models: self.CustomerList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: conds,
+                            Sorts: [
+                                { FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
+                                //{ FieldName: "UpdateDate", type: "Descending" },
+                                //{ FieldName: "CreateDate", type: "Descending" }
+                            ]
+                        }
+                    });
                     return true;
                 } catch (e) {
                     app.message(e);
