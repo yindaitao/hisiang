@@ -430,13 +430,13 @@ namespace MagicBox.BusinessLogic
                         #region 类型:Col-C
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "C" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                        if (BaseCode == "部门")
-                        {
-                            entity.OrganizationType = MagicBoxEnumerator.emOrganizationType.Department;
-                        }
-                        else if (BaseCode == "公司")
+                        if (BaseCode == "公司")
                         {
                             entity.OrganizationType = MagicBoxEnumerator.emOrganizationType.Branch;
+                        }
+                        else
+                        {
+                            entity.OrganizationType = MagicBoxEnumerator.emOrganizationType.Department;
                         }
                         #endregion
                         #endregion

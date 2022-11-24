@@ -43,43 +43,25 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="70" data-field="Code">编码</th>
-                                            <th width="100" data-field="Name">名称</th>
-                                            <th width="100" data-field="ParentName">上级</th>
+                                            <th width="300" data-field="Name">名称</th>
+                                            <th width="300" data-field="ParentName">上级</th>
                                             <th width="100" data-field="OrganizationType" data-emtype="Yes" data-emname="emOrganizationType">类型</th>
-                                            <th width="50" data-field="Activated" data-emtype="Yes" data-emname="emYesOrNo">可用</th>
                                             <th width="120" data-field="Remarks">备注</th>
-                                            <th width="60" data-field="Creator">创建人</th>
-                                            <th width="80" data-field="CreateDate">创建时间</th>
-                                            <th width="60" data-field="Updator">更新人</th>
-                                            <th width="80" data-field="UpdateDate">更新时间</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:OrganizationList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <td width="70">
-                                                <a href="#" data-bind="text:Code,click:$parent.showDetail"></a>
-                                            </td>
-                                            <td width="100">
+                                            <td width="300">
                                                 <a href="#" data-bind="text:Name,click:$parent.showDetail"></a>
                                             </td>
-                                            <td width="100" data-bind="text:ParentName"></td>
+                                            <td width="300" data-bind="text:ParentName"></td>
 
                                             <td width="100">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emOrganizationType,optionsText:'Name',optionsValue:'Code',value:OrganizationType" />
                                             </td>
-                                            <td width="50">
-                                                <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />
-                                            </td>
-
                                             <td width="120" data-bind="text:Remarks"></td>
-                                            <td width="60" data-bind="text:Creator"></td>
-                                            <td width="80" data-bind="text:CreateDate"></td>
-                                            <td width="60" data-bind="text:Updator"></td>
-                                            <td width="80" data-bind="text:UpdateDate"></td>
                                         </tr>
                                     </tbody>
                                 </table>
