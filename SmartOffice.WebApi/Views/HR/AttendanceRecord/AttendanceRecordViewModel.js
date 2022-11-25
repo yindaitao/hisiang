@@ -4,7 +4,7 @@
     paths: {
         Enumerator: "Common/Enumerator",
         AttendanceRecordModel: "Views/Models/AttendanceRecordModel",
-        AttendanceRecordDetailLineViewModel: "Views/AttendanceRecord/AttendanceRecordDetailLineViewModel"
+        AttendanceRecordDetailLineViewModel: "Views/HR/AttendanceRecord/AttendanceRecordDetailLineViewModel"
     }
 });
 define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewModel'],

@@ -28,35 +28,21 @@
         GooutListViewModel: "Views/Goout/GooutListViewModel",
         HolidayScheduleListViewModel: "Views/HolidaySchedule/HolidayScheduleListViewModel",
         WorkRecordListViewModel: "Views/WorkRecord/WorkRecordListViewModel",
-        EmployeeListViewModel: "Views/Employee/EmployeeListViewModel",
         ScheduleListViewModel: "Views/Schedule/ScheduleListViewModel",
         AccountingCompanyListViewModel: "Views/AccountingCompany/AccountingCompanyListViewModel",
-        HolidayDelayListViewModel: "Views/HolidayDelay/HolidayDelayListViewModel",
-        StaffContractListViewModel: "Views/StaffContract/StaffContractListViewModel",
+        HolidayDelayListViewModel: "Views/HolidayDelay/HolidayDelayListViewModel",        
         ContractListViewModel: "Views/Contract/ContractListViewModel",
         NoticeViewModel: "Views/Notice/NoticeViewModel",
         MyNoticeListViewModel: "Views/Notice/MyNoticeListViewModel",
         PunishListViewModel: "Views/Punish/PunishListViewModel",
         RecruitRequestListViewModel: "Views/RecruitRequest/RecruitRequestListViewModel",
-        SalaryAdjustListViewModel: "Views/SalaryAdjust/SalaryAdjustListViewModel",
-        StaffTransferListViewModel: "Views/StaffTransfer/StaffTransferListViewModel",
-        AttendanceRecordViewModel: "Views/AttendanceRecord/AttendanceRecordViewModel",
-        AttendanceItemViewModel: "Views/AttendanceItem/AttendanceItemViewModel",
         PaymentRequestListViewModel: "Views/PaymentRequest/PaymentRequestListViewModel",
         PaymentListViewModel: "Views/Payment/PaymentListViewModel",
         PaymentInvoiceListViewModel: "Views/PaymentInvoice/PaymentInvoiceListViewModel",
         PePrePaymentRequestListViewModel: "Views/PePrePaymentRequest/PePrePaymentRequestListViewModel",
         PePrePaymentListViewModel: "Views/PePrePayment/PePrePaymentListViewModel",
-        SalarySolutionListViewModel: "Views/SalarySolution/SalarySolutionListViewModel",
         CollectionRequestListViewModel: "Views/CollectionRequest/CollectionRequestListViewModel",
         CollectionListViewModel: "Views/Collection/CollectionListViewModel",
-        SalaryBaseItemViewModel: "Views/SalaryBaseItem/SalaryBaseItemViewModel",
-        SalaryViewModel: "Views/Salary/SalaryViewModel",
-        SalaryDatailListViewModel: "Views/Salary/SalaryDatailListViewModel",
-        SalarySlipSendViewModel: "Views/Salary/SalarySlipSendViewModel",
-        PerformanceViewModel: "Views/Performance/PerformanceViewModel",
-        RemainSalaryHolidayLogViewModel: "Views/RemainSalaryHolidayLog/RemainSalaryHolidayLogViewModel",
-        EmpBaseSalaryViewModel: "Views/EmpBaseSalary/EmpBaseSalaryViewModel",
         WorkReportListViewModel: "Views/WorkReport/WorkReportListViewModel",
         CustomerListViewModel: "Views/Customer/CustomerListViewModel",
         ContactListViewModel: "Views/Contact/ContactListViewModel",
@@ -87,6 +73,22 @@
         FI_PrjItemListViewModel: "Views/FI_PrjItem/FI_PrjItemListViewModel",
         CashListViewModel: "Views/Cash/CashListViewModel",
         SalesSolutionViewModel: "Views/SalesSolution/SalesSolutionViewModel",
+
+
+        EmployeeListViewModel: "Views/HR/Employee/EmployeeListViewModel",
+        SalaryAdjustListViewModel: "Views/HR/SalaryAdjust/SalaryAdjustListViewModel",
+        StaffTransferListViewModel: "Views/HR/StaffTransfer/StaffTransferListViewModel",
+        AttendanceRecordViewModel: "Views/HR/AttendanceRecord/AttendanceRecordViewModel",
+        AttendanceItemViewModel: "Views/HR/AttendanceItem/AttendanceItemViewModel",
+        SalarySolutionListViewModel: "Views/HR/SalarySolution/SalarySolutionListViewModel",
+        SalaryBaseItemViewModel: "Views/HR/SalaryBaseItem/SalaryBaseItemViewModel",
+        SalaryViewModel: "Views/HR/Salary/SalaryViewModel",
+        SalaryDatailListViewModel: "Views/HR/Salary/SalaryDatailListViewModel",
+        SalarySlipSendViewModel: "Views/HR/Salary/SalarySlipSendViewModel",
+        PerformanceViewModel: "Views/HR/Performance/PerformanceViewModel",
+        RemainSalaryHolidayLogViewModel: "Views/HR/RemainSalaryHolidayLog/RemainSalaryHolidayLogViewModel",
+        EmpBaseSalaryViewModel: "Views/HR/EmpBaseSalary/EmpBaseSalaryViewModel",
+        StaffContractListViewModel: "Views/HR/StaffContract/StaffContractListViewModel",
     }
 });
 define([
@@ -596,18 +598,6 @@ define([
                         }
                     });
                     break;
-                case "EmployeeList":
-                    //人员主数据
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/Employee/EmployeeList.html",
-                        factory: EmployeeListViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
                 case "ScheduleList":
                     //人员主数据
                     app.register({
@@ -639,18 +629,6 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/HolidayDelay/HolidayDelayList.html",
                         factory: HolidayDelayListViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
-                case "StaffContractList":
-                    //人事合同
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/StaffContract/StaffContractList.html",
-                        factory: StaffContractListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
@@ -730,54 +708,6 @@ define([
                         }
                     });
                     break;
-                case "SalaryAdjustList":
-                    //薪资调整
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/SalaryAdjust/SalaryAdjustList.html",
-                        factory: SalaryAdjustListViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
-                case "StaffTransferList":
-                    //薪资调整
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/StaffTransfer/StaffTransferList.html",
-                        factory: StaffTransferListViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
-                case "AttendanceItem":
-                    //考勤项目
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/AttendanceItem/AttendanceItem.html",
-                        factory: AttendanceItemViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
-                case "AttendanceRecord":
-                    //考勤表
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/AttendanceRecord/AttendanceRecord.html",
-                        factory: AttendanceRecordViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
                 case "PaymentRequestList":
                     //付款申请
                     app.register({
@@ -838,18 +768,6 @@ define([
                         }
                     });
                     break;
-                case "SalarySolutionList":
-                    //薪酬方案
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/SalarySolution/SalarySolutionList.html",
-                        factory: SalarySolutionListViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
                 case "CollectionRequestList":
                     //收款计划
                     app.register({
@@ -869,54 +787,6 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Collection/CollectionList.html",
                         factory: CollectionListViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
-                case "SalaryBaseItem":
-                    //工资基本项目
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/SalaryBaseItem/SalaryBaseItem.html",
-                        factory: SalaryBaseItemViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
-                case "Salary":
-                    //工资表
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/Salary/Salary.html",
-                        factory: SalaryViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
-                case "Performance":
-                    //业绩绩效数据
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/Performance/Performance.html",
-                        factory: PerformanceViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
-                case "EmpBaseSalary":
-                    //员工基本薪资
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/EmpBaseSalary/EmpBaseSalary.html",
-                        factory: EmpBaseSalaryViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
@@ -1249,42 +1119,6 @@ define([
                         }
                     });
                     break;
-                case "SalaryDatailList":
-                    //薪资查询
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/Salary/SalaryDatailList.html",
-                        factory: SalaryDatailListViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
-                case "SalarySlipSend":
-                    //发送工资条
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/Salary/SalarySlipSend.html",
-                        factory: SalarySlipSendViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
-                case "RemainSalaryHolidayLog":
-                    //剩余假期
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/RemainSalaryHolidayLog/RemainSalaryHolidayLog.html",
-                        factory: RemainSalaryHolidayLogViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    break;
                 case "EveryUserDayScheduleLog":
                     //每人每天排班日志
                     app.register({
@@ -1358,6 +1192,176 @@ define([
                         }
                     });
                     break;
+                //////////////////////////////////////////////////////////////////////////////////////////////
+                case "EmployeeList":
+                    //人员主数据
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/Employee/EmployeeList.html",
+                        factory: EmployeeListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "StaffContractList":
+                    //人事合同
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/StaffContract/StaffContractList.html",
+                        factory: StaffContractListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "SalaryDatailList":
+                    //薪资查询
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/Salary/SalaryDatailList.html",
+                        factory: SalaryDatailListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "SalarySlipSend":
+                    //发送工资条
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/Salary/SalarySlipSend.html",
+                        factory: SalarySlipSendViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "RemainSalaryHolidayLog":
+                    //剩余假期
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/RemainSalaryHolidayLog/RemainSalaryHolidayLog.html",
+                        factory: RemainSalaryHolidayLogViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "SalaryBaseItem":
+                    //工资基本项目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/SalaryBaseItem/SalaryBaseItem.html",
+                        factory: SalaryBaseItemViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "Salary":
+                    //工资表
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/Salary/Salary.html",
+                        factory: SalaryViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "Performance":
+                    //业绩绩效数据
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/Performance/Performance.html",
+                        factory: PerformanceViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "EmpBaseSalary":
+                    //员工基本薪资
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/EmpBaseSalary/EmpBaseSalary.html",
+                        factory: EmpBaseSalaryViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "SalarySolutionList":
+                    //薪酬方案
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/SalarySolution/SalarySolutionList.html",
+                        factory: SalarySolutionListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "SalaryAdjustList":
+                    //薪资调整
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/SalaryAdjust/SalaryAdjustList.html",
+                        factory: SalaryAdjustListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "StaffTransferList":
+                    //薪资调整
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/StaffTransfer/StaffTransferList.html",
+                        factory: StaffTransferListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "AttendanceItem":
+                    //考勤项目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/AttendanceItem/AttendanceItem.html",
+                        factory: AttendanceItemViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "AttendanceRecord":
+                    //考勤表
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HR/AttendanceRecord/AttendanceRecord.html",
+                        factory: AttendanceRecordViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                //////////////////////////////////////////////////////////////////////////////////////////////
                 default:
                     app.message("正在建设中……");
                     return;

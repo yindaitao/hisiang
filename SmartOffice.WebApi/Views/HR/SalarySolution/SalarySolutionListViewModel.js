@@ -3,45 +3,45 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        StaffContractModel: "Views/Models/StaffContractModel",
-        StaffContractViewModel: "Views/StaffContract/StaffContractViewModel"
+        SalarySolutionModel: "Views/Models/SalarySolutionModel",
+        SalarySolutionViewModel: "Views/HR/SalarySolution/SalarySolutionViewModel"
     }
 });
-define(['Enumerator', 'StaffContractModel', 'StaffContractViewModel'],
-    function (Enumerator, StaffContractModel, StaffContractViewModel) {
-        var StaffContractListViewModel = function (app, options) {
+define(['Enumerator', 'SalarySolutionModel', 'SalarySolutionViewModel'],
+    function (Enumerator, SalarySolutionModel, SalarySolutionViewModel) {
+        var SalarySolutionListViewModel = function (app, options) {
             var self = this;
 
             //模块信息
-            self.myName = "StaffContractListInfo";
+            self.myName = "SalarySolutionListInfo";
 
             //模块Id
             self.modelId = options.modelId;
 
             //Model
-            var myStaffContractModel = new StaffContractModel();
+            var mySalarySolutionModel = new SalarySolutionModel();
 
             //列表
-            self.StaffContractListGridView = new MagicBox.GridView();
+            self.SalarySolutionListGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.StaffContractList = ko.observableArray();
+            self.SalarySolutionList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [];
+            self.Conditions = [{ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" }];
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     //gridView 初始化
-                    self.StaffContractListGridView.initializer({
-                        objectName: "StaffContractListGridView",
+                    self.SalarySolutionListGridView.initializer({
+                        objectName: "SalarySolutionListGridView",
                         tableId: self.modelId + "-gridview"
                     });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.StaffContractListGridView.loading();
+                        var State = self.SalarySolutionListGridView.loading();
                         if (State === false)
                             app.loading(false);
                         else
@@ -49,10 +49,10 @@ define(['Enumerator', 'StaffContractModel', 'StaffContractViewModel'],
                     });
 
                     //gridView 加载数据
-                    self.StaffContractListGridView.dataLoading({
-                        url: "api/StaffContract/GetRecords",
-                        model: myStaffContractModel.StaffContract,
-                        models: self.StaffContractList,
+                    self.SalarySolutionListGridView.dataLoading({
+                        url: "api/SalarySolution/GetRecordsByAuthor",
+                        model: mySalarySolutionModel.SalarySolution,
+                        models: self.SalarySolutionList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
@@ -73,14 +73,14 @@ define(['Enumerator', 'StaffContractModel', 'StaffContractViewModel'],
                     app.loading(true);
                     var args = {
                         app: app,
-                        BusinessObjectName: "StaffContract",
-                        BusinessObjectType: StaffContractViewModel,
-                        html: "Views/StaffContract/StaffContract.html",
+                        BusinessObjectName: "SalarySolution",
+                        BusinessObjectType: SalarySolutionViewModel,
+                        html: "Views/HR/SalarySolution/SalarySolution.html",
                         Method: "New",//New And Search
-                        Models: self.StaffContractList,
+                        Models: self.SalarySolutionList,
                         baseObject: null,
                         callback: function () {
-                            self.StaffContractListGridView.refresh();
+                            self.SalarySolutionListGridView.refresh();
                         }
                     };
                     Common.Utilities.show(args);
@@ -89,12 +89,43 @@ define(['Enumerator', 'StaffContractModel', 'StaffContractViewModel'],
                 }
             };
 
+            //模板创建
+            self.mySpareEvent1 = function () {
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: '1', Relationship: "OR" },
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: '2', Relationship: "AND" }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/SalarySolution/GetRecordsNoCompanyId", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        ko.utils.arrayForEach(response.data, function (item, index) {
+                            var args = {
+                                app: app,
+                                Method: "SearchAdd",
+                                BusinessObjectName: "SalarySolution",
+                                BusinessObjectType: SalarySolutionViewModel,
+                                html: "Views/HR/SalarySolution/SalarySolution.html",
+                                Models: self.SalarySolutionList,
+                                baseObject: { DocEntry: ko.observable(item.DocEntry) }
+                            };
+                            Common.Utilities.show(args);
+                        });
+                    }
+                }, function (error) {
+                    throw error;
+                });
+            };
+
             //关闭
             self.closing = function (data, event) {
                 var args = {
                     modelId: options.modelId
                 };
-                app.StaffContractListClose(args);
+                app.SalarySolutionListClose(args);
             };
 
             //查找事件
@@ -110,10 +141,10 @@ define(['Enumerator', 'StaffContractModel', 'StaffContractViewModel'],
                     }
 
                     //gridView 加载数据
-                    self.StaffContractListGridView.dataLoading({
-                        url: "api/StaffContract/GetRecords",
-                        model: myStaffContractModel.StaffContract,
-                        models: self.StaffContractList,
+                    self.SalarySolutionListGridView.dataLoading({
+                        url: "api/SalarySolution/GetRecordsByAuthor",
+                        model: mySalarySolutionModel.SalarySolution,
+                        models: self.SalarySolutionList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: Conditions,
@@ -132,10 +163,10 @@ define(['Enumerator', 'StaffContractModel', 'StaffContractViewModel'],
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
-                    self.StaffContractListGridView.dataLoading({
-                        url: "api/StaffContract/GetRecords",
-                        model: myStaffContractModel.StaffContract,
-                        models: self.StaffContractList,
+                    self.SalarySolutionListGridView.dataLoading({
+                        url: "api/SalarySolution/GetRecordsByAuthor",
+                        model: mySalarySolutionModel.SalarySolution,
+                        models: self.SalarySolutionList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: cons,
@@ -152,7 +183,7 @@ define(['Enumerator', 'StaffContractModel', 'StaffContractViewModel'],
             //导出
             self.exportEvent = function () {
                 try {
-                    var data = ko.toJS(self.StaffContractList());
+                    var data = ko.toJS(self.SalarySolutionList());
                     Common.Utilities.downloadForJS(data);
                 } catch (e) {
                     app.message(e);
@@ -166,11 +197,14 @@ define(['Enumerator', 'StaffContractModel', 'StaffContractViewModel'],
                     var args = {
                         app: app,
                         Method: "Search",
-                        BusinessObjectName: "StaffContract",
-                        BusinessObjectType: StaffContractViewModel,
-                        html: "Views/StaffContract/StaffContract.html",
-                        Models: self.StaffContractList,
-                        baseObject: line
+                        BusinessObjectName: "SalarySolution",
+                        BusinessObjectType: SalarySolutionViewModel,
+                        html: "Views/HR/SalarySolution/SalarySolution.html",
+                        Models: self.SalarySolutionList,
+                        baseObject: line,
+                        callback: function () {
+                            self.SalarySolutionListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {
@@ -178,5 +212,5 @@ define(['Enumerator', 'StaffContractModel', 'StaffContractViewModel'],
                 }
             };
         };
-        return StaffContractListViewModel;
+        return SalarySolutionListViewModel;
     });

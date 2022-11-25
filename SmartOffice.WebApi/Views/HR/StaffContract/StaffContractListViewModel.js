@@ -3,29 +3,29 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        StaffTransferModel: "Views/Models/StaffTransferModel",
-        StaffTransferViewModel: "Views/StaffTransfer/StaffTransferViewModel"
+        StaffContractModel: "Views/Models/StaffContractModel",
+        StaffContractViewModel: "Views/HR/StaffContract/StaffContractViewModel"
     }
 });
-define(['Enumerator', 'StaffTransferModel', 'StaffTransferViewModel'],
-    function (Enumerator, StaffTransferModel, StaffTransferViewModel) {
-        var StaffTransferListViewModel = function (app, options) {
+define(['Enumerator', 'StaffContractModel', 'StaffContractViewModel'],
+    function (Enumerator, StaffContractModel, StaffContractViewModel) {
+        var StaffContractListViewModel = function (app, options) {
             var self = this;
 
             //模块信息
-            self.myName = "StaffTransferListInfo";
+            self.myName = "StaffContractListInfo";
 
             //模块Id
             self.modelId = options.modelId;
 
             //Model
-            var myStaffTransferModel = new StaffTransferModel();
+            var myStaffContractModel = new StaffContractModel();
 
             //列表
-            self.StaffTransferListGridView = new MagicBox.GridView();
+            self.StaffContractListGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.StaffTransferList = ko.observableArray();
+            self.StaffContractList = ko.observableArray();
 
             //通用查询条件
             self.Conditions = [];
@@ -34,14 +34,14 @@ define(['Enumerator', 'StaffTransferModel', 'StaffTransferViewModel'],
             self.initialize = function () {
                 try {
                     //gridView 初始化
-                    self.StaffTransferListGridView.initializer({
-                        objectName: "StaffTransferListGridView",
+                    self.StaffContractListGridView.initializer({
+                        objectName: "StaffContractListGridView",
                         tableId: self.modelId + "-gridview"
                     });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.StaffTransferListGridView.loading();
+                        var State = self.StaffContractListGridView.loading();
                         if (State === false)
                             app.loading(false);
                         else
@@ -49,10 +49,10 @@ define(['Enumerator', 'StaffTransferModel', 'StaffTransferViewModel'],
                     });
 
                     //gridView 加载数据
-                    self.StaffTransferListGridView.dataLoading({
-                        url: "api/StaffTransfer/GetRecords",
-                        model: myStaffTransferModel.StaffTransfer,
-                        models: self.StaffTransferList,
+                    self.StaffContractListGridView.dataLoading({
+                        url: "api/StaffContract/GetRecords",
+                        model: myStaffContractModel.StaffContract,
+                        models: self.StaffContractList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
@@ -73,49 +73,17 @@ define(['Enumerator', 'StaffTransferModel', 'StaffTransferViewModel'],
                     app.loading(true);
                     var args = {
                         app: app,
-                        BusinessObjectName: "StaffTransfer",
-                        BusinessObjectType: StaffTransferViewModel,
-                        html: "Views/StaffTransfer/StaffTransfer.html",
+                        BusinessObjectName: "StaffContract",
+                        BusinessObjectType: StaffContractViewModel,
+                        html: "Views/HR/StaffContract/StaffContract.html",
                         Method: "New",//New And Search
-                        Models: self.StaffTransferList,
+                        Models: self.StaffContractList,
                         baseObject: null,
                         callback: function () {
-                            self.StaffTransferListGridView.refresh();
+                            self.StaffContractListGridView.refresh();
                         }
                     };
                     Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            };
-
-            //删除事件
-            self.deleteEvent = function () {
-                try {
-                    app.loading(true);
-                    //获取选中行的 DocEntry
-                    var StaffTransfer = self.StaffTransferListGridView.selectedRow;
-                    StaffTransfer.UIStatus("Delete");
-                    Common.Utilities.ajax("/api/StaffTransfer/Save", ko.toJSON(StaffTransfer), function (response) {
-                        if (response.RecordCount >= 1) {
-
-                            //gridView 加载数据
-                            self.StaffTransferListGridView.dataLoading({
-                                url: "api/StaffTransfer/GetRecords",
-                                model: myStaffTransferModel.StaffTransfer,
-                                models: self.StaffTransferList,
-                                data: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: self.Conditions,
-                                },
-                            });
-                        }
-                        else {
-                            throw response.data;
-                        }
-                    }, function (e) {
-                        app.message(e);
-                    });
                 } catch (e) {
                     app.message(e);
                 }
@@ -126,7 +94,7 @@ define(['Enumerator', 'StaffTransferModel', 'StaffTransferViewModel'],
                 var args = {
                     modelId: options.modelId
                 };
-                app.TransferListClose(args);
+                app.StaffContractListClose(args);
             };
 
             //查找事件
@@ -142,10 +110,10 @@ define(['Enumerator', 'StaffTransferModel', 'StaffTransferViewModel'],
                     }
 
                     //gridView 加载数据
-                    self.StaffTransferListGridView.dataLoading({
-                        url: "api/StaffTransfer/GetRecords",
-                        model: myStaffTransferModel.StaffTransfer,
-                        models: self.StaffTransferList,
+                    self.StaffContractListGridView.dataLoading({
+                        url: "api/StaffContract/GetRecords",
+                        model: myStaffContractModel.StaffContract,
+                        models: self.StaffContractList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: Conditions,
@@ -164,10 +132,10 @@ define(['Enumerator', 'StaffTransferModel', 'StaffTransferViewModel'],
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
-                    self.StaffTransferListGridView.dataLoading({
-                        url: "api/StaffTransfer/GetRecords",
-                        model: myStaffTransferModel.StaffTransfer,
-                        models: self.StaffTransferList,
+                    self.StaffContractListGridView.dataLoading({
+                        url: "api/StaffContract/GetRecords",
+                        model: myStaffContractModel.StaffContract,
+                        models: self.StaffContractList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: cons,
@@ -184,13 +152,13 @@ define(['Enumerator', 'StaffTransferModel', 'StaffTransferViewModel'],
             //导出
             self.exportEvent = function () {
                 try {
-                    var data = ko.toJS(self.StaffTransferList());
+                    var data = ko.toJS(self.StaffContractList());
                     Common.Utilities.downloadForJS(data);
                 } catch (e) {
                     app.message(e);
                 }
             };
-            
+
             //打开订单详情模块
             self.showDetail = function (line) {
                 try {
@@ -198,10 +166,10 @@ define(['Enumerator', 'StaffTransferModel', 'StaffTransferViewModel'],
                     var args = {
                         app: app,
                         Method: "Search",
-                        BusinessObjectName: "StaffTransfer",
-                        BusinessObjectType: StaffTransferViewModel,
-                        html: "Views/StaffTransfer/StaffTransfer.html",
-                        Models: self.StaffTransferList,
+                        BusinessObjectName: "StaffContract",
+                        BusinessObjectType: StaffContractViewModel,
+                        html: "Views/HR/StaffContract/StaffContract.html",
+                        Models: self.StaffContractList,
                         baseObject: line
                     };
                     Common.Utilities.show(args);
@@ -210,5 +178,5 @@ define(['Enumerator', 'StaffTransferModel', 'StaffTransferViewModel'],
                 }
             };
         };
-        return StaffTransferListViewModel;
+        return StaffContractListViewModel;
     });

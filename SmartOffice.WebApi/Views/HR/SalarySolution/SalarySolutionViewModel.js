@@ -5,7 +5,7 @@
         Enumerator: "Common/Enumerator",
         SalarySolutionModel: "Views/Models/SalarySolutionModel",
         SalaryItemModel: "Views/Models/SalaryItemModel",
-        SalaryItemViewModel: "Views/SalarySolution/SalaryItemViewModel"
+        SalaryItemViewModel: "Views/HR/SalarySolution/SalaryItemViewModel"
     }
 });
 define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewModel'],
@@ -60,7 +60,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
             self.initialize = function () {
                 try {
                     app.loading(false);
-
+                    console.log("SalarySolution");
                     //gridView 初始化
                     self.SalarySolutionGridView.initializer({
                         objectName: "SalarySolutionGridView",
@@ -92,14 +92,6 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
 
                     //初始化数据
                     {
-                        var criteria = {
-                            type: "Search",
-                            Parameter: {
-                                Conditions: [
-                                    { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
-                                ]
-                            }
-                        };
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -110,6 +102,14 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                             case "SearchAdd"://创建新订单
                                 {
 
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                                            ]
+                                        }
+                                    };
                                     Common.Utilities.ajax("api/SalarySolution/GetRecordsNoCompanyId", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.SalarySolution, response.data[0], self.SalarySolution);
@@ -161,6 +161,15 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                 break;
                             default://根据单据号加载
                                 {
+
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                                            ]
+                                        }
+                                    };
                                     Common.Utilities.ajax("api/SalarySolution/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.SalarySolution, response.data[0], self.SalarySolution);
@@ -214,32 +223,36 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
             };
 
             self.ValidateIsShowSalaryItemTab = function () {
-                var criteria = {
-                    type: "Search",
-                    Parameter: {
-                        LoadChildren: "Load",
-                        Conditions: [
-                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                            { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "SalarySolutionForm", Relationship: "AND" },
-                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
-                        ]
-                    }
-                };
-
-                Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria),
-                    function (res) {
-                        if (res.RecordCount > 0) {
-                            ko.utils.arrayForEach(res.data[0].DataButtonAuthorizations, function (item, index) {
-                                if (item.BtnName === '工资项目') {
-                                    self.IsShowSalaryItemTab(true);
-                                }
-                            });
+                if (self.SalarySolution.UIStatus() === 'New') {
+                    self.IsShowSalaryItemTab(true);
+                } else {
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            LoadChildren: "Load",
+                            Conditions: [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "SalarySolutionForm", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                            ]
                         }
-                    },
-                    function (err) {
-                        app.message(err);
-                    });
+                    };
+
+                    Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria),
+                        function (res) {
+                            if (res.RecordCount > 0) {
+                                ko.utils.arrayForEach(res.data[0].DataButtonAuthorizations, function (item, index) {
+                                    if (item.BtnName === '工资项目') {
+                                        self.IsShowSalaryItemTab(true);
+                                    }
+                                });
+                            }
+                        },
+                        function (err) {
+                            app.message(err);
+                        });
+                }
             };
 
             //关闭
@@ -467,12 +480,60 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                     //添加行
                     self.newLineEvent = function () {
                         try {
-                            self.SalarySolutionGridView.addRow({
-                                DocEntry: self.SalarySolution.DocEntry(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
-                                VisibleOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
-                                UIStatus: "New"
-                            });
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Employee/GetRecords",
+                                isSingle: false,
+                                title: "参与计薪人员",
+                                searchField: "姓名",
+                                primaryKey: "EmployeeName",
+                                init: {
+                                    fields: [
+                                        { name: "EmployeeName", description: "姓名", width: 100 },
+                                        { name: "OrganizationName", description: "部门名称", width: 100 },
+                                        //{ name: "CompanyId", description: "公司编码", width: 100 },
+                                        //{ name: "CompanyName", description: "公司名称", width: 100 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.EmployeeId = ko.observable(entity.EmployeeId);
+                                    myself.EmployeeName = ko.observable(entity.EmployeeName);
+                                    myself.OrganizationCode = ko.observable(entity.OrganizationCode);
+                                    myself.OrganizationName = ko.observable(entity.OrganizationName);
+                                    //myself.CompanyId = ko.observable(entity.CompanyId);
+                                    //myself.CompanyName = ko.observable(entity.CompanyName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedDatas) {
+                                    selectedDatas.forEach(function (selectedData) {
+                                        self.SalarySolutionGridView.addRow({
+                                            DocEntry: self.SalarySolution.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
+                                            EmployeeId: selectedData.EmployeeId,
+                                            EmployeeName: selectedData.EmployeeName,
+                                            InvOrganizationCode: selectedData.OrganizationCode,
+                                            InvOrganizationName: selectedData.OrganizationName,
+                                            UIStatus: "New"
+                                        });
+                                    });
+                                },
+                                noSelectedValueCallBack: function () {
+                                   
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
                         } catch (e) {
                             app.message(e);
                         }
@@ -879,7 +940,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                 /////////////分摊选择人员/////////////////////////////////////////////////////////
                 {
                     //获取执行人
-                    self.selectUserEvent = function (line, conditions) {
+                    self.selectEmployeeEvent = function (line, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -890,8 +951,8 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                             }
                             var args = {
                                 url: "api/Employee/GetRecords",
-                                isSingle: true,
-                                title: "选择分摊人员",
+                                isSingle: false,
+                                title: "参与计薪人员",
                                 searchField: "姓名",
                                 primaryKey: "EmployeeName",
                                 init: {
@@ -916,7 +977,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
-                                selectedCallBack: function (selectedData) {
+                                selectedCallBack: function (selectedDatas) {
                                     line.EmployeeId(selectedData.EmployeeId);
                                     line.EmployeeName(selectedData.EmployeeName);
                                     line.InvOrganizationCode(selectedData.OrganizationCode);
@@ -938,7 +999,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                     };
 
                     //值改变时触发
-                    self.changeUserEvent = function (line, value) {
+                    self.changeEmployeeEvent = function (line, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 line.EmployeeId(null);
@@ -968,7 +1029,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                     line.InvOrganizationCode(response.data[0].OrganizationCode);
                                     line.InvOrganizationName(response.data[0].OrganizationName);
                                 } else {
-                                    self.selectUserEvent(line, conditions);
+                                    self.selectEmployeeEvent(line, conditions);
                                 }
                             } else {
                                 line.EmployeeId(null);

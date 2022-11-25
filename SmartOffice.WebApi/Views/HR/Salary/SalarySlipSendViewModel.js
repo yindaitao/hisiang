@@ -5,8 +5,8 @@
         Enumerator: "Common/Enumerator",
         SalaryStatusModel: "Views/Models/SalaryStatusModel",
         SalaryModel: "Views/Models/SalaryModel",
-        SalaryDetailViewModel: "Views/Salary/SalaryDetailViewModel",
-        EditSalaryDetailViewModel: "Views/Salary/EditSalaryDetailViewModel",
+        SalaryDetailViewModel: "Views/HR/Salary/SalaryDetailViewModel",
+        EditSalaryDetailViewModel: "Views/HR/Salary/EditSalaryDetailViewModel",
         SalarySolutionModel: "Views/Models/SalarySolutionModel",
         SalaryComputeViewModel: "Views/Models/SalaryComputeViewModel",
     }

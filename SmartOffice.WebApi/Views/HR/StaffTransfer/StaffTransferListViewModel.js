@@ -3,29 +3,29 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        SalaryAdjustModel: "Views/Models/SalaryAdjustModel",
-        SalaryAdjustViewModel: "Views/SalaryAdjust/SalaryAdjustViewModel"
+        StaffTransferModel: "Views/Models/StaffTransferModel",
+        StaffTransferViewModel: "Views/HR/StaffTransfer/StaffTransferViewModel"
     }
 });
-define(['Enumerator', 'SalaryAdjustModel', 'SalaryAdjustViewModel'],
-    function (Enumerator, SalaryAdjustModel, SalaryAdjustViewModel) {
-        var SalaryAdjustListViewModel = function (app, options) {
+define(['Enumerator', 'StaffTransferModel', 'StaffTransferViewModel'],
+    function (Enumerator, StaffTransferModel, StaffTransferViewModel) {
+        var StaffTransferListViewModel = function (app, options) {
             var self = this;
 
             //模块信息
-            self.myName = "SalaryAdjustListInfo";
+            self.myName = "StaffTransferListInfo";
 
             //模块Id
             self.modelId = options.modelId;
 
             //Model
-            var mySalaryAdjustModel = new SalaryAdjustModel();
+            var myStaffTransferModel = new StaffTransferModel();
 
             //列表
-            self.SalaryAdjustListGridView = new MagicBox.GridView();
+            self.StaffTransferListGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.SalaryAdjustList = ko.observableArray();
+            self.StaffTransferList = ko.observableArray();
 
             //通用查询条件
             self.Conditions = [];
@@ -34,14 +34,14 @@ define(['Enumerator', 'SalaryAdjustModel', 'SalaryAdjustViewModel'],
             self.initialize = function () {
                 try {
                     //gridView 初始化
-                    self.SalaryAdjustListGridView.initializer({
-                        objectName: "SalaryAdjustListGridView",
+                    self.StaffTransferListGridView.initializer({
+                        objectName: "StaffTransferListGridView",
                         tableId: self.modelId + "-gridview"
                     });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.SalaryAdjustListGridView.loading();
+                        var State = self.StaffTransferListGridView.loading();
                         if (State === false)
                             app.loading(false);
                         else
@@ -49,10 +49,10 @@ define(['Enumerator', 'SalaryAdjustModel', 'SalaryAdjustViewModel'],
                     });
 
                     //gridView 加载数据
-                    self.SalaryAdjustListGridView.dataLoading({
-                        url: "api/SalaryAdjust/GetRecords",
-                        model: mySalaryAdjustModel.SalaryAdjust,
-                        models: self.SalaryAdjustList,
+                    self.StaffTransferListGridView.dataLoading({
+                        url: "api/StaffTransfer/GetRecords",
+                        model: myStaffTransferModel.StaffTransfer,
+                        models: self.StaffTransferList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
@@ -73,14 +73,14 @@ define(['Enumerator', 'SalaryAdjustModel', 'SalaryAdjustViewModel'],
                     app.loading(true);
                     var args = {
                         app: app,
-                        BusinessObjectName: "SalaryAdjust",
-                        BusinessObjectType: SalaryAdjustViewModel,
-                        html: "Views/SalaryAdjust/SalaryAdjust.html",
+                        BusinessObjectName: "StaffTransfer",
+                        BusinessObjectType: StaffTransferViewModel,
+                        html: "Views/HR/StaffTransfer/StaffTransfer.html",
                         Method: "New",//New And Search
-                        Models: self.SalaryAdjustList,
+                        Models: self.StaffTransferList,
                         baseObject: null,
                         callback: function () {
-                            self.SalaryAdjustListGridView.refresh();
+                            self.StaffTransferListGridView.refresh();
                         }
                     };
                     Common.Utilities.show(args);
@@ -94,16 +94,16 @@ define(['Enumerator', 'SalaryAdjustModel', 'SalaryAdjustViewModel'],
                 try {
                     app.loading(true);
                     //获取选中行的 DocEntry
-                    var SalaryAdjust = self.SalaryAdjustListGridView.selectedRow;
-                    SalaryAdjust.UIStatus("Delete");
-                    Common.Utilities.ajax("/api/SalaryAdjust/Save", ko.toJSON(SalaryAdjust), function (response) {
+                    var StaffTransfer = self.StaffTransferListGridView.selectedRow;
+                    StaffTransfer.UIStatus("Delete");
+                    Common.Utilities.ajax("/api/StaffTransfer/Save", ko.toJSON(StaffTransfer), function (response) {
                         if (response.RecordCount >= 1) {
 
                             //gridView 加载数据
-                            self.SalaryAdjustListGridView.dataLoading({
-                                url: "api/SalaryAdjust/GetRecords",
-                                model: mySalaryAdjustModel.SalaryAdjust,
-                                models: self.SalaryAdjustList,
+                            self.StaffTransferListGridView.dataLoading({
+                                url: "api/StaffTransfer/GetRecords",
+                                model: myStaffTransferModel.StaffTransfer,
+                                models: self.StaffTransferList,
                                 data: {
                                     LoadChildren: "NoLoad",
                                     Conditions: self.Conditions,
@@ -119,17 +119,15 @@ define(['Enumerator', 'SalaryAdjustModel', 'SalaryAdjustViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //关闭
             self.closing = function (data, event) {
                 var args = {
                     modelId: options.modelId
                 };
-                app.SalaryAdjustListClose(args);
+                app.TransferListClose(args);
             };
-
-            
 
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
@@ -144,10 +142,10 @@ define(['Enumerator', 'SalaryAdjustModel', 'SalaryAdjustViewModel'],
                     }
 
                     //gridView 加载数据
-                    self.SalaryAdjustListGridView.dataLoading({
-                        url: "api/SalaryAdjust/GetRecords",
-                        model: mySalaryAdjustModel.SalaryAdjust,
-                        models: self.SalaryAdjustList,
+                    self.StaffTransferListGridView.dataLoading({
+                        url: "api/StaffTransfer/GetRecords",
+                        model: myStaffTransferModel.StaffTransfer,
+                        models: self.StaffTransferList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: Conditions,
@@ -166,10 +164,10 @@ define(['Enumerator', 'SalaryAdjustModel', 'SalaryAdjustViewModel'],
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
-                    self.SalaryAdjustListGridView.dataLoading({
-                        url: "api/SalaryAdjust/GetRecords",
-                        model: mySalaryAdjustModel.SalaryAdjust,
-                        models: self.SalaryAdjustList,
+                    self.StaffTransferListGridView.dataLoading({
+                        url: "api/StaffTransfer/GetRecords",
+                        model: myStaffTransferModel.StaffTransfer,
+                        models: self.StaffTransferList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: cons,
@@ -186,7 +184,7 @@ define(['Enumerator', 'SalaryAdjustModel', 'SalaryAdjustViewModel'],
             //导出
             self.exportEvent = function () {
                 try {
-                    var data = ko.toJS(self.SalaryAdjustList());
+                    var data = ko.toJS(self.StaffTransferList());
                     Common.Utilities.downloadForJS(data);
                 } catch (e) {
                     app.message(e);
@@ -200,10 +198,10 @@ define(['Enumerator', 'SalaryAdjustModel', 'SalaryAdjustViewModel'],
                     var args = {
                         app: app,
                         Method: "Search",
-                        BusinessObjectName: "SalaryAdjust",
-                        BusinessObjectType: SalaryAdjustViewModel,
-                        html: "Views/SalaryAdjust/SalaryAdjust.html",
-                        Models: self.SalaryAdjustList,
+                        BusinessObjectName: "StaffTransfer",
+                        BusinessObjectType: StaffTransferViewModel,
+                        html: "Views/HR/StaffTransfer/StaffTransfer.html",
+                        Models: self.StaffTransferList,
                         baseObject: line
                     };
                     Common.Utilities.show(args);
@@ -212,5 +210,5 @@ define(['Enumerator', 'SalaryAdjustModel', 'SalaryAdjustViewModel'],
                 }
             };
         };
-        return SalaryAdjustListViewModel;
+        return StaffTransferListViewModel;
     });

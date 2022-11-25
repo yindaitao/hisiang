@@ -521,6 +521,7 @@ namespace SmartOffice.BusinessLogic
                 if (emp == null)
                 {
                     entity.UIStatus = Enumerator.emUIStatus.New;
+                    entity.Activated = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                     entity.CreatorId = CurrentUserId;
                     entity.CreateDate = DateTime.Now;
                     entity.EmployeeStatus = Enumerator.emEmployeeStatus.OnTheJobConfirmed;

@@ -141,6 +141,7 @@ namespace SmartOffice.Controllers
         [Route("api/Employee/ImportEmployeeData")]
         public async Task<WebApiResponse> ImportEmployeeData()
         {
+            var tempFile = string.Empty;
             #region check
             // Check if the request contains multipart/form-data.
             if (Request.Content.IsMimeMultipartContent() == false)
@@ -174,8 +175,9 @@ namespace SmartOffice.Controllers
                         rawFileName = file.OldFileName,
                         newFileName = fileInfo.Name
                     });
+                    tempFile = fileInfo.FullName;
                     var manager = new EmployeeManager();
-                    return manager.ImportEmployeeData(CurrentUserId, fileInfo.FullName);
+                    return manager.ImportEmployeeData(CurrentUserId, tempFile);
                 }
                 return new WebApiResponse()
                 {
@@ -190,6 +192,20 @@ namespace SmartOffice.Controllers
                     RecordCount = 0,
                     data = e.Message
                 };
+            }
+            finally
+            {
+                try
+                {
+                    if (string.IsNullOrEmpty(tempFile) == false)
+                    {
+                        if (File.Exists(tempFile))
+                        {
+                            File.Delete(tempFile);
+                        }
+                    }
+                }
+                catch { }
             }
         }
 

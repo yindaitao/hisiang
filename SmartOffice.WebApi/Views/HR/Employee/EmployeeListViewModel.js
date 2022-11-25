@@ -4,7 +4,7 @@
     paths: {
         Enumerator: "Common/Enumerator",
         EmployeeModel: "Views/Models/EmployeeModel",
-        EmployeeViewModel: "Views/Employee/EmployeeViewModel"
+        EmployeeViewModel: "Views/HR/Employee/EmployeeViewModel"
     },
 });
 define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
@@ -88,7 +88,7 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                         Method: "Search",
                         BusinessObjectName: "Employee",
                         BusinessObjectType: EmployeeViewModel,
-                        html: "Views/Employee/Employee.html",
+                        html: "Views/HR/Employee/Employee.html",
                         Models: self.EmployeeList,
                         baseObject: value,
                         callback: function () {
@@ -152,7 +152,7 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                         app: app,
                         BusinessObjectName: "Employee",
                         BusinessObjectType: EmployeeViewModel,
-                        html: "Views/Employee/Employee.html",
+                        html: "Views/HR/Employee/Employee.html",
                         Method: "New",//New And Search
                         Models: self.EmployeeList,
                         baseObject: null,
