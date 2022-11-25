@@ -484,9 +484,6 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
                             ];
-                            if (conditions) {
-                                conds = conditions;
-                            }
                             var args = {
                                 url: "api/Employee/GetRecords",
                                 isSingle: false,
@@ -530,7 +527,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                     });
                                 },
                                 noSelectedValueCallBack: function () {
-                                   
+
                                 }
                             };
                             Common.ChooseFormList.show(app, args);
@@ -784,12 +781,54 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                     //添加行
                     self.newAuthorLineEvent = function () {
                         try {
-                            self.SalaryAuthorGridView.addRow({
-                                DocEntry: self.SalarySolution.DocEntry(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
-                                VisibleOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
-                                UIStatus: "New"
-                            });
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: false,
+                                title: "选择用户",
+                                searchField: "姓名",
+                                primaryKey: "UserName",
+                                init: {
+                                    fields: [
+                                        { name: "UserName", description: "用户", width: 200 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(entity.UserId);
+                                    myself.UserName = ko.observable(entity.UserName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedDatas) {
+                                    selectedDatas.forEach(function (selectedData) {
+                                        self.SalaryAuthorGridView.addRow({
+                                            DocEntry: self.SalarySolution.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalaryAuthorLines().concat(DeleteAuthorDataList)),
+                                            UserId: selectedData.UserId,
+                                            UserName: selectedData.UserName,
+                                            UIStatus: "New"
+                                        });
+                                    });
+                                },
+                                noSelectedValueCallBack: function () {
+
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                        try {
                         } catch (e) {
                             app.message(e);
                         }
@@ -933,213 +972,6 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                     }
                 };
             }
-
-            //漏斗
-            {
-
-                /////////////分摊选择人员/////////////////////////////////////////////////////////
-                {
-                    //获取执行人
-                    self.selectEmployeeEvent = function (line, conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
-                            ];
-                            if (conditions) {
-                                conds = conditions;
-                            }
-                            var args = {
-                                url: "api/Employee/GetRecords",
-                                isSingle: false,
-                                title: "参与计薪人员",
-                                searchField: "姓名",
-                                primaryKey: "EmployeeName",
-                                init: {
-                                    fields: [
-                                        { name: "EmployeeName", description: "姓名", width: 100 },
-                                        { name: "OrganizationName", description: "部门名称", width: 100 },
-                                        //{ name: "CompanyId", description: "公司编码", width: 100 },
-                                        //{ name: "CompanyName", description: "公司名称", width: 100 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.EmployeeId = ko.observable(entity.EmployeeId);
-                                    myself.EmployeeName = ko.observable(entity.EmployeeName);
-                                    myself.OrganizationCode = ko.observable(entity.OrganizationCode);
-                                    myself.OrganizationName = ko.observable(entity.OrganizationName);
-                                    //myself.CompanyId = ko.observable(entity.CompanyId);
-                                    //myself.CompanyName = ko.observable(entity.CompanyName);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedDatas) {
-                                    line.EmployeeId(selectedData.EmployeeId);
-                                    line.EmployeeName(selectedData.EmployeeName);
-                                    line.InvOrganizationCode(selectedData.OrganizationCode);
-                                    line.InvOrganizationName(selectedData.OrganizationName);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        line.EmployeeId(null);
-                                        line.EmployeeName(null);
-                                        line.InvOrganizationCode(null);
-                                        line.InvOrganizationName(null);
-                                    }
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //值改变时触发
-                    self.changeEmployeeEvent = function (line, value) {
-                        try {
-                            if (Common.Utilities.isEmpty(value)) {
-                                line.EmployeeId(null);
-                                line.EmployeeName(null);
-                                line.InvOrganizationCode(null);
-                                line.InvOrganizationName(null);
-                                return;
-                            }
-                            app.loading(true);
-                            var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value },
-                            ];
-                            //获取执行人
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    line.EmployeeId(response.data[0].EmployeeId);
-                                    line.EmployeeName(response.data[0].EmployeeName);
-                                    line.InvOrganizationCode(response.data[0].OrganizationCode);
-                                    line.InvOrganizationName(response.data[0].OrganizationName);
-                                } else {
-                                    self.selectEmployeeEvent(line, conditions);
-                                }
-                            } else {
-                                line.EmployeeId(null);
-                                line.EmployeeName(null);
-                                line.InvOrganizationCode(null);
-                                line.InvOrganizationName(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
-                        }
-                    }
-                }
-                //选择用户（权限用户选择）
-                {
-                    //获取执行人
-                    self.selectAuthorEvent = function (line, conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
-                            ];
-                            if (conditions) {
-                                conds = conditions;
-                            }
-                            var args = {
-                                url: "api/User/GetUsers",
-                                isSingle: true,
-                                title: "选择用户",
-                                searchField: "姓名",
-                                primaryKey: "UserName",
-                                init: {
-                                    fields: [
-                                        { name: "UserId", description: "姓名", width: 100 },
-                                        { name: "UserName", description: "部门名称", width: 100 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.UserId = ko.observable(entity.UserId);
-                                    myself.UserName = ko.observable(entity.UserName);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    line.UserId(selectedData.UserId);
-                                    line.UserName(selectedData.UserName);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        line.UserId(null);
-                                        line.UserName(null);
-                                    }
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //值改变时触发
-                    self.changeAuthorEvent = function (line, value) {
-                        try {
-                            if (Common.Utilities.isEmpty(value)) {
-                                line.UserId(null);
-                                line.UserName(null);
-                                return;
-                            }
-                            app.loading(true);
-                            var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value }
-                            ];
-                            //获取执行人
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions
-                                }
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    line.UserId(response.data[0].UserId);
-                                    line.UserName(response.data[0].UserName);
-                                } else {
-                                    self.selectAuthorEvent(line, conditions);
-                                }
-                            } else {
-                                line.UserId(null);
-                                line.UserName(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
-                        }
-                    };
-                }
-            }
-
         };
         return SalarySolutionViewModel;
     });

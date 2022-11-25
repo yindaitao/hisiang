@@ -67,7 +67,7 @@
                                         <div class="panel-tab">
                                             <div class="row">
                                                 <div class="col-sm-5">
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加人员</button>
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
                                                 </div>
                                                 <div class="col-sm-4">
@@ -93,17 +93,8 @@
                                                     <tbody data-bind="foreach:SalarySolution.SalarySolutionLines">
                                                         <tr>
                                                             <td width="30" data-bind="text:$index()+1"></td>
-                                                            <td width="120" data-bind="text:InvOrganizationName"></td>
-                                                            <td width="120">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
-                                                                                   ,bindField:$data.EmployeeName
-                                                                                   ,bindTitle:'选择人员'
-                                                                                   ,selectEvent:$parent.selectEmployeeEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeEmployeeEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false
-                                                                                   ">
-                                                                </my-inputselectbox>
-                                                            </td>
+                                                            <td width="220" data-bind="text:InvOrganizationName"></td>
+                                                            <td width="120" data-bind="text:EmployeeName"></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -189,7 +180,7 @@
                                         <div class="panel-tab">
                                             <div class="row">
                                                 <div class="col-sm-5">
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newAuthorLineEvent">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newAuthorLineEvent">添加用户</button>
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteAuthorLineEvent">删除行</button>
                                                 </div>
                                                 <!--<div class="col-sm-4">
@@ -209,23 +200,14 @@
                                                         <tr>
                                                             <th width="30">#</th>
                                                             <th width="120">编码</th>
-                                                            <th width="120">姓名</th>
+                                                            <th width="220">姓名</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody data-bind="foreach:SalarySolution.SalaryAuthorLines">
                                                         <tr>
                                                             <td width="30" data-bind="text:$index()+1"></td>
                                                             <td width="120" data-bind="text:UserId"></td>
-                                                            <td width="120">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-Author-'+($index()+1)
-                                                                                   ,bindField:$data.UserName
-                                                                                   ,bindTitle:'选择人员'
-                                                                                   ,selectEvent:$parent.selectAuthorEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeAuthorEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false
-                                                                                   ">
-                                                                </my-inputselectbox>
-                                                            </td>
+                                                            <td width="220" data-bind="text:UserName"></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>

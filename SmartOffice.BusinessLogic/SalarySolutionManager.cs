@@ -1,9 +1,9 @@
 ﻿using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
 using MagicBox.Core;
-using MagicBox.Log;
 using SmartOffice.Models;
 using System;
+using System.Linq;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -12,23 +12,19 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class SalarySolutionManager : DocumentData<SalarySolution>
     {
-        ///// <summary>
-        ///// 添加单据
-        ///// 进审批流程
-        ///// </summary>
-        ///// <param name="diEntity"></param>
-        ///// <param name="currentUserId"></param>
-        ///// <returns></returns>
-        //public WebApiResponse Save(SalarySolution entity, int currentUserId)
-        //{
-        //    var parser = new BusinessObjectParser();
-        //    SaveInApprove(parser, entity, currentUserId);
-        //    return new WebApiResponse()
-        //    {
-        //        RecordCount = 1,
-        //        data = entity
-        //    };
-        //}
+        /// <summary>
+        /// 添加单据
+        /// 进审批流程
+        /// </summary>
+        /// <param name="diEntity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(SalarySolution entity, int currentUserId)
+        {
+            if (entity.SalarySolutionLines.Count() <= 0) throw new Exception("请选择参与计薪的人员");
+            if (entity.SalaryAuthorLines.Count() <= 0) throw new Exception("请选择薪资方案的管理人员");
+            return base.Save(entity, currentUserId);
+        }
 
         /// <summary>
         /// 根据权限用户获取薪资方案记录
