@@ -213,45 +213,9 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         }
                     });
 
-
-                    //查询有无权限看【工资项目页签】
-                    self.ValidateIsShowSalaryItemTab();
                 }
                 catch (e) {
                     app.message(e);
-                }
-            };
-
-            self.ValidateIsShowSalaryItemTab = function () {
-                if (self.SalarySolution.UIStatus() === 'New') {
-                    self.IsShowSalaryItemTab(true);
-                } else {
-                    var criteria = {
-                        type: "Search",
-                        Parameter: {
-                            LoadChildren: "Load",
-                            Conditions: [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                                { FieldName: "ModulCode", Operation: "EQUAL", ConditionValue: "SalarySolutionForm", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
-                            ]
-                        }
-                    };
-
-                    Common.Utilities.ajax("api/DataAuthorization/GetDataAuthorizationList", JSON.stringify(criteria),
-                        function (res) {
-                            if (res.RecordCount > 0) {
-                                ko.utils.arrayForEach(res.data[0].DataButtonAuthorizations, function (item, index) {
-                                    if (item.BtnName === '工资项目') {
-                                        self.IsShowSalaryItemTab(true);
-                                    }
-                                });
-                            }
-                        },
-                        function (err) {
-                            app.message(err);
-                        });
                 }
             };
 
@@ -867,7 +831,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                 modelForm: true,
                                 BusinessObjectName: "SalaryItem",
                                 BusinessObjectType: SalaryItemViewModel,
-                                html: "Views/SalarySolution/SalaryItem.html",
+                                html: "Views/HR/SalarySolution/SalaryItem.html",
                                 Method: "New",//New And Search
                                 Models: self.SalaryItemList,
                                 baseObject: self.SalarySolution,
@@ -958,7 +922,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                             modelForm: true,
                             BusinessObjectName: "SalaryItem",
                             BusinessObjectType: SalaryItemViewModel,
-                            html: "Views/SalarySolution/SalaryItem.html",
+                            html: "Views/HR/SalarySolution/SalaryItem.html",
                             Method: "Search",
                             Models: self.SalaryItemList,
                             baseObject: line,
