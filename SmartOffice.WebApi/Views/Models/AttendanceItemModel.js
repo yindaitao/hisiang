@@ -220,6 +220,21 @@ define([], function () {
 				}
 			}, self.CompanyName);
 			
+			//顺序号
+			self.VisibleOrder = ko.observable(entity.VisibleOrder);
+			self.VisibleOrder.subscribe(function (oldValue) {
+				//todo
+			}, self.VisibleOrder, "beforeChange");
+			self.VisibleOrder.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VisibleOrder);
+			
 			//代码
 			self.FieldCode = ko.observable(entity.FieldCode);
 			self.FieldCode.subscribe(function (oldValue) {
@@ -249,6 +264,21 @@ define([], function () {
 					}
 				}
 			}, self.FieldName);
+			
+			//EXCEL字段
+			self.ExcelCol = ko.observable(entity.ExcelCol);
+			self.ExcelCol.subscribe(function (oldValue) {
+				//todo
+			}, self.ExcelCol, "beforeChange");
+			self.ExcelCol.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ExcelCol);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

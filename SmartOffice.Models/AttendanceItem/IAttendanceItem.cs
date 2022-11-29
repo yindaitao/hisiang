@@ -32,6 +32,11 @@ namespace SmartOffice.Models
         System.String  CompanyName { get; set; }
         
         /// <summary>
+        /// 顺序号
+        /// </summary>
+        System.Int32?  VisibleOrder { get; set; }
+        
+        /// <summary>
         /// 代码
         /// </summary>
         System.String  FieldCode { get; set; }
@@ -40,6 +45,11 @@ namespace SmartOffice.Models
         /// 名称
         /// </summary>
         System.String  FieldName { get; set; }
+        
+        /// <summary>
+        /// EXCEL字段
+        /// </summary>
+        System.String  ExcelCol { get; set; }
         
         #endregion
         #region Collection

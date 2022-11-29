@@ -30,7 +30,6 @@ namespace SmartOffice.Controllers
             {
                 var manager = new AttendanceItemManager();
                 return manager.GetRecordsForCompany(request, CurrentUserId);
-                //return manager.GetRecords(request);
             }
             catch (Exception ex)
             {

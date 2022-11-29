@@ -105,7 +105,7 @@ namespace MagicBox.Controllers
         [Zip]
         [HttpPost]
         [Route("api/Organization/GetOrganizationTreeByParentId")]
-        public IList<OrganizationUser> GetOrganizationTreeByParentId([FromBody]string organizationCode)
+        public IList<OrganizationUser> GetOrganizationTreeByParentId([FromBody] string organizationCode)
         {
             try
             {
@@ -153,6 +153,7 @@ namespace MagicBox.Controllers
                 throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
             }
             #endregion
+            var tempFile = string.Empty;
             //文件存放的地址
             string filePath = ConfigurationManager.AppSettings["tempfiles"].ToString();
             filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
@@ -179,8 +180,9 @@ namespace MagicBox.Controllers
                         rawFileName = file.OldFileName,
                         newFileName = fileInfo.Name
                     });
+                    tempFile = fileInfo.FullName;
                     var manager = new OrganizationManager();
-                    return manager.ImportOrganizationData(CurrentUserId, fileInfo.FullName);
+                    return manager.ImportOrganizationData(CurrentUserId, tempFile);
                 }
                 return new WebApiResponse()
                 {
@@ -195,6 +197,20 @@ namespace MagicBox.Controllers
                     RecordCount = 0,
                     data = e.Message
                 };
+            }
+            finally
+            {
+                try
+                {
+                    if (string.IsNullOrEmpty(tempFile) == false)
+                    {
+                        if (File.Exists(tempFile))
+                        {
+                            File.Delete(tempFile);
+                        }
+                    }
+                }
+                catch { }
             }
         }
 

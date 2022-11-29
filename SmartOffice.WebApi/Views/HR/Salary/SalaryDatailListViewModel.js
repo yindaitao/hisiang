@@ -36,7 +36,6 @@ define(['Enumerator'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    console.log("dddddddddddddddddddddddddd");
                     //获取薪资方案
                     self.loadSalarySolution(self.salaryItemType());
 

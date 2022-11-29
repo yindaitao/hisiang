@@ -13,66 +13,68 @@
                 </div>
                 <div class="viewform-body">
                     <div class="AttendanceItem">
-                        <div class="row">
-                            <div class="col-sm-4 col-sm-offset-1">
-                                <div id="HtmlStringTemplate-left-gridview" class="AttendanceItem-left-gridview">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th width="30">#</th>
-                                                <th width="23">
-                                                    <input type="checkbox">
-                                                </th>
-                                                <th width="100" data-field="Code">代码</th>
-                                                <th width="150" data-field="Name">名称</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody data-bind="foreach:AttendanceFields">
-                                            <tr>
-                                                <td width="30" data-bind="text:$index()+1"></td>
-                                                <td width="23">
-                                                    <input type="checkbox" data-bind="checked:Choosed">
-                                                </td>
-                                                <td width="100" data-bind="text:Code"></td>
-                                                <td width="150" data-bind="text:Name"></td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            <div class="col-sm-2">
-                                <div class="row">
-                                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
-                                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div id="HtmlStringTemplate-right-gridview" class="AttendanceItem-right-gridview">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th width="30">#</th>
-                                                <th width="23">
-                                                    <input type="checkbox">
-                                                </th>
-                                                <th width="100" data-field="Code">代码</th>
-                                                <th width="150" data-field="Name">名称</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody data-bind="foreach:AttendanceItem">
-                                            <tr>
-                                                <td width="30" data-bind="text:$index()+1"></td>
-                                                <td width="23">
-                                                    <input type="checkbox" data-bind="checked:Choosed">
-                                                </td>
-                                                <td width="100" data-bind="text:FieldCode"></td>
-                                                <td width="150" data-bind="text:FieldName"></td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
 
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:addLineEvent">添加字段</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent">删除字段</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保存</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <hr />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <p>Excel开始行</p>
+                            </div>
+                            <div class="col-sm-6" style="padding:15px 0;">
+                                <input type="text" placeholder="Excel开始行" class="form-control input-sm" data-bind="value:ExcelStartRow">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <hr />
+                        </div>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="AttendanceItem-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="40" data-field="VisibleOrder">顺序</th>
+                                            <th width="100" data-field="Code">字段</th>
+                                            <th width="100" data-field="ExcelCol">Excel列名</th>
+                                            <th width="250" data-field="Name">字段名称</th>
+                                            <th width="150" data-field="Name">备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:AttendanceItemList">
+                                        <tr>
+                                            <td width="40">
+                                                <input type="text" placeholder="顺序" class="form-control input-sm"
+                                                       data-bind="value:VisibleOrder,valueUpdate: 'afterkeydown'">
+                                            </td>
+                                            <td width="100">
+                                                <input type="text" placeholder="字段" class="form-control input-sm"
+                                                       data-bind="value:FieldCode,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
+                                            </td>
+                                            <td width="100">
+                                                <input type="text" placeholder="Excel列名" class="form-control input-sm"
+                                                       data-bind="value:ExcelCol,valueUpdate: 'afterkeydown'">
+                                            </td>
+                                            <td width="150">
+                                                <input type="text" placeholder="字段名称" class="form-control input-sm"
+                                                       data-bind="value:FieldName,valueUpdate: 'afterkeydown'">
+                                            </td>
+                                            <td width="150">
+                                                <input type="text" placeholder="备注" class="form-control input-sm"
+                                                       data-bind="value:Remarks,valueUpdate: 'afterkeydown'">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>

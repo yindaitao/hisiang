@@ -28,73 +28,6 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("api/AttendanceRecord/PostFileCheckUserInfo")]
-        public async Task<WebApiResponse> PostFileCheckUserInfo()
-        {
-            #region check
-            // Check if the request contains multipart/form-data.
-            if (Request.Content.IsMimeMultipartContent() == false)
-            {
-                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
-            }
-            #endregion
-            //文件存放的地址
-            string filePath = ConfigurationManager.AppSettings["files"].ToString();
-            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
-            var provider = new MyStreamProvider(filePath);
-            try
-            {
-                // Read the form data and return an async task.
-                await Request.Content.ReadAsMultipartAsync(provider);
-
-                var uploadFiles = new List<uploadFile>();
-
-                // This illustrates how to get the file names for uploaded files.
-                for (int i = 0; i < provider.FileData.Count; i++)
-                {
-                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
-                    string fileName = file.LocalFileName;
-
-                    var fileInfo = new FileInfo(file.LocalFileName);
-                    var varPath = CommonHelper.urlconvertor(fileInfo.FullName);
-                    uploadFiles.Add(new uploadFile
-                    {
-                        filePath = varPath,//fileInfo.FullName,
-                        fileSize = fileInfo.Length,
-                        rawFileName = file.OldFileName,
-                        newFileName = fileInfo.Name
-                    });
-                    var manager = new AttendanceRecordManager();
-                    var list = manager.ParserExcelData(fileInfo.FullName, CurrentUserId);// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
-                    return new WebApiResponse()
-                    {
-                        RecordCount = 1,
-                        data = list
-                    };
-
-                }
-                return new WebApiResponse()
-                {
-                    RecordCount = 0,
-                    data = null
-                };
-            }
-            catch (Exception e)
-            {
-                //throw new MyHttpException(e);
-                return new WebApiResponse()
-                {
-                    RecordCount = 0,
-                    data = e.Message
-                };
-            }
-        }
-
-        /// <summary>
-        /// 考勤表导入 亚飞特
-        /// </summary>
-        /// <returns></returns>
-        [HttpPost]
-        [Route("api/AttendanceRecord/PostFileCheckUserInfo_Yafit")]
         public async Task<WebApiResponse> PostFileCheckUserInfo_Yafit(string month)
         {
             #region check
@@ -104,6 +37,7 @@ namespace SmartOffice.Controllers
                 throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
             }
             #endregion
+            var tempFile = string.Empty;
             //文件存放的地址
             string filePath = ConfigurationManager.AppSettings["tempfiles"].ToString();
             filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
@@ -130,8 +64,9 @@ namespace SmartOffice.Controllers
                         rawFileName = file.OldFileName,
                         newFileName = fileInfo.Name
                     });
+                    tempFile = fileInfo.FullName;
                     var manager = new AttendanceRecordManager();
-                    var list = manager.ParserExcelData_Yafit(fileInfo.FullName, CurrentUserId, month, null, 4);// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
+                    var list = manager.ParserExcelData(tempFile, CurrentUserId, month, null, 4);
                     return new WebApiResponse()
                     {
                         RecordCount = 1,
@@ -147,12 +82,25 @@ namespace SmartOffice.Controllers
             }
             catch (Exception e)
             {
-                //throw new MyHttpException(e);
                 return new WebApiResponse()
                 {
                     RecordCount = 0,
                     data = e.Message
                 };
+            }
+            finally
+            {
+                try
+                {
+                    if (string.IsNullOrEmpty(tempFile) == false)
+                    {
+                        if (File.Exists(tempFile))
+                        {
+                            File.Delete(tempFile);
+                        }
+                    }
+                }
+                catch { }
             }
         }
 
@@ -199,13 +147,14 @@ namespace SmartOffice.Controllers
         /// <param name="request"></param>
         /// <returns></returns>
         [HttpPost]
-        [Route("api/AttendanceRecord/GetRecordsArr")]
-        public WebApiResponse GetRecordsArr(WebApiRequest request)
+        [Route("api/AttendanceRecord/GetAttendanceRecord")]
+        public ReportResult GetRecordsArr(WebApiRequest request)
         {
             try
             {
                 var manager = new AttendanceRecordManager();
-                return manager.GetRecords(request);
+                var ARDate = Newtonsoft.Json.JsonConvert.DeserializeObject(request.Parameter.ToString()).ToString();
+                return manager.GetAttendanceRecord(BranchId, ARDate);
             }
             catch (Exception ex)
             {
@@ -225,7 +174,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new AttendanceRecordManager();
-                return manager.GetRecordsForCompany(request,CurrentUserId);//.APIController(request, CurrentUserId, "AttendanceRecord", "UserId", "UserId");// GetAttendanceRecordList(request, CurrentUserId);
+                return manager.GetRecordsForCompany(request, CurrentUserId);//.APIController(request, CurrentUserId, "AttendanceRecord", "UserId", "UserId");// GetAttendanceRecordList(request, CurrentUserId);
             }
             catch (Exception ex)
             {

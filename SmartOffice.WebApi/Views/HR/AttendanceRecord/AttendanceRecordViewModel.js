@@ -59,6 +59,15 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
             //有需要保存的数据
             self.isSave = true;
 
+            ///列数组
+            self.fields = ko.observableArray();
+
+            //结果数组
+            self.results = ko.observableArray();
+
+            //记录修改选项
+            self.EditOptions = ko.observableArray([]);
+
             self.isSave = ko.computed(function () {
                 var result = false;
                 for (var i in self.AttendanceRecordList()) {
@@ -73,10 +82,17 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
             self.initialize = function () {
                 try {
 
+                    self.fields([]);
+                    self.results([]);
+
                     //gridView 初始化
                     self.AttendanceRecordGridView.initializer({
                         objectName: "AttendanceRecordGridView",
-                        tableId: self.modelId + "-gridview"
+                        tableId: self.modelId + "-gridview",
+                        isAuto: true,
+                        isNavigator: false,
+                        fields: self.fields,
+                        models: self.results
                     });
 
                     //gridView 加载数据状态
@@ -104,154 +120,34 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
 
             //按钮事件
             {
-                //明细查看按钮
-                self.showDetail = function (value) {
-                    try {
-                        var method = value === null ? "New" : "Search";
-                        app.loading(true);
-                        var args = {
-                            app: app,
-                            BusinessObjectName: "AttendanceRecord",
-                            BusinessObjectType: AttendanceRecordDetailLineViewModel,
-                            html: "Views/AttendanceRecord/AttendanceRecordDetailLine.html",
-                            Method: method,
-                            Models: self.AttendanceRecordList,
-                            baseObject: value,
-                            callback: function () { }
-                        };
-                        Common.Utilities.show(args);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
 
-                //生成排班按钮
-                self.CreateAttendanceRecord = function () {
-                    if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectDate())) {
-                        toastr.error("请选择需要生成考勤的月份");
-                        return false;
-                    }
-                    if (new Date().valueOf() < new Date(self.AttendanceRecord.SelectDate() + '-01')) {
-                        toastr.error("选择月份不得大于当前月份");
-                        return false;
-                    }
-
-                    app.loading(true);
-                    var criteria = {
-                        type: options.Method,
-                        Parameter: {
-                            LoadChildren: "NoLoad",
-                            Conditions: [
-                                { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
-                            ]
-                        }
-                    };
-                    Common.Utilities.ajax("api/AttendanceRecord/GetRecordsArr", JSON.stringify(criteria), function (response) {
-                        let isHas = false;
-                        app.loading(false);
-                        if (response.RecordCount >= 1) {
-                            ko.utils.arrayForEach(response.data, function (item, index) {
-                                if (item.Closed === 'Yes' && item.DocStatus === 'Close') {
-                                    isHas = true;
-                                }
-                            });
-                            self.doCreate(isHas);
-                        } else {
-                            self.doCreate(isHas);
-                        }
-                    }, function (error) {
-                        app.message(error);
-                    });
-                };
-
-                //创建每人空排版记录
-                self.CreateNullAttendanceRecord = function () {
-                    if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectDate())) {
-                        toastr.error("请选择需要生成考勤的月份");
-                        return false;
-                    }
-                    if (new Date().valueOf() < new Date(self.AttendanceRecord.SelectDate() + '-01')) {
-                        toastr.error("选择月份不得大于当前月份");
-                        return false;
-                    }
-                    if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectOrgCode())) {
-                        toastr.error("请选择分公司或者部门、或者个人");
-                        return false;
-                    }
-                    self.doCreateNull();
-                };
-
-                self.doCreate = function (isHas) {
-                    let MsgContent = "确认要生成【" + self.AttendanceRecord.SelectDate() + "月份】的考勤数据？";
-                    if (isHas) {
-                        MsgContent = "本月已有存档数据,确认要重新生成【" + self.AttendanceRecord.SelectDate() + "月份】的考勤数据？";
-                    }
-
-                    app.message(MsgContent, "YesNo", function (result) {
-                        if (result) {
-                            app.loading(true);
-                            Common.Utilities.ajax("api/AttendanceRecord/CreateAttendanceRecord", JSON.stringify({ ARDate: self.AttendanceRecord.SelectDate() }), function (response) {
-                                toastr.success("生成成功");
-                                app.loading(false);
-                                //加载数据
-                                //gridView 加载数据
-                                self.AttendanceRecord.SelectOrgCode(app.user.company());
-                                self.AttendanceRecord.SelectOrgName(app.user.companyname());
-                                self.AttendanceRecord.SelectOrgType("Organization");
-                                self.AttendanceRecordGridView.dataLoading({
-                                    url: "api/AttendanceRecord/GetRecords",
-                                    model: myModel.AttendanceRecord,
-                                    models: self.AttendanceRecordList,
-                                    data: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: [
-                                            { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
-                                        ]
-                                    }
-                                });
-
-
-                            }, function (error) {
-                                app.message(error);
-                                app.loading(false);
-                            });
+                //记录修改选项值
+                self.InputChangeEvent = function (pIndex, cIndex, data, newValue) {
+                    console.log(pIndex, cIndex, data, newValue);
+                    var isHave = false;
+                    ko.utils.arrayForEach(self.EditOptions(), function (item, index) {
+                        if (item.pIndex === pIndex && item.cIndex === cIndex) {
+                            item.optValue = data;
+                            isHave = true;
                         }
                     });
+                    if (!isHave) {
+                        self.EditOptions().push({ pIndex: pIndex, cIndex: cIndex, optName: newValue.Name, EmployeeId: self.results()[pIndex]['工号'], optValue: data });
+                    }
+                    var jqObj = $(document.getElementById(pIndex + newValue.Name));
+                    jqObj.css("color", "red");//修改后变色
+                    self.isEnable(true);
                 };
 
-                self.doCreateNull = function () {
-                    let MsgContent = "确认要生成【" + self.AttendanceRecord.SelectDate() + "月份】的考勤数据？";
-                    app.message(MsgContent, "YesNo", function (result) {
-                        if (result) {
-                            app.loading(true);
-                            Common.Utilities.ajax("api/AttendanceRecord/CreateNullAttendanceRecord", JSON.stringify({ ARDate: self.AttendanceRecord.SelectDate(), Remarks: self.AttendanceRecord.SelectOrgCode() + '#' + self.AttendanceRecord.SelectOrgType() }), function (response) {
-                                toastr.success("生成成功");
-                                app.loading(false);
-                                //加载数据
-                                //gridView 加载数据
-                                self.AttendanceRecord.SelectOrgCode(app.user.company());
-                                self.AttendanceRecord.SelectOrgName(app.user.companyname());
-                                self.AttendanceRecord.SelectOrgType("Organization");
-                                self.AttendanceRecordGridView.dataLoading({
-                                    url: "api/AttendanceRecord/GetRecords",
-                                    model: myModel.AttendanceRecord,
-                                    models: self.AttendanceRecordList,
-                                    data: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: [
-                                            { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
-                                        ]
-                                    }
-                                });
-
-
-                            }, function (error) {
-                                app.message(error);
-                                app.loading(false);
-                            });
+                //验证是否修改
+                self.IsEdit = function (pIndex, cIndex, data, newValue) {
+                    var isHave = false;
+                    ko.utils.arrayForEach(self.EditOptions(), function (item, index) {
+                        if (item.pIndex === pIndex && item.cIndex === cIndex) {
+                            isHave = true;
                         }
                     });
+                    return isHave;
                 };
 
                 //查询/刷新按钮
@@ -260,47 +156,27 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         toastr.error("请选择查询月份");
                         return false;
                     }
-                    if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectOrgCode())) {
-                        toastr.error("请选择公司、或者部门、或者人员");
-                        return false;
-                    }
-                    var conds = [];
-                    self.Conditions = [
-                        { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
-                    ];
-                    if (!Common.Utilities.isEmpty(fieldValue)) {
-                        if (Common.Utilities.isEmpty(columnName.Code)) {
-                            app.message("请选择查询依据的字段名称");
-                            return;
-                        }
-                        if (columnName.Code === 'DocStatusClosed') {
-                            if (fieldValue === '未归档') {
-                                conds.push({ FieldName: 'DocStatus', Operation: "EQUAL", ConditionValue: 'O', Relationship: "AND" });
-                                conds.push({ FieldName: 'Closed', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
-                            }
-                            if (fieldValue === '已归档') {
-                                conds.push({ FieldName: 'DocStatus', Operation: "EQUAL", ConditionValue: 'C', Relationship: "AND" });
-                                conds.push({ FieldName: 'Closed', Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
+                    console.log("dddddddddddddddddddddddddddddddddddd");
+                    self.fields([]);
+                    self.results([]);
+                    //报表没有参数
+                    var args = {
+                        url: "api/AttendanceRecord/GetAttendanceRecord",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json",
+                        data: JSON.stringify(self.AttendanceRecord.SelectDate()),
+                        dataLoadCompleted: {
+                            state: "",
+                            Callback: function (state, module) {
+                                app.loading(false);
+                                self.EditOptions([]);
                             }
                         }
-                        else {
-                            conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" });
-                        }
-                    }
-                    ko.utils.arrayForEach(conds, function (item, index) {
-                        self.Conditions.push(item);
-                    });
+                    };
 
                     //gridView 加载数据
-                    self.AttendanceRecordGridView.dataLoading({
-                        url: "api/AttendanceRecord/GetRecords",
-                        model: myModel.AttendanceRecord,
-                        models: self.AttendanceRecordList,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: self.Conditions
-                        }
-                    });
+                    self.AttendanceRecordGridView.dataLoading(args);
                 };
 
                 //保存按钮事件

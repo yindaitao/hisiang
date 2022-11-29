@@ -129,7 +129,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsPrimary = true)]
         public System.String CompanyId
         {
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
@@ -147,9 +147,19 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 顺序号
+        /// </summary>
+        [PropertyMapping(FieldName = "VisOrder", DbType = typeof(Int32))]
+        public System.Int32? VisibleOrder
+        {
+            get { return this.GetPropertyValue<System.Int32?>("VisibleOrder"); }
+            set { this.SetPropertyValue<System.Int32?>("VisibleOrder", value); }
+        }
+        
+        /// <summary>
         /// 代码
         /// </summary>
-        [PropertyMapping(FieldName = "FieldCode", DbType = typeof(String), IsPrimary = true, IsAutoCode = true)]
+        [PropertyMapping(FieldName = "FieldCode", DbType = typeof(String), IsUnionKey = true)]
         public System.String FieldCode
         {
             get { return this.GetPropertyValue<System.String>("FieldCode"); }
@@ -164,6 +174,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("FieldName"); }
             set { this.SetPropertyValue<System.String>("FieldName", value); }
+        }
+        
+        /// <summary>
+        /// EXCEL字段
+        /// </summary>
+        [PropertyMapping(FieldName = "ExcelCol", DbType = typeof(String))]
+        public System.String ExcelCol
+        {
+            get { return this.GetPropertyValue<System.String>("ExcelCol"); }
+            set { this.SetPropertyValue<System.String>("ExcelCol", value); }
         }
         
         /// <summary>

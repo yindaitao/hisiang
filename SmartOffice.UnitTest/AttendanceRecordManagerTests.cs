@@ -18,7 +18,7 @@ namespace SmartOffice.BusinessLogic.Tests
             int userId = 314;
             string month = "2022-09";
             var arf = new AttendanceRecordManager();
-            arf.ParserExcelData_Yafit(path, userId, month, "202209", 5);
+            arf.ParserExcelData(path, userId, month, "202209", 5);
             Assert.Fail();
         }
     }
