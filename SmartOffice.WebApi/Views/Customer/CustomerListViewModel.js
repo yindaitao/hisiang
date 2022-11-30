@@ -226,19 +226,30 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
             self.SearchCustomerEvent = function (arg, event) {
                 try {
                     var conds = [];
-                    var url = "";
+                    var url = "api/Customer/GetRecords";
                     conds.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
                     if (self.NoSales() === 'Yes' && self.HasSales() === 'No') {
+                        //公海
                         url = "api/Customer/GetRecords_NoAu";
                         conds.push({ FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "AND" });
+                        conds.push({ FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "AND" });
                     }
                     if (self.NoSales() === 'Yes' && self.HasSales() === 'Yes') {
-                        conds.push({ FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "OR" });
+                        //公海、销售OR
+                        conds.push({ BracketOpenNum: 2, FieldName: "OwnerId", Operation: "NOT_NULL", ConditionValue: "", Relationship: "AND" });
+                        conds.push({ FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), BracketCloseNum: 1, Relationship: "OR" });
+                        conds.push({ BracketOpenNum: 1, FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "AND" });
+                        conds.push({ FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "AND", BracketCloseNum: 2 });
                     }
-                    if (self.HasSales() === 'Yes') {
-                        url = "api/Customer/GetRecords";
+                    if (self.NoSales() === 'No' && self.HasSales() === 'Yes') {
+                        //销售
+                        conds.push({ FieldName: "OwnerId", Operation: "NOT_NULL", ConditionValue: "", Relationship: "AND" });
+                        conds.push({ FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "AND" });
                     }
-                    conds.push({ FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "AND" });
+                    if (self.NoSales() === 'No' && self.HasSales() === 'No') {
+                        conds.push({ FieldName: "CustName", Operation: "EQUAL", ConditionValue: "", Relationship: "AND" });
+                    }
+
                     //gridView 加载数据
                     self.CustomerListGridView.dataLoading({
                         url: url,
