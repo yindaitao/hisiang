@@ -8,6 +8,12 @@ var myFileUriViewModel = function (params) {
 
     self.myBindFieldPath = params.bindFilePath;
 
+    self.deleteDisplay = false;
+    if (params.element.indexOf("Request") === -1) {
+        self.deleteDisplay = true;
+    };
+    console.log(self.deleteDisplay);
+
     //删除事件
     self.deleteFileEvent = function () {
         if (confirm("确认要删除文件吗？")) {
