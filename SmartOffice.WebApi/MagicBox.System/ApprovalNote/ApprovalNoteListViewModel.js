@@ -240,6 +240,16 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
 
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+            self.checkOrderNo = function (data) {
+                if (data.BusinessOrderNo().indexOf('GQ') > -1 || data.BusinessOrderNo().indexOf('GPY') > -1 || data.BusinessOrderNo().indexOf('GBP') > -1
+                    || data.BusinessOrderNo().indexOf('GEMLOG') > -1 || data.BusinessOrderNo().indexOf('GS') > -1 ||
+                    (data.BusinessType() === "FRP-BusinessOrderSea" && data.BusinessOrderNo().indexOf('G') > -1)) {
+                    return data.BusinessTypeName().replace("FRP", "LRP");
+                } else {
+                    return data.BusinessTypeName();
+                }
+            }
+
             var gridViewLoadData = function (cons) {
                 //记录下条件
                 self.Conditions = cons;
