@@ -131,12 +131,17 @@ namespace SmartOffice.WindowsServices.Alert
                 {
                     try
                     {
+                        string WechatCurrentDate = null;
+                        if (line.isWechat == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                        {
+                            WechatCurrentDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
+                        }
                         var entity = new SendMessageEntity
                         {
                             toUser = line.UserId,
                             subject = subject,
                             content = content,
-                            WechatCurrentDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"),
+                            WechatCurrentDate = WechatCurrentDate,
                             toMailAddress = line.isEmail == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes ? line.EmailAddress : null,
                             dtForEmail = dt
                         };
