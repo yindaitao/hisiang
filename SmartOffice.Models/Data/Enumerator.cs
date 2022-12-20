@@ -240,13 +240,13 @@ namespace SmartOffice
         public enum emEmployeeStatus
         {
 
-            [Value("N")]
-            [Description("新入职")]
-            NewEntry,
+            //[Value("N")]
+            //[Description("新入职")]
+            //NewEntry,
 
-            [Value("O")]
-            [Description("未转正")]
-            OnTheJobNoConfirmed,
+            //[Value("O")]
+            //[Description("未转正")]
+            //OnTheJobNoConfirmed,
 
             [Value("C")]
             [Description("在职")]
@@ -260,9 +260,9 @@ namespace SmartOffice
             [Description("离职待薪")]
             LeaveJobWaitSalary,
 
-            [Value("E")]
-            [Description("其他")]
-            Else,
+            //[Value("E")]
+            //[Description("其他")]
+            //Else,
 
         }
 

@@ -375,12 +375,12 @@ var Enumerator = {
 
     //员工状态
     emEmployeeStatus: ko.observableArray([
-        { Code: "NewEntry", Value: "N", Name: "新入职", },
-        { Code: "OnTheJobNoConfirmed", Value: "O", Name: "未转正", },
+        //{ Code: "NewEntry", Value: "N", Name: "新入职", },
+        //{ Code: "OnTheJobNoConfirmed", Value: "O", Name: "未转正", },
         { Code: "OnTheJobConfirmed", Value: "C", Name: "在职", },
         { Code: "LeaveJob", Value: "L", Name: "离职", },
         { Code: "LeaveJobWaitSalary", Value: "W", Name: "离职待薪", },
-        { Code: "Else", Value: "E", Name: "其他", },
+        //{ Code: "Else", Value: "E", Name: "其他", },
     ]),
 
     //合同类型

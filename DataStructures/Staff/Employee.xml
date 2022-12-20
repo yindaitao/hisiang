@@ -169,14 +169,14 @@
 
       <!-- ===========岗位信息设置=========================================================================================================================================================== -->
 
-      <Field Name="EmployeeStatus" Description="员工状态" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+      <Field Name="EmployeeStatus" Description="员工状态" DbType="char" PSize="1" SSize="" DefaultValue="C" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emEmployeeStatus" Description="员工状态">
-          <ValidValue Name="NewEntry" Value="N" Description="新入职"/>
-          <ValidValue Name="OnTheJobNoConfirmed" Value="O" Description="未转正"/>
+          <!--<ValidValue Name="NewEntry" Value="N" Description="新入职"/>
+          <ValidValue Name="OnTheJobNoConfirmed" Value="O" Description="未转正"/>-->
           <ValidValue Name="OnTheJobConfirmed" Value="C" Description="在职"/>
           <ValidValue Name="LeaveJob" Value="L" Description="离职"/>
           <ValidValue Name="LeaveJobWaitSalary" Value="W" Description="离职待薪"/>
-          <ValidValue Name="Else" Value="E" Description="其他"/>
+          <!--<ValidValue Name="Else" Value="E" Description="其他"/>-->
         </ValidDataType>
       </Field>
       <Field Name="StartDate" Description="入职日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>

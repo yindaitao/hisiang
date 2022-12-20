@@ -777,7 +777,7 @@ namespace SmartOffice.Models
         /// 员工状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "EmployeeStatus", DbType = typeof(String), DefaultValue = "O")]
+        [PropertyMapping(FieldName = "EmployeeStatus", DbType = typeof(String), DefaultValue = "C")]
         public Enumerator.emEmployeeStatus EmployeeStatus
         {
             get { return this.GetPropertyValue<Enumerator.emEmployeeStatus>("EmployeeStatus"); }
