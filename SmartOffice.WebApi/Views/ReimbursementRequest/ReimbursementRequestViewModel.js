@@ -1522,7 +1522,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         if (self.ReimbursementRequest.ShareType() === "All") {
                             self.ReimbursementRequest.InvOrganizationCode("seajet");
                             self.ReimbursementRequest.InvOrganizationName("总公司");
-                            self.AddApportionment('seajet');
+                            //self.AddApportionment('seajet');
 
                             self.IOOrderDisable(false);
 
@@ -2206,7 +2206,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         if (selectedData.ShareType === "All") {
                                             obj.InvOrganizationCode("seajet");
                                             obj.InvOrganizationName("总公司");
-                                            self.AddApportionment('seajet');
+                                            //self.AddApportionment('seajet');
                                             self.IOOrderDisable(false);
                                         }
                                     }
@@ -2273,7 +2273,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         if (response.data[0].ShareType === "All") {
                                             obj.InvOrganizationCode("seajet");
                                             obj.InvOrganizationName("总公司");
-                                            self.AddApportionment('seajet');
+                                            //self.AddApportionment('seajet');
                                             self.IOOrderDisable(false);
                                         }
                                     }
