@@ -859,6 +859,36 @@ define([], function () {
 					}
 				}
 			}, self.BaseEntry);
+
+			// 预付款 BaseNum
+			self.BaseNum = ko.observable(entity.BaseNum);
+			self.BaseNum.subscribe(function (oldValue) {
+				//todo
+			}, self.BaseNum, "beforeChange");
+			self.BaseNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BaseNum);
+
+			//预付款凭证号
+			self.BaseVoucherNo = ko.observable(entity.BaseVoucherNo);
+			self.BaseVoucherNo.subscribe(function (oldValue) {
+				//todo
+			}, self.BaseVoucherNo, "beforeChange");
+			self.BaseVoucherNo.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BaseVoucherNo);
 			
 			//还款金额
 			self.Amount = ko.observable(entity.Amount);

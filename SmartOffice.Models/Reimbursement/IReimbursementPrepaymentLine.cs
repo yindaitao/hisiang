@@ -27,6 +27,16 @@ namespace SmartOffice.Models
         System.Decimal  Amount { get; set; }
 
         /// <summary>
+        /// 预付款DocNum
+        /// </summary>
+        System.String BaseNum { get; set; }
+
+        /// <summary>
+        /// 预付款凭证号
+        /// </summary>
+        System.String BaseVoucherNo { get; set; }
+
+        /// <summary>
         /// 上次余额（是指的本次冲销之前这笔预付款的余额）
         /// </summary>
         System.Decimal OpenAmount { get; set; }

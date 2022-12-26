@@ -147,6 +147,26 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        ///预付款DocNum
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseNum", DbType = typeof(Decimal), IsLink = true, LinkTable = "PePrePayment", ShowField = "DocNum", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String BaseNum
+        {
+            get { return this.GetPropertyValue<System.String>("BaseNum"); }
+            set { this.SetPropertyValue<System.String>("BaseNum", value); }
+        }
+
+        /// <summary>
+        ///预付款凭证号
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseVoucherNo", DbType = typeof(Decimal), IsLink = true, LinkTable = "PePrePayment", ShowField = "VoucherNo", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String BaseVoucherNo
+        {
+            get { return this.GetPropertyValue<System.String>("BaseVoucherNo"); }
+            set { this.SetPropertyValue<System.String>("BaseVoucherNo", value); }
+        }
+
+        /// <summary>
         ///上次余额（是指的本次冲销之前这笔预付款的余额）
         /// </summary>
         [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal), IsLink = true, LinkTable = "PePrePayment", ShowField = "OpenAmount", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]

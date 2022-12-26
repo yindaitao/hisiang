@@ -852,6 +852,28 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     }
                 };
 
+                //打开详情
+                self.openPreDetail = function (value) {
+                    try {
+                        //ToDo
+                        app.loading(true);
+                        var BaseObj = ko.observable();
+                        BaseObj.DocEntry = ko.observable();
+                        BaseObj.DocEntry(value.BaseEntry());
+                        var args = {
+                            app: app,
+                            Method: "Search",
+                            BusinessObjectName: "PePrePayment",
+                            BusinessObjectType: requirejs("PePrePaymentViewModel"),
+                            html: "Views/PePrePayment/PePrePayment.html",
+                            baseObject: BaseObj
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //执行保存
                 self.DoSave = function () {
 
