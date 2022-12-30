@@ -66,7 +66,7 @@ namespace SmartOffice.BusinessLogic
                         con.ConditionValue = currentUserId;
                         #endregion
                         #region 当前权限下的所有业务的数据
-                        var list = AuthorityManager.GetAuthUserList(currentUserId,"CRM");
+                        var list = AuthorityManager.GetAuthUserList(currentUserId, "CRM");
                         foreach (var au in list)
                         {
 
@@ -268,6 +268,84 @@ namespace SmartOffice.BusinessLogic
 
 
     }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public class VCustomerManager : BusinessObject<VCustomer>
+    {
+
+        /// <summary>
+        /// 有权限
+        ///     1、客户创建者
+        ///     2、业务负责人
+        ///     3、名下所有业务员
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetCustomerList(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                //用户管理员
+                if (user.UserType == MagicBoxEnumerator.emUserType.UserManager)
+                {
+                    #region 管理员
+                    var lastCon = cri.Conditions.LastOrDefault();
+                    if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                    var con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = user.CompanyId;
+                    con.Relationship = Relationship.AND;
+                    #endregion
+                }
+                else
+                {
+                    if (request.type != RequestType.SearchApproved)
+                    {
+                        var lastCon = cri.Conditions.LastOrDefault();
+                        if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                        #region 创建人
+                        var con = cri.Conditions.New();
+                        con.BracketOpenNum = 1;
+                        con.FieldName = "CreatorId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = currentUserId;
+                        #endregion
+                        #region 业务负责人
+                        con.Relationship = Relationship.OR;
+                        con = cri.Conditions.New();
+                        con.FieldName = "OwnerId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = currentUserId;
+                        #endregion
+                        #region 当前权限下的所有业务的数据
+                        var list = AuthorityManager.GetAuthUserList(currentUserId, "CRM");
+                        foreach (var au in list)
+                        {
+
+                            con.Relationship = Relationship.OR;
+                            con = cri.Conditions.New();
+                            con.FieldName = "OwnerId";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = au.Code;
+
+                        }
+                        #endregion
+                        con.BracketCloseNum = 1;
+                    }
+                }
+            }
+            var response = Search(cri);
+            return response;
+        }
+
+    }
+
     public class CustomerRqParam
     {
         public string CompanyId { get; set; }

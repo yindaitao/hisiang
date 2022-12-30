@@ -66,6 +66,11 @@ namespace SmartOffice.BusinessLogic
             con.FieldName = "CompanyId";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = entity.CompanyId;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "CustCode";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.CustCode;
             var result = parser.Search<Contact>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var Contact = result.BusinessObjects.FirstOrDefault();

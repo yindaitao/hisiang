@@ -71,8 +71,8 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
                             Sorts: [
-                                { FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
-                                //{ FieldName: "UpdateDate", type: "Descending" },
+                                //{ FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
+                                { FieldName: "UpdateDate", type: "Descending" },
                                 //{ FieldName: "CreateDate", type: "Descending" }
                             ]
 
@@ -212,8 +212,8 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                             LoadChildren: "NoLoad",
                             Conditions: conds,
                             Sorts: [
-                                { FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
-                                //{ FieldName: "UpdateDate", type: "Descending" },
+                                //{ FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
+                                { FieldName: "UpdateDate", type: "Descending" },
                                 //{ FieldName: "CreateDate", type: "Descending" }
                             ]
                         }
@@ -259,8 +259,8 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                             LoadChildren: "NoLoad",
                             Conditions: conds,
                             Sorts: [
-                                { FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
-                                //{ FieldName: "UpdateDate", type: "Descending" },
+                                //{ FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
+                                { FieldName: "UpdateDate", type: "Descending" },
                                 //{ FieldName: "CreateDate", type: "Descending" }
                             ]
                         }

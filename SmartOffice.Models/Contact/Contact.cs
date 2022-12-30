@@ -191,7 +191,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 编码
         /// </summary>
-        [PropertyMapping(FieldName = "ContactCode", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "ContactCode", DbType = typeof(String), IsPrimary = true, IsAutoCode = true)]
         public System.String ContactCode
         {
             get { return this.GetPropertyValue<System.String>("ContactCode"); }

@@ -480,6 +480,13 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
 
                 bindUIModel.OwnerId(app.user.userId());
                 bindUIModel.Owner(app.user.userName());
+
+                bindUIModel.AreaCode("M01");
+                bindUIModel.AreaName("亚太区");
+                bindUIModel.CountryCode("M01");
+                bindUIModel.CountryName("中国");
+                bindUIModel.ProvinceCode("M01");
+                bindUIModel.ProvinceName("山东");
             };
 
             //事件处理

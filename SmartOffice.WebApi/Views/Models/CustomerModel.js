@@ -1801,7 +1801,22 @@ define([], function () {
 					}
 				}
 			}, self.Consignee);
-					
+
+			//跟进记录
+			self.Content = ko.observable(entity.Content);
+			self.Content.subscribe(function (oldValue) {
+				//todo
+			}, self.Content, "beforeChange");
+			self.Content.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Content);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

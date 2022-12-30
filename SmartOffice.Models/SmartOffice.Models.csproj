@@ -132,6 +132,7 @@
     <Compile Include="Collection\CollectionSources.cs" />
     <Compile Include="Collection\ICollectionSource.cs" />
     <Compile Include="Collection\ICollectionSources.cs" />
+    <Compile Include="Customer\VCustomer.cs" />
     <Compile Include="Customer\CustomerUpload.cs" />
     <Compile Include="Customer\CustomerUploads.cs" />
     <Compile Include="Customer\ICustomerUpload.cs" />

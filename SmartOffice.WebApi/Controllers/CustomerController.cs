@@ -37,19 +37,40 @@ namespace SmartOffice.Controllers
             }
         }
 
+        ///// <summary>
+        ///// 获取数据
+        ///// </summary>
+        ///// <param name="request"></param>
+        ///// <returns></returns>
+        /////[Zip]
+        //[HttpPost]
+        //[Route("api/Customer/GetRecords")]
+        //public WebApiResponse GetCustomerList(WebApiRequest request)
+        //{
+        //    try
+        //    {
+        //        var manager = new CustomerManager();
+        //        return manager.GetCustomerList(request, CurrentUserId);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw new MyHttpException(ex);
+        //    }
+        //}
+
         /// <summary>
-        /// 获取数据
+        /// 获取数据（客户主数据）
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        ///[Zip]
+        ///[Zip]   
         [HttpPost]
         [Route("api/Customer/GetRecords")]
-        public WebApiResponse GetCustomerList(WebApiRequest request)
+        public WebApiResponse GetRecords(WebApiRequest request)
         {
             try
             {
-                var manager = new CustomerManager();
+                var manager = new VCustomerManager();
                 return manager.GetCustomerList(request, CurrentUserId);
             }
             catch (Exception ex)
