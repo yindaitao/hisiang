@@ -9,7 +9,7 @@ var myFileUriViewModel = function (params) {
     self.myBindFieldPath = params.bindFilePath;
 
     //是否可用
-    self.myEnable = params.enable === undefined ? ko.observable(true) : params.enable;
+    self.myEnable = ko.observable(params.enable === undefined ? true : params.enable);
 
     //删除事件
     self.deleteFileEvent = function () {

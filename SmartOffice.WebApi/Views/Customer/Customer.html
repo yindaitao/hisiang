@@ -945,9 +945,11 @@
                                                                     </div>
                                                                     <!-- /ko -->
                                                                     <!--ko if:Common.Utilities.isEmpty(UploadRoute())===false -->
-                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                                    <my-fileuri params="element:'HtmlStringTemplate-fileuri-'+$index(),
                                                                                                 bindFileName:UploadName,
-                                                                                                bindFilePath:UploadRoute">
+                                                                                                bindFilePath:UploadRoute,
+                                                                                                enable:false
+                                                                                ">
                                                                     </my-fileuri>
                                                                     <!-- /ko -->
                                                                 </td>
