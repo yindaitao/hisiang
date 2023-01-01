@@ -61,6 +61,7 @@
           <ValidValue Name="Foreign" Value="F" Description="外企"/>
           <ValidValue Name="Joint" Value="J" Description="合资"/>
           <ValidValue Name="Private" Value="P" Description="私企"/>
+		  <ValidValue Name="Colleague" Value="C" Description="同行"/>
         </ValidDataType>
       </Field>
       <Field Name="CustomerTypeRemark" Description="公司类型说明" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>

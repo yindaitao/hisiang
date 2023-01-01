@@ -496,6 +496,10 @@ namespace SmartOffice
             [Description("私企")]
             Private,
 
+            [Value("C")]
+            [Description("同行")]
+            Colleague,
+
         }
 
         /// <summary>

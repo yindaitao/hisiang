@@ -216,6 +216,37 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsContract", value); }
         }
 
+        /// <summary>
+        /// 公司类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "CustomerType", DbType = typeof(String))]
+        public Enumerator.emCustomerType? CustomerType
+        {
+            get { return this.GetPropertyValue<Enumerator.emCustomerType?>("CustomerType"); }
+            set { this.SetPropertyValue<Enumerator.emCustomerType?>("CustomerType", value); }
+        }
+
+        /// <summary>
+        /// 所属行业
+        /// </summary>
+        [PropertyMapping(FieldName = "IndustryName", DbType = typeof(String))]
+        public System.String IndustryName
+        {
+            get { return this.GetPropertyValue<System.String>("IndustryName"); }
+            set { this.SetPropertyValue<System.String>("IndustryName", value); }
+        }
+
+        /// <summary>
+        /// 客户来源
+        /// </summary>
+        [PropertyMapping(FieldName = "SourceName", DbType = typeof(String))]
+        public System.String SourceName
+        {
+            get { return this.GetPropertyValue<System.String>("SourceName"); }
+            set { this.SetPropertyValue<System.String>("SourceName", value); }
+        }
+
         #endregion
         #region Collection
 

@@ -139,6 +139,7 @@ var Enumerator = {
         { Code: "Foreign", Value: "F", Name: "外企", },
         { Code: "Joint", Value: "J", Name: "合资", },
         { Code: "Private", Value: "P", Name: "私企", },
+        { Code: "Colleague", Value: "C", Name: "同行", },
     ]),
 
     //汇报类型
