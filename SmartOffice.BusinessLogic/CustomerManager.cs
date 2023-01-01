@@ -272,7 +272,7 @@ namespace SmartOffice.BusinessLogic
     /// <summary>
     /// 
     /// </summary>
-    public class VCustomerManager : BusinessObject<VCustomer>
+    public class VCustomerManager : ObjectSearch<VCustomer>
     {
 
         /// <summary>

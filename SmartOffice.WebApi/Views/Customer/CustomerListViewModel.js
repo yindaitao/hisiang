@@ -27,7 +27,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
             //绑定对象到UI
             self.CustomerList = ko.observableArray();
 
-            self.NoSales = ko.observable();
+            self.NoSales = ko.observable('No');
             self.HasSales = ko.observable('Yes');
             self.customerName = ko.observable();
 
@@ -148,8 +148,8 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                                             LoadChildren: "NoLoad",
                                             Conditions: self.Conditions,
                                             Sorts: [
-                                                { FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
-                                                //{ FieldName: "UpdateDate", type: "Descending" },
+                                                //{ FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
+                                                { FieldName: "UpdateDate", type: "Descending" },
                                                 //{ FieldName: "CreateDate", type: "Descending" }
                                             ]
                                         },
@@ -232,22 +232,34 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                         //公海
                         url = "api/Customer/GetRecords_NoAu";
                         conds.push({ FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "AND" });
-                        conds.push({ FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "AND" });
+                        conds.push({ BracketOpenNum: 1, FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "OR" });
+                        conds.push({ FieldName: "CntPerson", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "OR" });
+                        conds.push({ FieldName: "Tel", Operation: "CONTAIN", ConditionValue: self.customerName(), BracketCloseNum: 1, Relationship: "AND" });
                     }
                     if (self.NoSales() === 'Yes' && self.HasSales() === 'Yes') {
                         //公海、销售OR
                         conds.push({ BracketOpenNum: 2, FieldName: "OwnerId", Operation: "NOT_NULL", ConditionValue: "", Relationship: "AND" });
-                        conds.push({ FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), BracketCloseNum: 1, Relationship: "OR" });
+                        
+                        conds.push({ BracketOpenNum: 1, FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "OR" });
+                        conds.push({ FieldName: "CntPerson", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "OR" });
+                        conds.push({ FieldName: "Tel", Operation: "CONTAIN", ConditionValue: self.customerName(), BracketCloseNum: 2, Relationship: "AND" });
                         conds.push({ BracketOpenNum: 1, FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "AND" });
-                        conds.push({ FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "AND", BracketCloseNum: 2 });
+                        
+                        conds.push({ BracketOpenNum: 1, FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "OR" });
+                        conds.push({ FieldName: "CntPerson", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "OR" });
+                        conds.push({ FieldName: "Tel", Operation: "CONTAIN", ConditionValue: self.customerName(), BracketCloseNum: 3, Relationship: "AND" });
                     }
                     if (self.NoSales() === 'No' && self.HasSales() === 'Yes') {
                         //销售
                         conds.push({ FieldName: "OwnerId", Operation: "NOT_NULL", ConditionValue: "", Relationship: "AND" });
-                        conds.push({ FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "AND" });
+                        conds.push({ BracketOpenNum: 1, FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "OR" });
+                        conds.push({ FieldName: "CntPerson", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "OR" });
+                        conds.push({ FieldName: "Tel", Operation: "CONTAIN", ConditionValue: self.customerName(), BracketCloseNum: 1, Relationship: "AND" });
                     }
                     if (self.NoSales() === 'No' && self.HasSales() === 'No') {
-                        conds.push({ FieldName: "CustName", Operation: "EQUAL", ConditionValue: "", Relationship: "AND" });
+                        conds.push({ BracketOpenNum: 1, FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "OR" });
+                        conds.push({ FieldName: "CntPerson", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "OR" });
+                        conds.push({ FieldName: "Tel", Operation: "CONTAIN", ConditionValue: self.customerName(), BracketCloseNum: 1, Relationship: "AND" });
                     }
 
                     //gridView 加载数据
@@ -286,8 +298,8 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                             LoadChildren: "NoLoad",
                             Conditions: cons,
                             Sorts: [
-                                { FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
-                                //{ FieldName: "UpdateDate", type: "Descending" },
+                                //{ FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
+                                { FieldName: "UpdateDate", type: "Descending" },
                                 //{ FieldName: "CreateDate", type: "Descending" }
                             ]
                         },

@@ -186,6 +186,12 @@ define(['Enumerator', 'AlertModel'],
                 }
             }
 
+            //事件执行
+            self.runningEvent = function (value) {
+                self.Alert.isRunning(value);
+                self.saveEvent();
+            }
+
             //添加行
             self.newLine = function () {
 

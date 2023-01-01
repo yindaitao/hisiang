@@ -20,14 +20,11 @@
                                 <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
                             </div>
                             <div class="col-sm-4">
-                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-isRunning',
-                                                                                          bindTrueValue:'Yes',
-                                                                                          bindField:Alert.isRunning,
-                                                                  bindTitle:'运行状态'">
-                                </my-inputcheckbox>
-
                                 <!-- ko if:Alert.isRunning() === 'Yes' -->
-                                <span class="label label-success label-tag-lg">正在运行</span>
+                                <button type="button" class="btn btn-default btn-warning" data-bind="click:runningEvent.bind('No','No'),enable:Alert.UIStatus()==='Original'">停止运行</button>
+                                <!-- /ko -->
+                                <!-- ko if:Alert.isRunning() === 'No' -->
+                                <button type="button" class="btn btn-default btn-success" data-bind="click:runningEvent.bind('Yes','Yes'),enable:Alert.UIStatus()==='Original'">开始执行</button>
                                 <!-- /ko -->
                             </div>
                         </div>
@@ -38,12 +35,9 @@
                                     <div class="row">
                                         <div class="col-sm-8">
                                             <div class="col-sm-1">
-                                                <label class="control-label">编码</label>
+                                                <label class="control-label">名称</label>
                                             </div>
-                                            <div class="col-sm-2">
-                                                <input class="form-control input-xs" type="text" placeholder="编码" data-bind="value:Alert.Code,valueUpdate:'afterkeydown',enable:Alert.UIStatus()==='New'" />
-                                            </div>
-                                            <div class="col-sm-6">
+                                            <div class="col-sm-8">
                                                 <input class="form-control input-xs" type="text" placeholder="名称" data-bind="value:Alert.Name,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
@@ -53,7 +47,7 @@
                                                     <label class="control-label">活动状态</label>
                                                 </div>
                                                 <div class="col-sm-5">
-                                                    <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name'
+                                                    <select class="form-control input-xs" disabled data-bind="options:Enumerator.emYesOrNo,optionsText:'Name'
                                                     ,optionsValue:'Code',value:Alert.Activated" />
                                                 </div>
                                             </div>
@@ -130,27 +124,32 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-3">
+                                            <!-- ko if:Alert.ShowType() === 'Matrix' -->
                                             <div class="col-sm-6">
                                                 <label class="control-label">提醒人员方式</label>
                                             </div>
                                             <div class="col-sm-6">
-                                                <!-- ko if:Alert.ShowType() === 'Matrix' -->
                                                 <select class="form-control input-xs"
                                                         data-bind="options:Enumerator.emAlertUserTypeOnlyMatrix,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Alert.AlertUserType,
                                                                 optionsCaption:'请选择'">
                                                 </select>
-                                                <!-- /ko -->
-                                                <!-- ko if:Alert.ShowType() === 'Text' -->
+                                            </div>
+                                            <!-- /ko -->
+                                            <!-- ko if:Alert.ShowType() === 'Text' -->
+                                            <div class="col-sm-6">
+                                                <label class="control-label">提醒人员方式</label>
+                                            </div>
+                                            <div class="col-sm-6">
                                                 <select class="form-control input-xs"
                                                         data-bind="options:Enumerator.emAlertUserTypeOnlyText,optionsText:'Name',
                                                         optionsValue:'Code',
                                                         value:Alert.AlertUserType,
                                                         optionsCaption:'请选择'">
                                                 </select>
-                                                <!-- /ko -->
                                             </div>
+                                            <!-- /ko -->
                                         </div>
                                         <div class="col-sm-9">
                                             <div class="row" data-bind="visible:Alert.ShowType()==='Matrix'">
@@ -181,36 +180,14 @@
                                                 </div>
                                                 <!-- /ko -->
                                             </div>
-
-                                        </div>
-                                    </div>
-                                    <!-- ko if:Alert.AlertUserType()==='ByEmail' -->
-                                    <div class="row">
-                                        <div class="row">
-                                            <div class="col-sm-12 bg-success text-danger">
-                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsDynaEAddr',
-                                                                                          bindTrueValue:'Yes',
-                                                                                          bindField:Alert.IsDynaEAddr,
-                                                                  bindTitle:'是否动态设置邮件地址（SQL获取邮件地址）第一列必须是邮件地址'">
-                                                </my-inputcheckbox>
+                                            <!-- ko if:Alert.AlertUserType()==='ByEmail' -->
+                                            <div class="col-sm-2 text-right">
+                                                <label class="control-label">邮件地址</label>
                                             </div>
-                                        </div>
-                                        <div class="col-sm-1">
-                                            <label class="control-label">邮件</label>
-                                            <label class="control-label">地址</label>
-                                        </div>
-
-                                        <div class="col-sm-11">
-                                            <!--<input class="form-control input-xs" type="text" placeholder="邮件地址（多个地址请用分号分隔）" data-bind="value:Alert.EmailAddress,valueUpdate:'afterkeydown'" />-->
-                                            <textarea class="form-control input-xs" rows="3" placeholder="邮件内容"
-                                                      data-bind="value:Alert.EmailAddress,valueUpdate:'afterkeydown'"></textarea>
-                                        </div>
-                                    </div>
-                                    <!-- /ko -->
-
-                                    <div class="row">
-                                        <div class="col-sm-12">
-                                            <input class="form-control input-xs" type="text" placeholder="备注" data-bind="value:Alert.Remarks,valueUpdate:'afterkeydown'" />
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-xs" type="text" placeholder="邮件地址（多个地址请用分号分隔）" data-bind="value:Alert.EmailAddress,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                            <!-- /ko -->
                                         </div>
                                     </div>
                                 </div>
@@ -228,24 +205,38 @@
                                             <div class="panel-tab Alert-panel-tab">
                                                 <div class="row">
                                                     <div class="row">
-                                                        <div class="col-sm-12">
-                                                            <label class="bg-success text-danger">此处必需是SQL语句；例如：SELECT N‘此处添加SQL语句’ AS [Content]</label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
+                                                        <!-- ko if:Alert.AlertType()==='Alert' -->
                                                         <div class="row">
                                                             <div class="col-sm-12">
-                                                                <label class="text-danger">邮件内容</label>
-                                                                <textarea class="form-control input-xs" rows="4" placeholder="邮件内容"
-                                                                          data-bind="value:Alert.EmailContent,valueUpdate:'afterkeydown'"></textarea>
+                                                                <label class="bg-success text-danger">此处必需是SQL语句；例如：SELECT N‘此处添加SQL语句’ AS [Content]</label>
                                                             </div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col-sm-12">
+                                                            <div class="col-sm-4">
+                                                                <label class="text-danger">邮件内容</label>
+                                                            </div>
+                                                            <div class="col-sm-8">
                                                                 <label class="text-danger">附件表格</label>
-                                                                <textarea class="form-control input-xs" rows="7" placeholder="附件表格"
+                                                            </div>
+                                                        </div>
+                                                        <!-- /ko -->
+                                                        <div class="row">
+                                                            <!-- ko if:Alert.AlertType()==='Option' -->
+                                                            <div class="col-sm-12">
+                                                                <textarea class="form-control input-xs" rows="15" placeholder="SQL脚本"
                                                                           data-bind="value:Alert.QueryString,valueUpdate:'afterkeydown'"></textarea>
                                                             </div>
+                                                            <!-- /ko -->
+                                                            <!-- ko if:Alert.AlertType()==='Alert' -->
+                                                            <div class="col-sm-4">
+                                                                <textarea class="form-control input-xs" rows="13" placeholder="邮件内容"
+                                                                          data-bind="value:Alert.EmailContent,valueUpdate:'afterkeydown'"></textarea>
+                                                            </div>
+                                                            <div class="col-sm-8">
+                                                                <textarea class="form-control input-xs" rows="13" placeholder="附件表格"
+                                                                          data-bind="value:Alert.QueryString,valueUpdate:'afterkeydown'"></textarea>
+                                                            </div>
+                                                            <!-- /ko -->
                                                         </div>
                                                     </div>
                                                 </div>

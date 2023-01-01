@@ -91,7 +91,7 @@ namespace SmartOffice.Controllers
         {
             try
             {
-                var manager = new CustomerManager();
+                var manager = new VCustomerManager();
                 return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
