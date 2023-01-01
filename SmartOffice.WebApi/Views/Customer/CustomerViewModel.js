@@ -352,6 +352,12 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
 
             };
 
+            self.enableCustomerName = ko.observable(false);
+
+            ko.computed(function () {
+                self.enableCustomerName(self.Customer.UIStatus() !== 'New');
+            });
+
             //文本框初始化
             self.textInit = function () {
                 try {
@@ -364,7 +370,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                 //Common.Utilities.InitNewObject(myModel.Customer, response.data, self.Customer);
                                 let strContent = "";
                                 ko.utils.arrayForEach(response1.data, function (item, index) {
-                                    strContent = "<strong>[" + item.RecordDate + "]</strong>" + item.Content + strContent;
+                                    strContent = "<strong>[" + item.RecordDate + "]</strong><br>" + item.Content + strContent;
                                 });
                                 self.eventContent(strContent);
 
@@ -1244,13 +1250,18 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                             self.saveEvent();
                         },
                         noSelectedValueCallBack: function () {
-                           
+
                         }
                     };
 
                     Common.ChooseFormList.show(app, args);
 
                 }
+
+                //企业更名
+                self.CustomerNameChangeEvent = function () {
+                    self.enableCustomerName(false);
+                };
             }
 
             //漏斗事件

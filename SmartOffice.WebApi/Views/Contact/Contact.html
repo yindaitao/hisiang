@@ -95,7 +95,7 @@
                                                     <label class="control-label">电话1</label>
                                                 </div>
                                                 <div class="col-sm-8">
-                                                    <div class="input-class">
+                                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Contact.Phone1())}">
                                                         <input class="form-control input-text input-xs" type="text" placeholder="电话1" data-bind="value:Contact.Phone1,valueUpdate:'afterkeydown'" />
                                                     </div>
                                                 </div>
@@ -129,7 +129,7 @@
                                                     <label class="control-label">部门</label>
                                                 </div>
                                                 <div class="col-sm-8">
-                                                    <div class="input-class">
+                                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Contact.Department())}">
                                                         <input class="form-control input-text input-xs" type="text" placeholder="部门" data-bind="value:Contact.Department,valueUpdate:'afterkeydown'" />
                                                     </div>
                                                 </div>

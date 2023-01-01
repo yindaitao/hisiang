@@ -53,11 +53,11 @@
                                         </div>
                                         <div class="col-md-8">
                                             <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Customer.CustName())}">
-                                                <input class="form-control input-text input-sm" type="text" placeholder="名称" data-bind="value:Customer.CustName,valueUpdate:'afterkeydown',disable:Customer.UIStatus()!=='New'" />
+                                                <input class="form-control input-text input-sm" type="text" placeholder="名称" data-bind="value:Customer.CustName,valueUpdate:'afterkeydown',disable:enableCustomerName" />
                                             </div>
                                         </div>
                                         <div class="col-sm-2">
-                                            <button type="button" class="btn btn-info btn-sm" data-bind="click:showCompanyOpenInfo">查看企业信息</button>
+                                            <button type="button" class="btn btn-info btn-sm" data-bind="click:showCompanyOpenInfo">查看企业公开信息</button>
                                         </div>
                                     </div>
 
@@ -565,16 +565,18 @@
                                 </div>
                                 <div class="col-sm-5">
                                     <div class="row">
-                                        <div class="col-sm-4 col-sm-offset-1">
+                                        <div class="col-sm-3 col-sm-offset-2">
 
-                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                            <!--<my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:Customer.isCheckName,
                                                           bindTitle:'公司名称核对'">
-                                            </my-inputcheckbox>
+                                            </my-inputcheckbox>-->
+
+                                            <button type="button" class="btn btn-info btn-sm" data-bind="click:CustomerNameChangeEvent">企业更名</button>
 
                                         </div>
-                                        <div class="col-sm-3 col-sm-offset-1">
+                                        <div class="col-sm-7 text-right">
 
                                             <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
@@ -594,7 +596,7 @@
                                             <div class="col-sm-12">
                                                 <div>
 
-                                                    <div data-bind="html:eventContent" style="min-height: 305px;background-color: gainsboro;overflow-y:auto;"></div>
+                                                    <div data-bind="html:eventContent" style="min-height: 305px; background-color: #b8dbf187; overflow-y: auto;"></div>
 
                                                 </div>
 
