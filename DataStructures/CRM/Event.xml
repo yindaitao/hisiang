@@ -43,6 +43,7 @@
           <ValidValue Name="Call" Value="C" Description="电话"/>
           <ValidValue Name="Message" Value="M" Description="信息"/>
           <ValidValue Name="Email" Value="E" Description="邮件"/>
+		  <ValidValue Name="Alter" Value="A" Description="提醒"/>
         </ValidDataType>
       </Field>
       <Field Name="RecordDate" Description="发生时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>

@@ -448,6 +448,10 @@ namespace SmartOffice
             [Description("邮件")]
             Email,
 
+            [Value("A")]
+            [Description("提醒")]
+            Alter,
+
         }
 
         /// <summary>

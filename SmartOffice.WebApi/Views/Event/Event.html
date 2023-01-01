@@ -63,20 +63,23 @@
                                                             </div>
                                                         </div>
                                                     </div>
-
+                                                    <!-- ko if:Event.EventType()==='Alter'-->
                                                     <div class="col-sm-6">
                                                         <div class="col-sm-2">
-                                                            <label class="control-label">发生时间</label>
+                                                            <label class="control-label">提醒时间</label>
                                                         </div>
                                                         <div class="col-sm-6">
                                                             <div class="input-class">
 
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox_1',
-                                                       bindField:Event.RecordDate,bindTitle:'发生时间'">
+                                                                                 bindField:Event.RecordDate,
+                                                                                 bindSelectType:'Minute',
+                                                                                 bindTitle:'发生时间'">
                                                                 </my-inputdatebox>
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    <!-- /ko -->
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-md-6">

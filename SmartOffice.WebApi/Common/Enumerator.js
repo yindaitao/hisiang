@@ -130,6 +130,7 @@ var Enumerator = {
         { Code: "Call", Value: "C", Name: "电话", },
         { Code: "Message", Value: "M", Name: "信息", },
         { Code: "Email", Value: "E", Name: "邮件", },
+        { Code: "Alter", Value: "A", Name: "提醒", },
     ]),
 
     //公司类型

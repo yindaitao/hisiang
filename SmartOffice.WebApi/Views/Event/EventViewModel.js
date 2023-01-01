@@ -147,7 +147,7 @@ define(['Enumerator', 'EventModel'],
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                bindUIModel.RecordDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.RecordDate((new Date()).format("yyyy-MM-dd HH:mm"));
                 bindUIModel.EventType("Call");
             }
 
