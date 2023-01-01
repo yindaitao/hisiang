@@ -36,17 +36,21 @@
 
                                         </div>
                                         <div class="col-sm-8">
-                                            <div class="col-sm-3">
-                                                <button type="button" class="btn btn-info  btn-xs" data-bind="click:SearchCustomerEvent">全部客户</button>
+                                            <div class="col-sm-4">
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                                  bindTrueValue:'Yes',
+                                                                  bindField:MyCust,
+                                                                  bindClick:SearchCustomerEvent,
+                                                                  bindTitle:'我负责的'">
+                                                </my-inputcheckbox>
                                             </div>
-                                            <div class="col-sm-3">
-                                                <button type="button" class="btn btn-info  btn-xs" data-bind="click:SearchCustomerEvent">我负责的</button>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <button type="button" class="btn btn-info  btn-xs" data-bind="click:SearchCustomerEvent">下属的客户</button>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <button type="button" class="btn btn-info  btn-xs" data-bind="click:SearchCustomerEvent">7天未联系</button>
+                                            <div class="col-sm-4">
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                                  bindTrueValue:'Yes',
+                                                                  bindField:NoCommunicate,
+                                                                  bindClick:SearchCustomerEvent,
+                                                                  bindTitle:'7天未联系'">
+                                                </my-inputcheckbox>
                                             </div>
                                         </div>
                                     </div>
