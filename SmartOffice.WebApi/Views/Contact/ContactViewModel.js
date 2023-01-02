@@ -286,10 +286,6 @@ define(['Enumerator', 'ContactModel', 'EventViewModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.Contact.ContactCode())) {
-                            app.message("请输入联系人编码");
-                            return false;
-                        }
                         if (Common.Utilities.isEmpty(self.Contact.ContactName())) {
                             app.message("请输入联系人名称");
                             return false;
