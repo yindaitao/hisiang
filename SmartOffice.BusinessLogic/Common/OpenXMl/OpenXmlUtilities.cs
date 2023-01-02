@@ -100,7 +100,14 @@ namespace SmartOffice.BusinessLogic.Common.OpenXMl
             }
             catch
             {
-                result = decimal.Parse(value, System.Globalization.NumberStyles.Float);
+                try
+                {
+                    result = decimal.Parse(value, System.Globalization.NumberStyles.Float);
+                }
+                catch
+                {
+                    result = 0;
+                }
             }
             return Math.Round(result, decimals);
         }

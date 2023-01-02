@@ -20,7 +20,7 @@ namespace NewMediaOperationalPlatform.WebApi.Controllers.MagicBox.System
         [Zip]
         [HttpPost]
         [Route("api/Download/file")]
-        public DownloadResult DownLoad([FromBody]string file)
+        public DownloadResult DownLoad([FromBody] string file)
         {
             try
             {
@@ -36,5 +36,25 @@ namespace NewMediaOperationalPlatform.WebApi.Controllers.MagicBox.System
                 throw new MyHttpException(ex);
             }
         }
+
+
+        /// <summary>
+        /// 获取导入模板下载地址
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Download/GetImportTemplatePath")]
+        public string GetImportTemplatePath([FromBody] string fileName)
+        {
+            try
+            {
+                return Request.RequestUri.Scheme + "://" + Request.RequestUri.Host + ":" + Request.RequestUri.Port + "/template/" + fileName + ".xlsx";
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
     }
 }

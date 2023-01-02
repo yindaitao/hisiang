@@ -9,6 +9,11 @@ using System.Text;
 using System.Threading.Tasks;
 using MagicBox.Log;
 using MagicBox;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
+using MagicBox.Models;
+using SmartOffice.BusinessLogic.Common.OpenXMl;
+using System.Threading;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -266,6 +271,275 @@ namespace SmartOffice.BusinessLogic
             return new WebApiResponse() { RecordCount = tab.Rows.Count, data = tab };
         }
 
+
+        /// <summary>
+        /// 数据导入
+        /// </summary>
+        /// <param name="filePath"></param>
+        /// <exception cref="Exception"></exception>
+        public WebApiResponse ImportData(int CurrentUserId, string filePath, string sheetName = null, int startRow = 2)
+        {
+            var parser = new BusinessObjectParser();
+            var entities = new List<Customer>();
+            var user = UserManager.GetUser(CurrentUserId);
+            #region 解析
+            using (SpreadsheetDocument doc = SpreadsheetDocument.Open(filePath, false))
+            {
+                Sheet sheet1 = sheetName == null ? doc.WorkbookPart.Workbook.Descendants<Sheet>().First() : doc.WorkbookPart.Workbook.Descendants<Sheet>().Where(key => key.Name == sheetName).FirstOrDefault();
+                WorksheetPart wsp = (WorksheetPart)doc.WorkbookPart.GetPartById(sheet1.Id);
+                Worksheet wsheet = wsp.Worksheet;
+
+                #region 解析数据
+                try
+                {
+                    foreach (Row row in wsheet.Descendants<Row>())
+                    {
+
+                        #region 请检查EXCEL模板
+                        if (row.RowIndex == 1)
+                        {
+                            var ccell = row.Descendants<Cell>().Where(c => c.CellReference == "A1").FirstOrDefault();
+                            var ccellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ccell);
+                            if (!(ccellValue == "客户名称" || ccellValue == "企业名称" || ccellValue == "客户" || ccellValue == "名称"))
+                            {
+                                throw new Exception("请检查EXCEL模板，此模板不是系统标准模板无法正常导入");
+                            }
+                        }
+                        #endregion
+                        //前4行是标题不解析，直接跳过
+                        if (row.RowIndex < startRow) continue;
+
+                        var cell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                        var cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        if (string.IsNullOrEmpty(cellValue)) break;
+
+                        var entity = new Customer();
+                        #region 解析字段
+                        #region 客户名称 A
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.CustName = cellValue;
+                        #endregion
+                        #region 联系人 B
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.CntPerson = cellValue;
+                        #endregion
+                        #region 电话 C
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "C" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.Tel = cellValue;
+                        #endregion
+                        #region 企业类型 D
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "D" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        switch (cellValue)
+                        {
+                            case "同行":
+                                entity.CustomerType = Enumerator.emCustomerType.Colleague;
+                                break;
+                            case "国企":
+                                entity.CustomerType = Enumerator.emCustomerType.Soes;
+                                break;
+                            case "外企":
+                                entity.CustomerType = Enumerator.emCustomerType.Foreign;
+                                break;
+                            case "合资":
+                                entity.CustomerType = Enumerator.emCustomerType.Joint;
+                                break;
+                            default:
+                                entity.CustomerType = Enumerator.emCustomerType.Private;
+                                break;
+                        }
+                        #endregion
+                        #region 省份 E
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "E" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        var objProvince = MagicBoxSystemUtilities.GetBusinessObject<Province>(parser, "Name", cellValue);
+                        if (objProvince != null)
+                        {
+                            entity.ProvinceCode = objProvince.Code;
+                        }
+                        #endregion
+                        #region 城市 F
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "F" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        var objCity = MagicBoxSystemUtilities.GetBusinessObject<City>(parser, "Name", cellValue);
+                        if (objCity != null)
+                        {
+                            entity.CityCode = objCity.Code;
+                        }
+                        #endregion
+                        #region 注册资金 G
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "G" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        if (string.IsNullOrEmpty(cellValue) == false) entity.Capital = OpenXmlUtilities.ConvertToDecimal(cellValue);
+                        #endregion
+                        #region 信用代码 H
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "H" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.UniqueCode = cellValue;
+                        #endregion
+                        #region 办公地点 I
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "I" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.OfficeAddress = cellValue;
+                        #endregion
+                        #region 经营范围 J
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "J" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.BusinessScope = cellValue;
+                        #endregion
+                        #region 来源 K
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "K" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        var objSource = MagicBoxSystemUtilities.GetBusinessObject<Source>(parser, "Name", cellValue);
+                        if (objSource != null)
+                        {
+                            entity.SourceCode = objSource.Code;
+                        }
+                        #endregion
+                        #region 行业 L
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "L" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        var objIndustry = MagicBoxSystemUtilities.GetBusinessObject<Industry>(parser, "Name", cellValue);
+                        if (objIndustry != null)
+                        {
+                            entity.IndustryCode = objIndustry.Code;
+                        }
+                        #endregion
+                        #region 联系人部门 M
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "M" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.ref1 = cellValue;
+                        #endregion
+                        #region 联系人职位 N
+                        cell = row.Descendants<Cell>().Where(c => c.CellReference == "N" + row.RowIndex).FirstOrDefault();
+                        cellValue = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, cell);
+                        entity.ref2 = cellValue;
+                        #endregion
+                        #endregion
+                        #region Not NULL 字段赋值
+                        entity.CompanyId = user.CompanyId;
+                        #endregion
+                        entities.Add(entity);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                #endregion
+            }
+            #endregion
+            #region 存储
+            foreach (var entity in entities)
+            {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.CompanyId;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "CustName";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.CustName;
+                var resultSearch = parser.Search<ICustomer>(cri);
+                if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
+                var custObj = resultSearch.BusinessObjects.FirstOrDefault();
+                if (custObj == null)
+                {
+                    entity.UIStatus = Enumerator.emUIStatus.New;
+                    entity.Activated = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    entity.CreatorId = CurrentUserId;
+                    entity.CreateDate = DateTime.Now;
+                    entity.ServiceId = CurrentUserId;
+                    entity.AssignDate = DateTime.Now;
+
+                    var contact = new Contact();
+                    contact.CompanyId = entity.CompanyId;
+                    contact.CreatorId = entity.CreatorId;
+                    contact.CreateDate = entity.CreateDate;
+                    contact.ContactName = entity.CntPerson;
+                    contact.Phone1 = entity.Tel;
+                    contact.Department = entity.ref1;
+                    contact.JobTitle = entity.ref2;
+                    entity.ref1 = null;
+                    entity.ref2 = null;
+                    entity.CntPerson = null;
+                    entity.Tel = null;
+
+                    var result = parser.Save<ICustomer>(entity);
+                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+
+                    contact.CustCode = entity.CustCode;
+                    var resultContactSave = parser.Save<IContact>(contact);
+                }
+                else
+                {
+                    custObj.UpdatorId = CurrentUserId;
+                    custObj.UpdateDate = DateTime.Now;
+                    if (custObj.ServiceId == null)
+                    {
+                        custObj.ServiceId = entity.CreatorId;
+                        custObj.AssignDate = DateTime.Now;
+                    }
+                    if (custObj.CustomerType == null) custObj.CustomerType = entity.CustomerType;
+                    if (string.IsNullOrEmpty(custObj.ProvinceCode)) custObj.ProvinceCode = entity.ProvinceCode;
+                    if (string.IsNullOrEmpty(custObj.CityCode)) custObj.CityCode = entity.CityCode;
+                    if (custObj.Capital == null) custObj.Capital = entity.Capital;
+                    if (string.IsNullOrEmpty(custObj.UniqueCode)) custObj.UniqueCode = entity.UniqueCode;
+                    if (string.IsNullOrEmpty(custObj.OfficeAddress)) custObj.OfficeAddress = entity.OfficeAddress;
+                    if (string.IsNullOrEmpty(custObj.BusinessScope)) custObj.BusinessScope = entity.BusinessScope;
+                    if (string.IsNullOrEmpty(custObj.SourceCode)) custObj.SourceCode = entity.SourceCode;
+                    if (string.IsNullOrEmpty(custObj.IndustryCode)) custObj.IndustryCode = entity.IndustryCode;
+
+
+                    var result = parser.Save<ICustomer>(custObj);
+                    if (custObj.CntPerson != entity.CntPerson || custObj.Tel != entity.Tel)
+                    {
+                        cri = new Criteria();
+                        con = cri.Conditions.New();
+                        con.FieldName = "CompanyId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = custObj.CompanyId;
+                        con.Relationship = Relationship.AND;
+                        con = cri.Conditions.New();
+                        con.FieldName = "CustCode";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = custObj.CustCode;
+                        con.Relationship = Relationship.AND;
+                        con = cri.Conditions.New();
+                        con.FieldName = "ContactName";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = entity.CntPerson;
+                        var resultContact = parser.Search<IContact>(cri);
+                        if (resultContact.ResultFlag)
+                        {
+                            var cnt = resultContact.BusinessObjects.FirstOrDefault();
+                            if (cnt == null)
+                            {
+                                var contact = new Contact();
+                                contact.CompanyId = custObj.CompanyId;
+                                contact.CreatorId = custObj.CreatorId;
+                                contact.CreateDate = custObj.CreateDate;
+                                contact.ContactName = entity.CntPerson;
+                                contact.Phone1 = entity.Tel;
+                                contact.CustCode = custObj.CustCode;
+                                contact.JobTitle = entity.ref2;
+                                contact.Department = entity.ref1;
+                                var resultContactSave = parser.Save<IContact>(contact);
+                            }
+                        }
+                    }
+                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                }
+            }
+
+            #endregion
+            return new WebApiResponse { RecordCount = 1, data = "successfully" };
+        }
 
     }
 

@@ -557,10 +557,10 @@ namespace SmartOffice.Models
         /// 注册资金
         /// </summary>
         [PropertyMapping(FieldName = "Capital", DbType = typeof(Decimal))]
-        public System.Decimal Capital
+        public System.Decimal? Capital
         {
-            get { return this.GetPropertyValue<System.Decimal>("Capital"); }
-            set { this.SetPropertyValue<System.Decimal>("Capital", value); }
+            get { return this.GetPropertyValue<System.Decimal?>("Capital"); }
+            set { this.SetPropertyValue<System.Decimal?>("Capital", value); }
         }
         
         /// <summary>
@@ -672,7 +672,57 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Consignee"); }
             set { this.SetPropertyValue<System.String>("Consignee", value); }
         }
-        
+
+        /// <summary>
+        /// ref
+        /// </summary>
+        [PropertyMapping(FieldName = "ref1", DbType = typeof(String))]
+        public System.String ref1
+        {
+            get { return this.GetPropertyValue<System.String>("ref1"); }
+            set { this.SetPropertyValue<System.String>("ref1", value); }
+        }
+
+        /// <summary>
+        /// ref
+        /// </summary>
+        [PropertyMapping(FieldName = "ref2", DbType = typeof(String))]
+        public System.String ref2
+        {
+            get { return this.GetPropertyValue<System.String>("ref2"); }
+            set { this.SetPropertyValue<System.String>("ref2", value); }
+        }
+
+        /// <summary>
+        /// ref
+        /// </summary>
+        [PropertyMapping(FieldName = "ref3", DbType = typeof(String))]
+        public System.String ref3
+        {
+            get { return this.GetPropertyValue<System.String>("ref3"); }
+            set { this.SetPropertyValue<System.String>("ref3", value); }
+        }
+
+        /// <summary>
+        /// ref
+        /// </summary>
+        [PropertyMapping(FieldName = "ref4", DbType = typeof(String))]
+        public System.String ref4
+        {
+            get { return this.GetPropertyValue<System.String>("ref4"); }
+            set { this.SetPropertyValue<System.String>("ref4", value); }
+        }
+
+        /// <summary>
+        /// ref
+        /// </summary>
+        [PropertyMapping(FieldName = "ref5", DbType = typeof(String))]
+        public System.String ref5
+        {
+            get { return this.GetPropertyValue<System.String>("ref5"); }
+            set { this.SetPropertyValue<System.String>("ref5", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

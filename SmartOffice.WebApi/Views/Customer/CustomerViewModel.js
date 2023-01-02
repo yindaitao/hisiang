@@ -111,7 +111,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                             ]
                                         }
                                     };
-                                    Common.Utilities.ajax("api/Customer/GetRecords_NoAu", JSON.stringify(criteria), function (response) {
+                                    Common.Utilities.ajax("api/Customer/GetDetailRecord_NoAu", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Customer, response.data[0], self.Customer);
                                             //文本框初始化
@@ -2070,7 +2070,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/Customer/GetRecords",
+                                url: "api/Customer/GetDetailRecord",
                                 isSingle: true,
                                 title: "母公司",
                                 searchField: "名称",
@@ -2131,7 +2131,7 @@ define(['Enumerator', 'CustomerModel', 'ContactModel', 'ContactViewModel', 'Even
                                     Conditions: conditions
                                 }
                             };
-                            var response = Common.Utilities.ajaxAsync("api/Customer/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/Customer/GetDetailRecord", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     obj.GroupCode(response.data[0].CustCode);

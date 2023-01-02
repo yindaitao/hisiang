@@ -121,6 +121,15 @@ Common.BusinessLogic = new function () {
         }
     };
 
+    //获取下载路径
+    self.donwloadFilePath = function (filename) {
+
+        //获取模板下载路径
+        var response = Common.Utilities.ajaxAsync("api/Download/GetImportTemplatePath", filename);
+        return response;
+
+    }
+
 
     //显示上传文件的二维码
     self.showUploaderQRCodeEvent = function (line) {

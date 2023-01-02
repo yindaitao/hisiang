@@ -1224,6 +1224,9 @@
     <Content Include="Scripts\jqgrid\css\css\start\images\CVS\Entries" />
     <Content Include="Scripts\jqgrid\css\css\start\images\CVS\Repository" />
     <Content Include="Scripts\jqgrid\css\css\start\images\CVS\Root" />
+    <Content Include="template\组织架构.xlsx" />
+    <Content Include="template\员工档案模板.xlsx" />
+    <Content Include="template\客户信息导入模板.xlsx" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -1362,7 +1365,7 @@
     <Compile Include="Controllers\ScheduleChangingPlanController.cs" />
     <Compile Include="Controllers\SourceController.cs" />
     <Compile Include="Controllers\CountryController.cs" />
-    <Compile Include="Controllers\CustomerController.cs" />
+    <Compile Include="Controllers\CRM\CustomerController.cs" />
     <Compile Include="Controllers\JournalEntryController.cs" />
     <Compile Include="Controllers\MagicBox.System\AlertController.cs" />
     <Compile Include="Controllers\MagicBox.System\InvoiceController.cs" />
@@ -1471,7 +1474,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="components\MagicBox\gridView\img\" />
-    <Folder Include="Controllers\CRM\" />
     <Folder Include="Views\CRM\" />
   </ItemGroup>
   <PropertyGroup>

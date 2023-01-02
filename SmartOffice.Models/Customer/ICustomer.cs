@@ -234,7 +234,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 注册资金
         /// </summary>
-        System.Decimal  Capital { get; set; }
+        System.Decimal?  Capital { get; set; }
         
         /// <summary>
         /// 公司经营范围
@@ -290,10 +290,35 @@ namespace SmartOffice.Models
         /// 默认收货人
         /// </summary>
         System.String  Consignee { get; set; }
-        
+
+        /// <summary>
+        /// ref
+        /// </summary>
+        System.String ref1 { get; set; }
+
+        /// <summary>
+        /// ref
+        /// </summary>
+        System.String ref2 { get; set; }
+
+        /// <summary>
+        /// ref
+        /// </summary>
+        System.String ref3 { get; set; }
+
+        /// <summary>
+        /// ref
+        /// </summary>
+        System.String ref4 { get; set; }
+
+        /// <summary>
+        /// ref
+        /// </summary>
+        System.String ref5 { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 客户开票信息表集合
         /// </summary>

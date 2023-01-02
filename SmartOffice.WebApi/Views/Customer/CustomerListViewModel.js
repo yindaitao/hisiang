@@ -46,6 +46,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                     { FieldName: "IsContract", Operation: "EQUAL", ConditionValue: options.baseObject.IsContract(), Relationship: "AND" }
                 ];
             }
+            self.ImportTemplatePath = ko.observable();
 
             //ViewModel初始化
             self.initialize = function () {
@@ -83,6 +84,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                         },
                     });
 
+                    self.ImportTemplatePath(Common.BusinessLogic.donwloadFilePath('客户信息导入模板'));
                     /*-------------------------------------------------------------*/
                     //TODO
 
@@ -340,6 +342,33 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                     app.message(e);
                 }
             }
+
+            //导入成功事件            
+            self.ImportSuccessEvent = function (file, value) {
+                if (file.RecordCount > 0) {
+                    toastr.success("导入成功");
+
+                    //gridView 加载数据
+                    self.CustomerListGridView.dataLoading({
+                        url: "api/Customer/GetRecords",
+                        model: myCustomerModel.Customer,
+                        models: self.CustomerList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: self.Conditions,
+                            Sorts: [
+                                //{ FieldName: "Case When T0.CreateDate >= ISNULL(T0.UpdateDate,T0.CreateDate) Then T0.CreateDate Else T0.UpdateDate End Desc", type: "SelfType" }
+                                { FieldName: "UpdateDate", type: "Descending" },
+                                //{ FieldName: "CreateDate", type: "Descending" }
+                            ]
+
+                        },
+                    });
+
+                } else {
+                    toastr.error(file.data);
+                }
+            };
 
 
         }

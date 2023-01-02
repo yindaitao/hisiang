@@ -6,6 +6,14 @@ using System;
 using System.Collections.Generic;
 using System.Web.Http;
 using System.Linq;
+using MagicBox.BusinessLogic;
+using MagicBox.Controllers;
+using System.Configuration;
+using System.IO;
+using System.Net.Http;
+using System.Net;
+using System.Threading.Tasks;
+using System.Web;
 
 namespace SmartOffice.Controllers
 {
@@ -37,26 +45,47 @@ namespace SmartOffice.Controllers
             }
         }
 
-        ///// <summary>
-        ///// 获取数据
-        ///// </summary>
-        ///// <param name="request"></param>
-        ///// <returns></returns>
-        /////[Zip]
-        //[HttpPost]
-        //[Route("api/Customer/GetRecords")]
-        //public WebApiResponse GetCustomerList(WebApiRequest request)
-        //{
-        //    try
-        //    {
-        //        var manager = new CustomerManager();
-        //        return manager.GetCustomerList(request, CurrentUserId);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        throw new MyHttpException(ex);
-        //    }
-        //}
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Customer/GetDetailRecord")]
+        public WebApiResponse GetDetailRecord(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new CustomerManager();
+                return manager.GetCustomerList(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取数据_无权限
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Customer/GetDetailRecord_NoAu")]
+        public WebApiResponse GetDetailRecord_NoAu(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new CustomerManager();
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
 
         /// <summary>
         /// 获取数据（客户主数据）
@@ -185,6 +214,7 @@ namespace SmartOffice.Controllers
             }
         }
 
+        #region 企查查接口
         /// <summary>
         /// 验证是否有请求数据
         /// </summary>
@@ -230,6 +260,85 @@ namespace SmartOffice.Controllers
         {
             public string pid { get; set; }
         }
+        #endregion
+
+
+        /// <summary>
+        /// 数据导入
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Customer/ImportData")]
+        public async Task<WebApiResponse> ImportData()
+        {
+            var tempFile = string.Empty;
+            #region check
+            // Check if the request contains multipart/form-data.
+            if (Request.Content.IsMimeMultipartContent() == false)
+            {
+                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+            }
+            #endregion
+            //文件存放的地址
+            string filePath = ConfigurationManager.AppSettings["tempfiles"].ToString();
+            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
+            var provider = new MyStreamProvider(filePath);
+            try
+            {
+                // Read the form data and return an async task.
+                await Request.Content.ReadAsMultipartAsync(provider);
+
+                var uploadFiles = new List<uploadFile>();
+
+                // This illustrates how to get the file names for uploaded files.
+                for (int i = 0; i < provider.FileData.Count; i++)
+                {
+                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
+                    string fileName = file.LocalFileName;
+
+                    var fileInfo = new FileInfo(file.LocalFileName);
+                    var varPath = CommonHelper.urlconvertor(fileInfo.FullName);
+                    uploadFiles.Add(new uploadFile
+                    {
+                        filePath = varPath,//fileInfo.FullName,
+                        fileSize = fileInfo.Length,
+                        rawFileName = file.OldFileName,
+                        newFileName = fileInfo.Name
+                    });
+                    tempFile = fileInfo.FullName;
+                    var manager = new CustomerManager();
+                    return manager.ImportData(CurrentUserId, tempFile);
+                }
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = "文件不存在"
+                };
+            }
+            catch (Exception e)
+            {
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = e.Message
+                };
+            }
+            finally
+            {
+                try
+                {
+                    if (string.IsNullOrEmpty(tempFile) == false)
+                    {
+                        if (File.Exists(tempFile))
+                        {
+                            File.Delete(tempFile);
+                        }
+                    }
+                }
+                catch { }
+            }
+        }
+
     }
 
 }

@@ -649,8 +649,10 @@
                                                         <thead>
                                                             <tr>
                                                                 <th width="30">序号</th>
-                                                                <th width="180">姓名</th>
+                                                                <th width="140">姓名</th>
                                                                 <th width="160">电话</th>
+                                                                <th width="160">部门</th>
+                                                                <th width="160">职位</th>
                                                                 <th width="100">备注</th>
 
                                                             </tr>
@@ -660,7 +662,7 @@
                                                                 <th width="30" data-bind="text:$index()+1"></th>
 
 
-                                                                <td width="180">
+                                                                <td width="140">
                                                                     <a href="#" data-bind="text:ContactName,click:$parent.showContactDetail"></a>
                                                                 </td>
 
@@ -668,9 +670,11 @@
                                                                 <td width="160">
                                                                     <a href="#" data-bind="text:Phone1,click:$parent.showContactDetail"></a>
                                                                 </td>
-                                                                <td width="100">
-                                                                    <input type="text" class="input-xs" readonly disabled="disabled" data-bind="value:Remarks" />
-                                                                </td>
+
+                                                                <td width="160" data-bind="text:Department"></td>
+                                                                <td width="160" data-bind="text:JobTitle"></td>
+
+                                                                <td width="100" data-bind="text:Remarks"></td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
