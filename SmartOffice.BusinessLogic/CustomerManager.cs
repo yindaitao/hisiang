@@ -210,6 +210,7 @@ namespace SmartOffice.BusinessLogic
                 parser.BeginTransaction();
                 foreach (var entity in entities)
                 {
+                    entity.UIStatus = Enumerator.emUIStatus.Modify;
                     var result = base.Save(entity, currentUserId, parser);
                     if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
                 }
@@ -454,7 +455,7 @@ namespace SmartOffice.BusinessLogic
                     entity.Activated = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                     entity.CreatorId = CurrentUserId;
                     entity.CreateDate = DateTime.Now;
-                    entity.ServiceId = CurrentUserId;
+                    entity.OwnerId = CurrentUserId.ToString();
                     entity.AssignDate = DateTime.Now;
 
                     var contact = new Contact();
@@ -480,9 +481,9 @@ namespace SmartOffice.BusinessLogic
                 {
                     custObj.UpdatorId = CurrentUserId;
                     custObj.UpdateDate = DateTime.Now;
-                    if (custObj.ServiceId == null)
+                    if (custObj.OwnerId == null)
                     {
-                        custObj.ServiceId = entity.CreatorId;
+                        custObj.OwnerId = entity.CreatorId.ToString();
                         custObj.AssignDate = DateTime.Now;
                     }
                     if (custObj.CustomerType == null) custObj.CustomerType = entity.CustomerType;

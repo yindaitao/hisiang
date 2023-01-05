@@ -178,6 +178,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                             var list = ko.observableArray([]);
                             self.selectedList().forEach(function (line) {
                                 //var line = self.CustomerListGridView.selectedRow;
+                                line.UIStatus("Modify");
                                 line.Owner(selectedData.UserName);
                                 line.OwnerId(selectedData.UserId);
                                 line.AssignDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));

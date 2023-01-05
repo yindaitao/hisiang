@@ -243,7 +243,7 @@ define(['Enumerator', 'CustomerModel', 'CustomerViewModel'],
                     conds.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
                     if (self.NoSales() === 'Yes' && self.HasSales() === 'No') {
                         //公海
-                        url = "api/Customer/GetRecords_NoAu";
+                        url = "api/Customer/GetVRecords_NoAu";
                         conds.push({ FieldName: "OwnerId", Operation: "IS_NULL", ConditionValue: "", Relationship: "AND" });
                         conds.push({ BracketOpenNum: 1, FieldName: "CustName", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "OR" });
                         conds.push({ FieldName: "CntPerson", Operation: "CONTAIN", ConditionValue: self.customerName(), Relationship: "OR" });
