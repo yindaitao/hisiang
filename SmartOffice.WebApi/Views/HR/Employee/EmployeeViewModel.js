@@ -51,15 +51,12 @@ define(['Enumerator', 'EmployeeModel'],
             self.EmployeeSalaryGridView = new MagicBox.GridView();
 
             var flagData = ko.observable(false);
-            self.superUser = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     /*-------------------------------------------------------------*/
-                    if (app.user.userType() === "Manager") {
-                        self.superUser = ko.observable(true);
-                    }
+              
                     //初始化数据
                     {
                         switch (options.Method) {

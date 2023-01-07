@@ -48,20 +48,7 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                         else
                             app.loading(true);
                     });
-
-                    //gridView 加载数据
-                    self.EmployeeListGridView.dataLoading({
-                        url: "api/Employee/GetRecords",
-                        model: myEmployeeModel.Employee,
-                        models: self.EmployeeList,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: [
-                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L" }
-                            ]
-                        },
-                    });
-
+                    self.dataLoading();
                     /*-------------------------------------------------------------*/
                     //TODO
 
@@ -69,6 +56,24 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                     app.message(e);
                 }
             };
+
+            //加载数据
+            self.dataLoading = function () {
+
+                //gridView 加载数据
+                self.EmployeeListGridView.dataLoading({
+                    url: "api/Employee/GetRecords",
+                    model: myEmployeeModel.Employee,
+                    models: self.EmployeeList,
+                    data: {
+                        LoadChildren: "NoLoad",
+                        Conditions: [
+                            { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L" }
+                        ]
+                    },
+                });
+
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -106,15 +111,15 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    if (Common.Utilities.isEmpty(self.SelectRowItem)) {
+                    if (Common.Utilities.isEmpty(self.EmployeeListGridView.selectedRow)) {
                         app.message("未选中行");
                         return;
                     }
                     app.message("是否删除选中的行？", "YesNo", function (result) {
                         if (result) {
-                            var line = self.SelectRowItem;
+                            var line = self.EmployeeListGridView.selectedRow;
                             app.loading(true);
-                            var employee = line.EmployeeId;
+                            var employee = line.EmployeeId();
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
@@ -129,6 +134,7 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                                     console.log(response.data[0]);
                                     Common.Utilities.ajax("api/Employee/Save", ko.toJSON(response.data[0]), function (response) {
                                         app.message("删除成功！");
+                                        self.dataLoading();
                                         app.loading(false);
                                     }, function (error) {
                                         app.message(error);
