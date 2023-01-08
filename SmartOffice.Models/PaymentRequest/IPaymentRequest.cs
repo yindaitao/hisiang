@@ -263,7 +263,7 @@ namespace SmartOffice.Models
 
         #endregion
         #region Collection
-
+		
         /// <summary>
         /// 付款申请明细集合
         /// </summary>
@@ -273,6 +273,11 @@ namespace SmartOffice.Models
         /// 付款申请分摊指定明细集合
         /// </summary>
         IPaymentRequestDividingLines PaymentRequestDividingLines { get; }
+		
+        /// <summary>
+        /// 文件管理明细集合
+        /// </summary>
+        IPaymentRequestAttLines PaymentRequestAttLines { get; }
 		
         #endregion
     }

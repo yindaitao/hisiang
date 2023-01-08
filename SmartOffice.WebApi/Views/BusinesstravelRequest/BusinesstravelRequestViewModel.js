@@ -43,6 +43,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
             self.BusinessTravelRequestLineGridView2 = new MagicBox.GridView();
             //列表3【分摊明细】
             self.BusinessTravelRequestLineGridView3 = new MagicBox.GridView();
+            //列表【文件管理】
+            self.BusinessTravelRequestLineGridView4 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
@@ -108,6 +110,15 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             models: self.BusinessTravelRequest.BusinessTravelRequestDividingLines,
                         });
 
+                        //gridView4 初始化列表【文件管理】
+                        self.BusinessTravelRequestLineGridView4.initializer({
+                            objectName: "BusinessTravelRequestLineGridView4",
+                            tableId: self.modelId + "-gridview4",
+                            isNavigator: false,
+                            model: myModel.BusinessTravelRequestAttLine,
+                            models: self.BusinessTravelRequest.BusinessTravelRequestAttLines,
+                        });
+
                     }
 
                     /*-------------------------------------------------------------*/
@@ -139,7 +150,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         var State1 = self.BusinessTravelRequestLineGridView1.loading();
                         var State2 = self.BusinessTravelRequestLineGridView2.loading();
                         var State3 = self.BusinessTravelRequestLineGridView3.loading();
-                        if (flagData() === true && borrowBalanceflagData() === true && State === false && State1 === false && State2 === false && State3 === false) {
+                        var State4 = self.BusinessTravelRequestLineGridView4.loading();
+                        if (flagData() === true && borrowBalanceflagData() === true && State === false && State1 === false && State2 === false && State3 === false && State4 === false) {
                             if ((self.BusinessTravelRequest.Canceled() === "Yes"//单据已取消
                                 || self.BusinessTravelRequest.DocStatus() === "Close"//单据已关闭
                                 || (self.BusinessTravelRequest.DocStatus() === "Open"
@@ -538,6 +550,9 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     DeleteDataList3.forEach(function (line) {
                         self.BusinessTravelRequest.BusinessTravelRequestDividingLines().push(line);
                     });
+                    DeleteDataList4.forEach(function (line) {
+                        self.BusinessTravelRequest.BusinessTravelRequestAttLines().push(line);
+                    });
 
 
                     var saveUrl = "";
@@ -564,6 +579,11 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
+                                DeleteDataList = [];
+                                DeleteDataList1 = [];
+                                DeleteDataList2 = [];
+                                DeleteDataList3 = [];
+                                DeleteDataList4 = [];
                                 app.loading(false);
                             }
                             else {
@@ -873,6 +893,58 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     }
                 }
 
+                //gridview(文件管理)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList4 = [];
+
+                    //添加行
+                    self.newLineEvent4 = function (obj, files) {
+                        try {
+                            self.BusinessTravelRequestLineGridView4.addRow({
+                                DocEntry: self.BusinessTravelRequest.DocEntry(),
+                                CompanyId: "seajet",
+                                LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestAttLines().concat(DeleteDataList4)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestAttLines().concat(DeleteDataList4)),
+                                UploadDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                                UploadUserId: app.user.userId(),
+                                UploadUser: app.user.userName(),
+                                Imgs: "",
+                                ImgName: "",
+                                UIStatus: "New",
+                                ObjectType: "BusinessTravelRequest"
+                            });
+                            if (self.BusinessTravelRequest.UIStatus() === "Original")
+                                self.BusinessTravelRequest.UIStatus("Modify");
+                            self.isSave(true);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    self.saveAttachmentLine = function () { }
+
+                    //删除行
+                    self.deleteLineEvent4 = function () {
+                        try {
+                            var line = self.BusinessTravelRequestLineGridView4.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList4.push(line);
+                                self.BusinessTravelRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.BusinessTravelRequestLineGridView4.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
 
                 //审批过程
                 self.approveProcessEvent = function () {

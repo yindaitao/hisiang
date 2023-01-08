@@ -39,6 +39,8 @@ define(['Enumerator', 'PaymentRequestModel'],
             self.PaymentRequestLineGridView = new MagicBox.GridView();
             //列表1【付款明细】
             self.PaymentRequestLineGridView2 = new MagicBox.GridView();
+            //列表【文件管理】
+            self.PaymentRequestLineGridView3 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
@@ -90,6 +92,15 @@ define(['Enumerator', 'PaymentRequestModel'],
                             model: myModel.PaymentRequestDividingLine,
                             models: self.PaymentRequest.PaymentRequestDividingLines
                         });
+
+                        //gridView3 初始化【文件管理】
+                        self.PaymentRequestLineGridView3.initializer({
+                            objectName: "PaymentRequestLineGridView3",
+                            tableId: self.modelId + "-gridview3",
+                            isNavigator: false,
+                            model: myModel.PaymentRequestAttLine,
+                            models: self.PaymentRequest.PaymentRequestAttLines,
+                        });
                     }
 
                     /*-------------------------------------------------------------*/
@@ -129,7 +140,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                     ko.computed(function () {
                         var State = self.PaymentRequestLineGridView.loading();
                         var State2 = self.PaymentRequestLineGridView2.loading();
-                        if (flagData() === true && borrowBalanceflagData() === true && State === false && State2 === false) {
+                        var State3 = self.PaymentRequestLineGridView3.loading();
+                        if (flagData() === true && borrowBalanceflagData() === true && State === false && State2 === false && State3 === false) {
                             if ((self.PaymentRequest.Canceled() === "Yes"//单据已取消
                                 || self.PaymentRequest.DocStatus() === "Close"//单据已关闭
                                 //|| self.PaymentRequest.FinalState() === 'Finish'//单据审批完成
@@ -473,6 +485,11 @@ define(['Enumerator', 'PaymentRequestModel'],
                     DeleteDataList3.forEach(function (line) {
                         self.PaymentRequest.PaymentRequestDividingLines().push(line);
                     });
+
+                    DeleteDataList4.forEach(function (line) {
+                        self.PaymentRequest.PaymentRequestAttLines().push(line);
+                    });
+
                     if (Common.Utilities.isEmpty(self.PaymentRequest.InvoiceNo())) {
                         self.PaymentRequest.IsWaitInvoice("Yes");
                     } else {
@@ -502,6 +519,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
+                                DeleteDataList4 = [];
+
                                 app.loading(false);
                             }
                             else {
@@ -766,6 +785,59 @@ define(['Enumerator', 'PaymentRequestModel'],
                             }
                         }
 
+                    }
+                }
+
+                //gridview(文件管理)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList4 = [];
+
+                    //添加行
+                    self.newLineEvent4 = function (obj, files) {
+                        try {
+                            self.PaymentRequestLineGridView3.addRow({
+                                DocEntry: self.PaymentRequest.DocEntry(),
+                                CompanyId: "seajet",
+                                LineNum: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestAttLines().concat(DeleteDataList4)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestAttLines().concat(DeleteDataList4)),
+                                UploadDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                                UploadUserId: app.user.userId(),
+                                UploadUser: app.user.userName(),
+                                Imgs: "",
+                                ImgName: "",
+                                UIStatus: "New",
+                                ObjectType: "PaymentRequest"
+                            });
+                            if (self.PaymentRequest.UIStatus() === "Original")
+                                self.PaymentRequest.UIStatus("Modify");
+                            self.isSave(true);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    self.saveAttachmentLine = function () { }
+
+                    //删除行
+                    self.deleteLineEvent4 = function () {
+                        try {
+                            var line = self.PaymentRequestLineGridView3.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList4.push(line);
+                                self.PaymentRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.PaymentRequestLineGridView3.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
                     }
                 }
 

@@ -296,6 +296,16 @@ namespace MagicBox.BusinessLogic
                                         newItem.EmployeeId = item.EmployeeId;
                                         newItem.DocDate = item.DocDate;
                                     }
+                                    foreach (var attLine in request.BusinessTravelRequestAttLines)
+                                    {
+                                        var newAttLine = newObj.BusinessTravelAttLines.New();
+                                        newAttLine.LineNum = attLine.LineNum;
+                                        newAttLine.Remarks = attLine.Remarks;
+                                        newAttLine.ImgName = attLine.ImgName;
+                                        newAttLine.Imgs = attLine.Imgs;
+                                        newAttLine.UploadUserId = attLine.UploadUserId;
+                                        newAttLine.UploadDate = attLine.UploadDate;
+                                    }
                                     var result = parser.Save<IBusinessTravel>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                     break;
@@ -607,6 +617,16 @@ namespace MagicBox.BusinessLogic
                                         newItem.InvOrganizationCode = item.InvOrganizationCode;
                                         newItem.EmployeeId = item.EmployeeId;
                                         newItem.DocDate = item.DocDate;
+                                    }
+                                    foreach (var attLine in request.PaymentRequestAttLines)
+                                    {
+                                        var newAttLine = newObj.PaymentAttLines.New();
+                                        newAttLine.LineNum = attLine.LineNum;
+                                        newAttLine.Remarks = attLine.Remarks;
+                                        newAttLine.ImgName = attLine.ImgName;
+                                        newAttLine.Imgs = attLine.Imgs;
+                                        newAttLine.UploadUserId = attLine.UploadUserId;
+                                        newAttLine.UploadDate = attLine.UploadDate;
                                     }
                                     var result = parser.Save<IPayment>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);

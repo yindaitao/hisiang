@@ -479,6 +479,9 @@
                                     <li data-bind="visible:Payment.ReimbursementType()!=='Person'&&isDividing()">
                                         <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                     </li>
+                                    <li>
+                                        <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo-2">文件管理</a>
+                                    </li>
                                 </ul>
                                 <div class="tab-content">
                                     <!--费用明细-->
@@ -687,6 +690,90 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    <!--附件-->
+                                    <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo-2" class="tab-pane fade">
+                                        <div class="panel-tab">
+                                            <div class="row">
+                                                <div class="row">
+                                                    <!--<my-upload id="HtmlStringTemplate-upload"
+                        params="element:'HtmlStringTemplate-upload'
+                    ,title:'上传文件'
+                    ,successCallback:newLineEvent4
+                    ,allSuccessCallback:saveAttachmentLine
+                    ,allwaysShow: false
+                    ,ismultiple: true"
+                        style="display:inline-block"></my-upload>-->
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent4">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent4">删除行</button>
+                                                </div>
+                                                <hr />
+                                                <div id="HtmlStringTemplate-gridview3" class="PaymentLines-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="30">#</th>
+                                                                <th width="106">附件</th>
+                                                                <th width="80">上传人</th>
+                                                                <th width="90">上传时间</th>
+                                                                <td width="60">备注</td>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody data-bind="foreach:Payment.PaymentAttLines">
+                                                            <tr>
+                                                                <th width="30" data-bind="text:$index()+1"></th>
+
+                                                                <td width="106">
+                                                                    <!--ko if:Common.Utilities.isEmpty(Imgs()) -->
+                                                                    <div class="row">
+                                                                        <div class="col-sm-6">
+                                                                            <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-Att-'+$index()}"
+                                                                                       params="element:'HtmlStringTemplate-upload-Att-'+$index()
+                                                                           ,title:'上传发票'
+                                                                           ,uploadType:'invoice'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,successCallback:Common.BusinessLogic.uploadComplatedEvent.bind($data,$data)
+                                                                           ,enable:$parent.OrderDisable()===false">
+                                                                            </my-upload>
+                                                                        </div>
+                                                                        <div class="col-sm-6">
+                                                                            <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-Att-'+$index()}"
+                                                                                       params="element:'HtmlStringTemplate-upload-Att-'+$index()
+                                                                           ,title:'手机上传'
+                                                                           ,buttonClickEvent:Common.BusinessLogic.showUploaderQRCodeEvent.bind($data,$data)
+                                                                           ,enable: $parent.OrderDisable()===false ">
+                                                                            </my-upload>
+                                                                        </div>
+                                                                    </div>
+                                                                    <!-- /ko -->
+                                                                    <!--ko if:Common.Utilities.isEmpty(Imgs())===false -->
+                                                                    <a class="a-download">
+                                                                        <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:ImgName,
+                                                                                                bindFilePath:Imgs">
+                                                                        </my-fileuri>
+                                                                    </a>
+
+                                                                    <!-- /ko -->
+                                                                </td>
+                                                                <td data-bind="text:UploadUser"></td>
+                                                                <td width="90">
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-Att-'+($index()+1)
+                                                                                 ,bindField:UploadDate
+                                                                                 ,bindTitle:'上传时间'">
+                                                                    </my-inputdatebox>
+                                                                </td>
+                                                                <td width="60">
+                                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
 
 
                                 </div>

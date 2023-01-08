@@ -16,13 +16,13 @@ namespace SmartOffice.Models
         /// 差旅报销
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-        [PropertyMapping(PropertyType = true, TableName = "BusinessTravel")]
+		[PropertyMapping(PropertyType = true, TableName = "BusinessTravel")]
         public override string TableName
         {
             get { return "BusinessTravel"; }
         }
         #region properties
-
+        
         /// <summary>
         /// 单据编号
         /// </summary>
@@ -32,7 +32,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
         }
-
+        
         /// <summary>
         /// 单据编码
         /// </summary>
@@ -42,7 +42,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("DocNum"); }
             set { this.SetPropertyValue<System.String>("DocNum", value); }
         }
-
+        
         /// <summary>
         /// 对象
         /// </summary>
@@ -52,7 +52,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-
+        
         /// <summary>
         /// 创建人Id
         /// </summary>
@@ -62,7 +62,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-
+        
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -72,7 +72,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-
+        
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -83,7 +83,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-
+        
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -93,7 +93,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-
+        
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -103,7 +103,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-
+        
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -114,7 +114,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
             set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
-
+        
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -124,7 +124,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-
+        
         /// <summary>
         /// 审批意见
         /// </summary>
@@ -134,7 +134,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ApproveComments"); }
             set { this.SetPropertyValue<System.String>("ApproveComments", value); }
         }
-
+        
         /// <summary>
         /// 审批流水号
         /// </summary>
@@ -144,7 +144,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("ApproveNoteEntry"); }
             set { this.SetPropertyValue<System.Int32?>("ApproveNoteEntry", value); }
         }
-
+        
         /// <summary>
         /// 取消
         /// </summary>
@@ -155,7 +155,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Canceled"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Canceled", value); }
         }
-
+        
         /// <summary>
         /// 关闭
         /// </summary>
@@ -166,7 +166,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Closed"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Closed", value); }
         }
-
+        
         /// <summary>
         /// 单据状态
         /// </summary>
@@ -177,7 +177,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emDocStatus>("DocStatus"); }
             set { this.SetPropertyValue<Enumerator.emDocStatus>("DocStatus", value); }
         }
-
+        
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
@@ -187,7 +187,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
             set { this.SetPropertyValue<System.String>("CompanyId", value); }
         }
-
+        
         /// <summary>
         /// 付费的客户公司
         /// </summary>
@@ -197,7 +197,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
             set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
-
+        
         /// <summary>
         /// 部门编码
         /// </summary>
@@ -207,7 +207,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
             set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
         }
-
+        
         /// <summary>
         /// 部门名称
         /// </summary>
@@ -247,7 +247,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-
+        
         /// <summary>
         /// 审批次数
         /// </summary>
@@ -257,7 +257,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("ApprovalCount"); }
             set { this.SetPropertyValue<System.Int32?>("ApprovalCount", value); }
         }
-
+        
         /// <summary>
         /// 报销日期
         /// </summary>
@@ -268,7 +268,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("DocDate"); }
             set { this.SetPropertyValue<System.DateTime>("DocDate", value); }
         }
-
+        
         /// <summary>
         /// 出差事由
         /// </summary>
@@ -278,7 +278,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Reasons"); }
             set { this.SetPropertyValue<System.String>("Reasons", value); }
         }
-
+        
         /// <summary>
         /// 出差天数
         /// </summary>
@@ -309,7 +309,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("_IsApproving"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("_IsApproving", value); }
         }
-
+        
         /// <summary>
         /// 支付方式
         /// </summary>
@@ -320,7 +320,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emPayType>("PayType"); }
             set { this.SetPropertyValue<Enumerator.emPayType>("PayType", value); }
         }
-
+        
         /// <summary>
         /// 是否冲借款
         /// </summary>
@@ -331,7 +331,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentBorrow"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentBorrow", value); }
         }
-
+        
         /// <summary>
         /// 最终状态
         /// </summary>
@@ -342,7 +342,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emFinalState>("FinalState"); }
             set { this.SetPropertyValue<Enumerator.emFinalState>("FinalState", value); }
         }
-
+        
         /// <summary>
         /// 报销金额
         /// </summary>
@@ -352,7 +352,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("ReimbursementAmount"); }
             set { this.SetPropertyValue<System.Decimal>("ReimbursementAmount", value); }
         }
-
+        
         /// <summary>
         /// 冲销总额
         /// </summary>
@@ -372,7 +372,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
         }
-
+        
         /// <summary>
         /// 所属公司Id
         /// </summary>
@@ -382,9 +382,9 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
             set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
         }
-
+        
         /// <summary>
-        /// 所属公司
+        /// 记账公司
         /// </summary>
         [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompany", ShowField = "ACName", LeftField = "InvCompanyId", RightField = "ACCode")]
         public System.String InvCompanyName
@@ -392,7 +392,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
             set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
         }
-
+        
         /// <summary>
         /// 所属部门Id
         /// </summary>
@@ -402,7 +402,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvOrganizationCode"); }
             set { this.SetPropertyValue<System.String>("InvOrganizationCode", value); }
         }
-
+        
         /// <summary>
         /// 所属部门名称
         /// </summary>
@@ -412,7 +412,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvOrganizationName"); }
             set { this.SetPropertyValue<System.String>("InvOrganizationName", value); }
         }
-
+        
         /// <summary>
         /// 开户银行
         /// </summary>
@@ -422,7 +422,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Bank"); }
             set { this.SetPropertyValue<System.String>("Bank", value); }
         }
-
+        
         /// <summary>
         /// 开户名
         /// </summary>
@@ -432,7 +432,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("AccountName"); }
             set { this.SetPropertyValue<System.String>("AccountName", value); }
         }
-
+        
         /// <summary>
         /// 账号
         /// </summary>
@@ -442,7 +442,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("AccountCode"); }
             set { this.SetPropertyValue<System.String>("AccountCode", value); }
         }
-
+        
         /// <summary>
         /// 币种
         /// </summary>
@@ -452,7 +452,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Currency"); }
             set { this.SetPropertyValue<System.String>("Currency", value); }
         }
-
+        
         /// <summary>
         /// 报销类型
         /// </summary>
@@ -463,7 +463,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emReimbursementType>("ReimbursementType"); }
             set { this.SetPropertyValue<Enumerator.emReimbursementType>("ReimbursementType", value); }
         }
-
+        
         /// <summary>
         /// 分摊类型
         /// </summary>
@@ -474,7 +474,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emShareType?>("ShareType"); }
             set { this.SetPropertyValue<Enumerator.emShareType?>("ShareType", value); }
         }
-
+        
         /// <summary>
         /// 费用类型Code
         /// </summary>
@@ -504,7 +504,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CostTypeType"); }
             set { this.SetPropertyValue<System.String>("CostTypeType", value); }
         }
-
+        
         /// <summary>
         /// 基础单据类型
         /// </summary>
@@ -514,7 +514,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BaseType"); }
             set { this.SetPropertyValue<System.String>("BaseType", value); }
         }
-
+        
         /// <summary>
         /// 基础单据
         /// </summary>
@@ -524,7 +524,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BaseEntry"); }
             set { this.SetPropertyValue<System.String>("BaseEntry", value); }
         }
-
+        
         /// <summary>
         /// 支付方式
         /// </summary>
@@ -535,7 +535,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emPaymentType?>("PaymentType"); }
             set { this.SetPropertyValue<Enumerator.emPaymentType?>("PaymentType", value); }
         }
-
+        
         /// <summary>
         /// 凭证号
         /// </summary>
@@ -545,7 +545,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("VoucherNo"); }
             set { this.SetPropertyValue<System.String>("VoucherNo", value); }
         }
-
+        
         /// <summary>
         /// 受理银行
         /// </summary>
@@ -555,7 +555,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BankCode"); }
             set { this.SetPropertyValue<System.String>("BankCode", value); }
         }
-
+        
         /// <summary>
         /// 受理银行
         /// </summary>
@@ -565,7 +565,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BankName"); }
             set { this.SetPropertyValue<System.String>("BankName", value); }
         }
-
+        
         /// <summary>
         /// 银行账户
         /// </summary>
@@ -575,7 +575,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BankAccount"); }
             set { this.SetPropertyValue<System.String>("BankAccount", value); }
         }
-
+        
         /// <summary>
         /// 手续费币种
         /// </summary>
@@ -585,7 +585,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CommiessionCurrency"); }
             set { this.SetPropertyValue<System.String>("CommiessionCurrency", value); }
         }
-
+        
         /// <summary>
         /// 手续费
         /// </summary>
@@ -627,7 +627,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsJE"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsJE", value); }
         }
-
+        
         /// <summary>
         /// 财务凭证号
         /// </summary>
@@ -637,7 +637,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("JournalEntry"); }
             set { this.SetPropertyValue<System.String>("JournalEntry", value); }
         }
-
+        
         /// <summary>
         /// 财务类型号
         /// </summary>
@@ -705,7 +705,7 @@ namespace SmartOffice.Models
         }
         #endregion
         #region Collection
-
+        
         /// <summary>
         /// 差旅报销明细集合
         /// </summary>
@@ -714,7 +714,7 @@ namespace SmartOffice.Models
         /// 差旅报销明细集合
         /// </summary>
         public IBusinessTravelLines BusinessTravelLines { get { return _BusinessTravelLines; } }
-
+        
         /// <summary>
         /// 差旅报销冲销借款明细集合
         /// </summary>
@@ -723,7 +723,7 @@ namespace SmartOffice.Models
         /// 差旅报销冲销借款明细集合
         /// </summary>
         public IBusinessTravelRepaymentLines BusinessTravelRepaymentLines { get { return _BusinessTravelRepaymentLines; } }
-
+        
         /// <summary>
         /// 差旅报销分摊指定明细集合
         /// </summary>
@@ -732,23 +732,35 @@ namespace SmartOffice.Models
         /// 差旅报销分摊指定明细集合
         /// </summary>
         public IBusinessTravelDividingLines BusinessTravelDividingLines { get { return _BusinessTravelDividingLines; } }
-
+        
+        /// <summary>
+        /// 文件管理明细集合
+        /// </summary>
+        private IBusinessTravelAttLines _BusinessTravelAttLines;
+        /// <summary>
+        /// 文件管理明细集合
+        /// </summary>
+        public IBusinessTravelAttLines BusinessTravelAttLines { get { return _BusinessTravelAttLines; } }
+        
         #endregion
         /// <summary>
         /// 差旅报销构造函数
         /// </summary>
         public BusinessTravel()
         {
-
-            _BusinessTravelLines = new BusinessTravelLines(this);
+            
+            _BusinessTravelLines = new BusinessTravelLines(this);            
             base.SetPropertyValue<IBusinessTravelLines>("BusinessTravelLines", _BusinessTravelLines);
-
-            _BusinessTravelRepaymentLines = new BusinessTravelRepaymentLines(this);
+            
+            _BusinessTravelRepaymentLines = new BusinessTravelRepaymentLines(this);            
             base.SetPropertyValue<IBusinessTravelRepaymentLines>("BusinessTravelRepaymentLines", _BusinessTravelRepaymentLines);
-
-            _BusinessTravelDividingLines = new BusinessTravelDividingLines(this);
+            
+            _BusinessTravelDividingLines = new BusinessTravelDividingLines(this);            
             base.SetPropertyValue<IBusinessTravelDividingLines>("BusinessTravelDividingLines", _BusinessTravelDividingLines);
-
+            
+            _BusinessTravelAttLines = new BusinessTravelAttLines(this);            
+            base.SetPropertyValue<IBusinessTravelAttLines>("BusinessTravelAttLines", _BusinessTravelAttLines);
+            
             this.ObjectType = "BusinessTravel";
         }
     }

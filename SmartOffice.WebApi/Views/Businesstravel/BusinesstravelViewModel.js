@@ -42,6 +42,8 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
             self.BusinessTravelLineGridView2 = new MagicBox.GridView();
             //列表3【分摊明细】
             self.BusinessTravelLineGridView3 = new MagicBox.GridView();
+            //列表【文件管理】
+            self.BusinessTravelLineGridView4 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
@@ -106,6 +108,15 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                             models: self.BusinessTravel.BusinessTravelDividingLines,
                         });
 
+                        //gridView4 初始化列表【文件管理】
+                        self.BusinessTravelLineGridView4.initializer({
+                            objectName: "BusinessTravelLineGridView4",
+                            tableId: self.modelId + "-gridview4",
+                            isNavigator: false,
+                            model: myModel.BusinessTravelAttLine,
+                            models: self.BusinessTravel.BusinessTravelAttLines,
+                        });
+
                     }
 
                     /*-------------------------------------------------------------*/
@@ -119,7 +130,8 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                         var State1 = self.BusinessTravelLineGridView1.loading();
                         var State2 = self.BusinessTravelLineGridView2.loading();
                         var State3 = self.BusinessTravelLineGridView3.loading();
-                        if (flagData() === true && State === false && State1 === false && State2 === false && State3 === false) {
+                        var State4 = self.BusinessTravelLineGridView4.loading();
+                        if (flagData() === true && State === false && State1 === false && State2 === false && State3 === false && State4 === false) {
                             if (self.BusinessTravel.Canceled() === "Yes"//单据已取消
                                 || self.BusinessTravel.DocStatus() === "Close"//单据已关闭
                             ) {
@@ -440,6 +452,10 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                     DeleteDataList3.forEach(function (line) {
                         self.BusinessTravel.BusinessTravelDividingLines().push(line);
                     });
+                    DeleteDataList4.forEach(function (line) {
+                        self.BusinessTravel.BusinessTravelAttLines().push(line);
+                    });
+
 
                     Common.Utilities.ajax("api/BusinessTravel/Save", ko.toJSON(self.BusinessTravel),
                         //执行成功
@@ -457,6 +473,11 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
+                                DeleteDataList = [];
+                                DeleteDataList1 = [];
+                                DeleteDataList2 = [];
+                                DeleteDataList3 = [];
+                                DeleteDataList4 = [];
                                 app.loading(false);
                             }
                             else {
@@ -939,6 +960,58 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                     }
                 }
 
+                //gridview(文件管理)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList4 = [];
+
+                    //添加行
+                    self.newLineEvent4 = function (obj, files) {
+                        try {
+                            self.BusinessTravelRequestLineGridView4.addRow({
+                                DocEntry: self.BusinessTravel.DocEntry(),
+                                CompanyId: "seajet",
+                                LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravel.BusinessTravelAttLines().concat(DeleteDataList4)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.BusinessTravel.BusinessTravelAttLines().concat(DeleteDataList4)),
+                                UploadDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                                UploadUserId: app.user.userId(),
+                                UploadUser: app.user.userName(),
+                                Imgs: "",
+                                ImgName: "",
+                                UIStatus: "New",
+                                ObjectType: "BusinessTravel"
+                            });
+                            if (self.BusinessTravel.UIStatus() === "Original")
+                                self.BusinessTravel.UIStatus("Modify");
+                            self.isSave(true);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    self.saveAttachmentLine = function () { }
+
+                    //删除行
+                    self.deleteLineEvent4 = function () {
+                        try {
+                            var line = self.BusinessTravelLineGridView4.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList4.push(line);
+                                self.BusinessTravel.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.BusinessTravelLineGridView4.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
 
                 //上传文件
                 self.uploadComplatedEvent = function (line, fileObject) {

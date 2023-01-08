@@ -290,7 +290,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Days"); }
             set { this.SetPropertyValue<System.Decimal>("Days", value); }
         }
-        
+
         /// <summary>
         /// 出差补贴金额
         /// </summary>
@@ -300,7 +300,7 @@ namespace SmartOffice.Models
         //    get { return this.GetPropertyValue<System.Decimal>("AllowanceAmount"); }
         //    set { this.SetPropertyValue<System.Decimal>("AllowanceAmount", value); }
         //}
-        
+
         /// <summary>
         /// 标记审批中
         /// </summary>
@@ -386,7 +386,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 所属公司
+        /// 记账公司
         /// </summary>
         [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompany", ShowField = "ACName", LeftField = "InvCompanyId", RightField = "ACCode")]
         public System.String InvCompanyName
@@ -486,7 +486,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CostTypeCode"); }
             set { this.SetPropertyValue<System.String>("CostTypeCode", value); }
         }
-        
+
         /// <summary>
         /// 费用类型名称
         /// </summary>
@@ -496,7 +496,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CostTypeName"); }
             set { this.SetPropertyValue<System.String>("CostTypeName", value); }
         }
-        
+
         /// <summary>
         /// 费用类型类型
         /// </summary>
@@ -536,9 +536,9 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Attachments"); }
             set { this.SetPropertyValue<System.String>("Attachments", value); }
         }
-
+        
         /// <summary>
-        /// 财务处理日期
+        /// 付款日期
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "PayDate", DbType = typeof(DateTime))]
@@ -547,7 +547,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("PayDate"); }
             set { this.SetPropertyValue<System.DateTime?>("PayDate", value); }
         }
-
+        
         /// <summary>
         /// UI状态
         /// </summary>
@@ -623,6 +623,15 @@ namespace SmartOffice.Models
         /// </summary>
         public IBusinessTravelRequestDividingLines BusinessTravelRequestDividingLines { get { return _BusinessTravelRequestDividingLines; } }
         
+        /// <summary>
+        /// 文件管理明细集合
+        /// </summary>
+        private IBusinessTravelRequestAttLines _BusinessTravelRequestAttLines;
+        /// <summary>
+        /// 文件管理明细集合
+        /// </summary>
+        public IBusinessTravelRequestAttLines BusinessTravelRequestAttLines { get { return _BusinessTravelRequestAttLines; } }
+        
         #endregion
         /// <summary>
         /// 差旅报销申请构造函数
@@ -638,6 +647,9 @@ namespace SmartOffice.Models
             
             _BusinessTravelRequestDividingLines = new BusinessTravelRequestDividingLines(this);            
             base.SetPropertyValue<IBusinessTravelRequestDividingLines>("BusinessTravelRequestDividingLines", _BusinessTravelRequestDividingLines);
+            
+            _BusinessTravelRequestAttLines = new BusinessTravelRequestAttLines(this);            
+            base.SetPropertyValue<IBusinessTravelRequestAttLines>("BusinessTravelRequestAttLines", _BusinessTravelRequestAttLines);
             
             this.ObjectType = "BusinessTravelRequest";
         }

@@ -60,12 +60,12 @@ namespace SmartOffice.Models
         /// 出差天数
         /// </summary>
         System.Decimal  Days { get; set; }
-        
+
         ///// <summary>
         ///// 出差补贴金额
         ///// </summary>
         //System.Decimal  AllowanceAmount { get; set; }
-        
+
         /// <summary>
         /// 标记审批中
         /// </summary>
@@ -107,7 +107,7 @@ namespace SmartOffice.Models
         System.String  InvCompanyId { get; set; }
         
         /// <summary>
-        /// 所属公司
+        /// 记账公司
         /// </summary>
         System.String  InvCompanyName { get; set; }
         
@@ -180,15 +180,15 @@ namespace SmartOffice.Models
         /// 支付水单
         /// </summary>
         System.String  Attachments { get; set; }
-
+        
         /// <summary>
-        /// 财务处理日期
+        /// 付款日期
         /// </summary>
         System.DateTime? PayDate { get; set; }
-
+        
         #endregion
         #region Collection
-
+		
         /// <summary>
         /// 差旅费申请明细集合
         /// </summary>
@@ -203,6 +203,11 @@ namespace SmartOffice.Models
         /// 差旅费报销分摊指定明细集合
         /// </summary>
         IBusinessTravelRequestDividingLines BusinessTravelRequestDividingLines { get; }
+		
+        /// <summary>
+        /// 文件管理明细集合
+        /// </summary>
+        IBusinessTravelRequestAttLines BusinessTravelRequestAttLines { get; }
 		
         #endregion
     }

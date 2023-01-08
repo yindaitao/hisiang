@@ -40,6 +40,8 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
             self.PaymentLineGridView2 = new MagicBox.GridView();
             //列表3【分摊明细】
             self.PaymentLineGridView = new MagicBox.GridView();
+            //列表【文件管理】
+            self.PaymentLineGridView3 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
@@ -90,6 +92,16 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             models: self.Payment.PaymentDividingLines,
                         });
 
+
+                        //gridView3 初始化【文件管理】
+                        self.PaymentLineGridView3.initializer({
+                            objectName: "PaymentLineGridView3",
+                            tableId: self.modelId + "-gridview3",
+                            isNavigator: false,
+                            model: myModel.PaymentAttLine,
+                            models: self.Payment.PaymentAttLines,
+                        });
+
                     }
 
                     /*-------------------------------------------------------------*/
@@ -102,7 +114,8 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                     ko.computed(function () {
                         var State = self.PaymentLineGridView.loading();
                         var State2 = self.PaymentLineGridView2.loading();
-                        if (flagData() === true && State === false && State2 === false) {
+                        var State3 = self.PaymentLineGridView3.loading();
+                        if (flagData() === true && State === false && State2 === false && State3 === false) {
                             if (self.Payment.Canceled() === "Yes"//单据已取消
                                 || self.Payment.DocStatus() === "Close"//单据已关闭
                             ) {
@@ -466,6 +479,10 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         self.Payment.PaymentDividingLines().push(line);
                     });
 
+                    DeleteDataList4.forEach(function (line) {
+                        self.Payment.PaymentAttLines().push(line);
+                    });
+
                     Common.Utilities.ajax("api/Payment/Save", ko.toJSON(self.Payment),
                         //执行成功
                         function (response) {
@@ -482,6 +499,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
+                                DeleteDataList4 = [];
                                 app.loading(false);
                             }
                             else {
@@ -686,6 +704,59 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         }
                     }
 
+                }
+
+                //gridview(文件管理)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList4 = [];
+
+                    //添加行
+                    self.newLineEvent4 = function (obj, files) {
+                        try {
+                            self.PaymentLineGridView3.addRow({
+                                DocEntry: self.Payment.DocEntry(),
+                                CompanyId: "seajet",
+                                LineNum: Common.Utilities.GetNextLineNum(self.Payment.PaymentAttLines().concat(DeleteDataList4)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Payment.PaymentAttLines().concat(DeleteDataList4)),
+                                UploadDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                                UploadUserId: app.user.userId(),
+                                UploadUser: app.user.userName(),
+                                Imgs: "",
+                                ImgName: "",
+                                UIStatus: "New",
+                                ObjectType: "Payment"
+                            });
+                            if (self.Payment.UIStatus() === "Original")
+                                self.Payment.UIStatus("Modify");
+                            self.isSave(true);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    self.saveAttachmentLine = function () { }
+
+                    //删除行
+                    self.deleteLineEvent4 = function () {
+                        try {
+                            var line = self.PaymentLineGridView3.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList4.push(line);
+                                self.Payment.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.PaymentLineGridView3.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
                 }
 
 
