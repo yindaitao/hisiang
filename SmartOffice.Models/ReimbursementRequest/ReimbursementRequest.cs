@@ -447,7 +447,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentPrepay"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentPrepay", value); }
         }
-
+        
         /// <summary>
         /// 是否冲收款
         /// </summary>
@@ -458,7 +458,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentCollect"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentCollect", value); }
         }
-
+        
         /// <summary>
         /// 报销金额
         /// </summary>
@@ -725,6 +725,15 @@ namespace SmartOffice.Models
         /// </summary>
         public IReimbursementRequestDividingLines ReimbursementRequestDividingLines { get { return _ReimbursementRequestDividingLines; } }
         
+        /// <summary>
+        /// 文件管理明细集合
+        /// </summary>
+        private IReimbursementRequestAttLines _ReimbursementRequestAttLines;
+        /// <summary>
+        /// 文件管理明细集合
+        /// </summary>
+        public IReimbursementRequestAttLines ReimbursementRequestAttLines { get { return _ReimbursementRequestAttLines; } }
+        
         #endregion
         /// <summary>
         /// 报销申请构造函数
@@ -746,6 +755,9 @@ namespace SmartOffice.Models
             
             _ReimbursementRequestDividingLines = new ReimbursementRequestDividingLines(this);            
             base.SetPropertyValue<IReimbursementRequestDividingLines>("ReimbursementRequestDividingLines", _ReimbursementRequestDividingLines);
+            
+            _ReimbursementRequestAttLines = new ReimbursementRequestAttLines(this);            
+            base.SetPropertyValue<IReimbursementRequestAttLines>("ReimbursementRequestAttLines", _ReimbursementRequestAttLines);
             
             this.ObjectType = "ReimbursementRequest";
         }

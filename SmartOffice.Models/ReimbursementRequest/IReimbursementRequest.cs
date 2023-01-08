@@ -135,12 +135,12 @@ namespace SmartOffice.Models
         /// 是否冲预付款
         /// </summary>
         Enumerator.emYesOrNo  IsRepaymentPrepay { get; set; }
-
+        
         /// <summary>
         /// 是否冲收款
         /// </summary>
         Enumerator.emYesOrNo IsRepaymentCollect { get; set; }
-
+        
         /// <summary>
         /// 报销金额
         /// </summary>
@@ -253,6 +253,11 @@ namespace SmartOffice.Models
         /// 普通报销分摊指定明细集合
         /// </summary>
         IReimbursementRequestDividingLines ReimbursementRequestDividingLines { get; }
+		
+        /// <summary>
+        /// 文件管理明细集合
+        /// </summary>
+        IReimbursementRequestAttLines ReimbursementRequestAttLines { get; }
 		
         #endregion
     }

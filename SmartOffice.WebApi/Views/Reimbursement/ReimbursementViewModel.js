@@ -44,6 +44,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
             self.ReimbursementLineGridView4 = new MagicBox.GridView();
             //列表5【冲收款子表】
             self.ReimbursementLineGridView5 = new MagicBox.GridView();
+            //列表【文件管理】
+            self.ReimbursementLineGridView6 = new MagicBox.GridView();
+
 
             //借款余额
             self.borrowBalance = ko.observable(0);
@@ -133,6 +136,16 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             models: self.Reimbursement.ReimbursementCollectionLines,
                         });
 
+                        //gridView6 初始化【文件管理】
+                        self.ReimbursementLineGridView6.initializer({
+                            objectName: "ReimbursementLineGridView6",
+                            tableId: self.modelId + "-gridview6",
+                            isNavigator: false,
+                            model: myModel.ReimbursementAttLine,
+                            models: self.Reimbursement.ReimbursementAttLines,
+                        });
+
+
                     }
 
                     /*-------------------------------------------------------------*/
@@ -148,8 +161,10 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                         var State3 = self.ReimbursementLineGridView3.loading();
                         var State4 = self.ReimbursementLineGridView4.loading();
                         var State5 = self.ReimbursementLineGridView5.loading();
+                        var State6 = self.ReimbursementLineGridView6.loading();
+
                         if (flagData() === true && State === false && State2 === false && State3 === false
-                            && State4 === false && State5 === false) {
+                            && State4 === false && State5 === false && State6 === false) {
                             if (self.Reimbursement.Canceled() === "Yes"//单据已取消
                                 || self.Reimbursement.DocStatus() === "Close"//单据已关闭
                                 || self.Reimbursement.IsJE() === 'Yes' //已记账
@@ -619,6 +634,10 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                     DeleteDataList3.forEach(function (line) {
                         self.Reimbursement.ReimbursementDividingLines().push(line);
                     });
+                    DeleteDataList6.forEach(function (line) {
+                        self.Reimbursement.ReimbursementAttLines().push(line);
+                    });
+
 
                     Common.Utilities.ajax("api/Reimbursement/Save", ko.toJSON(self.Reimbursement),
                         //执行成功
@@ -1155,6 +1174,59 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 BaseForm: 'Collection',
                             };
                             Common.Utilities.show(args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+                //gridview(文件管理)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList6 = [];
+
+                    //添加行
+                    self.newLineEvent6 = function (obj, files) {
+                        try {
+                            self.ReimbursementLineGridView6.addRow({
+                                DocEntry: self.Reimbursement.DocEntry(),
+                                CompanyId: "seajet",
+                                LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementAttLines().concat(DeleteDataList6)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementAttLines().concat(DeleteDataList6)),
+                                UploadDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                                UploadUserId: app.user.userId(),
+                                UploadUser: app.user.userName(),
+                                Imgs: "",
+                                ImgName: "",
+                                UIStatus: "New",
+                                ObjectType: "Reimbursement"
+                            });
+                            if (self.Reimbursement.UIStatus() === "Original")
+                                self.Reimbursement.UIStatus("Modify");
+                            self.isSave(true);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    self.saveAttachmentLine = function () { }
+
+                    //删除行
+                    self.deleteLineEvent6 = function () {
+                        try {
+                            var line = self.ReimbursementLineGridView6.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList6.push(line);
+                                self.Reimbursement.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.ReimbursementLineGridView6.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }

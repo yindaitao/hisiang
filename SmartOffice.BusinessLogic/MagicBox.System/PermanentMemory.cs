@@ -172,6 +172,16 @@ namespace MagicBox.BusinessLogic
                                         newItem.EmployeeId = item.EmployeeId;
                                         newItem.DocDate = item.DocDate;
                                     }
+                                    foreach (var attLine in request.ReimbursementRequestAttLines)
+                                    {
+                                        var newAttLine = newObj.ReimbursementAttLines.New();
+                                        newAttLine.LineNum = attLine.LineNum;
+                                        newAttLine.Remarks = attLine.Remarks;
+                                        newAttLine.ImgName = attLine.ImgName;
+                                        newAttLine.Imgs = attLine.Imgs;
+                                        newAttLine.UploadUserId = attLine.UploadUserId;
+                                        newAttLine.UploadDate = attLine.UploadDate;
+                                    }
                                     var result = parser.Save<IReimbursement>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                     break;

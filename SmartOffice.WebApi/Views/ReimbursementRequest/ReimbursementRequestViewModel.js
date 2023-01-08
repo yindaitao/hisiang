@@ -49,6 +49,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
             self.ReimbursementRequestLineGridView4 = new MagicBox.GridView();
             //列表4【冲收款子表】
             self.ReimbursementRequestLineGridView5 = new MagicBox.GridView();
+            //列表【文件管理】
+            self.ReimbursementRequestLineGridView6 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
@@ -138,6 +140,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             isNavigator: false,
                             model: myModel.ReimbursementRequestCollectionLine,
                             models: self.ReimbursementRequest.ReimbursementRequestCollectionLines,
+                        });
+
+                        //gridView6 初始化【文件管理】
+                        self.ReimbursementRequestLineGridView6.initializer({
+                            objectName: "ReimbursementRequestLineGridView6",
+                            tableId: self.modelId + "-gridview6",
+                            isNavigator: false,
+                            model: myModel.ReimbursementRequestAttLine,
+                            models: self.ReimbursementRequest.ReimbursementRequestAttLines,
                         });
 
                     }
@@ -278,8 +289,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         var State3 = self.ReimbursementRequestLineGridView3.loading();
                         var State4 = self.ReimbursementRequestLineGridView4.loading();
                         var State5 = self.ReimbursementRequestLineGridView5.loading();
+                        var State6 = self.ReimbursementRequestLineGridView6.loading();
                         if (flagData() === true && borrowBalanceflagData() === true && prepayBalanceflagData() === true && State === false && State2 === false
-                            && State3 === false && State4 === false && State5 === false) {
+                            && State3 === false && State4 === false && State5 === false && State6 === false) {
                             if ((self.ReimbursementRequest.Canceled() === "Yes"//单据已取消
                                 || self.ReimbursementRequest.DocStatus() === "Close"//单据已关闭
                                 //|| self.ReimbursementRequest.FinalState() === 'Finish'//单据完结
@@ -893,6 +905,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     DeleteDataList5.forEach(function (line) {
                         self.ReimbursementRequest.ReimbursementRequestCollectionLines().push(line);
                     });
+                    DeleteDataList6.forEach(function (line) {
+                        self.ReimbursementRequest.ReimbursementRequestAttLines().push(line);
+                    });
 
                     var saveUrl = "";
                     if (self.baseFrom() === "approveNote") {
@@ -925,6 +940,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 DeleteDataList3 = [];
                                 DeleteDataList4 = [];
                                 DeleteDataList5 = [];
+                                DeleteDataList6 = [];
                                 self.selectedList = ko.observableArray();
                                 app.loading(false);
                             }
@@ -1614,7 +1630,58 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                 }
 
+                //gridview(文件管理)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList6 = [];
 
+                    //添加行
+                    self.newLineEvent6 = function (obj, files) {
+                        try {
+                            self.ReimbursementRequestLineGridView6.addRow({
+                                DocEntry: self.ReimbursementRequest.DocEntry(),
+                                CompanyId: "seajet",
+                                LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestAttLines().concat(DeleteDataList6)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestAttLines().concat(DeleteDataList6)),
+                                UploadDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                                UploadUserId: app.user.userId(),
+                                UploadUser: app.user.userName(),
+                                Imgs: "",
+                                ImgName: "",
+                                UIStatus: "New",
+                                ObjectType: "ReimbursementRequest"
+                            });
+                            if (self.ReimbursementRequest.UIStatus() === "Original")
+                                self.ReimbursementRequest.UIStatus("Modify");
+                            self.isSave(true);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    self.saveAttachmentLine = function () { }
+
+                    //删除行
+                    self.deleteLineEvent6 = function () {
+                        try {
+                            var line = self.ReimbursementRequestLineGridView6.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList6.push(line);
+                                self.ReimbursementRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.ReimbursementRequestLineGridView6.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
 
                 //审批过程
                 self.approveProcessEvent = function () {
