@@ -19,7 +19,7 @@ define([], function () {
 		
 
 		//借款冲销明细
-		myModel.WriteOffForBorrow = function (entity) {
+		myModel.WriteOffForAccountsPayable = function (entity) {
 			var self = this;		
 			
 			self.Status = ko.observable(false);
@@ -161,11 +161,11 @@ define([], function () {
 			}, self.InvOrganizationCode);
 			
 			//借款单号
-			self.BorrowEntry = ko.observable(entity.BorrowEntry);
-			self.BorrowEntry.subscribe(function (oldValue) {
+			self.AccountsPayableEntry = ko.observable(entity.AccountsPayableEntry);
+			self.AccountsPayableEntry.subscribe(function (oldValue) {
 				//todo
-			}, self.BorrowEntry, "beforeChange");
-			self.BorrowEntry.subscribe(function (newValue) {
+			}, self.AccountsPayableEntry, "beforeChange");
+			self.AccountsPayableEntry.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -173,22 +173,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BorrowEntry);
-			
-			//借款申请单号
-			self.BorrowRequestEntry = ko.observable(entity.BorrowRequestEntry);
-			self.BorrowRequestEntry.subscribe(function (oldValue) {
-				//todo
-			}, self.BorrowRequestEntry, "beforeChange");
-			self.BorrowRequestEntry.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.BorrowRequestEntry);
+			}, self.AccountsPayableEntry);
 			
 			//还款金额
 			self.Amount = ko.observable(entity.Amount);
