@@ -85,7 +85,13 @@ namespace SmartOffice.Models
         /// 支付方式
         /// </summary>
         Enumerator.emPayType PayType { get; set; }
-        
+
+
+        /// <summary>
+        /// 是否冲应付款
+        /// </summary>
+        Enumerator.emYesOrNo IsRepaymentAccountsPayable { get; set; }
+
         /// <summary>
         /// 是否冲借款
         /// </summary>
@@ -273,7 +279,14 @@ namespace SmartOffice.Models
         /// 文件管理明细集合
         /// </summary>
         IBusinessTravelAttLines BusinessTravelAttLines { get; }
-		
+
+
+        /// <summary>
+        /// 差旅报销冲销借款明细集合
+        /// </summary>
+        IBusinessTravelAccountsPayableLines BusinessTravelAccountsPayableLines { get; }
+
+
         #endregion
     }
 }

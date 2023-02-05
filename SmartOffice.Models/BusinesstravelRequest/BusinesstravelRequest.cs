@@ -321,8 +321,20 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<Enumerator.emPayType>("PayType"); }
             set { this.SetPropertyValue<Enumerator.emPayType>("PayType", value); }
+
         }
-        
+
+        /// <summary>
+        /// 是否冲应付款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRepaymentAccountsPayable", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsRepaymentAccountsPayable
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentAccountsPayable"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentAccountsPayable", value); }
+        }
+
         /// <summary>
         /// 是否冲借款
         /// </summary>
@@ -631,7 +643,16 @@ namespace SmartOffice.Models
         /// 文件管理明细集合
         /// </summary>
         public IBusinessTravelRequestAttLines BusinessTravelRequestAttLines { get { return _BusinessTravelRequestAttLines; } }
-        
+
+        /// <summary>
+        /// 差旅费报销冲销借款明细集合
+        /// </summary>
+        private IBusinessTravelRequestAccountsPayableLines _BusinessTravelRequestAccountsPayableLines;
+        /// <summary>
+        /// 差旅费报销冲销借款明细集合
+        /// </summary>
+        public IBusinessTravelRequestAccountsPayableLines BusinessTravelRequestAccountsPayableLines { get { return _BusinessTravelRequestAccountsPayableLines; } }
+
         #endregion
         /// <summary>
         /// 差旅报销申请构造函数
@@ -650,7 +671,10 @@ namespace SmartOffice.Models
             
             _BusinessTravelRequestAttLines = new BusinessTravelRequestAttLines(this);            
             base.SetPropertyValue<IBusinessTravelRequestAttLines>("BusinessTravelRequestAttLines", _BusinessTravelRequestAttLines);
-            
+
+            _BusinessTravelRequestAccountsPayableLines = new BusinessTravelRequestAccountsPayableLines(this);
+            base.SetPropertyValue<IBusinessTravelRequestAccountsPayableLines>("BusinessTravelRequestAccountsPayableLines", _BusinessTravelRequestAccountsPayableLines);
+
             this.ObjectType = "BusinessTravelRequest";
         }
     }

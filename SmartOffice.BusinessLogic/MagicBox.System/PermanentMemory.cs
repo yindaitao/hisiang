@@ -241,6 +241,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.EmployeePersonId = request.EmployeePersonId;
                                     newObj.PayType = request.PayType;
                                     newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
+                                    newObj.IsRepaymentAccountsPayable = request.IsRepaymentAccountsPayable;
                                     newObj.ReimbursementAmount = request.ReimbursementAmount;
                                     newObj.WriteOffAmount = request.WriteOffAmount;
                                     newObj.Amount = request.Amount;
@@ -317,6 +318,18 @@ namespace MagicBox.BusinessLogic
                                         newAttLine.Imgs = attLine.Imgs;
                                         newAttLine.UploadUserId = attLine.UploadUserId;
                                         newAttLine.UploadDate = attLine.UploadDate;
+                                    }
+
+                                    //冲销明细----应付款
+                                    foreach (var item in request.BusinessTravelRequestAccountsPayableLines)
+                                    {
+                                        var newItem = newObj.BusinessTravelAccountsPayableLines.New();
+                                        newItem.LineNum = item.LineNum;
+                                        newItem.Remarks = item.Remarks;
+                                        newItem.Amount = item.Amount;
+                                        newItem.OpenAmount = item.OpenAmount;
+                                        newItem.BaseType = item.BaseType;
+                                        newItem.BaseEntry = item.BaseEntry;
                                     }
                                     var result = parser.Save<IBusinessTravel>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);

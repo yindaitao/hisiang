@@ -556,6 +556,30 @@ namespace SmartOffice.BusinessLogic
                                     BT.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                                     BT.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                     BT.FinalState = Enumerator.emFinalState.Finish;
+
+                                    #region 有冲销应付款，重新计算应付余额情况
+                                    if (BT.IsRepaymentAccountsPayable == Enumerator.emYesOrNo.Yes)
+                                    {
+                                        foreach (var item in BT.BusinessTravelAccountsPayableLines)
+                                        {
+                                            #region 应付款单回写
+                                            var accEntity = GetAccountsPayableInfo(item.BaseEntry, parser);
+                                            accEntity.OpenAmount -= item.Amount;
+                                            if (accEntity.OpenAmount < 0)
+                                            {
+                                                throw new Exception("本次冲销金额大于未清余额，请检查");
+                                            }
+                                            if (accEntity.OpenAmount == 0)
+                                            {
+                                                accEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                                accEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                            }
+                                            var _retSaveAcc = parser.Save<IAccountsPayable>(accEntity);
+                                            if (_retSaveAcc.ResultFlag == false) throw new Exception("错误:" + _retSaveAcc.ResultMessage);
+                                            #endregion
+                                        }
+                                    }
+                                    #endregion
                                     var saveBT = parser.Save<BusinessTravel>(BT);
                                     if (saveBT.ResultFlag == false) { throw new Exception("错误:" + saveBT.ResultMessage); }
                                     //回写对应申请单据

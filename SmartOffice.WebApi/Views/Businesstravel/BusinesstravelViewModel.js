@@ -44,9 +44,13 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
             self.BusinessTravelLineGridView3 = new MagicBox.GridView();
             //列表【文件管理】
             self.BusinessTravelLineGridView4 = new MagicBox.GridView();
+            //列表5【冲应付明细】
+            self.BusinessTravelLineGridView5 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
+            //应付款余额
+            self.accountsPayableBalance = ko.observable(0);
 
             //合计计算
             self.sum = {
@@ -61,10 +65,15 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                 //冲销明细
                 writeOffBorrowTotal: ko.observable(0),
                 //还款金额
-                writeOffAmountTotal: ko.observable(0)
+                writeOffAmountTotal: ko.observable(0),
+                //冲应付明细---应付款
+                writeOffAccountsPayable: ko.observable(0),
+                writeOffAccountsPayableTotal: ko.observable(0)
             }
 
             var flagData = ko.observable(false);
+            var borrowBalanceflagData = ko.observable(false);
+            var accountsPayableBalanceflagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -117,6 +126,14 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                             models: self.BusinessTravel.BusinessTravelAttLines,
                         });
 
+                        //gridView5 初始化【冲应付明细】
+                        self.BusinessTravelLineGridView5.initializer({
+                            objectName: "BusinessTravelLineGridView5",
+                            tableId: self.modelId + "-gridview5",
+                            isNavigator: false,
+                            model: myModel.BusinessTravelAccountsPayableLine,
+                            models: self.BusinessTravel.BusinessTravelAccountsPayableLines,
+                        });
                     }
 
                     /*-------------------------------------------------------------*/
@@ -131,7 +148,8 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                         var State2 = self.BusinessTravelLineGridView2.loading();
                         var State3 = self.BusinessTravelLineGridView3.loading();
                         var State4 = self.BusinessTravelLineGridView4.loading();
-                        if (flagData() === true && State === false && State1 === false && State2 === false && State3 === false && State4 === false) {
+                        var State5 = self.BusinessTravelLineGridView5.loading();
+                        if (flagData() === true && State === false && State1 === false && State2 === false && State3 === false && State4 === false && State5 === false) {
                             if (self.BusinessTravel.Canceled() === "Yes"//单据已取消
                                 || self.BusinessTravel.DocStatus() === "Close"//单据已关闭
                             ) {
@@ -171,6 +189,8 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                             self.sum.costQtyTotal(0);
                             self.sum.writeOffBorrowTotal(0);
                             self.sum.writeOffAmountTotal(0);
+                            self.sum.writeOffAccountsPayable(0);
+                            self.sum.writeOffAccountsPayableTotal(0);
 
                             //费用明细
                             for (var i in self.BusinessTravel.BusinessTravelLines()) {
@@ -222,6 +242,15 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.writeOffBorrowTotal((self.sum.writeOffBorrowTotal() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
                                     self.sum.writeOffAmountTotal((self.sum.writeOffAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                }
+                            }
+
+                            //冲应付明细
+                            for (var i in self.BusinessTravel.BusinessTravelAccountsPayableLines()) {
+                                var line = self.BusinessTravel.BusinessTravelAccountsPayableLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.writeOffAccountsPayable((self.sum.writeOffAccountsPayable() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
+                                    self.sum.writeOffAccountsPayableTotal((self.sum.writeOffAccountsPayableTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                 }
                             }
 
