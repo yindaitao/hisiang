@@ -1,0 +1,211 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">应付款单</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="AccountsPayable-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <!--ko if:AccountsPayable.Canceled()!=='Yes'-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <!-- /ko -->
+                            </div>
+                            <div class="col-sm-6 text-right">
+                                <!-- ko if:AccountsPayable.Canceled()==='Yes'-->
+                                <span class="label label-danger label-tag-lg">已作废</span>
+                                <!-- /ko -->
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row" data-bind="allDisable:OrderDisable">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">单据号</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:AccountsPayable.DocEntry,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">单据日期</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <div class="input-class">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:AccountsPayable.DocDate,bindTitle:'单据日期'"></my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">单据状态</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <div class="input-class">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emDocStatus,optionsText:'Name',optionsValue:'Code',value:AccountsPayable.DocStatus" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">应付余额</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <div class="input-class">
+                                                <input disabled class="form-control input-text input-xs" type="text" placeholder="应付余额" data-bind="value:AccountsPayable.OpenAmount,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">费用类型</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(AccountsPayable.CostTypeCode())}">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:AccountsPayable.CostTypeName
+                                                                   ,bindTitle:'费用类型'
+                                                                   ,selectEvent:selectCostTypeNameEvent.bind(AccountsPayable,AccountsPayable,null)
+                                                                   ,changedEvent:changeCostTypeNameEvent.bind(AccountsPayable,AccountsPayable)"></my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">应付金额</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <input class="form-control input-text input-xs isnumber" type="text" placeholder="应付金额"
+                                                   data-bind="value:AccountsPayable.Amount,valueUpdate:'afterkeydown'
+                                                   ,css:{requireVerification:Common.Utilities.isEmpty(AccountsPayable.Amount())}" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">所属部门</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <div class="input-class">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:AccountsPayable.InvOrganizationName
+                                                                   ,bindTitle:'所属部门'
+                                                                   ,selectEvent:selectDepartmentEvent.bind(AccountsPayable,AccountsPayable,null)
+                                                                   ,changedEvent:changeDepartmentEvent.bind(AccountsPayable,AccountsPayable)"></my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-8">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">备注</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <div class="input-class">
+                                            <textarea class="form-control input-xs" rows="4" data-bind="value:AccountsPayable.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="row" data-bind="visible:WriteOffForAccountsPayableList().length>0">
+                                <label>付款明细合计(CNY):</label><span style="color:red;" data-bind="text:sum.amount()"></span>
+                            </div>
+                            <hr />
+                            <div class="row" data-bind="visible:WriteOffForAccountsPayableList().length>0">
+                                <div id="HtmlStringTemplate-gridview" class="WriteOffForAccountsPayables-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="100">付款单据类型</th>
+                                                <th width="120">单据编号</th>
+                                                <th width="150">单据日期</th>
+                                                <th width="100">付款金额</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:WriteOffForAccountsPayableList">
+                                            <tr>
+                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                <td width="100" data-bind="text:ObjectType"></td>
+                                                <td width="120" data-bind="text:DocEntry"></td>
+                                                <td width="150" data-bind="text:CreateDate"></td>
+                                                <td width="100" data-bind="text:Amount"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:AccountsPayable.Creator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:AccountsPayable.CreateDate,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:AccountsPayable.Updator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:AccountsPayable.UpdateDate,disable:true">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

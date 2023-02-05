@@ -1,0 +1,25 @@
+﻿
+.AccountsPayableList {
+    width: 850px;
+}
+
+.AccountsPayableList-gridview {
+    height: 500px;
+}
+
+.AccountsPayable-frame {
+    width: 650px;
+}
+
+.AccountsPayableLines-gridview {
+    height: 150px;
+}
+
+.AccountsPayableStatements-gridview {
+    height: 150px;
+}
+
+.AccountsPayableImage {
+    height: 92px !important;
+    width: 92px !important;
+}

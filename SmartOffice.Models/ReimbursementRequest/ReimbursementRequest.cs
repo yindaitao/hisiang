@@ -425,7 +425,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emPayType>("PayType"); }
             set { this.SetPropertyValue<Enumerator.emPayType>("PayType", value); }
         }
-        
+
+        /// <summary>
+        /// 是否冲应付款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRepaymentAccountsPayable", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsRepaymentAccountsPayable
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentAccountsPayable"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentAccountsPayable", value); }
+        }
+
         /// <summary>
         /// 是否冲借款
         /// </summary>
@@ -733,7 +744,17 @@ namespace SmartOffice.Models
         /// 文件管理明细集合
         /// </summary>
         public IReimbursementRequestAttLines ReimbursementRequestAttLines { get { return _ReimbursementRequestAttLines; } }
-        
+
+        /// <summary>
+        /// 普通报销冲应付款明细集合
+        /// </summary>
+        private IReimbursementRequestAccountsPayableLines _ReimbursementRequestAccountsPayableLines;
+        /// <summary>
+        /// 普通报销冲应付款明细集合
+        /// </summary>
+        public IReimbursementRequestAccountsPayableLines ReimbursementRequestAccountsPayableLines { get { return _ReimbursementRequestAccountsPayableLines; } }
+
+
         #endregion
         /// <summary>
         /// 报销申请构造函数
@@ -758,7 +779,11 @@ namespace SmartOffice.Models
             
             _ReimbursementRequestAttLines = new ReimbursementRequestAttLines(this);            
             base.SetPropertyValue<IReimbursementRequestAttLines>("ReimbursementRequestAttLines", _ReimbursementRequestAttLines);
-            
+
+            _ReimbursementRequestAccountsPayableLines = new ReimbursementRequestAccountsPayableLines(this);
+            base.SetPropertyValue<IReimbursementRequestAccountsPayableLines>("ReimbursementRequestAccountsPayableLines", _ReimbursementRequestAccountsPayableLines);
+
+
             this.ObjectType = "ReimbursementRequest";
         }
     }

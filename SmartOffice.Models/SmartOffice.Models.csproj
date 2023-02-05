@@ -76,6 +76,8 @@
     <Compile Include="AccountingCompany\IAccountingCompany.cs" />
     <Compile Include="AccountingCompany\IAccountingCompanyPaymentTypeLine.cs" />
     <Compile Include="AccountingCompany\IAccountingCompanyPaymentTypeLines.cs" />
+    <Compile Include="AccountsPayable\AccountsPayable.cs" />
+    <Compile Include="AccountsPayable\IAccountsPayable.cs" />
     <Compile Include="Area\Area.cs" />
     <Compile Include="Area\IArea.cs" />
     <Compile Include="AttendanceRecord\AttendanceRecord.cs" />
@@ -500,6 +502,8 @@
     <Compile Include="RecruitRequest\IRecruitRequest.cs" />
     <Compile Include="RecruitRequest\RecruitRequest.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequest.cs" />
+    <Compile Include="ReimbursementRequest\IReimbursementRequestAccountsPayableLine.cs" />
+    <Compile Include="ReimbursementRequest\IReimbursementRequestAccountsPayableLines.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestAttLine.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestAttLines.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestCollectionLine.cs" />
@@ -513,6 +517,8 @@
     <Compile Include="ReimbursementRequest\IReimbursementRequestRepaymentLine.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestRepaymentLines.cs" />
     <Compile Include="ReimbursementRequest\ReimbursementRequest.cs" />
+    <Compile Include="ReimbursementRequest\ReimbursementRequestAccountsPayableLine.cs" />
+    <Compile Include="ReimbursementRequest\ReimbursementRequestAccountsPayableLines.cs" />
     <Compile Include="ReimbursementRequest\ReimbursementRequestAttLine.cs" />
     <Compile Include="ReimbursementRequest\ReimbursementRequestAttLines.cs" />
     <Compile Include="ReimbursementRequest\ReimbursementRequestCollectionLine.cs" />
@@ -528,6 +534,8 @@
     <Compile Include="ReimbursementType\IReimbursementType.cs" />
     <Compile Include="ReimbursementType\ReimbursementType.cs" />
     <Compile Include="Reimbursement\IReimbursement.cs" />
+    <Compile Include="Reimbursement\IReimbursementAccountsPayableLine.cs" />
+    <Compile Include="Reimbursement\IReimbursementAccountsPayableLines.cs" />
     <Compile Include="Reimbursement\IReimbursementAttLine.cs" />
     <Compile Include="Reimbursement\IReimbursementAttLines.cs" />
     <Compile Include="Reimbursement\IReimbursementCollectionLine.cs" />
@@ -541,6 +549,8 @@
     <Compile Include="Reimbursement\IReimbursementRepaymentLine.cs" />
     <Compile Include="Reimbursement\IReimbursementRepaymentLines.cs" />
     <Compile Include="Reimbursement\Reimbursement.cs" />
+    <Compile Include="Reimbursement\ReimbursementAccountsPayableLine.cs" />
+    <Compile Include="Reimbursement\ReimbursementAccountsPayableLines.cs" />
     <Compile Include="Reimbursement\ReimbursementAttLine.cs" />
     <Compile Include="Reimbursement\ReimbursementAttLines.cs" />
     <Compile Include="Reimbursement\ReimbursementCollectionLine.cs" />
@@ -691,6 +701,8 @@
     <Compile Include="WorkReport\WorkReport.cs" />
     <Compile Include="WorkReport\WorkReportLine.cs" />
     <Compile Include="WorkReport\WorkReportLines.cs" />
+    <Compile Include="WriteOffForAccountsPayable\IWriteOffForAccountsPayable.cs" />
+    <Compile Include="WriteOffForAccountsPayable\WriteOffForAccountsPayable.cs" />
     <Compile Include="WriteOffForBorrow\IWriteOffForBorrow.cs" />
     <Compile Include="WriteOffForBorrow\WriteOffForBorrow.cs" />
     <Compile Include="WriteOffForCollection\IWriteOffForCollection.cs" />

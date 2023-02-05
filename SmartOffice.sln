@@ -90,6 +90,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26A07B-431F-4FB6-965C-E97791938F66}"
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\Finance\AccountingCompany.xml = DataStructures\Finance\AccountingCompany.xml
+		DataStructures\Finance\AccountsPayable.xml = DataStructures\Finance\AccountsPayable.xml
 		DataStructures\Finance\Bank.xml = DataStructures\Finance\Bank.xml
 		DataStructures\Finance\BankAccount.xml = DataStructures\Finance\BankAccount.xml
 		DataStructures\Finance\BD_AcctPeriod.xml = DataStructures\Finance\BD_AcctPeriod.xml
@@ -174,6 +175,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF
 		DataStructures\Finance\V_FI_JournalEntry.xml = DataStructures\Finance\V_FI_JournalEntry.xml
 		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
 		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
+		DataStructures\Views\WriteOffForAccountsPayable.xml = DataStructures\Views\WriteOffForAccountsPayable.xml
 		DataStructures\Views\WriteOffForBorrow.sql = DataStructures\Views\WriteOffForBorrow.sql
 		DataStructures\Views\WriteOffForBorrow.xml = DataStructures\Views\WriteOffForBorrow.xml
 	EndProjectSection

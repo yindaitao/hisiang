@@ -84,6 +84,7 @@
         FI_FinModelListViewModel: "Views/FI_FinModel/FI_FinModelListViewModel",
         FI_PrjItemListViewModel: "Views/FI_PrjItem/FI_PrjItemListViewModel",
         CashListViewModel: "Views/Cash/CashListViewModel",
+        AccountsPayableListViewModel: "Views/AccountsPayable/AccountsPayableListViewModel",
     }
 });
 define([
@@ -169,6 +170,7 @@ define([
     'FI_FinModelListViewModel',
     'FI_PrjItemListViewModel',
     'CashListViewModel',
+    'AccountsPayableListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -252,7 +254,8 @@ define([
     FI_AccoListViewModel,
     FI_FinModelListViewModel,
     FI_PrjItemListViewModel,
-    CashListViewModel
+    CashListViewModel,
+    AccountsPayableListViewModel
 ) {
     return new function () {
         var self = this;
@@ -1294,6 +1297,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/BankAccount/BankAccount.html",
                         factory: BankAccount,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "AccountsPayableList":
+                    //应付款单
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/AccountsPayable/AccountsPayableList.html",
+                        factory: AccountsPayableListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

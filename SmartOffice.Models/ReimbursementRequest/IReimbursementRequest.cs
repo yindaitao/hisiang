@@ -125,7 +125,12 @@ namespace SmartOffice.Models
         /// 支付方式
         /// </summary>
         Enumerator.emPayType  PayType { get; set; }
-        
+
+        /// <summary>
+        /// 是否冲应付款
+        /// </summary>
+        Enumerator.emYesOrNo IsRepaymentAccountsPayable { get; set; }
+
         /// <summary>
         /// 是否冲借款
         /// </summary>
@@ -258,7 +263,12 @@ namespace SmartOffice.Models
         /// 文件管理明细集合
         /// </summary>
         IReimbursementRequestAttLines ReimbursementRequestAttLines { get; }
-		
+
+        /// <summary>
+        /// 普通报销冲应付款明细集合
+        /// </summary>
+        IReimbursementRequestAccountsPayableLines ReimbursementRequestAccountsPayableLines { get; }
+
         #endregion
     }
 }

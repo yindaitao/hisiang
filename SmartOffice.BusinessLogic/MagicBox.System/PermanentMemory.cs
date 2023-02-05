@@ -77,6 +77,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
                                     newObj.IsRepaymentPrepay = request.IsRepaymentPrepay;
                                     newObj.IsRepaymentCollect = request.IsRepaymentCollect;
+                                    newObj.IsRepaymentAccountsPayable = request.IsRepaymentAccountsPayable;
                                     newObj.ReimbursementAmount = request.ReimbursementAmount;
                                     newObj.OpenReimbursementAmount = newObj.ReimbursementAmount;
                                     newObj.WriteOffAmount = request.WriteOffAmount;
@@ -126,6 +127,17 @@ namespace MagicBox.BusinessLogic
                                         newLine.InvoiceCode = oldLine.InvoiceCode;
                                         newLine.AmountBeforeVat = oldLine.AmountBeforeVat;
                                         newLine.AmountVat = oldLine.AmountVat;
+                                    }
+                                    //冲销明细----应付款
+                                    foreach (var item in request.ReimbursementRequestAccountsPayableLines)
+                                    {
+                                        var newItem = newObj.ReimbursementAccountsPayableLines.New();
+                                        newItem.LineNum = item.LineNum;
+                                        newItem.Remarks = item.Remarks;
+                                        newItem.Amount = item.Amount;
+                                        newItem.OpenAmount = item.OpenAmount;
+                                        newItem.BaseType = item.BaseType;
+                                        newItem.BaseEntry = item.BaseEntry;
                                     }
                                     //冲销明细----借款
                                     foreach (var item in request.ReimbursementRequestRepaymentLines)

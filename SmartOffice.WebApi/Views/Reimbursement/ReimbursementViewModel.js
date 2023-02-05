@@ -46,6 +46,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
             self.ReimbursementLineGridView5 = new MagicBox.GridView();
             //列表【文件管理】
             self.ReimbursementLineGridView6 = new MagicBox.GridView();
+            //列表7【冲应付明细】
+            self.ReimbursementLineGridView7 = new MagicBox.GridView();
 
 
             //借款余额
@@ -54,6 +56,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
             self.prepayBalance = ko.observable(0);
             //收款余额
             self.collectBalance = ko.observable(0);
+            //应付款余额
+            self.accountsPayableBalance = ko.observable(0);
 
             self.isWaitInvoiceUploadFlag = ko.observable(false);
 
@@ -80,7 +84,10 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                 writeOffPrepaymentTotal: ko.observable(0),
                 //冲销明细---收款
                 writeOffCollection: ko.observable(0),
-                writeOffCollectionTotal: ko.observable(0)
+                writeOffCollectionTotal: ko.observable(0),
+                //冲应付明细---应付款
+                writeOffAccountsPayable: ko.observable(0),
+                writeOffAccountsPayableTotal: ko.observable(0)
             }
 
             var flagData = ko.observable(false);
@@ -145,6 +152,14 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             models: self.Reimbursement.ReimbursementAttLines,
                         });
 
+                        //gridView7 初始化【冲应付明细】
+                        self.ReimbursementLineGridView7.initializer({
+                            objectName: "ReimbursementLineGridView7",
+                            tableId: self.modelId + "-gridview7",
+                            isNavigator: false,
+                            model: myModel.ReimbursementAccountsPayableLine,
+                            models: self.Reimbursement.ReimbursementAccountsPayableLines,
+                        });
 
                     }
 
@@ -162,9 +177,10 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                         var State4 = self.ReimbursementLineGridView4.loading();
                         var State5 = self.ReimbursementLineGridView5.loading();
                         var State6 = self.ReimbursementLineGridView6.loading();
+                        var State7 = self.ReimbursementLineGridView7.loading();
 
                         if (flagData() === true && State === false && State2 === false && State3 === false
-                            && State4 === false && State5 === false && State6 === false) {
+                            && State4 === false && State5 === false && State6 === false && State7 === false) {
                             if (self.Reimbursement.Canceled() === "Yes"//单据已取消
                                 || self.Reimbursement.DocStatus() === "Close"//单据已关闭
                                 || self.Reimbursement.IsJE() === 'Yes' //已记账
@@ -211,6 +227,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             self.sum.writeOffPrepaymentTotal(0);
                             self.sum.writeOffCollection(0);
                             self.sum.writeOffCollectionTotal(0);
+
+                            self.sum.writeOffAccountsPayable(0);
+                            self.sum.writeOffAccountsPayableTotal(0);
 
                             //费用明细
                             for (var i in self.Reimbursement.ReimbursementLines()) {
@@ -264,6 +283,15 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 if (item.UIStatus() !== "Delete") {
                                     self.sum.writeOffCollection((self.sum.writeOffCollection() + Common.Convert.ToDouble(item.TotalAmount())).Digits2());
                                     self.sum.writeOffCollectionTotal((self.sum.writeOffCollectionTotal() + Common.Convert.ToDouble(item.Amount())).Digits2());
+                                }
+                            }
+
+                            //冲应付明细
+                            for (var i in self.Reimbursement.ReimbursementAccountsPayableLines()) {
+                                var line = self.Reimbursement.ReimbursementAccountsPayableLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.writeOffAccountsPayable((self.sum.writeOffAccountsPayable() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
+                                    self.sum.writeOffAccountsPayableTotal((self.sum.writeOffAccountsPayableTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                 }
                             }
 
