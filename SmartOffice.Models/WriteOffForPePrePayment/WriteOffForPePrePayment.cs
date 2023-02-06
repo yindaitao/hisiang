@@ -115,16 +115,6 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
-        /// 预付款申请单号
-        /// </summary>
-        [PropertyMapping(FieldName = "PePrePaymentRequestEntry", DbType = typeof(String))]
-        public System.String PePrePaymentRequestEntry
-        {
-            get { return this.GetPropertyValue<System.String>("PePrePaymentRequestEntry"); }
-            set { this.SetPropertyValue<System.String>("PePrePaymentRequestEntry", value); }
-        }
-
-        /// <summary>
         /// 还款金额
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]

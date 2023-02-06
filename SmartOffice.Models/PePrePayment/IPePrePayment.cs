@@ -221,9 +221,19 @@ namespace SmartOffice.Models
         /// </summary>
         System.String WriteoffAco { get; set; }
 
+
+        /// <summary>
+        /// 是否冲应付款
+        /// </summary>
+        Enumerator.emYesOrNo IsRepaymentAccountsPayable { get; set; }
+
         #endregion
         #region Collection
 
+        /// <summary>
+        /// 冲应付款明细集合
+        /// </summary>
+        IPePrePaymentAccountsPayableLines PePrePaymentAccountsPayableLines { get; }
         #endregion
     }
 }

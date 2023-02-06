@@ -33,6 +33,14 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
             self.PePrePaymentRequest = new myModel.PePrePaymentRequest({});
 
 
+            //列表5【冲应付明细】
+            self.PePrePaymentRequestLineGridView5 = new MagicBox.GridView();
+
+
+            //应付款余额
+            self.accountsPayableBalance = ko.observable(0);
+
+
             //合计计算
             self.sum = {
                 
@@ -43,15 +51,30 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                 //税额
                 AmountVatTotal: ko.observable(0),
                 //费用明细单据张数
-                costQtyTotal: ko.observable(0)
+                costQtyTotal: ko.observable(0),
+
+                //冲应付明细---应付款
+                writeOffAccountsPayable: ko.observable(0),
+                writeOffAccountsPayableTotal: ko.observable(0)
             };
 
             var flagData = ko.observable(false);
+            var accountsPayableBalanceflagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     /*-------------------------------------------------------------*/
+
+
+                    //gridView5 初始化【冲应付明细】
+                    self.PePrePaymentRequestLineGridView5.initializer({
+                        objectName: "PePrePaymentRequestLineGridView5",
+                        tableId: self.modelId + "-gridview5",
+                        isNavigator: false,
+                        model: myModel.PePrePaymentRequestAccountsPayableLine,
+                        models: self.PePrePaymentRequest.PePrePaymentRequestAccountsPayableLines,
+                    });
 
                     //初始化数据
                     {
@@ -59,6 +82,8 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.PePrePaymentRequest, "", self.PePrePaymentRequest);
+                                    OpenAccountsPayable();
+                                    accountsPayableBalanceflagData(true);
 
                                     flagData(true);
                                 }
@@ -76,7 +101,9 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        if (flagData() === true) {
+                        var State5 = self.PePrePaymentRequestLineGridView5.loading();
+
+                        if (flagData() === true && State5 === false) {
                             if ((self.PePrePaymentRequest.Canceled() === "Yes"//单据已取消
                                 || self.PePrePaymentRequest.DocStatus() === "Close"//单据已关闭
                                 //|| self.PePrePaymentRequest.FinalState() === 'Finish'//单据审批完成
@@ -112,6 +139,18 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                     {
                         //总计金额
                         ko.computed(function () {
+                            self.sum.writeOffAccountsPayable(0);
+                            self.sum.writeOffAccountsPayableTotal(0);
+
+                            //冲应付明细
+                            for (var i in self.PePrePaymentRequest.PePrePaymentRequestAccountsPayableLines()) {
+                                var line = self.PePrePaymentRequest.PePrePaymentRequestAccountsPayableLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.writeOffAccountsPayable((self.sum.writeOffAccountsPayable() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
+                                    self.sum.writeOffAccountsPayableTotal((self.sum.writeOffAccountsPayableTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                }
+                            }
+
                             //记录状态
                             var uiStatus = self.PePrePaymentRequest.UIStatus();
                             var status = self.PePrePaymentRequest.Status();
@@ -131,6 +170,18 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                 }
             };
 
+
+            var OpenAccountsPayable = function () {
+                //获取余额
+                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", JSON.stringify({}), function (response) {
+                    self.accountsPayableBalance(response.data);
+                    accountsPayableBalanceflagData(true);
+                }, function (error) {
+                    app.message(error);
+                });
+            }
+
+
             var dataloading = function (value) {
                 var docEntry = value ? value : options.baseObject.DocEntry();
                 var criteria = {
@@ -143,6 +194,7 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                 };
                 Common.Utilities.ajax("api/PePrePaymentRequest/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
+                        OpenAccountsPayable();
                         Common.Utilities.InitNewObject(myModel.PePrePaymentRequest, response.data[0], self.PePrePaymentRequest);
                     }
                     flagData(true);
@@ -243,6 +295,13 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                                 app.message("请选择收款公司");
                                 return false;
                             }
+
+                            if (self.PePrePaymentRequest.IsRepaymentAccountsPayable() === "Yes") {
+                                if (self.PePrePaymentRequest.PePrePaymentRequestAccountsPayableLines().length <= 0) {
+                                    app.message("请添加冲应付款明细");
+                                    return false;
+                                }
+                            }
                         }
                         self.DoSave();
                     } catch (e) {
@@ -253,6 +312,13 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
 
                 //执行保存
                 self.DoSave = function () {
+
+
+                    DeleteDataList5.forEach(function (line) {
+                        self.PePrePaymentRequest.PePrePaymentRequestAccountsPayableLines().push(line);
+                    });
+
+
                     var saveUrl = "";
                     if (self.baseFrom() === "approveNote") {
                         saveUrl = "api/PePrePaymentRequest/ApproveingSave";
@@ -312,6 +378,7 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                                             self.isSave(false);
                                         }
                                         toastr.success('保存成功!');
+                                        DeleteDataList5 = [];
                                         app.loading(false);
                                     }
                                     else {
@@ -541,6 +608,103 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                             }
                         }
 
+                    }
+                }
+
+
+                //gridview(冲应付明细)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList5 = [];
+
+                    //添加行
+                    self.newLineEvent5 = function () {
+                        try {
+
+                            var conds = [];
+                            var args = {
+                                url: "api/AccountsPayable/GetOpenAccountsPayableList",
+                                isSingle: false,
+                                title: "未清的应付款单",
+                                searchField: "名称",
+                                primaryKey: "DocEntry",
+                                init: {
+                                    fields: [
+                                        { name: "DocEntry", description: "应付单号", width: 100 },
+                                        { name: "Amount", description: "应付款金额", width: 100 },
+                                        { name: "OpenAmount", description: "未还金额", width: 100 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ObjectType = ko.observable(entity.ObjectType);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.Amount = ko.observable(entity.Amount);
+                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedDatas) {
+                                    selectedDatas.forEach(function (selectedData) {
+
+                                        self.PePrePaymentRequestLineGridView5.addRow({
+                                            DocEntry: self.PePrePaymentRequest.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.PePrePaymentRequest.PePrePaymentRequestAccountsPayableLines().concat(DeleteDataList5)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.PePrePaymentRequest.PePrePaymentRequestAccountsPayableLines().concat(DeleteDataList5)),
+                                            BaseType: selectedData.ObjectType,
+                                            BaseEntry: selectedData.DocEntry,
+                                            TotalAmount: selectedData.Amount,
+                                            OpenAmount: selectedData.OpenAmount,
+                                            UIStatus: "New"
+                                        }, false, {
+                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
+                                                if (line.OpenAmount() < newValue) {
+                                                    app.message("本次冲销款金额不能大于未清的金额");
+                                                    line.Amount(line.AmountOldValue);
+                                                    return false;
+                                                }
+                                                console.log(newValue);
+                                                return true;
+                                            }
+                                        });
+                                    });
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent5 = function () {
+                        try {
+                            var line = self.PePrePaymentRequestLineGridView5.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList5.push(line);
+                                self.PePrePaymentRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.PePrePaymentRequestLineGridView5.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
                     }
                 }
 

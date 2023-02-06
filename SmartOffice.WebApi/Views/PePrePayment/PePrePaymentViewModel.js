@@ -35,6 +35,10 @@ define(['Enumerator', 'PePrePaymentModel', 'WriteOffForPePrePaymentModel', 'Jour
             //收款核销
             self.PePrePayment = new myModel.PePrePayment({});
 
+
+            //列表5【冲应付明细】
+            self.PePrePaymentLineGridView5 = new MagicBox.GridView();
+
             //列表
             self.WriteOffForPePrePaymentGridView = new MagicBox.GridView();
 
@@ -45,9 +49,13 @@ define(['Enumerator', 'PePrePaymentModel', 'WriteOffForPePrePaymentModel', 'Jour
             self.sum = {
                 //金额
                 amount: ko.observable(0),
+                //冲应付明细---应付款
+                writeOffAccountsPayable: ko.observable(0),
+                writeOffAccountsPayableTotal: ko.observable(0)
             };
 
             var flagData = ko.observable(false);
+            var accountsPayableBalanceflagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -62,6 +70,18 @@ define(['Enumerator', 'PePrePaymentModel', 'WriteOffForPePrePaymentModel', 'Jour
                         model: myDetailModel.WriteOffForPePrePayment,
                         models: self.WriteOffForPePrePaymentList,
                     });
+
+
+
+                    //gridView5 初始化【冲应付明细】
+                    self.PePrePaymentLineGridView5.initializer({
+                        objectName: "PePrePaymentLineGridView5",
+                        tableId: self.modelId + "-gridview5",
+                        isNavigator: false,
+                        model: myModel.PePrePaymentAccountsPayableLine,
+                        models: self.PePrePayment.PePrePaymentAccountsPayableLines,
+                    });
+
                     var DocEntry = 0;
                     switch (options.Method) {
                         case "Search"://列表页打开
@@ -82,7 +102,8 @@ define(['Enumerator', 'PePrePaymentModel', 'WriteOffForPePrePaymentModel', 'Jour
                     //gridView 加载数据状态
                     ko.computed(function () {
                         var State = self.WriteOffForPePrePaymentGridView.loading();
-                        if (flagData() === true && State === false) {
+                        var State5 = self.PePrePaymentLineGridView5.loading();
+                        if (flagData() === true && State === false && State5 === false) {
                             if (self.PePrePayment.Canceled() === "Yes"//单据已取消
                                 || self.PePrePayment.DocStatus() === "Close"//单据已关闭
                             ) {
@@ -105,6 +126,18 @@ define(['Enumerator', 'PePrePaymentModel', 'WriteOffForPePrePaymentModel', 'Jour
                         //总计金额
                         ko.computed(function () {
 
+                            self.sum.writeOffAccountsPayable(0);
+                            self.sum.writeOffAccountsPayableTotal(0);
+
+
+                            //冲应付明细
+                            for (var i in self.PePrePayment.PePrePaymentAccountsPayableLines()) {
+                                var line = self.PePrePayment.PePrePaymentAccountsPayableLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.writeOffAccountsPayable((self.sum.writeOffAccountsPayable() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
+                                    self.sum.writeOffAccountsPayableTotal((self.sum.writeOffAccountsPayableTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                }
+                            }
                             self.sum.amount(0);//总冲销金额
                             ko.utils.arrayForEach(self.WriteOffForPePrePaymentList(), function (item, index) {
                                 self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.Amount())).Digits2());

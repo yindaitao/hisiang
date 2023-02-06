@@ -110,6 +110,31 @@ namespace SmartOffice.BusinessLogic
                         }
                     }
                     #endregion
+
+
+                    #region 有冲销应付款，重新计算应付余额情况
+                    if (Entity.IsRepaymentAccountsPayable == Enumerator.emYesOrNo.Yes)
+                    {
+                        foreach (var item in Entity.ReimbursementAccountsPayableLines)
+                        {
+                            #region 应付款单回写
+                            var accEntity = GetAccountsPayableInfo(item.BaseEntry, parser);
+                            accEntity.OpenAmount -= item.Amount;
+                            if (accEntity.OpenAmount < 0)
+                            {
+                                throw new Exception("本次冲销金额大于未清余额，请检查");
+                            }
+                            if (accEntity.OpenAmount == 0)
+                            {
+                                accEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                accEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            }
+                            var _retSaveAcc = parser.Save<IAccountsPayable>(accEntity);
+                            if (_retSaveAcc.ResultFlag == false) throw new Exception("错误:" + _retSaveAcc.ResultMessage);
+                            #endregion
+                        }
+                    }
+                    #endregion
                     #endregion
                     var secResult = parser.Save<IReimbursementRequest>(requestEntity);
                     if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }

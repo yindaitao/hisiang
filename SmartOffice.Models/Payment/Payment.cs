@@ -249,7 +249,20 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("OtherTip"); }
             set { this.SetPropertyValue<System.String>("OtherTip", value); }
         }
-        
+
+
+        /// <summary>
+        /// 是否冲应付款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRepaymentAccountsPayable", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsRepaymentAccountsPayable
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentAccountsPayable"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentAccountsPayable", value); }
+        }
+
+
         /// <summary>
         /// 最终状态
         /// </summary>
@@ -916,7 +929,17 @@ namespace SmartOffice.Models
         /// 文件管理明细集合
         /// </summary>
         public IPaymentAttLines PaymentAttLines { get { return _PaymentAttLines; } }
-        
+
+
+        /// <summary>
+        /// 冲应付款明细集合
+        /// </summary>
+        private IPaymentAccountsPayableLines _PaymentAccountsPayableLines;
+        /// <summary>
+        /// 冲应付款明细集合
+        /// </summary>
+        public IPaymentAccountsPayableLines PaymentAccountsPayableLines { get { return _PaymentAccountsPayableLines; } }
+
         #endregion
         /// <summary>
         /// 付款单构造函数
@@ -932,7 +955,11 @@ namespace SmartOffice.Models
             
             _PaymentAttLines = new PaymentAttLines(this);            
             base.SetPropertyValue<IPaymentAttLines>("PaymentAttLines", _PaymentAttLines);
-            
+
+
+            _PaymentAccountsPayableLines = new PaymentAccountsPayableLines(this);
+            base.SetPropertyValue<IPaymentAccountsPayableLines>("PaymentAccountsPayableLines", _PaymentAccountsPayableLines);
+
             this.ObjectType = "Payment";
         }
     }

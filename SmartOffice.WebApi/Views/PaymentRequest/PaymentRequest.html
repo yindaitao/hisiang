@@ -175,13 +175,13 @@
                                             </div>
                                             <!--与用友同步的支付方式-->
                                             <!--<div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(PaymentRequest.PaymentName())}">
-                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                            ,bindField:PaymentRequest.PaymentName
-                                            ,bindTitle:'支付方式'
-                                            ,selectEvent:selectPaymentNameEvent.bind(PaymentRequest,PaymentRequest,null)
-                                            ,changedEvent:changePaymentNameEvent.bind(PaymentRequest,PaymentRequest)">
-                                                 </my-inputselectbox>
-                                             </div>-->
+                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+            ,bindField:PaymentRequest.PaymentName
+            ,bindTitle:'支付方式'
+            ,selectEvent:selectPaymentNameEvent.bind(PaymentRequest,PaymentRequest,null)
+            ,changedEvent:changePaymentNameEvent.bind(PaymentRequest,PaymentRequest)">
+                 </my-inputselectbox>
+             </div>-->
                                         </div>
                                     </div>
                                     <div class="row">
@@ -248,6 +248,20 @@
                                                 </my-inputselectbox>
                                             </div>
                                         </div>
+                                    </div>
+                                    <div class="row">
+                                        <!-- ko if:accountsPayableBalance() > 0 -->
+                                        <span class="text-danger">
+                                            当前应付款金额
+                                            <span class="label label-success label-tag-lg" data-bind="text:accountsPayableBalance"></span>
+                                            元
+                                        </span>
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:PaymentRequest.IsRepaymentAccountsPayable,
+                                                          bindTitle:'是否冲应付款'">
+                                        </my-inputcheckbox>
+                                        <!-- /ko -->
                                     </div>
 
                                 </div>
@@ -443,6 +457,10 @@
                                     <li class="active">
                                         <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">费用明细</a>
                                     </li>
+
+                                    <li data-bind="visible:PaymentRequest.IsRepaymentAccountsPayable() === 'Yes'">
+                                        <a href="#HtmlStringTemplate-Stages-tabinfo-1">冲应付明细</a>
+                                    </li>
                                     <li data-bind="visible:PaymentRequest.ReimbursementType()!=='Person'&&isDividing()">
                                         <a href="#HtmlStringTemplate-dividing-tabinfo">分摊明细</a>
                                     </li>
@@ -589,6 +607,51 @@
                                             </div>
                                         </div>
                                     </div>
+
+
+                                    <!--冲应付明细-->
+                                    <div id="HtmlStringTemplate-Stages-tabinfo-1" class="tab-pane fade" data-bind="visible:PaymentRequest.IsRepaymentAccountsPayable() === 'Yes'">
+                                        <div class="panel-tab">
+                                            <div class="row">
+                                                <div class="row">
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent5">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent5">删除行</button>
+                                                </div>
+                                                <hr />
+                                                <div id="HtmlStringTemplate-gridview5" class="PaymentRequestLines-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="30">#</th>
+                                                                <th width="70">单号</th>
+                                                                <th width="80">总额</th>
+                                                                <th width="100">上次余额</th>
+                                                                <th width="120">本次核销</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody data-bind="foreach:PaymentRequest.PaymentRequestAccountsPayableLines">
+                                                            <tr>
+                                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                                <td width="70" data-bind="text:BaseEntry"></td>
+                                                                <td width="80" data-bind="text:TotalAmount"></td>
+                                                                <td width="100" data-bind="text:OpenAmount"></td>
+                                                                <td width="120">
+                                                                    <input type="text" class="input-xs isnumber" data-bind="value:Amount">
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                        <tfoot>
+                                                            <tr>
+                                                                <td colspan="4"></td>
+                                                                <td data-bind="text:sum.writeOffAccountsPayableTotal"></td>
+                                                            </tr>
+                                                        </tfoot>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <!--分摊明细-->
                                     <div id="HtmlStringTemplate-dividing-tabinfo" class="tab-pane fade"
                                          data-bind="visible:PaymentRequest.ReimbursementType()!=='Person'&&isDividing()">
@@ -704,13 +767,13 @@
                                             <div class="row">
                                                 <div class="row">
                                                     <!--<my-upload id="HtmlStringTemplate-upload"
-                                                        params="element:'HtmlStringTemplate-upload'
-                                                    ,title:'上传文件'
-                                                    ,successCallback:newLineEvent6
-                                                    ,allSuccessCallback:saveAttachmentLine
-                                                    ,allwaysShow: false
-                                                    ,ismultiple: true"
-                                                        style="display:inline-block"></my-upload>-->
+                        params="element:'HtmlStringTemplate-upload'
+                    ,title:'上传文件'
+                    ,successCallback:newLineEvent6
+                    ,allSuccessCallback:saveAttachmentLine
+                    ,allwaysShow: false
+                    ,ismultiple: true"
+                        style="display:inline-block"></my-upload>-->
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent4">添加行</button>
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent4">删除行</button>
                                                 </div>

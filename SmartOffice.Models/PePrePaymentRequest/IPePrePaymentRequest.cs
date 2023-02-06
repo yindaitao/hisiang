@@ -145,10 +145,20 @@ namespace SmartOffice.Models
         /// 付款日期（财务处理后）
         /// </summary>
         System.DateTime?  PayDate { get; set; }
-        
+
+
+        /// <summary>
+        /// 是否冲应付款
+        /// </summary>
+        Enumerator.emYesOrNo IsRepaymentAccountsPayable { get; set; }
+
         #endregion
         #region Collection
-		
+
+        /// <summary>
+        /// 冲应付款明细集合
+        /// </summary>
+        IPePrePaymentRequestAccountsPayableLines PePrePaymentRequestAccountsPayableLines { get; }
         #endregion
     }
 }

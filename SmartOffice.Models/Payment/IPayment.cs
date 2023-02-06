@@ -40,9 +40,15 @@ namespace SmartOffice.Models
         /// 其他提示
         /// </summary>
         System.String OtherTip { get; set; }
-        
+
+
         /// <summary>
-        
+        /// 是否冲应付款
+        /// </summary>
+        Enumerator.emYesOrNo IsRepaymentAccountsPayable { get; set; }
+
+        /// <summary>
+
         /// 最终状态
         /// </summary>
         Enumerator.emFinalState FinalState { get; set; }
@@ -326,11 +332,12 @@ namespace SmartOffice.Models
         /// 往来科目
         /// </summary>
         System.String CurrentAco { get; set; }
-        
+
+
         #endregion
 
         #region Collection
-		
+
         /// <summary>
         /// 付款单明细集合
         /// </summary>
@@ -345,7 +352,14 @@ namespace SmartOffice.Models
         /// 文件管理明细集合
         /// </summary>
         IPaymentAttLines PaymentAttLines { get; }
-		
+
+
+
+        /// <summary>
+        /// 冲应付款明细集合
+        /// </summary>
+        IPaymentAccountsPayableLines PaymentAccountsPayableLines { get; }
+
         #endregion
     }
 }

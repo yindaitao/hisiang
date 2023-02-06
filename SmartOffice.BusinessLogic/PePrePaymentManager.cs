@@ -138,11 +138,34 @@ namespace SmartOffice.BusinessLogic
                         PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Commiession, Entity.Remarks);
                     }
                     #endregion
+                    #region 有冲销应付款，重新计算应付余额情况
+                    if (Entity.IsRepaymentAccountsPayable == Enumerator.emYesOrNo.Yes)
+                    {
+                        foreach (var item in Entity.PePrePaymentAccountsPayableLines)
+                        {
+                            #region 应付款单回写
+                            var accEntity = GetAccountsPayableInfo(item.BaseEntry, parser);
+                            accEntity.OpenAmount -= item.Amount;
+                            if (accEntity.OpenAmount < 0)
+                            {
+                                throw new Exception("本次冲销金额大于未清余额，请检查");
+                            }
+                            if (accEntity.OpenAmount == 0)
+                            {
+                                accEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                accEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            }
+                            var _retSaveAcc = parser.Save<IAccountsPayable>(accEntity);
+                            if (_retSaveAcc.ResultFlag == false) throw new Exception("错误:" + _retSaveAcc.ResultMessage);
+                            #endregion
+                        }
+                    }
                 }
                 #endregion
                 var secResult = parser.Save<IPePrePaymentRequest>(requestEntity);
                 if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
 
+                #endregion
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
             catch (Exception ex)

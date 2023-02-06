@@ -41,9 +41,13 @@ define(['Enumerator', 'PaymentRequestModel'],
             self.PaymentRequestLineGridView2 = new MagicBox.GridView();
             //列表【文件管理】
             self.PaymentRequestLineGridView3 = new MagicBox.GridView();
+            //列表5【冲应付明细】
+            self.PaymentRequestLineGridView5 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
+            //应付款余额
+            self.accountsPayableBalance = ko.observable(0);
 
             self.isWaitInvoiceUploadFlag = ko.observable(false);
 
@@ -64,10 +68,14 @@ define(['Enumerator', 'PaymentRequestModel'],
                 //冲销明细
                 writeOffBorrowTotal: ko.observable(0),
                 //还款金额
-                writeOffAmountTotal: ko.observable(0)
+                writeOffAmountTotal: ko.observable(0),
+                //冲应付明细---应付款
+                writeOffAccountsPayable: ko.observable(0),
+                writeOffAccountsPayableTotal: ko.observable(0)
             };
 
             var flagData = ko.observable(false);
+            var accountsPayableBalanceflagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -101,6 +109,16 @@ define(['Enumerator', 'PaymentRequestModel'],
                             model: myModel.PaymentRequestAttLine,
                             models: self.PaymentRequest.PaymentRequestAttLines,
                         });
+
+
+                        //gridView5 初始化【冲应付明细】
+                        self.PaymentRequestLineGridView5.initializer({
+                            objectName: "PaymentRequestLineGridView5",
+                            tableId: self.modelId + "-gridview5",
+                            isNavigator: false,
+                            model: myModel.PaymentRequestAccountsPayableLine,
+                            models: self.PaymentRequest.PaymentRequestAccountsPayableLines,
+                        });
                     }
 
                     /*-------------------------------------------------------------*/
@@ -112,6 +130,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 {
                                     CreateNewObject(myModel.PaymentRequest, "", self.PaymentRequest);
 
+                                    OpenAccountsPayable();
+                                    accountsPayableBalanceflagData(true);
                                     flagData(true);
                                 }
                                 break;
@@ -132,6 +152,9 @@ define(['Enumerator', 'PaymentRequestModel'],
                             app.message(error);
                         });
 
+
+
+
                     }
 
 
@@ -141,7 +164,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                         var State = self.PaymentRequestLineGridView.loading();
                         var State2 = self.PaymentRequestLineGridView2.loading();
                         var State3 = self.PaymentRequestLineGridView3.loading();
-                        if (flagData() === true && borrowBalanceflagData() === true && State === false && State2 === false && State3 === false) {
+                        var State5 = self.PaymentRequestLineGridView5.loading();
+                        if (flagData() === true && borrowBalanceflagData() === true && State === false && State2 === false && State3 === false && State5 === false) {
                             if ((self.PaymentRequest.Canceled() === "Yes"//单据已取消
                                 || self.PaymentRequest.DocStatus() === "Close"//单据已关闭
                                 //|| self.PaymentRequest.FinalState() === 'Finish'//单据审批完成
@@ -193,6 +217,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                             self.sum.costQtyTotal(0);
                             self.sum.AmountBeforeVatTotal(0);
                             self.sum.AmountVatTotal(0);
+                            self.sum.writeOffAccountsPayable(0);
+                            self.sum.writeOffAccountsPayableTotal(0);
 
                             //费用明细
                             for (var i in self.PaymentRequest.PaymentRequestDetailLines()) {
@@ -244,6 +270,16 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 }
                             }
 
+
+                            //冲应付明细
+                            for (var i in self.PaymentRequest.PaymentRequestAccountsPayableLines()) {
+                                var line = self.PaymentRequest.PaymentRequestAccountsPayableLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.writeOffAccountsPayable((self.sum.writeOffAccountsPayable() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
+                                    self.sum.writeOffAccountsPayableTotal((self.sum.writeOffAccountsPayableTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                }
+                            }
+
                             //记录状态
                             var uiStatus = self.PaymentRequest.UIStatus();
                             var status = self.PaymentRequest.Status();
@@ -267,6 +303,17 @@ define(['Enumerator', 'PaymentRequestModel'],
                 }
             };
 
+
+            var OpenAccountsPayable = function () {
+                //获取余额
+                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", JSON.stringify({}), function (response) {
+                    self.accountsPayableBalance(response.data);
+                    accountsPayableBalanceflagData(true);
+                }, function (error) {
+                    app.message(error);
+                });
+            }
+
             var dataloading = function (value) {
                 var docEntry = value ? value : options.baseObject.DocEntry();
                 var criteria = {
@@ -279,6 +326,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 };
                 Common.Utilities.ajax("api/PaymentRequest/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
+                        OpenAccountsPayable();
                         Common.Utilities.InitNewObject(myModel.PaymentRequest, response.data[0], self.PaymentRequest);
                     }
                     flagData(true);
@@ -378,6 +426,13 @@ define(['Enumerator', 'PaymentRequestModel'],
                             if (Common.Utilities.isEmpty(self.PaymentRequest.InvOrganizationCode())) {
                                 app.message("请选择所属部门");
                                 return false;
+                            }
+
+                            if (self.PaymentRequest.IsRepaymentAccountsPayable() === "Yes") {
+                                if (self.PaymentRequest.PaymentRequestAccountsPayableLines().length <= 0) {
+                                    app.message("请添加冲应付款明细");
+                                    return false;
+                                }
                             }
                         }
 
@@ -490,6 +545,11 @@ define(['Enumerator', 'PaymentRequestModel'],
                         self.PaymentRequest.PaymentRequestAttLines().push(line);
                     });
 
+
+                    DeleteDataList5.forEach(function (line) {
+                        self.PaymentRequest.PaymentRequestAccountsPayableLines().push(line);
+                    });
+
                     if (Common.Utilities.isEmpty(self.PaymentRequest.InvoiceNo())) {
                         self.PaymentRequest.IsWaitInvoice("Yes");
                     } else {
@@ -520,6 +580,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 }
                                 toastr.success('保存成功!');
                                 DeleteDataList4 = [];
+                                DeleteDataList5 = [];
 
                                 app.loading(false);
                             }
@@ -835,6 +896,103 @@ define(['Enumerator', 'PaymentRequestModel'],
                             }
                             self.isSave(true);
                             self.PaymentRequestLineGridView3.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+
+                //gridview(冲应付明细)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList5 = [];
+
+                    //添加行
+                    self.newLineEvent5 = function () {
+                        try {
+
+                            var conds = [];
+                            var args = {
+                                url: "api/AccountsPayable/GetOpenAccountsPayableList",
+                                isSingle: false,
+                                title: "未清的应付款单",
+                                searchField: "名称",
+                                primaryKey: "DocEntry",
+                                init: {
+                                    fields: [
+                                        { name: "DocEntry", description: "应付单号", width: 100 },
+                                        { name: "Amount", description: "应付款金额", width: 100 },
+                                        { name: "OpenAmount", description: "未还金额", width: 100 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ObjectType = ko.observable(entity.ObjectType);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.Amount = ko.observable(entity.Amount);
+                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedDatas) {
+                                    selectedDatas.forEach(function (selectedData) {
+
+                                        self.PaymentRequestLineGridView5.addRow({
+                                            DocEntry: self.PaymentRequest.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestAccountsPayableLines().concat(DeleteDataList5)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestAccountsPayableLines().concat(DeleteDataList5)),
+                                            BaseType: selectedData.ObjectType,
+                                            BaseEntry: selectedData.DocEntry,
+                                            TotalAmount: selectedData.Amount,
+                                            OpenAmount: selectedData.OpenAmount,
+                                            UIStatus: "New"
+                                        }, false, {
+                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
+                                                if (line.OpenAmount() < newValue) {
+                                                    app.message("本次冲销款金额不能大于未清的金额");
+                                                    line.Amount(line.AmountOldValue);
+                                                    return false;
+                                                }
+                                                console.log(newValue);
+                                                return true;
+                                            }
+                                        });
+                                    });
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent5 = function () {
+                        try {
+                            var line = self.PaymentRequestLineGridView5.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList5.push(line);
+                                self.PaymentRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.PaymentRequestLineGridView5.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }

@@ -616,6 +616,19 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<System.String>("WriteoffAco", value); }
         }
 
+
+        /// <summary>
+        /// 是否冲应付款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRepaymentAccountsPayable", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsRepaymentAccountsPayable
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentAccountsPayable"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentAccountsPayable", value); }
+        }
+
+
         /// <summary>
         /// UI状态
         /// </summary>
@@ -663,14 +676,24 @@ namespace SmartOffice.Models
         }
         #endregion
         #region Collection
-        
+
+        /// <summary>
+        /// 冲应付款明细集合
+        /// </summary>
+        private IPePrePaymentAccountsPayableLines _PePrePaymentAccountsPayableLines;
+        /// <summary>
+        /// 冲应付款明细集合
+        /// </summary>
+        public IPePrePaymentAccountsPayableLines PePrePaymentAccountsPayableLines { get { return _PePrePaymentAccountsPayableLines; } }
         #endregion
         /// <summary>
         /// 预付款单构造函数
         /// </summary>
         public PePrePayment()
         {
-            
+            _PePrePaymentAccountsPayableLines = new PePrePaymentAccountsPayableLines(this);
+            base.SetPropertyValue<IPePrePaymentAccountsPayableLines>("PePrePaymentAccountsPayableLines", _PePrePaymentAccountsPayableLines);
+
             this.ObjectType = "PePrePayment";
         }
     }

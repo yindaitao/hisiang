@@ -52,11 +52,6 @@ namespace SmartOffice.Models
         System.String PePrePaymentEntry { get; set; }
 
         /// <summary>
-        /// 预付款申请单号
-        /// </summary>
-        System.String PePrePaymentRequestEntry { get; set; }
-
-        /// <summary>
         /// 还款金额
         /// </summary>
         System.Decimal Amount { get; set; }

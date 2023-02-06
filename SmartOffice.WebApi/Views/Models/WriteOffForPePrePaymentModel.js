@@ -175,21 +175,6 @@ define([], function () {
 				}
 			}, self.PePrePaymentEntry);
 			
-			//预付款申请单号
-			self.PePrePaymentRequestEntry = ko.observable(entity.PePrePaymentRequestEntry);
-			self.PePrePaymentRequestEntry.subscribe(function (oldValue) {
-				//todo
-			}, self.PePrePaymentRequestEntry, "beforeChange");
-			self.PePrePaymentRequestEntry.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.PePrePaymentRequestEntry);
-			
 			//还款金额
 			self.Amount = ko.observable(entity.Amount);
 			self.Amount.subscribe(function (oldValue) {

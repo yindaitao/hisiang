@@ -170,6 +170,31 @@ namespace SmartOffice.BusinessLogic
                                                             , Entity.Remarks);
                     }
                     #endregion
+
+
+                    #region 有冲销应付款，重新计算应付余额情况
+                    if (Entity.IsRepaymentAccountsPayable == Enumerator.emYesOrNo.Yes)
+                    {
+                        foreach (var item in Entity.PaymentAccountsPayableLines)
+                        {
+                            #region 应付款单回写
+                            var accEntity = GetAccountsPayableInfo(item.BaseEntry, parser);
+                            accEntity.OpenAmount -= item.Amount;
+                            if (accEntity.OpenAmount < 0)
+                            {
+                                throw new Exception("本次冲销金额大于未清余额，请检查");
+                            }
+                            if (accEntity.OpenAmount == 0)
+                            {
+                                accEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                accEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            }
+                            var _retSaveAcc = parser.Save<IAccountsPayable>(accEntity);
+                            if (_retSaveAcc.ResultFlag == false) throw new Exception("错误:" + _retSaveAcc.ResultMessage);
+                            #endregion
+                        }
+                    }
+                    #endregion
                     //如果记账公司和收款公司属于内部公司，收款公司无需再申请收款，直接自动生成收款单
                     var receResult = AutoReceipt(Entity, currentUserId, parser);
                     if (receResult.RecordCount < 0) throw new Exception(receResult.data.ToString());

@@ -604,6 +604,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.FcCurrency = request.FcCurrency;
                                     newObj.ExchRate = request.ExchRate;
                                     newObj.ExchangeLoss = request.ExchangeLoss;
+                                    newObj.IsRepaymentAccountsPayable = request.IsRepaymentAccountsPayable;
                                     #region 序列号
                                     var serial = new SerialNumberManager();
                                     var serialResult = serial.GetDocSerialNumber("FK", parser);
@@ -652,6 +653,18 @@ namespace MagicBox.BusinessLogic
                                         newAttLine.Imgs = attLine.Imgs;
                                         newAttLine.UploadUserId = attLine.UploadUserId;
                                         newAttLine.UploadDate = attLine.UploadDate;
+                                    }
+
+                                    //冲销明细----应付款
+                                    foreach (var item in request.PaymentRequestAccountsPayableLines)
+                                    {
+                                        var newItem = newObj.PaymentAccountsPayableLines.New();
+                                        newItem.LineNum = item.LineNum;
+                                        newItem.Remarks = item.Remarks;
+                                        newItem.Amount = item.Amount;
+                                        newItem.OpenAmount = item.OpenAmount;
+                                        newItem.BaseType = item.BaseType;
+                                        newItem.BaseEntry = item.BaseEntry;
                                     }
                                     var result = parser.Save<IPayment>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
@@ -709,6 +722,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.OtherTip = request.OtherTip;
                                     newObj.OpenAmount = request.Amount;
                                     newObj.OpenCollAmount = request.Amount;
+                                    newObj.IsRepaymentAccountsPayable = request.IsRepaymentAccountsPayable;
                                     #region 序列号
                                     var serial = new SerialNumberManager();
                                     var serialResult = serial.GetDocSerialNumber("PY", parser);
@@ -718,6 +732,18 @@ namespace MagicBox.BusinessLogic
                                         var saveSerial = serial.SaveDocSerialNumber(parser, "PY", newObj.DocNum);
                                     }
                                     #endregion
+
+                                    //冲销明细----应付款
+                                    foreach (var item in request.PePrePaymentRequestAccountsPayableLines)
+                                    {
+                                        var newItem = newObj.PePrePaymentAccountsPayableLines.New();
+                                        newItem.LineNum = item.LineNum;
+                                        newItem.Remarks = item.Remarks;
+                                        newItem.Amount = item.Amount;
+                                        newItem.OpenAmount = item.OpenAmount;
+                                        newItem.BaseType = item.BaseType;
+                                        newItem.BaseEntry = item.BaseEntry;
+                                    }
                                     var result = parser.Save<IPePrePayment>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                     break;

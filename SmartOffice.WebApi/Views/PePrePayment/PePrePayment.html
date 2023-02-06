@@ -95,13 +95,13 @@
                                                 <div class="col-sm-8">
                                                     <!--与用友同步的支付方式-->
                                                     <!--<div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(PePrePayment.PePrePaymentName())}">
-                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                ,bindField:PePrePayment.PePrePaymentName
-                                ,bindTitle:'支付方式'
-                                ,selectEvent:selectPePrePaymentNameEvent.bind(PePrePayment,PePrePayment,null)
-                                ,changedEvent:changePePrePaymentNameEvent.bind(PePrePayment,PePrePayment)">
-                                             </my-inputselectbox>
-                                         </div>-->
+                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                            ,bindField:PePrePayment.PePrePaymentName
+                            ,bindTitle:'支付方式'
+                            ,selectEvent:selectPePrePaymentNameEvent.bind(PePrePayment,PePrePayment,null)
+                            ,changedEvent:changePePrePaymentNameEvent.bind(PePrePayment,PePrePayment)">
+                                         </my-inputselectbox>
+                                     </div>-->
                                                     <!--原来的枚举支付方式-->
                                                     <div class="input-class">
                                                         <select class="form-control input-xs"
@@ -303,13 +303,13 @@
                                             </div>
                                         </div>
                                         <!--<div class="row">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">付款科目</label>
-                                            </div>
-                                            <div class="col-sm-9">
-                                                <input class="form-control input-xs" type="text" disabled placeholder="付款科目" data-bind="value:PePrePayment.PaymentAco">
-                                            </div>
-                                        </div>-->
+                    <div class="col-sm-3">
+                        <label class="control-label">付款科目</label>
+                    </div>
+                    <div class="col-sm-9">
+                        <input class="form-control input-xs" type="text" disabled placeholder="付款科目" data-bind="value:PePrePayment.PaymentAco">
+                    </div>
+                </div>-->
                                         <div class="row">
                                             <div class="col-sm-3">
                                                 <label class="control-label">往来科目</label>
@@ -323,6 +323,58 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row">
+                                <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                    <li data-bind="visible:PePrePayment.IsRepaymentAccountsPayable() === 'Yes'">
+                                        <a href="#HtmlStringTemplate-Stages-tabinfo-1">冲应付明细</a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content">
+
+                                    <!--冲应付明细-->
+                                    <div id="HtmlStringTemplate-Stages-tabinfo-1" class="tab-pane fade" data-bind="visible:PePrePayment.IsRepaymentAccountsPayable() === 'Yes'">
+                                        <div class="panel-tab">
+                                            <div class="row">
+                                                <hr />
+                                                <div id="HtmlStringTemplate-gridview5" class="PePrePaymentLines-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="30">#</th>
+                                                                <th width="70">单号</th>
+                                                                <th width="80">总额</th>
+                                                                <th width="100">上次余额</th>
+                                                                <th width="120">本次核销</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody data-bind="foreach:PePrePayment.PePrePaymentAccountsPayableLines">
+                                                            <tr>
+                                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                                <td width="70" data-bind="text:BaseEntry"></td>
+                                                                <td width="80" data-bind="text:TotalAmount"></td>
+                                                                <td width="100" data-bind="text:OpenAmount"></td>
+                                                                <td width="120">
+                                                                    <input type="text" class="input-xs isnumber" data-bind="value:Amount">
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                        <tfoot>
+                                                            <tr>
+                                                                <td colspan="4"></td>
+                                                                <td data-bind="text:sum.writeOffAccountsPayableTotal"></td>
+                                                            </tr>
+                                                        </tfoot>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+
                             <div class="row">
                                 <div class="col-sm-6">
                                     <div class="col-sm-11">

@@ -691,6 +691,29 @@ namespace SmartOffice.BusinessLogic
                                     Pay.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                                     Pay.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                     Pay.FinalState = Enumerator.emFinalState.Finish;
+                                    #region 有冲销应付款，重新计算应付余额情况
+                                    if (Pay.IsRepaymentAccountsPayable == Enumerator.emYesOrNo.Yes)
+                                    {
+                                        foreach (var item in Pay.PaymentAccountsPayableLines)
+                                        {
+                                            #region 应付款单回写
+                                            var accEntity = GetAccountsPayableInfo(item.BaseEntry, parser);
+                                            accEntity.OpenAmount -= item.Amount;
+                                            if (accEntity.OpenAmount < 0)
+                                            {
+                                                throw new Exception("本次冲销金额大于未清余额，请检查");
+                                            }
+                                            if (accEntity.OpenAmount == 0)
+                                            {
+                                                accEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                                accEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                            }
+                                            var _retSaveAcc = parser.Save<IAccountsPayable>(accEntity);
+                                            if (_retSaveAcc.ResultFlag == false) throw new Exception("错误:" + _retSaveAcc.ResultMessage);
+                                            #endregion
+                                        }
+                                    }
+                                    #endregion
                                     var savePay = parser.Save<Payment>(Pay);
                                     if (savePay.ResultFlag == false) { throw new Exception("错误:" + savePay.ResultMessage); }
                                     //回写对应申请单据
@@ -761,6 +784,29 @@ namespace SmartOffice.BusinessLogic
                                         Pepre.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                         Pepre.FinalState = Enumerator.emFinalState.Finish;
                                     }
+                                    #region 有冲销应付款，重新计算应付余额情况
+                                    if (Pepre.IsRepaymentAccountsPayable == Enumerator.emYesOrNo.Yes)
+                                    {
+                                        foreach (var item in Pepre.PePrePaymentAccountsPayableLines)
+                                        {
+                                            #region 应付款单回写
+                                            var accEntity = GetAccountsPayableInfo(item.BaseEntry, parser);
+                                            accEntity.OpenAmount -= item.Amount;
+                                            if (accEntity.OpenAmount < 0)
+                                            {
+                                                throw new Exception("本次冲销金额大于未清余额，请检查");
+                                            }
+                                            if (accEntity.OpenAmount == 0)
+                                            {
+                                                accEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                                accEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                            }
+                                            var _retSaveAcc = parser.Save<IAccountsPayable>(accEntity);
+                                            if (_retSaveAcc.ResultFlag == false) throw new Exception("错误:" + _retSaveAcc.ResultMessage);
+                                            #endregion
+                                        }
+                                    }
+                                    #endregion
                                     var savePepre = parser.Save<PePrePayment>(Pepre);
                                     if (savePepre.ResultFlag == false) { throw new Exception("错误:" + savePepre.ResultMessage); }
                                     //回写对应申请单据

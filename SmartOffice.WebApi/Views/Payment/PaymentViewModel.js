@@ -42,9 +42,13 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
             self.PaymentLineGridView = new MagicBox.GridView();
             //列表【文件管理】
             self.PaymentLineGridView3 = new MagicBox.GridView();
+            //列表5【冲应付明细】
+            self.PaymentLineGridView5 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
+            //应付款余额
+            self.accountsPayableBalance = ko.observable(0);
 
             //合计计算
             self.sum = {
@@ -63,10 +67,14 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                 //冲销明细
                 writeOffBorrowTotal: ko.observable(0),
                 //还款金额
-                writeOffAmountTotal: ko.observable(0)
+                writeOffAmountTotal: ko.observable(0),
+                //冲应付明细---应付款
+                writeOffAccountsPayable: ko.observable(0),
+                writeOffAccountsPayableTotal: ko.observable(0)
             }
 
             var flagData = ko.observable(false);
+            var accountsPayableBalanceflagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -102,6 +110,16 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             models: self.Payment.PaymentAttLines,
                         });
 
+
+                        //gridView5 初始化【冲应付明细】
+                        self.PaymentLineGridView5.initializer({
+                            objectName: "PaymentLineGridView5",
+                            tableId: self.modelId + "-gridview5",
+                            isNavigator: false,
+                            model: myModel.PaymentAccountsPayableLine,
+                            models: self.Payment.PaymentAccountsPayableLines,
+                        });
+
                     }
 
                     /*-------------------------------------------------------------*/
@@ -115,7 +133,8 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                         var State = self.PaymentLineGridView.loading();
                         var State2 = self.PaymentLineGridView2.loading();
                         var State3 = self.PaymentLineGridView3.loading();
-                        if (flagData() === true && State === false && State2 === false && State3 === false) {
+                        var State5 = self.PaymentLineGridView5.loading();
+                        if (flagData() === true && State === false && State2 === false && State3 === false && State5 === false) {
                             if (self.Payment.Canceled() === "Yes"//单据已取消
                                 || self.Payment.DocStatus() === "Close"//单据已关闭
                             ) {
@@ -153,6 +172,9 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                             self.sum.costQtyTotal(0);
                             self.sum.AmountBeforeVatTotal(0);
                             self.sum.AmountVatTotal(0);
+                            self.sum.writeOffAccountsPayable(0);
+                            self.sum.writeOffAccountsPayableTotal(0);
+
 
                             //self.sum.costAmountTotal(self.Payment.Amount());
                             //self.sum.costQtyTotal(1);
@@ -210,6 +232,16 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                }
+                            }
+
+
+                            //冲应付明细
+                            for (var i in self.Payment.PaymentAccountsPayableLines()) {
+                                var line = self.Payment.PaymentAccountsPayableLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.writeOffAccountsPayable((self.sum.writeOffAccountsPayable() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
+                                    self.sum.writeOffAccountsPayableTotal((self.sum.writeOffAccountsPayableTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                 }
                             }
 

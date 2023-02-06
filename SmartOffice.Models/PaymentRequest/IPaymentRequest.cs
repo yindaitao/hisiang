@@ -246,6 +246,12 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emYesOrNo  IsWaitInvoice { get; set; }
 
+
+        /// <summary>
+        /// 是否冲应付款
+        /// </summary>
+        Enumerator.emYesOrNo IsRepaymentAccountsPayable { get; set; }
+
         /// <summary>
         /// 其他提示
         /// </summary>
@@ -278,7 +284,13 @@ namespace SmartOffice.Models
         /// 文件管理明细集合
         /// </summary>
         IPaymentRequestAttLines PaymentRequestAttLines { get; }
-		
+
+
+        /// <summary>
+        /// 冲应付款明细集合
+        /// </summary>
+        IPaymentRequestAccountsPayableLines PaymentRequestAccountsPayableLines { get; }
+
         #endregion
     }
 }
