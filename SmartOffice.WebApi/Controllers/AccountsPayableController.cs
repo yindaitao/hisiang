@@ -28,7 +28,14 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new AccountsPayableManager();
-                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
+                if (CurrentUserId == 28)
+                {
+                    return manager.GetRecordsForCompany(request, CurrentUserId);
+                }
+                else {
+                    return manager.GetRecordsForCurrentUser(request, CurrentUserId);
+                }
+                
             }
             catch (Exception ex)
             {
