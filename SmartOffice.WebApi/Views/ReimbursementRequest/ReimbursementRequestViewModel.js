@@ -178,6 +178,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
+                                    OpenPrepay(self.ReimbursementRequest.InvCompanyId(), self.ReimbursementRequest.BPCode());
                                     OpenBorrow(self.ReimbursementRequest.CreatorId());
                                     OpenAccountsPayable();
                                     borrowBalanceflagData(true);

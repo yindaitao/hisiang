@@ -538,8 +538,28 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                 DeleteDataList.push(line);
                                 self.Cash.UIStatus("Modify");
                             }
-                            self.isSave(true);
-                            self.CashLineGridView.deleteRow();
+                            //这个位置处理一下  其他提示
+                            //用 行里面的 BaseType  拼接出请求接口，查询当前被删除行的其他备注，从主表 其他备注中删除
+                            var url = "api/" + line.BaseType() + "/GetRecords";
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    Conditions: [
+                                        { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: line.BaseEntry() }
+                                    ]
+                                }
+                            };
+                            Common.Utilities.ajax(url, JSON.stringify(criteria), function (response) {
+                                if (response.RecordCount >= 1) {
+                                    if (self.Cash.OtherTip.indexOf() !== -1) {
+
+                                    }
+                                    self.isSave(true);
+                                    self.CashLineGridView.deleteRow();
+                                }
+                            }, function (error) {
+                                app.message(error);
+                            });
                         } catch (e) {
                             app.message(e);
                         }

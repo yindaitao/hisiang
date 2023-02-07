@@ -59,7 +59,7 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse GetAccountsPayableBalance(int currentUserId)
         {
-            var sql = $@"EXEC GetAccountsPayableBalance";
+            var sql = $@"EXEC GetAccountsPayableBalance {currentUserId}";
             var parser = new BusinessObjectParser();
             var result = parser.ExecuteScalar(sql);
             var balance = Convert.ToDecimal(string.IsNullOrEmpty(result.ToString()) ? "0" : result.ToString());

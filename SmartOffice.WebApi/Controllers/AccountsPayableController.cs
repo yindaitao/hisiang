@@ -91,7 +91,14 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new AccountsPayableManager();
-                return manager.GetAccountsPayableBalance(CurrentUserId);
+                if (!string.IsNullOrEmpty(Creator))
+                {
+                    return manager.GetAccountsPayableBalance(Convert.ToInt32(Creator));
+                }
+                else
+                {
+                    return manager.GetAccountsPayableBalance(CurrentUserId);
+                }
 
             }
             catch (Exception ex)
