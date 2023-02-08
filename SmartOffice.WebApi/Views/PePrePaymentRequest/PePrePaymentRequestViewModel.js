@@ -82,7 +82,7 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.PePrePaymentRequest, "", self.PePrePaymentRequest);
-                                    OpenAccountsPayable();
+                                    OpenAccountsPayable(self.BusinessTravelRequest.CreatorId());
                                     accountsPayableBalanceflagData(true);
 
                                     flagData(true);
@@ -172,8 +172,9 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
 
 
             var OpenAccountsPayable = function () {
+                var Creator = val.toString();
                 //获取余额
-                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", JSON.stringify({}), function (response) {
+                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", Creator, function (response) {
                     self.accountsPayableBalance(response.data);
                     accountsPayableBalanceflagData(true);
                 }, function (error) {
@@ -194,7 +195,7 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                 };
                 Common.Utilities.ajax("api/PePrePaymentRequest/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
-                        OpenAccountsPayable();
+                        OpenAccountsPayable(response.data[0].CreatorId);
                         Common.Utilities.InitNewObject(myModel.PePrePaymentRequest, response.data[0], self.PePrePaymentRequest);
                     }
                     flagData(true);

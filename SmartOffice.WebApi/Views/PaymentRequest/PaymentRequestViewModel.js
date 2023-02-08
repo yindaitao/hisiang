@@ -130,7 +130,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 {
                                     CreateNewObject(myModel.PaymentRequest, "", self.PaymentRequest);
 
-                                    OpenAccountsPayable();
+                                    OpenAccountsPayable(self.PaymentRequest.CreatorId());
                                     accountsPayableBalanceflagData(true);
                                     flagData(true);
                                 }
@@ -304,9 +304,10 @@ define(['Enumerator', 'PaymentRequestModel'],
             };
 
 
-            var OpenAccountsPayable = function () {
+            var OpenAccountsPayable = function (val) {
+                var Creator = val.toString();
                 //获取余额
-                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", JSON.stringify({}), function (response) {
+                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", Creator, function (response) {
                     self.accountsPayableBalance(response.data);
                     accountsPayableBalanceflagData(true);
                 }, function (error) {
@@ -326,7 +327,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 };
                 Common.Utilities.ajax("api/PaymentRequest/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
-                        OpenAccountsPayable();
+                        OpenAccountsPayable(response.data[0].CreatorId);
                         Common.Utilities.InitNewObject(myModel.PaymentRequest, response.data[0], self.PaymentRequest);
                     }
                     flagData(true);

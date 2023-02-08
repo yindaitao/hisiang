@@ -180,7 +180,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
                                     OpenPrepay(self.ReimbursementRequest.InvCompanyId(), self.ReimbursementRequest.BPCode());
                                     OpenBorrow(self.ReimbursementRequest.CreatorId());
-                                    OpenAccountsPayable();
+                                    OpenAccountsPayable(self.ReimbursementRequest.CreatorId());
                                     borrowBalanceflagData(true);
                                     prepayBalanceflagData(true);
                                     accountsPayableBalanceflagData(true);
@@ -511,9 +511,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
             }
 
-            var OpenAccountsPayable = function () {
+            var OpenAccountsPayable = function (val) {
+                var Creator = val.toString();
                 //获取余额
-                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", JSON.stringify({}), function (response) {
+                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance",  Creator, function (response) {
                     self.accountsPayableBalance(response.data);
                     accountsPayableBalanceflagData(true);
                 }, function (error) {
@@ -536,7 +537,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         OpenBorrow(response.data[0].CreatorId);
                         OpenPrepay(response.data[0].InvCompanyId, response.data[0].BPCode);
                         OpenCollect(response.data[0].InvCompanyId);
-                        OpenAccountsPayable();
+                        OpenAccountsPayable(response.data[0].CreatorId);
                         Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data[0], self.ReimbursementRequest);
                     }
                     flagData(true);

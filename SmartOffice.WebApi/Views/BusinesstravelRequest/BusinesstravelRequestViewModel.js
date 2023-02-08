@@ -146,7 +146,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 {
                                     CreateNewObject(myModel.BusinessTravelRequest, "", self.BusinessTravelRequest);
                                     OpenBorrow(self.BusinessTravelRequest.CreatorId());
-                                    OpenAccountsPayable();
+                                    OpenAccountsPayable(self.BusinessTravelRequest.CreatorId());
                                     borrowBalanceflagData(true);
                                     accountsPayableBalanceflagData(true);
                                     flagData(true);
@@ -305,9 +305,10 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 });
             }
 
-            var OpenAccountsPayable = function () {
+            var OpenAccountsPayable = function (val) {
+                var Creator = val.toString();
                 //获取余额
-                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", JSON.stringify({}), function (response) {
+                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", Creator, function (response) {
                     self.accountsPayableBalance(response.data);
                     accountsPayableBalanceflagData(true);
                 }, function (error) {
@@ -328,7 +329,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 Common.Utilities.ajax("api/BusinessTravelRequest/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
                         OpenBorrow(response.data[0].CreatorId);
-                        OpenAccountsPayable();
+                        OpenAccountsPayable(response.data[0].CreatorId);
                         Common.Utilities.InitNewObject(myModel.BusinessTravelRequest, response.data[0], self.BusinessTravelRequest);
                     }
                     flagData(true);
