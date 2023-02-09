@@ -50,10 +50,20 @@ namespace SmartOffice.Models
         /// 还款金额
         /// </summary>
         System.Decimal  Amount { get; set; }
-        
+
+        /// <summary>
+        /// 冲销单号
+        /// </summary>
+        System.String RepayNum { get; set; }
+
+        /// <summary>
+        /// 冲销单对应出纳单
+        /// </summary>
+        System.String CashNum { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

@@ -190,6 +190,74 @@ define(['Enumerator', 'AccountsPayableModel', 'WriteOffForAccountsPayableModel']
                 bindUIModel.InvOrganizationName(app.user.organizationname());
             };
 
+            //打开详情
+            self.openDetail = function (value) {
+                try {
+                    //ToDo
+                    app.loading(true);
+                    var args = {};
+                    console.log(value);
+                    switch (value.ObjectType()) {
+                        
+                        case "报销单":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "Reimbursement",
+                                BusinessObjectType: requirejs("ReimbursementViewModel"),
+                                html: "Views/Reimbursement/Reimbursement.html",
+                                baseObject: value
+                            };
+                            break;
+                        case "差旅报销单":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "BusinessTravel",
+                                BusinessObjectType: requirejs("BusinessTravelViewModel"),
+                                html: "Views/BusinessTravel/BusinessTravel.html",
+                                baseObject: value
+                            };
+                            break;
+                        case "付款单":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "Payment",
+                                BusinessObjectType: requirejs("PaymentViewModel"),
+                                html: "Views/Payment/Payment.html",
+                                baseObject: value
+                            };
+                            break;
+
+                        default:
+                    }
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            ////打开详情
+            //self.openCashDetail = function (value) {
+            //    try {
+            //        //ToDo
+            //        app.loading(true);
+            //        console.log(value);
+            //        var args = args = {
+            //            app: app,
+            //            Method: "Search",
+            //            BusinessObjectName: "Cash",
+            //            BusinessObjectType: requirejs("CashViewModel"),
+            //            html: "Views/Cash/Cash.html",
+            //            baseObject: value
+            //        };
+            //        Common.Utilities.show(args);
+            //    } catch (e) {
+            //        app.message(e);
+            //    }
+            //};
+
             //事件处理
             {
                 //作废事件

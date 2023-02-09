@@ -38,6 +38,8 @@ namespace SmartOffice.BusinessLogic
                 {
                     throw new Exception("应付款金额不能小于0，请检查");
                 }
+                //确认其他东西没问题，给 DocNum  赋值一下，在页面显示 DocNum  单号
+                entity.DocNum = "YFK" + entity.DocEntry.ToString(); 
                 var result = Save(entity, currentUserId, parser);
                 if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
                 return new WebApiResponse()

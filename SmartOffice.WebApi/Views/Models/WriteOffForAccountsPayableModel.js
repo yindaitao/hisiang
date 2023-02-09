@@ -189,6 +189,36 @@ define([], function () {
 					}
 				}
 			}, self.Amount);
+
+			//借款单号
+			self.RepayNum = ko.observable(entity.RepayNum);
+			self.RepayNum.subscribe(function (oldValue) {
+				//todo
+			}, self.RepayNum, "beforeChange");
+			self.RepayNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.RepayNum);
+
+			//出纳单号
+			self.CashNum = ko.observable(entity.CashNum);
+			self.CashNum.subscribe(function (oldValue) {
+				//todo
+			}, self.CashNum, "beforeChange");
+			self.CashNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CashNum);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
