@@ -570,7 +570,6 @@ namespace MagicBox.BusinessLogic
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             try
             {
-                parser.BeginTransaction();
                 #region apporvalNote
                 foreach (var an in result.BusinessObjects)
                 {
@@ -598,11 +597,9 @@ namespace MagicBox.BusinessLogic
                     if (AOSaveResult.ResultFlag == false) throw new Exception(AOSaveResult.ResultMessage);
                 }
                 #endregion
-                parser.EndTransaction(Database.TransactionOptions.Commit);
             }
             catch (Exception ex)
             {
-                parser.EndTransaction(Database.TransactionOptions.Rollback);
                 throw ex;
             }
             MagicBox.Log.Logger.Writer($"作废审批流【{businessOrderNo}】操作完成！");
