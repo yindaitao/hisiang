@@ -171,7 +171,7 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
             };
 
 
-            var OpenAccountsPayable = function () {
+            var OpenAccountsPayable = function (val) {
                 var Creator = val.toString();
                 //获取余额
                 Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", Creator, function (response) {
