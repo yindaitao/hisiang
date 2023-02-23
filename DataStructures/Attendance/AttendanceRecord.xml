@@ -94,6 +94,7 @@
       <Field Name="HExtraWorkMeal" Description="节假日加班餐补(次数)" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
       <Field Name="Meals" Description="餐补（次数）" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="OtherAllowance" Description="补贴（次数）" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="DataSourceFrom" Description="数据来源" DbType="char" PSize="1" SSize="" DefaultValue="A" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emDataSourceFrom" Description="数据来源">
           <ValidValue Name="A" Value="A" Description="考勤系统"/>
@@ -177,6 +178,7 @@
       <Field Name="HExtraWorkMeal" Description="节假日加班(费用-元)" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 		<Field Name="ExtraWorkTotalMeal" Description="加班费用合计" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 		<Field Name="MealAllowance" Description="餐补次数" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="OtherAllowance" Description="补贴次数" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
     </Table>
     <Table Name="AttendanceRecordDetailLine" Description="考勤表-明细" Type="DocumentLine"  ClassName="AttendanceRecordDetailLine" CollectionClassName="AttendanceRecordDetailLines">
       <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>

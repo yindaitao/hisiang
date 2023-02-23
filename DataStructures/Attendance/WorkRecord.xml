@@ -96,12 +96,18 @@
       </Field>
       <Field Name="Hours" Description="外出时长" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
-		<Field Name="IsMealAllowance" Description="是否计算饭补" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsMealAllowance" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+		<Field Name="IsWorkFromHouse" Description="是否居家" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsWorkFromHouse" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
 			<ValidDataType Name="emYesOrNo" Description="">
 				<ValidValue Name="Yes" Value="Y" Description="是"/>
 				<ValidValue Name="No" Value="N" Description="否"/>
 			</ValidDataType>
 		</Field>
+      <Field Name="IsMealAllowance" Description="是否计算饭补" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsMealAllowance" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
 		
 		<Field Name="ScheduleCode" Description="排班" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 		<Field Name="ExtraLongLatLineNum" Description="排班经纬度行号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="ExtraLongLatLineNum" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
