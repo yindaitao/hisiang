@@ -170,7 +170,7 @@ namespace SmartOffice.Models
         /// <summary>
         ///上次余额（是指的本次冲销之前这笔预付款的余额）
         /// </summary>
-        [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal), IsLink = true, LinkTable = "PePrePayment", ShowField = "OpenAmount", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal), IsLink = true, LinkTable = "PePrePayment", ShowField = "OpenCollAmount", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
         public System.Decimal OpenAmount
         {
             get { return this.GetPropertyValue<System.Decimal>("OpenAmount"); }
