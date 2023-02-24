@@ -637,7 +637,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.MealAllowance); 
+			}, self.MealAllowance);
+
+			//补贴次数
+			self.OtherAllowance = ko.observable(entity.OtherAllowance);
+			self.OtherAllowance.subscribe(function (oldValue) {
+				//todo
+			}, self.OtherAllowance, "beforeChange");
+			self.OtherAllowance.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.OtherAllowance);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -1895,6 +1910,21 @@ define([], function () {
 					}
 				}
 			}, self.Meals);
+
+			//补贴（次数）
+			self.OtherAllowance = ko.observable(entity.OtherAllowance);
+			self.OtherAllowance.subscribe(function (oldValue) {
+				//todo
+			}, self.OtherAllowance, "beforeChange");
+			self.OtherAllowance.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.OtherAllowance);
 			
 			//数据来源
 			self.DataSourceFrom = ko.observable(entity.DataSourceFrom);

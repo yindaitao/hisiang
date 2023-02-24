@@ -200,7 +200,12 @@ namespace SmartOffice.Models
         /// 餐补（次数）
         /// </summary>
         System.Decimal?  Meals { get; set; }
-        
+
+        /// <summary>
+        /// 补贴（次数）
+        /// </summary>
+        System.Decimal? OtherAllowance { get; set; }
+
         /// <summary>
         /// 数据来源
         /// </summary>

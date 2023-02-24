@@ -441,6 +441,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 补贴
+        /// </summary>
+        [PropertyMapping(FieldName = "OtherAllowance", DbType = typeof(Decimal))]
+        public System.Decimal? OtherAllowance
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("OtherAllowance"); }
+            set { this.SetPropertyValue<System.Decimal?>("OtherAllowance", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

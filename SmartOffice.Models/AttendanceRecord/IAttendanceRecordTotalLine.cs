@@ -170,7 +170,12 @@ namespace SmartOffice.Models
         /// 餐补
         /// </summary>
         System.Decimal? MealAllowance { get; set; }
-        
+
+        /// <summary>
+        /// 补贴
+        /// </summary>
+        System.Decimal? OtherAllowance { get; set; }
+
 
         #endregion
         #region Collection

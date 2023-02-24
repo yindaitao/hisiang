@@ -45,10 +45,19 @@ namespace SmartOffice.BusinessLogic
             var content = string.Empty;
             var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
             var creator = UserManager.GetUser(entity.CreatorId).UserName;
+            var IsWorkFromHouse = "";
+            if (entity.IsWorkFromHouse == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+            {
+                IsWorkFromHouse = "是";
+            }
+            else {
+                IsWorkFromHouse = "否";
+            }
             //审核内容
             content = $@"外勤审批       外勤人员：{creator}                                        
                                         外勤单号：{entity.DocEntry.ToString()};
                                         外出时间：{entity.CheckDatetime.ToString("yyyy-MM-dd HH:mm:ss.fff")}
+                                        是否居家：{IsWorkFromHouse}
                                         外出地点：{entity.RecordAddress.ToString()}
                                         外勤原因：{entity.RecordRemarks}
                                         提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}

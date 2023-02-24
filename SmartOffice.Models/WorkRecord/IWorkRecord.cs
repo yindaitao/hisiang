@@ -151,10 +151,10 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emYesOrNo IsMealAllowance { get; set; }
 
-        ///// <summary>
-        ///// 是否居家
-        ///// </summary>
-        //Enumerator.emYesOrNo IsHomeOffice { get; set; }
+        /// <summary>
+        /// 是否居家
+        /// </summary>
+        Enumerator.emYesOrNo IsWorkFromHouse { get; set; }
 
         #endregion
         #region Collection

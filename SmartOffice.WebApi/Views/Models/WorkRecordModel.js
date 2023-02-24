@@ -655,20 +655,20 @@ define([], function () {
 				}
 			}, self.Hours);
 
-			////是否居家
-			//self.IsHomeOffice = ko.observable(entity.IsHomeOffice);
-			//self.IsHomeOffice.subscribe(function (oldValue) {
-			//	//todo
-			//}, self.IsHomeOffice, "beforeChange");
-			//self.IsHomeOffice.subscribe(function (newValue) {
-			//	if (self.UIStatus() !== undefined) {
-			//		if (self.UIStatus() === "Original") {
-			//			self.UIStatus("Modify");
-			//			self.Status(true);
-			//			myModel.Status(true);
-			//		}
-			//	}
-			//}, self.IsHomeOffice);
+			//是否居家
+			self.IsWorkFromHouse = ko.observable(entity.IsWorkFromHouse);
+			self.IsWorkFromHouse.subscribe(function (oldValue) {
+				//todo
+			}, self.IsWorkFromHouse, "beforeChange");
+			self.IsWorkFromHouse.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsWorkFromHouse);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
