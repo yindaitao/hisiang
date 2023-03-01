@@ -193,8 +193,8 @@ define(['Enumerator', 'AccountingCompanyModel', 'JESettingViewModel', 'BankModel
                             app.message("请输入名称");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.AccountingCompany.VisOrder()) {
-                            self.AccountingCompany.VisOrder(parseInt(self.AccountingCompany.ACCode()))
+                        if (Common.Utilities.isEmpty(self.AccountingCompany.VisOrder())) {
+                            self.AccountingCompany.VisOrder(parseInt(self.AccountingCompany.ACCode()));
                         }
                         Common.Utilities.ajax("api/AccountingCompany/Save", ko.toJSON(self.AccountingCompany),
                             //执行成功

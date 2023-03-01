@@ -27,7 +27,7 @@ define(['Enumerator', 'AccountingCompanyModel', 'AccountingCompanyViewModel'],
             self.AccountingCompanyList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [];
+            self.Conditions = [{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }];
 
             //有需要保存的数据
             self.isSave = myModel.Status;
