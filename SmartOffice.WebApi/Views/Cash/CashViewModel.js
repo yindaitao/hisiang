@@ -979,7 +979,10 @@ define(['Enumerator', 'CashModel', 'JournalEntryViewViewModel', 'FI_JournalEntry
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conds
+                                    Conditions: conds,
+                                    Sorts: [
+                                        { FieldName: "VisOrder", type: "Ascending" }
+                                    ]
                                 },
                                 selectedCallBack: function (selectedData) {
                                     obj.InvCompanyId(selectedData.ACCode);
