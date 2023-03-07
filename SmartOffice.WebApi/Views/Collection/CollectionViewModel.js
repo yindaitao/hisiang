@@ -1695,101 +1695,53 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                     //账户信息
                     self.selectAccountEvent = function (obj, conditions) {
                         try {
-                            var args = {};
-                            if (obj.CustType() === 'BranchOffice') {
-                                var conds = [
-                                    { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                                ];
-                                if (conditions) {
-                                    conds = conditions;
-                                }
-                                args = {
-                                    url: "api/BusinessPartner/GetBusinessPartnerAccounts",
-                                    isSingle: true,
-                                    title: "业务伙伴账户信息",
-                                    searchField: "开户名",
-                                    primaryKey: "AccountName",
-                                    init: {
-                                        fields: [
-                                            { name: "Bank", description: "开户银行", width: 120 },
-                                            { name: "AccountName", description: "开户名", width: 160 },
-                                            { name: "AccountCode", description: "账号", width: 120 },
-                                            { name: "Currency", description: "币种", width: 50 }
-                                        ]
-                                    },
-                                    model: function (entity) {
-                                        var myself = this;
-                                        myself.Choosed = ko.observable(false);
-                                        myself.Bank = ko.observable(entity.Bank);
-                                        myself.AccountName = ko.observable(entity.AccountName);
-                                        myself.AccountCode = ko.observable(entity.AccountCode);
-                                        myself.Currency = ko.observable(entity.Currency);
-                                    },
-                                    searchCriteria: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conds
-                                    },
-                                    selectedCallBack: function (selectedData) {
-                                        obj.Bank(selectedData.Bank);
-                                        obj.AccountName(selectedData.AccountName);
-                                        obj.AccountCode(selectedData.AccountCode);
-                                        obj.Currency(selectedData.Currency);
-                                    },
-                                    noSelectedValueCallBack: function () {
-                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                            obj.Bank(null);
-                                            obj.AccountName(null);
-                                            obj.AccountCode(null);
-                                            obj.Currency(null);
-                                        }
-                                    }
-                                };
-                            } else if (obj.CustType() === 'OtherOffice') {
-                                var conds1 = [
-                                    { FieldName: "CustCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                                ];
-                                if (conditions) {
-                                    conds1 = conditions;
-                                }
-                                args = {
-                                    url: "api/Customer/GetCustomerAccounts",
-                                    isSingle: true,
-                                    title: "发票抬头",
-                                    searchField: "发票抬头",
-                                    primaryKey: "Name",
-                                    init: {
-                                        fields: [
-                                            { name: "Name", description: "发票抬头", width: 120 },
-                                            { name: "Bank", description: "开户行", width: 120 },
-                                            { name: "Account", description: "银行账号", width: 180 }
-                                        ]
-                                    },
-                                    model: function (entity) {
-                                        var myself = this;
-                                        myself.Choosed = ko.observable(false);
-                                        myself.Name = ko.observable(entity.Name);
-                                        myself.Bank = ko.observable(entity.Bank);
-                                        myself.Account = ko.observable(entity.Account);
-                                    },
-                                    searchCriteria: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conds1
-                                    },
-                                    selectedCallBack: function (selectedData) {
-                                        obj.Bank(selectedData.Bank);
-                                        obj.AccountName(selectedData.Name);
-                                        obj.AccountCode(selectedData.Account);
-                                    },
-                                    noSelectedValueCallBack: function () {
-                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                            obj.Bank(null);
-                                            obj.AccountName(null);
-                                            obj.AccountCode(null);
-                                            obj.Currency(null);
-                                        }
-                                    }
-                                };
+                            var conds = [
+                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
                             }
+                            var args = {
+                                url: "api/BusinessPartner/GetBusinessPartnerAccounts",
+                                isSingle: true,
+                                title: "业务伙伴账户信息",
+                                searchField: "开户名",
+                                primaryKey: "AccountName",
+                                init: {
+                                    fields: [
+                                        { name: "Bank", description: "开户银行", width: 120 },
+                                        { name: "AccountName", description: "开户名", width: 160 },
+                                        { name: "AccountCode", description: "账号", width: 120 },
+                                        { name: "Currency", description: "币种", width: 50 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Bank = ko.observable(entity.Bank);
+                                    myself.AccountName = ko.observable(entity.AccountName);
+                                    myself.AccountCode = ko.observable(entity.AccountCode);
+                                    myself.Currency = ko.observable(entity.Currency);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.Bank(selectedData.Bank);
+                                    obj.AccountName(selectedData.AccountName);
+                                    obj.AccountCode(selectedData.AccountCode);
+                                    obj.Currency(selectedData.Currency);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.Bank(null);
+                                        obj.AccountName(null);
+                                        obj.AccountCode(null);
+                                        obj.Currency(null);
+                                    }
+                                }
+                            };
                             Common.ChooseFormList.show(app, args);
                         } catch (e) {
                             app.message(e);
@@ -1807,66 +1759,35 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 return;
                             }
                             app.loading(true);
-                            if (obj.CustType() === 'BranchOffice') {
-                                var conditions = [
-                                    { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                                    { FieldName: "AccountName", Operation: "CONTAIN", ConditionValue: value },
-                                ];
-                                //获取执行人
-                                var criteria = {
-                                    type: "Search",
-                                    Parameter: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conditions,
-                                    },
-                                };
-                                var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetBusinessPartnerAccounts", criteria);
-                                if (response.RecordCount >= 1) {
-                                    if (response.RecordCount === 1) {
-                                        obj.Bank(response.data[0].Bank);
-                                        obj.AccountName(response.data[0].AccountName);
-                                        obj.AccountCode(response.data[0].AccountCode);
-                                        obj.Currency(response.data[0].Currency);
-                                    } else {
-                                        self.selectAccountEvent(obj, conditions);
-                                    }
+                            var conditions = [
+                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                                { FieldName: "AccountName", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetBusinessPartnerAccounts", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.Bank(response.data[0].Bank);
+                                    obj.AccountName(response.data[0].AccountName);
+                                    obj.AccountCode(response.data[0].AccountCode);
+                                    obj.Currency(response.data[0].Currency);
                                 } else {
-                                    obj.Bank(null);
-                                    obj.AccountName(null);
-                                    obj.AccountCode(null);
-                                    obj.Currency(null);
-                                    app.message("您输入的值不存在，请重新输入");
+                                    self.selectAccountEvent(obj, conditions);
                                 }
-                            } else if (obj.CustType() === 'OtherOffice') {
-                                var conditionso = [
-                                    { FieldName: "CustCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                                ];
-                                //获取执行人
-                                var criteriao = {
-                                    type: "Search",
-                                    Parameter: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conditionso,
-                                    },
-                                };
-                                var responseo = Common.Utilities.ajaxAsync("api/Customer/GetCustomerAccounts", criteriao);
-                                if (responseo.RecordCount >= 1) {
-                                    if (responseo.RecordCount === 1) {
-                                        obj.Bank(res.data[0].Bank);
-                                        obj.AccountName(res.data[0].Name);
-                                        obj.AccountCode(res.data[0].Account);
-                                    } else {
-                                        self.selectAccountEvent(obj, conditions);
-                                    }
-                                } else {
-                                    obj.Bank(null);
-                                    obj.AccountName(null);
-                                    obj.AccountCode(null);
-                                    obj.Currency(null);
-                                    app.message("您输入的值不存在，请重新输入");
-                                }
+                            } else {
+                                obj.Bank(null);
+                                obj.AccountName(null);
+                                obj.AccountCode(null);
+                                obj.Currency(null);
+                                app.message("您输入的值不存在，请重新输入");
                             }
-
                         }
                         catch (e) {
                             app.message(e);

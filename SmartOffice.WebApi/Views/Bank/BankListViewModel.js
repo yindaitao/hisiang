@@ -339,6 +339,9 @@ define(['Enumerator', 'BankModel'],
                                 Parameter: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conditions,
+                                    Sorts: [
+                                        { FieldName: "VisOrder", type: "Ascending" }
+                                    ]
                                 },
                             };
                             var response = Common.Utilities.ajaxAsync("api/AccountingCompany/GetRecords", criteria);
