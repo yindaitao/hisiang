@@ -578,6 +578,21 @@ define([], function () {
 					}
 				}
 			}, self.FSPassword);
+
+			//顺序号
+			self.VisOrder = ko.observable(entity.VisOrder);
+			self.VisOrder.subscribe(function (oldValue) {
+				//todo
+			}, self.VisOrder, "beforeChange");
+			self.VisOrder.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VisOrder);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

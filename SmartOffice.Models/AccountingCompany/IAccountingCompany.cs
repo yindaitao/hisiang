@@ -76,6 +76,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  FSPassword { get; set; }
 
+        /// <summary>
+        /// 顺序号
+        /// </summary>
+        System.Int32 VisOrder { get; set; }
+
         #endregion
         #region Collection
 
