@@ -110,7 +110,10 @@ define(['Enumerator', 'AccountingCompanyModel', 'AccountingCompanyViewModel'],
                         models: self.AccountingCompanyList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.Conditions
+                            Conditions: Conditions,
+                            Sorts: [
+                                { FieldName: "VisOrder", type: "Ascending" }
+                            ]
                         }
                     });
                 } catch (e) {
@@ -129,7 +132,10 @@ define(['Enumerator', 'AccountingCompanyModel', 'AccountingCompanyViewModel'],
                         models: self.AccountingCompanyList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.Conditions
+                            Conditions: cons,
+                            Sorts: [
+                                { FieldName: "VisOrder", type: "Ascending" }
+                            ]
                         }
                     });
                 } catch (e) {
