@@ -105,6 +105,19 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-3">
+                                            <label class="control-label">记账公司</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:AccountsPayable.InvCompanyName
+                                                               ,bindTitle:'记账公司'
+                                                               ,selectEvent:selectCompanyEvent.bind(AccountsPayable,AccountsPayable,null)
+                                                               ,changedEvent:changeCompanyEvent.bind(AccountsPayable,AccountsPayable)">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3">
                                             <label class="control-label">所属部门</label>
                                         </div>
                                         <div class="col-sm-9">

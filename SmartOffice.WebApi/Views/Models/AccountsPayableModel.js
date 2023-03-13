@@ -399,7 +399,37 @@ define([], function () {
 					}
 				}
 			}, self.InvOrganizationName);
-					
+
+			//所属公司Id
+			self.InvCompanyId = ko.observable(entity.InvCompanyId);
+			self.InvCompanyId.subscribe(function (oldValue) {
+				//todo
+			}, self.InvCompanyId, "beforeChange");
+			self.InvCompanyId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvCompanyId);
+
+			//记账公司
+			self.InvCompanyName = ko.observable(entity.InvCompanyName);
+			self.InvCompanyName.subscribe(function (oldValue) {
+				//todo
+			}, self.InvCompanyName, "beforeChange");
+			self.InvCompanyName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvCompanyName);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

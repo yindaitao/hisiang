@@ -70,10 +70,20 @@ namespace SmartOffice.Models
         /// 所属部门名称
         /// </summary>
         System.String  InvOrganizationName { get; set; }
-        
+
+        /// <summary>
+        /// 所属公司Id
+        /// </summary>
+        System.String InvCompanyId { get; set; }
+
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        System.String InvCompanyName { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }
