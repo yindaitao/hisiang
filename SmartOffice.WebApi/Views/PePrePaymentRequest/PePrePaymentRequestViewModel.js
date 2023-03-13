@@ -82,7 +82,7 @@ define(['Enumerator', 'PePrePaymentRequestModel'],
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.PePrePaymentRequest, "", self.PePrePaymentRequest);
-                                    OpenAccountsPayable(self.BusinessTravelRequest.CreatorId());
+                                    OpenAccountsPayable(self.PePrePaymentRequest.CreatorId());
                                     accountsPayableBalanceflagData(true);
 
                                     flagData(true);
