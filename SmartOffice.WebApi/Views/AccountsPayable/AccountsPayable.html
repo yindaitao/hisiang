@@ -28,7 +28,7 @@
                             </div>
                         </div>
                         <hr>
-                        <div class="row" data-bind="allDisable:OrderDisable">
+                        <div class="row">
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="row">
@@ -71,7 +71,8 @@
                                         </div>
                                         <div class="col-sm-9">
                                             <div class="input-class">
-                                                <input disabled class="form-control input-text input-xs" type="text" placeholder="应付余额" data-bind="value:AccountsPayable.OpenAmount,valueUpdate:'afterkeydown'" />
+                                                <input class="form-control input-text input-xs" type="text" placeholder="应付余额" data-bind="value:AccountsPayable.OpenAmount,valueUpdate:'afterkeydown',
+                                                                   ,disable:OrderDisable()" />
                                             </div>
                                         </div>
                                     </div>
@@ -100,7 +101,7 @@
                                         <div class="col-sm-9">
                                             <input class="form-control input-text input-xs isnumber" type="text" placeholder="应付金额"
                                                    data-bind="value:AccountsPayable.Amount,valueUpdate:'afterkeydown'
-                                                   ,css:{requireVerification:Common.Utilities.isEmpty(AccountsPayable.Amount())}" />
+                                                   ,css:{requireVerification:Common.Utilities.isEmpty(AccountsPayable.Amount())},disable:OrderDisable()" />
                                         </div>
                                     </div>
                                     <div class="row">
