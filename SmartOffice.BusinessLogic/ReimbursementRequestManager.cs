@@ -126,25 +126,30 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             checkEntityInfo(new BusinessObjectParser(), Entity);
             var amount = Entity.ReimbursementAmount.ToString();
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = Entity.DocEntry;
+            con.Relationship = Relationship.AND;
+            var res = parser.Search<ReimbursementRequestDividingLine>(cri);
+            if (res.ResultFlag == false) throw new Exception(res.ResultMessage);
+
+            foreach (var item in res.BusinessObjects)
+            {
+
+                item.Delete();
+                var resa = parser.Save<ReimbursementRequestDividingLine>(item);
+                if (resa.ResultFlag == false) throw new Exception(resa.ResultMessage);
+            }
+            var n = 1;
             foreach (var line in Entity.ReimbursementRequestDividingLines)
             {
+                line.LineNum = n;
+                line.VisibleOrder = n;
                 line.UIStatus = Enumerator.emUIStatus.New;
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "DocEntry";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = Entity.DocEntry;
-                con.Relationship = Relationship.AND;
-                con = cri.Conditions.New();
-                con.FieldName = "LineNum";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = line.LineNum;
-                con.Relationship = Relationship.AND;
-                var res = parser.Search<ReimbursementDividingLine>(cri);
-                var oldline = res.BusinessObjects.FirstOrDefault();
-                oldline.Delete();
-                var resss = parser.Save<ReimbursementRequestDividingLine>(line);
-                if (resss.ResultFlag == false) throw new Exception(resss.ResultMessage);
+                line.Version = 1;
+                n++;
             }
             return ApproveingSave(Entity, currentUserId, approveContent, amount);
         }

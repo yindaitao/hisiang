@@ -283,6 +283,13 @@ var Enumerator = {
         { Code: "Union", Value: "U", Name: "工会会费", },
     ]),
 
+    //报销类型 调整后
+    emReimbursementTypeNew: ko.observableArray([
+        { Code: "Person", Value: "P", Name: "私人费用", },
+        { Code: "Share", Value: "S", Name: "公司费用", },
+        { Code: "Internal", Value: "T", Name: "内部往来费用", },
+    ]),
+
     //分摊类型
     emShareType: ko.observableArray([
         { Code: "All", Value: "A", Name: "全员分摊", },

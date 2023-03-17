@@ -97,7 +97,7 @@
                                                         <div class="col-sm-8">
                                                             <div class="input-class">
                                                                 <select class="form-control input-xs"
-                                                                        data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
+                                                                        data-bind="options:Enumerator.emReimbursementTypeNew,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Reimbursement.ReimbursementType,
                                                                 optionsCaption:'请选择'" />
@@ -124,7 +124,7 @@
                                                     </div>
                                                     <!-- /ko -->
                                                 </div>
-                                                <div class="row" data-bind="visible:Reimbursement.ReimbursementType()==='Share'||Reimbursement.ReimbursementType()==='Other'">
+                                                <!--<div class="row" data-bind="visible:Reimbursement.ReimbursementType()==='Share'||Reimbursement.ReimbursementType()==='Other'">
                                                     <div class="col-sm-2">
                                                         <label class="control-label">分摊类型</label>
                                                     </div>
@@ -137,7 +137,7 @@
                                                                 ,optionsCaption:'请选择',enable:Reimbursement.ReimbursementType()!=='Other'" />
                                                         </div>
                                                     </div>
-                                                </div>
+                                                </div>-->
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                         <div class="col-sm-4">

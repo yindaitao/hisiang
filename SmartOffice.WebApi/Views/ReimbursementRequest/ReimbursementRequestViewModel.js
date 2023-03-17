@@ -1987,7 +1987,88 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 app.message(e);
                             }
                         }
+
+                        //分摊明细选择人员分摊
+                        self.selectUserShareEvent = function () {
+                            try {
+
+                                var conds = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "W", Relationship: "AND" }
+                                ];
+                                var args = {
+                                    url: "api/Employee/GetRecords",
+                                    isSingle: false,
+                                    title: "选择分摊人员",
+                                    searchField: "姓名",
+                                    primaryKey: "EmployeeName",
+                                    init: {
+                                        fields: [
+                                            { name: "EmployeeName", description: "姓名", width: 100 },
+                                            { name: "OrganizationName", description: "部门名称", width: 100 },
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.EmployeeId = ko.observable(entity.EmployeeId);
+                                        myself.EmployeeName = ko.observable(entity.EmployeeName);
+                                        myself.OrganizationCode = ko.observable(entity.OrganizationCode);
+                                        myself.OrganizationName = ko.observable(entity.OrganizationName);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedDatas) {
+                                        var a = 0;
+                                        ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (inner, j) {
+                                            if (inner.UIStatus() !== "Detele") {
+                                                a = a + 1;
+                                            }
+                                        })
+                                        var avgAmount = (self.ReimbursementRequest.ReimbursementAmount() / (selectedDatas.length + a)).Digits2();
+                                        for (var n in self.ReimbursementRequest.ReimbursementRequestDividingLines()) {
+                                            if (self.ReimbursementRequest.ReimbursementRequestDividingLines()[n].UIStatus() !== "Detele") {
+                                                self.ReimbursementRequest.ReimbursementRequestDividingLines()[n].Amount(avgAmount);
+                                            }
+                                        }
+                                        //var sumAvgAmount = 0.0;
+                                        //自动添加行
+                                        ko.utils.arrayForEach(selectedDatas, function (item, index) {
+                                            //if (selectedDatas.length === (index + 1)) {
+                                            //    avgAmount = (self.ReimbursementRequest.ReimbursementAmount() - sumAvgAmount).Digits2();
+                                            //}
+                                            self.ReimbursementRequestLineGridView3.addRow({
+                                                DocEntry: self.ReimbursementRequest.DocEntry(),
+                                                LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                InvOrganizationCode: item.OrganizationCode,
+                                                InvOrganizationName: item.OrganizationName,
+                                                EmployeeId: item.EmployeeId,
+                                                EmployeeName: item.EmployeeName,
+                                                Count: 1,
+                                                Amount: avgAmount,
+                                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                                UIStatus: "New"
+                                            });
+                                            //sumAvgAmount += avgAmount;
+                                        });
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                                
+
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
                     }
+
 
                     //excel导入功能
                     self.excelImportToGridView3Event = function (files, gridViewId) {

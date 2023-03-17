@@ -139,7 +139,7 @@
                                             <div class="col-sm-8">
                                                 <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReimbursementRequest.ReimbursementType())}">
                                                     <select class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
+                                                            data-bind="options:Enumerator.emReimbursementTypeNew,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:ReimbursementRequest.ReimbursementType,
                                                                 optionsCaption:'请选择',
@@ -169,7 +169,7 @@
                                         </div>
                                         <!-- /ko -->
                                     </div>
-                                    <div class="row" data-bind="visible:ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Other'||ReimbursementRequest.ReimbursementType()==='Person'">
+                                    <!--<div class="row" data-bind="visible:ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Other'||ReimbursementRequest.ReimbursementType()==='Person'">
                                         <div class="col-sm-2">
                                             <label class="control-label">分摊类型</label>
                                         </div>
@@ -183,7 +183,7 @@
                                                                 " />
                                             </div>
                                         </div>
-                                    </div>
+                                    </div>-->
                                     <div class="row" data-bind="visible:ReimbursementRequest.CostTypeType() === 'Vehicle' || ReimbursementRequest.CostTypeType() === 'V'">
                                         <div class="col-sm-2">
                                             <label class="control-label">费用车辆</label>
@@ -733,7 +733,7 @@
 
                                 <!--分摊明细-->
                                 <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade"
-                                     data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Other'||ReimbursementRequest.ReimbursementType()==='Person')&&isDividing()">
+                                     data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Person')&&isDividing()">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
@@ -742,8 +742,7 @@
                                                         <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent3">添加行</button>
                                                         <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent3">删除行</button>
                                                     </div>
-                                                    <div class="col-sm-3">
-                                                        <!-- ko if:ReimbursementRequest.ShareType()==='Part'-->
+                                                    <div class="col-sm-6">
                                                         <my-buttonfile id="HtmlStringTemplate-upload"
                                                                        params="element:'HtmlStringTemplate-upload'
                                                                            ,title:'导入数据'
@@ -751,8 +750,8 @@
                                                                            ,successCallback:excelImportToGridView3Event" style="display:inline-block">
                                                             上传附件
                                                         </my-buttonfile>
-                                                        <!-- /ko -->
                                                         <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
+                                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:selectUserShareEvent">选择人员分摊</button>
                                                     </div>
                                                     <div class="col-sm-3">
                                                         <div class="input-group">
@@ -770,10 +769,10 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-3">
+                                                    <!--<div class="col-sm-3">-->
                                                         <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:selectedAll">全选</button>-->
                                                         <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:selectNo">全不选</button>-->
-                                                    </div>
+                                                    <!--</div>-->
                                                 </div>
                                             </div>
                                             <hr />
