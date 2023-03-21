@@ -1727,21 +1727,22 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         if (!flagData()) {
                             return;
                         }
-                        //这个方法是 分摊类型值发生改变的时候 调用的，首先 如果 分摊类型 改变为 全员分摊，获取所有人员进行分摊
-                        if (self.ReimbursementRequest.ShareType() === "All") {
-                            self.ReimbursementRequest.InvOrganizationCode("seajet");
-                            self.ReimbursementRequest.InvOrganizationName("总公司");
-                            //self.AddApportionment('seajet');
+                        //分摊类型去掉了，不需要这个限制关联了
+                        ////这个方法是 分摊类型值发生改变的时候 调用的，首先 如果 分摊类型 改变为 全员分摊，获取所有人员进行分摊
+                        //if (self.ReimbursementRequest.ShareType() === "All") {
+                        //    self.ReimbursementRequest.InvOrganizationCode("seajet");
+                        //    self.ReimbursementRequest.InvOrganizationName("总公司");
+                        //    //self.AddApportionment('seajet');
 
-                            self.IOOrderDisable(false);
+                        //    self.IOOrderDisable(false);
 
-                        } else{
-                            self.ReimbursementRequest.InvOrganizationCode(null);
-                            self.ReimbursementRequest.InvOrganizationName(null);
-                            self.IOOrderDisable(true);
-                            //如果 分摊类型 改变为 指定分摊，不管是从空变为指定，还是全员变为指定，清空分摊行表都是没有问题的，所以打开注释    --李枫
-                            self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
-                        }
+                        //} else{
+                        //    self.ReimbursementRequest.InvOrganizationCode(null);
+                        //    self.ReimbursementRequest.InvOrganizationName(null);
+                        //    self.IOOrderDisable(true);
+                        //    //如果 分摊类型 改变为 指定分摊，不管是从空变为指定，还是全员变为指定，清空分摊行表都是没有问题的，所以打开注释    --李枫
+                        //    self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
+                        //}
                     }
 
                     //全选

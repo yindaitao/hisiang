@@ -928,7 +928,7 @@ namespace SmartOffice
             Person,
 
             [Value("S")]
-            [Description("分摊费用")]
+            [Description("公司费用")]
             Share,
 
             [Value("O")]
