@@ -116,7 +116,7 @@
                                             <div class="col-sm-6">
                                                 <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BusinessTravelRequest.ReimbursementType())}">
                                                     <select class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
+                                                            data-bind="options:Enumerator.emReimbursementTypeNew,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:BusinessTravelRequest.ReimbursementType,
                                                                 optionsCaption:'请选择',
@@ -144,7 +144,7 @@
                                             </div>
                                         </div>
                                         <!-- /ko -->
-                                        <div class="col-sm-6 text-right" data-bind="visible:BusinessTravelRequest.ReimbursementType()==='Share'||BusinessTravelRequest.ReimbursementType()==='Other'">
+                                        <!--<div class="col-sm-6 text-right" data-bind="visible:BusinessTravelRequest.ReimbursementType()==='Share'||BusinessTravelRequest.ReimbursementType()==='Other'">
                                             <div class="col-sm-3">
                                                 <label class="control-label">分摊类型</label>
                                             </div>
@@ -157,7 +157,7 @@
                                                                 ,optionsCaption:'请选择',enable:BusinessTravelRequest.ReimbursementType()!=='Other'" />
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div>-->
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-2">

@@ -2083,6 +2083,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
                                 ];
                                 if (conditions) {
                                     conds = conditions;
