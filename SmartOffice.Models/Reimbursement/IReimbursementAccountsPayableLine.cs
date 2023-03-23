@@ -35,10 +35,10 @@ namespace SmartOffice.Models
         ///总额
         /// </summary>
         System.Decimal  TotalAmount { get; set; }
-        
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

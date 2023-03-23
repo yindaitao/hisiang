@@ -20,7 +20,7 @@ namespace SmartOffice.Models
         /// 基础单据
         /// </summary>
         System.String  BaseEntry { get; set; }
-        
+
         /// <summary>
         /// 还款金额
         /// </summary>
@@ -35,10 +35,10 @@ namespace SmartOffice.Models
         /// 应付款总额
         /// </summary>
         System.Decimal  TotalAmount { get; set; }
-        
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

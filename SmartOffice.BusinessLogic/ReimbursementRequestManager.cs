@@ -56,7 +56,7 @@ namespace SmartOffice.BusinessLogic
 
         private string approveContent(ReimbursementRequest entity)
         {
-            var ReimbursementType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emReimbursementType), entity.ReimbursementType);
+            var ReimbursementType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emReimbursementTypeNew), entity.ReimbursementType);
             #region 车辆信息
             var vehicaleInfo = string.Empty;
             if (string.IsNullOrEmpty(entity.VehicleCode) == false)

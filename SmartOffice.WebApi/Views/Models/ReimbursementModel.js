@@ -2007,6 +2007,82 @@ define([], function () {
 				}
 			}, self.OpenAmount);
 
+			//基础单据
+			self.BaseNum = ko.observable(entity.BaseNum);
+			self.BaseNum.subscribe(function (oldValue) {
+				//todo
+			}, self.BaseNum, "beforeChange");
+			self.BaseNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BaseNum);
+
+
+			//费用类型
+			self.CostTypeName = ko.observable(entity.CostTypeName);
+			self.CostTypeName.subscribe(function (oldValue) {
+				//todo
+			}, self.CostTypeName, "beforeChange");
+			self.CostTypeName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CostTypeName);
+
+			//所属公司
+			self.InvCompanyName = ko.observable(entity.InvCompanyName);
+			self.InvCompanyName.subscribe(function (oldValue) {
+				//todo
+			}, self.InvCompanyName, "beforeChange");
+			self.InvCompanyName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvCompanyName);
+
+			//所属部门
+			self.InvOrganizationName = ko.observable(entity.InvOrganizationName);
+			self.InvOrganizationName.subscribe(function (oldValue) {
+				//todo
+			}, self.InvOrganizationName, "beforeChange");
+			self.InvOrganizationName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvOrganizationName);
+
+			//应付款备注
+			self.AccRemarks = ko.observable(entity.AccRemarks);
+			self.AccRemarks.subscribe(function (oldValue) {
+				//todo
+			}, self.AccRemarks, "beforeChange");
+			self.AccRemarks.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AccRemarks);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
 			self.UIStatus.subscribe(function (oldValue) {

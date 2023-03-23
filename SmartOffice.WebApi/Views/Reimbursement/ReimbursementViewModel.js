@@ -1197,7 +1197,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 BusinessObjectName: "Collection",
                                 BusinessObjectType: requirejs('CollectionViewModel'),
                                 html: "Views/Collection/Collection.html",
-                                Models: self.Collectionist,
+                                Models: self.CollectionList,
                                 baseObject: value,
                                 BaseForm: 'Collection',
                             };
@@ -1206,6 +1206,28 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             app.message(e);
                         }
                     }
+
+                    //打开订单详情模块---应付款
+                    self.showAccount = function (value) {
+                        try {
+                            //ToDo
+                            app.loading(true);
+                            var BaseObj = ko.observable();
+                            BaseObj.DocEntry = ko.observable();
+                            BaseObj.DocEntry(value.BaseEntry());
+                            var args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "AccountsPayable",
+                                BusinessObjectType: requirejs('AccountsPayableViewModel'),
+                                html: "Views/AccountsPayable/AccountsPayable.html",
+                                baseObject: BaseObj
+                            };
+                            Common.Utilities.show(args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
                 }
 
                 //gridview(文件管理)添加行删除行处理

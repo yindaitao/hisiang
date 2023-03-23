@@ -957,6 +957,40 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     }
                 };
 
+                 //打开订单详情模块---应付款
+                self.showAccount = function (value) {
+                    try {
+                        //ToDo
+                        app.loading(true);
+                        var BaseObj = ko.observable();
+                        BaseObj.DocEntry = ko.observable();
+                        BaseObj.DocEntry(value.BaseEntry());
+                        var args = {
+                            app: app,
+                            Method: "Search",
+                            BusinessObjectName: "AccountsPayable",
+                            BusinessObjectType: requirejs('AccountsPayableViewModel'),
+                            html: "Views/AccountsPayable/AccountsPayable.html",
+                            baseObject: BaseObj
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+               
+                self.showAccount = function (value) {
+                    console.log(value);
+                    try {
+                        app.loading(true);
+                        
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
                 //执行保存
                 self.DoSave = function () {
 
@@ -1485,9 +1519,13 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 primaryKey: "DocEntry",
                                 init: {
                                     fields: [
-                                        { name: "DocEntry", description: "应付单号", width: 100 },
+                                        { name: "DocNum", description: "应付单号", width: 100 },
                                         { name: "Amount", description: "应付款金额", width: 100 },
                                         { name: "OpenAmount", description: "未还金额", width: 100 },
+                                        { name: "CostTypeName", description: "费用类型", width: 100 },
+                                        { name: "InvCompanyName", description: "所属公司", width: 100 },
+                                        { name: "InvOrganizationName", description: "所属部门", width: 100 },
+                                        { name: "Remarks", description: "应付款备注", width: 100 },
                                     ]
                                 },
                                 model: function (entity) {
@@ -1495,8 +1533,13 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.DocNum = ko.observable(entity.DocNum);
                                     myself.Amount = ko.observable(entity.Amount);
                                     myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                    myself.CostTypeName = ko.observable(entity.CostTypeName);
+                                    myself.InvCompanyName = ko.observable(entity.InvCompanyName);
+                                    myself.InvOrganizationName = ko.observable(entity.InvOrganizationName);
+                                    myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1513,6 +1556,11 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             BaseEntry: selectedData.DocEntry,
                                             TotalAmount: selectedData.Amount,
                                             OpenAmount: selectedData.OpenAmount,
+                                            BaseNum: selectedData.DocNum,
+                                            CostTypeName: selectedData.CostTypeName,
+                                            InvCompanyName: selectedData.InvCompanyName,
+                                            InvOrganizationName: selectedData.InvOrganizationName,
+                                            AccRemarks: selectedData.Remarks,
                                             UIStatus: "New"
                                         }, false, {
                                             AmountChanged: function (line, newValue, arg2, arg3, arg4) {

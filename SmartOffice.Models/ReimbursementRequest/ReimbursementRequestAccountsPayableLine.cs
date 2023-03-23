@@ -137,6 +137,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        ///基础单据号
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseNum", DbType = typeof(String), IsLink = true, LinkTable = "AccountsPayable", ShowField = "DocNum", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String BaseNum
+        {
+            get { return this.GetPropertyValue<System.String>("BaseNum"); }
+            set { this.SetPropertyValue<System.String>("BaseNum", value); }
+        }
+
+        /// <summary>
         ///上次余额（是指的本次冲销之前的余额）
         /// </summary>
         [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal), IsLink = true, LinkTable = "AccountsPayable", ShowField = "OpenAmount", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
@@ -165,7 +175,80 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("TotalAmount"); }
             set { this.SetPropertyValue<System.Decimal>("TotalAmount", value); }
         }
-        
+
+        /// <summary>
+        ///费用类型
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeCode", DbType = typeof(String), IsLink = true, LinkTable = "AccountsPayable", ShowField = "CostTypeCode", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String CostTypeCode
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeCode"); }
+            set { this.SetPropertyValue<System.String>("CostTypeCode", value); }
+        }
+
+        /// <summary>
+        ///费用类型
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Name", LeftField = "CostTypeCode", RightField = "Code")]
+        public System.String CostTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeName"); }
+            set { this.SetPropertyValue<System.String>("CostTypeName", value); }
+        }
+
+
+        /// <summary>
+        ///所属公司
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "InvCompanyId", RightField = "CompanyId")]
+        public System.String InvCompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
+        }
+
+        /// <summary>
+        ///所属公司
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String), IsLink = true, LinkTable = "AccountsPayable", ShowField = "InvCompanyId", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String InvCompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
+        }
+
+
+        /// <summary>
+        ///所属部门
+        /// </summary>
+        [PropertyMapping(FieldName = "InvOrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "AccountsPayable", ShowField = "InvOrganizationCode", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String InvOrganizationCode
+        {
+            get { return this.GetPropertyValue<System.String>("InvOrganizationCode"); }
+            set { this.SetPropertyValue<System.String>("InvOrganizationCode", value); }
+        }
+
+        /// <summary>
+        ///所属部门
+        /// </summary>
+        [PropertyMapping(FieldName = "InvOrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvOrganizationCode", RightField = "Code")]
+        public System.String InvOrganizationName
+        {
+            get { return this.GetPropertyValue<System.String>("InvOrganizationName"); }
+            set { this.SetPropertyValue<System.String>("InvOrganizationName", value); }
+        }
+
+        /// <summary>
+        ///应付款备注
+        /// </summary>
+        [PropertyMapping(FieldName = "AccRemarks", DbType = typeof(String), IsLink = true, LinkTable = "AccountsPayable", ShowField = "Remarks", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String AccRemarks
+        {
+            get { return this.GetPropertyValue<System.String>("AccRemarks"); }
+            set { this.SetPropertyValue<System.String>("AccRemarks", value); }
+        }
+
+
         /// <summary>
         /// UI状态
         /// </summary>

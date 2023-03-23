@@ -945,6 +945,25 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 报销类型
+        /// </summary>
+        public enum emReimbursementTypeNew
+        {
+
+            [Value("P")]
+            [Description("私人费用")]
+            Person,
+
+            [Value("S")]
+            [Description("公司费用")]
+            Share,
+
+            [Value("T")]
+            [Description("内部往来费用")]
+            Internal,
+        }
+
+        /// <summary>
         /// 费用类型
         /// </summary>
         public enum emCostType
