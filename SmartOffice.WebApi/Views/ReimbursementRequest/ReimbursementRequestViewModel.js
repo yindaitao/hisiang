@@ -335,7 +335,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                             }
 
-                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager"
+                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager" || app.user.userId() === 28 //谷总可见
                                 || (self.ReimbursementRequest.CreatorId() !== undefined && self.ReimbursementRequest.CreatorId().toString() === app.user.userId())
                                 || self.baseFrom() === "approveNote"
                             ) {
@@ -2073,7 +2073,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         //自动添加行
                                         ko.utils.arrayForEach(selectedDatas, function (item, index) {
                                             if (selectedDatas.length === (index + 1)) {
-                                                avgAmount = (self.ReimbursementRequest.ReimbursementAmount() - sumAvgAmount).Digits2();
+                                                avgAmount = (self.ReimbursementRequest.ReimbursementAmount() - avgAmount * (selectedDatas.length-1)).Digits2();
                                             }
                                             self.ReimbursementRequestLineGridView3.addRow({
                                                 DocEntry: self.ReimbursementRequest.DocEntry(),

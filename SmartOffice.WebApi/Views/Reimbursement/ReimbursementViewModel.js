@@ -193,7 +193,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
 
                             }
 
-                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager"
+                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager" || app.user.userId() === '28' //谷总可见
                                 || (self.Reimbursement.CreatorId() !== undefined && self.Reimbursement.CreatorId().toString() === app.user.userId())) {
                                 self.isDividing(true);
                             } else {
