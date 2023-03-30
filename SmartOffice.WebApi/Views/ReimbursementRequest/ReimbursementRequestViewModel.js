@@ -455,14 +455,14 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     /*-------------------------------------------------------------*/
                     //TODO
 
-                    //监听
-                    {
-                        self.ReimbursementRequest.ShareType.subscribe(function (newValue) {
-                            if (flagData()) {
-                                self.changeShareType();
-                            }
-                        }, self.ReimbursementRequest.ShareType);
-                    }
+                    ////监听
+                    //{
+                    //    self.ReimbursementRequest.ShareType.subscribe(function (newValue) {
+                    //        if (flagData()) {
+                    //            self.changeShareType();
+                    //        }
+                    //    }, self.ReimbursementRequest.ShareType);
+                    //}
                 }
                 catch (e) {
                     app.message(e);
@@ -1001,9 +1001,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     DeleteDataList2.forEach(function (line) {
                         self.ReimbursementRequest.ReimbursementRequestRepaymentLines().push(line);
                     });
-                    DeleteDataList3.forEach(function (line) {
-                        self.ReimbursementRequest.ReimbursementRequestDividingLines().push(line);
-                    });
+                    //DeleteDataList3.forEach(function (line) {
+                    //    self.ReimbursementRequest.ReimbursementRequestDividingLines().push(line);
+                    //});
                     DeleteDataList4.forEach(function (line) {
                         self.ReimbursementRequest.ReimbursementRequestPrepaymentLines().push(line);
                     });
@@ -1045,7 +1045,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 toastr.success('保存成功!');
                                 DeleteDataList = [];
                                 DeleteDataList2 = [];
-                                DeleteDataList3 = [];
+                                //DeleteDataList3 = [];
                                 DeleteDataList4 = [];
                                 DeleteDataList5 = [];
                                 DeleteDataList6 = [];
@@ -1642,25 +1642,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 //新添加的行可以直接删除，不需要传到后台
                                 if (reimbursement.UIStatus() !== "New") {
                                     reimbursement.UIStatus("Delete");
-                                    DeleteDataList3.push(reimbursement);
+                                    //DeleteDataList3.push(reimbursement);
                                     self.ReimbursementRequest.UIStatus("Modify");
                                 }
                                 self.ReimbursementRequest.ReimbursementRequestDividingLines.remove(reimbursement);
                             }
 
-                            //var line = self.ReimbursementRequestLineGridView3.selectedRow;
-                            //if (Common.Utilities.isEmpty(line)) {
-                            //    app.message("未选中任何行");
-                            //    return;
-                            //}
-                            ////新添加的行可以直接删除，不需要传到后台
-                            //if (line.UIStatus() !== "New") {
-                            //    line.UIStatus("Delete");
-                            //    DeleteDataList3.push(line);
-                            //    self.ReimbursementRequest.UIStatus("Modify");
-                            //}
-                            //self.isSave(true);
-                            //self.ReimbursementRequestLineGridView3.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
@@ -1673,14 +1660,13 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             self.IOOrderDisable(true);
 
                             if (value !== "Share") {
-                                self.ReimbursementRequest.ShareType("");
-                                DeleteDataList3 = [];
                                 self.ReimbursementRequest.ReimbursementRequestDividingLines().forEach(function (reimbursementRequestDividing) {
                                     //var reimbursementRequestDividing = self.ReimbursementRequest.ReimbursementRequestDividingLines()[a];
                                     if (reimbursementRequestDividing.UIStatus() !== "New") {
                                         reimbursementRequestDividing.UIStatus("Delete");
-                                        DeleteDataList3.push(reimbursementRequestDividing);
+                                        //DeleteDataList3.push(reimbursementRequestDividing);
                                         self.ReimbursementRequest.UIStatus("Modify");
+                                        self.ReimbursementRequest.ReimbursementRequestDividingLines.remove(reimbursementRequestDividing);
                                     } else {
                                         console.log("reimbursementRequestDividing.UIStatus() === 'New'");
                                         console.log(self.ReimbursementRequest.ReimbursementRequestDividingLines());
@@ -2086,9 +2072,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         //var sumAvgAmount = 0.0;
                                         //自动添加行
                                         ko.utils.arrayForEach(selectedDatas, function (item, index) {
-                                            //if (selectedDatas.length === (index + 1)) {
-                                            //    avgAmount = (self.ReimbursementRequest.ReimbursementAmount() - sumAvgAmount).Digits2();
-                                            //}
+                                            if (selectedDatas.length === (index + 1)) {
+                                                avgAmount = (self.ReimbursementRequest.ReimbursementAmount() - sumAvgAmount).Digits2();
+                                            }
                                             self.ReimbursementRequestLineGridView3.addRow({
                                                 DocEntry: self.ReimbursementRequest.DocEntry(),
                                                 LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
@@ -2550,9 +2536,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     //费用类型
                     self.selectCostTypeNameEvent = function (obj, conditions) {
                         try {
-                            //先清空一下
-                            obj.ReimbursementType(null);
-                            obj.ShareType(null);
+                            ////先清空一下  去掉费用类型和  报销类型的关联
+                            //obj.ReimbursementType(null);
+                            //obj.ShareType(null);
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 
@@ -2588,33 +2574,33 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     obj.CostTypeCode(selectedData.Code);
                                     obj.CostTypeName(selectedData.Name);
                                     obj.CostTypeType(selectedData.Type);
-                                    if (selectedData.Type === 'Share' || selectedData.Type === 'Other') {
-                                        obj.ReimbursementType(selectedData.Type);
-                                    }
-                                    if (!Common.Utilities.isEmpty(selectedData.ShareType)) {
-                                        obj.ShareType(selectedData.ShareType);
-                                        if (selectedData.Type !== 'Share') {
-                                            obj.ShareType(null);
-                                        }
-                                        if (selectedData.ShareType === "All") {
-                                            obj.InvOrganizationCode("seajet");
-                                            obj.InvOrganizationName("总公司");
-                                            //self.AddApportionment('seajet');
-                                            self.IOOrderDisable(false);
-                                        }
-                                    }
+                                    //if (selectedData.Type === 'Share' || selectedData.Type === 'Other') {
+                                    //    obj.ReimbursementType(selectedData.Type);
+                                    //}
+                                    //if (!Common.Utilities.isEmpty(selectedData.ShareType)) {
+                                    //    obj.ShareType(selectedData.ShareType);
+                                    //    if (selectedData.Type !== 'Share') {
+                                    //        obj.ShareType(null);
+                                    //    }
+                                    //    if (selectedData.ShareType === "All") {
+                                    //        obj.InvOrganizationCode("seajet");
+                                    //        obj.InvOrganizationName("总公司");
+                                    //        //self.AddApportionment('seajet');
+                                    //        self.IOOrderDisable(false);
+                                    //    }
+                                    //}
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.CostTypeCode(null);
                                         obj.CostTypeName(null);
                                         obj.CostTypeType(null);
-                                        obj.ReimbursementType(null);
-                                        obj.ShareType(null);
-                                        obj.InvOrganizationCode(null);
-                                        obj.InvOrganizationName(null);
-                                        self.IOOrderDisable(true);
-                                        self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
+                                        //obj.ReimbursementType(null);
+                                        //obj.ShareType(null);
+                                        //obj.InvOrganizationCode(null);
+                                        //obj.InvOrganizationName(null);
+                                        //self.IOOrderDisable(true);
+                                        //self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                                     }
                                 }
                             };
@@ -2627,16 +2613,16 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     //值改变时触发
                     self.changeCostTypeNameEvent = function (obj, value) {
                         try {
-                            //重新选择时清空一下之前的值
-                            obj.ReimbursementType(null);
-                            obj.ShareType(null);
+                            ////重新选择时清空一下之前的值
+                            //obj.ReimbursementType(null);
+                            //obj.ShareType(null);
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.CostTypeCode(null);
                                 obj.CostTypeName(null);
                                 obj.CostTypeType(null);
-                                obj.ReimbursementType(null);
-                                obj.ShareType(null);
-                                self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
+                                //obj.ReimbursementType(null);
+                                //obj.ShareType(null);
+                                //self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                                 return;
                             }
                             app.loading(true);
@@ -2658,18 +2644,18 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     obj.CostTypeCode(response.data[0].Code);
                                     obj.CostTypeName(response.data[0].Name);
                                     obj.CostTypeType(response.data[0].Type);
-                                    if (response.data[0].Type === 'Share' || response.data[0].Type === 'Other') {
-                                        obj.ReimbursementType(response.data[0].Type);
-                                    }
-                                    if (!Common.Utilities.isEmpty(response.data[0].ShareType)) {
-                                        obj.ShareType(response.data[0].ShareType);
-                                        if (response.data[0].ShareType === "All") {
-                                            obj.InvOrganizationCode("seajet");
-                                            obj.InvOrganizationName("总公司");
-                                            //self.AddApportionment('seajet');
-                                            self.IOOrderDisable(false);
-                                        }
-                                    }
+                                    //if (response.data[0].Type === 'Share' || response.data[0].Type === 'Other') {
+                                    //    obj.ReimbursementType(response.data[0].Type);
+                                    //}
+                                    //if (!Common.Utilities.isEmpty(response.data[0].ShareType)) {
+                                    //    obj.ShareType(response.data[0].ShareType);
+                                    //    if (response.data[0].ShareType === "All") {
+                                    //        obj.InvOrganizationCode("seajet");
+                                    //        obj.InvOrganizationName("总公司");
+                                    //        //self.AddApportionment('seajet');
+                                    //        self.IOOrderDisable(false);
+                                    //    }
+                                    //}
                                 } else {
                                     self.selectCostTypeNameEvent(obj, conditions);
                                 }
@@ -2677,11 +2663,11 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 obj.CostTypeCode(null);
                                 obj.CostTypeName(null);
                                 obj.CostTypeType(null);
-                                obj.ReimbursementType(null);
-                                obj.ShareType(null);
-                                obj.InvOrganizationCode(null);
-                                obj.InvOrganizationName(null);
-                                self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
+                                //obj.ReimbursementType(null);
+                                //obj.ShareType(null);
+                                //obj.InvOrganizationCode(null);
+                                //obj.InvOrganizationName(null);
+                                //self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
