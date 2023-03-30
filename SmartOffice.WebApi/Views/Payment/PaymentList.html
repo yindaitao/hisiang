@@ -40,7 +40,7 @@
                                             <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">单据状态</th>
                                             <th width="80" data-field="Amount">需支付金额</th>
                                             <th width="80" data-field="CostTypeName">费用类型</th>
-                                            <th width="80" data-field="ReimbursementType" data-emtype="Yes" data-emname="emReimbursementType">类型</th>
+                                            <th width="80" data-field="ReimbursementType" data-emtype="Yes" data-emname="emReimbursementTypeNew">类型</th>
                                             <th width="80" data-field="PaymentType" data-emtype="Yes" data-emname="emPaymentType">从哪里付</th>
                                             <th width="100" data-field="BankName">付款账户</th>
                                             <th width="160" data-field="BPName">收款公司</th>
@@ -85,7 +85,7 @@
                                             <td width="80" data-bind="text:CostTypeName"></td>
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',optionsValue:'Code',value:ReimbursementType" />
+                                                        data-bind="options:Enumerator.emReimbursementTypeNew,optionsText:'Name',optionsValue:'Code',value:ReimbursementType" />
                                             </td>
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"
