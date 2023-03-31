@@ -300,7 +300,7 @@ namespace SmartOffice.BusinessLogic
             //}
 
             #region 判断分摊金额是否等报销金额
-            if (entity.ShareType != null)
+            if (entity.ReimbursementType == Enumerator.emReimbursementType.Share) //公司费用
             {
                 if (entity.ReimbursementRequestDividingLines.ToList().FindAll(key => key.UIStatus != Enumerator.emUIStatus.Delete).Sum(key => key.Amount) != entity.ReimbursementAmount)
                 {
