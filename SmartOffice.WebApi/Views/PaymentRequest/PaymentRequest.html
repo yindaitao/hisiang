@@ -101,7 +101,7 @@
                                             <div class="col-sm-6">
                                                 <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(PaymentRequest.ReimbursementType())}">
                                                     <select class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
+                                                            data-bind="options:Enumerator.emReimbursementTypeNew,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:PaymentRequest.ReimbursementType,
                                                                 optionsCaption:'请选择',
@@ -130,7 +130,7 @@
                                         <!-- /ko -->
                                     </div>
                                     <!--付款 付款申请 除部门费用、个人费用外 都可以选择分摊-->
-                                    <div class="row" data-bind="visible:PaymentRequest.ReimbursementType()!=='Person'">
+                                    <!--<div class="row" data-bind="visible:PaymentRequest.ReimbursementType()!=='Person'">
                                         <div class="col-sm-3">
                                             <label class="control-label">分摊类型</label>
                                         </div>
@@ -143,7 +143,7 @@
                                                                 ,optionsCaption:'请选择',enable:PaymentRequest.ReimbursementType()!=='Other'" />
                                             </div>
                                         </div>
-                                    </div>
+                                    </div>-->
 
                                     <div class="row">
                                         <div class="col-sm-3">

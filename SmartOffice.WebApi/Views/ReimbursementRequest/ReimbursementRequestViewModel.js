@@ -721,12 +721,18 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     return false;
                                 }
                             }
-                            if (!Common.Utilities.isEmpty(self.ReimbursementRequest.ShareType())) {
-                                if (self.ReimbursementRequest.ReimbursementRequestDividingLines().length <= 0) {
-                                    app.message("请添加分摊明细");
+                            if (self.ReimbursementRequest.ReimbursementType() === "Person") {//是私人费用，私人费用姓名不可为空
+                                if (Common.Utilities.isEmpty(self.ReimbursementRequest.EmployeePersonId())) {
+                                    app.message("请选择私人费用人名");
                                     return false;
                                 }
                             }
+                            //if (!Common.Utilities.isEmpty(self.ReimbursementRequest.ShareType())) {
+                            //    if (self.ReimbursementRequest.ReimbursementRequestDividingLines().length <= 0) {
+                            //        app.message("请添加分摊明细");
+                            //        return false;
+                            //    }
+                            //}
                             if (self.ReimbursementRequest.IsRepaymentBorrow() === "Yes") {
                                 if (self.ReimbursementRequest.ReimbursementRequestRepaymentLines().length <= 0) {
                                     app.message("请添加冲销明细");
@@ -1658,6 +1664,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     self.selectChange = function (value) {
                         try {
                             self.IOOrderDisable(true);
+                            if (value !== "Person") {//不是私人费用，清空私人费用姓名
+                                self.ReimbursementRequest.EmployeePersonId("");
+                                self.ReimbursementRequest.EmployeePersonName("");
+                            }
 
                             if (value !== "Share") {
                                 self.ReimbursementRequest.ReimbursementRequestDividingLines().forEach(function (reimbursementRequestDividing) {

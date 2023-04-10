@@ -111,7 +111,7 @@ namespace SmartOffice.BusinessLogic
             }
             else if (entity.ReimbursementType == Enumerator.emReimbursementType.Share)
             {
-                ReimbursementTypeNAME = "分摊费用";
+                ReimbursementTypeNAME = "公司费用";
             }
             else if (entity.ReimbursementType == Enumerator.emReimbursementType.Other)
             {

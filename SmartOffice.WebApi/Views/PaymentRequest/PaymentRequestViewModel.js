@@ -429,6 +429,13 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 return false;
                             }
 
+                            if (self.PaymentRequest.ReimbursementType() === "Person") {//是私人费用，私人费用姓名不可为空
+                                if (Common.Utilities.isEmpty(self.PaymentRequest.EmployeePersonId())) {
+                                    app.message("请选择私人费用人名");
+                                    return false;
+                                }
+                            }
+
                             if (self.PaymentRequest.IsRepaymentAccountsPayable() === "Yes") {
                                 if (self.PaymentRequest.PaymentRequestAccountsPayableLines().length <= 0) {
                                     app.message("请添加冲应付款明细");
@@ -490,6 +497,24 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 }
                                 if (Common.Utilities.isEmpty(data.Count())) {
                                     app.message("分摊明细,第" + (index + 1) + "行，请输入分摊数量");
+                                    isNull = true;
+                                    return false;
+                                }
+                            });
+                            if (isNull) {
+                                return false;
+                            }
+                        }
+                        //验证明细内容-冲应付明细
+                        {
+                            ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestAccountsPayableLines(), function (data, index) {
+                                if (Common.Utilities.isEmpty(data.BaseEntry())) {
+                                    app.message("应付明细,第" + (index + 1) + "行，请选择应付款单据");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.Amount())) {
+                                    app.message("应付明细,第" + (index + 1) + "行，请输入本次核销金额");
                                     isNull = true;
                                     return false;
                                 }
