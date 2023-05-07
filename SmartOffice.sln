@@ -232,6 +232,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FixedAssets", "FixedAssets", "{1A527E94-EA2C-472D-9DEF-A278F91AE21C}"
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\FixedAssets\固定资产.xml = DataStructures\FixedAssets\固定资产.xml
+		DataStructures\FixedAssets\科目确定.xml = DataStructures\FixedAssets\科目确定.xml
 	EndProjectSection
 EndProject
 Global
