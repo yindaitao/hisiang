@@ -188,7 +188,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
 
                             }
 
-                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager"
+                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager" || app.user.userId() === 28 //谷总可见
                                 || (self.BusinessTravelRequest.CreatorId() !== undefined && self.BusinessTravelRequest.CreatorId().toString() === app.user.userId())
                                 || self.baseFrom() === "approveNote"
                             ) {

@@ -183,7 +183,7 @@ namespace SmartOffice.BusinessLogic
                 throw new Exception("需支付金额不能小于0，请检查");
             }
             #region 判断分摊金额是否等报销金额
-            if (entity.ShareType != null)
+            if (entity.ReimbursementType == Enumerator.emReimbursementType.Share)
             {
                 if (entity.BusinessTravelRequestDividingLines.ToList().FindAll(key => key.UIStatus != Enumerator.emUIStatus.Delete).Sum(key => key.Amount) != entity.ReimbursementAmount)
                 {

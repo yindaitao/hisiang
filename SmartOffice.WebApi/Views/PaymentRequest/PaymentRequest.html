@@ -856,7 +856,7 @@
                                         <textarea class="form-control input-xs" rows="4" disabled="disabled" placeholder="凭单备注" data-bind="value:PaymentRequest.Remarks"></textarea>
                                     </div>
                                 </div>
-                                <div class="col-sm-2">
+                                <div class="col-sm-3">
 
                                     <!--ko if:Common.Utilities.isEmpty(PaymentRequest.Attachments()) -->
                                     <!--<div class="col-sm-6 col-sm-offset-6">
@@ -881,7 +881,7 @@
                                             </my-imageshow>
                                         </div>
                                     </div>-->
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
                                         <div class="col-sm-4 col-sm-offset-3" data-bind="visible:Common.Utilities.isEmpty(PaymentRequest.Attachments())">
                                             <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'},visible:Common.Utilities.isEmpty(PaymentRequest.Attachments())"
                                                        params="element:'HtmlStringTemplate-upload'

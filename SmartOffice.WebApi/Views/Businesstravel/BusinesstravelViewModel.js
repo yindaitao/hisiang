@@ -159,7 +159,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
 
                             }
 
-                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager"
+                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager" || app.user.userId() === '28' //谷总可见
                                 || (self.BusinessTravel.CreatorId() !== undefined && self.BusinessTravel.CreatorId().toString() === app.user.userId())
                             ) {
                                 self.isDividing(true);

@@ -85,10 +85,10 @@
                                         <div class="col-md-6">
                                             <div class="row">
                                                 <div class="col-sm-6">
-                                                    <div class="col-sm-4">
+                                                    <div class="col-sm-6">
                                                         <label class="control-label">单据号</label>
                                                     </div>
-                                                    <div class="col-sm-8">
+                                                    <div class="col-sm-6">
                                                         <div class="input-class">
                                                             <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Collection.DocNum,valueUpdate:'afterkeydown'" />
                                                         </div>
@@ -96,10 +96,10 @@
                                                 </div>
                                                 <!-- ko if:app.user.userName().indexOf('管理员')>0 -->
                                                 <div class="col-sm-6">
-                                                    <div class="col-sm-4">
+                                                    <div class="col-sm-6">
                                                         <label class="control-label">原单据号</label>
                                                     </div>
-                                                    <div class="col-sm-8">
+                                                    <div class="col-sm-6">
                                                         <div class="input-class">
                                                             <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Collection.BaseEntry,valueUpdate:'afterkeydown'" />
                                                         </div>
@@ -110,10 +110,10 @@
                                             <div class="row">
                                                 <!-- ko if: Collection.BaseEntry() !== '-999' && Collection.BaseType() === 'Payment'-->
                                                 <div class="col-sm-6">
-                                                    <div class="col-sm-4">
+                                                    <div class="col-sm-6">
                                                         <label class="control-label">付款单号</label>
                                                     </div>
-                                                    <div class="col-sm-8">
+                                                    <div class="col-sm-6">
                                                         <div class="input-class" style="border:solid 1px #ccc">
                                                             <a href="#" data-bind="text:Collection.BaseDocNum,click:openPayment"></a>
                                                         </div>
@@ -122,10 +122,10 @@
                                                 <!-- /ko -->
                                             </div>
                                             <div class="row">
-                                                <div class="col-sm-2">
+                                                <div class="col-sm-3">
                                                     <label class="control-label">费用类型</label>
                                                 </div>
-                                                <div class="col-sm-10">
+                                                <div class="col-sm-9">
                                                     <!--<div class="col-sm-10">-->
                                                     <div class="input-class">
                                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
@@ -140,18 +140,18 @@
                                             </div>
 
                                             <div class="row">
-                                                <div class="col-sm-2">
+                                                <div class="col-sm-3">
                                                     <label class="control-label">收款金额</label>
                                                 </div>
-                                                <div class="col-sm-10">
+                                                <div class="col-sm-9">
                                                     <input class="form-control input-xs" type="text" placeholder="收款金额" data-bind="value:Collection.Amount,enable:{requireVerification:Collection.UIStatus === 'New'},valueUpdate:'keypress'">
                                                 </div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-sm-2">
+                                                <div class="col-sm-3">
                                                     <label class="control-label">原币/币种</label>
                                                 </div>
-                                                <div class="col-sm-8">
+                                                <div class="col-sm-7">
                                                     <input class="form-control input-xs" type="text" placeholder="原币金额" data-bind="value:Collection.FcMoney,enable:{requireVerification:Collection.UIStatus === 'New'}">
                                                 </div>
                                                 <div class="col-sm-2">
@@ -159,27 +159,39 @@
                                                 </div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-sm-2">
+                                                <div class="col-sm-3">
                                                     <label class="control-label">兑换汇率</label>
                                                 </div>
-                                                <div class="col-sm-10">
+                                                <div class="col-sm-9">
                                                     <input class="form-control input-xs" type="text" placeholder="兑换汇率" data-bind="value:Collection.ExchRate,enable:{requireVerification:Collection.UIStatus === 'New'}">
                                                 </div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-sm-2">
+                                                <div class="col-sm-3">
                                                     <label class="control-label">汇兑损益</label>
                                                 </div>
-                                                <div class="col-sm-10">
+                                                <div class="col-sm-9">
                                                     <input class="form-control input-xs" type="text" placeholder="汇兑损益" data-bind="value:Collection.ExchangeLoss,enable:{requireVerification:Collection.UIStatus === 'New'}">
                                                 </div>
                                             </div>
-
+                                            <!-- ko if:Collection.Amount() > 0 && Collection.CollectionType() !== 'NoNeedPay'-->
+                                            <!-- ko if:OtherCash()===false -->
                                             <div class="row">
-                                                <div class="col-sm-2">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label">手续费/RMB</label>
+                                                </div>
+
+                                                <div class="col-sm-9">
+                                                    <input class="form-control input-xs isNumber" type="text" placeholder="手续费" data-bind="value:Collection.Commiession">
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
+                                            <!-- /ko -->
+                                            <div class="row">
+                                                <div class="col-sm-3">
                                                     <label class="control-label">支付方式</label>
                                                 </div>
-                                                <div class="col-sm-10">
+                                                <div class="col-sm-9">
                                                     <div class="input-class">
                                                         <select class="form-control input-xs"
                                                                 data-bind="options:Enumerator.emPayType
@@ -206,10 +218,10 @@
                                             </div>-->
                                             <!-- /ko -->
                                             <div class="row">
-                                                <div class="col-sm-2">
+                                                <div class="col-sm-3">
                                                     <label class="control-label">付款公司</label>
                                                 </div>
-                                                <div class="col-sm-10">
+                                                <div class="col-sm-9">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                ,bindField:Collection.BPName
                                                                ,bindTitle:'付款公司'
@@ -255,24 +267,12 @@
                                             </div>
                                             <!-- /ko -->
 
+
                                             <div class="row">
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">记账公司</label>
-                                                </div>
-                                                <div class="col-sm-10">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                               ,bindField:Collection.InvCompanyName
-                                                               ,bindTitle:'记账公司'
-                                                               ,selectEvent:selectCompanyEvent.bind(Collection,Collection,null)
-                                                               ,changedEvent:changeCompanyEvent.bind(Collection,Collection)">
-                                                    </my-inputselectbox>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-sm-2">
+                                                <div class="col-sm-3">
                                                     <label class="control-label">所属部门</label>
                                                 </div>
-                                                <div class="col-sm-10">
+                                                <div class="col-sm-9">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                ,bindField:Collection.InvOrganizationName
                                                                ,bindTitle:'所属部门'
@@ -331,7 +331,19 @@
                                                     <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据日期" data-bind="value:Collection.DocDate,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
-
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">收款公司</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:Collection.InvCompanyName
+                                                               ,bindTitle:'收款公司'
+                                                               ,selectEvent:selectCompanyEvent.bind(Collection,Collection,null)
+                                                               ,changedEvent:changeCompanyEvent.bind(Collection,Collection)">
+                                                    </my-inputselectbox>
+                                                </div>
+                                            </div>
                                             <!-- ko if:Common.Utilities.isEmpty(Collection.BaseType()) === false && Collection.BaseType()!=='-999' -->
                                             <div class="row">
                                                 <div class="col-sm-4 text-right">
@@ -437,15 +449,6 @@
                                                     <input class="form-control input-xs" type="text" disabled placeholder="币种" data-bind="value:Collection.CommiessionCurrency,disable:true">
                                                 </div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-sm-5 text-right">
-                                                    <label class="control-label">收款银行手续费/RMB</label>
-                                                </div>
-
-                                                <div class="col-sm-7">
-                                                    <input class="form-control input-xs isNumber" type="text" placeholder="手续费" data-bind="value:Collection.Commiession">
-                                                </div>
-                                            </div>
                                             <!-- /ko -->
                                             <!-- /ko -->
                                             <!-- ko if:Collection.Invoice() === 'Yes' -->
@@ -511,7 +514,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row" >
+                            <div class="row">
                                 <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
                                     <li class="active" data-bind="visible:Collection.IsHasPrepayLine() === 'Yes'">
                                         <a href="#HtmlStringTemplate-Stages-tabinfo">收款明细</a>

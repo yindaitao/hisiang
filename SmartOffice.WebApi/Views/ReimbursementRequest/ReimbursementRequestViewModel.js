@@ -985,17 +985,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     }
                 };
 
-               
-                self.showAccount = function (value) {
-                    console.log(value);
-                    try {
-                        app.loading(true);
-                        
-                        Common.Utilities.show(args);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                }
+            
 
                 //执行保存
                 self.DoSave = function () {

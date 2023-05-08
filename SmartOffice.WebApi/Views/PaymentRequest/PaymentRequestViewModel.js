@@ -1030,7 +1030,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     self.uploadComplatedEvent = function (fileObject) {
                         try {
                             console.log(fileObject);
-                            obj.Attachments(fileObject.filePath);
+                            self.PaymentRequest.Attachments(fileObject[0].filePath);
                         } catch (e) {
                             app.message(e);
                         }
