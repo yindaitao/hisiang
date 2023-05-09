@@ -1002,6 +1002,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 VisibleOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
                                 InvCompanyCode: app.user.company(),
                                 InvCompanyName: app.user.companyname(),
+                                Count: 1,
                                 DocDate: (new Date()).format("yyyy-MM-dd"),
                                 UIStatus: "New"
                             });
@@ -1516,7 +1517,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                             DocEntry: self.Reimbursement.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
                                             VisibleOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
-                                            Count: parseFloat(line["数量"]),
+                                            Count: parseFloat(line["数量"]) > 0 ? parseFloat(line["数量"]) : 1,
                                             Amount: parseFloat(line["金额"].replace(',', '')),
                                             DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
                                             UIStatus: "New"

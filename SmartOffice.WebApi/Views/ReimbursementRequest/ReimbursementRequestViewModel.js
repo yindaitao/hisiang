@@ -1621,6 +1621,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
                                 InvCompanyCode: app.user.company(),
                                 InvCompanyName: app.user.companyname(),
+                                Count: 1,
                                 DocDate: (new Date()).format("yyyy-MM-dd"),
                                 UIStatus: "New"
                             });
@@ -2135,7 +2136,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             DocEntry: self.ReimbursementRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
                                             VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                            Count: parseFloat(line["数量"]),
+                                            Count: parseFloat(line["数量"]) > 0 ? parseFloat(line["数量"]) : 1,
                                             Amount: parseFloat(line["金额"].replace(',', '')),
                                             DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
                                             UIStatus: "New"
@@ -2203,7 +2204,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 //复制
                 self.copyEvent = function () {
                     try {
-                            self.ReimbursementRequest.UIStatus("New");
+                        self.ReimbursementRequest.UIStatus("New");
                         self.ReimbursementRequest.DocEntry(Common.Utilities.GetMaxDocEntry("ReimbursementRequest"));
                         self.ReimbursementRequest.CreatorId(app.user.userId());
                         self.ReimbursementRequest.Creator(app.user.userName());
