@@ -1,0 +1,25 @@
+﻿
+.BusinessPartnerList {
+    width: 700px;
+}
+
+.BusinessPartnerList-gridview {
+    height: 460px;
+}
+
+.BusinessPartner-frame {
+    width: 800px;
+}
+
+.BusinessPartnerLines-gridview {
+    height: 150px;
+}
+
+.BusinessPartnerStatements-gridview {
+    height: 150px;
+}
+
+.BusinessPartnerImage {
+    height: 92px !important;
+    width: 92px !important;
+}

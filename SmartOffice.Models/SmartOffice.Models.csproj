@@ -80,6 +80,12 @@
     <Compile Include="AccountsPayable\IAccountsPayable.cs" />
     <Compile Include="Area\Area.cs" />
     <Compile Include="Area\IArea.cs" />
+    <Compile Include="AssetAccount\AssetAccount.cs" />
+    <Compile Include="AssetAccount\AssetAccountLine.cs" />
+    <Compile Include="AssetAccount\AssetAccountLines.cs" />
+    <Compile Include="AssetAccount\IAssetAccount.cs" />
+    <Compile Include="AssetAccount\IAssetAccountLine.cs" />
+    <Compile Include="AssetAccount\IAssetAccountLines.cs" />
     <Compile Include="AttendanceRecord\AttendanceRecord.cs" />
     <Compile Include="AttendanceRecord\AttendanceRecordDetailLine.cs" />
     <Compile Include="AttendanceRecord\AttendanceRecordDetailLines.cs" />
@@ -154,6 +160,12 @@
     <Compile Include="Customer\ICustomerUploads.cs" />
     <Compile Include="EveryUserDayScheduleLog\EveryUserDayScheduleLog.cs" />
     <Compile Include="EveryUserDayScheduleLog\IEveryUserDayScheduleLog.cs" />
+    <Compile Include="FixedAssets\FixedAssetImageLine.cs" />
+    <Compile Include="FixedAssets\FixedAssetImageLines.cs" />
+    <Compile Include="FixedAssets\FixedAssets.cs" />
+    <Compile Include="FixedAssets\IFixedAssetImageLine.cs" />
+    <Compile Include="FixedAssets\IFixedAssetImageLines.cs" />
+    <Compile Include="FixedAssets\IFixedAssets.cs" />
     <Compile Include="FI_Acco\FI_Acco.cs" />
     <Compile Include="FI_Acco\IFI_Acco.cs" />
     <Compile Include="FI_FinModel\FI_FinModel.cs" />

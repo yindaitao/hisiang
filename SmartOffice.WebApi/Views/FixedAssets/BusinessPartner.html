@@ -1,0 +1,354 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">业务伙伴</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="BusinessPartner-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:NewContractEvent,enable:isSave()===false">添加合同</button>-->
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-md-6">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">编码</label>
+                                        </div>
+                                        <div class="col-sm-7">
+
+                                            <div class="input-group">
+                                                <input type="text" class="form-control input-xs" placeholder="编号"
+                                                       data-bind="value:BusinessPartner.BPCode,valueUpdate:'afterkeydown',disable:true" />
+                                                <span class="input-group-btn inputselectbox-btn-group">
+                                                    <button type="button" class="btn btn-xs btn-default btn-glyphicon" data-bind="click:getNewCodeEvent,disable:BusinessPartner.UIStatus()!=='New'">
+                                                        <i class="glyphicon glyphicon-search"></i>
+                                                    </button>
+                                                </span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">简码</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" placeholder="简码" data-bind="value:BusinessPartner.ShortName,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="col-sm-2 col-sm-offset-2">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:BusinessPartner.Activated,
+                                                          bindTitle:'活动'"></my-inputcheckbox>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:BusinessPartner.isCustomer,
+                                                          bindTitle:'客户'"></my-inputcheckbox>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:BusinessPartner.isSupplier,
+                                                          bindTitle:'供应商'"></my-inputcheckbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">名称</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input class="form-control input-text input-xs" type="text" placeholder="名称" data-bind="value:BusinessPartner.BPName,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">电话</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input class="form-control input-text input-xs" type="text" placeholder="电话" data-bind="value:BusinessPartner.Phone,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label">税号</label>
+                                                </div>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="公司税号" data-bind="value:BusinessPartner.TaxNumber,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-5">
+                                                    <label class="control-label">业务伙伴类型</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BusinessPartner.BPType())}">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emBPType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:BusinessPartner.BPType,
+                                                                optionsCaption:'请选择'" />
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!--ko if:BusinessPartner.BPType()==='BranchOffice'-->
+                                            <div class="col-sm-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">记账公司</label>
+                                                </div>
+                                                <div class="col-sm-8">
+
+                                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BusinessPartner.InvCompanyName())}">
+                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                       ,bindField:BusinessPartner.InvCompanyName
+                                       ,bindTitle:'记账公司'
+                                       ,selectEvent:selectCompanyEvent.bind(BusinessPartner,BusinessPartner,null)
+                                       ,changedEvent:changeCompanyEvent.bind(BusinessPartner,BusinessPartner)">
+                                                        </my-inputselectbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-sm-1">
+                                                    <label class="control-label">注册地址</label>
+                                                </div>
+                                                <div class="col-sm-11">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="注册地址" data-bind="value:BusinessPartner.RegisterAddress,valueUpdate:'afterkeydown'" />
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-sm-1">
+                                                    <label class="control-label">办公地址</label>
+                                                </div>
+                                                <div class="col-sm-11">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="办公地址" data-bind="value:BusinessPartner.OfficeAddress,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="row">
+                                        <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                            <li class="active">
+                                                <a href="#HtmlStringTemplate-bankinfoes-tabinfo">账户信息</a>
+                                            </li>
+                                            <li>
+                                                <a href="#HtmlStringTemplate-contractlists-tabinfo">合同列表</a>
+                                            </li>
+                                        </ul>
+
+                                        <div class="tab-content">
+                                            <div id="HtmlStringTemplate-bankinfoes-tabinfo" class="tab-pane fade in active">
+                                                <div class="panel-tab">
+                                                    <div class="row">
+                                                        <div class="row">
+                                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+
+                                                        </div>
+                                                        <hr />
+                                                        <div id="HtmlStringTemplate-gridview" class="BusinessPartnerLines-gridview">
+                                                            <table>
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th width="30">序号</th>
+                                                                        <th width="100">简码</th>
+                                                                        <th width="165">开户银行</th>
+                                                                        <th width="80">开户名</th>
+                                                                        <th width="100">账号</th>
+                                                                        <th width="100">币种</th>
+                                                                        <th width="100">标识</th>
+                                                                        <th width="100">备注</th>
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody id="_tbody" data-bind="foreach:BusinessPartner.BusinessPartnerLines">
+                                                                    <tr>
+                                                                        <th width="30" data-bind="text:$index()+1"></th>
+
+                                                                        <td width="100">
+                                                                            <input type="text" class="input-xs" data-bind="value:Name,valueUpdate:'afterkeydown'" />
+                                                                        </td>
+                                                                        <td width="165">
+                                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                                   ,bindField:Bank
+                                                                                   ,bindTitle:'开户行'
+                                                                                   ,selectEvent:$parent.selectBankEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeBankEvent.bind($data,$data,null)">
+                                                                            </my-inputselectbox>
+                                                                        </td>
+                                                                        <td width="100">
+                                                                            <input type="text" class="input-xs" data-bind="value:AccountName,valueUpdate:'afterkeydown'" />
+                                                                        </td>
+                                                                        <td width="80">
+                                                                            <input type="text" class="input-xs" data-bind="value:AccountCode,valueUpdate:'afterkeydown'" />
+                                                                        </td>
+                                                                        <td width="100">
+                                                                            <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
+                                                                        </td>
+                                                                        <td width="100">
+                                                                            <input type="text" class="input-xs" data-bind="value:Identify,valueUpdate:'afterkeydown'" />
+                                                                        </td>
+                                                                        <td width="100">
+                                                                            <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div id="HtmlStringTemplate-contractlists-tabinfo" class="tab-pane fade">
+                                                <div class="panel-tab">
+                                                    <div class="row">
+                                                        <div id="HtmlStringTemplate-contractlists-gridview" class="contractCustomerLines-gridview">
+                                                            <table>
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th width="30">#</th>
+
+
+                                                                        <th width="50" data-field="DocEntry">编号</th>
+                                                                        <th width="100" data-field="ContractCode">合同编号</th>
+                                                                        <th width="120" data-field="ContractName">合同名称</th>
+                                                                        <th width="150" data-field="RegDate">合同签订时间</th>
+                                                                        <th width="150" data-field="StartDate">合同开始时间</th>
+                                                                        <th width="150" data-field="EndDate">合同结束时间</th>
+                                                                        <th width="100" data-field="ContractStatus" data-emtype="Yes" data-emname="emContractStatus">合同状态</th>
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody data-bind="foreach:ContractList">
+                                                                    <tr>
+                                                                        <td width="30" data-bind="text:$index()+1"></td>
+
+                                                                        <td width="50">
+                                                                            <a href="#" data-bind="text:DocEntry,click:$parent.showContractListDetail"></a>
+                                                                        </td>
+                                                                        <td width="100">
+                                                                            <a href="#" data-bind="text:ContractCode,click:$parent.showContractListDetail"></a>
+                                                                        </td>
+                                                                        <td width="120" data-bind="text:ContractName"></td>
+                                                                        <td width="150" data-bind="text:RegDate"></td>
+                                                                        <td width="150" data-bind="text:StartDate"></td>
+                                                                        <td width="150" data-bind="text:EndDate"></td>
+                                                                        <td width="100">
+                                                                            <select disabled class="form-control input-xs"
+                                                                                    data-bind="options:Enumerator.emContractStatus,optionsText:'Name',optionsValue:'Code',value:ContractStatus" />
+                                                                        </td>
+
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-sm-1">
+                                            <label class="control-label">备注</label>
+                                        </div>
+                                        <div class="col-sm-11">
+                                            <textarea class="form-control input-xs" rows="4" data-bind="value:BusinessPartner.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="row">
+
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">创建人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:BusinessPartner.Creator,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">创建时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:BusinessPartner.CreateDate,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">修改人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:BusinessPartner.Updator,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">修改时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:BusinessPartner.UpdateDate,disable:true">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="viewform-footer">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

@@ -564,6 +564,11 @@
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriod.css" />
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriodList.html" />
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriodListViewModel.js" />
+    <Content Include="Views\FixedAssets\BusinessPartner.css" />
+    <Content Include="Views\FixedAssets\BusinessPartner.html" />
+    <Content Include="Views\FixedAssets\BusinessPartnerList.html" />
+    <Content Include="Views\FixedAssets\BusinessPartnerListViewModel.js" />
+    <Content Include="Views\FixedAssets\BusinessPartnerViewModel.js" />
     <Content Include="Views\Cash\Cash.css" />
     <Content Include="Views\Cash\Cash.html" />
     <Content Include="Views\Cash\CashList.html" />
@@ -643,12 +648,14 @@
     <Content Include="Views\LeaveJobRequest\LeaveJobRequestListViewModel.js" />
     <Content Include="Views\LeaveJobRequest\LeaveJobRequestViewModel.js" />
     <Content Include="Views\Models\AccountsPayableModel.js" />
+    <Content Include="Views\Models\AssetAccountModel.js" />
     <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
     <Content Include="Views\Models\BankAccountModel.js" />
     <Content Include="Views\Models\BD_AcctPeriodModel.js" />
     <Content Include="Views\Models\CashModel.js" />
     <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\EveryUserDayScheduleLogModel.js" />
+    <Content Include="Views\Models\FixedAssetsModel.js" />
     <Content Include="Views\Models\FI_AccoModel.js" />
     <Content Include="Views\Models\FI_FinModelModel.js" />
     <Content Include="Views\Models\FI_JournalEntryModel.js" />
