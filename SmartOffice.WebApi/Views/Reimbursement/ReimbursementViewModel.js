@@ -90,6 +90,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                 writeOffAccountsPayableTotal: ko.observable(0)
             }
 
+            //分摊行合计
+            self.lineTotal = ko.observable("");
             var flagData = ko.observable(false);
 
             //ViewModel初始化
@@ -257,6 +259,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                 }
                             }
+                            //行合计
+                            self.lineTotal("");
+                            self.lineTotal("行合计：" + self.sum.qtyTotal());
 
                             //冲销明细
                             for (var i in self.Reimbursement.ReimbursementRepaymentLines()) {
