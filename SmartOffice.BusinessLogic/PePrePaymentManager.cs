@@ -70,11 +70,11 @@ namespace SmartOffice.BusinessLogic
             con.ConditionValue = 0;
             con.Relationship = Relationship.AND;
 
-            con = cri.Conditions.New();
-            con.FieldName = "IsJE";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "Y";
-            con.Relationship = Relationship.AND;
+            //con = cri.Conditions.New();
+            //con.FieldName = "IsJE";
+            //con.Operation = emOperateSymbol.EQUAL;
+            //con.ConditionValue = "Y";
+            //con.Relationship = Relationship.AND;
 
             var response = Search(cri);
             return response;
