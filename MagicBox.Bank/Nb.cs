@@ -16,7 +16,11 @@ namespace MagicBox.Bank
         {
             string path = System.AppDomain.CurrentDomain.BaseDirectory;// System.IO.Path.GetFullPath("../..");//获取项目根目录
             string configName = "/config.ini";
+            //海翔正式 privateKey
             string privateKey = "MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC5Tok4pv3LEFZIGCnqe+IkPFE0d2dRCxAnWVdyKbVQwITAiA5YulIsEhUuIRYUtRW5So8aqCbwt/JQExcoURiBlygStm7+oUsW9Ev/jUfrPByQHCOSxAQCOeQJ1awp4v8kaYGssCRVUpY5sXxX2yvPcByLtwmhUCaT9f1AHIk26J7SY7sBJdBtKdOer0xisCPPOEPchWxFJBjl8lhdV71/O/r/dRS8JzQ5ysnYHWc6l5BMwn46etDsz2KBtqJfFuGUsDAPuA/ZKL8SleyIwbCQO65Kqxfefpcxao9N9g0rRXHY8eX3TxORXTfXA+PtTImubCtZ7G6LHtVXj4otbHdzAgMBAAECggEAKlBRqzsOlvDrEtlZsO6K7AVN8bIWSH5DOQkAm9QEUCU16xTmWcJqAyA57+ekOCRFiqMI3GhrQ+ptDXXegtlJxEW049j+rWw9TkeIlxk2w/Nc/lc+lEPoOm3nsYs2HfZ0lmb1Mm6iTU1nelMZ9qHYdiy+h/TK4SgBNyYjpyEdAAloN1M/FkM8tg2j9KLpzBpNuWinTwWOmC1dEBCwiRRUwUx9nJIB/nPJ7Sw+cypFkpZr2OrtPgxIS8WFcD/HglMMA8fiPOLebmKQEJE820Ila8u+7UeurU8V9l5v8nuly1UFeIaFISsnkAupaOL7KzuYLwMdyeV3+jY+F0KHEO3ykQKBgQDyg6QMOdFRNHD2mRccruZZD7BNkpHXhe7h5V+chb4kvSWq/ngppi7LkSq1eZ1YxmVnQ7rBe3FjGudA52i4Sx+0DfXOa+pbUiWNs+c22DuuORIrhH0tlY75zT9NyijnL9RRF8JOX3e3jS9IwGi575OLVXnPld9fke3cRxSBYSc4yQKBgQDDnIHi/w7Jv/61moJvu2HAscVcx6uI4SXmfcfOIhE1cZRSNaYGOeF6whO1m9lkOov/Iq1GYt/sKxHD3NP/+P79X8uSvVvjwRtFbwOaOZk1TU5P1I452QdfB68XR7Idf2e9Y+dkJFDNvMox3O7h9/74Lb9ZnDSTrLQ5/gvWBI0IWwKBgFcapypo/eCP2F8KH34C5+NnOiiyk0V46pMiYpQCiYgCk+v12E0FTlt5eYCS/Mvs/nD3p7Vk1BYHjLYIJ9nBydJPDVGl+xfvymM6EbrmMZFjGD6fKKLdy+u3J5yWFtjqmfTCdtzVd1drE2erDDJ0dWcfPVAtAXz/GhL7SMcrkP3ZAoGAW20ADD+YAtXYz7p6soxLIQw1qaqtUtmgpD0vsPmdP3RplY77nTdaWszw91XzYnQ20LW9dQNrk2+B6yCAechALd6jQF9+3lF4VJiRf3jiUdZi/s7i9sioOFNYE7Jv3neY3h0enmCW38IYYvvXLwiBRC/lmpV2wXrb9ar2jz4rSLcCgYArItgUAInaqAnFaK+JTZIEE9ld0xxFwWQK1mI8dgLKUixUbgD9PTzsYDhHk622nqr7qTMkdqoOZojrGooFRTuwacKracx5xzYqgAmBxUDx2vmDpPaUeXxet7WKy9hVOYW1jhnzk0bBw5Zc/8HVFr4sOSgRzOE1php2o2pDUiqEww=="; //沙箱
+            //嘉恒翔正式  privateKey
+            //string privateKey = "MIGTAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBHkwdwIBAQQgZbNyc8SyCvsF1hPNp46aILPIc8G3U1UzEyPovCsf5FKgCgYIKoEcz1UBgi2hRANCAATrPmFqN1PcHAJBTWNuTeum0W65INZLhOjxzZYRmHoccvpS1mzohgIJMQ7xo2g9ZQ0IrRqEXzuObXGBym0VKxd4"; //沙箱
+            //string privateKey = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCMl4C35Od86SgXRumcXavMseyXK/5InyGx0/iS6k8DOFGSqrS81/y36Vn4H4H8x9KRdo9EE3ylNC3D5+GEpYjOscsksqCLLYKz2RhGq10cnOQWVk7c7t6KhEus94UaM6R1Y8C/TOxS9EKg6pE4qlOwv/eqV8I1E3vATaesX0n9Mw2ZaFzufXPeB2+xBRpFYmjHD4ayiz8xVDL/X88KJCvnAqFOCUdZub9DynPQmL7cex5UcWzGX8EB0vuOj4VQJ4rwyiHJYl+MVGy/2Z9FMhglfr1Gxtw3cTAa8ZVygvvgDKDdDZTXZuklpFosSuWaMvAlPUai9IPr7K9pdgfXyvRJAgMBAAECggEAIFtB4ZDKAgJ7GphUbYtVXb/ZLpWOaVJOY+nf/Jf2ZUxR4cpt3ERtQjpvXV6LAQ1QFfBOWqGNf0v5+GtmiKu8R629jg2aS03HFfMx1hncTRiCme11Kv3Cs+hsrjstI/GcuPOjSaO/g/v5VaWGlJ8GsdgMfOTDqol4YrK8kzw/AAmmbvYcdd320ChatNe28WCI0cp/FP9vfJRdm0vG+bYbkEtjrvVjSLE3gFJiI3TxDAED5XsHHzd7nlCFX9J2l8gsgbN1FDBvAClyUCbvM4M4mcUtelpvbTCUcZLpDcHcACtGkTafD+V00Z1h3DC0uu78Kz3zZYYVTaLUjxqXSJpMsQKBgQDfG2wHEdwA5yujr2mfiAWMl90O1hOYegOUuGmAAgi1u6ZbWwRverHG+5qo/b9hbzTs17PgvQ+rBZ2lP45f35tXuiKCiBKjn176Xqc0avTKohIAoaN50Fo+om2pn4V99tbWZJX0yy3Nin2nXYvp4c87zbE4LzVfyw3j/vRgiHGhLQKBgQChUcMuVSn3YjVY8dUfX7LxSv4+xgDvgw7uOX8JXgFEmiRzQrjEa0kS9Dl1fMMN4GHgp5S3op4Pvh6iBKqlZJ6pWJEjDfXPKaD3IWANFmI7y0HXsMzLC8sHxTWMHtfIUaw22arCaKXbafXx1a2jc3wku0+Ws4oAm/RUZ3uWc+X5DQKBgBcjk++jxYp+b0M5tR2rkM/FDFM2lq+wr+Bjw+VX0Klwfc9pwCsDsZ5uh9rQ/mFPlFCgCnLbiN125qO11MFSwpy1nFCnZi98HvCekn7YPO0rI+zW1sqSdlmapP77oW+wAxYXNoo97FEt9Nw/0nv+RGzyZ1fpZYK634Tu809ztz09AoGAU6gU8bgUdUempqNyhDyajWr4ghEodwyd94g1iuQHAE53TJZzPtjsIjooefbjKBUObPQ6uShJk5xiQl7tJ6wQY32cdnNM38uUv9O8/cx30M5NLM9wxHMvLK5mYG22NRm1lxQ1629dY3WFp43J6BOBc4L3eQ1OKZa2k/a+Ln2X6xkCgYEAmg53j4f7ehbzPppmnXgE+d4ENOFMd1H2PSZoWhkIsYquMZhazdgATd5y5IsWw9KPO4cvhZdmtLasG0d45mNJf+aYVErS3N2kHSRNKMSOip+PUbYPZLZ55bsjXRsWbWoNtnY4AWY01sl9PY6Tqne/AsvOhwK+ALNnU3AL+AQMGQY="; //沙箱
             var flag = NbcbSDK.init(path, configName, privateKey);
             Console.Write(flag);
         }
@@ -294,8 +298,6 @@ namespace MagicBox.Bank
             public string subaAccountSerial { get; set; }
         }
 
-        
-
         /// <summary>
         /// 单笔转账
         /// </summary>
@@ -310,6 +312,24 @@ namespace MagicBox.Bank
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
             var result = NbcbSDK.send("", "singleTransfer", "singleTransfer", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<QueryResult_Data>>(result);
+        }
+        #endregion
+
+        #region  上传文件
+        public class sendFileInfo
+        {
+            public string filename { get; set; }
+        }
+
+        /// <summary>
+        /// 上传文件
+        /// </summary>
+        /// <returns></returns>
+        public static QueryResult<QueryResultAtt_Data> sendFile(sendFileInfo query)
+        {
+            init();
+            var result = NbcbSDK.sendFile("","", "open-filegateway", query.filename);
+            return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<QueryResultAtt_Data>>(result);
         }
         #endregion
 
@@ -621,7 +641,7 @@ namespace MagicBox.Bank
             ///该交易的文件上传渠道号是“easyRemitSubmit”，
             ///文件上传接口详见《JAVA基础SDK的JAR模式开发者使用手册》3.2.2
             /// </summary>
-            public string fileUploadCodes { get; set; }
+            public List<String> fileUploadCodes { get; set; }
 
             /// <summary>
             /// 返回码
@@ -1102,6 +1122,13 @@ namespace MagicBox.Bank
     {
         public string retCode { get; set; }
         public string retMsg { get; set; }
+
+    }
+
+    public class QueryResultAtt_Data
+    {
+        public string data { get; set; }
+        public string retCode { get; set; }
 
     }
 
