@@ -364,7 +364,6 @@
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1-'+($index()+1)
                                                                                  ,bindField:DocDateStart
                                                                                  ,bindTitle:'出发日期'
-                                                                                 ,showMinute:true
                                                                                  ,enable:$parent.OrderDisable()===false">
                                                                 </my-inputdatebox>
                                                             </td>
@@ -375,7 +374,6 @@
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2-'+($index()+1)
                                                                                  ,bindField:DocDateArrive
                                                                                  ,bindTitle:'到达日期'
-                                                                                 ,showMinute:true
                                                                                  ,enable:$parent.OrderDisable()===false">
                                                                 </my-inputdatebox>
                                                             </td>
@@ -758,14 +756,14 @@
                                                             </td>
                                                         </tr>
                                                     </tbody>
-                                                    <tfoot>
+                                                    <!--<tfoot>
                                                         <tr>
                                                             <td colspan="3"></td>
                                                             <td data-bind="text:lineTotal"></td>
                                                             <td data-bind="text:sum.amountTotal"></td>
                                                             <td></td>
                                                         </tr>
-                                                    </tfoot>
+                                                    </tfoot>-->
                                                 </table>
                                             </div>
                                         </div>
