@@ -460,12 +460,12 @@ namespace SmartOffice.BusinessLogic
                                         {
                                             #region 预付款回写
                                             var pepreEntity = GetPePrePaymentInfo(item.BaseEntry, parser);
-                                            pepreEntity.OpenAmount -= item.Amount;
-                                            if (pepreEntity.OpenAmount < 0)
+                                            pepreEntity.OpenCollAmount -= item.Amount;
+                                            if (pepreEntity.OpenCollAmount < 0)
                                             {
                                                 throw new Exception("本次冲销金额大于未清金额，请检查");
                                             }
-                                            if (pepreEntity.OpenAmount == 0)
+                                            if (pepreEntity.OpenCollAmount == 0)
                                             {
                                                 pepreEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                                 pepreEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
