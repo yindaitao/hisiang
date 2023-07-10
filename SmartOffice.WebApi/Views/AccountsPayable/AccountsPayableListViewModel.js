@@ -134,7 +134,7 @@ define(['Enumerator', 'AccountsPayableModel', 'AccountsPayableViewModel'],
                             app.message("请选择查询依据的字段名称");
                             return;
                         }
-                        conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" });
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
                     ko.utils.arrayForEach(conds, function (item, index) {
                         self.Conditions.push(item);
