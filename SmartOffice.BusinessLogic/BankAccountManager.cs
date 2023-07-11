@@ -153,11 +153,11 @@ namespace SmartOffice.BusinessLogic
 
                         #region 交通银行---人民币、美元、欧元
                         if ((accountCode == "100201" && InvCompany != "30")//人民币 海翔，思捷,武汉 咨询--交通银行8861(100201)，上海--交行人民广场支行(100201)   竟成 -- 交行人民币（100201）
-                            || (accountCode == "100202" && InvCompany != "30" && InvCompany != "26")//美元  海翔，思捷,武汉
+                            || (accountCode == "100202" && InvCompany != "30" && InvCompany != "26" && InvCompany != "114")//美元  海翔，思捷,武汉
                             || (accountCode == "100205" && InvCompany == "27")// 广州 交行（人民币）(100205)
                             || (accountCode == "100206" && InvCompany == "27")//广州 交行（外币）(100206)
                             || (accountCode == "100205" && InvCompany == "9")//欧元 海翔
-                            || (accountCode == "100204" && InvCompany == "29")//  交通银行（欧元）(100204)  思捷
+                            || (accountCode == "100204" && InvCompany == "29" && InvCompany != "114")//  交通银行（欧元）(100204)  思捷
                             )
                         {
                             //前两行不解析，直接跳过
@@ -240,7 +240,7 @@ namespace SmartOffice.BusinessLogic
 
                         #region 工商银行---人民币
                         if ((accountCode == "100202" && InvCompany == "26")  //上海  工行人民广场支行(100202)
-                            || (accountCode == "100203" && InvCompany == "26")  //上海  工行第一支行(100203)
+                            || (accountCode == "100203" && InvCompany == "26" && InvCompany == "114")  //上海  工行第一支行(100203)
                             )
                         {
                             //前两行不解析，直接跳过
@@ -403,7 +403,7 @@ namespace SmartOffice.BusinessLogic
                         }
                         #endregion
                         #region 工行（人民币）(100201) 嘉恒翔
-                        if (accountCode == "100201" && InvCompany == "30" )
+                        if (accountCode == "100201" && InvCompany == "30" && InvCompany != "114")
                         {
                             #region 2021年6月16日 刘睿 找到第一行是日期的 再解析
                             //前两行不解析，直接跳过
