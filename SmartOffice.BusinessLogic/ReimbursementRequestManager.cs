@@ -135,6 +135,8 @@ namespace SmartOffice.BusinessLogic
             var res = parser.Search<ReimbursementRequestDividingLine>(cri);
             if (res.ResultFlag == false) throw new Exception(res.ResultMessage);
 
+            Logger.Writer("根据单据号获取到数据库中存在的分摊明细");
+            Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(res.BusinessObjects));
             foreach (var item in res.BusinessObjects)
             {
 
@@ -143,6 +145,8 @@ namespace SmartOffice.BusinessLogic
                 if (resa.ResultFlag == false) throw new Exception(resa.ResultMessage);
             }
             var n = 1;
+            Logger.Writer("从前台传过来的 分摊明细");
+            Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(Entity.ReimbursementRequestDividingLines));
             foreach (var line in Entity.ReimbursementRequestDividingLines)
             {
                 line.LineNum = n;
@@ -151,6 +155,8 @@ namespace SmartOffice.BusinessLogic
                 line.Version = 1;
                 n++;
             }
+            Logger.Writer("最终保存前的 报销单数据");
+            Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(Entity.ReimbursementRequestDividingLines));
             return ApproveingSave(Entity, currentUserId, approveContent, amount);
         }
 
@@ -179,6 +185,8 @@ namespace SmartOffice.BusinessLogic
                     con.Relationship = Relationship.AND;
                     var res = parser.Search<ReimbursementRequestDividingLine>(cri);
                     if (res.ResultFlag == false) throw new Exception(res.ResultMessage);
+                    Logger.Writer("根据单据号获取到数据库中存在的分摊明细"); 
+                    Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(res.BusinessObjects));
 
                     foreach (var item in res.BusinessObjects)
                     {
@@ -187,7 +195,10 @@ namespace SmartOffice.BusinessLogic
                         var resa = parser.Save<ReimbursementRequestDividingLine>(item);
                         if (resa.ResultFlag == false) throw new Exception(resa.ResultMessage);
                     }
+
                     var n = 1;
+                    Logger.Writer("从前台传过来的 分摊明细");
+                    Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(entity.ReimbursementRequestDividingLines));
                     foreach (var line in entity.ReimbursementRequestDividingLines)
                     {
                         line.LineNum = n;
@@ -196,6 +207,8 @@ namespace SmartOffice.BusinessLogic
                         line.Version = 1;
                         n++;
                     }
+                    Logger.Writer("最终保存前的 报销单数据");
+                    Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(entity.ReimbursementRequestDividingLines));
                     checkInvalid(parser, entity);
                     SaveInApprove(parser, entity, currentUserId);
 
