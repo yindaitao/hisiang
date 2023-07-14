@@ -137,13 +137,18 @@ namespace SmartOffice.BusinessLogic
 
             Logger.Writer("根据单据号获取到数据库中存在的分摊明细");
             Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(res.BusinessObjects));
-            foreach (var item in res.BusinessObjects)
-            {
 
-                item.Delete();
-                var resa = parser.Save<ReimbursementRequestDividingLine>(item);
-                if (resa.ResultFlag == false) throw new Exception(resa.ResultMessage);
-            }
+            //如果单据状态是新增，不需要删除明细这一步，修改才需要
+            if (Entity.UIStatus == Enumerator.emUIStatus.Modify)
+            {
+                foreach (var item in res.BusinessObjects)
+                {
+
+                    item.Delete();
+                    var resa = parser.Save<ReimbursementRequestDividingLine>(item);
+                    if (resa.ResultFlag == false) throw new Exception(resa.ResultMessage);
+                }
+            }  
             var n = 1;
             Logger.Writer("从前台传过来的 分摊明细");
             Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(Entity.ReimbursementRequestDividingLines));
@@ -187,15 +192,16 @@ namespace SmartOffice.BusinessLogic
                     if (res.ResultFlag == false) throw new Exception(res.ResultMessage);
                     Logger.Writer("根据单据号获取到数据库中存在的分摊明细"); 
                     Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(res.BusinessObjects));
-
-                    foreach (var item in res.BusinessObjects)
-                    {
-
-                        item.Delete();
-                        var resa = parser.Save<ReimbursementRequestDividingLine>(item);
-                        if (resa.ResultFlag == false) throw new Exception(resa.ResultMessage);
+                    
+                    //如果单据状态是新增，不需要删除明细这一步，修改才需要
+                    if (entity.UIStatus == Enumerator.emUIStatus.Modify) {
+                        foreach (var item in res.BusinessObjects)
+                        {
+                            item.Delete();
+                            var resa = parser.Save<ReimbursementRequestDividingLine>(item);
+                            if (resa.ResultFlag == false) throw new Exception(resa.ResultMessage);
+                        }
                     }
-
                     var n = 1;
                     Logger.Writer("从前台传过来的 分摊明细");
                     Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(entity.ReimbursementRequestDividingLines));
