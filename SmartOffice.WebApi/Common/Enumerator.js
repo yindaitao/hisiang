@@ -830,5 +830,11 @@ var Enumerator = {
         { Code: "北京竟成国际物流有限公司", Value: "北京竟成国际物流有限公司", Name: "北京竟成", },
         { Code: "上海恺韦翔供应链管理有限公司", Value: "上海恺韦翔供应链管理有限公司", Name: "上海恺韦翔", },
     ]),
+
+    // 财资系统（银行付款）
+    emPaySystem: ko.observableArray([
+        { Code: "HX", Value: "H", Name: "嘉恒翔", },
+        { Code: "JHX", Value: "J", Name: "海翔", },
+    ]),
 };
 

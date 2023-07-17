@@ -293,6 +293,21 @@ define([], function () {
 					}
 				}
 			}, self.Activated);
+
+			//财资系统（银行付款）
+			self.PaySystem = ko.observable(entity.PaySystem);
+			self.PaySystem.subscribe(function (oldValue) {
+				//todo
+			}, self.PaySystem, "beforeChange");
+			self.PaySystem.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.PaySystem);
 			
 			//创建人
 			self.CreatorId = ko.observable(entity.CreatorId);

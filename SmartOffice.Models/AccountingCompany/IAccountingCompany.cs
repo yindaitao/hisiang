@@ -30,7 +30,12 @@ namespace SmartOffice.Models
         /// 付费的客户公司
         /// </summary>
         System.String  CompanyName { get; set; }
-        
+
+        /// <summary>
+        /// 财资系统（银行付款）
+        /// </summary>
+        Enumerator.emPaySystem? PaySystem { get; set; }
+
         /// <summary>
         /// 编码
         /// </summary>

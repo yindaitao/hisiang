@@ -2063,6 +2063,21 @@ namespace SmartOffice
             External,
 
         }
+
+        /// <summary>
+        /// 财资系统（银行付款）
+        /// </summary>
+        public enum emPaySystem
+        {
+
+            [Value("H")]
+            [Description("海翔")]
+            HX,
+
+            [Value("J")]
+            [Description("嘉恒翔")]
+            JHX
+        }
     }
 }
 

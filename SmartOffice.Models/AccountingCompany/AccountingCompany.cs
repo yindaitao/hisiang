@@ -45,6 +45,17 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 财资系统（银行付款）
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "PaySystem", DbType = typeof(String))]
+        public Enumerator.emPaySystem? PaySystem
+        {
+            get { return this.GetPropertyValue<Enumerator.emPaySystem?>("PaySystem"); }
+            set { this.SetPropertyValue<Enumerator.emPaySystem?>("PaySystem", value); }
+        }
+
+        /// <summary>
         /// 顺序号
         /// </summary>
         [PropertyMapping(FieldName = "VisOrder", DbType = typeof(Int32))]
