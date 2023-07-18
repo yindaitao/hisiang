@@ -833,6 +833,7 @@ var Enumerator = {
 
     // 财资系统（银行付款）
     emPaySystem: ko.observableArray([
+        { Code: "", Value: "", Name: "请选择", },
         { Code: "HX", Value: "H", Name: "嘉恒翔", },
         { Code: "JHX", Value: "J", Name: "海翔", },
     ]),
