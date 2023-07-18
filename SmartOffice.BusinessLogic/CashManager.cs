@@ -898,7 +898,7 @@ namespace SmartOffice.BusinessLogic
                             data = "财资系统中单据状态不是【审批打回，交易关闭】或【交易失败】，不能取消付款"
                         };
                     }
-                   
+
                 }
                 else
                 {
@@ -953,328 +953,645 @@ namespace SmartOffice.BusinessLogic
                                                                                                                                        //var serialNo = DateTime.Now.ToString("yyyyMMdd") + Entity.DocEntry.ToString("D8");//交易流水号
                     var bankFinanceCode = bankInfoResult.FirstOrDefault().BankFinanceCode;//客户号
                     var corpCode = bankInfoResult.FirstOrDefault().BankCorpCode;//客户代码
+                    #region 跟据记账公司判断是嘉恒翔财资还是海翔财资
+                    var criAC = new Criteria();
+                    var conAC = criAC.Conditions.New();
+                    conAC.FieldName = "ACCode";
+                    conAC.Operation = emOperateSymbol.EQUAL;
+                    conAC.ConditionValue = Entity.InvCompanyId;
+                    conAC.Relationship = Relationship.AND;
+                    var resAC = parser.Search<AccountingCompany>(criAC);
+                    if (resAC.ResultFlag == false) throw new Exception(resAC.ResultMessage);
+                    var ReiAC = resAC.BusinessObjects.FirstOrDefault();
+                    #endregion
 
                     var transferEntry = new MagicBox.Bank.Nb.singleTransferRef();
-
-                    transferEntry.custId = bankFinanceCode;//必须为财资系统十位集团客户号
-                    transferEntry.serialNo = serialNo;//交易流水号
-                    transferEntry.corpCode = corpCode;//单位code
-                    transferEntry.payAcc = Entity.BankAccount;// "77010122000031318";//付款账号
-                    transferEntry.rcvAcc = Entity.AccountCode;// "6223160014441539";//收款账号
-                    transferEntry.rcvName = Entity.AccountName;// "石佛寺";//收款账号
-
-                    #region 用途
-                    if (!String.IsNullOrEmpty(Entity.Remarks))//付款单有备注 按备注来
+                    var transferEntryLRP = new MagicBox.BankJHX.Nb.singleTransferRef();
+                    if (ReiAC.PaySystem == Enumerator.emPaySystem.HX)
                     {
-                        transferEntry.purpose = Entity.Remarks.Replace("\n", "").Replace("\r", "");//用途
-                        transferEntry.remark = Entity.Remarks.Replace("\n", "").Replace("\r", ""); //备注
-                    }
-                    else
-                    {
+                        transferEntry.custId = bankFinanceCode;//必须为财资系统十位集团客户号
+                        transferEntry.serialNo = serialNo;//交易流水号
+                        transferEntry.corpCode = corpCode;//单位code
+                        transferEntry.payAcc = Entity.BankAccount;// "77010122000031318";//付款账号
+                        transferEntry.rcvAcc = Entity.AccountCode;// "6223160014441539";//收款账号
+                        transferEntry.rcvName = Entity.AccountName;// "石佛寺";//收款账号
 
-
-                        string Invs = "";
-                        string InvItems = "";
-
-                        foreach (var item in Entity.CashLines)
+                        #region 用途
+                        if (!String.IsNullOrEmpty(Entity.Remarks))//付款单有备注 按备注来
                         {
-                            int count = 0;
-                            if (Entity.CashLines.IndexOf(item) == 0)
-                            {
-                                switch (item.BaseType)
-                                {
-                                    case "Reimbursement":
-                                        var cri_Rei = new Criteria();
-                                        var con_Rei = cri_Rei.Conditions.New();
-                                        con_Rei.FieldName = "DocEntry";
-                                        con_Rei.Operation = emOperateSymbol.EQUAL;
-                                        con_Rei.ConditionValue = item.BaseEntry;
-                                        con_Rei.Relationship = Relationship.AND;
-                                        var res_Rei = parser.Search<Reimbursement>(cri_Rei);
-                                        if (res_Rei.ResultFlag == false) throw new Exception(res_Rei.ResultMessage);
-                                        var Rei = res_Rei.BusinessObjects.FirstOrDefault();
-                                        count = 0;
-                                        foreach (var iteml in Rei.ReimbursementLines)
-                                        {
-                                            if (count < 6)
-                                            {
-                                                if (iteml.InvoiceNo != null)
-                                                {
-                                                    if (iteml.InvoiceNo.Length >= 2)
-                                                    {
-                                                        Invs += iteml.InvoiceNo.Substring(iteml.InvoiceNo.Length - 2) + ",";
-                                                    }
-                                                    else
-                                                    {
-                                                        Invs += iteml.InvoiceNo + ",";
-                                                    }
-
-                                                }
-                                                InvItems = Entity.CostTypeName;
-                                            }
-                                            count++;
-                                        }
-                                        break;
-                                    case "BusinessTravel":
-                                        var cri_bt = new Criteria();
-                                        var con_bt = cri_bt.Conditions.New();
-                                        con_bt.FieldName = "DocEntry";
-                                        con_bt.Operation = emOperateSymbol.EQUAL;
-                                        con_bt.ConditionValue = item.BaseEntry;
-                                        con_bt.Relationship = Relationship.AND;
-                                        var res_bt = parser.Search<BusinessTravel>(cri_bt);
-                                        if (res_bt.ResultFlag == false) throw new Exception(res_bt.ResultMessage);
-                                        var Reibt = res_bt.BusinessObjects.FirstOrDefault();
-                                        count = 0;
-                                        foreach (var itembt in Reibt.BusinessTravelLines)
-                                        {
-                                            if (count < 6)
-                                            {
-                                                if (itembt.InvoiceNo != null)
-                                                {
-                                                    if (itembt.InvoiceNo.Length >= 2)
-                                                    {
-                                                        Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
-                                                    }
-                                                    else
-                                                    {
-                                                        Invs += itembt.InvoiceNo + ",";
-                                                    }
-                                                }
-                                                InvItems = Entity.CostTypeName;
-                                            }
-                                            count++;
-                                        }
-                                        break;
-                                    case "Payment":
-                                        var cri_p = new Criteria();
-                                        var con_p = cri_p.Conditions.New();
-                                        con_p.FieldName = "DocEntry";
-                                        con_p.Operation = emOperateSymbol.EQUAL;
-                                        con_p.ConditionValue = item.BaseEntry;
-                                        con_p.Relationship = Relationship.AND;
-                                        var res_p = parser.Search<Payment>(cri_p);
-                                        if (res_p.ResultFlag == false) throw new Exception(res_p.ResultMessage);
-                                        var Reip = res_p.BusinessObjects.FirstOrDefault();
-                                        count = 0;
-                                        foreach (var itemp in Reip.PaymentDetailLines)
-                                        {
-                                            if (count < 6)
-                                            {
-                                                if (itemp.InvoiceNo != null)
-                                                {
-                                                    if (itemp.InvoiceNo.Length >= 2)
-                                                    {
-                                                        Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
-                                                    }
-                                                    else
-                                                    {
-                                                        Invs += itemp.InvoiceNo + ",";
-                                                    }
-
-                                                }
-                                                InvItems = Entity.CostTypeName;
-                                            }
-                                            count++;
-                                        }
-                                        break;
-                                }
-
-                            }
-                            else
-                            {
-                                switch (item.BaseType)
-                                {
-                                    case "Reimbursement":
-                                        var cri_Rei = new Criteria();
-                                        var con_Rei = cri_Rei.Conditions.New();
-                                        con_Rei.FieldName = "DocEntry";
-                                        con_Rei.Operation = emOperateSymbol.EQUAL;
-                                        con_Rei.ConditionValue = item.BaseEntry;
-                                        con_Rei.Relationship = Relationship.AND;
-                                        var res_Rei = parser.Search<Reimbursement>(cri_Rei);
-                                        if (res_Rei.ResultFlag == false) throw new Exception(res_Rei.ResultMessage);
-                                        var Rei = res_Rei.BusinessObjects.FirstOrDefault();
-                                        count = 0;
-                                        foreach (var iteml in Rei.ReimbursementLines)
-                                        {
-                                            if (count < 6)
-                                            {
-                                                if (iteml.InvoiceNo != null)
-                                                {
-                                                    if (iteml.InvoiceNo.Length >= 2)
-                                                    {
-                                                        Invs += iteml.InvoiceNo.Substring(iteml.InvoiceNo.Length - 2) + ",";
-                                                    }
-                                                    else
-                                                    {
-                                                        Invs += iteml.InvoiceNo + ",";
-                                                    }
-
-                                                }
-                                            }
-                                            count++;
-                                        }
-                                        break;
-                                    case "BusinessTravel":
-                                        var cri_bt = new Criteria();
-                                        var con_bt = cri_bt.Conditions.New();
-                                        con_bt.FieldName = "DocEntry";
-                                        con_bt.Operation = emOperateSymbol.EQUAL;
-                                        con_bt.ConditionValue = item.BaseEntry;
-                                        con_bt.Relationship = Relationship.AND;
-                                        var res_bt = parser.Search<BusinessTravel>(cri_bt);
-                                        if (res_bt.ResultFlag == false) throw new Exception(res_bt.ResultMessage);
-                                        var Reibt = res_bt.BusinessObjects.FirstOrDefault();
-                                        count = 0;
-                                        foreach (var itembt in Reibt.BusinessTravelLines)
-                                        {
-                                            if (count < 6)
-                                            {
-                                                if (itembt.InvoiceNo != null)
-                                                {
-                                                    if (itembt.InvoiceNo.Length >= 2)
-                                                    {
-                                                        Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
-                                                    }
-                                                    else
-                                                    {
-                                                        Invs += itembt.InvoiceNo + ",";
-                                                    }
-                                                    //Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
-                                                }
-                                                
-                                            }
-                                            count++;
-                                        }
-                                        break;
-                                    case "Payment":
-                                        var cri_p = new Criteria();
-                                        var con_p = cri_p.Conditions.New();
-                                        con_p.FieldName = "DocEntry";
-                                        con_p.Operation = emOperateSymbol.EQUAL;
-                                        con_p.ConditionValue = item.BaseEntry;
-                                        con_p.Relationship = Relationship.AND;
-                                        var res_p = parser.Search<Payment>(cri_p);
-                                        if (res_p.ResultFlag == false) throw new Exception(res_p.ResultMessage);
-                                        var Reip = res_p.BusinessObjects.FirstOrDefault();
-                                        count = 0;
-                                        foreach (var itemp in Reip.PaymentDetailLines)
-                                        {
-                                            if (count < 6)
-                                            {
-                                                if (itemp.InvoiceNo != null)
-                                                {
-                                                    if (itemp.InvoiceNo.Length >= 2)
-                                                    {
-                                                        Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
-                                                    }
-                                                    else
-                                                    {
-                                                        
-                                                    }
-                                                    //Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
-                                                }
-
-                                            }
-                                            count++;
-                                        }
-                                        break;
-                                }
-                            }
-                        }
-                        if (String.IsNullOrEmpty(Invs))//也可能没有发票
-                        {
-                            string remark = Entity.DocNum;
-                            transferEntry.remark = remark;
-                            transferEntry.purpose = remark;//用途
+                            transferEntry.purpose = Entity.Remarks.Replace("\n", "").Replace("\r", "");//用途
+                            transferEntry.remark = Entity.Remarks.Replace("\n", "").Replace("\r", ""); //备注
                         }
                         else
                         {
-                            Invs = Invs.Remove(Invs.Length - 1);
-                            string remark = Entity.DocNum + "；" + Invs + "；" + InvItems;
-                            transferEntry.remark = remark;
-                            transferEntry.purpose = remark;//用途
-                        }
-                    }
-                    #endregion
-
-                    if (Entity.RecAccType == Enumerator.emRecAccType.Company)
-                    {
-                        //对公业务
-                        transferEntry.rcvBankName = Entity.Bank;// "宁波银行股份有限公司";//收款账号
-                        transferEntry.rcvBankNo = null;//收款账号
-                        transferEntry.isForIndividual = "0";//对公对私标识;1 对私 0 对公
-                                                            //对公的 付款单单据编号； 发票号码1，发票号码2；发票项目名称
-                    }
-                    else
-                    {
-                        transferEntry.isForIndividual = "1";//对公对私标识;1 对私 0 对公
-                    }
 
 
-                    transferEntry.amt = Entity.Amount;//金额
-                    #region /////获取用途
-                    //var purpose = new List<string>();
-                    //foreach (var line in Entity.CashLines)
-                    //{
-                    //    var cri_v = new Criteria();
-                    //    var con_v = cri_v.Conditions.New();
-                    //    con_v.FieldName = "DocEntry";
-                    //    con_v.Operation = emOperateSymbol.EQUAL;
-                    //    con_v.ConditionValue = Entity.DocEntry;
-                    //    con_v.Relationship = Relationship.AND;
-                    //    con_v = cri_v.Conditions.New();
-                    //    con_v.FieldName = "LineNum";
-                    //    con_v.Operation = emOperateSymbol.EQUAL;
-                    //    con_v.ConditionValue = line.LineNum;
-                    //    var result_v = parser.Search<IV_CashLine>(cri_v);
-                    //    if (result_v.ResultFlag == false) throw new Exception(result_v.ResultMessage);
-                    //    var value = result_v.BusinessObjects.FirstOrDefault().ReimbursementTypeName;
-                    //    if (purpose.Contains(value) == false) purpose.Add(value);
-                    //}
-                    //transferEntry.purpose = purpose.ToJson().Replace("\"", "").Replace("[", "").Replace("]", "");//用途
-                    //transferEntry.remark = Entity.OtherTip.Replace("\n", "").Replace("\r", "");
+                            string Invs = "";
+                            string InvItems = "";
 
-                    #endregion
-                    transferEntry.difBank = Entity.difBank == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes ? "1" : "0";//是否同行转账??????????????????????????????????
-                    transferEntry.areaSign = "1";//同城异地标识(付款账户是宁波银行的不无要求，其他行的手续费会不一样。)
-                    transferEntry.isSubscribe = null;//是否预约支付
-                    transferEntry.wishPayTime = null;//预约转账时间
-                    transferEntry.isTellRcv = null;//是否短信通知收款人
-                    transferEntry.rcvMobile = null;//收款方手机号
-                    transferEntry.subaAccountSerial = null; //子户序号
-
-                    if(transferEntry.custId==null || transferEntry.custId == "")
-                    {
-                        throw new Exception("财资系统十位集团客户号不能为空，请检查");
-                    }
-                    else if (transferEntry.corpCode == null || transferEntry.corpCode == "")
-                    {
-                        throw new Exception("银行财资单位代码不能为空，请检查");
-                    }
-                    else
-                    {
-                        var bankResult = MagicBox.Bank.Nb.singleTransfer(transferEntry);
-                        if (bankResult != null && bankResult.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResult.Data.retCode == "0000")
-                        {
-                            //回写银行交易流水号
-                            Entity.BankSerialNo = serialNo;
-                            var result_c = parser.Save(Entity);
-                            if (result_c.ResultFlag == false) throw new Exception(result_c.ResultMessage);
-                        }
-                        else
-                        {
-                            if (bankResult == null)
+                            foreach (var item in Entity.CashLines)
                             {
-                                throw new Exception("调用宁波银行接口无任何反馈，请联系管理员");
+                                int count = 0;
+                                if (Entity.CashLines.IndexOf(item) == 0)
+                                {
+                                    switch (item.BaseType)
+                                    {
+                                        case "Reimbursement":
+                                            var cri_Rei = new Criteria();
+                                            var con_Rei = cri_Rei.Conditions.New();
+                                            con_Rei.FieldName = "DocEntry";
+                                            con_Rei.Operation = emOperateSymbol.EQUAL;
+                                            con_Rei.ConditionValue = item.BaseEntry;
+                                            con_Rei.Relationship = Relationship.AND;
+                                            var res_Rei = parser.Search<Reimbursement>(cri_Rei);
+                                            if (res_Rei.ResultFlag == false) throw new Exception(res_Rei.ResultMessage);
+                                            var Rei = res_Rei.BusinessObjects.FirstOrDefault();
+                                            count = 0;
+                                            foreach (var iteml in Rei.ReimbursementLines)
+                                            {
+                                                if (count < 6)
+                                                {
+                                                    if (iteml.InvoiceNo != null)
+                                                    {
+                                                        if (iteml.InvoiceNo.Length >= 2)
+                                                        {
+                                                            Invs += iteml.InvoiceNo.Substring(iteml.InvoiceNo.Length - 2) + ",";
+                                                        }
+                                                        else
+                                                        {
+                                                            Invs += iteml.InvoiceNo + ",";
+                                                        }
+
+                                                    }
+                                                    InvItems = Entity.CostTypeName;
+                                                }
+                                                count++;
+                                            }
+                                            break;
+                                        case "BusinessTravel":
+                                            var cri_bt = new Criteria();
+                                            var con_bt = cri_bt.Conditions.New();
+                                            con_bt.FieldName = "DocEntry";
+                                            con_bt.Operation = emOperateSymbol.EQUAL;
+                                            con_bt.ConditionValue = item.BaseEntry;
+                                            con_bt.Relationship = Relationship.AND;
+                                            var res_bt = parser.Search<BusinessTravel>(cri_bt);
+                                            if (res_bt.ResultFlag == false) throw new Exception(res_bt.ResultMessage);
+                                            var Reibt = res_bt.BusinessObjects.FirstOrDefault();
+                                            count = 0;
+                                            foreach (var itembt in Reibt.BusinessTravelLines)
+                                            {
+                                                if (count < 6)
+                                                {
+                                                    if (itembt.InvoiceNo != null)
+                                                    {
+                                                        if (itembt.InvoiceNo.Length >= 2)
+                                                        {
+                                                            Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
+                                                        }
+                                                        else
+                                                        {
+                                                            Invs += itembt.InvoiceNo + ",";
+                                                        }
+                                                    }
+                                                    InvItems = Entity.CostTypeName;
+                                                }
+                                                count++;
+                                            }
+                                            break;
+                                        case "Payment":
+                                            var cri_p = new Criteria();
+                                            var con_p = cri_p.Conditions.New();
+                                            con_p.FieldName = "DocEntry";
+                                            con_p.Operation = emOperateSymbol.EQUAL;
+                                            con_p.ConditionValue = item.BaseEntry;
+                                            con_p.Relationship = Relationship.AND;
+                                            var res_p = parser.Search<Payment>(cri_p);
+                                            if (res_p.ResultFlag == false) throw new Exception(res_p.ResultMessage);
+                                            var Reip = res_p.BusinessObjects.FirstOrDefault();
+                                            count = 0;
+                                            foreach (var itemp in Reip.PaymentDetailLines)
+                                            {
+                                                if (count < 6)
+                                                {
+                                                    if (itemp.InvoiceNo != null)
+                                                    {
+                                                        if (itemp.InvoiceNo.Length >= 2)
+                                                        {
+                                                            Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
+                                                        }
+                                                        else
+                                                        {
+                                                            Invs += itemp.InvoiceNo + ",";
+                                                        }
+
+                                                    }
+                                                    InvItems = Entity.CostTypeName;
+                                                }
+                                                count++;
+                                            }
+                                            break;
+                                    }
+
+                                }
+                                else
+                                {
+                                    switch (item.BaseType)
+                                    {
+                                        case "Reimbursement":
+                                            var cri_Rei = new Criteria();
+                                            var con_Rei = cri_Rei.Conditions.New();
+                                            con_Rei.FieldName = "DocEntry";
+                                            con_Rei.Operation = emOperateSymbol.EQUAL;
+                                            con_Rei.ConditionValue = item.BaseEntry;
+                                            con_Rei.Relationship = Relationship.AND;
+                                            var res_Rei = parser.Search<Reimbursement>(cri_Rei);
+                                            if (res_Rei.ResultFlag == false) throw new Exception(res_Rei.ResultMessage);
+                                            var Rei = res_Rei.BusinessObjects.FirstOrDefault();
+                                            count = 0;
+                                            foreach (var iteml in Rei.ReimbursementLines)
+                                            {
+                                                if (count < 6)
+                                                {
+                                                    if (iteml.InvoiceNo != null)
+                                                    {
+                                                        if (iteml.InvoiceNo.Length >= 2)
+                                                        {
+                                                            Invs += iteml.InvoiceNo.Substring(iteml.InvoiceNo.Length - 2) + ",";
+                                                        }
+                                                        else
+                                                        {
+                                                            Invs += iteml.InvoiceNo + ",";
+                                                        }
+
+                                                    }
+                                                }
+                                                count++;
+                                            }
+                                            break;
+                                        case "BusinessTravel":
+                                            var cri_bt = new Criteria();
+                                            var con_bt = cri_bt.Conditions.New();
+                                            con_bt.FieldName = "DocEntry";
+                                            con_bt.Operation = emOperateSymbol.EQUAL;
+                                            con_bt.ConditionValue = item.BaseEntry;
+                                            con_bt.Relationship = Relationship.AND;
+                                            var res_bt = parser.Search<BusinessTravel>(cri_bt);
+                                            if (res_bt.ResultFlag == false) throw new Exception(res_bt.ResultMessage);
+                                            var Reibt = res_bt.BusinessObjects.FirstOrDefault();
+                                            count = 0;
+                                            foreach (var itembt in Reibt.BusinessTravelLines)
+                                            {
+                                                if (count < 6)
+                                                {
+                                                    if (itembt.InvoiceNo != null)
+                                                    {
+                                                        if (itembt.InvoiceNo.Length >= 2)
+                                                        {
+                                                            Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
+                                                        }
+                                                        else
+                                                        {
+                                                            Invs += itembt.InvoiceNo + ",";
+                                                        }
+                                                        //Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
+                                                    }
+
+                                                }
+                                                count++;
+                                            }
+                                            break;
+                                        case "Payment":
+                                            var cri_p = new Criteria();
+                                            var con_p = cri_p.Conditions.New();
+                                            con_p.FieldName = "DocEntry";
+                                            con_p.Operation = emOperateSymbol.EQUAL;
+                                            con_p.ConditionValue = item.BaseEntry;
+                                            con_p.Relationship = Relationship.AND;
+                                            var res_p = parser.Search<Payment>(cri_p);
+                                            if (res_p.ResultFlag == false) throw new Exception(res_p.ResultMessage);
+                                            var Reip = res_p.BusinessObjects.FirstOrDefault();
+                                            count = 0;
+                                            foreach (var itemp in Reip.PaymentDetailLines)
+                                            {
+                                                if (count < 6)
+                                                {
+                                                    if (itemp.InvoiceNo != null)
+                                                    {
+                                                        if (itemp.InvoiceNo.Length >= 2)
+                                                        {
+                                                            Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
+                                                        }
+                                                        else
+                                                        {
+
+                                                        }
+                                                        //Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
+                                                    }
+
+                                                }
+                                                count++;
+                                            }
+                                            break;
+                                    }
+                                }
+                            }
+                            if (String.IsNullOrEmpty(Invs))//也可能没有发票
+                            {
+                                string remark = Entity.DocNum;
+                                transferEntry.remark = remark;
+                                transferEntry.purpose = remark;//用途
                             }
                             else
                             {
-                                throw new Exception("银行处理错误\r\n交易描述：" + bankResult.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + bankResult.Data.retMsg);
+                                Invs = Invs.Remove(Invs.Length - 1);
+                                string remark = Entity.DocNum + "；" + Invs + "；" + InvItems;
+                                transferEntry.remark = remark;
+                                transferEntry.purpose = remark;//用途
                             }
                         }
+                        #endregion
+
+                        if (Entity.RecAccType == Enumerator.emRecAccType.Company)
+                        {
+                            //对公业务
+                            transferEntry.rcvBankName = Entity.Bank;// "宁波银行股份有限公司";//收款账号
+                            transferEntry.rcvBankNo = null;//收款账号
+                            transferEntry.isForIndividual = "0";//对公对私标识;1 对私 0 对公
+                                                                //对公的 付款单单据编号； 发票号码1，发票号码2；发票项目名称
+                        }
+                        else
+                        {
+                            transferEntry.isForIndividual = "1";//对公对私标识;1 对私 0 对公
+                        }
+
+
+                        transferEntry.amt = Entity.Amount;//金额
+                        #region /////获取用途
+                        //var purpose = new List<string>();
+                        //foreach (var line in Entity.CashLines)
+                        //{
+                        //    var cri_v = new Criteria();
+                        //    var con_v = cri_v.Conditions.New();
+                        //    con_v.FieldName = "DocEntry";
+                        //    con_v.Operation = emOperateSymbol.EQUAL;
+                        //    con_v.ConditionValue = Entity.DocEntry;
+                        //    con_v.Relationship = Relationship.AND;
+                        //    con_v = cri_v.Conditions.New();
+                        //    con_v.FieldName = "LineNum";
+                        //    con_v.Operation = emOperateSymbol.EQUAL;
+                        //    con_v.ConditionValue = line.LineNum;
+                        //    var result_v = parser.Search<IV_CashLine>(cri_v);
+                        //    if (result_v.ResultFlag == false) throw new Exception(result_v.ResultMessage);
+                        //    var value = result_v.BusinessObjects.FirstOrDefault().ReimbursementTypeName;
+                        //    if (purpose.Contains(value) == false) purpose.Add(value);
+                        //}
+                        //transferEntry.purpose = purpose.ToJson().Replace("\"", "").Replace("[", "").Replace("]", "");//用途
+                        //transferEntry.remark = Entity.OtherTip.Replace("\n", "").Replace("\r", "");
+
+                        #endregion
+                        transferEntry.difBank = Entity.difBank == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes ? "1" : "0";//是否同行转账??????????????????????????????????
+                        transferEntry.areaSign = "1";//同城异地标识(付款账户是宁波银行的不无要求，其他行的手续费会不一样。)
+                        transferEntry.isSubscribe = null;//是否预约支付
+                        transferEntry.wishPayTime = null;//预约转账时间
+                        transferEntry.isTellRcv = null;//是否短信通知收款人
+                        transferEntry.rcvMobile = null;//收款方手机号
+                        transferEntry.subaAccountSerial = null; //子户序号
+
+                        if (transferEntry.custId == null || transferEntry.custId == "")
+                        {
+                            throw new Exception("财资系统十位集团客户号不能为空，请检查");
+                        }
+                        else if (transferEntry.corpCode == null || transferEntry.corpCode == "")
+                        {
+                            throw new Exception("银行财资单位代码不能为空，请检查");
+                        }
+                        else
+                        {
+
+                            var bankResult = MagicBox.Bank.Nb.singleTransfer(transferEntry);
+                            if (bankResult != null && bankResult.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResult.Data.retCode == "0000")
+                            {
+                                //回写银行交易流水号
+                                Entity.BankSerialNo = serialNo;
+                                var result_c = parser.Save(Entity);
+                                if (result_c.ResultFlag == false) throw new Exception(result_c.ResultMessage);
+                            }
+                            else
+                            {
+                                if (bankResult == null)
+                                {
+                                    throw new Exception("调用宁波银行海翔财资接口无任何反馈，请联系管理员");
+                                }
+                                else
+                                {
+                                    throw new Exception("海翔财资  银行处理错误\r\n交易描述：" + bankResult.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + bankResult.Data.retMsg);
+                                }
+                            }
+                        }
+
                     }
+                    else if (ReiAC.PaySystem == Enumerator.emPaySystem.JHX)
+                    {
+                        transferEntryLRP.custId = bankFinanceCode;//必须为财资系统十位集团客户号
+                        transferEntryLRP.serialNo = serialNo;//交易流水号
+                        transferEntryLRP.corpCode = corpCode;//单位code
+                        transferEntryLRP.payAcc = Entity.BankAccount;// "77010122000031318";//付款账号
+                        transferEntryLRP.rcvAcc = Entity.AccountCode;// "6223160014441539";//收款账号
+                        transferEntryLRP.rcvName = Entity.AccountName;// "石佛寺";//收款账号
+
+                        #region 用途
+                        if (!String.IsNullOrEmpty(Entity.Remarks))//付款单有备注 按备注来
+                        {
+                            transferEntryLRP.purpose = Entity.Remarks.Replace("\n", "").Replace("\r", "");//用途
+                            transferEntryLRP.remark = Entity.Remarks.Replace("\n", "").Replace("\r", ""); //备注
+                        }
+                        else
+                        {
+
+
+                            string Invs = "";
+                            string InvItems = "";
+
+                            foreach (var item in Entity.CashLines)
+                            {
+                                int count = 0;
+                                if (Entity.CashLines.IndexOf(item) == 0)
+                                {
+                                    switch (item.BaseType)
+                                    {
+                                        case "Reimbursement":
+                                            var cri_Rei = new Criteria();
+                                            var con_Rei = cri_Rei.Conditions.New();
+                                            con_Rei.FieldName = "DocEntry";
+                                            con_Rei.Operation = emOperateSymbol.EQUAL;
+                                            con_Rei.ConditionValue = item.BaseEntry;
+                                            con_Rei.Relationship = Relationship.AND;
+                                            var res_Rei = parser.Search<Reimbursement>(cri_Rei);
+                                            if (res_Rei.ResultFlag == false) throw new Exception(res_Rei.ResultMessage);
+                                            var Rei = res_Rei.BusinessObjects.FirstOrDefault();
+                                            count = 0;
+                                            foreach (var iteml in Rei.ReimbursementLines)
+                                            {
+                                                if (count < 6)
+                                                {
+                                                    if (iteml.InvoiceNo != null)
+                                                    {
+                                                        if (iteml.InvoiceNo.Length >= 2)
+                                                        {
+                                                            Invs += iteml.InvoiceNo.Substring(iteml.InvoiceNo.Length - 2) + ",";
+                                                        }
+                                                        else
+                                                        {
+                                                            Invs += iteml.InvoiceNo + ",";
+                                                        }
+
+                                                    }
+                                                    InvItems = Entity.CostTypeName;
+                                                }
+                                                count++;
+                                            }
+                                            break;
+                                        case "BusinessTravel":
+                                            var cri_bt = new Criteria();
+                                            var con_bt = cri_bt.Conditions.New();
+                                            con_bt.FieldName = "DocEntry";
+                                            con_bt.Operation = emOperateSymbol.EQUAL;
+                                            con_bt.ConditionValue = item.BaseEntry;
+                                            con_bt.Relationship = Relationship.AND;
+                                            var res_bt = parser.Search<BusinessTravel>(cri_bt);
+                                            if (res_bt.ResultFlag == false) throw new Exception(res_bt.ResultMessage);
+                                            var Reibt = res_bt.BusinessObjects.FirstOrDefault();
+                                            count = 0;
+                                            foreach (var itembt in Reibt.BusinessTravelLines)
+                                            {
+                                                if (count < 6)
+                                                {
+                                                    if (itembt.InvoiceNo != null)
+                                                    {
+                                                        if (itembt.InvoiceNo.Length >= 2)
+                                                        {
+                                                            Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
+                                                        }
+                                                        else
+                                                        {
+                                                            Invs += itembt.InvoiceNo + ",";
+                                                        }
+                                                    }
+                                                    InvItems = Entity.CostTypeName;
+                                                }
+                                                count++;
+                                            }
+                                            break;
+                                        case "Payment":
+                                            var cri_p = new Criteria();
+                                            var con_p = cri_p.Conditions.New();
+                                            con_p.FieldName = "DocEntry";
+                                            con_p.Operation = emOperateSymbol.EQUAL;
+                                            con_p.ConditionValue = item.BaseEntry;
+                                            con_p.Relationship = Relationship.AND;
+                                            var res_p = parser.Search<Payment>(cri_p);
+                                            if (res_p.ResultFlag == false) throw new Exception(res_p.ResultMessage);
+                                            var Reip = res_p.BusinessObjects.FirstOrDefault();
+                                            count = 0;
+                                            foreach (var itemp in Reip.PaymentDetailLines)
+                                            {
+                                                if (count < 6)
+                                                {
+                                                    if (itemp.InvoiceNo != null)
+                                                    {
+                                                        if (itemp.InvoiceNo.Length >= 2)
+                                                        {
+                                                            Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
+                                                        }
+                                                        else
+                                                        {
+                                                            Invs += itemp.InvoiceNo + ",";
+                                                        }
+
+                                                    }
+                                                    InvItems = Entity.CostTypeName;
+                                                }
+                                                count++;
+                                            }
+                                            break;
+                                    }
+
+                                }
+                                else
+                                {
+                                    switch (item.BaseType)
+                                    {
+                                        case "Reimbursement":
+                                            var cri_Rei = new Criteria();
+                                            var con_Rei = cri_Rei.Conditions.New();
+                                            con_Rei.FieldName = "DocEntry";
+                                            con_Rei.Operation = emOperateSymbol.EQUAL;
+                                            con_Rei.ConditionValue = item.BaseEntry;
+                                            con_Rei.Relationship = Relationship.AND;
+                                            var res_Rei = parser.Search<Reimbursement>(cri_Rei);
+                                            if (res_Rei.ResultFlag == false) throw new Exception(res_Rei.ResultMessage);
+                                            var Rei = res_Rei.BusinessObjects.FirstOrDefault();
+                                            count = 0;
+                                            foreach (var iteml in Rei.ReimbursementLines)
+                                            {
+                                                if (count < 6)
+                                                {
+                                                    if (iteml.InvoiceNo != null)
+                                                    {
+                                                        if (iteml.InvoiceNo.Length >= 2)
+                                                        {
+                                                            Invs += iteml.InvoiceNo.Substring(iteml.InvoiceNo.Length - 2) + ",";
+                                                        }
+                                                        else
+                                                        {
+                                                            Invs += iteml.InvoiceNo + ",";
+                                                        }
+
+                                                    }
+                                                }
+                                                count++;
+                                            }
+                                            break;
+                                        case "BusinessTravel":
+                                            var cri_bt = new Criteria();
+                                            var con_bt = cri_bt.Conditions.New();
+                                            con_bt.FieldName = "DocEntry";
+                                            con_bt.Operation = emOperateSymbol.EQUAL;
+                                            con_bt.ConditionValue = item.BaseEntry;
+                                            con_bt.Relationship = Relationship.AND;
+                                            var res_bt = parser.Search<BusinessTravel>(cri_bt);
+                                            if (res_bt.ResultFlag == false) throw new Exception(res_bt.ResultMessage);
+                                            var Reibt = res_bt.BusinessObjects.FirstOrDefault();
+                                            count = 0;
+                                            foreach (var itembt in Reibt.BusinessTravelLines)
+                                            {
+                                                if (count < 6)
+                                                {
+                                                    if (itembt.InvoiceNo != null)
+                                                    {
+                                                        if (itembt.InvoiceNo.Length >= 2)
+                                                        {
+                                                            Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
+                                                        }
+                                                        else
+                                                        {
+                                                            Invs += itembt.InvoiceNo + ",";
+                                                        }
+                                                        //Invs += itembt.InvoiceNo.Substring(itembt.InvoiceNo.Length - 2) + ",";
+                                                    }
+
+                                                }
+                                                count++;
+                                            }
+                                            break;
+                                        case "Payment":
+                                            var cri_p = new Criteria();
+                                            var con_p = cri_p.Conditions.New();
+                                            con_p.FieldName = "DocEntry";
+                                            con_p.Operation = emOperateSymbol.EQUAL;
+                                            con_p.ConditionValue = item.BaseEntry;
+                                            con_p.Relationship = Relationship.AND;
+                                            var res_p = parser.Search<Payment>(cri_p);
+                                            if (res_p.ResultFlag == false) throw new Exception(res_p.ResultMessage);
+                                            var Reip = res_p.BusinessObjects.FirstOrDefault();
+                                            count = 0;
+                                            foreach (var itemp in Reip.PaymentDetailLines)
+                                            {
+                                                if (count < 6)
+                                                {
+                                                    if (itemp.InvoiceNo != null)
+                                                    {
+                                                        if (itemp.InvoiceNo.Length >= 2)
+                                                        {
+                                                            Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
+                                                        }
+                                                        else
+                                                        {
+
+                                                        }
+                                                        //Invs += itemp.InvoiceNo.Substring(itemp.InvoiceNo.Length - 2) + ",";
+                                                    }
+
+                                                }
+                                                count++;
+                                            }
+                                            break;
+                                    }
+                                }
+                            }
+                            if (String.IsNullOrEmpty(Invs))//也可能没有发票
+                            {
+                                string remark = Entity.DocNum;
+                                transferEntryLRP.remark = remark;
+                                transferEntryLRP.purpose = remark;//用途
+                            }
+                            else
+                            {
+                                Invs = Invs.Remove(Invs.Length - 1);
+                                string remark = Entity.DocNum + "；" + Invs + "；" + InvItems;
+                                transferEntryLRP.remark = remark;
+                                transferEntryLRP.purpose = remark;//用途
+                            }
+                        }
+                        #endregion
+
+                        if (Entity.RecAccType == Enumerator.emRecAccType.Company)
+                        {
+                            //对公业务
+                            transferEntryLRP.rcvBankName = Entity.Bank;// "宁波银行股份有限公司";//收款账号
+                            transferEntryLRP.rcvBankNo = null;//收款账号
+                            transferEntryLRP.isForIndividual = "0";//对公对私标识;1 对私 0 对公
+                                                                   //对公的 付款单单据编号； 发票号码1，发票号码2；发票项目名称
+                        }
+                        else
+                        {
+                            transferEntryLRP.isForIndividual = "1";//对公对私标识;1 对私 0 对公
+                        }
+
+
+                        transferEntryLRP.amt = Entity.Amount;//金额
+                        transferEntryLRP.difBank = Entity.difBank == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes ? "1" : "0";//是否同行转账??????????????????????????????????
+                        transferEntryLRP.areaSign = "1";//同城异地标识(付款账户是宁波银行的不无要求，其他行的手续费会不一样。)
+                        transferEntryLRP.isSubscribe = null;//是否预约支付
+                        transferEntryLRP.wishPayTime = null;//预约转账时间
+                        transferEntryLRP.isTellRcv = null;//是否短信通知收款人
+                        transferEntryLRP.rcvMobile = null;//收款方手机号
+                        transferEntryLRP.subaAccountSerial = null; //子户序号
+
+                        if (transferEntryLRP.custId == null || transferEntryLRP.custId == "")
+                        {
+                            throw new Exception("财资系统十位集团客户号不能为空，请检查");
+                        }
+                        else if (transferEntryLRP.corpCode == null || transferEntryLRP.corpCode == "")
+                        {
+                            throw new Exception("银行财资单位代码不能为空，请检查");
+                        }
+                        else
+                        {
+                            var bankResultLRP = MagicBox.BankJHX.Nb.singleTransfer(transferEntryLRP);
+                            if (bankResultLRP != null && bankResultLRP.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResultLRP.Data.retCode == "0000")
+                            {
+                                //回写银行交易流水号
+                                Entity.BankSerialNo = serialNo;
+                                var result_c = parser.Save(Entity);
+                                if (result_c.ResultFlag == false) throw new Exception(result_c.ResultMessage);
+                            }
+                            else
+                            {
+                                if (bankResultLRP == null)
+                                {
+                                    throw new Exception("调用宁波银行嘉恒翔财资接口无任何反馈，请联系管理员");
+                                }
+                                else
+                                {
+                                    throw new Exception("嘉恒翔财资  银行处理错误\r\n交易描述：" + bankResultLRP.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + bankResultLRP.Data.retMsg);
+                                }
+                            }
+
+                        }
+                    }
+
                 }
                 else
                 {
@@ -1537,77 +1854,162 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             var custId = getNbBank(entity, parser).FirstOrDefault().BankFinanceCode;
             var query = new MagicBox.Bank.Nb.queryReceiptRef();
-            query.custId = custId;
-            /*
-             * 只能为：0，1，2，3
-             * 0：erp批次编号查询 1：:单账户查询 2：多账户查询 3: erp单笔付款编号查询或批次明细编号查询
-             */
-            query.queryFlag = "3";
-            query.serialNo = entity.BankSerialNo;
+            var queryLRP = new MagicBox.BankJHX.Nb.queryReceiptRef();
 
-            var resultReceipt = MagicBox.Bank.Nb.queryReceipt(query);
-            if (resultReceipt != null && resultReceipt.Head.Txn_Rsp_Cd_Dsc == "000000" && resultReceipt.Data.retCode == "0000")
+            #region 跟据记账公司判断是嘉恒翔财资还是海翔财资
+            var criAC = new Criteria();
+            var conAC = criAC.Conditions.New();
+            conAC.FieldName = "ACCode";
+            conAC.Operation = emOperateSymbol.EQUAL;
+            conAC.ConditionValue = entity.InvCompanyId;
+            conAC.Relationship = Relationship.AND;
+            var resAC = parser.Search<AccountingCompany>(criAC);
+            if (resAC.ResultFlag == false) throw new Exception(resAC.ResultMessage);
+            var ReiAC = resAC.BusinessObjects.FirstOrDefault();
+            #endregion
+
+            if (ReiAC.PaySystem == Enumerator.emPaySystem.HX)
             {
-                Thread.Sleep(10000);//生成的太慢 等5秒再下载
-
-                var downloadQuery = new MagicBox.Bank.Nb.getGeneralDownloadUrlRef();
-                downloadQuery.custId = custId;
-                downloadQuery.downloadNo = resultReceipt.Data.downloadNo;
+                query.custId = custId;
                 /*
-                 * RECEIPT：回单
-                 * DETAIL：明细
-                 * BANKNO：联行号
-                 * BILLSTATEMENT:对账单
-                 * 
+                 * 只能为：0，1，2，3
+                 * 0：erp批次编号查询 1：:单账户查询 2：多账户查询 3: erp单笔付款编号查询或批次明细编号查询
                  */
-                downloadQuery.tradeType = MagicBox.Bank.Nb.emTradeType.RECEIPT;
-                var resultDownload = MagicBox.Bank.Nb.getGeneralDownloadUrl(downloadQuery);
+                query.queryFlag = "3";
+                query.serialNo = entity.BankSerialNo;
 
-                if (resultDownload != null && resultDownload.Head.Txn_Rsp_Cd_Dsc == "000000" && resultDownload.Data.retCode == "0000")
+                var resultReceipt = MagicBox.Bank.Nb.queryReceipt(query);
+                if (resultReceipt != null && resultReceipt.Head.Txn_Rsp_Cd_Dsc == "000000" && resultReceipt.Data.retCode == "0000")
                 {
-                    if (resultDownload.Data.TransState == "0")
+                    Thread.Sleep(10000);//生成的太慢 等5秒再下载
+
+                    var downloadQuery = new MagicBox.Bank.Nb.getGeneralDownloadUrlRef();
+                    downloadQuery.custId = custId;
+                    downloadQuery.downloadNo = resultReceipt.Data.downloadNo;
+                    /*
+                     * RECEIPT：回单
+                     * DETAIL：明细
+                     * BANKNO：联行号
+                     * BILLSTATEMENT:对账单
+                     * 
+                     */
+                    downloadQuery.tradeType = MagicBox.Bank.Nb.emTradeType.RECEIPT;
+                    var resultDownload = MagicBox.Bank.Nb.getGeneralDownloadUrl(downloadQuery);
+
+                    if (resultDownload != null && resultDownload.Head.Txn_Rsp_Cd_Dsc == "000000" && resultDownload.Data.retCode == "0000")
                     {
-                        var url = resultDownload.Data.downloadUrl;
-                        #region 下载银行水单
-                        var fileName = folder + "\\" + entity.BankSerialNo + ".zip";
-                        MagicBox.Common.WebApi.WebApiMethod.DownloadFile(url, fileName);
-                        //entity.Enclosure = fileName;
-                        //entity.EnclosureName = entity.BankSerialNo + ".zip";
-                        ////
-                        entity.Attachments = System.Configuration.ConfigurationManager.AppSettings["files"].ToString() + "/" + entity.BankSerialNo + ".zip";
-                        var result = parser.Save<ICash>(entity);
-                        if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-                        #endregion
-                        return new WebApiResponse { data = "successfully", RecordCount = 1 };
+                        if (resultDownload.Data.TransState == "0")
+                        {
+                            var url = resultDownload.Data.downloadUrl;
+                            #region 下载银行水单
+                            var fileName = folder + "\\" + entity.BankSerialNo + ".zip";
+                            MagicBox.Common.WebApi.WebApiMethod.DownloadFile(url, fileName);
+                            //entity.Enclosure = fileName;
+                            //entity.EnclosureName = entity.BankSerialNo + ".zip";
+                            ////
+                            entity.Attachments = System.Configuration.ConfigurationManager.AppSettings["files"].ToString() + "/" + entity.BankSerialNo + ".zip";
+                            var result = parser.Save<ICash>(entity);
+                            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                            #endregion
+                            return new WebApiResponse { data = "successfully", RecordCount = 1 };
+                        }
+                        else
+                        {
+                            throw new Exception("调用宁波银行接口返回错误：" + resultDownload.Data.transMsg);
+                        }
                     }
                     else
                     {
-                        throw new Exception("调用宁波银行接口返回错误：" + resultDownload.Data.transMsg);
+                        if (resultDownload == null)
+                        {
+                            throw new Exception("调用宁波银行接口无任何反馈，请联系管理员");
+                        }
+                        else
+                        {
+                            throw new Exception("银行处理错误\r\n交易描述：" + resultDownload.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + resultDownload.Data.retMsg);
+                        }
                     }
                 }
                 else
                 {
-                    if (resultDownload == null)
+                    if (resultReceipt == null)
                     {
                         throw new Exception("调用宁波银行接口无任何反馈，请联系管理员");
                     }
                     else
                     {
-                        throw new Exception("银行处理错误\r\n交易描述：" + resultDownload.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + resultDownload.Data.retMsg);
+                        throw new Exception("银行处理错误\r\n交易描述：" + resultReceipt.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + resultReceipt.Data.retMsg);
                     }
                 }
             }
-            else
+            if (ReiAC.PaySystem == Enumerator.emPaySystem.JHX)
             {
-                if (resultReceipt == null)
+                var resultReceiptLRP = MagicBox.BankJHX.Nb.queryReceipt(queryLRP);
+                if (resultReceiptLRP != null && resultReceiptLRP.Head.Txn_Rsp_Cd_Dsc == "000000" && resultReceiptLRP.Data.retCode == "0000")
                 {
-                    throw new Exception("调用宁波银行接口无任何反馈，请联系管理员");
+                    Thread.Sleep(10000);//生成的太慢 等5秒再下载
+
+                    var downloadQueryLRP = new MagicBox.BankJHX.Nb.getGeneralDownloadUrlRef();
+                    downloadQueryLRP.custId = custId;
+                    downloadQueryLRP.downloadNo = resultReceiptLRP.Data.downloadNo;
+                    /*
+                     * RECEIPT：回单
+                     * DETAIL：明细
+                     * BANKNO：联行号
+                     * BILLSTATEMENT:对账单
+                     * 
+                     */
+                    downloadQueryLRP.tradeType = MagicBox.BankJHX.Nb.emTradeType.RECEIPT;
+                    var resultDownloadLRP = MagicBox.BankJHX.Nb.getGeneralDownloadUrl(downloadQueryLRP);
+
+                    if (resultDownloadLRP != null && resultDownloadLRP.Head.Txn_Rsp_Cd_Dsc == "000000" && resultDownloadLRP.Data.retCode == "0000")
+                    {
+                        if (resultDownloadLRP.Data.TransState == "0")
+                        {
+                            var url = resultDownloadLRP.Data.downloadUrl;
+                            #region 下载银行水单
+                            var fileName = folder + "\\" + entity.BankSerialNo + ".zip";
+                            MagicBox.Common.WebApi.WebApiMethod.DownloadFile(url, fileName);
+                            //entity.Enclosure = fileName;
+                            //entity.EnclosureName = entity.BankSerialNo + ".zip";
+                            ////
+                            entity.Attachments = System.Configuration.ConfigurationManager.AppSettings["files"].ToString() + "/" + entity.BankSerialNo + ".zip";
+                            var result = parser.Save<ICash>(entity);
+                            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                            #endregion
+                            return new WebApiResponse { data = "successfully", RecordCount = 1 };
+                        }
+                        else
+                        {
+                            throw new Exception("调用嘉恒翔宁波银行接口返回错误：" + resultDownloadLRP.Data.transMsg);
+                        }
+                    }
+                    else
+                    {
+                        if (resultDownloadLRP == null)
+                        {
+                            throw new Exception("调用宁波银行接口无任何反馈，请联系管理员");
+                        }
+                        else
+                        {
+                            throw new Exception("银行处理错误\r\n交易描述：" + resultDownloadLRP.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + resultDownloadLRP.Data.retMsg);
+                        }
+                    }
                 }
                 else
                 {
-                    throw new Exception("银行处理错误\r\n交易描述：" + resultReceipt.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + resultReceipt.Data.retMsg);
+                    if (resultReceiptLRP == null)
+                    {
+                        throw new Exception("调用宁波银行接口无任何反馈，请联系管理员");
+                    }
+                    else
+                    {
+                        throw new Exception("银行处理错误\r\n交易描述：" + resultReceiptLRP.Head.Txn_Rsp_Inf + " \r\n 错误描述：" + resultReceiptLRP.Data.retMsg);
+                    }
                 }
             }
+
+            return new WebApiResponse { data = "Fail", RecordCount = 0 };
         }
     }
 }
