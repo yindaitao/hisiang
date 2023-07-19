@@ -559,7 +559,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("PayDate"); }
             set { this.SetPropertyValue<System.DateTime?>("PayDate", value); }
         }
-        
+
+        /// <summary>
+        /// 出差单号
+        /// </summary>
+        [PropertyMapping(FieldName = "TripEntry", DbType = typeof(Int32))]
+        public System.Int32 TripEntry
+        {
+            get { return this.GetPropertyValue<System.Int32>("TripEntry"); }
+            set { this.SetPropertyValue<System.Int32>("TripEntry", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

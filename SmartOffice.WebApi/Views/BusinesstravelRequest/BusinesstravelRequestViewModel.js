@@ -470,6 +470,12 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     app.message("请添加分摊明细");
                                     return false;
                                 }
+                                if (self.BusinessTravelRequest.Canceled() !== "Yes") {
+                                    if (Common.Utilities.isEmpty(self.BusinessTravelRequest.TripEntry()) || self.BusinessTravelRequest.TripEntry() === 0) {
+                                        app.message("公司费用请选择出差申请");
+                                        return false;
+                                    }
+                                }
                             }
                             if (!Common.Utilities.isEmpty(self.BusinessTravelRequest.ShareType())) {
                                 if (self.BusinessTravelRequest.BusinessTravelRequestDividingLines().length <= 0) {
@@ -1795,6 +1801,103 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 obj.EmployeePersonName(null);
                                 obj.InvOrganizationCode(null);
                                 obj.InvOrganizationName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+                /////////////出差单号选择/////////////////////////////////////////////////////////
+                {
+                    //出差单号选择
+                    self.selectTripEntryEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "ISHRCancel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//HR没有作废
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },//创建人是申请人                                { FieldName: "ISHRCancel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//HR没有作废
+                                { FieldName: "IsBusinessTravel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//没有关联差旅
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Trip/GetRecords",
+                                isSingle: true,
+                                title: "出差单据",
+                                searchField: "出差单号",
+                                primaryKey: "DocEntry",
+                                init: {
+                                    fields: [
+                                        { name: "DocEntry", description: "出差单号", width: 80 },
+                                        { name: "BeginDate", description: "出发时间", width: 150 },
+                                        { name: "EndDate", description: "到达时间", width: 150 },
+                                        { name: "Cause", description: "出差事由", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.BeginDate = ko.observable(entity.BeginDate);
+                                    myself.EndDate = ko.observable(entity.EndDate);
+                                    myself.Cause = ko.observable(entity.Cause);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.TripEntry(selectedData.DocEntry);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.TripEntry(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeTripEntry = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.TripEntry(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "ISHRCancel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//HR没有作废
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },//创建人是申请人                                { FieldName: "ISHRCancel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//HR没有作废
+                                { FieldName: "IsBusinessTravel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//没有关联差旅
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Trip/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.TripEntry(response.data[0].DocEntry);
+                                } else {
+                                    self.selectTripEntryEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.TripEntry(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

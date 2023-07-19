@@ -2316,6 +2316,21 @@ define([], function () {
 				}
 			}, self.PayDate);
 
+			//出差单号
+			self.TripEntry = ko.observable(entity.TripEntry);
+			self.TripEntry.subscribe(function (oldValue) {
+				//todo
+			}, self.TripEntry, "beforeChange");
+			self.TripEntry.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.TripEntry);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
 			self.UIStatus.subscribe(function (oldValue) {

@@ -105,10 +105,15 @@ namespace SmartOffice.Models
         /// HR作废理由
         /// </summary>
         System.String  HRCancelReason { get; set; }
-        
+
+        /// <summary>
+        /// 是否关联差旅报销
+        /// </summary>
+        Enumerator.emYesOrNo IsBusinessTravel { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 出差同行人集合
         /// </summary>

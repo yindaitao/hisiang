@@ -383,7 +383,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("HRCancelReason"); }
             set { this.SetPropertyValue<System.String>("HRCancelReason", value); }
         }
-        
+
+        /// <summary>
+        /// 是否关联差旅报销
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsBusinessTravel", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsBusinessTravel
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsBusinessTravel"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsBusinessTravel", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

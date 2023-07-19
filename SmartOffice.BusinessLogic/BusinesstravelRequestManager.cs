@@ -96,6 +96,7 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse ApproveingSave(BusinessTravelRequest Entity, int currentUserId)
         {
+            tripStatus(new BusinessObjectParser(),Entity);
             checkEntityInfo(new BusinessObjectParser(), Entity);
             var amount = Entity.ReimbursementAmount.ToString();
             return ApproveingSave(Entity, currentUserId, approveContent, amount);
@@ -116,6 +117,7 @@ namespace SmartOffice.BusinessLogic
             try
             {
                 parser.BeginTransaction();
+                tripStatus(parser,entity);
                 SaveInApprove(parser, entity, currentUserId);
                 //检查发票是否存在
                 SmartOffice.Common.CheckInvoiceCodeExists(parser, entity.ObjectType, entity.DocEntry, invDic);
@@ -132,6 +134,58 @@ namespace SmartOffice.BusinessLogic
                 data = entity
             };
         }
+
+        /// <summary>
+        /// 出差申请状态调整
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="entity"></param>
+        private void tripStatus(BusinessObjectParser parser, BusinessTravelRequest entity)
+        {
+            #region 保存时检查出差单号和数据库是否一致，不一致处理一下出差申请状态
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.DocEntry;
+            var result = parser.Search<IBusinessTravelRequest>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            var bus = result.BusinessObjects.FirstOrDefault();
+            if (bus != null) {
+                if (bus.TripEntry != entity.TripEntry && bus.TripEntry != 0)
+                {
+                    var criTrip = new Criteria();
+                    var conTrip = criTrip.Conditions.New();
+                    conTrip.FieldName = "DocEntry";
+                    conTrip.Operation = emOperateSymbol.EQUAL;
+                    conTrip.ConditionValue = bus.TripEntry;
+                    var resultTrip = parser.Search<ITrip>(criTrip);
+                    if (resultTrip.ResultFlag == false) throw new Exception(resultTrip.ResultMessage);
+                    var trip = resultTrip.BusinessObjects.FirstOrDefault();
+                    trip.IsBusinessTravel = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    var res = parser.Save<ITrip>(trip);
+                }
+            }
+            #endregion
+            #region 处理保存时关联的出差单的状态
+            if (entity.TripEntry != 0)
+            {
+                var criTrip1 = new Criteria();
+                var conTrip1 = criTrip1.Conditions.New();
+                conTrip1.FieldName = "DocEntry";
+                conTrip1.Operation = emOperateSymbol.EQUAL;
+                conTrip1.ConditionValue = entity.TripEntry;
+                var resultTrip1 = parser.Search<ITrip>(criTrip1);
+                if (resultTrip1.ResultFlag == false) throw new Exception(resultTrip1.ResultMessage);
+                var trip1 = resultTrip1.BusinessObjects.FirstOrDefault(); 
+                if (trip1 == null) throw new Exception("出差单不存在，请检查");
+                trip1.IsBusinessTravel = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                var res1 = parser.Save<ITrip>(trip1);
+            }
+            #endregion
+
+        }
+
 
         /// <summary>
         /// 检查发票是否重复

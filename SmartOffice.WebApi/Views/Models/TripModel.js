@@ -757,6 +757,21 @@ define([], function () {
 					}
 				}
 			}, self.HRCancelReason);
+
+			//是否关联差旅报销
+			self.IsBusinessTravel = ko.observable(entity.IsBusinessTravel);
+			self.IsBusinessTravel.subscribe(function (oldValue) {
+				//todo
+			}, self.IsBusinessTravel, "beforeChange");
+			self.IsBusinessTravel.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsBusinessTravel);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

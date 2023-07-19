@@ -190,10 +190,15 @@ namespace SmartOffice.Models
         /// 付款日期
         /// </summary>
         System.DateTime? PayDate { get; set; }
-        
+
+        /// <summary>
+        /// 出差单号
+        /// </summary>
+        System.Int32 TripEntry { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 差旅费申请明细集合
         /// </summary>
