@@ -111,7 +111,8 @@
                                                                ,bindTitle:'出差单号'
                                                                ,selectEvent:selectTripEntryEvent.bind(BusinessTravelRequest,BusinessTravelRequest,null)
                                                                ,changedEvent:changeTripEntry.bind(BusinessTravelRequest,BusinessTravelRequest)
-                                                               ,enable:OrderDisable()===false">
+                                                               ,enable:OrderDisable()===false
+                                                               ,linkObjectEvent:showTripDetail.bind(BusinessTravelRequest,BusinessTravelRequest)">
                                                     </my-inputselectbox>
 
                                                 </div>

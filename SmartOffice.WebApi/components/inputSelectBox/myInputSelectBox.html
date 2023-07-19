@@ -1,10 +1,16 @@
 ﻿<div class="input-group" style="width:100%;">
+    <!-- ko if:islink -->
+    <span class="input-group-btn inputselectbox-btn-group" style="margin-left: -4px;">
+        <button type="button" data-bind="click:myLinkEvent,attr:{class:isResetWidth()?'btn btn-sm btn-default btn-glyphicon NoAuthorziation':'btn btn-xs btn-default btn-glyphicon NoAuthorziation'}">
+            <i class="glyphicon glyphicon-new-window"></i>
+        </button>
+    </span>
+    <!-- /ko -->
     <input type="text"
            data-bind="value:myBindFieldValue,valueUpdate:'afterkeydown',
-           attr:{placeholder:myBindFieldName},
            event:{focus:myFocusIn,focusout:myFocusOut},
            enable:myEnable,
-           attr:{class:isResetWidth()?'form-control input-sm':'form-control input-xs'}"" />
+           attr:{'class':isResetWidth()?'form-control input-sm':'form-control input-xs','placeholder':myBindFieldName}" />
     <span class="input-group-btn inputselectbox-btn-group">
         <button type="button" data-bind="click:mySelectEvent,enable:myEnable,attr:{class:isResetWidth()?'btn btn-sm btn-default btn-glyphicon':'btn btn-xs btn-default btn-glyphicon'}">
             <i class="glyphicon glyphicon-filter"></i>

@@ -687,6 +687,28 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     }
                 };
 
+                //打开订单详情模块---出差
+                self.showTripDetail = function (value) {
+                    try {
+                        //ToDo
+                        app.loading(true);
+                        var BaseObj = ko.observable();
+                        BaseObj.DocEntry = ko.observable();
+                        BaseObj.DocEntry(value.TripEntry());
+                        var args = {
+                            app: app,
+                            Method: "Search",
+                            BusinessObjectName: "Trip",
+                            BusinessObjectType: requirejs('TripViewModel'),
+                            html: "Views/Trip/Trip.html",
+                            baseObject: BaseObj
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
 
                 //gridview(报销费用)添加行删除行处理
                 {
