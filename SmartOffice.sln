@@ -255,7 +255,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "conf", "conf", "{215BCCE1-A
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.EDI.U8", "SmartOffice.EDI.U8\SmartOffice.EDI.U8.csproj", "{A1EB03A8-5E88-40B1-A229-248FB83F055F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MagicBox.BankJHX", "MagicBox.BankJHX\MagicBox.BankJHX.csproj", "{0A0598D5-17B7-44E6-8C99-6A5A830E9FA3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MagicBox.BankLRP", "MagicBox.BankLRP\MagicBox.BankLRP.csproj", "{55A6AE1D-E641-4BFB-AE12-D212FEEA6ECB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -315,10 +315,10 @@ Global
 		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Release|Any CPU.Build.0 = Release|Any CPU
-		{0A0598D5-17B7-44E6-8C99-6A5A830E9FA3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{0A0598D5-17B7-44E6-8C99-6A5A830E9FA3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{0A0598D5-17B7-44E6-8C99-6A5A830E9FA3}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{0A0598D5-17B7-44E6-8C99-6A5A830E9FA3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{55A6AE1D-E641-4BFB-AE12-D212FEEA6ECB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{55A6AE1D-E641-4BFB-AE12-D212FEEA6ECB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{55A6AE1D-E641-4BFB-AE12-D212FEEA6ECB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{55A6AE1D-E641-4BFB-AE12-D212FEEA6ECB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

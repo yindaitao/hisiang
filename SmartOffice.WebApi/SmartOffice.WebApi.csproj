@@ -1193,6 +1193,7 @@
     <Content Include="conf\openca.cer" />
     <Content Include="conf\public-rsa.cer" />
     <Content Include="log4net.config" />
+    <Content Include="configJHX.ini" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <Content Include="template\考勤表模板.xlsx" />
     <Content Include="Scripts\splitter\Jquery.Element.ResizeEx.js" />

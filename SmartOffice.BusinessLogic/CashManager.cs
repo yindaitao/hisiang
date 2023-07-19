@@ -966,7 +966,7 @@ namespace SmartOffice.BusinessLogic
                     #endregion
 
                     var transferEntry = new MagicBox.Bank.Nb.singleTransferRef();
-                    var transferEntryLRP = new MagicBox.BankJHX.Nb.singleTransferRef();
+                    var transferEntryLRP = new MagicBox.BankLRP.Nb.singleTransferRef();
                     if (ReiAC.PaySystem == Enumerator.emPaySystem.HX)
                     {
                         transferEntry.custId = bankFinanceCode;//必须为财资系统十位集团客户号
@@ -1569,7 +1569,7 @@ namespace SmartOffice.BusinessLogic
                         }
                         else
                         {
-                            var bankResultLRP = MagicBox.BankJHX.Nb.singleTransfer(transferEntryLRP);
+                            var bankResultLRP = MagicBox.BankLRP.Nb.singleTransfer(transferEntryLRP);
                             if (bankResultLRP != null && bankResultLRP.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResultLRP.Data.retCode == "0000")
                             {
                                 //回写银行交易流水号
@@ -1854,7 +1854,7 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             var custId = getNbBank(entity, parser).FirstOrDefault().BankFinanceCode;
             var query = new MagicBox.Bank.Nb.queryReceiptRef();
-            var queryLRP = new MagicBox.BankJHX.Nb.queryReceiptRef();
+            var queryLRP = new MagicBox.BankLRP.Nb.queryReceiptRef();
 
             #region 跟据记账公司判断是嘉恒翔财资还是海翔财资
             var criAC = new Criteria();
@@ -1944,12 +1944,12 @@ namespace SmartOffice.BusinessLogic
             }
             if (ReiAC.PaySystem == Enumerator.emPaySystem.JHX)
             {
-                var resultReceiptLRP = MagicBox.BankJHX.Nb.queryReceipt(queryLRP);
+                var resultReceiptLRP = MagicBox.BankLRP.Nb.queryReceipt(queryLRP);
                 if (resultReceiptLRP != null && resultReceiptLRP.Head.Txn_Rsp_Cd_Dsc == "000000" && resultReceiptLRP.Data.retCode == "0000")
                 {
                     Thread.Sleep(10000);//生成的太慢 等5秒再下载
 
-                    var downloadQueryLRP = new MagicBox.BankJHX.Nb.getGeneralDownloadUrlRef();
+                    var downloadQueryLRP = new MagicBox.BankLRP.Nb.getGeneralDownloadUrlRef();
                     downloadQueryLRP.custId = custId;
                     downloadQueryLRP.downloadNo = resultReceiptLRP.Data.downloadNo;
                     /*
@@ -1959,8 +1959,8 @@ namespace SmartOffice.BusinessLogic
                      * BILLSTATEMENT:对账单
                      * 
                      */
-                    downloadQueryLRP.tradeType = MagicBox.BankJHX.Nb.emTradeType.RECEIPT;
-                    var resultDownloadLRP = MagicBox.BankJHX.Nb.getGeneralDownloadUrl(downloadQueryLRP);
+                    downloadQueryLRP.tradeType = MagicBox.BankLRP.Nb.emTradeType.RECEIPT;
+                    var resultDownloadLRP = MagicBox.BankLRP.Nb.getGeneralDownloadUrl(downloadQueryLRP);
 
                     if (resultDownloadLRP != null && resultDownloadLRP.Head.Txn_Rsp_Cd_Dsc == "000000" && resultDownloadLRP.Data.retCode == "0000")
                     {
