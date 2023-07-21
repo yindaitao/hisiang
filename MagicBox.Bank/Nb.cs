@@ -1104,6 +1104,118 @@ namespace MagicBox.Bank
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<queryBillDownloadIdResult>>(result);
         }
         #endregion
+
+        #region 汇出汇款查询接口
+        public static QueryResult<easyRemitListQueryResult> easyRemitListQuery(easyRemitListQueryRef query)
+        {
+            init();
+            var obj = new
+            {
+                Data = query
+            };
+            var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+            var result = NbcbSDK.send("", "easyRemitListQuery", "easyRemitListQuery", json);
+            return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<easyRemitListQueryResult>>(result);
+        }
+
+        public class easyRemitListQueryResult
+        {
+            /// <summary>
+            /// 返回状态码
+            /// </summary>
+            public string retCode { get; set; }
+            /// <summary>
+            /// 返回信息
+            /// </summary>
+            public string retMsg { get; set; }
+
+            /// <summary>
+            /// 每页条数
+            /// </summary>
+            public string pageSize { get; set; }
+
+            /// <summary>
+            ///当前页数
+            /// </summary>
+            public string currentPage { get; set; }
+
+            /// <summary>
+            /// 业务总条数
+            /// </summary>
+            public string totalSize { get; set; }
+
+            /// <summary>
+            /// 总页数
+            /// </summary>
+            public string totalPage { get; set; }
+
+            /// <summary>
+            /// 列表集合
+            /// </summary>
+            public List<EasyRemitQueryInfo> EasyRemitQueryInfo { get; set; }
+        }
+
+        public class EasyRemitQueryInfo
+        {
+            /// <summary>
+            /// 银行流水号
+            /// </summary>
+            public string refNo { get; set; }
+
+            /// <summary>
+            /// 单位名称
+            /// </summary>
+            public string corpName { get; set; }
+
+            /// <summary>
+            /// 汇款日期
+            /// </summary>
+            public DateTime transDate { get; set; }
+
+            /// <summary>
+            /// 汇款币种
+            /// 01 人民币20 美元90 澳元50 欧元40 日元60 英镑30 港币91 新加坡元80 加拿大元70 瑞士法郎
+            /// </summary>
+            public string remitCurCode { get; set; }
+
+            /// <summary>
+            /// 汇款金额
+            /// </summary>
+            public decimal amt { get; set; }
+
+            // <summary>
+            /// 出账账号
+            /// </summary>
+            public string payAcc { get; set; }
+
+            // <summary>
+            /// 交易状态
+            /// 1：已汇出0：未汇出
+            /// </summary>
+            public string status { get; set; }
+
+            // <summary>
+            /// GPI 状态
+            /// G000-转汇行已中转ACCC-转汇行已入账RJCT-已退款G0002/G0003/G0004-处
+            /// </summary>
+            public string gpiStatus { get; set; }
+        }
+
+       
+        public class easyRemitListQueryRef
+        {
+            public string custId { set; get; }
+            public string corpCode { set; get; }
+            public string payAcc { set; get; }
+            public string remitCurCode { set; get; }
+            public string beginAmt { set; get; }
+            public string endAmt { set; get; }
+            public DateTime beginDate { set; get; }
+            public DateTime endDate { set; get; }
+
+        }
+        #endregion
+
     }
 
     #region result
