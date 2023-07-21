@@ -620,6 +620,7 @@ namespace SmartOffice.BusinessLogic
                                     Bor.BankCode = Entity.BankCode;
                                     Bor.BankAccount = Entity.BankAccount;
                                     Bor.CommiessionCurrency = Entity.CommiessionCurrency;
+                                    Bor.OpenAmount = Bor.Amount;//待还金额赋值
                                     if (Entity.CashLines.IndexOf(line) == 0)
                                     {
                                         Bor.Commiession = Entity.Commiession == null ? 0 : (decimal)Entity.Commiession;
