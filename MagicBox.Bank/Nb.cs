@@ -1210,8 +1210,10 @@ namespace MagicBox.Bank
             public string remitCurCode { set; get; }
             public string beginAmt { set; get; }
             public string endAmt { set; get; }
-            public DateTime beginDate { set; get; }
-            public DateTime endDate { set; get; }
+            public string beginDate { set; get; }
+            public string endDate { set; get; }
+            public string pageSize { get; set; }
+            public string currentPage { get; set; }
 
         }
         #endregion
