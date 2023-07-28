@@ -9,6 +9,8 @@ using System.Text;
 using System.Threading.Tasks;
 using static SmartOffice.Common;
 using System.Threading;
+using MagicBox.Log;
+
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
@@ -970,6 +972,7 @@ namespace SmartOffice.BusinessLogic
                     var transferEntryLRP = new MagicBox.BankLRP.Nb.singleTransferRef();
                     if (ReiAC.PaySystem == Enumerator.emPaySystem.HX)
                     {
+                        Logger.Writer("是海翔财资系统：PaySystem" + ReiAC.PaySystem);
                         transferEntry.custId = bankFinanceCode;//必须为财资系统十位集团客户号
                         transferEntry.serialNo = serialNo;//交易流水号
                         transferEntry.corpCode = corpCode;//单位code
@@ -1269,7 +1272,7 @@ namespace SmartOffice.BusinessLogic
                         }
                         else
                         {
-
+                            Logger.Writer("是海翔财资系统：MagicBox.Bank.Nb.singleTransfer");
                             var bankResult = MagicBox.Bank.Nb.singleTransfer(transferEntry);
                             if (bankResult != null && bankResult.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResult.Data.retCode == "0000")
                             {
@@ -1294,6 +1297,7 @@ namespace SmartOffice.BusinessLogic
                     }
                     else if (ReiAC.PaySystem == Enumerator.emPaySystem.JHX)
                     {
+                        Logger.Writer("是嘉恒翔财资系统：PaySystem" + ReiAC.PaySystem);
                         transferEntryLRP.custId = bankFinanceCode;//必须为财资系统十位集团客户号
                         transferEntryLRP.serialNo = serialNo;//交易流水号
                         transferEntryLRP.corpCode = corpCode;//单位code
@@ -1570,6 +1574,7 @@ namespace SmartOffice.BusinessLogic
                         }
                         else
                         {
+                            Logger.Writer("是嘉恒翔财资系统：MagicBox.BankLRP.Nb.singleTransfer" );
                             var bankResultLRP = MagicBox.BankLRP.Nb.singleTransfer(transferEntryLRP);
                             if (bankResultLRP != null && bankResultLRP.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResultLRP.Data.retCode == "0000")
                             {

@@ -35,6 +35,9 @@
     <Reference Include="log4net">
       <HintPath>..\Dlls\Bank\log4net.dll</HintPath>
     </Reference>
+    <Reference Include="MagicBox.Log">
+      <HintPath>..\Dlls\MagicBox.Log.dll</HintPath>
+    </Reference>
     <Reference Include="Nbcb.Cobp.SDK, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Dlls\Bank\Nbcb.Cobp.SDK.dll</HintPath>
