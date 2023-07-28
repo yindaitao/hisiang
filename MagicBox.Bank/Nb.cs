@@ -394,6 +394,11 @@ namespace MagicBox.Bank
             /// </summary>
             public string remitCurCode { get; set; }
             /// <summary>
+            /// 是否同意小币种协议
+            /// 同意 1 不同意 0(当交易币种为小币种时，该字段必传)
+            /// </summary>
+            public string smallCurAgreeFlg { get; set; }
+            /// <summary>
             /// 汇款总金额
             /// 最多保留两位小数
             /// </summary>
