@@ -1165,7 +1165,7 @@ namespace MagicBox.Bank
             /// <summary>
             /// 列表集合
             /// </summary>
-            public List<EasyRemitQueryInfo> EasyRemitQueryInfo { get; set; }
+            public List<EasyRemitQueryInfo> list { get; set; }
         }
 
         public class EasyRemitQueryInfo
@@ -1183,7 +1183,7 @@ namespace MagicBox.Bank
             /// <summary>
             /// 汇款日期
             /// </summary>
-            public DateTime transDate { get; set; }
+            public string transDate { get; set; }
 
             /// <summary>
             /// 汇款币种
