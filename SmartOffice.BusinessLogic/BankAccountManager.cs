@@ -63,6 +63,8 @@ namespace SmartOffice.BusinessLogic
                             || (accountCode == "100204" && InvCompany == "30")  //宁波银行（欧元）(100204)   嘉恒翔
                             || (accountCode == "100204" && InvCompany == "114")  //宁波银行（欧元）(100204)   竟成
                             || (accountCode == "100206" && InvCompany == "26")  //宁波银行（人民币）(100206)   上海
+                            || (accountCode == "100204" && InvCompany == "39")  //宁波银行（人民币）(100204)   恺韦翔
+                            || (accountCode == "100201" && InvCompany == "39") //建设银行（人民币）(100204)   恺韦翔
                             )
                         {
                             //前五行不解析，直接跳过

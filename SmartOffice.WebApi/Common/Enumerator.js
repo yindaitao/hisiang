@@ -27,6 +27,9 @@ var Enumerator = {
         { Code: "GSCNYJHX", Value: "100201", Name: "嘉恒翔 工行（人民币）(100201)" },
         { Code: "GSCNYSH1", Value: "100202", Name: "上海 工行人民广场支行(100202)" },
         { Code: "GSCNYSH2", Value: "100203", Name: "上海 工行第一支行(100203)" },
+
+        { Code: "GSCNYKWX", Value: "100201", Name: "恺韦翔 建行（人民币）(100201)" },
+        { Code: "NBCNYKWX", Value: "100204", Name: "恺韦翔 宁波银行（人民币）(100204)" },
     ]),
 
     //收款账户类型
