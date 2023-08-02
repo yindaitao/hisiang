@@ -171,6 +171,14 @@ namespace SmartOffice
             [Value("100203")]
             [Description("上海 工行第一支行(100203)")]
             GSCNYSH2,
+
+            [Value("100201")]
+            [Description("恺韦翔 建行（人民币）(100201)")]
+            GSCNYKWX,
+
+            [Value("100204")]
+            [Description("恺韦翔 宁波银行（人民币）(100204)")]
+            NBCNYKWX,
         }
 
 
