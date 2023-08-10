@@ -1950,6 +1950,13 @@ namespace SmartOffice.BusinessLogic
             }
             if (ReiAC.PaySystem == Enumerator.emPaySystem.JHX)
             {
+                queryLRP.custId = custId;
+                /*
+                 * 只能为：0，1，2，3
+                 * 0：erp批次编号查询 1：:单账户查询 2：多账户查询 3: erp单笔付款编号查询或批次明细编号查询
+                 */
+                queryLRP.queryFlag = "3";
+                queryLRP.serialNo = entity.BankSerialNo;
                 var resultReceiptLRP = MagicBox.BankLRP.Nb.queryReceipt(queryLRP);
                 if (resultReceiptLRP != null && resultReceiptLRP.Head.Txn_Rsp_Cd_Dsc == "000000" && resultReceiptLRP.Data.retCode == "0000")
                 {

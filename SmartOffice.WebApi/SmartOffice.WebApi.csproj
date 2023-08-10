@@ -1187,13 +1187,13 @@
     <Content Include="Handler.ashx" />
     <Content Include="Scripts\toastr\toastr.js.map" />
     <Content Include="template\分摊导入模板.xlsx" />
-    <Content Include="config.ini" />
     <Content Include="conf\aa13bdb5-83f4-4792-8474-e7080c0fde2f.cer" />
     <Content Include="conf\ce32c2bd-5c73-49b8-b43b-cd7bc8ca50ec.cer" />
     <Content Include="conf\openca.cer" />
     <Content Include="conf\public-rsa.cer" />
     <Content Include="log4net.config" />
-    <Content Include="configJHX.ini" />
+    <Content Include="Gemlog.ini" />
+    <Content Include="Hisiang.ini" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <Content Include="template\考勤表模板.xlsx" />
     <Content Include="Scripts\splitter\Jquery.Element.ResizeEx.js" />

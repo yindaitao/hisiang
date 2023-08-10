@@ -453,12 +453,12 @@
                                     </div>
                                     <div class="row" data-bind="visible:Common.Utilities.isEmpty(Cash.Attachments())===false">
                                         <div class="col-sm-3 text-right">
-                                            <label class="control-label">水单</label>
+                                            <label class="control-label">回单</label>
                                         </div>
                                         <div class="col-sm-5">
                                             <my-fileuri data-bind="visible:Common.Utilities.isEmpty(Cash.Attachments())===false"
                                                         params="element:'HtmlStringTemplate-fileuri',
-                                                                                                bindFileName:'查看水单',
+                                                                                                bindFileName:'查看回单',
                                                                                                 bindFilePath:Cash.Attachments">
                                             </my-fileuri>
                                         </div>

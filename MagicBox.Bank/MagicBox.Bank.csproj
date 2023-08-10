@@ -59,7 +59,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="config.ini" />
+    <None Include="Hisiang.ini" />
     <None Include="log4net.config" />
     <None Include="packages.config" />
   </ItemGroup>

@@ -9,8 +9,7 @@ var myFileUriViewModel = function (params) {
     self.myBindFieldPath = params.bindFilePath;
 
     self.deleteDisplay = false;
-    console.log(params.element);
-    if (params.element.indexOf("Request") === -1) {
+    if (params.element.indexOf("Request") === -1 && params.element.indexOf("Cash") === -1) {
         self.deleteDisplay = true;
     };
     console.log(self.deleteDisplay);
