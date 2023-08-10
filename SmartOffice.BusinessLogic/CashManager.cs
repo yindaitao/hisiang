@@ -992,6 +992,7 @@ namespace SmartOffice.BusinessLogic
 
                             string Invs = "";
                             string InvItems = "";
+                            string reimTypeName = "";//费用名称
 
                             foreach (var item in Entity.CashLines)
                             {
@@ -1013,6 +1014,9 @@ namespace SmartOffice.BusinessLogic
                                             count = 0;
                                             foreach (var iteml in Rei.ReimbursementLines)
                                             {
+                                                if (Rei.ReimbursementLines.IndexOf(iteml) == 0) { //取第一行的费用名称赋值
+                                                    reimTypeName = iteml.ReimbursementTypeName;
+                                                }
                                                 if (count < 6)
                                                 {
                                                     if (iteml.InvoiceNo != null)
@@ -1045,6 +1049,10 @@ namespace SmartOffice.BusinessLogic
                                             count = 0;
                                             foreach (var itembt in Reibt.BusinessTravelLines)
                                             {
+                                                if (Reibt.BusinessTravelLines.IndexOf(itembt) == 0)
+                                                { //取第一行的费用名称赋值
+                                                    reimTypeName = itembt.ReimbursementTypeName;
+                                                }
                                                 if (count < 6)
                                                 {
                                                     if (itembt.InvoiceNo != null)
@@ -1076,6 +1084,10 @@ namespace SmartOffice.BusinessLogic
                                             count = 0;
                                             foreach (var itemp in Reip.PaymentDetailLines)
                                             {
+                                                if (Reip.PaymentDetailLines.IndexOf(itemp) == 0)
+                                                { //取第一行的费用名称赋值
+                                                    reimTypeName = itemp.ReimbursementTypeName;
+                                                }
                                                 if (count < 6)
                                                 {
                                                     if (itemp.InvoiceNo != null)
@@ -1200,16 +1212,20 @@ namespace SmartOffice.BusinessLogic
                                     }
                                 }
                             }
+                            if (Entity.RecAccType == Enumerator.emRecAccType.Person)
+                            {  //对私业务
+                                reimTypeName = "报销" + reimTypeName;
+                            }
                             if (String.IsNullOrEmpty(Invs))//也可能没有发票
                             {
-                                string remark = Entity.DocNum;
+                                string remark = Entity.DocNum + "；" + reimTypeName; 
                                 transferEntry.remark = remark;
                                 transferEntry.purpose = remark;//用途
                             }
                             else
                             {
                                 Invs = Invs.Remove(Invs.Length - 1);
-                                string remark = Entity.DocNum + "；" + Invs + "；" + InvItems;
+                                string remark = Entity.DocNum + "；" + Invs + "；" + InvItems +"；" + reimTypeName;
                                 transferEntry.remark = remark;
                                 transferEntry.purpose = remark;//用途
                             }
@@ -1317,6 +1333,7 @@ namespace SmartOffice.BusinessLogic
 
                             string Invs = "";
                             string InvItems = "";
+                            string reimTypeName = "";//费用名称
 
                             foreach (var item in Entity.CashLines)
                             {
@@ -1338,6 +1355,10 @@ namespace SmartOffice.BusinessLogic
                                             count = 0;
                                             foreach (var iteml in Rei.ReimbursementLines)
                                             {
+                                                if (Rei.ReimbursementLines.IndexOf(iteml) == 0)
+                                                { //取第一行的费用名称赋值
+                                                    reimTypeName = iteml.ReimbursementTypeName;
+                                                }
                                                 if (count < 6)
                                                 {
                                                     if (iteml.InvoiceNo != null)
@@ -1370,6 +1391,10 @@ namespace SmartOffice.BusinessLogic
                                             count = 0;
                                             foreach (var itembt in Reibt.BusinessTravelLines)
                                             {
+                                                if (Reibt.BusinessTravelLines.IndexOf(itembt) == 0)
+                                                { //取第一行的费用名称赋值
+                                                    reimTypeName = itembt.ReimbursementTypeName;
+                                                }
                                                 if (count < 6)
                                                 {
                                                     if (itembt.InvoiceNo != null)
@@ -1401,6 +1426,10 @@ namespace SmartOffice.BusinessLogic
                                             count = 0;
                                             foreach (var itemp in Reip.PaymentDetailLines)
                                             {
+                                                if (Reip.PaymentDetailLines.IndexOf(itemp) == 0)
+                                                { //取第一行的费用名称赋值
+                                                    reimTypeName = itemp.ReimbursementTypeName;
+                                                }
                                                 if (count < 6)
                                                 {
                                                     if (itemp.InvoiceNo != null)
@@ -1525,16 +1554,20 @@ namespace SmartOffice.BusinessLogic
                                     }
                                 }
                             }
+                            if (Entity.RecAccType == Enumerator.emRecAccType.Person)
+                            {  //对私业务
+                                reimTypeName = "报销" + reimTypeName;
+                            }
                             if (String.IsNullOrEmpty(Invs))//也可能没有发票
                             {
-                                string remark = Entity.DocNum;
+                                string remark = Entity.DocNum + "；" + reimTypeName;
                                 transferEntryLRP.remark = remark;
                                 transferEntryLRP.purpose = remark;//用途
                             }
                             else
                             {
                                 Invs = Invs.Remove(Invs.Length - 1);
-                                string remark = Entity.DocNum + "；" + Invs + "；" + InvItems;
+                                string remark = Entity.DocNum + "；" + Invs + "；" + InvItems + "；" + reimTypeName;
                                 transferEntryLRP.remark = remark;
                                 transferEntryLRP.purpose = remark;//用途
                             }
