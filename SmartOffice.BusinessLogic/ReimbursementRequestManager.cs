@@ -126,6 +126,7 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             checkEntityInfo(new BusinessObjectParser(), Entity);
             var amount = Entity.ReimbursementAmount.ToString();
+            var payAmount = Entity.Amount.ToString();
             var cri = new Criteria();
             var con = cri.Conditions.New();
             con.FieldName = "DocEntry";
@@ -162,7 +163,7 @@ namespace SmartOffice.BusinessLogic
             }
             Logger.Writer("最终保存前的 报销单数据");
             Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(Entity.ReimbursementRequestDividingLines));
-            return ApproveingSave(Entity, currentUserId, approveContent, amount);
+            return ApproveingSave(Entity, currentUserId, approveContent, amount, payAmount);
         }
 
         /// <summary>
