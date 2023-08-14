@@ -58,7 +58,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="Entity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse ApproveingSave(IDI Entity, int currentUserId, ApproveContentDelegate ac,string ref1)
+        public WebApiResponse ApproveingSave(IDI Entity, int currentUserId, ApproveContentDelegate ac,string ref1,string payment)
         {
             var parser = new BusinessObjectParser();
             var content = ac(Entity);
@@ -80,7 +80,8 @@ namespace MagicBox.BusinessLogic
                 foreach (var an in result.BusinessObjects)
                 {
                     an.RequestContent = content;
-                    an.ref1 = ref1;
+                    an.ref1 = ref1; //审批中保存，报销金额更新
+                    an.PayAmount = payment;//审批中保存，需支付金额更新
                     var anSaveResult = parser.Save<IApprovalNote>(an);
                     if (anSaveResult.ResultFlag == false) throw new Exception(anSaveResult.ResultMessage);
                 }
