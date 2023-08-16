@@ -99,7 +99,8 @@ namespace SmartOffice.BusinessLogic
             tripStatus(new BusinessObjectParser(),Entity);
             checkEntityInfo(new BusinessObjectParser(), Entity);
             var amount = Entity.ReimbursementAmount.ToString();
-            return ApproveingSave(Entity, currentUserId, approveContent, amount);
+            var payAmount = Entity.Amount.ToString();
+            return ApproveingSave(Entity, currentUserId, approveContent, amount, payAmount);
         }
 
         /// <summary>

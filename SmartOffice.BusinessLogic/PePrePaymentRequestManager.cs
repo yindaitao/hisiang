@@ -124,7 +124,7 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse ApproveingSave(PePrePaymentRequest Entity, int currentUserId)
         {
             var amount = Entity.Amount.ToString();
-            return ApproveingSave(Entity, currentUserId, approveContent,amount);
+            return ApproveingSave(Entity, currentUserId, approveContent,amount,null);
         }
 
         /// <summary>
