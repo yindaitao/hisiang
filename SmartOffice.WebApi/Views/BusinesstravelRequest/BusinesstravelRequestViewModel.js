@@ -1841,7 +1841,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         try {
                             var conds = [
                                 { FieldName: "ISHRCancel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//HR没有作废
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },//创建人是申请人                                { FieldName: "ISHRCancel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//HR没有作废
+                                { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },//审批通过的
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },//创建人是申请人
                                 { FieldName: "IsBusinessTravel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//没有关联差旅
 
                             ];
@@ -1899,7 +1900,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "ISHRCancel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//HR没有作废
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },//创建人是申请人                                { FieldName: "ISHRCancel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//HR没有作废
+                                { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },//审批通过的
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },//创建人是申请人
                                 { FieldName: "IsBusinessTravel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//没有关联差旅
                                 { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
                             ];
