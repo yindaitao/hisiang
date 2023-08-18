@@ -174,7 +174,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         var State4 = self.BusinessTravelRequestLineGridView4.loading();
                         var State5 = self.BusinessTravelRequestLineGridView5.loading();
                         if (flagData() === true && borrowBalanceflagData() === true && State === false && State1 === false && State2 === false && State3 === false && State4 === false
-                            && State5 === false                        ) {
+                            && State5 === false) {
                             if ((self.BusinessTravelRequest.Canceled() === "Yes"//单据已取消
                                 || self.BusinessTravelRequest.DocStatus() === "Close"//单据已关闭
                                 || (self.BusinessTravelRequest.DocStatus() === "Open"
@@ -470,12 +470,6 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     app.message("请添加分摊明细");
                                     return false;
                                 }
-                                if (self.BusinessTravelRequest.Canceled() !== "Yes") {
-                                    if (Common.Utilities.isEmpty(self.BusinessTravelRequest.TripEntry()) || self.BusinessTravelRequest.TripEntry() === 0) {
-                                        app.message("公司费用请选择出差申请");
-                                        return false;
-                                    }
-                                }
                             }
                             if (!Common.Utilities.isEmpty(self.BusinessTravelRequest.ShareType())) {
                                 if (self.BusinessTravelRequest.BusinessTravelRequestDividingLines().length <= 0) {
@@ -568,7 +562,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        
+
                         if ((self.BusinessTravelRequest.ReimbursementAmount() - self.BusinessTravelRequest.WriteOffAmount()).Digits2() !== self.BusinessTravelRequest.Amount().Digits2()) {
                             app.message("报销金额 - 冲销金额 ！= 需支付金额");
                             return false;
@@ -669,10 +663,26 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 self.submitApproveEvent = function () {
                     try {
                         app.loading(true);
-                        self.BusinessTravelRequest.Approve("Yes");
-                        self.BusinessTravelRequest.ApproveStatus("Pending");
-                        self.BusinessTravelRequest.ApprovalCount(Common.Convert.ToInt(self.BusinessTravelRequest.ApprovalCount()) + 1);
-                        self.saveEvent();
+                        if (self.BusinessTravelRequest.Canceled() !== "Yes" && self.BusinessTravelRequest.ReimbursementType() === "Share") {//没有作废的公司费用差旅报销
+                            if (Common.Utilities.isEmpty(self.BusinessTravelRequest.TripEntry()) || self.BusinessTravelRequest.TripEntry() === 0) {//出差单号为空
+                                var handlingMethod = function (result) {
+                                    if (result) {
+                                        console.log("单号为空但是提交提交提交");
+                                        self.BusinessTravelRequest.Approve("Yes");
+                                        self.BusinessTravelRequest.ApproveStatus("Pending");
+                                        self.BusinessTravelRequest.ApprovalCount(Common.Convert.ToInt(self.BusinessTravelRequest.ApprovalCount()) + 1);
+                                        self.saveEvent();
+                                    }
+                                };
+                                app.message("尚未关联出差申请单，无法支付差旅补贴,是否继续提交申请？", "YesNo", handlingMethod);
+                            } else {
+                                console.log("单号不为空提交提交提交");
+                                self.BusinessTravelRequest.Approve("Yes");
+                                self.BusinessTravelRequest.ApproveStatus("Pending");
+                                self.BusinessTravelRequest.ApprovalCount(Common.Convert.ToInt(self.BusinessTravelRequest.ApprovalCount()) + 1);
+                                self.saveEvent();
+                            }
+                        }
                     } catch (e) {
                         app.message(e);
                     }
@@ -771,7 +781,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestLines().concat(DeleteDataList1)),
                                 VisibleOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestLines().concat(DeleteDataList1)),
                                 Currency: "CNY",
-                                Count:"1",
+                                Count: "1",
                                 DetailType: "Other",
                                 DocDate: (new Date()).format("yyyy-MM-dd"),
                                 UIStatus: "New"
@@ -925,7 +935,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 VisibleOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
                                 InvCompanyCode: app.user.company(),
                                 InvCompanyName: app.user.companyname(),
-                                Count:1,
+                                Count: 1,
                                 DocDate: (new Date()).format("yyyy-MM-dd"),
                                 UIStatus: "New"
                             });
