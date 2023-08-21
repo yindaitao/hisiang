@@ -2234,6 +2234,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         self.ReimbursementRequest.ApproveStatus(null);
                         self.ReimbursementRequest.ApprovalCount(null);
                         self.ReimbursementRequest.ApproveNoteEntry(null);
+                        self.ReimbursementRequest.IsRepaymentAccountsPayable("No");
 
                         for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestLines().length; i++) {
                             var line = self.ReimbursementRequest.ReimbursementRequestLines()[i];
@@ -2252,6 +2253,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         } else {
                             self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                         }
+                        self.ReimbursementRequest.ReimbursementRequestAccountsPayableLines([]);
                     } catch (e) {
                         app.message(e);
                     }
