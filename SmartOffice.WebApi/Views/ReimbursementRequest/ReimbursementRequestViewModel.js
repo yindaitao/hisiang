@@ -1017,7 +1017,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     DeleteDataList7.forEach(function (line) {
                         self.ReimbursementRequest.ReimbursementRequestAccountsPayableLines().push(line);
                     });
-
+                    self.ReimbursementRequest.UIStatus("Modify");
                     var saveUrl = "";
                     if (self.baseFrom() === "approveNote") {
                         saveUrl = "api/ReimbursementRequest/ApproveingSave";
