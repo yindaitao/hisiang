@@ -50,9 +50,9 @@
                                                 <input type="text" placeholder="代码" class="form-control input-sm"
                                                        data-bind="value:ReimbursementTypeCode,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
                                             </td>
-                                            <td width="100">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',optionsValue:'Code',value:DataType" />
+                                            <td width="80">
+                                                <input type="text" placeholder="类型名字" class="form-control input-sm"
+                                                       data-bind="value:ReimbursementTypeName,valueUpdate: 'afterkeydown'">
                                             </td>
                                             <td width="120">
                                                 <input type="text" placeholder="备注" class="form-control input-sm"
