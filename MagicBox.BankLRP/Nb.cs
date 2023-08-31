@@ -16,12 +16,8 @@ namespace MagicBox.BankLRP
         private static void init()
         {
             string path = System.AppDomain.CurrentDomain.BaseDirectory;// System.IO.Path.GetFullPath("../..");//获取项目根目录
-            string configName = "/Gemlog.ini";
-            Logger.Writer("嘉恒翔财资系统：path" + path + "   configName" + configName);
-            //嘉恒翔正式  privateKey
-            string privateKey = "MIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQCR92CMI8D1s8snDXatv6NTlcXoLQ+Z8mJi/ItNzSi7HkdwlMJB1iNN3GE/AFqWSTi9KT9eaS3Ch5w2y7cluK286QGBUZ7m9F07yYmQoD77yicQGlZfw/St4PzM+82ZUEXJXflbOLhbsS1hfI2uoB7K4F3S7hau+1vIafhJcSS7j/wiYlSBf10A3xPTUyoZLG9mX+8ldFr9b6ZOILIJv/Mt9oe3nfz1WiYAxImnmezffn0n8Fy6vmnZ2yo+wIPUmAktqu63PBQdNBbUNT6lN+SXebRd+2vsK/JIpr/8JRA5vjevK4C/Jv71ifCKwgodXWGd1elQuUlTj+nPSrmv+dwjAgMBAAECggEAGeDUwiO4mxcEJmlRqB44s6HzE2WhxXZekRQbEnEUDpCgs8n74rY3Th+LMiM67DgREiBU9sUI8tseC+z0DIEAdGSO+sFgvauHOAlUFUsDv5oocMdqltHj+EvSJfliixLbPIcnpU+aB8+Srxzo9ZO3wdojaDkD1oQD0rVO6p5fl8z6FtXs6xC1nh5VIgHUUs7ipeJhoBWYiW0Hye5GIf5XGC3rGH9ufXXoMh0kayLGCP5G5mAdbEwc0EqcTq6KBLXanXgLvsnT8zVBLzbwqJVD8Vhs88WaGtWh3USGhWBxyth5cSCe97tHDQb0h2ba6f7JWKea+TUT8MztUCNw+ScRyQKBgQDvU8RlpkVS+6vdjeWaUvpi3+3MOwEIUHHokImDox0vE76l4MFivg+hzxe4RX7m4fDvk2tWlR3htkqnADztcJYXqoY4c+JbmUbC1HHlbELHB+xpJsuUZLDVcTkimofFGUm6a4I13DzeAQaC7gcNwKfvyTGjCCJt/iwsSKIH4PlwxwKBgQCcIpV6Ux2lT9OVchyKGQMybUL5jMMGMvuOIN6LWgtrlbv8ObvRWDizCRVDmHTZASMuQGXUdCmYi2VnNkFMEXmpszRfZB9tctM15E6v7q+zSGCrsXUHIfWOVcc0gch/B6PgLby5Mn3uGLaZKdIMGM9erKGM+BogGdDM8pTXKcxVxQKBgQDWZX5taXR1EIw4YCOuCmPQK7bF3J3iKt7AbqsiR/+e6ttBkoTrxkQOuo0PQQKcJxBGLxRbbh5k038w+B+cvd1XuiWfcQD4+ejQJK0bz85Kqqh40o5Rk5puu41pmHHEehD4ddMiGPhWESkaJc4f3dUUFHLpECJ30tkTmsW8tSgAhQKBgQCG+/NFHSRtLhVbh5sa3UMBTqrven2FF4CZwNsFmOR0r7AlAHjbJS1nw3uJw/2JOs2CiBRBV+g6RJF3aNWNATKwvwiRS8tL4VCur+JDgdSO6A0DgtkNQJO96XTedTG0eRN5lbEqX3e159G9mwVIhg6J6C+G41wa0pbNCRAa8L0CjQKBgQDWJFwMNxcNKXqjlrZulOntjfQaXXYs+7rv8QtOAkGw3VMzEQvsfhlVfroDE9XuiLtsEOcPvgSm/2t3NfccpYS8KvDB5xZ1v2KysHzkegLWclr8v1jIw2KO3txeUBXe2Wei3+qfhd55/vC3OQj+INO1aZ+85NfL9V0qQgS9CEtoDQ==";
-            Logger.Writer("嘉恒翔财资系统：privateKey  私钥" + privateKey);
-            var flag = NbcbSDK.init(path, configName, privateKey);
+            string configName = "config-nbbank.json";
+            var flag = NbcbSDK.initSDK(path + configName);
             Console.Write(flag);
         }
 
@@ -197,7 +193,7 @@ namespace MagicBox.BankLRP
         /// 回单查询
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<queryReceiptResult> queryReceipt(queryReceiptRef query)
+        public static QueryResult<queryReceiptResult> queryReceipt(string appkey,queryReceiptRef query)
         {
             init();
             var obj = new
@@ -205,7 +201,7 @@ namespace MagicBox.BankLRP
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send("", "accInfo", "queryReceipt", json);
+            var result = NbcbSDK.send(appkey, "accInfo", "queryReceipt", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<queryReceiptResult>>(result);
         }
         #endregion
@@ -249,7 +245,7 @@ namespace MagicBox.BankLRP
         /// 获取下载地址通用接口
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<getCeneralDownloadUrlResult> getGeneralDownloadUrl(getGeneralDownloadUrlRef query)
+        public static QueryResult<getCeneralDownloadUrlResult> getGeneralDownloadUrl(string appkey,getGeneralDownloadUrlRef query)
         {
             init();
             var obj = new
@@ -257,7 +253,7 @@ namespace MagicBox.BankLRP
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj, new Newtonsoft.Json.Converters.StringEnumConverter());
-            var result = NbcbSDK.send("", "downLoad", "getGeneralDownloadUrl", json);
+            var result = NbcbSDK.send(appkey, "downLoad", "getGeneralDownloadUrl", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<getCeneralDownloadUrlResult>>(result);
         }
         #endregion
@@ -302,7 +298,7 @@ namespace MagicBox.BankLRP
         /// 单笔转账
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<QueryResult_Data> singleTransfer(singleTransferRef query)
+        public static QueryResult<QueryResult_Data> singleTransfer(string appkey, singleTransferRef query)
         {
             init();
             var obj = new
@@ -310,27 +306,27 @@ namespace MagicBox.BankLRP
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send("", "singleTransfer", "singleTransfer", json);
+            var result = NbcbSDK.send(appkey, "singleTransfer", "singleTransfer", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<QueryResult_Data>>(result);
         }
         #endregion
 
         #region  上传文件
-        public class sendFileInfo
-        {
-            public string filename { get; set; }
-        }
+        //public class sendFileInfo
+        //{
+        //    public string filename { get; set; }
+        //}
 
-        /// <summary>
-        /// 上传文件
-        /// </summary>
-        /// <returns></returns>
-        public static QueryResult<QueryResultAtt_Data> sendFile(sendFileInfo query)
-        {
-            init();
-            var result = NbcbSDK.sendFile("","", "open-filegateway", query.filename);
-            return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<QueryResultAtt_Data>>(result);
-        }
+        ///// <summary>
+        ///// 上传文件
+        ///// </summary>
+        ///// <returns></returns>
+        //public static QueryResult<QueryResultAtt_Data> sendFile(sendFileInfo query)
+        //{
+        //    init();
+        //    var result = NbcbSDK.sendFile("","", "open-filegateway", query.filename);
+        //    return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<QueryResultAtt_Data>>(result);
+        //}
         #endregion
 
         #region TT电汇
@@ -854,7 +850,7 @@ namespace MagicBox.BankLRP
         /// TT电汇
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<QueryResult_Data> easyRemitSubmit(easyRemitSubmitRef query)
+        public static QueryResult<QueryResult_Data> easyRemitSubmit(string appkey, easyRemitSubmitRef query)
         {
             init();
             var obj = new
@@ -862,7 +858,7 @@ namespace MagicBox.BankLRP
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send("", "tmsForex", "easyRemitSubmit", json);
+            var result = NbcbSDK.send(appkey, "tmsForex", "easyRemitSubmit", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<QueryResult_Data>>(result);
         }
         #endregion
@@ -933,7 +929,7 @@ namespace MagicBox.BankLRP
         /// 批量转账接口
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<batchTransferResult> batchTransfer(batchTransferRef query)
+        public static QueryResult<batchTransferResult> batchTransfer(string appkey,batchTransferRef query)
         {
             init();
             var obj = new
@@ -941,7 +937,7 @@ namespace MagicBox.BankLRP
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send("", "batchTransfer", "batchTransfer ", json);
+            var result = NbcbSDK.send(appkey, "batchTransfer", "batchTransfer ", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<batchTransferResult>>(result);
         }
         #endregion
@@ -971,7 +967,7 @@ namespace MagicBox.BankLRP
         /// 单笔查证接口
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<querySingleTransferResultResult> querySingleTransferResult(querySingleTransferResultRef query)
+        public static QueryResult<querySingleTransferResultResult> querySingleTransferResult(string appkey, querySingleTransferResultRef query)
         {
             init();
             var obj = new
@@ -979,7 +975,7 @@ namespace MagicBox.BankLRP
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send("", "singleTransfer", "querySingleTransferResult", json);
+            var result = NbcbSDK.send(appkey, "singleTransfer", "querySingleTransferResult", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<querySingleTransferResultResult>>(result);
         }
         #endregion
@@ -1010,7 +1006,7 @@ namespace MagicBox.BankLRP
         /// 批量查证接口
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<queryBatchTransferResultResult> queryBatchTransferResult(queryBatchTransferResultRef query)
+        public static QueryResult<queryBatchTransferResultResult> queryBatchTransferResult(string appkey, queryBatchTransferResultRef query)
         {
             init();
             var obj = new
@@ -1018,7 +1014,7 @@ namespace MagicBox.BankLRP
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send("", "batchTransfer", "queryBatchTransferResult", json);
+            var result = NbcbSDK.send(appkey, "batchTransfer", "queryBatchTransferResult", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<queryBatchTransferResultResult>>(result);
         }
         #endregion
