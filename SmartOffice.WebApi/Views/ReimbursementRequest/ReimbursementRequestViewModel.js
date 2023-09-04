@@ -218,7 +218,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                         Currency: "CNY",
                                         Count: 1,
-                                        VatCode: 22,
+                                        VatCode: "22",
                                         VatName: "不开发票",
                                         ReimbursementTypeName: options.baseObject.Data[0].ReimbursementTypeName,
                                         ReimbursementTypeCode: options.baseObject.Data[0].ReimbursementTypeCode,
@@ -790,18 +790,18 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         isNull = true;
                                         return false;
                                     }
-                                    //if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22") {
-                                    //    if (Common.Utilities.isEmpty(data.InvoiceCode())) {
-                                    //        app.message("费用明细,第" + (index + 1) + "行，请填写发票代码");
-                                    //        isNull = true;
-                                    //        return false;
-                                    //    }
-                                    //    if (Common.Utilities.isEmpty(data.InvoiceNo())) {
-                                    //        app.message("费用明细,第" + (index + 1) + "行，请填写发票号");
-                                    //        isNull = true;
-                                    //        return false;
-                                    //    }
-                                    //}
+                                    if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22") {
+                                        if (Common.Utilities.isEmpty(data.InvoiceCode())) {
+                                            app.message("费用明细,第" + (index + 1) + "行，请填写发票代码");
+                                            isNull = true;
+                                            return false;
+                                        }
+                                        if (Common.Utilities.isEmpty(data.InvoiceNo())) {
+                                            app.message("费用明细,第" + (index + 1) + "行，请填写发票号");
+                                            isNull = true;
+                                            return false;
+                                        }
+                                    }
                                 }
                             });
                             if (isNull) {
