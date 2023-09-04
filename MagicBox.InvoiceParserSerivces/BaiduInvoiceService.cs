@@ -163,13 +163,13 @@ namespace MagicBox.InvoiceParserSerivces
                 inv.InvoiceDetail.Add(new InvoiceDetail
                 {
 
-                    Item = getValue(invJsonString, "CommodityName#1#1"),
-                    Unit = getValue(invJsonString, "CommodityUnit#1#1"),
-                    Qty = getValue(invJsonString, "CommodityNum#1#1"),
-                    Price = getValue(invJsonString, "CommodityPrice#1#1"),
-                    Amount = getValue(invJsonString, "CommodityAmount#1#1"),
-                    VatRate = getValue(invJsonString, "CommodityTaxRate#1#1"),
-                    Vat = getValue(invJsonString, "CommodityTax#1#1"),
+                    Item = getValue(invJsonString, "DetailsOfTax#1#CommodityName"),
+                    Unit = getValue(invJsonString, "DetailsOfTax#1#CommodityUnit"),
+                    Qty = getValue(invJsonString, "DetailsOfTax#1#CommodityNum"),
+                    Price = getValue(invJsonString, "DetailsOfTax#1#CommodityPrice"),
+                    Amount = getValue(invJsonString, "DetailsOfTax#1#CommodityAmount"),
+                    VatRate = getValue(invJsonString, "DetailsOfTax#1#CommodityTaxRate"),
+                    Vat = getValue(invJsonString, "DetailsOfTax#1#CommodityTax"),
                 });
 
                 inv.Invoice_Type = "增值税发票";

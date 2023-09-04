@@ -33,6 +33,30 @@ Common.BusinessLogic = new function () {
         }
     }
 
+    //获取费用名称编码
+    var getReimCode = function (line, ReimName) {
+        var conditions = [
+            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+            { FieldName: "ReimbursementTypeName", Operation: "CONTAIN", ConditionValue: ReimName },
+        ];
+        //获取执行人
+        var criteria = {
+            type: "Search",
+            Parameter: {
+                LoadChildren: "NoLoad",
+                Conditions: conditions,
+            },
+        };
+        var response = Common.Utilities.ajaxAsync("api/ReimbursementType/GetRecords", criteria);
+        if (response.RecordCount >= 1) {
+            line.ReimbursementTypeCode(response.data[0].ReimbursementTypeCode);
+            line.ReimbursementTypeName(response.data[0].ReimbursementTypeName);
+        } else {
+            line.ReimbursementTypeCode(null);
+            line.ReimbursementTypeName(null);
+        }
+    }
+
     //设置发票行的数据
     var invoiceInfoSetValue = function (line, fileObject) {
         line.Imgs(fileObject.filePath);
@@ -52,6 +76,14 @@ Common.BusinessLogic = new function () {
                 line.InvoiceCode(invoice.InvoiceCode);
                 line.InvoiceNo(invoice.InvoiceNo);
                 line.InvoiceDate(invoice.InvoiceDate);
+                //发票费用名称不为空，截取费用名称
+                console.log(invoice.InvoiceDetail[0].Item);
+                if (!Common.Utilities.isEmpty(invoice.InvoiceDetail[0].Item)) {
+                    var item = invoice.InvoiceDetail[0].Item;
+                    var reimName = item.substr(item.lastIndexOf("*") + 1);
+                    console.log(reimName);
+                    getReimCode(line, reimName);
+                }
             }
             if (invoice.Invoice_Type === "火车票") {
                 line.VatCode("28");
