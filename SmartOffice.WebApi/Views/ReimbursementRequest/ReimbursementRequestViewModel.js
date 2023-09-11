@@ -790,7 +790,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         isNull = true;
                                         return false;
                                     }
-                                    if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22") {
+                                    if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22" && data.VatCode() !== "1") {
                                         if (Common.Utilities.isEmpty(data.InvoiceCode())) {
                                             app.message("费用明细,第" + (index + 1) + "行，请填写发票代码");
                                             isNull = true;
