@@ -1015,7 +1015,8 @@ namespace SmartOffice.BusinessLogic
                                             count = 0;
                                             foreach (var iteml in Rei.ReimbursementLines)
                                             {
-                                                if (Rei.ReimbursementLines.IndexOf(iteml) == 0) { //取第一行的费用名称赋值
+                                                if (Rei.ReimbursementLines.IndexOf(iteml) == 0)
+                                                { //取第一行的费用名称赋值
                                                     reimTypeName = iteml.ReimbursementTypeName;
                                                 }
                                                 if (count < 6)
@@ -1226,7 +1227,7 @@ namespace SmartOffice.BusinessLogic
                             else
                             {
                                 Invs = Invs.Remove(Invs.Length - 1);
-                                string remark = Entity.DocNum + "；" + Invs + "；" + InvItems +"；" + reimTypeName;
+                                string remark = Entity.DocNum + "；" + Invs + "；" + InvItems + "；" + reimTypeName;
                                 transferEntryLRP.remark = remark;
                                 transferEntryLRP.purpose = remark;//用途
                             }
@@ -1239,7 +1240,7 @@ namespace SmartOffice.BusinessLogic
                             transferEntryLRP.rcvBankName = Entity.Bank;// "宁波银行股份有限公司";//收款账号
                             transferEntryLRP.rcvBankNo = null;//收款账号
                             transferEntryLRP.isForIndividual = "0";//对公对私标识;1 对私 0 对公
-                                                                //对公的 付款单单据编号； 发票号码1，发票号码2；发票项目名称
+                                                                   //对公的 付款单单据编号； 发票号码1，发票号码2；发票项目名称
                         }
                         else
                         {
@@ -1289,7 +1290,7 @@ namespace SmartOffice.BusinessLogic
                         }
                         else
                         {
-                            var bankResult = MagicBox.BankLRP.Nb.singleTransfer(appKeyHX,transferEntryLRP);
+                            var bankResult = MagicBox.BankLRP.Nb.singleTransfer(appKeyHX, transferEntryLRP);
                             if (bankResult != null && bankResult.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResult.Data.retCode == "0000")
                             {
                                 //回写银行交易流水号
@@ -1608,8 +1609,8 @@ namespace SmartOffice.BusinessLogic
                         }
                         else
                         {
-                            Logger.Writer("是嘉恒翔财资系统：MagicBox.BankLRP.Nb.singleTransfer" );
-                            var bankResultLRP = MagicBox.BankLRP.Nb.singleTransfer(appKeyJHX,transferEntryLRP);
+                            Logger.Writer("是嘉恒翔财资系统：MagicBox.BankLRP.Nb.singleTransfer");
+                            var bankResultLRP = MagicBox.BankLRP.Nb.singleTransfer(appKeyJHX, transferEntryLRP);
                             if (bankResultLRP != null && bankResultLRP.Head.Txn_Rsp_Cd_Dsc == "000000" && bankResultLRP.Data.retCode == "0000")
                             {
                                 //回写银行交易流水号
@@ -1994,7 +1995,7 @@ namespace SmartOffice.BusinessLogic
                 queryLRP.queryFlag = "3";
                 queryLRP.serialNo = entity.BankSerialNo;
                 var appKeyJHX = "dc0bec7b-4ad3-4673-8393-57c2bbca48b6";//嘉恒翔appkey
-                var resultReceiptLRP = MagicBox.BankLRP.Nb.queryReceipt(appKeyJHX,queryLRP);
+                var resultReceiptLRP = MagicBox.BankLRP.Nb.queryReceipt(appKeyJHX, queryLRP);
                 if (resultReceiptLRP != null && resultReceiptLRP.Head.Txn_Rsp_Cd_Dsc == "000000" && resultReceiptLRP.Data.retCode == "0000")
                 {
                     Thread.Sleep(10000);//生成的太慢 等5秒再下载

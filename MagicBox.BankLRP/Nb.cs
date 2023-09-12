@@ -13,14 +13,7 @@ namespace MagicBox.BankLRP
     /// </summary>
     public class Nb
     {
-        private static void init()
-        {
-            string path = System.AppDomain.CurrentDomain.BaseDirectory;// System.IO.Path.GetFullPath("../..");//获取项目根目录
-            string configName = "config-nbbank.json";
-            var flag = NbcbSDK.initSDK(path + configName);
-            Console.Write(flag);
-        }
-
+        
         #region 账户信息查询接口
 
         /// <summary>
@@ -79,16 +72,16 @@ namespace MagicBox.BankLRP
         /// 上送客户号等字段，返回账户余额等信息
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<queryAccountResult> queryAccount(queryAccountRef query)
+        public static QueryResult<queryAccountResult> queryAccount(string appkey,queryAccountRef query)
         {
-            init();
+            //init();
             var obj = new
             {
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-
-            var result = NbcbSDK.send("", "accInfo", "queryAccount", json);
+            Dictionary<string, string> header = new Dictionary<string, string>();
+            var result = NbcbSDK.send(appkey, "accInfo", "queryAccount", json, header);
 
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<queryAccountResult>>(result);
         }
@@ -97,7 +90,7 @@ namespace MagicBox.BankLRP
         #region demo拉出来的代码随便测试
         public static void asd()
         {
-            init();
+            //init();
 
             //完整JSON
             String dataJson = "{\"Head\":{\"Rqs_Jrnl_No\":\"22222222\",\"Page\":\"3\"},\"Data\":{\"sgnt\":\"1111\",\"aa\":[{\"bbb\":\"bbb\"},{\"ccc\":\"ccc\"}]}}";
@@ -156,15 +149,15 @@ namespace MagicBox.BankLRP
         /// 交易明细查询接口
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<queryAccDetailResult> queryAccDetail(queryAccDetailRef query)
+        public static QueryResult<queryAccDetailResult> queryAccDetail(string appkey,queryAccDetailRef query)
         {
-            init();
+            //init();
             var obj = new
             {
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send("", "accInfo", "queryAccDetail", json);
+            var result = NbcbSDK.send(appkey, "accInfo", "queryAccDetail", json);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<queryAccDetailResult>>(result);
         }
         #endregion
@@ -193,15 +186,16 @@ namespace MagicBox.BankLRP
         /// 回单查询
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<queryReceiptResult> queryReceipt(string appkey,queryReceiptRef query)
+        public static QueryResult<queryReceiptResult> queryReceipt(string appkey, queryReceiptRef query)
         {
-            init();
+            //init();
             var obj = new
             {
                 Data = query
             };
+            Dictionary<string, string> header = new Dictionary<string, string>();
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send(appkey, "accInfo", "queryReceipt", json);
+            var result = NbcbSDK.send(appkey, "accInfo", "queryReceipt", json, header);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<queryReceiptResult>>(result);
         }
         #endregion
@@ -245,15 +239,16 @@ namespace MagicBox.BankLRP
         /// 获取下载地址通用接口
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<getCeneralDownloadUrlResult> getGeneralDownloadUrl(string appkey,getGeneralDownloadUrlRef query)
+        public static QueryResult<getCeneralDownloadUrlResult> getGeneralDownloadUrl(string appkey, getGeneralDownloadUrlRef query)
         {
-            init();
+            //init();
             var obj = new
             {
                 Data = query
             };
+            Dictionary<string, string> header = new Dictionary<string, string>();
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj, new Newtonsoft.Json.Converters.StringEnumConverter());
-            var result = NbcbSDK.send(appkey, "downLoad", "getGeneralDownloadUrl", json);
+            var result = NbcbSDK.send(appkey, "downLoad", "getGeneralDownloadUrl", json, header);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<getCeneralDownloadUrlResult>>(result);
         }
         #endregion
@@ -300,13 +295,14 @@ namespace MagicBox.BankLRP
         /// <returns></returns>
         public static QueryResult<QueryResult_Data> singleTransfer(string appkey, singleTransferRef query)
         {
-            init();
+            
             var obj = new
             {
                 Data = query
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-            var result = NbcbSDK.send(appkey, "singleTransfer", "singleTransfer", json);
+            Dictionary<string, string> header = new Dictionary<string, string>();
+            var result = NbcbSDK.send(appkey, "singleTransfer", "singleTransfer", json ,header);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<QueryResult<QueryResult_Data>>(result);
         }
         #endregion
@@ -852,7 +848,7 @@ namespace MagicBox.BankLRP
         /// <returns></returns>
         public static QueryResult<QueryResult_Data> easyRemitSubmit(string appkey, easyRemitSubmitRef query)
         {
-            init();
+            //init();
             var obj = new
             {
                 Data = query
@@ -929,9 +925,9 @@ namespace MagicBox.BankLRP
         /// 批量转账接口
         /// </summary>
         /// <returns></returns>
-        public static QueryResult<batchTransferResult> batchTransfer(string appkey,batchTransferRef query)
+        public static QueryResult<batchTransferResult> batchTransfer(string appkey, batchTransferRef query)
         {
-            init();
+            //init();
             var obj = new
             {
                 Data = query
@@ -969,7 +965,7 @@ namespace MagicBox.BankLRP
         /// <returns></returns>
         public static QueryResult<querySingleTransferResultResult> querySingleTransferResult(string appkey, querySingleTransferResultRef query)
         {
-            init();
+            //init();
             var obj = new
             {
                 Data = query
@@ -1008,7 +1004,7 @@ namespace MagicBox.BankLRP
         /// <returns></returns>
         public static QueryResult<queryBatchTransferResultResult> queryBatchTransferResult(string appkey, queryBatchTransferResultRef query)
         {
-            init();
+            //init();
             var obj = new
             {
                 Data = query
@@ -1058,7 +1054,7 @@ namespace MagicBox.BankLRP
         /// <returns></returns>
         public static QueryResult<custAccountDayTransListResult> custAccountDayTransList(custAccountDayTransListRef query)
         {
-            init();
+            //init();
             var obj = new
             {
                 Data = query
@@ -1091,7 +1087,7 @@ namespace MagicBox.BankLRP
         /// <returns></returns>
         public static QueryResult<queryBillDownloadIdResult> queryBillDownloadId(queryBillDownloadIdRef query)
         {
-            init();
+            //init();
             var obj = new
             {
                 Data = query

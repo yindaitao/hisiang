@@ -11,15 +11,40 @@ using System.Configuration;
 using static MagicBox.Common.WebApi.WebApiMethod;
 using System.IO;
 using Newtonsoft.Json;
+using Nbcb.Cobp.SDK;
 
 namespace MagicBox.Providers
 {
+    public static class test
+    {
+        public static object islock = new object();
+        public static bool flag = false;
+        static test()
+        {
+            lock (islock)
+            {
+                if (flag == false) flag = init();
+            }
+
+        }
+
+        private static bool init()
+        {
+            string path = System.AppDomain.CurrentDomain.BaseDirectory;// System.IO.Path.GetFullPath("../..");//获取项目根目录
+            string configName = "config-nbbank.json";
+            var flag = NbcbSDK.initSDK(path + configName);
+            Logger.Writer("中间");
+            Logger.Writer("111" + flag);
+            Console.Write(flag);
+            return flag;
+        }
+
+    }
     /// <summary>
     /// 应用程序权限提供者
     /// </summary>
     public class ApplicationOAuthProvider : OAuthAuthorizationServerProvider
     {
-
         /// <summary>
         /// 当对令牌终结点的请求以  "grant_type" 或 "password"时调用。
         /// 当用户将名称和密码凭据直接提供给客户端应用程序的用户界面时, 
@@ -35,20 +60,26 @@ namespace MagicBox.Providers
         {
             try
             {
+                Console.WriteLine(test.flag);
+
                 //实例化用户管理类型
+                Logger.Writer("进入  GrantResourceOwnerCredentials");
                 var manager = new UserManager();
                 Models.IUser user = null;
                 if (context.ClientId != "seajet")
                 {
                     user = manager.Login(context.UserName, context.Password);
+
                     if (user == null)
                     {
                         context.SetError("invalid_grant", "用户名或密码不正确。");
                         return Task.FromResult<object>(null);
                     }
+                    Logger.Writer("ClientId不是seajet");
                 }
                 if (context.ClientId == "seajet")
                 {
+                    Logger.Writer("ClientId是seajet");
                     var timestamp = context.Password.Split(';')[0];
 
                     var startValidDate = DateTime.Now.AddMinutes(-1);
@@ -61,6 +92,8 @@ namespace MagicBox.Providers
                         return Task.FromResult<object>(null);
                     }
                     user = manager.Login(Convert.ToInt32(context.UserName));
+                    Logger.Writer(context.UserName);
+
                 }
                 #region 移动端登录
                 if (!string.IsNullOrEmpty(context.Scope[0]))
