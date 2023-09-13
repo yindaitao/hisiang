@@ -774,11 +774,11 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         {
                             var isNull = false;
                             $.each(self.ReimbursementRequest.ReimbursementRequestLines(), function (index, data) {
-                                if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
-                                    app.message("费用明细,第" + (index + 1) + "行，请选择费用名称");
-                                    isNull = true;
-                                    return false;
-                                }
+                                //if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
+                                //    app.message("费用明细,第" + (index + 1) + "行，请选择费用名称");
+                                //    isNull = true;
+                                //    return false;
+                                //}
                                 if (Common.Utilities.isEmpty(data.Amount())) {
                                     app.message("费用明细,第" + (index + 1) + "行，请输入金额");
                                     isNull = true;
@@ -912,9 +912,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         //验证明细表格是否有其他（费用名称）
                         {
                             var ReimbursementType = "";
+                            var ReimbursementTypeName = "";
                             ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestLines(), function (item, index) {
                                 if (index === 0) {
                                     ReimbursementType = item.ReimbursementTypeCode();
+                                    ReimbursementTypeName = item.ReimbursementTypeName();
+                                }
+                                if (ReimbursementType !== item.ReimbursementTypeCode()) {
+                                    item.ReimbursementTypeCode(ReimbursementType);
+                                    item.ReimbursementTypeName(ReimbursementTypeName)
                                 }
                                 if (ReimbursementType !== item.ReimbursementTypeCode()) {
                                     app.message("费用明细不允许选择多种费用名称");
