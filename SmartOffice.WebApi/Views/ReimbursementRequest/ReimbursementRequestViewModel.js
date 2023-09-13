@@ -909,6 +909,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             app.message("需支付金额不能小于冲收款总金额");
                             return false;
                         }
+                        if (self.ReimbursementRequest.ReimbursementAmount().Digits2() < self.sum.writeOffAccountsPayableTotal().Digits2() && self.ReimbursementRequest.IsRepaymentAccountsPayable() === "Yes") {
+                            app.message("冲应付款本次核销金额不能大于报销金额");
+                            return false;
+                        }
                         //验证明细表格是否有其他（费用名称）
                         {
                             var ReimbursementType = "";
