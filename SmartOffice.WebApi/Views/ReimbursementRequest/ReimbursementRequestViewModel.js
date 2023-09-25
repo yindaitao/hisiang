@@ -453,7 +453,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             //回写状态
                             self.ReimbursementRequest.UIStatus(uiStatus);
                             self.ReimbursementRequest.Status(status);
-  
+
                         });
                     }
 
@@ -519,7 +519,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
             var OpenAccountsPayable = function (val) {
                 var Creator = val.toString();
                 //获取余额
-                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance",  Creator, function (response) {
+                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", Creator, function (response) {
                     self.accountsPayableBalance(response.data);
                     accountsPayableBalanceflagData(true);
                 }, function (error) {
@@ -644,7 +644,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             //        }
                             //    }
                             //}
-                            
+
                             //if (self.ReimbursementRequest.InvOrganizationCode() === "seajet") {
                             //    if (self.ReimbursementRequest.ShareType() !== "All") {
                             //        app.message("所属部门不允许是总公司，请检查分摊类型");
@@ -673,7 +673,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             //        app.message("所属部门不存在，请检查");
                             //        return false;
                             //    }
-                               
+
 
                             //}
 
@@ -784,22 +784,26 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     isNull = true;
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(self.ReimbursementRequest.IsWaitInvoice()) || self.ReimbursementRequest.IsWaitInvoice() === 'No') {
-                                    if (Common.Utilities.isEmpty(data.VatName())) {
-                                        app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
-                                        isNull = true;
-                                        return false;
-                                    }
-                                    if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22" && data.VatCode() !== "1") {
-                                        if (Common.Utilities.isEmpty(data.InvoiceCode())) {
-                                            app.message("费用明细,第" + (index + 1) + "行，请填写发票代码");
+                                //费用类型是薪资，社保，公积金，年终奖金  的，不需要验证发票号必填 by lucy ivy
+                                if (self.ReimbursementRequest.CostTypeCode() !== "GJJFY" && self.ReimbursementRequest.CostTypeCode() !== "NZJJ"
+                                    && self.ReimbursementRequest.CostTypeCode() !== "SBFY" && self.ReimbursementRequest.CostTypeCode() !== "XCFY") {
+                                    if (Common.Utilities.isEmpty(self.ReimbursementRequest.IsWaitInvoice()) || self.ReimbursementRequest.IsWaitInvoice() === 'No') {
+                                        if (Common.Utilities.isEmpty(data.VatName())) {
+                                            app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
                                             isNull = true;
                                             return false;
                                         }
-                                        if (Common.Utilities.isEmpty(data.InvoiceNo())) {
-                                            app.message("费用明细,第" + (index + 1) + "行，请填写发票号");
-                                            isNull = true;
-                                            return false;
+                                        if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22" && data.VatCode() !== "1") {
+                                            if (Common.Utilities.isEmpty(data.InvoiceCode())) {
+                                                app.message("费用明细,第" + (index + 1) + "行，请填写发票代码");
+                                                isNull = true;
+                                                return false;
+                                            }
+                                            if (Common.Utilities.isEmpty(data.InvoiceNo())) {
+                                                app.message("费用明细,第" + (index + 1) + "行，请填写发票号");
+                                                isNull = true;
+                                                return false;
+                                            }
                                         }
                                     }
                                 }
@@ -950,7 +954,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             self.DoSave();
                         }
 
-                       
+
                     } catch (e) {
                         app.message(e);
                     }
@@ -978,7 +982,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     }
                 };
 
-                 //打开订单详情模块---应付款
+                //打开订单详情模块---应付款
                 self.showAccount = function (value) {
                     try {
                         //ToDo
@@ -1000,7 +1004,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     }
                 };
 
-            
+
 
                 //执行保存
                 self.DoSave = function () {
@@ -1703,7 +1707,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         }
                     }
                     //获取所有人员
-                    self.AddApportionment = function( value){
+                    self.AddApportionment = function (value) {
                         {
                             Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(value),
                                 function (res) {
@@ -2019,9 +2023,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                 var line = ko.dataFor(element[0]);
 
                                                 app.loading(true);
-                                               
+
                                                 self.AddApportionment(line.code());
-                                                
+
                                                 thisSelf.closing();
                                             },
                                             cancel: function () {
@@ -2091,7 +2095,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         //自动添加行
                                         ko.utils.arrayForEach(selectedDatas, function (item, index) {
                                             if (selectedDatas.length === (index + 1)) {
-                                                avgAmount = (self.ReimbursementRequest.ReimbursementAmount() - avgAmount * (selectedDatas.length-1)).Digits2();
+                                                avgAmount = (self.ReimbursementRequest.ReimbursementAmount() - avgAmount * (selectedDatas.length - 1)).Digits2();
                                             }
                                             self.ReimbursementRequestLineGridView3.addRow({
                                                 DocEntry: self.ReimbursementRequest.DocEntry(),
@@ -2110,11 +2114,11 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         });
                                     },
                                     noSelectedValueCallBack: function () {
-                                        
+
                                     }
                                 };
                                 Common.ChooseFormList.show(app, args);
-                                
+
 
                             } catch (e) {
                                 app.message(e);
