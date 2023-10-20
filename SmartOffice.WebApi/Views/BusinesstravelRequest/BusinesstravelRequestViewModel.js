@@ -43,9 +43,15 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
             self.BusinessTravelRequestLineGridView2 = new MagicBox.GridView();
             //列表3【分摊明细】
             self.BusinessTravelRequestLineGridView3 = new MagicBox.GridView();
+            //列表【文件管理】
+            self.BusinessTravelRequestLineGridView4 = new MagicBox.GridView();
+            //列表5【冲应付明细】
+            self.BusinessTravelRequestLineGridView5 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
+            //应付款余额
+            self.accountsPayableBalance = ko.observable(0);
 
             //合计计算
             self.sum = {
@@ -60,11 +66,17 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 //冲销明细
                 writeOffBorrowTotal: ko.observable(0),
                 //还款金额
-                writeOffAmountTotal: ko.observable(0)
+                writeOffAmountTotal: ko.observable(0),
+                //冲应付明细---应付款
+                writeOffAccountsPayable: ko.observable(0),
+                writeOffAccountsPayableTotal: ko.observable(0)
             }
+            //分摊行合计
+            self.lineTotal = ko.observable("");
 
             var flagData = ko.observable(false);
             var borrowBalanceflagData = ko.observable(false);
+            var accountsPayableBalanceflagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -108,6 +120,24 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             models: self.BusinessTravelRequest.BusinessTravelRequestDividingLines,
                         });
 
+                        //gridView4 初始化列表【文件管理】
+                        self.BusinessTravelRequestLineGridView4.initializer({
+                            objectName: "BusinessTravelRequestLineGridView4",
+                            tableId: self.modelId + "-gridview4",
+                            isNavigator: false,
+                            model: myModel.BusinessTravelRequestAttLine,
+                            models: self.BusinessTravelRequest.BusinessTravelRequestAttLines,
+                        });
+
+                        //gridView5 初始化【冲应付明细】
+                        self.BusinessTravelRequestLineGridView5.initializer({
+                            objectName: "BusinessTravelRequestLineGridView5",
+                            tableId: self.modelId + "-gridview5",
+                            isNavigator: false,
+                            model: myModel.BusinessTravelRequestAccountsPayableLine,
+                            models: self.BusinessTravelRequest.BusinessTravelRequestAccountsPayableLines,
+                        });
+
                     }
 
                     /*-------------------------------------------------------------*/
@@ -118,7 +148,9 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 {
                                     CreateNewObject(myModel.BusinessTravelRequest, "", self.BusinessTravelRequest);
                                     OpenBorrow(self.BusinessTravelRequest.CreatorId());
+                                    OpenAccountsPayable(self.BusinessTravelRequest.CreatorId());
                                     borrowBalanceflagData(true);
+                                    accountsPayableBalanceflagData(true);
                                     flagData(true);
                                 }
                                 break;
@@ -139,7 +171,10 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         var State1 = self.BusinessTravelRequestLineGridView1.loading();
                         var State2 = self.BusinessTravelRequestLineGridView2.loading();
                         var State3 = self.BusinessTravelRequestLineGridView3.loading();
-                        if (flagData() === true && borrowBalanceflagData() === true && State === false && State1 === false && State2 === false && State3 === false) {
+                        var State4 = self.BusinessTravelRequestLineGridView4.loading();
+                        var State5 = self.BusinessTravelRequestLineGridView5.loading();
+                        if (flagData() === true && borrowBalanceflagData() === true && State === false && State1 === false && State2 === false && State3 === false && State4 === false
+                            && State5 === false) {
                             if ((self.BusinessTravelRequest.Canceled() === "Yes"//单据已取消
                                 || self.BusinessTravelRequest.DocStatus() === "Close"//单据已关闭
                                 || (self.BusinessTravelRequest.DocStatus() === "Open"
@@ -155,7 +190,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
 
                             }
 
-                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager"
+                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager" || app.user.userId() === 28 //谷总可见
                                 || (self.BusinessTravelRequest.CreatorId() !== undefined && self.BusinessTravelRequest.CreatorId().toString() === app.user.userId())
                                 || self.baseFrom() === "approveNote"
                             ) {
@@ -186,6 +221,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             self.sum.costQtyTotal(0);
                             self.sum.writeOffBorrowTotal(0);
                             self.sum.writeOffAmountTotal(0);
+                            self.sum.writeOffAccountsPayable(0);
+                            self.sum.writeOffAccountsPayableTotal(0);
 
                             //费用明细
                             for (var i in self.BusinessTravelRequest.BusinessTravelRequestLines()) {
@@ -194,6 +231,14 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
+                                }
+                                //如果税率和金额不为空，计算不含税金额和税额
+                                if (!Common.Utilities.isEmpty(line.Amount()) && !Common.Utilities.isEmpty(line.VatRate())) {
+                                    line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                    line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                } else {
+                                    line.AmountVat(null);
+                                    line.AmountBeforeVat(null);
                                 }
                             }
 
@@ -206,6 +251,9 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                 }
                             }
+                            //行合计
+                            self.lineTotal("");
+                            self.lineTotal("行合计：" + self.sum.qtyTotal());
 
                             //冲销明细
                             for (var i in self.BusinessTravelRequest.BusinessTravelRequestRepaymentLines()) {
@@ -216,6 +264,16 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     self.sum.writeOffAmountTotal((self.sum.writeOffAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                 }
                             }
+
+                            //冲应付明细
+                            for (var i in self.BusinessTravelRequest.BusinessTravelRequestAccountsPayableLines()) {
+                                var line = self.BusinessTravelRequest.BusinessTravelRequestAccountsPayableLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.writeOffAccountsPayable((self.sum.writeOffAccountsPayable() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
+                                    self.sum.writeOffAccountsPayableTotal((self.sum.writeOffAccountsPayableTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                }
+                            }
+
 
                             //记录状态
                             var uiStatus = self.BusinessTravelRequest.UIStatus();
@@ -252,6 +310,17 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 });
             }
 
+            var OpenAccountsPayable = function (val) {
+                var Creator = val.toString();
+                //获取余额
+                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", Creator, function (response) {
+                    self.accountsPayableBalance(response.data);
+                    accountsPayableBalanceflagData(true);
+                }, function (error) {
+                    app.message(error);
+                });
+            }
+
             var dataloading = function (value) {
                 var docEntry = value ? value : options.baseObject.DocEntry();
                 var criteria = {
@@ -265,6 +334,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 Common.Utilities.ajax("api/BusinessTravelRequest/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
                         OpenBorrow(response.data[0].CreatorId);
+                        OpenAccountsPayable(response.data[0].CreatorId);
                         Common.Utilities.InitNewObject(myModel.BusinessTravelRequest, response.data[0], self.BusinessTravelRequest);
                     }
                     flagData(true);
@@ -310,6 +380,11 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
 
                 bindUIModel.InvOrganizationCode(app.user.organization());
                 bindUIModel.InvOrganizationName(app.user.organizationname());
+
+                //谷总要求  默认 差旅费用
+                bindUIModel.CostTypeCode("DLFY");
+                bindUIModel.CostTypeName("差旅费用");
+                bindUIModel.CostTypeType("Traffic");
 
 
                 var criteria = {
@@ -408,6 +483,13 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     return false;
                                 }
                             }
+
+                            if (self.BusinessTravelRequest.IsRepaymentAccountsPayable() === "Yes") {
+                                if (self.BusinessTravelRequest.BusinessTravelRequestAccountsPayableLines().length <= 0) {
+                                    app.message("请添加冲应付款明细");
+                                    return false;
+                                }
+                            }
                         }
                         //验证明细内容-报销明细
                         {
@@ -480,7 +562,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        
+
                         if ((self.BusinessTravelRequest.ReimbursementAmount() - self.BusinessTravelRequest.WriteOffAmount()).Digits2() !== self.BusinessTravelRequest.Amount().Digits2()) {
                             app.message("报销金额 - 冲销金额 ！= 需支付金额");
                             return false;
@@ -525,6 +607,12 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     DeleteDataList3.forEach(function (line) {
                         self.BusinessTravelRequest.BusinessTravelRequestDividingLines().push(line);
                     });
+                    DeleteDataList4.forEach(function (line) {
+                        self.BusinessTravelRequest.BusinessTravelRequestAttLines().push(line);
+                    });
+                    DeleteDataList5.forEach(function (line) {
+                        self.BusinessTravelRequest.BusinessTravelRequestAccountsPayableLines().push(line);
+                    });
 
 
                     var saveUrl = "";
@@ -551,6 +639,12 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
+                                DeleteDataList = [];
+                                DeleteDataList1 = [];
+                                DeleteDataList2 = [];
+                                DeleteDataList3 = [];
+                                DeleteDataList4 = [];
+                                DeleteDataList5 = [];
                                 app.loading(false);
                             }
                             else {
@@ -569,10 +663,26 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 self.submitApproveEvent = function () {
                     try {
                         app.loading(true);
-                        self.BusinessTravelRequest.Approve("Yes");
-                        self.BusinessTravelRequest.ApproveStatus("Pending");
-                        self.BusinessTravelRequest.ApprovalCount(Common.Convert.ToInt(self.BusinessTravelRequest.ApprovalCount()) + 1);
-                        self.saveEvent();
+                        if (self.BusinessTravelRequest.Canceled() !== "Yes" && self.BusinessTravelRequest.ReimbursementType() === "Share") {//没有作废的公司费用差旅报销
+                            if (Common.Utilities.isEmpty(self.BusinessTravelRequest.TripEntry()) || self.BusinessTravelRequest.TripEntry() === 0) {//出差单号为空
+                                var handlingMethod = function (result) {
+                                    if (result) {
+                                        console.log("单号为空但是提交提交提交");
+                                        self.BusinessTravelRequest.Approve("Yes");
+                                        self.BusinessTravelRequest.ApproveStatus("Pending");
+                                        self.BusinessTravelRequest.ApprovalCount(Common.Convert.ToInt(self.BusinessTravelRequest.ApprovalCount()) + 1);
+                                        self.saveEvent();
+                                    }
+                                };
+                                app.message("尚未关联出差申请单，继续提交此申请将无法支付差旅补贴,是否继续提交？", "YesNo", handlingMethod);
+                            } else {
+                                console.log("单号不为空提交提交提交");
+                                self.BusinessTravelRequest.Approve("Yes");
+                                self.BusinessTravelRequest.ApproveStatus("Pending");
+                                self.BusinessTravelRequest.ApprovalCount(Common.Convert.ToInt(self.BusinessTravelRequest.ApprovalCount()) + 1);
+                                self.saveEvent();
+                            }
+                        }
                     } catch (e) {
                         app.message(e);
                     }
@@ -582,6 +692,28 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 self.newEvent = function () {
                     try {
                         CreateNewObject(myModel.BusinessTravelRequest, "", self.BusinessTravelRequest);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //打开订单详情模块---出差
+                self.showTripDetail = function (value) {
+                    try {
+                        //ToDo
+                        app.loading(true);
+                        var BaseObj = ko.observable();
+                        BaseObj.DocEntry = ko.observable();
+                        BaseObj.DocEntry(value.TripEntry());
+                        var args = {
+                            app: app,
+                            Method: "Search",
+                            BusinessObjectName: "Trip",
+                            BusinessObjectType: requirejs('TripViewModel'),
+                            html: "Views/Trip/Trip.html",
+                            baseObject: BaseObj
+                        };
+                        Common.Utilities.show(args);
                     } catch (e) {
                         app.message(e);
                     }
@@ -649,7 +781,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestLines().concat(DeleteDataList1)),
                                 VisibleOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestLines().concat(DeleteDataList1)),
                                 Currency: "CNY",
-                                Count:"1",
+                                Count: "1",
                                 DetailType: "Other",
                                 DocDate: (new Date()).format("yyyy-MM-dd"),
                                 UIStatus: "New"
@@ -803,6 +935,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 VisibleOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
                                 InvCompanyCode: app.user.company(),
                                 InvCompanyName: app.user.companyname(),
+                                Count: 1,
                                 DocDate: (new Date()).format("yyyy-MM-dd"),
                                 UIStatus: "New"
                             });
@@ -860,6 +993,154 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     }
                 }
 
+                //gridview(文件管理)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList4 = [];
+
+                    //添加行
+                    self.newLineEvent4 = function (obj, files) {
+                        try {
+                            self.BusinessTravelRequestLineGridView4.addRow({
+                                DocEntry: self.BusinessTravelRequest.DocEntry(),
+                                CompanyId: "seajet",
+                                LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestAttLines().concat(DeleteDataList4)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestAttLines().concat(DeleteDataList4)),
+                                UploadDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                                UploadUserId: app.user.userId(),
+                                UploadUser: app.user.userName(),
+                                Imgs: "",
+                                ImgName: "",
+                                UIStatus: "New",
+                                ObjectType: "BusinessTravelRequest"
+                            });
+                            if (self.BusinessTravelRequest.UIStatus() === "Original")
+                                self.BusinessTravelRequest.UIStatus("Modify");
+                            self.isSave(true);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    self.saveAttachmentLine = function () { }
+
+                    //删除行
+                    self.deleteLineEvent4 = function () {
+                        try {
+                            var line = self.BusinessTravelRequestLineGridView4.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList4.push(line);
+                                self.BusinessTravelRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.BusinessTravelRequestLineGridView4.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+                //gridview(冲应付明细)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList5 = [];
+
+                    //添加行
+                    self.newLineEvent5 = function () {
+                        try {
+
+                            var conds = [];
+                            var args = {
+                                url: "api/AccountsPayable/GetOpenAccountsPayableList",
+                                isSingle: false,
+                                title: "未清的应付款单",
+                                searchField: "名称",
+                                primaryKey: "DocEntry",
+                                init: {
+                                    fields: [
+                                        { name: "DocEntry", description: "应付单号", width: 100 },
+                                        { name: "Amount", description: "应付款金额", width: 100 },
+                                        { name: "OpenAmount", description: "未还金额", width: 100 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ObjectType = ko.observable(entity.ObjectType);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.Amount = ko.observable(entity.Amount);
+                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedDatas) {
+                                    selectedDatas.forEach(function (selectedData) {
+
+                                        self.BusinessTravelRequestLineGridView5.addRow({
+                                            DocEntry: self.BusinessTravelRequest.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestAccountsPayableLines().concat(DeleteDataList5)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestAccountsPayableLines().concat(DeleteDataList5)),
+                                            BaseType: selectedData.ObjectType,
+                                            BaseEntry: selectedData.DocEntry,
+                                            TotalAmount: selectedData.Amount,
+                                            OpenAmount: selectedData.OpenAmount,
+                                            UIStatus: "New"
+                                        }, false, {
+                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
+                                                if (line.OpenAmount() < newValue) {
+                                                    app.message("本次冲销款金额不能大于未清的金额");
+                                                    line.Amount(line.AmountOldValue);
+                                                    return false;
+                                                }
+                                                console.log(newValue);
+                                                return true;
+                                            }
+                                        });
+                                    });
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent5 = function () {
+                        try {
+                            var line = self.BusinessTravelRequestLineGridView5.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList5.push(line);
+                                self.BusinessTravelRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.BusinessTravelRequestLineGridView5.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
 
                 //审批过程
                 self.approveProcessEvent = function () {
@@ -1089,7 +1370,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                             DocEntry: self.BusinessTravelRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
                                             VisibleOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
-                                            Count: parseFloat(line["数量"]),
+                                            Count: parseFloat(line["数量"]) > 0 ? parseFloat(line["数量"]) : 1,
                                             Amount: parseFloat(line["金额"].replace(',', '')),
                                             DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
                                             UIStatus: "New"
@@ -1168,7 +1449,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                                //{ FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -1200,6 +1481,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     obj.CostTypeCode(selectedData.Code);
                                     obj.CostTypeName(selectedData.Name);
                                     obj.CostTypeType(selectedData.Type);
+                                    console.log(obj.CostTypeType());
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1227,7 +1509,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                                //{ FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
                                 { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
@@ -1296,7 +1578,10 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conds
+                                    Conditions: conds,
+                                    Sorts: [
+                                        { FieldName: "VisOrder", type: "Ascending" }
+                                    ]
                                 },
                                 selectedCallBack: function (selectedData) {
                                     obj.InvCompanyId(selectedData.ACCode);
@@ -1559,6 +1844,105 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     }
                 }
 
+                /////////////出差单号选择/////////////////////////////////////////////////////////
+                {
+                    //出差单号选择
+                    self.selectTripEntryEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "ISHRCancel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//HR没有作废
+                                { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },//审批通过的
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },//创建人是申请人
+                                { FieldName: "IsBusinessTravel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//没有关联差旅
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Trip/GetRecords",
+                                isSingle: true,
+                                title: "出差单据",
+                                searchField: "出差单号",
+                                primaryKey: "DocEntry",
+                                init: {
+                                    fields: [
+                                        { name: "DocEntry", description: "出差单号", width: 80 },
+                                        { name: "BeginDate", description: "出发时间", width: 150 },
+                                        { name: "EndDate", description: "到达时间", width: 150 },
+                                        { name: "Cause", description: "出差事由", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.BeginDate = ko.observable(entity.BeginDate);
+                                    myself.EndDate = ko.observable(entity.EndDate);
+                                    myself.Cause = ko.observable(entity.Cause);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.TripEntry(selectedData.DocEntry);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.TripEntry(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeTripEntry = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.TripEntry(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "ISHRCancel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//HR没有作废
+                                { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },//审批通过的
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },//创建人是申请人
+                                { FieldName: "IsBusinessTravel", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },//没有关联差旅
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Trip/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.TripEntry(response.data[0].DocEntry);
+                                } else {
+                                    self.selectTripEntryEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.TripEntry(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
 
                 //表格 - 漏斗
                 {
@@ -1696,12 +2080,18 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                         line.VatCode(selectedData.Code);
                                         line.VatName(selectedData.Name);
                                         line.VatRate(selectedData.Rate);
+                                        if (!Common.Utilities.isEmpty(line.Amount())) {
+                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                        }
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                             line.VatCode(null);
                                             line.VatName(null);
                                             line.VatRate(null);
+                                            line.AmountVat(null);
+                                            line.AmountBeforeVat(null);
                                         }
                                     }
                                 };
@@ -1739,6 +2129,10 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                         line.VatCode(response.data[0].Code);
                                         line.VatName(response.data[0].Name);
                                         line.VatRate(response.data[0].Rate);
+                                        if (!Common.Utilities.isEmpty(line.Amount())) {
+                                            line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                            line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                        }
                                     } else {
                                         self.selectedVatEvent(line, conditions);
                                     }
@@ -1746,6 +2140,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     line.VatCode(null);
                                     line.VatName(null);
                                     line.VatRate(null);
+                                    line.AmountVat(null);
+                                    line.AmountBeforeVat(null);
                                     app.message("您输入的值不存在，请重新输入");
                                 }
                             }
@@ -1830,6 +2226,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             try {
                                 var conds = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
                                 ];
                                 if (conditions) {
                                     conds = conditions;
