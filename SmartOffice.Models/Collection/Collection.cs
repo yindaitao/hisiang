@@ -467,6 +467,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 未清报销金额
+        /// </summary>
+        [PropertyMapping(FieldName = "OpenReiAmount", DbType = typeof(Decimal))]
+        public System.Decimal? OpenReiAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("OpenReiAmount"); }
+            set { this.SetPropertyValue<System.Decimal?>("OpenReiAmount", value); }
+        }
+
+        /// <summary>
         /// 原币金额
         /// </summary>
         [PropertyMapping(FieldName = "FcMoney", DbType = typeof(Decimal))]
