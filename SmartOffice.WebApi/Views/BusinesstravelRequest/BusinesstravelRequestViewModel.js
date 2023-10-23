@@ -674,7 +674,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                         self.saveEvent();
                                     }
                                 };
-                                app.message("尚未关联出差申请单，无法支付差旅补贴,是否继续提交申请？", "YesNo", handlingMethod);
+                                app.message("尚未关联出差申请单，继续提交此申请将无法支付差旅补贴,是否继续提交？", "YesNo", handlingMethod);
                             } else {
                                 console.log("单号不为空提交提交提交");
                                 self.BusinessTravelRequest.Approve("Yes");

@@ -7,6 +7,7 @@
     'components/inputCheckBox/myinputCheckBox',
     //'components/zTreeSelect/zTreeSelect',
     'components/inputSelectBox/myinputSelectBox',
+    'components/inputSelectBoxText/inputSelectBoxText',
     'components/listFromToolbar/mylistFromToolbar',
     'components/simpleFromToolbar/mySimpleFromToolbar',
     'components/imageShow/myImageShow',
@@ -158,6 +159,12 @@
         ko.components.register('my-inputselectbox', {
             viewModel: myInputSelectBoxViewModel,
             template: Common.Utilities.getHtmlString("components/inputSelectBox/myInputSelectBox.html")
+        });
+
+        //注册输入选择框
+        ko.components.register('my-inputselectboxtext', {
+            viewModel: myInputSelectBoxViewModel,
+            template: Common.Utilities.getHtmlString("components/inputSelectBoxText/inputSelectBoxText.html")
         });
 
         //注册日期选择框
