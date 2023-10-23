@@ -567,6 +567,19 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
 
                 }
 
+                //下拉款值改变时，将分摊明细表清空
+                self.selectChange = function (value) {
+                    try {
+                        if (value !== "Person") {//不是私人费用，清空私人费用姓名
+                            self.Collection.EmployeePersonId("");
+                            self.Collection.EmployeePersonName("");
+                        }
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
                 //打印事件
                 self.printEvent = function () {
                     try {
