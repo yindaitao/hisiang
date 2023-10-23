@@ -281,7 +281,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BPCode"); }
             set { this.SetPropertyValue<System.String>("BPCode", value); }
         }
-
+        
         /// <summary>
         /// 业务伙伴名称
         /// </summary>
@@ -445,7 +445,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emCustType?>("CustType"); }
             set { this.SetPropertyValue<Enumerator.emCustType?>("CustType", value); }
         }
-
+        
         /// <summary>
         /// 未清金额
         /// </summary>
@@ -455,17 +455,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal?>("OpenAmount"); }
             set { this.SetPropertyValue<System.Decimal?>("OpenAmount", value); }
         }
-
-        /// <summary>
-        /// 未清报销金额
-        /// </summary>
-        [PropertyMapping(FieldName = "OpenReiAmount", DbType = typeof(Decimal))]
-        public System.Decimal? OpenReiAmount
-        {
-            get { return this.GetPropertyValue<System.Decimal?>("OpenReiAmount"); }
-            set { this.SetPropertyValue<System.Decimal?>("OpenReiAmount", value); }
-        }
-
+        
         /// <summary>
         /// 金额
         /// </summary>
@@ -767,6 +757,37 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Int32>("InvoiceQty"); }
             set { this.SetPropertyValue<System.Int32>("InvoiceQty", value); }
+        }
+
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ReimbursementType", DbType = typeof(String), DefaultValue = "P")]
+        public Enumerator.emReimbursementType? ReimbursementType
+        {
+            get { return this.GetPropertyValue<Enumerator.emReimbursementType?>("ReimbursementType"); }
+            set { this.SetPropertyValue<Enumerator.emReimbursementType?>("ReimbursementType", value); }
+        }
+
+        /// <summary>
+        /// 私人费用人Id
+        /// </summary>
+        [PropertyMapping(FieldName = "EmployeePersonId", DbType = typeof(String))]
+        public System.String EmployeePersonId
+        {
+            get { return this.GetPropertyValue<System.String>("EmployeePersonId"); }
+            set { this.SetPropertyValue<System.String>("EmployeePersonId", value); }
+        }
+
+        /// <summary>
+        /// 私人费用人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "EmployeePersonName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeePersonId", RightField = "EmployeeId")]
+        public System.String EmployeePersonName
+        {
+            get { return this.GetPropertyValue<System.String>("EmployeePersonName"); }
+            set { this.SetPropertyValue<System.String>("EmployeePersonName", value); }
         }
 
         /// <summary>

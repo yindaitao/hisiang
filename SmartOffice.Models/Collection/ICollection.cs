@@ -130,17 +130,12 @@ namespace SmartOffice.Models
         /// 客户类型
         /// </summary>
         Enumerator.emCustType?  CustType { get; set; }
-
+        
         /// <summary>
         /// 未清金额
         /// </summary>
-        System.Decimal? OpenAmount { get; set; }
-
-        /// <summary>
-        /// 未清报销金额
-        /// </summary>
-        System.Decimal? OpenReiAmount { get; set; }
-
+        System.Decimal?  OpenAmount { get; set; }
+        
         /// <summary>
         /// 金额
         /// </summary>
@@ -290,7 +285,22 @@ namespace SmartOffice.Models
         /// 其他提示
         /// </summary>
         System.String OtherTip { get; set; }
-       
+
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        Enumerator.emReimbursementType? ReimbursementType { get; set; }
+
+        /// <summary>
+        /// 私人费用人Id
+        /// </summary>
+        System.String EmployeePersonId { get; set; }
+
+        /// <summary>
+        /// 私人费用人名称
+        /// </summary>
+        System.String EmployeePersonName { get; set; }
+
         #endregion
         #region Collection
 
