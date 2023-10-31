@@ -784,9 +784,11 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     isNull = true;
                                     return false;
                                 }
-                                //费用类型是薪资，社保，公积金，年终奖金  的，不需要验证发票号必填 by lucy ivy
+                                //费用类型是公积金,年终奖金,，社保，薪酬费用，绩效提成,健身房费用的，不需要验证发票号必填 by lucy ivy
                                 if (self.ReimbursementRequest.CostTypeCode() !== "GJJFY" && self.ReimbursementRequest.CostTypeCode() !== "NZJJ"
-                                    && self.ReimbursementRequest.CostTypeCode() !== "SBFY" && self.ReimbursementRequest.CostTypeCode() !== "XCFY") {
+                                    && self.ReimbursementRequest.CostTypeCode() !== "SBFY" && self.ReimbursementRequest.CostTypeCode() !== "XCFY"
+                                    && self.ReimbursementRequest.CostTypeCode() !== "JXTC" && self.ReimbursementRequest.CostTypeCode() !== "JSFFY"
+                                ) {
                                     if (Common.Utilities.isEmpty(self.ReimbursementRequest.IsWaitInvoice()) || self.ReimbursementRequest.IsWaitInvoice() === 'No') {
                                         if (Common.Utilities.isEmpty(data.VatName())) {
                                             app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
