@@ -248,6 +248,19 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                             //});
                             var thisSelf = this;
                             app.loading(true);
+                            //验证明细内容  是否选择现金流
+                            {
+                                var isNull = false;
+                                ko.utils.arrayForEach(self.FI_JournalEntry.FI_JournalEntry_Lines(), function (data, index) {
+                                    if (data.IsPrj() === "Yes") {
+                                        isNull = true;
+                                    }
+                                });
+                                if (!isNull) {//未选择现金流
+                                    app.message("未选择现金流，无法导入用友记账");
+                                    return false;
+                                }
+                            }
                             Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
                                 //执行成功
                                 function (response) {
