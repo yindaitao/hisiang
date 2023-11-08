@@ -250,10 +250,10 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                             app.loading(true);
                             //验证明细内容  是否选择现金流
                             {
-                                var isNull = false;
+                                var isNull = true;
                                 ko.utils.arrayForEach(self.FI_JournalEntry.FI_JournalEntry_Lines(), function (data, index) {
-                                    if (data.IsPrj() === "Yes" && (data.ActFullName().indexOf("银行存款") || data.ActFullName().indexOf("库存现金"))) {
-                                        isNull = true;
+                                    if (data.IsPrj() === "No" && (data.ActFullName().indexOf("银行存款") || data.ActFullName().indexOf("库存现金"))) {
+                                        isNull = false;
                                     }
                                 });
                                 if (!isNull) {//未选择现金流
