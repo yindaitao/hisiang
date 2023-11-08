@@ -52,8 +52,9 @@ Common.BusinessLogic = new function () {
             line.ReimbursementTypeCode(response.data[0].ReimbursementTypeCode);
             line.ReimbursementTypeName(response.data[0].ReimbursementTypeName);
         } else {
-            line.ReimbursementTypeCode(null);
-            line.ReimbursementTypeName(null);
+            //发票识别出的费用名称在系统没有，不能清空原有的值
+            //line.ReimbursementTypeCode(null);
+            //line.ReimbursementTypeName(null);
         }
     }
 
