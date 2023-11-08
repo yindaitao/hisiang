@@ -252,7 +252,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                             {
                                 var isNull = true;
                                 ko.utils.arrayForEach(self.FI_JournalEntry.FI_JournalEntry_Lines(), function (data, index) {
-                                    if (data.IsPrj() === "No" && (data.ActFullName().indexOf("银行存款") || data.ActFullName().indexOf("库存现金"))) {
+                                    if (data.IsPrj() === "No" && (data.ActFullName().indexOf("银行存款") > 0 || data.ActFullName().indexOf("库存现金") > 0)) {
                                         isNull = false;
                                     }
                                 });
