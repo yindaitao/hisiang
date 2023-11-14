@@ -252,8 +252,10 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                             {
                                 var isNull = true;
                                 ko.utils.arrayForEach(self.FI_JournalEntry.FI_JournalEntry_Lines(), function (data, index) {
-                                    if (data.IsPrj() === "No" && (data.ActFullName().indexOf("银行存款") > 0 || data.ActFullName().indexOf("库存现金") > 0)) {
-                                        isNull = false;
+                                    if (data.IsPrj() === "Yes" && (data.ActFullName().indexOf("银行存款") > 0 || data.ActFullName().indexOf("库存现金") > 0)) {//是现金流行的  银行存款和库存现金
+                                        if (data.FI_JournalEntry_Prjs().length() <= 0) {//现金流项目为空
+                                            isNull = false;
+                                        }
                                     }
                                 });
                                 if (!isNull) {//未选择现金流
