@@ -181,6 +181,8 @@
     <Content Include="components\imageShow\myImageShow.js" />
     <Content Include="components\inputDateBox\myInputDateBox.html" />
     <Content Include="components\inputDateBox\myInputDateBox.js" />
+    <Content Include="components\inputSelectBoxText\inputSelectBoxText.html" />
+    <Content Include="components\inputSelectBoxText\inputSelectBoxText.js" />
     <Content Include="components\inputSelectBox\myInputSelectBox.html" />
     <Content Include="components\inputSelectBox\myInputSelectBox.js" />
     <Content Include="components\listFromToolbar\advancedSearch.html" />
