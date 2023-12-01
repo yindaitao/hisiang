@@ -54,6 +54,36 @@ define([], function () {
 					}
 				}
 			}, self.DocEntry);
+
+			//单据编码
+			self.DocNum = ko.observable(entity.DocNum);
+			self.DocNum.subscribe(function (oldValue) {
+				//todo
+			}, self.DocNum, "beforeChange");
+			self.DocNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DocNum);
+
+			//出纳单号
+			self.BaseNum = ko.observable(entity.BaseNum);
+			self.BaseNum.subscribe(function (oldValue) {
+				//todo
+			}, self.BaseNum, "beforeChange");
+			self.BaseNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BaseNum);
 			
 			//对象
 			self.ObjectType = ko.observable(entity.ObjectType);

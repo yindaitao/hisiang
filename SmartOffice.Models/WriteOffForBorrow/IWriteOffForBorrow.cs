@@ -15,7 +15,17 @@ namespace SmartOffice.Models
         /// 单据编号
         /// </summary>
         System.Int32  DocEntry { get; set; }
-        
+
+        /// <summary>
+        /// 单据编码
+        /// </summary>
+        System.String DocNum { get; set; }
+
+        /// <summary>
+        /// 出纳单号
+        /// </summary>
+        System.String BaseNum { get; set; }
+
         /// <summary>
         /// 创建人Id
         /// </summary>

@@ -19,7 +19,8 @@
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>-->
                                 <!-- /ko -->
-                                <!-- ko if:(Borrow.Closed()==='Yes' && Borrow.DocStatus()==='Close'&&Borrow.Canceled()==='No') -->
+                                <!--ko if:( (Borrow.IsJE()==='No' && Borrow.FinalState() !== 'Finish') || (Borrow.IsJE()==='Yes' && !Common.Utilities.isEmpty(Borrow.JournalEntry()))  ) -->
+                                <!--未完结 且没记账（初始化状态）|| 在当前页面记账 -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="text:Borrow.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
                                 <!-- /ko -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
@@ -327,6 +328,7 @@
                                                 <th width="30">#</th>
                                                 <th width="100">冲销单据类型</th>
                                                 <th width="120">单据编号</th>
+                                                <th width="120">出纳单号</th>
                                                 <th width="150">单据日期</th>
                                                 <th width="100">偿还金额</th>
                                             </tr>
@@ -336,8 +338,9 @@
                                                 <td width="30" data-bind="text:$index()+1"></td>
                                                 <td width="100" data-bind="text:ObjectType"></td>
                                                 <td width="120">
-                                                    <a href="#" data-bind="text:DocEntry,click:$parent.openDetail"></a>
+                                                    <a href="#" data-bind="text:DocNum,click:$parent.openDetail"></a>
                                                 </td>
+                                                <td width="100" data-bind="text:BaseNum"></td>
                                                 <td width="150" data-bind="text:CreateDate"></td>
                                                 <td width="100" data-bind="text:Amount"></td>
                                             </tr>

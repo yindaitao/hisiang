@@ -32,7 +32,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
         }
-        
+
+        /// <summary>
+        /// 单据编码
+        /// </summary>
+        [PropertyMapping(FieldName = "DocNum", DbType = typeof(String))]
+        public System.String DocNum
+        {
+            get { return this.GetPropertyValue<System.String>("DocNum"); }
+            set { this.SetPropertyValue<System.String>("DocNum", value); }
+        }
+
+        /// <summary>
+        /// 出纳单号
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseNum", DbType = typeof(String))]
+        public System.String BaseNum
+        {
+            get { return this.GetPropertyValue<System.String>("BaseNum"); }
+            set { this.SetPropertyValue<System.String>("BaseNum", value); }
+        }
+
         /// <summary>
         /// 对象
         /// </summary>
