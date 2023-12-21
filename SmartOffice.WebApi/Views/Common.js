@@ -37,7 +37,7 @@ Common.BusinessLogic = new function () {
     var getReimCode = function (line, ReimName) {
         var conditions = [
             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-            { FieldName: "ReimbursementTypeName", Operation: "CONTAIN", ConditionValue: ReimName },
+            { FieldName: "ReimbursementTypeName", Operation: "EQUAL", ConditionValue: ReimName },
         ];
         //获取执行人
         var criteria = {

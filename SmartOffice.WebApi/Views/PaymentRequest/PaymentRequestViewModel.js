@@ -2350,9 +2350,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
 
                             ];
+                            if (self.PaymentRequest.ReimbursementType() === 'Person') {
+                                conds.push({ FieldName: "IsPrivate", Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
+                            }
                             if (conditions) {
                                 conds = conditions;
                             }
