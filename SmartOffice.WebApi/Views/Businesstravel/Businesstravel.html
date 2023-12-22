@@ -444,10 +444,7 @@
                                                                         ,value:TrafficType
                                                                         ,optionsCaption:'请选择'" />
                                                             </td>
-
-                                                            <td width="70">
-                                                                <input type="text" class="input-xs isnumber" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                                            </td>
+                                                            <td width="70" data-bind="text:Amount"></td>
                                                             <td width="106">
                                                                 <!--ko if:Common.Utilities.isEmpty(Imgs()) -->
                                                                 <div class="row">
@@ -556,9 +553,7 @@
                                                                                    ,enable:$parent.OrderDisable()===false">
                                                                 </my-inputselectbox>
                                                             </td>
-                                                            <td width="80">
-                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                                            </td>
+                                                            <td width="80" data-bind="text:Amount"></td>
                                                             <td width="106">
                                                                 <!--ko if:Common.Utilities.isEmpty(Imgs()) -->
                                                                 <div class="row">
@@ -748,7 +743,7 @@
                                                                 </button>
                                                                 <ul class="dropdown-menu dropdown-menu-right">
                                                                     <li><!--<a href="#" data-bind="click:EditCount3">改数量</a>--></li>
-                                                                    <li><a href="#" data-bind="click:EditAmount3">改金额</a></li>
+                                                                    <li><!--<a href="#" data-bind="click:EditAmount3">改金额</a>--></li>
                                                                     <li><a href="#" data-bind="click:EditDate3">改日期</a></li>
                                                                 </ul>
                                                             </div>
@@ -792,12 +787,7 @@
                                                                                    ">
                                                                 </my-inputselectbox>
                                                             </td>
-                                                            <!--<td width="120">
-                                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" />
-                                                            </td>-->
-                                                            <td width="120">
-                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
-                                                            </td>
+                                                            <td width="150" data-bind="text:Amount"></td>
                                                             <td width="120">
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1)
                                                                                  ,bindField:DocDate

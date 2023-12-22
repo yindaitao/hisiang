@@ -476,9 +476,7 @@
                                                                     <input type="text" class="input-xs" data-bind="value:ReimbursementTypeName" disabled />
                                                                 </div>
                                                             </td>
-                                                            <td width="70">
-                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                                            </td>
+                                                            <td width="70" data-bind="text:Amount"></td>
                                                             <td width="106">
                                                                 <!--ko if:Common.Utilities.isEmpty(Imgs()) -->
                                                                 <div class="row">
@@ -782,7 +780,7 @@
                                                             <th width="120">部门</th>
                                                             <th width="120">姓名</th>
                                                             <!--<th width="120">数量</th>-->
-                                                            <th width="120">金额</th>
+                                                            <th width="150">金额</th>
                                                             <th width="120">分摊日期</th>
                                                         </tr>
                                                     </thead>
@@ -809,12 +807,7 @@
                                                                                    ">
                                                                 </my-inputselectbox>
                                                             </td>
-                                                            <!--<td width="120">
-                                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" />
-                                                            </td>-->
-                                                            <td width="120">
-                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
-                                                            </td>
+                                                            <td width="150" data-bind="text:Amount"></td>
                                                             <td width="120">
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1)
                                                                                  ,bindField:DocDate
@@ -845,11 +838,11 @@
                                         <div class="row">
                                             <div class="row">
                                                 <!--<my-upload id="HtmlStringTemplate-upload-Attachment"
-                               params="element:'HtmlStringTemplate-upload-Attachment'
-                    ,title:'上传文件'
-                    ,successCallback:newLineEvent6
-                    ,allSuccessCallback:saveAttachmentLine
-                    " style="display:inline-block"></my-upload>-->
+                                                           params="element:'HtmlStringTemplate-upload-Attachment'
+                                                ,title:'上传文件'
+                                                ,successCallback:newLineEvent6
+                                                ,allSuccessCallback:saveAttachmentLine
+                                                " style="display:inline-block"></my-upload>-->
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent6">添加行</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent6">删除行</button>
                                             </div>
