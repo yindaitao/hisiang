@@ -91,6 +91,7 @@
     <Compile Include="AccountingCompanyManager.cs" />
     <Compile Include="AccountBankManager.cs" />
     <Compile Include="AccountsPayableManager.cs" />
+    <Compile Include="AdvanceReceiveManager.cs" />
     <Compile Include="AttendanceRecordManager.cs" />
     <Compile Include="AvailableRemainHolidayManager.cs" />
     <Compile Include="BacklogManager.cs" />
@@ -185,6 +186,7 @@
     <Compile Include="MagicBox.System\WMTemplateManager.cs" />
     <Compile Include="WorkRecordManager.cs" />
     <Compile Include="WriteOffForAccountsPayableManager.cs" />
+    <Compile Include="WriteOffForAdvanceReceiveManager.cs" />
     <Compile Include="WriteOffForBorrowManager.cs" />
     <Compile Include="BusinessTravelManager.cs" />
     <Compile Include="BusinessTravelRequestManager.cs" />

@@ -565,6 +565,11 @@
     <Content Include="Views\AccountsPayable\AccountsPayableList.html" />
     <Content Include="Views\AccountsPayable\AccountsPayableListViewModel.js" />
     <Content Include="Views\AccountsPayable\AccountsPayableViewModel.js" />
+    <Content Include="Views\AdvanceReceive\AdvanceReceive.css" />
+    <Content Include="Views\AdvanceReceive\AdvanceReceive.html" />
+    <Content Include="Views\AdvanceReceive\AdvanceReceiveList.html" />
+    <Content Include="Views\AdvanceReceive\AdvanceReceiveListViewModel.js" />
+    <Content Include="Views\AdvanceReceive\AdvanceReceiveViewModel.js" />
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriod.css" />
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriodList.html" />
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriodListViewModel.js" />
@@ -647,6 +652,7 @@
     <Content Include="Views\LeaveJobRequest\LeaveJobRequestListViewModel.js" />
     <Content Include="Views\LeaveJobRequest\LeaveJobRequestViewModel.js" />
     <Content Include="Views\Models\AccountsPayableModel.js" />
+    <Content Include="Views\Models\AdvanceReceiveModel.js" />
     <Content Include="Views\Models\AvailableRemainHolidayModel.js" />
     <Content Include="Views\Models\BankAccountModel.js" />
     <Content Include="Views\Models\BD_AcctPeriodModel.js" />
@@ -675,6 +681,7 @@
     <Content Include="Views\Models\UsersSystemSettingsModel.js" />
     <Content Include="Views\Models\WeekPublicationModel.js" />
     <Content Include="Views\Models\WriteOffForAccountsPayableModel.js" />
+    <Content Include="Views\Models\WriteOffForAdvanceReceiveModel.js" />
     <Content Include="Views\Models\WriteOffForCollectionModel.js" />
     <Content Include="Views\Models\WriteOffForPePrePaymentModel.js" />
     <Content Include="Views\Notice\MyNotice.css" />
@@ -1300,6 +1307,7 @@
     <Compile Include="Controllers\AccountingCompanyController.cs" />
     <Compile Include="Controllers\AccountBankController.cs" />
     <Compile Include="Controllers\AccountsPayableController.cs" />
+    <Compile Include="Controllers\AdvanceReceiveController.cs" />
     <Compile Include="Controllers\BusinessObjectDateFieldController.cs" />
     <Compile Include="Controllers\CashController.cs" />
     <Compile Include="Controllers\FI_AccoController.cs" />
@@ -1389,6 +1397,7 @@
     <Compile Include="Controllers\MagicBox.System\WMTemplateController.cs" />
     <Compile Include="Controllers\WorkRecordController.cs" />
     <Compile Include="Controllers\WriteOffForAccountsPayableController.cs" />
+    <Compile Include="Controllers\WriteOffForAdvanceReceiveController.cs" />
     <Compile Include="Controllers\WriteOffForBorrowController.cs" />
     <Compile Include="Controllers\BorrowController.cs" />
     <Compile Include="Controllers\BorrowRequestController.cs" />

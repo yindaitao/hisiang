@@ -1,0 +1,565 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">预收款单</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="AdvanceReceive-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <!--复核操作控制-->
+                                <!--ko if:AdvanceReceive.Canceled()!=='Yes'-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <!-- ko if:(AdvanceReceive.Closed()==='No' && AdvanceReceive.DocStatus()==='Open'&&AdvanceReceive.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <!-- /ko -->
+                                <!-- ko if:(AdvanceReceive.Closed()==='Yes' && AdvanceReceive.DocStatus()==='Close'&&AdvanceReceive.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
+                                <!-- /ko -->
+                                <!-- /ko -->
+                            </div>
+                            <div class="col-sm-6 text-right">
+                                <!-- ko if:AdvanceReceive.Canceled()==='Yes'-->
+                                <span class="label label-danger label-tag-lg">已作废</span>
+                                <!-- /ko -->
+                                <!-- ko if:AdvanceReceive.Canceled()==="No" -->
+                                <!-- ko if: (AdvanceReceive.Closed()==='No' && AdvanceReceive.DocStatus()==='Open')-->
+                                <span class="label label-success label-tag-lg">未完结</span>
+                                <!-- /ko -->
+                                <!-- ko if: (AdvanceReceive.Closed()==='Yes' && AdvanceReceive.DocStatus()==='Close')-->
+                                <span class="label label-success label-tag-lg">已完结</span>
+                                <!-- /ko -->
+                                <!-- /ko -->
+                            </div>
+
+                        </div>
+                        <hr>
+                        <div class="row" data-bind="allDisable:OrderDisable">
+                            <div class="row">
+                                <div class="row">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-sm-6">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">单据号</label>
+                                                    </div>
+                                                    <div class="col-sm-8">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:AdvanceReceive.DocNum,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">费用类型</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <!--<div class="col-sm-10">-->
+                                                    <div class="input-class">
+                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:AdvanceReceive.CostTypeName
+                                                                   ,bindTitle:'费用类型'
+                                                                   ,selectEvent:selectCostTypeNameEvent.bind(AdvanceReceive,AdvanceReceive,null)
+                                                                   ,changedEvent:changeCostTypeNameEvent.bind(AdvanceReceive,AdvanceReceive)">
+                                                        </my-inputselectbox>
+                                                    </div>
+                                                    <!--</div>-->
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">报销类型</label>
+                                                    </div>
+                                                    <div class="col-sm-8">
+                                                        <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(AdvanceReceive.ReimbursementType())}">
+                                                            <select class="form-control input-xs"
+                                                                    data-bind="options:Enumerator.emReimbursementTypeNew,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:AdvanceReceive.ReimbursementType,
+                                                                optionsCaption:'请选择',
+                                                                event: {change: selectChange.bind(AdvanceReceive.ReimbursementType(),AdvanceReceive.ReimbursementType())},
+                                                                enable:OrderDisable()===false" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- ko if:AdvanceReceive.ReimbursementType()==='Person' -->
+                                                <div class="col-md-6">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">姓名</label>
+                                                    </div>
+                                                    <div class="col-sm-8">
+                                                        <div class="input-class">
+                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-EmployeePersonName'
+                                                               ,bindField:AdvanceReceive.EmployeePersonName
+                                                               ,bindTitle:'姓名'
+                                                               ,selectEvent:selectEmployeePersonNameEvent.bind(AdvanceReceive,AdvanceReceive,null)
+                                                               ,changedEvent:changeEmployeePersonName.bind(AdvanceReceive,AdvanceReceive)
+                                                               ,enable:OrderDisable()===false">
+                                                            </my-inputselectbox>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- /ko -->
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">收款金额</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <input class="form-control input-xs" type="text" placeholder="收款金额" data-bind="value:AdvanceReceive.Amount,enable:{requireVerification:AdvanceReceive.UIStatus === 'New'},valueUpdate:'keypress'">
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">支付方式</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emPayType
+                                                        ,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:AdvanceReceive.PayType
+                                                        ,optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- ko if:AdvanceReceive.UIStatus() === "New" -->
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">客户类型</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(AdvanceReceive.CustType())}">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emCustType
+                                                        ,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:AdvanceReceive.CustType
+                                                        ,optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">付款公司</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:AdvanceReceive.BPName
+                                                               ,bindTitle:'付款公司'
+                                                               ,selectEvent:selectBusinessPartnerEvent.bind(AdvanceReceive,AdvanceReceive,null)
+                                                               ,changedEvent:changeBusinessPartnerEvent.bind(AdvanceReceive,AdvanceReceive)
+                                                               ,enable:OrderDisable()===false">
+                                                    </my-inputselectbox>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">开户名</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:AdvanceReceive.AccountName
+                                                               ,bindTitle:'开户名'
+                                                               ,selectEvent:selectAccountEvent.bind(AdvanceReceive,AdvanceReceive,null)
+                                                               ,changedEvent:changeAccountEvent.bind(AdvanceReceive,AdvanceReceive)
+                                                               ,enable:OrderDisable()===false">
+                                                    </my-inputselectbox>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">开户银行</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <input class="form-control input-xs" type="text" placeholder="开户银行" data-bind="value:AdvanceReceive.Bank">
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">账号/币种</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <input class="form-control input-xs" type="text" placeholder="账号" data-bind="value:AdvanceReceive.AccountCode">
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    <input class="form-control input-xs" type="text" placeholder="币种" data-bind="value:AdvanceReceive.Currency">
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">记账公司</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:AdvanceReceive.InvCompanyName
+                                                               ,bindTitle:'记账公司'
+                                                               ,selectEvent:selectCompanyEvent.bind(AdvanceReceive,AdvanceReceive,null)
+                                                               ,changedEvent:changeCompanyEvent.bind(AdvanceReceive,AdvanceReceive)">
+                                                    </my-inputselectbox>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">所属部门</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:AdvanceReceive.InvOrganizationName
+                                                               ,bindTitle:'所属部门'
+                                                               ,selectEvent:selectDepartmentEvent.bind(AdvanceReceive,AdvanceReceive,null)
+                                                               ,changedEvent:changeDepartmentEvent.bind(AdvanceReceive,AdvanceReceive)">
+                                                    </my-inputselectbox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+
+                                                </div>
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-Invoice'
+                                                      ,bindTrueValue:'Yes'
+                                                      ,bindField:AdvanceReceive.Invoice
+                                                      ,bindTitle:'是否记销项税'
+                                                      ,enable:OrderDisable()===false">
+                                                </my-inputcheckbox>
+                                            </div>
+                                            <!-- ko if: AdvanceReceive.FinalState()==='Finish'-->
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">未清金额</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="未清金额" data-bind="value:AdvanceReceive.OpenAmount,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">单据日期</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据日期" data-bind="value:AdvanceReceive.DocDate,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">开户名</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:AdvanceReceive.AccountName
+                                                               ,bindTitle:'开户名'
+                                                               ,selectEvent:selectAccountEvent.bind(AdvanceReceive,AdvanceReceive,null)
+                                                               ,changedEvent:changeAccountEvent.bind(AdvanceReceive,AdvanceReceive)
+                                                               ,enable:OrderDisable()===false">
+                                                    </my-inputselectbox>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">开户银行</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <input class="form-control input-xs" type="text" placeholder="开户银行" data-bind="value:AdvanceReceive.Bank,enable:false">
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">账号/币种</label>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <input class="form-control input-xs" type="text" placeholder="账号" data-bind="value:AdvanceReceive.AccountCode,enable:false">
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    <input class="form-control input-xs" type="text" placeholder="币种" data-bind="value:AdvanceReceive.Currency,enable:false">
+                                                </div>
+                                            </div>
+                                            <!-- ko if:AdvanceReceive.Amount() > 0 -->
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">实收账户</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(AdvanceReceive.AdvanceReceiveType())}">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emAdvanceReceiveType
+                                                                            ,optionsText:'Name',optionsValue:'Code'
+                                                                            ,value:AdvanceReceive.AdvanceReceiveType
+                                                                            ,event: {change: AdvanceReceiveTypeChangeEvent.bind(AdvanceReceive.AdvanceReceiveType(),AdvanceReceive.AdvanceReceiveType())}
+                                                                            ,optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
+                                            <div class="row">
+                                                <!-- ko if:AdvanceReceive.Amount() > 0 && AdvanceReceive.AdvanceReceiveType() !== 'NoNeedPay'-->
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">凭证号</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <div class="input-class">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="凭证号" disabled
+                                                               data-bind="value:AdvanceReceive.VoucherNo,valueUpdate:'afterkeydown',css:{requireVerification:Common.Utilities.isEmpty(AdvanceReceive.VoucherNo())}" />
+                                                    </div>
+                                                </div>
+                                                <!-- /ko -->
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">处理日期</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <div>
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:AdvanceReceive.PayDate,bindTitle:'处理日期'">
+                                                        </my-inputdatebox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- ko if:AdvanceReceive.Amount() > 0 && AdvanceReceive.AdvanceReceiveType() !== 'NoNeedPay'-->
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">受理账户</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(AdvanceReceive.BankCode())}">
+                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                        ,bindField:AdvanceReceive.BankName
+                                                                        ,bindTitle:'受理账户'
+                                                                        ,selectEvent:selectedBankNameEvent.bind(null,null)
+                                                                        ,changedEvent:changeBankNameEvent
+                                                                        ,enable:OrderDisable()===false"></my-inputselectbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- ko if:OtherCash()===false -->
+                                            <div class="row">
+                                                <div class="col-sm-4 text-right">
+                                                    <label class="control-label">银行账户/币种</label>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <input class="form-control input-xs" type="text" disabled placeholder="银行账户" data-bind="value:AdvanceReceive.BankAccount,disable:true">
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    <input class="form-control input-xs" type="text" disabled placeholder="币种" data-bind="value:AdvanceReceive.CommiessionCurrency,disable:true">
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-5 text-right">
+                                                    <label class="control-label">收款银行手续费/RMB</label>
+                                                </div>
+
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-xs isNumber" type="text" placeholder="手续费" data-bind="value:AdvanceReceive.Commiession">
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
+                                            <!-- /ko -->
+                                            <!-- ko if:AdvanceReceive.Invoice() === 'Yes' -->
+                                            <div class="row text-right">
+                                                <div class="row">
+                                                    <div class="col-sm-3">
+                                                        <label class="control-label">发票类型</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                           ,bindField:AdvanceReceive.VatName
+                                                                           ,bindTitle:'发票类型'
+                                                                           ,selectEvent:selectedVatEvent.bind(AdvanceReceive,AdvanceReceive,null)
+                                                                           ,changedEvent:changeVatEvent.bind(AdvanceReceive,AdvanceReceive)
+                                                                           ,enable:OrderDisable()===false">
+                                                            </my-inputselectbox>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-2">
+                                                        <input class="form-control input-text input-xs" placeholder="税率"
+                                                               data-bind="value:AdvanceReceive.VatRate,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-3">
+                                                        <label class="control-label">发票日期</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div>
+                                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-InvoiceDate'
+                                                                     ,bindField:AdvanceReceive.InvoiceDate
+                                                                     ,bindTitle:'发票日期'
+                                                                     ,enable:OrderDisable()===false">
+                                                            </my-inputdatebox>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-2">
+                                                        <input class="form-control input-text input-xs" placeholder="单据张数"
+                                                               data-bind="value:AdvanceReceive.InvoiceQty,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-3">
+                                                        <label class="control-label">发票号</label>
+                                                    </div>
+                                                    <div class="col-sm-9">
+                                                        <input class="form-control input-text input-xs" placeholder="发票号"
+                                                               data-bind="value:AdvanceReceive.InvoiceNo,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-3">
+                                                        <label class="control-label">税额</label>
+                                                    </div>
+                                                    <div class="col-sm-9">
+                                                        <input class="form-control input-xs" type="text" placeholder="税额" data-bind="value:AdvanceReceive.AmountVat,enable:{requireVerification:AdvanceReceive.UIStatus === 'New'}">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="col-sm-12">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">凭单备注</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <textarea class="form-control input-xs" rows="3" data-bind="value:AdvanceReceive.Remarks,valueUpdate:'afterkeydown'" placeholder="凭单备注"></textarea>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="col-sm-4 col-sm-offset-3" data-bind="visible:Common.Utilities.isEmpty(AdvanceReceive.Attachments())">
+                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'},visible:Common.Utilities.isEmpty(AdvanceReceive.Attachments())"
+                                                   params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'付款水单'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                        </my-upload>
+                                    </div>
+                                    <div data-bind="visible:Common.Utilities.isEmpty(AdvanceReceive.Attachments())===false">
+                                        <div class="col-sm-3 text-right">
+                                            <label class="control-label">水单</label>
+                                        </div>
+                                        <div class="col-sm-5 Bankreceipt">
+                                            <my-fileuri data-bind="visible:Common.Utilities.isEmpty(AdvanceReceive.Attachments())===false"
+                                                        params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:'查看水单',
+                                                                                                bindFilePath:AdvanceReceive.Attachments">
+                                            </my-fileuri>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="col-sm-12">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">其他提示</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <textarea class="form-control input-xs" rows="3" data-bind="value:AdvanceReceive.OtherTip,valueUpdate:'afterkeydown'" placeholder="其他提示"></textarea>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row" data-bind="visible:WriteOffForAdvanceReceiveList().length>0">
+                                    <label>冲销明细合计(CNY):</label><span style="color:red;" data-bind="text:sum.amount()"></span>
+                                </div>
+                                <hr />
+                                <div class="row" data-bind="visible:WriteOffForAdvanceReceiveList().length>0">
+                                    <div id="HtmlStringTemplate-gridview1" class="WriteOffForAdvanceReceiveList-gridview">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th width="30">#</th>
+                                                    <th width="100">冲销单据类型</th>
+                                                    <th width="120">单据编号</th>
+                                                    <th width="150">单据日期</th>
+                                                    <th width="100">冲销金额</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody data-bind="foreach:WriteOffForAdvanceReceiveList">
+                                                <tr>
+                                                    <td width="30" data-bind="text:$index()+1"></td>
+                                                    <td width="100" data-bind="text:ObjectType"></td>
+                                                    <td width="120">
+                                                        <a href="#" data-bind="text:DocEntry,click:$parent.openDetail"></a>
+                                                    </td>
+                                                    <td width="150" data-bind="text:CreateDate"></td>
+                                                    <td width="100" data-bind="text:Amount"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">创建人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:AdvanceReceive.Creator,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">创建时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:AdvanceReceive.CreateDate,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">修改人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:AdvanceReceive.Updator,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">修改时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:AdvanceReceive.UpdateDate,disable:true">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

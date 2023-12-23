@@ -78,6 +78,8 @@
     <Compile Include="AccountingCompany\IAccountingCompanyPaymentTypeLines.cs" />
     <Compile Include="AccountsPayable\AccountsPayable.cs" />
     <Compile Include="AccountsPayable\IAccountsPayable.cs" />
+    <Compile Include="AdvanceReceive\AdvanceReceive.cs" />
+    <Compile Include="AdvanceReceive\IAdvanceReceive.cs" />
     <Compile Include="Area\Area.cs" />
     <Compile Include="Area\IArea.cs" />
     <Compile Include="AttendanceRecord\AttendanceRecord.cs" />
@@ -727,6 +729,8 @@
     <Compile Include="WorkReport\WorkReportLines.cs" />
     <Compile Include="WriteOffForAccountsPayable\IWriteOffForAccountsPayable.cs" />
     <Compile Include="WriteOffForAccountsPayable\WriteOffForAccountsPayable.cs" />
+    <Compile Include="WriteOffForAdvanceReceive\IWriteOffForAdvanceReceive.cs" />
+    <Compile Include="WriteOffForAdvanceReceive\WriteOffForAdvanceReceive.cs" />
     <Compile Include="WriteOffForBorrow\IWriteOffForBorrow.cs" />
     <Compile Include="WriteOffForBorrow\WriteOffForBorrow.cs" />
     <Compile Include="WriteOffForCollection\IWriteOffForCollection.cs" />

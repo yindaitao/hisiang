@@ -48,6 +48,7 @@
         SalarySolutionListViewModel: "Views/SalarySolution/SalarySolutionListViewModel",
         CollectionRequestListViewModel: "Views/CollectionRequest/CollectionRequestListViewModel",
         CollectionListViewModel: "Views/Collection/CollectionListViewModel",
+        AdvanceReceiveListViewModel: "Views/AdvanceReceive/AdvanceReceiveListViewModel",
         SalaryBaseItemViewModel: "Views/SalaryBaseItem/SalaryBaseItemViewModel",
         SalaryViewModel: "Views/Salary/SalaryViewModel",
         SalaryList2RequestViewModel: "Views/Salary/SalaryList2RequestViewModel",
@@ -134,6 +135,7 @@ define([
     'SalarySolutionListViewModel',
     'CollectionRequestListViewModel',
     'CollectionListViewModel',
+    'AdvanceReceiveListViewModel',
     'SalaryBaseItemViewModel',
     'SalaryViewModel',
     'SalaryList2RequestViewModel',
@@ -219,6 +221,7 @@ define([
     SalarySolutionListViewModel,
     CollectionRequestListViewModel,
     CollectionListViewModel,
+    AdvanceReceiveListViewModel,
     SalaryBaseItemViewModel,
     SalaryViewModel,
     SalaryList2RequestViewModel,
@@ -839,6 +842,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Collection/CollectionList.html",
                         factory: CollectionListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "AdvanceReceiveList":
+                    //收款单
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/AdvanceReceive/AdvanceReceiveList.html",
+                        factory: AdvanceReceiveListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
